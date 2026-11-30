@@ -1,0 +1,52 @@
+# Copies MemProtMD's published files from Oxford's website to the AWS Open Data bucket (memprotmd-data).
+# Run it by hand from the Actions tab: "estimate" first (sizes only, no AWS needed), then "copy".
+# A copy stops before GitHub's 6-hour limit and starts the next run itself; files already in the bucket
+# are skipped, so each run carries on where the last stopped. The last run adds the catalogue, README,
+# licence and manifest.tsv. Needs the secrets AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY.
+# The script is .github/memprotmd/mirror.py.
+name: MemProtMD bucket copy
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: estimate (sizes only) or copy
+        type: choice
+        options: [estimate, copy]
+        default: estimate
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: memprotmd-mirror
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+      AWS_REGION: eu-north-1
+      MEMPROTMD_BUCKET: memprotmd-data
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install pyyaml==6.0.2 boto3==1.35.99
+      - name: Estimate the size
+        if: inputs.mode == 'estimate'
+        run: python .github/memprotmd/mirror.py memprotmd estimate --sample=200
+      - name: Copy
+        if: inputs.mode == 'copy'
+        run: python .github/memprotmd/mirror.py memprotmd copy --minutes=320
+      - name: Carry on if stopped at the time limit
+        if: inputs.mode == 'copy' && hashFiles('build/partial') != ''
+        run: gh workflow run memprotmd-mirror.yml --ref ${{ github.ref_name }} -f mode=copy
+      - name: Add the catalogue, README, licence and manifest
+        if: inputs.mode == 'copy' && hashFiles('build/partial') == ''
+        run: |
+          gh release download memprotmd-residues --pattern memprotmd-residues.parquet --dir build --clobber
+          python .github/memprotmd/mirror.py memprotmd catalog --residues=build/memprotmd-residues.parquet
+      - uses: actions/upload-artifact@v4
+        if: inputs.mode == 'copy'
+        with: { name: missing-files, path: build/missing.txt, if-no-files-found: ignore }
