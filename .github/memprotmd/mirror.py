@@ -8,12 +8,17 @@ files in each simulation's folder, an image for each entry and each group, and a
 
   python mirror.py SITE estimate [--sample=N]   ask Oxford for the sizes of N entries' files and scale up
   python mirror.py SITE copy [--minutes=M]      copy what the bucket lacks; stop after M minutes
+  python mirror.py SITE weekly [--minutes=M]    copy new simulations, re-copy any rerun since last week, refresh shared files
   python mirror.py SITE catalog                 add the catalogue, README and licence, and write manifest.tsv
 
 The bucket is read from MEMPROTMD_BUCKET (default memprotmd-data) and AWS_REGION (default eu-north-1), with
 credentials from the usual AWS variables. Files already in the bucket are skipped, so copy can be stopped
 and run again: when it stops at its time limit it writes OUT/partial (OUT is MIRROR_OUT, default build) for
 the workflow to start the next run. Files Oxford does not have (404) are listed in OUT/missing.txt.
+
+The weekly run keeps each simulation's completion time in the bucket (_mirror/state.json, left out of the
+manifest), so a simulation Oxford reruns is copied again in full. The first weekly run after a bulk copy
+(from Oxford's disk or the web) only records those times.
 """
 import json
 import mimetypes
@@ -162,11 +167,35 @@ def estimate(site, sample):
         human(total), int(sum(c for c, _, _ in by.values()) * scale)))
 
 
-def copy(site, minutes):
-    allkeys, _ = keys(site)
+STATE = '_mirror/state.json'
+
+
+def stamps(site, pids):
+    """Each simulation's completion time, from the site's entry records."""
+    out = {}
+    for p in pids:
+        e = U.load(os.path.join(site, 'data', 'entries', p + '.json'), {}) or {}
+        out[p] = str(((e.get('sim') or {}).get('sim_complete_time')) or '')
+    return out
+
+
+def copy(site, minutes, weekly=False):
+    allkeys, pids = keys(site)
     client = s3()
     have = in_bucket(client)
     todo = [k for k in allkeys if k not in have]
+    if weekly:
+        now = stamps(site, pids)
+        try:
+            old = json.loads(client.get_object(Bucket=BUCKET, Key=STATE)['Body'].read())
+        except Exception:
+            old = None
+        if old is not None:
+            rerun = {p for p in pids if p in old and old[p] != now[p]}
+            todo += [k for k in allkeys if k in have and k.startswith('simulations/') and k.split('/')[1][:-len('_default_dppc')] in rerun]
+            print('Mirror: %d simulations rerun since the last weekly copy' % len(rerun), flush=True)
+        todo += [k for k in SHARED if k in have]      # status, statistics: refreshed every week
+        copy.state = now
     os.makedirs(OUT, exist_ok=True)
     for f in ('partial', 'changed'):
         if os.path.exists(os.path.join(OUT, f)):
@@ -211,6 +240,8 @@ def copy(site, minutes):
     if stats['late'] or stats['failed']:
         open(os.path.join(OUT, 'partial'), 'w').write(str(stats['late'] + len(stats['failed'])))
         return False
+    if weekly:
+        client.put_object(Bucket=BUCKET, Key=STATE, Body=json.dumps(copy.state).encode(), ContentType='application/json', CacheControl='no-cache')
     return True
 
 
@@ -229,6 +260,7 @@ def catalog(site, residues):
     client.put_object(Bucket=BUCKET, Key='LICENSE.txt', Body=LICENCE.encode(), ContentType=content_type('LICENSE.txt'), CacheControl=CACHE)
     have = in_bucket(client)
     have.pop('manifest.tsv', None)
+    have = {k: v for k, v in have.items() if not k.startswith('_mirror/')}
     body = 'size\tpath\n' + ''.join('%d\t%s\n' % (have[k], k) for k in sorted(have))
     client.put_object(Bucket=BUCKET, Key='manifest.tsv', Body=body.encode(), ContentType=content_type('manifest.tsv'), CacheControl=CACHE)
     print('Mirror: manifest.tsv lists %d objects, %s' % (len(have), human(sum(have.values()))))
@@ -242,6 +274,8 @@ if __name__ == '__main__':
         estimate(site, int(opt.get('sample', 200)))
     elif mode == 'copy':
         copy(site, float(opt['minutes']) if 'minutes' in opt else None)
+    elif mode == 'weekly':
+        copy(site, float(opt['minutes']) if 'minutes' in opt else None, weekly=True)
     elif mode == 'catalog':
         catalog(site, opt.get('residues'))
     else:
