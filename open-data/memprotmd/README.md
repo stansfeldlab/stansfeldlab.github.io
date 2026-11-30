@@ -8,24 +8,22 @@ MemProtMD is a database of every membrane protein structure in the Protein Data 
 - **Citation:** Newport TD, Sansom MSP, Stansfeld PJ (2019). The MemProtMD database: a resource for membrane-embedded protein structures and their lipid interactions. *Nucleic Acids Research* 47(D1):D390–D397. [doi:10.1093/nar/gky1047](https://doi.org/10.1093/nar/gky1047)
 - **Updates:** new PDB membrane protein structures are simulated as they are released, typically weekly.
 
-> **Draft.** The bucket name and region below (`s3://memprotmd`, `eu-north-1`) are placeholders until the bucket is created.
-
 ## Accessing the data
 
 The bucket is public and needs no AWS account:
 
 ```sh
-aws s3 ls --no-sign-request s3://memprotmd/
-aws s3 cp --no-sign-request s3://memprotmd/catalog/entries.tsv .
-aws s3 sync --no-sign-request s3://memprotmd/simulations/1a0s_default_dppc/ 1a0s/
+aws s3 ls --no-sign-request s3://memprotmd-data/
+aws s3 cp --no-sign-request s3://memprotmd-data/catalog/entries.tsv .
+aws s3 sync --no-sign-request s3://memprotmd-data/simulations/1a0s_default_dppc/ 1a0s/
 ```
 
-Every object can also be read over HTTPS, for example `https://memprotmd.s3.eu-north-1.amazonaws.com/catalog/entries.tsv`.
+Every object can also be read over HTTPS, for example `https://memprotmd-data.s3.eu-north-1.amazonaws.com/catalog/entries.tsv`.
 
 ## Layout
 
 ```
-s3://memprotmd/
+s3://memprotmd-data/
 ├── README.md                      this documentation
 ├── LICENSE.txt                    CC BY 4.0
 ├── manifest.tsv                   every object, with its size
