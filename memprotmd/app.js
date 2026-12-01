@@ -155,7 +155,10 @@
       '<footer class="foot"><div class="wrap"><div><h3>Reuse this work</h3><p>Except where indicated otherwise, data on this site is part of the MemProtMD database, by Thomas D. Newport, Mark S.P. Sansom and Phillip J. Stansfeld, licensed under ' + extA('https://creativecommons.org/licenses/by/4.0/', 'Creative Commons Attribution 4.0') + '.</p>' +
         '<p style="margin-top:.5rem">Data release <span class="mono">' + esc(String(DB.built || '').slice(0, 10)) + '</span>' + (DB.updated && DB.updated > DB.built ? ', updated <span class="mono">' + esc(String(DB.updated).slice(0, 10)) + '</span>' : '') + ' · ' + num(DB.pdb.length) + ' entries · <a href="' + href('api') + '">API</a> · <a href="' + href('data') + '">Data files</a></p></div>' +
       '<div><h3>Cite</h3><p>Newport TD, Sansom MSP, Stansfeld PJ. The MemProtMD database. <i>Nucleic Acids Research</i> (2019). ' + extA('https://doi.org/10.1093/nar/gky1047', 'doi:10.1093/nar/gky1047') + '</p></div>' +
-      '<div><h3>Get in touch</h3><p>' + extA('https://stansfeldlab.github.io/', 'Stansfeld Research Group') + '<br>' + extA('https://bsky.app/profile/pstansfeld.bsky.social', 'Bluesky: @pstansfeld.bsky.social') + '</p><p style="margin-top:.5rem">Supported by BBSRC, Wellcome and EPSRC.</p></div></div></footer>';
+      '<div><h3>Get in touch</h3><p>' + extA('https://stansfeldlab.github.io/', 'Stansfeld Research Group') + '<br>' + extA('https://bsky.app/profile/pstansfeld.bsky.social', 'Bluesky: @pstansfeld.bsky.social') + '</p><p style="margin-top:.5rem">Supported by BBSRC, Wellcome and EPSRC.</p></div>' +
+      '<div class="unis"><h3>Universities</h3><p>MemProtMD was developed at the University of Oxford and continues both there and at the University of Warwick.</p><div class="unilogos">' +
+        '<a href="https://warwick.ac.uk/" target="_blank" rel="noopener"><img src="../images/2025/11/cropped-cropped-warwick-logo.jpg" alt="University of Warwick" width="200" height="75" loading="lazy"></a>' +
+        '<a href="https://www.ox.ac.uk/" target="_blank" rel="noopener"><img src="oxford-logo.svg" alt="University of Oxford" width="160" height="49" loading="lazy"></a></div></div></div></footer>';
   }
   function show(active, main, title) {
     app.innerHTML = chrome(active, main); document.title = title ? title + ' · MemProtMD' : 'MemProtMD';
@@ -172,6 +175,66 @@
   var pending = '';
 
   /* ---------- home ---------- */
+  var TOOLS = [
+    ['MemProtMD notebooks', 'Run the MemProtMD pipeline on your own structure in Google Colab.', 'https://github.com/pstansfeld/memprotmd', null],
+    ['MemPrO', 'Orient a membrane protein in the bilayer, and build a coarse-grained system around it with Insane4MemPrO.', 'https://github.com/pstansfeld/MemPrO', ['MemPrO: a predictive tool for membrane protein orientation', 'Parrag M, Stansfeld PJ', 'J Chem Theory Comput', '2026', '10.1021/acs.jctc.5c01433']],
+    ['MemPrOD', 'Predict how the bilayer deforms around a membrane protein.', 'https://github.com/pstansfeld/MemPrOD', null],
+    ['CG2AT', 'Convert coarse-grained systems back to atomistic detail.', 'https://github.com/pstansfeld/cg2at', ['CG2AT2: an enhanced fragment-based approach for serial multi-scale molecular dynamics simulations', 'Vickery ON, Stansfeld PJ', 'J Chem Theory Comput', '2021', '10.1021/acs.jctc.1c00295']],
+    ['CCD2MD', 'Set up molecular dynamics simulations from co-folded complexes.', 'https://github.com/pstansfeld/CCD2MD', ['CCD2MD: a suite of packages for preparing co-folded outputs for molecular dynamics simulations', 'Blow KE, Parrag M, Stansfeld PJ', 'J Chem Inf Model', '2025', '10.1021/acs.jcim.5c02066']]
+  ];
+  var PAPERS = [
+    ['The MemProtMD database: a resource for membrane-embedded protein structures and their lipid interactions', 'Newport TD, Sansom MSP, Stansfeld PJ', 'Nucleic Acids Res', '2019', '10.1093/nar/gky1047'],
+    ['MemProtMD: automated insertion of membrane protein structures into explicit lipid membranes', 'Stansfeld PJ, Goose JE, Caffrey M, Carpenter EP, Parker JL, Newstead S, Sansom MSP', 'Structure', '2015', '10.1016/j.str.2015.05.006'],
+    ['PDBe in 2027: integrating literature annotations, molecular dynamics data, and AI-ready access', 'Afonso MQL, Vollmar M, … Stansfeld PJ, … Velankar S', 'Nucleic Acids Res', '2026', '10.1093/nar/gkag1151']
+  ];
+  function paperLine(p) { return '<li><a href="https://doi.org/' + p[4] + '" target="_blank" rel="noopener">' + esc(p[0]) + '</a><span>' + esc(p[1]) + ' · <i>' + esc(p[2]) + '</i> ' + p[3] + '</span></li>'; }
+  function homeTools() {
+    return '<section><div class="head-row"><h2>Run your own simulations</h2><a href="../research-tools.html">All the group\'s tools</a></div><div class="tools-wrap">' +
+      '<figure class="mascot"><img src="mr-membrane-protein.svg" alt="Mr Membrane Protein, the MemProtMD mascot, standing in a lipid bilayer" loading="lazy" width="1932" height="1740"><figcaption class="small">Meet ' + extA('https://www.youtube.com/watch?v=UTSXEMiA-9s', 'Mr Membrane Protein') + ' (video)</figcaption></figure><div class="tools">' +
+      TOOLS.map(function (t) {
+        return '<div class="panel tool"><h3>' + esc(t[0]) + '</h3><p class="small muted">' + esc(t[1]) + '</p><p class="small links">' + extA(t[2], 'GitHub') +
+          (t[3] ? ' · <a href="https://doi.org/' + t[3][4] + '" target="_blank" rel="noopener" title="' + esc(t[3][0] + ' (' + t[3][2] + ' ' + t[3][3] + ')') + '">Paper, ' + t[3][3] + '</a>' : '') + '</p></div>';
+      }).join('') + '</div></div></section>';
+  }
+  function homePapers() {
+    return '<section class="panel stack"><div class="head-row" style="margin:0"><h2>Papers</h2><a href="../publications.html">All the group\'s publications</a></div><ul class="papers">' + PAPERS.map(paperLine).join('') + '</ul></section>';
+  }
+  /* parts of the home page that need more data: the pipeline, What's new, and a finding from the statistics */
+  function homeExtras() {
+    getJSON('data/status.json').then(function (s) {
+      var n = (s.jobs || []).filter(function (j) { return !byId[canonId(j.id)]; }).length, el = document.getElementById('home-pipe'), el2 = document.getElementById('home-pipe2');
+      if (!n || !el) return;
+      el.firstChild.textContent = num(n); el.hidden = false;
+      el2.textContent = num(n) + ' more being simulated'; el2.hidden = false;
+    }).catch(function () {});
+    getJSON('news.json').then(function (items) {
+      var el = document.getElementById('home-news'); if (!el) return;
+      var rel = String(DB.built || '').slice(0, 10);
+      el.innerHTML = '<h2>What\'s new</h2><ul class="news">' + items.slice(0, 4).map(function (n) {
+        return '<li><span class="mono small muted">' + esc(fmtDate(n.date)) + '</span><span>' + esc(n.text) + (n.link ? ' <a href="' + href(n.link) + '">More</a>' : '') + '</span></li>';
+      }).join('') + '</ul>' + (rel ? '<p class="small muted">Current data release: <span class="mono">' + esc(rel) + '</span>. ' + '<a href="' + href('api') + '">Releases</a></p>' : '');
+    }).catch(function () { var el = document.getElementById('home-news'); if (el) el.remove(); });
+    getJSON('data/stats.json').then(function (d) {
+      var el = document.getElementById('home-find'); if (!el) return;
+      var h = {}; d.groups.forEach(function (g) { Object.keys(g.h).forEach(function (aa) { h[aa] = g.h[aa]; }); });
+      var show = [['TRP', 'Tryptophan', 's2'], ['LEU', 'Leucine', 's1'], ['LYS', 'Lysine', 's3']].filter(function (a) { return h[a[0]]; });
+      if (show.length < 3) { el.remove(); return; }
+      var mid = d.bins.map(function (b) { return (b[0] + b[1]) / 2; });
+      function peak(aa) { var v = h[aa], best = 0; v.forEach(function (x, i) { if (x > v[best]) best = i; }); return Math.round(Math.abs(mid[best])); }
+      var W = 520, H = 190, L = 8, R = 8, T = 10, B = 28, x0 = d.bins[0][0], x1 = d.bins[d.bins.length - 1][1], ym = 0;
+      show.forEach(function (a) { h[a[0]].forEach(function (v) { ym = Math.max(ym, v); }); }); ym *= 1.1;
+      function X(z) { return L + (z - x0) / (x1 - x0) * (W - L - R); }
+      function Y(v) { return T + (1 - v / ym) * (H - T - B); }
+      var svg = '<svg class="find-chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Where tryptophan, leucine and lysine sit across the membrane, from all simulations">' +
+        '<rect class="band" x="' + X(-20) + '" y="' + T + '" width="' + (X(20) - X(-20)) + '" height="' + (H - T - B) + '"/>' +
+        '<line class="phos" x1="' + X(-20) + '" x2="' + X(-20) + '" y1="' + T + '" y2="' + (H - B) + '"/><line class="phos" x1="' + X(20) + '" x2="' + X(20) + '" y1="' + T + '" y2="' + (H - B) + '"/>' +
+        [-40, -20, 0, 20, 40].map(function (z) { return '<text class="xtick" x="' + X(z) + '" y="' + (H - B + 14) + '" text-anchor="middle">' + (z < 0 ? '−' + (-z) : z) + '</text>'; }).join('') +
+        '<text class="xtick" x="' + (W - R) + '" y="' + (H - 2) + '" text-anchor="end">Å from bilayer centre</text>' +
+        show.map(function (a) { return '<path class="sline ' + a[2] + '" d="' + h[a[0]].map(function (v, i) { return (i ? 'L' : 'M') + X(mid[i]).toFixed(1) + ',' + Y(v).toFixed(1); }).join('') + '"><title>' + a[1] + '</title></path>'; }).join('') + '</svg>';
+      el.innerHTML = '<h2>What the simulations show</h2><p class="small">Across ' + num(DB.pdb.length) + ' simulations, tryptophan gathers about ' + peak('TRP') + ' Å from the bilayer centre, just inside the lipid phosphates (dotted). Leucine fills the hydrophobic core, and lysine sits beyond the phosphates, about ' + peak('LYS') + ' Å out.</p>' +
+        svg + '<div class="hlegend">' + show.map(function (a) { return '<span class="key ' + a[2] + '"><i></i>' + a[1] + '</span>'; }).join('') + '</div><p class="small"><a href="' + href('stats') + '">All twenty amino acids, and how often each touches lipid and water</a></p>';
+    }).catch(function () { var el = document.getElementById('home-find'); if (el) el.remove(); });
+  }
   function pageHome() {
     var latest = DB.pdb.slice().sort(function (a, b) { return String(b[5] || '').localeCompare(String(a[5] || '')); }).slice(0, 8);
     var tiles = [['gpcrs', '5t1a', 'G protein-coupled receptors'], ['ion_channels', '1k4c', 'Ion channels'], ['outer_membrane_proteins', '4kr4', 'Outer membrane proteins'], ['aquaporins', '5i32', 'Aquaporins'], ['abc_transporter', '4q4h', 'ABC transporters'], ['ligand_gated_ion_channels', '5tio', 'Ligand-gated ion channels']];
@@ -181,22 +244,24 @@
     /* a random entry with an image, beside the introduction on wide screens; it can open in 3D in place */
     var pool = DB.pdb.filter(function (r) { return !NOT[r[0]]; }), nw = pool.length ? pool[Math.floor(Math.random() * pool.length)] : null;
     var card = nw ? '<aside class="hero-new" aria-label="Random entry"><span class="eyebrow">Random entry</span><div class="well herowell" id="mol-host" data-compact="1"><a class="hero-img" href="' + refHref('PDB', nw[0]) + '">' + imgTag('pdbhero', nw[0], '', 'PDB ' + nw[0] + ' in its simulated bilayer') + '</a>' +
-      '<button type="button" class="btn mol-open" id="mol-open"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 17 6v8l-7 4-7-4V6z M10 2v8m0 0 7-4m-7 4-7-4m7 4v8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>3D view</button></div><a class="t" href="' + refHref('PDB', nw[0]) + '">' + ttl(pdbTitle(nw[1], nw[0])) + '</a><span class="k">PDB ' + esc(nw[0]) + (nw[5] ? ' · released ' + esc(fmtDate(nw[5])) : '') + '</span><div id="mol-ctrl"></div></aside>' : '';
+      '<button type="button" class="btn mol-open" id="mol-open"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 17 6v8l-7 4-7-4V6z M10 2v8m0 0 7-4m-7 4-7-4m7 4v8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>3D view</button></div><a class="t" href="' + refHref('PDB', nw[0]) + '">' + ttl(pdbTitle(nw[1], nw[0])) + '</a><span class="k">PDB ' + esc(PID(nw[0])) + (nw[5] ? ' · released ' + esc(fmtDate(nw[5])) : '') + '</span><div id="mol-ctrl"></div></aside>' : '';
     var h = '<div class="stack-lg"><section class="hero"><div class="hero-main stack"><p class="eyebrow">MemProtMD</p><h1>Membrane proteins, simulated in their lipid bilayer</h1>' +
       '<p class="lede">Every intrinsic membrane protein structure in the Protein Data Bank, inserted into a lipid bilayer by coarse-grained self-assembly molecular dynamics. Browse the analysis, or download the files to run your own coarse-grained and atomistic simulations.</p>' +
       '<div class="find"><input class="field big" id="home-q" type="search" placeholder="Search by protein, family or PDB code, for example LeuT or 1a0s" aria-label="Search MemProtMD" autocomplete="off"><div class="rowlist" id="home-res" style="margin-top:.5rem"></div></div>' +
-      '<div class="figures"><div><b>' + num(DB.pdb.length) + '</b><span>simulated structures</span></div><div id="home-prot" hidden><b></b><span>distinct proteins</span></div><div><b>' + esc(fmtDate(latest[0][5])) + '</b><span>most recent structure</span></div></div>' +
+      '<div class="figures"><div><b>' + num(DB.pdb.length) + '</b><span>simulated structures</span></div><div id="home-prot" hidden><b></b><span>distinct proteins</span></div><div><b>' + esc(fmtDate(latest[0][5])) + '</b><span>most recent structure</span></div><a id="home-pipe" class="fig-link" href="' + href('status') + '" hidden><b></b><span>in the pipeline now</span></a></div>' +
       '<p class="small muted">The original MemProtMD site, at the University of Oxford: ' + extA('https://memprotmd.bioch.ox.ac.uk/', 'memprotmd.bioch.ox.ac.uk<span class="xa" aria-hidden="true">↗</span>') + '</p></div>' + card + '</section>' +
       '<section><div class="head-row"><h2>Browse by family</h2><a href="' + refHref('mpm', 'membrane_proteins') + '">All MemProtMD groups</a></div><div class="tiles">' + tiles.map(function (t) {
         var c = colById['mpm|' + t[0]];
-        return '<a class="tile" href="' + refHref('mpm', t[0]) + '"><div class="well">' + imgTag('pdbtile', t[1], '', 'PDB ' + PID(t[1])) + '</div><span class="t">' + t[2] + '</span><span class="k">' + (c ? num(c.n) + ' structures' : '') + '</span></a>';
+        return '<a class="tile" href="' + refHref('mpm', t[0]) + '"><div class="well">' + imgTag('pdbtile', canonId(t[1]), '', 'PDB ' + PID(t[1])) + '</div><span class="t">' + t[2] + '</span><span class="k">' + (c ? num(c.n) + ' structures' : '') + '</span></a>';
       }).join('') + '</div></section>' +
-      '<section><div class="head-row"><h2>Latest simulations</h2></div><div class="panel"><div class="grid2">' + [latest.slice(0, 4), latest.slice(4)].map(function (g) { return '<div class="rowlist">' + g.map(function (r) { return rowLink({ db: 'PDB', acc: r[0], title: r[1], date: r[5] }); }).join('') + '</div>'; }).join('') + '</div></div></section>' +
+      '<section class="grid2 home-pair"><div class="panel stack" id="home-news"><h2>What\'s new</h2><p class="small muted">Loading…</p></div><div class="panel stack" id="home-find"><h2>What the simulations show</h2><p class="small muted">Loading…</p></div></section>' +
+      '<section><div class="head-row"><h2>Latest simulations</h2><a id="home-pipe2" href="' + href('status') + '" hidden></a></div><div class="panel"><div class="grid2">' + [latest.slice(0, 4), latest.slice(4)].map(function (g) { return '<div class="rowlist">' + g.map(function (r) { return rowLink({ db: 'PDB', acc: r[0], title: r[1], date: r[5] }); }).join('') + '</div>'; }).join('') + '</div></div></section>' +
       '<section><div class="head-row"><h2>Browse by classification</h2></div><div class="grid2" style="gap:1rem">' + roots.map(function (r) {
         var c = colById[r[0] + '|' + r[1]];
         return c ? '<a class="panel" style="text-decoration:none;color:inherit" href="' + refHref(r[0], r[1]) + '"><h3>' + r[2] + '</h3><p class="small muted">' + r[3] + '</p><p class="small" style="margin-top:.5rem"><span class="tag">' + num(c.n) + ' structures</span></p></a>' : '';
-      }).join('') + '</div></section></div>';
+      }).join('') + '</div></section>' + homeTools() + homePapers() + '</div>';
     show('home', h);
+    homeExtras();
     if (nw) {
       if (molMount.pdb !== nw[0]) { molMount.pdb = nw[0]; molMount.lipids = molMount.chains = null; }
       molMount(nw[0], STORE + 'simulations/' + oxId(nw[0]) + '_default_dppc/');
@@ -900,7 +965,7 @@
         '<h1>' + ttl(pdbTitle(r.title || e[1], pdb)) + '</h1><div class="idline"><span class="tag">PDB ' + PID(pdb) + '</span>' + (PID(pdb) !== extId(pdb) ? '<span class="mono small muted">' + esc(extId(pdb)) + '</span>' : '') + '' + ((r.subtitle || e[2]) ? '<span>' + esc(sentence(r.subtitle || e[2])) + '</span>' : '') + '</div></div>' +
         '<dl class="facts">' + [['Released', fmtDate(e[5])], ['Method', esc(sentence(e[3] || ''))], ['Resolution', e[4] ? Number(e[4]).toFixed(2).replace(/0$/, '') + ' Å' : ''], ['Organism', orgNames(e).map(function (n) { return '<a href="' + href('search/text') + '?o=' + encodeURIComponent(n) + '"><i>' + esc(n) + '</i></a>'; }).join(', ')],
           ['Ligands', esc((r.ligands || []).map(function (l) { return sentence(l.description); }).join(', '))], ['Keywords', esc((r.keywords || []).join(', '))]].filter(function (p) { return p[1]; }).map(function (p) { return '<dt>' + p[0] + '</dt><dd>' + p[1] + '</dd>'; }).join('') + '</dl>' +
-        (cit.title ? '<p class="cite">' + esc(ionFix(cit.title)) + ' <span class="muted">' + (r.primary_authors || []).slice(0, 4).map(function (n) { return '<a href="' + authorHref(String(n).trim()) + '">' + esc(String(n).trim().replace(/\.$/, '')) + '</a>'; }).join(', ') + ((r.primary_authors || []).length > 4 ? ' et al' : '') + '. ' + esc([cit.journal, cit.year].filter(Boolean).join(' ')) + '.</span> ' + (cit.DOI ? extA('https://doi.org/' + cit.DOI, 'doi:' + esc(cit.DOI)) : '') + '</p>' : '') +
+        (cit.title ? '<p class="cite">' + esc(ionFix(cit.title)) + ' <span class="muted">' + (r.primary_authors || []).slice(0, 4).map(function (n) { return '<a href="' + authorHref(String(n).trim()) + '">' + esc(String(n).trim().replace(/\.$/, '')) + '</a>'; }).join(', ') + ((r.primary_authors || []).length > 4 ? ' et al' : '') + '. ' + esc(/to be published/i.test(cit.journal || '') ? 'Not yet published' : [cit.journal, cit.year].filter(function (x) { return x && x !== '?'; }).join(' ')) + '.</span> ' + (cit.DOI && /^10\./.test(cit.DOI) ? extA('https://doi.org/' + cit.DOI, 'doi:' + esc(cit.DOI)) : '') + '</p>' : '') +
         '<div class="btns">' + extA(base + 'files/structures/at.pdb', 'Atomistic PDB ↓', 'btn') + extA('https://molstar.org/viewer/?structure-url=' + encodeURIComponent(base + 'files/structures/at.pdb') + '&structure-url-format=pdb', 'Open in Mol* ↗', 'btn ghost') + '<a class="btn ghost" href="' + href('compare/' + pdb) + '">Compare…</a><button type="button" class="btn ghost" id="flip" aria-pressed="' + fl + '" title="Show this entry the other way up, if you think it sits upside down in its membrane">' + FLIP_ICO + (fl ? 'Flipped' : 'Flip') + '</button></div>' + (fl ? '<p class="small muted">Shown the other way up from the simulation: pictures, the 3D view, the chain icons, the topology and leaflets are all turned over. Select Flipped to undo.</p>' : '') + xlinks(pdb, r) + '</div></div>' +
         (groups ? '<section class="panel"><h2>Member of</h2><div class="groups">' + groups + '</div></section>' : '') +
         '<section class="stack"><div class="head-row" style="margin:0"><h2>Simulation</h2><span class="mono muted">' + sim + '</span></div>' +
@@ -1862,7 +1927,7 @@
     return out.sort(function (x, y) { return String(byId[y][5] || '').localeCompare(String(byId[x][5] || '')); });
   }
 
-  function notFound(what) { show(null, '<div class="stack"><h1>Not found</h1><p>There is no MemProtMD record for <b>' + esc(what) + '</b>.</p><p><a class="btn" href="' + href('home') + '">Back to home</a></p></div>', 'Not found'); }
+  function notFound(what) { show(null, '<div class="stack nf"><figure class="mascot small"><img src="mr-membrane-protein.svg" alt="Mr Membrane Protein" width="1932" height="1740"></figure><h1>Not found</h1><p>There is no MemProtMD record for <b>' + esc(what) + '</b>.</p><p><a class="btn" href="' + href('home') + '">Back to home</a></p></div>', 'Not found'); }
 
   /* ---------- router ---------- */
   function route() {
