@@ -210,7 +210,7 @@
   function paperLine(p) { return '<li><a href="https://doi.org/' + p[4] + '" target="_blank" rel="noopener">' + esc(p[0]) + '</a><span>' + esc(p[1]) + ' · <i>' + esc(p[2]) + '</i> ' + p[3] + '</span></li>'; }
   function homeTools() {
     return '<section><div class="head-row"><h2>Run your own simulations</h2><a href="../research-tools.html">All the group\'s tools</a></div><div class="tools-wrap">' +
-      '<figure class="mascot"><img src="mr-membrane-protein.svg" alt="Mr Membrane Protein, the MemProtMD mascot, standing in a lipid bilayer" loading="lazy" width="1932" height="1740"><figcaption class="small"><button type="button" class="linkbtn" data-yt="UTSXEMiA-9s" data-yt-title="Mr Membrane Protein, Episode 1">▶ Meet Mr Membrane Protein</button></figcaption></figure><div class="tools">' +
+      '<figure class="mascot"><img src="mr-membrane-protein.svg" alt="Mr Membrane Protein, the MemProtMD mascot, standing in a lipid bilayer" loading="lazy" width="1932" height="1740"></figure><div class="tools">' +
       TOOLS.map(function (t) {
         return '<div class="panel tool"><h3>' + extA(t[2], esc(t[0])) + '</h3><p class="small muted">' + esc(t[1]) + '</p><p class="small links">' + extA(t[2], 'GitHub') +
           (t[3] ? ' · <a href="https://doi.org/' + t[3][4] + '" target="_blank" rel="noopener" title="' + esc(t[3][0] + ' (' + t[3][2] + ' ' + t[3][3] + ')') + '">Paper, ' + t[3][3] + '</a>' : '') + '</p></div>';
