@@ -1354,9 +1354,10 @@
     var ctl = document.createElement('div'); ctl.className = 'zoom-ctl';
     ctl.innerHTML = '<button type="button" data-z="out" aria-label="Zoom out">\u2212</button><button type="button" data-z="fit" aria-label="Fit to width">Fit</button><button type="button" data-z="in" aria-label="Zoom in">+</button>';
     box.parentNode.insertBefore(ctl, box);
-    box.classList.add('zoomable'); box.style.maxHeight = Math.max(260, Math.min(bh + 20, innerHeight * 0.8)) + 'px';
+    box.classList.add('zoomable');
     function fit() { return Math.min(1, (box.clientWidth - 18) / bw); }
-    if (st.z == null) st.z = 1;
+    if (st.z == null) st.z = fit();
+    box.style.maxHeight = Math.max(260, Math.min(bh * st.z + 24, innerHeight * 0.8)) + 'px';
     function set(z, cx, cy) {
       z = Math.max(Math.min(fit(), 0.3), Math.min(4, z));
       var r = box.getBoundingClientRect(); cx = cx == null ? box.clientWidth / 2 : cx - r.left; cy = cy == null ? box.clientHeight / 2 : cy - r.top;
