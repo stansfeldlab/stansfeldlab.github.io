@@ -1,16 +1,16 @@
 {
   "release": "2026-11-30",
   "updated": "2026-12-01",
-  "entries": 9527,
+  "entries": 9592,
   "groups": {
     "mpm": 10,
     "TCDB": 2021,
     "mpstruc": 3169,
     "Pfam": 1102,
-    "UniProt": 2195,
+    "UniProt": 2209,
     "organism": 349,
     "topology": 53,
-    "ligand": 424
+    "ligand": 427
   },
   "site": "https://stansfeldlab.github.io/memprotmd/",
   "files": "https://memprotmd.bioch.ox.ac.uk/data/memprotmd/",
@@ -23,6 +23,7 @@
     "record": "data/entries/{pdb}.json",
     "groups": "data/groups/{collection}.json",
     "page": "pdb/{pdb}/",
-    "simulation_files": "{files}simulations/{pdb}_default_dppc/"
-  }
+    "simulation_files": "{files}simulations/{folder}/"
+  },
+  "ids": "Entries are listed under the PDB extended ID (pdb_00001a0s). {folder} is the record's \"files\" field: the simulation's folder on file storage, which keeps the four-character code (1a0s_default_dppc) for entries listed in index.json \"shortFiles\"."
 }
