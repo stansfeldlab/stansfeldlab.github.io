@@ -60,6 +60,10 @@
   function rcsbPage(id) { var r = rcsbId(id); return r ? 'https://www.rcsb.org/structure/' + r : ''; }
   /* the entry a pipeline job is for, whichever ID form the job uses */
   function shortId(id) { return canonId(id); }
+  /* a ligand by its Chemical Component Dictionary code: the name too where it is short enough to read */
+  var LIG_MAX = 40;
+  function ligName(code, name) { name = String(name || ''); return name && name.length <= LIG_MAX ? name : String(code); }
+  function ligCcd(code) { return 'https://www.rcsb.org/ligand/' + encodeURIComponent(code); }
   function extA(url, text, cls) { return '<a' + (cls ? ' class="' + cls + '"' : '') + ' href="' + esc(url) + '" target="_blank" rel="noopener">' + text + '</a>'; }
   function each(sel, fn) { Array.prototype.forEach.call(app.querySelectorAll(sel), fn); }
   /* Downloads are saved under the entry's ID (pdb_00001a0s-ready.pdb). Browsers ignore a link's file name for files
@@ -83,7 +87,11 @@
       d.pdb.forEach(function (r) { byId[r[0]] = r; });
       (d.shortFiles || '').split(' ').forEach(function (c) { if (c) OXF['pdb_0000' + c] = c; });
       Object.keys(d.cols).forEach(function (db) {
-        d.cols[db].forEach(function (c) { colById[db + '|' + c[0]] = { db: db, acc: c[0], title: c[1], n: c[2], parent: c[3] || null, sub: c[4] || '', mem: c[5] }; });
+        d.cols[db].forEach(function (c) {
+          var o = colById[db + '|' + c[0]] = { db: db, acc: c[0], title: c[1], n: c[2], parent: c[3] || null, sub: c[4] || '', mem: c[5] };
+          /* ligands with long chemical names are shown by their CCD code; the full name stays for search and the ligand's page */
+          if (db === 'ligand' && c[0] !== 'ligand') { o.full = c[1]; o.title = ligName(c[0], c[1]); }
+        });
       });
       Object.keys(colById).forEach(function (id) { var p = colById[id].parent; if (p) (kids[p] = kids[p] || []).push(id); });
     });
@@ -116,7 +124,7 @@
   function recs() {
     if (searchRecs) return searchRecs;
     searchRecs = [];
-    Object.keys(colById).forEach(function (id) { var c = colById[id]; searchRecs.push({ db: c.db, acc: c.acc, title: c.title, size: c.n, text: (c.acc + ' ' + plain(c.title) + ' ' + c.sub).toLowerCase() }); });
+    Object.keys(colById).forEach(function (id) { var c = colById[id]; searchRecs.push({ db: c.db, acc: c.acc, title: c.title, size: c.n, text: (c.acc + ' ' + plain(c.title) + ' ' + (c.full ? plain(c.full) + ' ' : '') + c.sub).toLowerCase() }); });
     DB.pdb.forEach(function (r) { searchRecs.push({ db: 'PDB', acc: r[0], title: r[1], size: 1, date: r[5], text: (r[0] + ' ' + (altId(r[0]) || '') + ' ' + plain(r[1]) + ' ' + (r[2] || '') + ' ' + orgNames(r).join(' ')).toLowerCase() }); });
     return searchRecs;
   }
@@ -487,7 +495,8 @@
       var f = st.full || {}, hero = imgUrl('colhero', db + '/' + acc), list = sorted();
       var kshow = st.kidsAll ? children : children.slice(0, 10);
       var h = '<div class="stack-lg"><div class="pagehead">' + crumbs([['Home', href('home')]].concat(line.slice(0, -1).map(function (l) { return [ttl(colById[l].title), refHref(colById[l].db, colById[l].acc)]; })).concat([[ttl(c.title), null]])) +
-        '<h1>' + ttl(c.title) + '</h1><div class="idline"><span class="tag">' + esc((DBNAMES[db] || db) + ' · ' + acc) + '</span><span>' + num(c.n) + ' simulated structures</span>' + (c.sub ? '<span>' + esc(c.sub) + '</span>' : '') + '</div>' +
+        '<h1>' + (c.full && c.full !== c.title ? 'Ligand ' + esc(c.title) : ttl(c.title)) + '</h1><div class="idline"><span class="tag">' + esc((DBNAMES[db] || db) + ' · ' + acc) + '</span><span>' + num(c.n) + ' simulated structures</span>' + (c.sub ? '<span>' + esc(c.sub) + '</span>' : '')  + '</div>' +
+        (c.full && c.full !== c.title ? (c.full.length > 160 ? '<details class="lig-full"><summary class="small">Full chemical name</summary><p class="small muted">' + esc(c.full) + '</p></details>' : '<p class="small muted lig-full">' + esc(c.full) + '</p>') : '') +
         (f.description ? '<p style="max-width:46rem">' + esc(f.description) + (f.description_copyright ? ' <span class="small muted">Text by ' + esc(f.description_copyright.owner) + ', ' + extA(f.description_copyright.origin, 'original') + ', ' + extA(f.description_copyright.terms, 'terms') + '.</span>' : '') + '</p>' : '') +
         (f.keywords_string || f.auto_keywords ? '<p class="small muted">Keywords: ' + esc(f.keywords_string || f.auto_keywords) + '</p>' : '') +
         (f.href ? '<p class="small">' + extA(f.href, 'View this group at ' + esc((f.copyright && f.copyright.owner) || 'its source') + ' ↗') + '</p>' : '') + '</div>' +
@@ -964,7 +973,11 @@
         '<div class="stack"><div class="pagehead">' + crumbs([['Home', href('home')], ['Structures', refHref('mpm', 'membrane_proteins')], [PID(pdb), null]]) +
         '<h1>' + ttl(pdbTitle(r.title || e[1], pdb)) + '</h1><div class="idline"><span class="tag">PDB ' + PID(pdb) + '</span>' + (PID(pdb) !== extId(pdb) ? '<span class="mono small muted">' + esc(extId(pdb)) + '</span>' : '') + '' + ((r.subtitle || e[2]) ? '<span>' + esc(sentence(r.subtitle || e[2])) + '</span>' : '') + '</div></div>' +
         '<dl class="facts">' + [['Released', fmtDate(e[5])], ['Method', esc(sentence(e[3] || ''))], ['Resolution', e[4] ? Number(e[4]).toFixed(2).replace(/0$/, '') + ' Å' : ''], ['Organism', orgNames(e).map(function (n) { return '<a href="' + href('search/text') + '?o=' + encodeURIComponent(n) + '"><i>' + esc(n) + '</i></a>'; }).join(', ')],
-          ['Ligands', esc((r.ligands || []).map(function (l) { return sentence(l.description); }).join(', '))], ['Keywords', esc((r.keywords || []).join(', '))]].filter(function (p) { return p[1]; }).map(function (p) { return '<dt>' + p[0] + '</dt><dd>' + p[1] + '</dd>'; }).join('') + '</dl>' +
+          ['Ligands', (r.ligands || []).map(function (l) {
+            var code = l.ligand_id, name = sentence(l.description || ''), g = colById['ligand|' + code];
+            if (!code) return esc(name);
+            return '<a class="lig" href="' + (g ? refHref('ligand', code) : ligCcd(code)) + '"' + (g ? '' : ' target="_blank" rel="noopener"') + ' title="' + esc(name ? code + ': ' + name : code) + '"><b>' + esc(code) + '</b>' + (name && name.length <= LIG_MAX ? ' ' + esc(name) : '') + '</a>';
+          }).join(' · ')], ['Keywords', esc((r.keywords || []).join(', '))]].filter(function (p) { return p[1]; }).map(function (p) { return '<dt>' + p[0] + '</dt><dd>' + p[1] + '</dd>'; }).join('') + '</dl>' +
         (cit.title ? '<p class="cite">' + esc(ionFix(cit.title)) + ' <span class="muted">' + (r.primary_authors || []).slice(0, 4).map(function (n) { return '<a href="' + authorHref(String(n).trim()) + '">' + esc(String(n).trim().replace(/\.$/, '')) + '</a>'; }).join(', ') + ((r.primary_authors || []).length > 4 ? ' et al' : '') + '. ' + esc(/to be published/i.test(cit.journal || '') ? 'Not yet published' : [cit.journal, cit.year].filter(function (x) { return x && x !== '?'; }).join(' ')) + '.</span> ' + (cit.DOI && /^10\./.test(cit.DOI) ? extA('https://doi.org/' + cit.DOI, 'doi:' + esc(cit.DOI)) : '') + '</p>' : '') +
         '<div class="btns">' + extA(base + 'files/structures/at.pdb', 'Atomistic PDB ↓', 'btn') + extA('https://molstar.org/viewer/?structure-url=' + encodeURIComponent(base + 'files/structures/at.pdb') + '&structure-url-format=pdb', 'Open in Mol* ↗', 'btn ghost') + '<a class="btn ghost" href="' + href('compare/' + pdb) + '">Compare…</a><button type="button" class="btn ghost" id="flip" aria-pressed="' + fl + '" title="Show this entry the other way up, if you think it sits upside down in its membrane">' + FLIP_ICO + (fl ? 'Flipped' : 'Flip') + '</button></div>' + (fl ? '<p class="small muted">Shown the other way up from the simulation: pictures, the 3D view, the chain icons, the topology and leaflets are all turned over. Select Flipped to undo.</p>' : '') + xlinks(pdb, r) + '</div></div>' +
         (groups ? '<section class="panel"><h2>Member of</h2><div class="groups">' + groups + '</div></section>' : '') +
