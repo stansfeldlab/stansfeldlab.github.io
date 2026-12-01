@@ -66,6 +66,18 @@
   function ligCcd(code) { return 'https://www.rcsb.org/ligand/' + encodeURIComponent(code); }
   function extA(url, text, cls) { return '<a' + (cls ? ' class="' + cls + '"' : '') + ' href="' + esc(url) + '" target="_blank" rel="noopener">' + text + '</a>'; }
   function each(sel, fn) { Array.prototype.forEach.call(app.querySelectorAll(sel), fn); }
+  /* YouTube videos play in place, from youtube-nocookie.com, only once someone asks for them */
+  function ytFrame(id, title) {
+    return '<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0" title="' + esc(title || 'Video') + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>';
+  }
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest && ev.target.closest('[data-yt]');
+    if (!b) return;
+    ev.preventDefault();
+    var box = b.closest('figure, .video') || b, html = ytFrame(b.getAttribute('data-yt'), b.getAttribute('data-yt-title'));
+    if (box.tagName === 'FIGURE') { box.classList.add('playing'); box.innerHTML = html + '<figcaption class="small">' + esc(b.getAttribute('data-yt-title') || '') + '</figcaption>'; }
+    else box.outerHTML = html;
+  });
   /* Downloads are saved under the entry's ID (pdb_00001a0s-ready.pdb). Browsers ignore a link's file name for files
      from another site, so the file is fetched and saved from here; if that fails, the link opens as usual. */
   document.addEventListener('click', function (ev) {
@@ -187,7 +199,7 @@
     ['MemProtMD notebooks', 'Run the MemProtMD pipeline on your own structure in Google Colab.', 'https://github.com/pstansfeld/memprotmd', null],
     ['MemPrO', 'Orient a membrane protein in the bilayer, and build a coarse-grained system around it with Insane4MemPrO.', 'https://github.com/pstansfeld/MemPrO', ['MemPrO: a predictive tool for membrane protein orientation', 'Parrag M, Stansfeld PJ', 'J Chem Theory Comput', '2026', '10.1021/acs.jctc.5c01433']],
     ['MemPrOD', 'Predict how the bilayer deforms around a membrane protein.', 'https://github.com/pstansfeld/MemPrOD', null],
-    ['CG2AT', 'Convert coarse-grained systems back to atomistic detail.', 'https://github.com/pstansfeld/cg2at', ['CG2AT2: an enhanced fragment-based approach for serial multi-scale molecular dynamics simulations', 'Vickery ON, Stansfeld PJ', 'J Chem Theory Comput', '2021', '10.1021/acs.jctc.1c00295']],
+    ['CG2AT', 'Convert coarse-grained systems back to atomistic detail.', 'https://github.com/pstansfeld/cg2at-lite', ['CG2AT2: an enhanced fragment-based approach for serial multi-scale molecular dynamics simulations', 'Vickery ON, Stansfeld PJ', 'J Chem Theory Comput', '2021', '10.1021/acs.jctc.1c00295']],
     ['CCD2MD', 'Set up molecular dynamics simulations from co-folded complexes.', 'https://github.com/pstansfeld/CCD2MD', ['CCD2MD: a suite of packages for preparing co-folded outputs for molecular dynamics simulations', 'Blow KE, Parrag M, Stansfeld PJ', 'J Chem Inf Model', '2025', '10.1021/acs.jcim.5c02066']]
   ];
   var PAPERS = [
@@ -198,9 +210,9 @@
   function paperLine(p) { return '<li><a href="https://doi.org/' + p[4] + '" target="_blank" rel="noopener">' + esc(p[0]) + '</a><span>' + esc(p[1]) + ' · <i>' + esc(p[2]) + '</i> ' + p[3] + '</span></li>'; }
   function homeTools() {
     return '<section><div class="head-row"><h2>Run your own simulations</h2><a href="../research-tools.html">All the group\'s tools</a></div><div class="tools-wrap">' +
-      '<figure class="mascot"><img src="mr-membrane-protein.svg" alt="Mr Membrane Protein, the MemProtMD mascot, standing in a lipid bilayer" loading="lazy" width="1932" height="1740"><figcaption class="small">Meet ' + extA('https://www.youtube.com/watch?v=UTSXEMiA-9s', 'Mr Membrane Protein') + ' (video)</figcaption></figure><div class="tools">' +
+      '<figure class="mascot"><img src="mr-membrane-protein.svg" alt="Mr Membrane Protein, the MemProtMD mascot, standing in a lipid bilayer" loading="lazy" width="1932" height="1740"><figcaption class="small"><button type="button" class="linkbtn" data-yt="UTSXEMiA-9s" data-yt-title="Mr Membrane Protein, Episode 1">▶ Meet Mr Membrane Protein</button></figcaption></figure><div class="tools">' +
       TOOLS.map(function (t) {
-        return '<div class="panel tool"><h3>' + esc(t[0]) + '</h3><p class="small muted">' + esc(t[1]) + '</p><p class="small links">' + extA(t[2], 'GitHub') +
+        return '<div class="panel tool"><h3>' + extA(t[2], esc(t[0])) + '</h3><p class="small muted">' + esc(t[1]) + '</p><p class="small links">' + extA(t[2], 'GitHub') +
           (t[3] ? ' · <a href="https://doi.org/' + t[3][4] + '" target="_blank" rel="noopener" title="' + esc(t[3][0] + ' (' + t[3][2] + ' ' + t[3][3] + ')') + '">Paper, ' + t[3][3] + '</a>' : '') + '</p></div>';
       }).join('') + '</div></div></section>';
   }
