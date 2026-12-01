@@ -1053,7 +1053,7 @@
   /* ---------- chain analysis: topology and sequence views, drawn from each simulation's own files ---------- */
   var YAML_LIB = CFG.yaml || 'https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js', yamlLib = null, CHAIN_DATA = {};
   var AA1 = { ALA: 'A', ARG: 'R', ASN: 'N', ASP: 'D', CYS: 'C', GLN: 'Q', GLU: 'E', GLY: 'G', HIS: 'H', ILE: 'I', LEU: 'L', LYS: 'K', MET: 'M', PHE: 'F', PRO: 'P', SER: 'S', THR: 'T', TRP: 'W', TYR: 'Y', VAL: 'V', HSD: 'H', HSE: 'H', HSP: 'H', HIE: 'H', HID: 'H', CYX: 'C', MSE: 'M' };
-  var OVERLAYS = [['Secondary structure', null], ['Tails', 'group=Tail'], ['Heads', 'group=Head'], ['Solvent', 'group=Solvent'], ['Upper leaflet', 'leaflet=a'], ['Lower leaflet', 'leaflet=b']];
+  var OVERLAYS = [['Secondary structure', null], ['Lipids', 'lipids'], ['Tails', 'group=Tail'], ['Heads', 'group=Head'], ['Solvent', 'group=Solvent'], ['Upper leaflet', 'leaflet=a'], ['Lower leaflet', 'leaflet=b']];
   var BEADS = ['Choline', 'Phosphate', 'Glycerol', 'Tail_1', 'Tail_2', 'Tail_3', 'Tail_4'];
   function loadYaml() {
     if (window.jsyaml) return Promise.resolve(window.jsyaml);
@@ -1068,7 +1068,10 @@
   }
   function parseCsv(t) {
     var lines = t.split(/\r?\n/).filter(Boolean), head = lines[0].split(',');
-    return { head: head, rows: lines.slice(1).map(function (l) { var f = l.split(','), o = {}; head.forEach(function (h, i) { o[h] = f[i]; }); return o; }) };
+    /* "lipids": contact with any lipid, whatever its name (the largest lipid resname column) */
+    var lip = head.filter(function (h) { return /^resname=/.test(h) && !/^resname=(W|ION|NA|CL|WF)$/.test(h); });
+    return { head: head, rows: lines.slice(1).map(function (l) { var f = l.split(','), o = {}; head.forEach(function (h, i) { o[h] = f[i]; });
+      o.lipids = lip.length ? String(Math.max.apply(null, lip.map(function (h) { return parseFloat(o[h]) || 0; }))) : String(Math.max(parseFloat(o['group=Tail']) || 0, parseFloat(o['group=Head']) || 0)); return o; }) };
   }
   function chainData(base) {
     /* the topology is worked out from the per-residue table for every entry; the pipeline's own topology
@@ -1307,11 +1310,21 @@
     return v < 0.005 ? ['var(--surface)', 0] : ['color-mix(in oklab, var(--heat-pos) ' + Math.round(t * 100) + '%, var(--surface))', t > 0.62 ? 1 : 0];
   }
   function resDot(r, i, x, y, ov, sel, extra, rad) {
-    var R = rad || SN_R;
-    var f = resFill(r, ov), on = sel && i >= sel[0] && i <= sel[1], v = ov ? Math.round(100 * (parseFloat(r[ov]) || 0)) : null;
-    return '<g class="sn-r' + (on ? ' on' : '') + (extra || '') + '" data-res="' + i + '-' + i + '" tabindex="-1"><circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + R + '" style="fill:' + f[0] + '"/>' +
+    var R = rad || SN_R, f = resFill(r, ov), on = sel && i >= sel[0] && i <= sel[1], n = parseInt(r.resSeq, 10), ten = n % 10 === 0;
+    return '<g class="sn-r' + (on ? ' on' : '') + (ten ? ' ten' : '') + (extra || '') + '" data-res="' + i + '-' + i + '" tabindex="0" aria-label="' + esc(r.resName + ' ' + r.resSeq) + '"><circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + R + '" style="fill:' + f[0] + '"/>' +
       '<text x="' + x.toFixed(1) + '" y="' + (y + R * 0.41).toFixed(1) + '" text-anchor="middle"' + (R > SN_R ? ' style="font-size:' + (R * 1.2).toFixed(1) + 'px"' : '') + (f[1] ? ' class="on-dark"' : '') + '>' + (AA1[r.resName] || 'X') + '</text>' +
-      '<title>' + esc(r.resName + ' ' + r.resSeq) + (v != null ? ': ' + v + '% of the simulation in contact' : '') + '</title></g>';
+      (ten ? '<text class="sn-num" x="' + (x + R + 1.5).toFixed(1) + '" y="' + (y - R + 1).toFixed(1) + '">' + n + '</text>' : '') + '</g>';
+  }
+  /* the detail card for one residue: what it is, where it sits, and every contact share */
+  function resCard(r, tm) {
+    var i = r._i, t = null; tm.forEach(function (s, k) { if (i >= s.a && i <= s.b) t = (s.k === 'H' ? 'TM' : 'β') + (k + 1); });
+    var ss = isHelix(r.DSSP) ? 'Helix' : isStrand(r.DSSP) ? 'Strand' : 'Loop', z = snZ(r);
+    var h = '<b>' + esc(r.resName) + ' ' + esc(r.resSeq) + '</b> <span class="muted">' + ss + (t ? ' · ' + t : '') + (isFinite(z) ? ' · ' + (z > 0 ? '+' : '') + z.toFixed(1) + ' Å' : '') + '</span>';
+    h += OVERLAYS.slice(1).map(function (o) {
+      var v = Math.round(100 * Math.min(1, Math.max(0, parseFloat(r[o[1]]) || 0)));
+      return '<div class="rc-row"><span>' + o[0] + '</span><i><b style="width:' + v + '%"></b></i><span>' + v + '%</span></div>';
+    }).join('');
+    return h;
   }
   /* for strands: which residues face out of the barrel, into the lipids */
   function facingOut(rows, tm) {
@@ -1526,10 +1539,27 @@
       function wire() {
         Array.prototype.forEach.call(host.querySelectorAll('[data-ov]'), function (b) { b.addEventListener('click', function () { cv.ov = +b.getAttribute('data-ov'); var y = window.scrollY; paint(); window.scrollTo(0, y); }); });
         Array.prototype.forEach.call(host.querySelectorAll('[data-cvv]'), function (b) { b.addEventListener('click', function () { cv.view = b.getAttribute('data-cvv'); var y = window.scrollY; paint(); window.scrollTo(0, y); }); });
-        Array.prototype.forEach.call(host.querySelectorAll('.sn-r'), function (e) { e.addEventListener('click', function (ev) {
-          var i = +e.getAttribute('data-res').split('-')[0];
-          if (ev.shiftKey && cv.anchor != null) setSel(cv.anchor, i); else { cv.anchor = i; setSel(i, i); }
-        }); });
+        var pop = document.getElementById('res-pop');
+        if (!pop) { pop = document.createElement('div'); pop.id = 'res-pop'; pop.className = 'res-pop'; pop.setAttribute('role', 'status'); document.body.appendChild(pop); }
+        pop.hidden = true;
+        var spans = tmSpans(rows);
+        function show(e) {
+          var i = +e.getAttribute('data-res').split('-')[0], c = e.querySelector('circle').getBoundingClientRect();
+          rows[i]._i = i; pop.innerHTML = resCard(rows[i], spans); pop.hidden = false;
+          var w = pop.offsetWidth, hh = pop.offsetHeight, x = c.left + c.width / 2 - w / 2, y = c.top - hh - 8;
+          if (y < 8) y = c.bottom + 8;
+          pop.style.left = Math.max(8, Math.min(x, innerWidth - w - 8)) + 'px'; pop.style.top = y + 'px';
+        }
+        function hide() { var s = host.querySelector('.sn-r.on'); if (s && cv.sel && cv.sel[0] === cv.sel[1]) show(s); else pop.hidden = true; }
+        Array.prototype.forEach.call(host.querySelectorAll('.sn-r'), function (e) {
+          function go(ev) { var i = +e.getAttribute('data-res').split('-')[0]; if (ev.shiftKey && cv.anchor != null) setSel(cv.anchor, i); else { cv.anchor = i; setSel(i, i); } }
+          e.addEventListener('click', go);
+          e.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); go(ev); } });
+          e.addEventListener('mouseenter', function () { show(e); }); e.addEventListener('focus', function () { show(e); });
+          e.addEventListener('mouseleave', hide); e.addEventListener('blur', hide);
+        });
+        hide();
+        if (!window._resPopScroll) { window._resPopScroll = 1; window.addEventListener('scroll', function () { var p = document.getElementById('res-pop'); if (p) p.hidden = true; }, { passive: true }); window.addEventListener('hashchange', function () { var p = document.getElementById('res-pop'); if (p) p.hidden = true; }); }
         Array.prototype.forEach.call(host.querySelectorAll('[data-res]:not(.sn-r)'), function (e) {
           function go() { var r = e.getAttribute('data-res').split('-'); cv.anchor = +r[0]; setSel(+r[0], +r[1]); }
           e.addEventListener('click', go); e.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); go(); } });
@@ -2093,7 +2123,7 @@
       '<p class="small muted">If one structure sits upside down in its membrane, Flip turns it over everywhere: the picture, the 3D view, the plots and the topology, here and on its entry page. Your choice is remembered in this browser.</p></section>';
     show(null, '<div class="stack-lg">' + head() + structs + '<div id="cmp-body"><p class="muted">Loading both entries…</p></div>' + picker() + '</div>', 'Compare ' + PID(a) + ' and ' + PID(b));
     wirePicker();
-    var st = { metric: 0, ch: [null, null], ov: 1, flip: [isFlip(a), isFlip(b)], link: true, d3: [false, false] };
+    var st = { metric: 0, ch: [null, null], ov: 2, flip: [isFlip(a), isFlip(b)], link: true, d3: [false, false] };
     Promise.all(P.map(function (p) { return getJSON('data/entries/' + p + '.json').catch(function () { return null; }); }).concat(P.map(function (p) { return chainData(baseOf(p)); }))).then(function (res) {
       var rec = res.slice(0, 2), dat = res.slice(2), host = document.getElementById('cmp-body');
       if (!host || route.current !== 'compare/' + a + '/' + b) return;
