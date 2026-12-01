@@ -589,3 +589,14 @@ details.lig-full summary { cursor: pointer; color: var(--muted); }
 .topo-box.zoomable.panning { cursor: grabbing; user-select: none; }
 .topo-box.zoomable svg { margin: 0 auto; }
 .snake .sn-tm.half, .snake .wh-tm.half { fill: var(--muted); font-style: italic; }
+.aln-scroll { overflow: auto; max-height: 34rem; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); position: relative; }
+.aln-head { display: flex; position: sticky; top: 0; z-index: 2; background: var(--surface); border-bottom: 1px solid var(--line); width: max-content; }
+.aln-body { display: flex; width: max-content; }
+.aln-corner, .aln-labs { position: sticky; left: 0; z-index: 1; background: var(--surface); width: 7.5rem; flex: none; border-right: 1px solid var(--line); }
+.aln-corner { display: flex; align-items: flex-end; padding: 0 0.5rem 2px; box-sizing: border-box; }
+.aln-labs a { display: block; padding: 0 0.5rem; font-size: 10.5px; line-height: 14px; white-space: nowrap; overflow: hidden; color: var(--ink); text-decoration: none; }
+.aln-labs a:hover { background: var(--tint); }
+.aln-panel canvas { display: block; }
+.aln-sskey span { display: inline-flex; align-items: center; gap: 0.3rem; margin-right: 0.8rem; }
+.aln-sskey i { display: inline-block; width: 0.9rem; height: 0.7rem; border-radius: 2px; }
+.aln-sskey i.h { background: var(--ss-helix); } .aln-sskey i.e { background: var(--ss-strand); } .aln-sskey i.c { background: var(--line); }
