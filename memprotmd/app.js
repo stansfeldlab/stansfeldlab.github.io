@@ -1313,15 +1313,22 @@
       while (b > a && !(Math.abs(Z(b)) <= ah + 8)) b--;
       var half = false;
       if (s.k === 'H') {
+        var core = Math.min(Math.abs(lo), Math.abs(hi)) <= 6 || lo * hi < 0, sunk = Math.max(Math.abs(Z(a)), Math.abs(Z(b))) <= ah + 8;
         if (lo <= -6 && hi >= 6 && hi - lo >= 18) half = false;
-        else if ((Math.min(Math.abs(lo), Math.abs(hi)) <= 6 || lo * hi < 0) && Math.max(Math.abs(lo), Math.abs(hi)) >= 8 && hi - lo >= 8 && Math.max(Math.abs(Z(a)), Math.abs(Z(b))) <= ah + 8) half = true;
+        else if (core && hi - lo >= 15) half = false;          /* a short TM helix: into the core from one side, over 15 Å or more */
+        else if (core && Math.max(Math.abs(lo), Math.abs(hi)) >= 8 && hi - lo >= 8 && sunk) half = true;
         else return;
       } else if (lo > 4 || hi < -4 || hi - lo < 12) return;
       tm.push({ k: s.k, a: a, b: b, half: half, za: Z(a), zb: Z(b) });
     });
     /* half helices only in helical proteins (in a β-barrel, a helix in the membrane is part of a plug) */
     if (!tm.some(function (t) { return t.k === 'H' && !t.half; })) tm = tm.filter(function (t) { return !t.half; });
-    tm.forEach(function (t) { t.lbl = t.half ? 'HH' + (++nH) : (t.k === 'H' ? 'TM' : '\u03b2') + (++nT); });
+    tm.forEach(function (t) {
+      t.lbl = t.half ? 'HH' + (++nH) : (t.k === 'H' ? 'TM' : '\u03b2') + (++nT);
+      /* the side the chain comes in from and leaves to: across for a TM element, back out the same way for a half helix */
+      if (t.half) { t.entry = t.exit = Math.abs(t.za) >= Math.abs(t.zb) ? (t.za > 0 ? 1 : -1) : (t.zb > 0 ? 1 : -1); }
+      else { t.entry = t.za >= t.zb ? 1 : -1; t.exit = -t.entry; }
+    });
     return tm;
   }
   function resFill(r, ov) {
@@ -1424,18 +1431,30 @@
         P[i] = [px, Yz(mz + b * (j - mk))];
       });
       labels.push([cx, t]);
-      x += w + (n < tm.length - 1 ? 46 : 0);
+      /* room for a loop that climbs out of the core beside a half helix */
+      var nx = tm[n + 1], leg = (t.half && Math.abs(t.zb) < Math.abs(t.za)) || (nx && nx.half && Math.abs(nx.za) < Math.abs(nx.zb));
+      x += w + (n < tm.length - 1 ? 46 + (leg ? 2 * SN_RS + 14 : 0) : 0);
       t.cx = cx;
     });
     var W = x + 40;
     /* loops between them, as arcs on the side the chain leaves the membrane */
     var gaps = [], gapAt = null;
-    function place(list, A, B, up) {
+    function place(list, A, B, up, ea, eb) {
       var n = list.length; if (!n) return;
-      var ax = A[0], bx = B[0], base = up ? Math.min(A[1], B[1]) : Math.max(A[1], B[1]), a = Math.max(12, Math.abs(bx - ax) / 2), L = (n + 1) * (2 * SN_RS + 2);
-      var bb = Math.sqrt(Math.max(0, 2 * Math.pow(L / Math.PI, 2) - a * a)); bb = Math.max(16, Math.min(bb, 240));
-      var mx = (ax + bx) / 2, sx = ax < bx ? 1 : -1, K = 400, pts = [], cum = [0];
-      for (var q = 0; q <= K; q++) { var t = Math.PI * (1 - q / K); pts.push([mx + sx * a * Math.cos(t), base + (up ? -1 : 1) * bb * Math.sin(t)]); if (q) cum.push(cum[q - 1] + Math.hypot(pts[q][0] - pts[q - 1][0], pts[q][1] - pts[q - 1][1])); }
+      /* out from the last residue to the surface on the loop's side, over in an arc, and in to the next element */
+      var base = up ? Math.min(A[1], B[1]) : Math.max(A[1], B[1]), l1 = Math.abs(A[1] - base), l2 = Math.abs(B[1] - base);
+      /* a long way out runs alongside the element, clear of its residues */
+      var ax = l1 > 3 * SN_RS && ea != null ? ea : A[0], bx = l2 > 3 * SN_RS && eb != null ? eb : B[0];
+      var a = Math.max(12, Math.abs(bx - ax) / 2), L = (n + 1) * (2 * SN_RS + 2);
+      l1 += Math.abs(ax - A[0]); l2 += Math.abs(bx - B[0]);
+      var La = Math.max(L - l1 - l2, Math.PI * a);
+      var bb = Math.sqrt(Math.max(0, 2 * Math.pow(La / Math.PI, 2) - a * a)); bb = Math.max(16, Math.min(bb, 240));
+      var mx = (ax + bx) / 2, sx = ax < bx ? 1 : -1, K = 400, pts = [], cum = [0], q;
+      pts.push(A.slice()); for (q = 0; q <= 40; q++) pts.push([ax, A[1] + (base - A[1]) * q / 40]);
+      for (q = 1; q <= K; q++) { var t = Math.PI * (1 - q / K); pts.push([mx + sx * a * Math.cos(t), base + (up ? -1 : 1) * bb * Math.sin(t)]); }
+      for (q = 1; q <= 40; q++) pts.push([bx, base + (B[1] - base) * q / 40]); pts.push(B.slice());
+      for (q = 1; q < pts.length; q++) cum.push(cum[q - 1] + Math.hypot(pts[q][0] - pts[q - 1][0], pts[q][1] - pts[q - 1][1]));
+      K = pts.length - 1;
       var tot = cum[K], q2 = 0;
       list.forEach(function (i, j) {
         var want = tot * (j + 1) / (n + 1); while (q2 < K && cum[q2] < want) q2++;
@@ -1449,7 +1468,9 @@
     }
     for (var n = 0; n < tm.length - 1; n++) {
       var A = P[tm[n].b], B = P[tm[n + 1].a], l = shorten(tm[n].b + 1, tm[n + 1].a - 1);
-      var zA = tm[n].zb, zB = tm[n + 1].za; gapAt = null; place(l, A, B, (Math.abs(zA) >= Math.abs(zB) ? zA : zB) > 0);
+      var ex = tm[n].exit, en = tm[n + 1].entry, zA = tm[n].zb, zB = tm[n + 1].za;
+      var wa = tm[n].k === 'H' ? NW : 36, wb = tm[n + 1].k === 'H' ? NW : 36;
+      gapAt = null; place(l, A, B, ex === en ? ex > 0 : (Math.abs(zA) >= Math.abs(zB) ? zA : zB) > 0, tm[n].cx + wa / 2 + SN_RS + 14, tm[n + 1].cx - wb / 2 - SN_RS - 14);
       if (gaps.length && gaps[gaps.length - 1][0] === l) gaps[gaps.length - 1].push(gapAt);
     }
     /* the two ends, as tails leading away from the membrane */
@@ -1460,7 +1481,7 @@
       l.forEach(function (i, j) { P[i] = [A[0] + sign * ((j % 2 ? 11 : 0) + 6), A[1] + (up ? -1 : 1) * (j + 1) * (2 * SN_RS + 1)]; });
       return gone ? [l[l.length - 1], gone, up] : null;
     }
-    var nt = tm[0].a > 0 ? tail(tm[0].a - 1, 0, tm[0].a, -1, (Math.abs(tm[0].za) >= 6 ? tm[0].za : tm[0].zb) > 0) : null, ctl = tm[tm.length - 1].b < rows.length - 1 ? tail(tm[tm.length - 1].b + 1, rows.length - 1, tm[tm.length - 1].b, 1, (Math.abs(tm[tm.length - 1].zb) >= 6 ? tm[tm.length - 1].zb : tm[tm.length - 1].za) > 0) : null;
+    var nt = tm[0].a > 0 ? tail(tm[0].a - 1, 0, tm[0].a, -1, tm[0].entry > 0) : null, ctl = tm[tm.length - 1].b < rows.length - 1 ? tail(tm[tm.length - 1].b + 1, rows.length - 1, tm[tm.length - 1].b, 1, tm[tm.length - 1].exit > 0) : null;
     /* bounds */
     var x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
     P.forEach(function (p) { if (p) { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); } });
