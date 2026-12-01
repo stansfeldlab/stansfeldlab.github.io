@@ -236,7 +236,10 @@
       var el = document.getElementById('home-news'); if (!el) return;
       var rel = String(DB.built || '').slice(0, 10);
       el.innerHTML = '<h2>What\'s new</h2><ul class="news">' + items.slice(0, 4).map(function (n) {
-        return '<li><span class="mono small muted">' + esc(fmtDate(n.date)) + '</span><span>' + esc(n.text) + (n.link ? ' <a href="' + href(n.link) + '">More</a>' : '') + '</span></li>';
+        /* optional: link (a page of this site), url (elsewhere, with urlText) and img (shown under the text, linked) */
+        var go = n.url || (n.link ? href(n.link) : null), ext = n.url ? ' target="_blank" rel="noopener"' : '';
+        return '<li><span class="mono small muted">' + esc(fmtDate(n.date)) + '</span><span>' + esc(n.text) + (n.link ? ' <a href="' + href(n.link) + '">More</a>' : '') + (n.url ? ' <a href="' + esc(n.url) + '"' + ext + '>' + esc(n.urlText || 'Open') + ' \u2197</a>' : '') +
+          (n.img ? '<a class="news-img" href="' + esc(go || n.img) + '"' + ext + '><img src="' + esc(n.img) + '" alt="' + esc(n.imgAlt || '') + '" loading="lazy"></a>' : '') + '</span></li>';
       }).join('') + '</ul>' + (rel ? '<p class="small muted">Current data release: <span class="mono">' + esc(rel) + '</span>. ' + '<a href="' + href('api') + '">Releases</a></p>' : '');
     }).catch(function () { var el = document.getElementById('home-news'); if (el) el.remove(); });
     getJSON('data/stats.json').then(function (d) {
