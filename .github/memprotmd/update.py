@@ -7,6 +7,12 @@ memprotmd/:
   thumbs/pdb/<pdb>.jpg and thumbs/<db>/<acc>.jpg   (only new or changed ones are downloaded)
   pdb/<pdb>/index.html, sitemap.xml, data/entries.tsv, data/release.json   (via pages_build)
 
+Entries are published under the PDB's extended ID (pdb_00001a0s), whatever the Oxford database calls them:
+the script works with Oxford's own accessions throughout (so that RCSB, TCDB, mpstruc and MDDB, which list
+four-character codes, still match) and converts only where it reads and writes the site's files. Files on
+Oxford's storage keep Oxford's names; index.json "shortFiles" lists the entries whose folder there still uses
+the four-character code. The first run after the switch renames the site's existing files (migrate_ids).
+
 Entries whose simulation has not changed keep their chain profile; only new or updated
 simulations have their profile CSV and thumbnail fetched again. Nothing is written unless an
 entry, a group or the pipeline status has actually changed, so most runs publish nothing.
@@ -588,6 +594,66 @@ def pdb_alias(x):
     return 'pdb_' + x.rjust(8, '0') if re.match(r'[1-9][0-9a-z]{3,6}$', x) else x
 
 
+def site_id(acc):
+    """The ID an entry is published under: the PDB's extended form, so 1a0s and pdb_00001a0s are both pdb_00001a0s."""
+    a = str(acc).lower()
+    return a if a.startswith('pdb_') else pdb_alias(a)
+
+
+def migrate_ids(site):
+    """One-off, and harmless to repeat: move the site's files from four-character codes to extended IDs. Renames
+    data/entries/<code>.json and thumbs/pdb/<code>.jpg, and rewrites the IDs inside index.json, authors.json and
+    status.json. pages_build replaces the old pdb/<code>/ pages with redirects. Returns the number of files moved."""
+    short = re.compile(r'^[1-9][0-9a-z]{3}$')
+    moved = 0
+    for sub, ext in (('data/entries', '.json'), ('thumbs/pdb', '.jpg')):
+        d = os.path.join(site, sub)
+        if not os.path.isdir(d):
+            continue
+        for fn in os.listdir(d):
+            stem = fn[:-len(ext)] if fn.endswith(ext) else None
+            if not stem or not short.match(stem):
+                continue
+            src, dst = os.path.join(d, fn), os.path.join(d, site_id(stem) + ext)
+            if os.path.exists(dst):
+                os.remove(src)
+            else:
+                os.replace(src, dst)
+            moved += 1
+    ip = os.path.join(site, 'data', 'index.json')
+    idx = load(ip, None)
+    if idx and any(short.match(str(r[0])) for r in idx.get('pdb') or []):
+        # until the next full update, the entries listed by a four-character code are the ones Oxford stores under it
+        idx['shortFiles'] = ' '.join(sorted(str(r[0]) for r in idx['pdb'] if short.match(str(r[0]))))
+        for r in idx['pdb']:
+            r[0] = site_id(r[0])
+        idx['pdb'].sort(key=lambda r: r[0])
+        for rows in (idx.get('cols') or {}).values():
+            for c in rows:
+                if len(c) > 5 and isinstance(c[5], str):
+                    c[5] = ' '.join(sorted(site_id(m) for m in c[5].split()))
+        for k in ('snap', 'mddb'):
+            if isinstance(idx.get(k), dict):
+                idx[k] = {site_id(p): v for p, v in idx[k].items()}
+        idx['noThumb'] = sorted(site_id(p) for p in idx.get('noThumb') or [])
+        dump(ip, idx)
+    ap = os.path.join(site, 'data', 'authors.json')
+    au = load(ap, None)
+    if au and any(short.match(p) for p in au.get('e') or {}):
+        au['e'] = {site_id(p): v for p, v in au['e'].items()}
+        dump(ap, au)
+    sp = os.path.join(site, 'data', 'status.json')
+    st = load(sp, None)
+    if st and any(short.match(str(j.get('id'))) for k in ('jobs', 'stalled') for j in st.get(k) or []):
+        for k in ('jobs', 'stalled'):
+            for j in st.get(k) or []:
+                j['id'] = site_id(j['id'])
+        dump(sp, st)
+    if moved:
+        print('Moved %d files to extended PDB IDs' % moved)
+    return moved
+
+
 def mddb_lookup(ref_by):
     """How many MDDB simulations list each entry's PDB code, as {pdb: count} for MemProtMD entries, read from
     MDDB's Oxford node. A simulation is matched by its PDBIDS field or, without one, by a name
@@ -809,6 +875,8 @@ def dump(path, obj, pretty=False):
 
 def main(site, dry):
     t0 = time.time()
+    if not dry:
+        migrate_ids(site)
     old = load(os.path.join(site, 'data', 'index.json'), {'pdb': [], 'cols': {}})
     state_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'state.json')
     state = load(state_path, {})
@@ -830,18 +898,24 @@ def main(site, dry):
     if n_old and len(ref_by) < MIN_FRACTION * n_old:
         raise SystemExit('Stopping: the database lists %d entries but the site already has %d. Nothing was changed.' % (len(ref_by), n_old))
 
-    old_ids = {r[0] for r in old.get('pdb') or []}
+    # Oxford's accession for an ID read from the site (pdb_00001a0s, or 1a0s in files from before the switch)
+    def ox_of(x):
+        x = str(x).lower()
+        return x if x in ref_by else pdb_alias(x) if pdb_alias(x) in ref_by else x
+    sid = {p: site_id(p) for p in ref_by}
+    old_ids = {ox_of(r[0]) for r in old.get('pdb') or []}
     new_ids, changed_ids, removed = sorted(set(ref_by) - old_ids), [], sorted(old_ids - set(ref_by))
     entries_dir = os.path.join(site, 'data', 'entries')
     written, pending = 0, {}
     for pid in sorted(ref_by):
         ref, sim = ref_by[pid], sim_by[pid]
         stamp = sim.get('last_update_time') or sim.get('sim_complete_time')
-        path = os.path.join(entries_dir, pid + '.json')
+        path = os.path.join(entries_dir, sid[pid] + '.json')
         prev = load(path, None)
         # fetch the profile and thumbnail again only for new entries and simulations that changed since the last run
         fresh = pid in new_ids or prev is None or (pid in state and state[pid] != stamp)
-        rec = {'ref': r3({k: ref[k] for k in REF_FIELDS if k in ref}), 'sim': r3({k: sim[k] for k in SIM_FIELDS if k in sim})}
+        rec = {'ref': r3({k: ref[k] for k in REF_FIELDS if k in ref}), 'sim': r3({k: sim[k] for k in SIM_FIELDS if k in sim}),
+               'files': pid + '_default_dppc'}   # the simulation's folder on file storage, under Oxford's name
         if fresh:
             if pid not in new_ids:
                 changed_ids.append(pid)
@@ -851,7 +925,7 @@ def main(site, dry):
                 img = get(DATA + 'databases/PDB/thumbs/%s_250.jpg' % pid)
                 if img:
                     os.makedirs(os.path.join(site, 'thumbs', 'pdb'), exist_ok=True)
-                    with open(os.path.join(site, 'thumbs', 'pdb', pid + '.jpg'), 'wb') as f:
+                    with open(os.path.join(site, 'thumbs', 'pdb', sid[pid] + '.jpg'), 'wb') as f:
                         f.write(img)
         else:
             p = (prev or {}).get('prof')
@@ -887,7 +961,7 @@ def main(site, dry):
         cols[db] = rows
 
     # thumbnails: new entries and groups without one yet
-    no_t = sorted(pid for pid in ref_by if not os.path.exists(os.path.join(site, 'thumbs', 'pdb', pid + '.jpg')))
+    no_t = sorted(sid[pid] for pid in ref_by if not os.path.exists(os.path.join(site, 'thumbs', 'pdb', sid[pid] + '.jpg')))
     no_g = []
     for db, rows in cols.items():
         if db not in DBS:
@@ -973,16 +1047,18 @@ def main(site, dry):
     at = {n: i for i, n in enumerate(names)}
 
     # MDDB: simulations elsewhere of the same structures; looked up on the first run of the day (or a run by hand)
-    mddb = {p: n for p, n in (old.get('mddb') or {}).items() if p in ref_by}
+    mddb = {ox_of(p): n for p, n in (old.get('mddb') or {}).items() if ox_of(p) in ref_by}
     if daily:
         found = mddb_lookup(ref_by)
         if found is not None:
             mddb = found
+    mddb = {site_id(p): n for p, n in mddb.items()}
 
     # authors and who they published with, for the author network page
     authors_path = os.path.join(site, 'data', 'authors.json')
     old_authors = load(authors_path, None)
     authors = author_index(ref_by)
+    authors['e'] = {sid[p]: v for p, v in authors['e'].items()}
 
     # residue contact tables and depth histograms for the Statistics page
     stats_path = os.path.join(site, 'data', 'stats.json')
@@ -1011,12 +1087,15 @@ def main(site, dry):
                  None if kind == 'unclassified' else n if kind == 'alpha' else 0,   # None: helices and strands not counted
                  None if kind == 'unclassified' else (n or 1) if kind == 'beta' else 0,
                  len(membrane_chains(r)) or len(ch)]
-        return [pid, r.get('title') or 0, sub, r.get('experimental_method') or 0, r.get('resolution') or 0, r.get('first_published') or 0,
+        return [sid[pid], r.get('title') or 0, sub, r.get('experimental_method') or 0, r.get('resolution') or 0, r.get('first_published') or 0,
                 [at[o[0]] for o in orgs.get(pid) or []], stats]
-    index = {'pdb': [row(p, r3(ref_by[p])) for p in sorted(ref_by)], 'cols': cols, 'thick': thick, 'snap': old.get('snap') or {},
+    # groups list their members by the IDs the site publishes
+    site_cols = {db: [c[:5] + [' '.join(sorted(sid.get(m) or site_id(m) for m in c[5].split()))] + c[6:] for c in rows] for db, rows in cols.items()}
+    index = {'pdb': [row(p, r3(ref_by[p])) for p in sorted(ref_by, key=sid.get)], 'cols': site_cols, 'thick': thick, 'snap': old.get('snap') or {},
              'noThumb': no_t, 'noGroupThumb': sorted(no_g), 'built': release, 'updated': old.get('updated') or release,
              'orgs': [[n, dom[n], tax[n]] for n in names],   # [scientific name, domain, NCBI taxonomy id]; pdb rows list indexes into this
-             'mddb': mddb}   # {pdb: number of MDDB simulations}, entries in MDDB only
+             'mddb': mddb,   # {pdb: number of MDDB simulations}, entries in MDDB only
+             'shortFiles': ' '.join(sorted(p for p in ref_by if not p.startswith('pdb_')))}   # entries whose folder on file storage uses the four-character code
 
     # pipeline status, from the pipeline's own status file
     status = load(os.path.join(site, 'data', 'status.json'), {'written': release, 'jobs': []})
@@ -1033,10 +1112,10 @@ def main(site, dry):
             counts[st + (' (stalled)' if errs else '')] += 1
             if st not in ('identified', 'simulating', 'converting', 'analysing'):
                 continue
-            item = {'id': str(pid), 'status': st, 'time': when}
+            item = {'id': site_id(pid), 'status': st, 'time': when}
             if not errs:
                 jobs.append(item)
-            elif str(pid) not in ref_by:   # published entries can carry stale flags; only unpublished ones are held up
+            elif ox_of(pid) not in ref_by:   # published entries can carry stale flags; only unpublished ones are held up
                 item['error'] = '; '.join(str(e.get('error', e)) if isinstance(e, dict) else str(e) for e in errs)
                 stalled.append(item)
         wr = y.get('mpm_job_written')
@@ -1066,7 +1145,7 @@ def main(site, dry):
     summary = ['MemProtMD update, database version %s' % version,
                ('Changed: %s. Publishing; release %s, updated %s' % (', '.join(reasons), release, index['updated'])) if reasons else 'Nothing has changed since %s (release %s), so nothing is published' % (index['updated'], release),
                '%d entries (%+d): %d new, %d updated, %d removed; %d entry records changed' % (len(ref_by), len(ref_by) - n_old, len(new_ids), len(changed_ids), len(removed), written),
-               'New: ' + (', '.join(new_ids[:40]) + (' …' if len(new_ids) > 40 else '') if new_ids else 'none'),
+               'New: ' + (', '.join(sid[p] for p in new_ids[:40]) + (' …' if len(new_ids) > 40 else '') if new_ids else 'none'),
                'Pipeline status (%s): %d in progress, %d stalled; %s' % (status.get('written'), len(status.get('jobs') or []), len(status.get('stalled') or []), dict(counts.most_common()))]
     if dry:
         idx_diff = json.dumps(index, sort_keys=True) != json.dumps(old, sort_keys=True)
@@ -1076,8 +1155,8 @@ def main(site, dry):
         for path, rec in pending.items():
             dump(path, rec)
         for pid in removed:
-            if os.path.exists(os.path.join(entries_dir, pid + '.json')):
-                os.remove(os.path.join(entries_dir, pid + '.json'))
+            if os.path.exists(os.path.join(entries_dir, site_id(pid) + '.json')):
+                os.remove(os.path.join(entries_dir, site_id(pid) + '.json'))
         dump(os.path.join(site, 'data', 'index.json'), index)
         for db, d in details.items():
             dump(os.path.join(site, 'data', 'groups', db + '.json'), d)

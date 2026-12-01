@@ -84,9 +84,12 @@ def fetch(url, tries=3):
     return None
 
 
+FOLDER = {}   # entry ID -> its folder on file storage, where that still uses the four-character code
+
+
 def read_entry(pid):
     """One simulation's residues: (per-amino-acid sums, rows for the parquet file), or None if it has no file."""
-    raw = fetch(U.DATA + 'simulations/%s_default_dppc/files/contacts/by_resid_postprocess.csv' % pid)
+    raw = fetch(U.DATA + 'simulations/%s_default_dppc/files/contacts/by_resid_postprocess.csv' % FOLDER.get(pid, pid))
     if not raw:
         return None
     rd = csv.DictReader(io.StringIO(raw.decode('utf-8', 'replace')))
@@ -147,6 +150,7 @@ def summary(sums, hist):
 def main(site, out, force=False, limit=None, minutes=None):
     idx = json.load(open(os.path.join(site, 'data', 'index.json')))
     pids = sorted(r[0] for r in idx['pdb'])[:limit] if limit else sorted(r[0] for r in idx['pdb'])
+    FOLDER.update({U.site_id(c): c for c in (idx.get('shortFiles') or '').split()})
     here = os.path.dirname(os.path.abspath(__file__))
     state_path = os.path.join(here, 'residues_state.json')
     state = U.load(state_path, {})

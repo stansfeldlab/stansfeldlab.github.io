@@ -1,6 +1,7 @@
 """Build the published, machine-readable layer of the site from data/index.json and data/entries/:
 
-  pdb/<id>/index.html   one indexable page per entry
+  pdb/<id>/index.html   one indexable page per entry, at its extended PDB ID (pdb_00001a0s)
+  pdb/<code>/index.html a redirect from the old four-character address (pdb/1a0s/) to the entry's page
   sitemap.xml           home page plus every entry page
   data/entries.tsv      one row per entry, for spreadsheets and scripts
   data/release.json     the release label (date of data/index.json) and counts
@@ -23,7 +24,7 @@ SITE = 'https://stansfeldlab.github.io/memprotmd/'
 STORE = 'https://memprotmd.bioch.ox.ac.uk/data/memprotmd/simulations/'
 NAR = 'https://doi.org/10.1093/nar/gky1047'
 BIOSCHEMAS_DATASET = 'https://bioschemas.org/profiles/Dataset/1.0-RELEASE'
-TSV_COLS = ['pdb_id', 'title', 'method', 'resolution_A', 'released', 'uniprot', 'organism', 'ncbi_taxid', 'domain', 'n_chains', 'n_lipids', 'n_protein_residues',
+TSV_COLS = ['pdb_id', 'pdb_code', 'title', 'method', 'resolution_A', 'released', 'uniprot', 'organism', 'ncbi_taxid', 'domain', 'n_chains', 'n_lipids', 'n_protein_residues',
             'bulk_thickness_A', 'annular_thickness_A', 'thickness_change_A', 'memprotmd_groups', 'mpstruc', 'tcdb', 'pfam',
             'entry_url', 'record_url', 'files_url']
 STATIC = ['']  # fragment routes are not indexable, so only the home page and entry pages are listed
@@ -64,6 +65,19 @@ def memberships(idx):
     return out
 
 
+def code(pid):
+    """The four-character PDB code of an extended ID (pdb_00001a0s is 1A0S); longer codes keep the extended form."""
+    m = re.match(r'pdb_0000([0-9a-z]{4})$', pid)
+    return m.group(1).upper() if m else pid if pid.startswith('pdb_') else pid.upper()
+
+
+def redirect(target, label, rel):
+    return ('<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>%s · MemProtMD</title>'
+            '<link rel="canonical" href="%s"><meta name="robots" content="noindex">'
+            '<meta http-equiv="refresh" content="0; url=%s"></head>'
+            '<body><p>This MemProtMD entry has moved to <a href="%s">%s</a>.</p></body></html>\n') % (esc(label), esc(target), esc(rel), esc(rel), esc(target))
+
+
 def tsv_cell(v):
     return re.sub(r'[\t\r\n]+', ' ', str(v if v is not None else ''))
 
@@ -84,10 +98,13 @@ def main(site):
     out_dir = os.path.join(site, 'pdb')
     os.makedirs(out_dir, exist_ok=True)
     urls = []
+    # entries whose folder on file storage still uses the four-character code
+    short_files = set((idx.get('shortFiles') or '').split())
     for row in idx['pdb']:
         pid, title, sub, meth, res, date = (row + [None] * 6)[:6]
         org = [idx['orgs'][i] for i in (row[6] if len(row) > 6 and isinstance(row[6], list) else []) if i < len(idx.get('orgs') or [])]
-        P = pid.upper()
+        P = code(pid)
+        folder = (pid[-4:] if pid.startswith('pdb_0000') and pid[-4:] in short_files else pid) + '_default_dppc/'
         try:
             e = json.load(open(os.path.join(site, 'data', 'entries', pid + '.json')))
         except (OSError, ValueError):
@@ -112,8 +129,8 @@ def main(site):
             '@context': 'https://schema.org', '@type': 'Dataset',
             'http://purl.org/dc/terms/conformsTo': {'@id': BIOSCHEMAS_DATASET, '@type': 'CreativeWork'},
             'name': 'MemProtMD simulation of %s (PDB %s)' % (t, P),
-            'description': desc, 'url': url, 'identifier': url, 'alternateName': 'MemProtMD ' + P,
-            'isBasedOn': 'https://doi.org/10.2210/pdb%s/pdb' % pid,
+            'description': desc, 'url': url, 'identifier': url, 'alternateName': ['MemProtMD ' + P, 'MemProtMD ' + pid],
+            'isBasedOn': 'https://doi.org/10.2210/pdb%s/pdb' % (P.lower() if len(P) == 4 else pid),
             'keywords': ['membrane protein', 'molecular dynamics', 'lipid bilayer', 'DPPC', 'lipid interactions'] + [k for k in (ref.get('keywords') or [])][:6],
             'license': 'https://creativecommons.org/licenses/by/4.0/', 'isAccessibleForFree': True,
             'creator': [{'@type': 'Person', 'name': n} for n in ('Thomas D. Newport', 'Mark S. P. Sansom', 'Phillip J. Stansfeld')],
@@ -121,7 +138,7 @@ def main(site):
             'citation': [NAR] + (['https://doi.org/' + cit['DOI']] if cit.get('DOI') else []),
             'measurementTechnique': 'Molecular dynamics simulation',
             'distribution': [{'@type': 'DataDownload', 'encodingFormat': 'chemical/x-pdb', 'name': 'Atomistic snapshot',
-                              'contentUrl': STORE + pid + '_default_dppc/files/structures/at.pdb'}],
+                              'contentUrl': STORE + folder + 'files/structures/at.pdb'}],
         }
         # per-entry dates, so entry pages only change when the entry does (not with every weekly release)
         if isinstance(sim.get('sim_complete_time'), (int, float)) and sim['sim_complete_time'] > 0:
@@ -133,7 +150,7 @@ def main(site):
               ('Organism', '; '.join(o[0] for o in org)), ('UniProt', ', '.join(accs[:6]))]
         body = ('<main class="wrap" style="padding-block:2rem"><p><a href="#/home">MemProtMD</a></p><h1>%s</h1><p>PDB %s%s</p><p>%s</p><dl class="facts">%s</dl>'
                 '<p><a href="#/ref/PDB/%s">Open the full MemProtMD entry for %s</a></p></main>') % (
-            esc(t), P, (' · ' + esc(sentence(plain(sub)))) if sub else '', esc(desc),
+            esc(t), P + ('' if P == pid else ' (%s)' % pid), (' · ' + esc(sentence(plain(sub)))) if sub else '', esc(desc),
             ''.join('<dt>%s</dt><dd>%s</dd>' % (k, esc(v)) for k, v in dl if v), pid, P)
         page = shell.replace('<title>MemProtMD</title>', '<title>%s (%s) · MemProtMD</title>' % (esc(t), P), 1)
         rec = SITE + 'data/entries/' + pid + '.json'
@@ -145,15 +162,21 @@ def main(site):
         os.makedirs(d, exist_ok=True)
         with open(os.path.join(d, 'index.html'), 'w') as f:
             f.write(page)
+        # the old address, pdb/1a0s/, forwards to the entry's page
+        if len(P) == 4 and P.lower() != pid:
+            od = os.path.join(out_dir, P.lower())
+            os.makedirs(od, exist_ok=True)
+            with open(os.path.join(od, 'index.html'), 'w') as f:
+                f.write(redirect(url, 'PDB ' + P, '../' + pid + '/'))
         urls.append((url, str(date)[:10] if date else ''))
         sv, mg = sim.get('sim_validate') or {}, member.get(pid, {})
         th = lambda k: ('%.2f' % thick[k]) if isinstance(thick.get(k), (int, float)) else ''
-        rows.append([pid, plain(ref.get('title') or title), '; '.join(meth) if isinstance(meth, list) else ('' if str(meth) in ('0', '') else meth),
+        rows.append([pid, P, plain(ref.get('title') or title), '; '.join(meth) if isinstance(meth, list) else ('' if str(meth) in ('0', '') else meth),
                      ('%g' % res) if res else '', str(date)[:10] if date else '', '; '.join(accs),
                      '; '.join(o[0] for o in org), '; '.join(str(o[2]) for o in org if o[2]), '; '.join(sorted({o[1] for o in org if o[1]})), sim.get('n_chains', ''),
                      sv.get('n_lipid_molecules', ''), sv.get('n_protein_residues', ''), th('bulk_thickness'), th('annular_thickness'), th('thickness_diff'),
                      '; '.join(mg.get('mpm', [])), '; '.join(mg.get('mpstruc', [])), '; '.join(mg.get('TCDB', [])), '; '.join(mg.get('Pfam', [])),
-                     url, rec, STORE + pid + '_default_dppc/'])
+                     url, rec, STORE + folder])
     built = str(idx.get('built') or '')[:10]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for s in STATIC:
@@ -171,7 +194,9 @@ def main(site):
            'site': SITE, 'files': STORE.rsplit('simulations/', 1)[0], 'license': 'https://creativecommons.org/licenses/by/4.0/',
            'citation': NAR, 'documentation': SITE + '#/api',
            'paths': {'index': 'data/index.json', 'table': 'data/entries.tsv', 'record': 'data/entries/{pdb}.json',
-                     'groups': 'data/groups/{collection}.json', 'page': 'pdb/{pdb}/', 'simulation_files': '{files}simulations/{pdb}_default_dppc/'}}
+                     'groups': 'data/groups/{collection}.json', 'page': 'pdb/{pdb}/', 'simulation_files': '{files}simulations/{folder}/'},
+           'ids': 'Entries are listed under the PDB extended ID (pdb_00001a0s). {folder} is the record\'s "files" field: the simulation\'s '
+                  'folder on file storage, which keeps the four-character code (1a0s_default_dppc) for entries listed in index.json "shortFiles".'}
     with open(os.path.join(site, 'data', 'release.json'), 'w') as f:
         json.dump(rel, f, indent=2)
         f.write('\n')
