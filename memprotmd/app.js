@@ -156,7 +156,7 @@
         '<p style="margin-top:.5rem">Data release <span class="mono">' + esc(String(DB.built || '').slice(0, 10)) + '</span>' + (DB.updated && DB.updated > DB.built ? ', updated <span class="mono">' + esc(String(DB.updated).slice(0, 10)) + '</span>' : '') + ' · ' + num(DB.pdb.length) + ' entries · <a href="' + href('api') + '">API</a> · <a href="' + href('data') + '">Data files</a></p></div>' +
       '<div><h3>Cite</h3><p>Newport TD, Sansom MSP, Stansfeld PJ. The MemProtMD database. <i>Nucleic Acids Research</i> (2019). ' + extA('https://doi.org/10.1093/nar/gky1047', 'doi:10.1093/nar/gky1047') + '</p></div>' +
       '<div><h3>Get in touch</h3><p>' + extA('https://stansfeldlab.github.io/', 'Stansfeld Research Group') + '<br>' + extA('https://bsky.app/profile/pstansfeld.bsky.social', 'Bluesky: @pstansfeld.bsky.social') + '</p><p style="margin-top:.5rem">Supported by BBSRC, Wellcome and EPSRC.</p></div>' +
-      '<div class="unis"><h3>Universities</h3><p>MemProtMD was developed at the University of Oxford and continues at the University of Warwick.</p><div class="unilogos">' +
+      '<div class="unis"><h3>Universities</h3><p>MemProtMD was developed at the University of Oxford and continues both there and at the University of Warwick.</p><div class="unilogos">' +
         '<a href="https://warwick.ac.uk/" target="_blank" rel="noopener"><img src="../images/2025/11/cropped-cropped-warwick-logo.jpg" alt="University of Warwick" width="200" height="75" loading="lazy"></a>' +
         '<a href="https://www.ox.ac.uk/" target="_blank" rel="noopener"><img src="oxford-logo.svg" alt="University of Oxford" width="160" height="49" loading="lazy"></a></div></div></div></footer>';
   }

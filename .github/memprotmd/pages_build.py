@@ -156,6 +156,13 @@ def main(site):
         rec = SITE + 'data/entries/' + pid + '.json'
         page = re.sub(r'<meta name="description" content="[^"]*">',
                       lambda _: '<meta name="description" content="%s">\n<link rel="canonical" href="%s">\n<link rel="alternate" type="application/json" href="%s">\n<script type="application/ld+json">%s</script>' % (esc(desc), url, rec, ldj), page, count=1)
+        # link previews (Bluesky, Slack, email): the entry's own title, summary and picture in its bilayer
+        og = ('<!-- og -->\n<meta property="og:type" content="website">\n<meta property="og:site_name" content="MemProtMD">\n'
+              '<meta property="og:title" content="%s (%s) · MemProtMD">\n<meta property="og:description" content="%s">\n<meta property="og:url" content="%s">\n'
+              '<meta property="og:image" content="%s">\n<meta property="og:image:alt" content="PDB %s in its simulated lipid bilayer">\n'
+              '<meta name="twitter:card" content="summary_large_image">\n<!-- /og -->\n') % (
+            esc(t), P, esc(desc), url, STORE.replace('simulations/', 'databases/PDB/thumbs/') + folder.split('_default_dppc')[0] + '.jpg', P)
+        page = re.sub(r'<!-- og -->\n.*?<!-- /og -->\n', lambda _: og, page, count=1, flags=re.S)
         page = page.replace('<div id="mpm-app"></div>', '<div id="mpm-app">%s</div>' % body, 1)
         page = page.replace('<script src="app.js">', '<script>window.MPM_ROUTE = "ref/PDB/%s";</script>\n<script src="app.js">' % pid, 1)
         d = os.path.join(out_dir, pid)
