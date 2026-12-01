@@ -50,6 +50,12 @@
   function fmtDate(d) { if (!d) return ''; var t = new Date(d); return isNaN(t) ? esc(d) : t.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); }
   function getJSON(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); }); }
   function getText(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u); return r.text(); }); }
+  /* RCSB PDB: extended ids (pdb_ plus eight characters); a four-character code is padded with zeros */
+  function rcsbId(id) { id = String(id || '').toLowerCase(); return /^pdb_[0-9a-z]{8}$/.test(id) ? id : /^[0-9a-z]{4}$/.test(id) ? 'pdb_0000' + id : ''; }
+  function rcsbImg(id) { var r = rcsbId(id); return r ? 'https://cdn.rcsb.org/images/structures/pdb/' + r + '_assembly-1.jpeg' : ''; }
+  function rcsbPage(id) { var r = rcsbId(id); return r ? 'https://www.rcsb.org/structure/' + r : ''; }
+  /* the MemProtMD index keys entries by four-character code */
+  function shortId(id) { id = String(id || '').toLowerCase(); return /^pdb_0000[0-9a-z]{4}$/.test(id) ? id.slice(8) : id; }
   function extA(url, text, cls) { return '<a' + (cls ? ' class="' + cls + '"' : '') + ' href="' + esc(url) + '" target="_blank" rel="noopener">' + text + '</a>'; }
   function each(sel, fn) { Array.prototype.forEach.call(app.querySelectorAll(sel), fn); }
 
@@ -309,16 +315,21 @@
       var nSt = {}; stalled.forEach(function (j) { nSt[j.status] = (nSt[j.status] || 0) + 1; });
       var parts = [['identified', 'identified and waiting to be simulated'], ['simulating', 'stopped during simulation'], ['converting', 'stopped during conversion'], ['analysing', 'stopped during analysis']].filter(function (x) { return nSt[x[0]]; }).map(function (x) { return num(nSt[x[0]]) + ' ' + x[1]; });
       /* once the status file is old, a job whose entry is already on the site has finished since */
-      var jobs = (s.jobs || []).filter(function (j) { return !(old && byId[j.id]); });
+      var jobs = (s.jobs || []).filter(function (j) { return !(old && byId[shortId(j.id)]); });
       show('status', '<div class="stack"><div class="pagehead"><h1>Pipeline status</h1><p class="muted" style="max-width:44rem">New membrane protein structures in the PDB are picked up by the MemProtMD pipeline, simulated and analysed. Proteins shown here are in the pipeline, so may not be on the site yet.</p>' +
         (old ? '<p class="panel" role="status" style="max-width:44rem"><strong>The pipeline last reported on ' + esc(fmtDate(s.written)) + '.</strong> It has not reported since, so this page shows where each job stood on that date.</p>' : '') + '</div>' +
         '<input class="field" id="st-q" type="search" placeholder="Filter by PDB code" aria-label="Filter by PDB code" style="max-width:20rem"><h2>' + (old ? 'In progress at the last report' : 'In progress') + '</h2><div class="jobs">' + jobs.map(function (j) {
           var at = STAGES.indexOf(j.status);
-          return '<div class="panel" data-job="' + esc(j.id) + '"><div class="job-top">' + imgTag('pdb100', j.id) + '<div>' + (byId[j.id] ? '<a class="mono" style="font-size:1.25rem;font-weight:500;text-decoration:none" href="' + refHref('PDB', j.id) + '">' + esc(j.id) + '</a>' : '<span class="mono" style="font-size:1.25rem;font-weight:500">' + esc(j.id) + '</span>') + '<p class="small muted">' + esc(j.status.charAt(0).toUpperCase() + j.status.slice(1)) + ' since ' + esc(fmtDate(j.time)) + '</p></div></div>' +
+          var sid = shortId(j.id), page = rcsbPage(j.id);
+          return '<div class="panel" data-job="' + esc(j.id) + '"><div class="job-top">' +
+            (page ? '<a href="' + esc(page) + '" target="_blank" rel="noopener" title="' + esc(j.id) + ' at the RCSB PDB"><img src="' + esc(rcsbImg(j.id)) + '" alt="' + esc(j.id) + ' at the RCSB PDB" loading="lazy" onerror="this.onerror=null;this.src=\'' + PH + '\'"></a>' : imgTag('pdb100', sid)) + '<div>' +
+            (byId[sid] ? '<a class="mono" style="font-size:1.25rem;font-weight:500;text-decoration:none" href="' + refHref('PDB', sid) + '">' + esc(j.id) + '</a>' : '<span class="mono" style="font-size:1.25rem;font-weight:500">' + esc(j.id) + '</span>') +
+            '<p class="small muted">' + esc(j.status.charAt(0).toUpperCase() + j.status.slice(1)) + ' since ' + esc(fmtDate(j.time)) + (page ? ' · ' + extA(page, 'RCSB PDB ↗') : '') + '</p></div></div>' +
             '<div class="steps">' + STAGES.map(function (st, i) { return '<span class="' + (i < at ? 'done' : i === at ? 'now' : '') + '">' + st.charAt(0).toUpperCase() + st.slice(1) + '</span>'; }).join('') + '</div></div>';
         }).join('') + '</div>' + (jobs.length ? '' : '<p class="muted">' + (old ? 'Nothing was part-way through the pipeline at the last report.' : 'Nothing is running through the pipeline at the moment.') + '</p>') +
         (stalled.length ? '<details class="stalled" id="st-stalled"><summary>Waiting or stopped <span class="muted">· ' + num(stalled.length) + '</span></summary><p class="small muted">Structures the pipeline has found but not finished, so they are not in the database yet: ' + parts.join(', ') + '. Stopped jobs need restarting by hand.</p><ul>' + stalled.map(function (j) {
-          return '<li data-job="' + esc(j.id) + '">' + (byId[j.id] ? '<a class="mono" href="' + refHref('PDB', j.id) + '">' + esc(j.id) + '</a>' : '<span class="mono">' + esc(j.id) + '</span>') + '<span>' + esc(j.status.charAt(0).toUpperCase() + j.status.slice(1)) + ' since ' + esc(fmtDate(j.time)) + '</span><span class="muted">' + esc(j.error || '') + '</span></li>';
+          var sid = shortId(j.id), page = rcsbPage(j.id);
+          return '<li data-job="' + esc(j.id) + '">' + (byId[sid] ? '<a class="mono" href="' + refHref('PDB', sid) + '">' + esc(j.id) + '</a>' : page ? extA(page, esc(j.id), 'mono') : '<span class="mono">' + esc(j.id) + '</span>') + '<span>' + esc(j.status.charAt(0).toUpperCase() + j.status.slice(1)) + ' since ' + esc(fmtDate(j.time)) + '</span><span class="muted">' + esc(j.error || '') + '</span></li>';
         }).join('') + '</ul></details>' : '') +
         '<p class="small muted" id="st-none" hidden>No pipeline job matches that code.</p><p class="small muted">Pipeline last reported ' + esc(fmtDate(s.written)) + '.</p></div>', 'Pipeline status');
       var f = document.getElementById('st-q');
