@@ -528,3 +528,4 @@ details.stalled li { display: grid; grid-template-columns: 4.5rem minmax(0, 12re
 .prose .yt { max-width: 640px; }
 .mascot.playing { background: none; padding: 0; }
 .tools-wrap .mascot.playing { grid-column: 1 / -1; width: auto; max-width: 720px; }
+.tools-wrap .mascot.playing + .tools { grid-column: 1 / -1; }
