@@ -1279,16 +1279,20 @@
       if (k && cur && cur.k === k && i === cur.b + 1) cur.b = i;
       else if (k) runs.push(cur = { k: k, a: i, b: i }); else cur = null;
     });
-    /* helices broken by a kink of up to three residues inside the membrane are one helix */
+    /* a helix broken by a kink, or a strand by a bulge, of up to three residues inside the membrane is one element,
+       as long as both pieces run the same way through the membrane (a hairpin turn is not a bulge) */
+    function dir(r) { var d = snZ(rows[r.b]) - snZ(rows[r.a]); return Math.abs(d) < 2 ? 0 : d > 0 ? 1 : -1; }
     for (var i = runs.length - 1; i > 0; i--) {
-      var p = runs[i - 1], q = runs[i];
-      if (p.k === 'H' && q.k === 'H' && q.a - p.b <= 4 && Math.abs(snZ(rows[p.b])) < 22 && Math.abs(snZ(rows[q.a])) < 22) { p.b = q.b; runs.splice(i, 1); }
+      var p = runs[i - 1], q = runs[i], dp = dir(p), dq = dir(q);
+      if (p.k === q.k && q.a - p.b <= 4 && Math.abs(snZ(rows[p.b])) < 22 && Math.abs(snZ(rows[q.a])) < 22 && (!dp || !dq || dp === dq)) { p.b = q.b; runs.splice(i, 1); }
     }
     var tm = [];
     runs.forEach(function (s) {
       if (s.b - s.a + 1 < (s.k === 'H' ? 7 : 5)) return;
       var zs = [], j; for (j = s.a; j <= s.b; j++) { var z = snZ(rows[j]); if (isFinite(z)) zs.push(z); }
-      if (!zs.length || Math.min.apply(null, zs) > -8 || Math.max.apply(null, zs) < 8) return;   /* must cross the core */
+      /* it must cross the core: span enough of the membrane, through its middle */
+      var lo = zs.length ? Math.min.apply(null, zs) : 0, hi = zs.length ? Math.max.apply(null, zs) : 0;
+      if (!zs.length || lo > 4 || hi < -4 || hi - lo < (s.k === 'H' ? 16 : 12)) return;
       /* the transmembrane part: the run trimmed to the membrane and its head groups */
       var a = s.a, b = s.b;
       while (a < b && !(Math.abs(snZ(rows[a])) <= 24)) a++;
@@ -1340,9 +1344,9 @@
       var b = sxx ? sxz / sxx : 0, minb = t.k === 'H' ? 1.05 : 2.6;
       if (Math.abs(b) < minb) b = (b < 0 ? -1 : 1) * minb;
       t.dir = b > 0 ? 1 : -1;
-      var w = t.k === 'H' ? NW : 22, cx = x + w / 2;
+      var w = t.k === 'H' ? NW : 30, cx = x + w / 2;
       idx.forEach(function (i, j) {
-        var px = t.k === 'H' ? cx + (((j * 100) % 360) / 360 - 0.5) * NW : cx + (out[i] ? 6 : -6);
+        var px = t.k === 'H' ? cx + (((j * 100) % 360) / 360 - 0.5) * NW : cx + (out[i] ? 8 : -8);
         P[i] = [px, Yz(mz + b * (j - mk))];
       });
       labels.push([cx, t]);
@@ -1351,16 +1355,17 @@
     });
     var W = x + 40;
     /* loops between them, as arcs on the side the chain leaves the membrane */
-    var gaps = [];
+    var gaps = [], gapAt = null;
     function place(list, A, B, up) {
       var n = list.length; if (!n) return;
       var ax = A[0], bx = B[0], base = up ? Math.min(A[1], B[1]) : Math.max(A[1], B[1]), a = Math.max(12, Math.abs(bx - ax) / 2), L = (n + 1) * (2 * SN_R + 2);
       var bb = Math.sqrt(Math.max(0, 2 * Math.pow(L / Math.PI, 2) - a * a)); bb = Math.max(16, Math.min(bb, 240));
-      var mx = (ax + bx) / 2;
+      var mx = (ax + bx) / 2, sx = ax < bx ? 1 : -1, K = 400, pts = [], cum = [0];
+      for (var q = 0; q <= K; q++) { var t = Math.PI * (1 - q / K); pts.push([mx - sx * a * Math.cos(t), base + (up ? -1 : 1) * bb * Math.sin(t)]); if (q) cum.push(cum[q - 1] + Math.hypot(pts[q][0] - pts[q - 1][0], pts[q][1] - pts[q - 1][1])); }
+      var tot = cum[K], q2 = 0;
       list.forEach(function (i, j) {
-        if (i == null) return;
-        var t = Math.PI * (1 - (j + 1) / (n + 1)), sx = ax < bx ? 1 : -1;
-        P[i] = [mx - sx * a * Math.cos(t), base + (up ? -1 : 1) * bb * Math.sin(t)];
+        var want = tot * (j + 1) / (n + 1); while (q2 < K && cum[q2] < want) q2++;
+        if (i != null) P[i] = pts[q2].slice(); else gapAt = [pts[q2].slice(), up];
       });
     }
     function shorten(a, b) {   /* residues a..b, with the middle of a long loop left out */
@@ -1370,8 +1375,8 @@
     }
     for (var n = 0; n < tm.length - 1; n++) {
       var A = P[tm[n].b], B = P[tm[n + 1].a], l = shorten(tm[n].b + 1, tm[n + 1].a - 1);
-      place(l, A, B, snZ(rows[tm[n].b]) > 0);
-      if (gaps.length && gaps[gaps.length - 1][0] === l) gaps[gaps.length - 1].push(l);
+      gapAt = null; place(l, A, B, snZ(rows[tm[n].b]) > 0);
+      if (gaps.length && gaps[gaps.length - 1][0] === l) gaps[gaps.length - 1].push(gapAt);
     }
     /* the two ends, as tails leading away from the membrane */
     function tail(from, to, at, sign) {
@@ -1386,7 +1391,7 @@
     var x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
     P.forEach(function (p) { if (p) { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); } });
     y0 = Math.min(y0, Yz(half)) - 34; y1 = Math.max(y1, Yz(-half)) + 26; x0 = Math.min(x0, 0) - 20; x1 = Math.max(x1, W) + 20;
-    var h = '<rect class="sn-band" x="' + x0 + '" y="' + Yz(half) + '" width="' + (x1 - x0) + '" height="' + (2 * half * SN_ZS) + '"/>' +
+    var h = '<rect class="sn-band" x="__X0__" y="' + Yz(half) + '" width="__W__" height="' + (2 * half * SN_ZS) + '"/>' +
       '<line class="sn-plane" x1="' + x0 + '" x2="' + x1 + '" y1="' + Yz(half) + '" y2="' + Yz(half) + '"/><line class="sn-plane" x1="' + x0 + '" x2="' + x1 + '" y1="' + Yz(-half) + '" y2="' + Yz(-half) + '"/>' +
       '<text class="sn-side" x="' + (x0 + 6) + '" y="' + (Yz(half) - 6) + '">Upper leaflet</text><text class="sn-side" x="' + (x0 + 6) + '" y="' + (Yz(-half) + 14) + '">Lower leaflet</text>';
     /* backbone trace, broken where residues are left out */
@@ -1395,18 +1400,22 @@
     if (seg.length) d += 'M' + seg.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join('L');
     h += '<path class="sn-trace" d="' + d + '"/>';
     gaps.forEach(function (g) {
-      var l = g[0], a = P[l[SN_KEEP - 1]], b = P[l[SN_KEEP + 1]]; if (!a || !b) return;
-      h += '<line class="sn-gap" x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '"/><text class="sn-gapt" x="' + ((a[0] + b[0]) / 2) + '" y="' + ((a[1] + b[1]) / 2 + 3) + '" text-anchor="middle">' + g[1] + ' more</text>';
+      var l = g[0], a = P[l[SN_KEEP - 1]], b = P[l[SN_KEEP + 1]], at = g[2]; if (!a || !b) return;
+      var tx = at ? at[0][0] : (a[0] + b[0]) / 2, ty = at ? at[0][1] + (at[1] ? -SN_R - 6 : SN_R + 14) : (a[1] + b[1]) / 2;
+      h += '<line class="sn-gap" x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '"/><text class="sn-gapt" x="' + tx.toFixed(1) + '" y="' + ty.toFixed(1) + '" text-anchor="middle">' + g[1] + ' more</text>';
+      if (at) { y0 = Math.min(y0, ty - 12); y1 = Math.max(y1, ty + 4); }
     });
     [nt, ctl].forEach(function (g, j) { if (!g) return; var p = P[g[0]]; h += '<text class="sn-gapt" x="' + p[0] + '" y="' + (p[1] + (g[2] ? -14 : 20)) + '" text-anchor="middle">' + g[1] + ' more</text>'; });
+    var ly = y0 + 4; y0 -= 14;
     labels.forEach(function (l, j) {
-      var t = l[1], top = Math.min(P[t.a][1], P[t.b][1]), bot = Math.max(P[t.a][1], P[t.b][1]);
-      h += '<text class="sn-tm" x="' + l[0] + '" y="' + (Yz(half) - 20 < top - 14 ? top - 14 : Yz(-half) + 30 > bot + 22 ? bot + 22 : top - 14) + '" text-anchor="middle">' + (t.k === 'H' ? 'TM' : 'β') + (j + 1) + '</text>';
+      var t = l[1];
+      h += '<line class="sn-guide" x1="' + l[0] + '" x2="' + l[0] + '" y1="' + (ly + 4) + '" y2="' + Yz(half) + '"/><text class="sn-tm" x="' + l[0] + '" y="' + ly + '" text-anchor="middle">' + (t.k === 'H' ? 'TM' : 'β') + (j + 1) + '</text>';
     });
     var ends = [['N', 0], ['C', rows.length - 1]];
     ends.forEach(function (e) { var p = P[e[1]]; if (p) h += '<text class="sn-end" x="' + (p[0] - 14) + '" y="' + (p[1] + 4) + '" text-anchor="end">' + e[0] + '</text>'; });
     rows.forEach(function (r, i) { if (P[i]) h += resDot(r, i, P[i][0], P[i][1], ov, sel, out[i] ? ' out' : ''); });
     var VW = x1 - x0, VH = y1 - y0;
+    h = h.replace(/__X0__/g, x0).replace(/__W__/g, VW);
     return '<svg class="snake" viewBox="' + x0 + ' ' + y0 + ' ' + VW + ' ' + VH + '" width="' + Math.round(VW) + '" height="' + Math.round(VH) + '" role="img" aria-label="Snake plot of the chain">' + h + '</svg>';
   }
   /* top view, from the upper leaflet: each helix as a helical wheel where the helix sits, turned to the way its
@@ -1414,7 +1423,7 @@
   function wheelSvg(rows, ov, sel) {
     var tm = tmSpans(rows), hel = [], P = {}, cs = [];
     tm.forEach(function (t, n) {
-      var idx = []; for (var i = t.a; i <= t.b; i++) if (Math.abs(snZ(rows[i])) <= 22 && isFinite(+rows[i].x)) idx.push(i);
+      var idx = [], zc = t.k === 'H' ? 22 : 8; for (var i = t.a; i <= t.b; i++) if (Math.abs(snZ(rows[i])) <= zc && isFinite(+rows[i].x)) idx.push(i);
       if (!idx.length) return;
       var cx = 0, cy = 0; idx.forEach(function (i) { cx += +rows[i].x; cy += +rows[i].y; }); cx /= idx.length; cy /= idx.length;
       t.c = [cx, cy]; t.n = n + 1; t.idx = idx; cs.push(t);
@@ -1422,7 +1431,7 @@
     if (!cs.length) return '';
     /* scale: neighbouring helices just clear of each other */
     var md = 1e9; cs.forEach(function (a, i) { cs.forEach(function (b, j) { if (j > i && a.k === 'H' && b.k === 'H') md = Math.min(md, Math.hypot(a.c[0] - b.c[0], a.c[1] - b.c[1])); }); });
-    var S = md < 1e9 ? Math.max(4.5, Math.min(14, 98 / md)) : 9.5, R0 = 40, h = '', x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+    var S = md < 1e9 ? Math.max(4.5, Math.min(16, 122 / md)) : 9.5, R0 = 50, h = '', x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
     function put(i, X, Y) { P[i] = [X, Y]; x0 = Math.min(x0, X); x1 = Math.max(x1, X); y0 = Math.min(y0, Y); y1 = Math.max(y1, Y); }
     cs.forEach(function (t) {
       var CX = t.c[0] * S, CY = -t.c[1] * S;
@@ -1434,7 +1443,7 @@
         t.idx.forEach(function (i, k) { var a = Math.atan2(+rows[i].y - t.c[1], +rows[i].x - t.c[0]) - s * k * 100 * Math.PI / 180; sx += Math.cos(a); sy += Math.sin(a); });
         var Rl = Math.hypot(sx, sy) / t.idx.length; if (!best || Rl > best[0]) best = [Rl, s, Math.atan2(sy, sx)];
       });
-      var n = t.idx.length, step = n > 1 ? Math.min(0.9, 22 / (n - 1)) : 0;
+      var n = t.idx.length, step = n > 1 ? Math.min(1.2, 20 / (n - 1)) : 0;
       h += '<circle class="wh-ring" cx="' + CX.toFixed(1) + '" cy="' + CY.toFixed(1) + '" r="' + (R0 + SN_R + 3) + '"/>';
       t.idx.forEach(function (i, k) {
         var a = best[2] + best[1] * k * 100 * Math.PI / 180, rr = R0 - k * step;
@@ -1455,7 +1464,7 @@
     cs.forEach(function (t) {
       if (t.k === 'H') { h += '<text class="wh-tm" x="' + t.lab[0].toFixed(1) + '" y="' + (t.lab[1] + 4).toFixed(1) + '" text-anchor="middle">TM' + t.n + '</text>'; return; }
       var dx = t.lab[0] - bx, dy = t.lab[1] - by, dl = Math.hypot(dx, dy) || 1;   /* strand labels just outside the barrel */
-      var lx = t.lab[0] + dx / dl * 24, ly = t.lab[1] + dy / dl * 24;
+      var lx = t.lab[0] + dx / dl * 34, ly = t.lab[1] + dy / dl * 34;
       h += '<text class="wh-tm" x="' + lx.toFixed(1) + '" y="' + (ly + 4).toFixed(1) + '" text-anchor="middle">β' + t.n + '</text>';
       x0 = Math.min(x0, lx - 16); x1 = Math.max(x1, lx + 16); y0 = Math.min(y0, ly - 12); y1 = Math.max(y1, ly + 12);
     });
@@ -1488,7 +1497,7 @@
       var BLURB = {
         topo: 'Helices and strands of at least five residues, arranged relative to the bilayer (shaded, with its local thickness). Choose an overlay to show contacts along the backbone: the larger the circle, the more of the simulation a residue spends in contact.',
         snake: 'Each residue of the chain, with the transmembrane helices unrolled as helical nets and strands as zig-zags (residues facing the lipids on the right), at their depth in the bilayer. Loops are drawn on the side they leave the membrane; long ones are shortened. Choose an overlay to colour residues by how much of the simulation they spend in contact: pale is rarely, strong is always.',
-        wheel: 'Looking down on the membrane from the upper leaflet. Each transmembrane helix is a helical wheel, outside in from its first residue, placed where the helix sits and turned to the way its residues face in the simulation. Strands are drawn where they sit. Choose an overlay to colour residues by contact.'
+        wheel: 'Looking down on the membrane from the upper leaflet. Each transmembrane helix is a helical wheel, outside in from its first residue, placed where the helix sits and turned to the way its residues face in the simulation. Strands are drawn where they sit in a slice through the middle of the membrane, so residues facing the lipids and the barrel interior alternate. Choose an overlay to colour residues by contact.'
       };
       function paint() {
         var ovk = OVERLAYS[cv.ov][1];
