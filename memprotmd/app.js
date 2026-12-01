@@ -207,9 +207,10 @@
   var PAPERS = [
     ['The MemProtMD database: a resource for membrane-embedded protein structures and their lipid interactions', 'Newport TD, Sansom MSP, Stansfeld PJ', 'Nucleic Acids Res', '2019', '10.1093/nar/gky1047'],
     ['MemProtMD: automated insertion of membrane protein structures into explicit lipid membranes', 'Stansfeld PJ, Goose JE, Caffrey M, Carpenter EP, Parker JL, Newstead S, Sansom MSP', 'Structure', '2015', '10.1016/j.str.2015.05.006'],
-    ['PDBe in 2027: integrating literature annotations, molecular dynamics data, and AI-ready access', 'Afonso MQL, Vollmar M, … Stansfeld PJ, … Velankar S', 'Nucleic Acids Res', '2026', '10.1093/nar/gkag1151']
+    ['PDBe in 2027: integrating literature annotations, molecular dynamics data, and AI-ready access', 'Afonso MQL, Vollmar M, … *Biggin PC*, … *Lynch CI*, … *Phan LX*, … Stansfeld PJ, … Velankar S', 'Nucleic Acids Res', '2026', '10.1093/nar/gkag1151']
   ];
-  function paperLine(p) { return '<li><a href="https://doi.org/' + p[4] + '" target="_blank" rel="noopener">' + esc(p[0]) + '</a><span>' + esc(p[1]) + ' · <i>' + esc(p[2]) + '</i> ' + p[3] + '</span></li>'; }
+  /* authors written *like this* are shown in bold: MemProtMD team members in a long author list */
+  function paperLine(p) { return '<li><a href="https://doi.org/' + p[4] + '" target="_blank" rel="noopener">' + esc(p[0]) + '</a><span>' + esc(p[1]).replace(/\*([^*]+)\*/g, '<b>$1</b>') + ' · <i>' + esc(p[2]) + '</i> ' + p[3] + '</span></li>'; }
   function toolCite(c) {
     var t = esc(c[0]) + ' ' + (c[1] ? c[1] + ' ' : '') + (c[3] ? '<i>' + esc(c[2]) + '</i>' : esc(c[2]));
     return c[3] ? '<a href="https://doi.org/' + c[3] + '" target="_blank" rel="noopener" title="' + esc(c[4]) + '">' + t + '</a>' : '<span class="muted">' + t + '</span>';
