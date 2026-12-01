@@ -235,12 +235,8 @@
     getJSON('news.json').then(function (items) {
       var el = document.getElementById('home-news'); if (!el) return;
       var rel = String(DB.built || '').slice(0, 10);
-      el.innerHTML = '<h2>What\'s new</h2><ul class="news">' + items.slice(0, 4).map(function (n) {
-        /* optional: link (a page of this site), url (elsewhere, with urlText) and img (shown under the text, linked) */
-        var go = n.url || (n.link ? href(n.link) : null), ext = n.url ? ' target="_blank" rel="noopener"' : '';
-        return '<li><span class="mono small muted">' + esc(fmtDate(n.date)) + '</span><span>' + esc(n.text) + (n.link ? ' <a href="' + href(n.link) + '">More</a>' : '') + (n.url ? ' <a href="' + esc(n.url) + '"' + ext + '>' + esc(n.urlText || 'Open') + ' \u2197</a>' : '') +
-          (n.img ? '<a class="news-img" href="' + esc(go || n.img) + '"' + ext + '><img src="' + esc(n.img) + '" alt="' + esc(n.imgAlt || '') + '" loading="lazy"></a>' : '') + '</span></li>';
-      }).join('') + '</ul>' + (rel ? '<p class="small muted">Current data release: <span class="mono">' + esc(rel) + '</span>. ' + '<a href="' + href('api') + '">Releases</a></p>' : '');
+      el.innerHTML = '<h2>What\'s new</h2><ul class="news">' + items.slice(0, 4).map(newsItem).join('') + '</ul>' +
+        (items.length > 4 ? '<p class="small"><a href="' + href('news') + '">All news</a></p>' : '') + (rel ? '<p class="small muted">Current data release: <span class="mono">' + esc(rel) + '</span>. ' + '<a href="' + href('api') + '">Releases</a></p>' : '');
     }).catch(function () { var el = document.getElementById('home-news'); if (el) el.remove(); });
     getJSON('data/stats.json').then(function (d) {
       var el = document.getElementById('home-find'); if (!el) return;
@@ -417,6 +413,22 @@
   }
 
   /* ---------- static pages ---------- */
+  /* a news item (news.json): optional link (a page of this site), url (elsewhere, with urlText) and img (shown under the text, linked) */
+  function newsItem(n) {
+    var go = n.url || (n.link ? href(n.link) : null), ext = n.url ? ' target="_blank" rel="noopener"' : '';
+    return '<li><span class="mono small muted">' + esc(fmtDate(n.date)) + '</span><span>' + esc(n.text) + (n.link ? ' <a href="' + href(n.link) + '">More</a>' : '') + (n.url ? ' <a href="' + esc(n.url) + '"' + ext + '>' + esc(n.urlText || 'Open') + ' \u2197</a>' : '') +
+      (n.img ? '<a class="news-img" href="' + esc(go || n.img) + '"' + ext + '><img src="' + esc(n.img) + '" alt="' + esc(n.imgAlt || '') + '" loading="lazy"></a>' : '') + '</span></li>';
+  }
+  function pageNews() {
+    show('news', '<p class="muted">Loading…</p>', 'News');
+    getJSON('news.json').then(function (items) {
+      if (route.current !== 'news') return;
+      var months = [], by = {};
+      items.forEach(function (n) { var k = String(n.date).slice(0, 7); if (!by[k]) { by[k] = []; months.push(k); } by[k].push(n); });
+      show('news', '<article class="prose news-page"><h1>News</h1><p class="muted">What has changed on the MemProtMD site, newest first.</p>' +
+        months.map(function (k) { var d = new Date(k + '-01T00:00:00Z'); return '<h2>' + d.toLocaleString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }) + '</h2><ul class="news">' + by[k].map(newsItem).join('') + '</ul>'; }).join('') + '</article>', 'News');
+    }).catch(function () { show('news', '<p class="muted">The news could not be loaded.</p>', 'News'); });
+  }
   function pageStatic(name, active, title) {
     show(active, '<p class="muted">Loading…</p>', title);
     getText('pages/' + name + '.html').then(function (t) { if (route.current === active) show(active, t, title); });
@@ -2455,6 +2467,7 @@
     else if ((m = p.match(/^authors(?:\/(.+))?$/))) pageAuthors(m[1] ? (function (x) { try { return decodeURIComponent(x); } catch (e) { return x; } })(m[1]) : null);
     else if (p === 'about' || p === 'api' || p === 'data') pageStatic(p, p, { about: 'About', api: 'API', data: 'Data files' }[p]);
     else if (p === 'status') pageStatus();
+    else if (p === 'news') pageNews();
     else if ((m = p.match(/^ref\/PDB\/((?:pdb_[0-9a-z]{8}|[0-9a-z]{4,7}))(?:\/chain\/(\w+))?$/i))) pageEntry(m[1].toLowerCase(), m[2] || null);
     else if ((m = p.match(/^ref\/([A-Za-z]+)\/(.+)$/))) pageCollection(m[1], m[2]);
     else notFound(p);
