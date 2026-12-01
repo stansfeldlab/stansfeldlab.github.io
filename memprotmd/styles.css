@@ -547,3 +547,21 @@ details.lig-full summary { cursor: pointer; color: var(--muted); }
 @media (max-width: 760px) { .papers-wrap { grid-template-columns: 1fr; } .papers-wrap .mascot { width: 160px; } }
 .tool { display: flex; flex-direction: column; }
 .tool .links { margin-top: auto; padding-top: 0.5rem; }
+
+/* snake plot and top view */
+.snake { display: block; font-family: var(--sans); }
+.snake .sn-band { fill: var(--tint); }
+.snake .sn-plane { stroke: var(--muted); stroke-dasharray: 3 3; stroke-width: 1; }
+.snake .sn-side, .snake .sn-gapt, .snake .sn-end { fill: var(--muted); font-size: 10px; }
+.snake .sn-end { font-weight: 600; font-size: 12px; }
+.snake .sn-tm, .snake .wh-tm { fill: var(--ink); font-size: 11px; font-weight: 600; }
+.snake .sn-trace, .snake .wh-trace { fill: none; stroke: var(--line); stroke-width: 1.5; }
+.snake .wh-trace { stroke-width: 1; }
+.snake .sn-gap { stroke: var(--muted); stroke-dasharray: 2 3; }
+.snake .wh-ring { fill: none; stroke: var(--line); stroke-dasharray: 2 3; }
+.snake .sn-r { cursor: pointer; }
+.snake .sn-r circle { stroke: var(--muted); stroke-width: 0.8; }
+.snake .sn-r text { font-size: 8.5px; font-weight: 600; fill: var(--ink); pointer-events: none; }
+.snake .sn-r text.on-dark { fill: #fff; }
+.snake .sn-r:hover circle { stroke: var(--ink); stroke-width: 1.6; }
+.snake .sn-r.on circle { stroke: var(--sel); stroke-width: 2.6; }
