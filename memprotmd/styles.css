@@ -518,3 +518,10 @@ details.stalled li { display: grid; grid-template-columns: 4.5rem minmax(0, 12re
 .papers li span { display: block; font-size: 0.8125rem; color: var(--muted); }
 .unilogos { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 0.75rem; }
 .unilogos img { display: block; height: 44px; width: auto; }
+
+/* ligands by CCD code */
+a.lig { text-decoration: none; white-space: nowrap; }
+a.lig b { font-weight: 600; }
+a.lig:hover { text-decoration: underline; }
+.lig-full { max-width: 46rem; overflow-wrap: anywhere; }
+details.lig-full summary { cursor: pointer; color: var(--muted); }
