@@ -195,12 +195,14 @@
   var pending = '';
 
   /* ---------- home ---------- */
+  /* [name, what it does, GitHub, paper: [first author, year, journal, DOI or '' when in preparation, title]] */
   var TOOLS = [
-    ['MemProtMD notebooks', 'Run the MemProtMD pipeline on your own structure in Google Colab.', 'https://github.com/pstansfeld/memprotmd', null],
-    ['MemPrO', 'Orient a membrane protein in the bilayer, and build a coarse-grained system around it with Insane4MemPrO.', 'https://github.com/pstansfeld/MemPrO', ['MemPrO: a predictive tool for membrane protein orientation', 'Parrag M, Stansfeld PJ', 'J Chem Theory Comput', '2026', '10.1021/acs.jctc.5c01433']],
-    ['MemPrOD', 'Predict how the bilayer deforms around a membrane protein.', 'https://github.com/pstansfeld/MemPrOD', null],
-    ['CG2AT', 'Convert coarse-grained systems back to atomistic detail.', 'https://github.com/pstansfeld/cg2at-lite', ['CG2AT2: an enhanced fragment-based approach for serial multi-scale molecular dynamics simulations', 'Vickery ON, Stansfeld PJ', 'J Chem Theory Comput', '2021', '10.1021/acs.jctc.1c00295']],
-    ['CCD2MD', 'Set up molecular dynamics simulations from co-folded complexes.', 'https://github.com/pstansfeld/CCD2MD', ['CCD2MD: a suite of packages for preparing co-folded outputs for molecular dynamics simulations', 'Blow KE, Parrag M, Stansfeld PJ', 'J Chem Inf Model', '2025', '10.1021/acs.jcim.5c02066']]
+    ['MemProtMD notebooks', 'Run the MemProtMD pipeline on your own structure in Google Colab.', 'https://github.com/pstansfeld/memprotmd', ['Stansfeld', '2015', 'Structure', '10.1016/j.str.2015.05.006', 'MemProtMD: automated insertion of membrane protein structures into explicit lipid membranes']],
+    ['MemPrO', 'Orient a membrane protein in the bilayer, and build a coarse-grained system around it with Insane4MemPrO.', 'https://github.com/pstansfeld/MemPrO', ['Parrag', '2026', 'J Chem Theory Comput', '10.1021/acs.jctc.5c01433', 'MemPrO: a predictive tool for membrane protein orientation']],
+    ['MemPrOD', 'Predict how the bilayer deforms around a membrane protein.', 'https://github.com/pstansfeld/MemPrOD', ['Parrag', '', 'in preparation', '', '']],
+    ['CG2AT', 'Convert coarse-grained systems back to atomistic detail.', 'https://github.com/pstansfeld/cg2at-lite', ['Vickery', '2021', 'J Chem Theory Comput', '10.1021/acs.jctc.1c00295', 'CG2AT2: an enhanced fragment-based approach for serial multi-scale molecular dynamics simulations']],
+    ['CCD2MD', 'Set up molecular dynamics simulations from co-folded complexes.', 'https://github.com/pstansfeld/CCD2MD', ['Blow', '2025', 'J Chem Inf Model', '10.1021/acs.jcim.5c02066', 'CCD2MD: a suite of packages for preparing co-folded outputs for molecular dynamics simulations']],
+    ['PyLipID', 'Analyse protein–lipid interactions in membrane protein simulations.', 'https://github.com/pstansfeld/PyLipID', ['Song', '2022', 'J Chem Theory Comput', '10.1021/acs.jctc.1c00708', 'PyLipID: a Python package for analysis of protein–lipid interactions from molecular dynamics simulations']]
   ];
   var PAPERS = [
     ['The MemProtMD database: a resource for membrane-embedded protein structures and their lipid interactions', 'Newport TD, Sansom MSP, Stansfeld PJ', 'Nucleic Acids Res', '2019', '10.1093/nar/gky1047'],
@@ -208,16 +210,19 @@
     ['PDBe in 2027: integrating literature annotations, molecular dynamics data, and AI-ready access', 'Afonso MQL, Vollmar M, … Stansfeld PJ, … Velankar S', 'Nucleic Acids Res', '2026', '10.1093/nar/gkag1151']
   ];
   function paperLine(p) { return '<li><a href="https://doi.org/' + p[4] + '" target="_blank" rel="noopener">' + esc(p[0]) + '</a><span>' + esc(p[1]) + ' · <i>' + esc(p[2]) + '</i> ' + p[3] + '</span></li>'; }
+  function toolCite(c) {
+    var t = esc(c[0]) + ' et al. ' + (c[1] ? c[1] + ' ' : '') + (c[3] ? '<i>' + esc(c[2]) + '</i>' : esc(c[2]));
+    return c[3] ? '<a href="https://doi.org/' + c[3] + '" target="_blank" rel="noopener" title="' + esc(c[4]) + '">' + t + '</a>' : '<span class="muted">' + t + '</span>';
+  }
   function homeTools() {
-    return '<section><div class="head-row"><h2>Run your own simulations</h2><a href="../research-tools.html">All the group\'s tools</a></div><div class="tools-wrap">' +
-      '<figure class="mascot"><img src="mr-membrane-protein.svg" alt="Mr Membrane Protein, the MemProtMD mascot, standing in a lipid bilayer" loading="lazy" width="1932" height="1740"></figure><div class="tools">' +
+    return '<section><div class="head-row"><h2>Run your own simulations</h2><a href="../research-tools.html">All the group\'s tools</a></div><div class="grid3 tools">' +
       TOOLS.map(function (t) {
-        return '<div class="panel tool"><h3>' + extA(t[2], esc(t[0])) + '</h3><p class="small muted">' + esc(t[1]) + '</p><p class="small links">' + extA(t[2], 'GitHub') +
-          (t[3] ? ' · <a href="https://doi.org/' + t[3][4] + '" target="_blank" rel="noopener" title="' + esc(t[3][0] + ' (' + t[3][2] + ' ' + t[3][3] + ')') + '">Paper, ' + t[3][3] + '</a>' : '') + '</p></div>';
-      }).join('') + '</div></div></section>';
+        return '<div class="panel tool"><h3>' + extA(t[2], esc(t[0])) + '</h3><p class="small muted">' + esc(t[1]) + '</p><p class="small links">' + toolCite(t[3]) + '</p></div>';
+      }).join('') + '</div></section>';
   }
   function homePapers() {
-    return '<section class="panel stack"><div class="head-row" style="margin:0"><h2>Papers</h2><a href="../publications.html">All the group\'s publications</a></div><ul class="papers">' + PAPERS.map(paperLine).join('') + '</ul></section>';
+    return '<section class="panel papers-wrap"><div class="stack"><div class="head-row" style="margin:0"><h2>Papers</h2><a href="../publications.html">All the group\'s publications</a></div><ul class="papers">' + PAPERS.map(paperLine).join('') + '</ul></div>' +
+      '<figure class="mascot"><img src="mr-membrane-protein.svg" alt="Mr Membrane Protein, the MemProtMD mascot, standing in a lipid bilayer" loading="lazy" width="1932" height="1740"></figure></section>';
   }
   /* parts of the home page that need more data: the pipeline, What's new, and a finding from the statistics */
   function homeExtras() {
