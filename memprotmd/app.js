@@ -62,6 +62,19 @@
   function shortId(id) { return canonId(id); }
   function extA(url, text, cls) { return '<a' + (cls ? ' class="' + cls + '"' : '') + ' href="' + esc(url) + '" target="_blank" rel="noopener">' + text + '</a>'; }
   function each(sel, fn) { Array.prototype.forEach.call(app.querySelectorAll(sel), fn); }
+  /* Downloads are saved under the entry's ID (pdb_00001a0s-ready.pdb). Browsers ignore a link's file name for files
+     from another site, so the file is fetched and saved from here; if that fails, the link opens as usual. */
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest && ev.target.closest('a[data-save]');
+    if (!a || ev.button || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey || a.classList.contains('saving')) return;
+    ev.preventDefault();
+    a.classList.add('saving');
+    fetch(a.href).then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(function (b) {
+      var u = URL.createObjectURL(b), t = document.createElement('a');
+      t.href = u; t.download = a.getAttribute('data-save'); document.body.appendChild(t); t.click(); t.remove();
+      setTimeout(function () { URL.revokeObjectURL(u); }, 60000);
+    }).catch(function () { window.open(a.href, '_blank', 'noopener'); }).then(function () { a.classList.remove('saving'); });
+  });
 
   /* ---------- data ---------- */
   function load() {
@@ -909,7 +922,8 @@
           '<button type="button" class="btn mol-open" id="dyn-open"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4v12l10-6z" fill="currentColor"/></svg>Play the simulation</button></div>' +
           '<div class="btns dyn-ctl" hidden><button type="button" class="btn ghost" id="dyn-play">Pause</button></div><p class="small muted dyn-status"></p></section>' +
         '<section class="panel stack"><h2>Downloads</h2><p class="small muted">Files are served from file storage. Licensed under Creative Commons Attribution 4.0.</p><div class="files">' + FILES.map(function (g) {
-          return '<div><h3>' + g[0] + '</h3><ul>' + g[1].map(function (f) { return '<li>' + extA(base + f[1], sim + '-' + f[0]) + '<span>' + f[2] + '</span></li>'; }).join('') + '</ul></div>';
+          return '<div><h3>' + g[0] + '</h3><ul>' + g[1].map(function (f) { var name = extId(pdb) + '-' + f[0];
+            return '<li><a href="' + esc(base + f[1]) + '" download="' + esc(name) + '" data-save="' + esc(name) + '" target="_blank" rel="noopener">' + f[2] + '</a><span>' + esc(name) + '</span></li>'; }).join('') + '</ul></div>';
         }).join('') + '</div></section>' + citeBox(pdb, cit) + '</div>';
       show(null, h, plain(pdbTitle(r.title || e[1], pdb)) + ' (' + PID(pdb) + ')');
       if (molMount.pdb !== pdb) { molMount.pdb = pdb; molMount.lipids = molMount.chains = null; }
