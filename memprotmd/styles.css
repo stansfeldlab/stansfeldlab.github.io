@@ -541,3 +541,9 @@ details.lig-full summary { cursor: pointer; color: var(--muted); }
 .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
 @media (max-width: 900px) { .grid3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .grid3 { grid-template-columns: 1fr; } }
+
+/* Papers with Mr Membrane Protein beside them */
+.papers-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: 1.5rem; align-items: center; }
+@media (max-width: 760px) { .papers-wrap { grid-template-columns: 1fr; } .papers-wrap .mascot { width: 160px; } }
+.tool { display: flex; flex-direction: column; }
+.tool .links { margin-top: auto; padding-top: 0.5rem; }
