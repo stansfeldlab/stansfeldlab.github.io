@@ -258,7 +258,7 @@
   function pageHome() {
     var latest = DB.pdb.slice().sort(function (a, b) { return String(b[5] || '').localeCompare(String(a[5] || '')); }).slice(0, 8);
     var tiles = [['gpcrs', '5t1a', 'G protein-coupled receptors'], ['ion_channels', '1k4c', 'Ion channels'], ['outer_membrane_proteins', '4kr4', 'Outer membrane proteins'], ['aquaporins', '5i32', 'Aquaporins'], ['abc_transporter', '4q4h', 'ABC transporters'], ['ligand_gated_ion_channels', '5tio', 'Ligand-gated ion channels']];
-    var roots = [['UniProt', 'UniProt', 'Proteins', 'Every structure of the same protein, by UniProt accession'], ['organism', 'organism', 'Organisms', 'By the source species of the membrane chains'],
+    var roots = [['organism', 'organism', 'Organisms', 'By the source species of the membrane chains'],
       ['topology', 'topology', 'Membrane topology', 'By the number of transmembrane helices or β-strands'], ['ligand', 'ligand', 'Bound ligands', 'Structures sharing a ligand, lipid, detergent or ion'],
       ['mpm', 'membrane_proteins', 'MemProtMD groups', 'Fold and family groups assigned from the simulations'], ['TCDB', 'TCDB', 'Transporter Classification Database', 'Channels, carriers and pumps by transport mechanism'], ['mpstruc', 'mpstruc', 'mpstruc', 'Membrane proteins of known structure, curated by family']];
     /* a random entry with an image, beside the introduction on wide screens; it can open in 3D in place */
@@ -276,7 +276,7 @@
       }).join('') + '</div></section>' +
       '<section class="grid2 home-pair"><div class="panel stack" id="home-news"><h2>What\'s new</h2><p class="small muted">Loading…</p></div><div class="panel stack" id="home-find"><h2>What the simulations show</h2><p class="small muted">Loading…</p></div></section>' +
       '<section><div class="head-row"><h2>Latest simulations</h2><a id="home-pipe2" href="' + href('status') + '" hidden></a></div><div class="panel"><div class="grid2">' + [latest.slice(0, 4), latest.slice(4)].map(function (g) { return '<div class="rowlist">' + g.map(function (r) { return rowLink({ db: 'PDB', acc: r[0], title: r[1], date: r[5] }); }).join('') + '</div>'; }).join('') + '</div></div></section>' +
-      '<section><div class="head-row"><h2>Browse by classification</h2></div><div class="grid2" style="gap:1rem">' + roots.map(function (r) {
+      '<section><div class="head-row"><h2>Browse by classification</h2></div><div class="grid3">' + roots.map(function (r) {
         var c = colById[r[0] + '|' + r[1]];
         return c ? '<a class="panel" style="text-decoration:none;color:inherit" href="' + refHref(r[0], r[1]) + '"><h3>' + r[2] + '</h3><p class="small muted">' + r[3] + '</p><p class="small" style="margin-top:.5rem"><span class="tag">' + num(c.n) + ' structures</span></p></a>' : '';
       }).join('') + '</div></section>' + homeTools() + homePapers() + '</div>';
