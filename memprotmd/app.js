@@ -1225,13 +1225,18 @@
       }
       return d;
     }
-    var W = L + xo * S + R, H = T + (zmax - zmin) * S + 10, up = am + half, lo = am - half;
+    var bh = th && th.bulk_thickness ? +th.bulk_thickness / 2 : null, thin = bh != null && th.annular_thickness ? 2 * half - 2 * bh : null;
+    var W = Math.max(L + xo * S + R, thin != null ? L + 330 : 0), H = T + (zmax - zmin) * S + 10 + (thin != null ? 16 : 0), up = am + half, lo = am - half;
     var h = '<svg class="topo" viewBox="0 0 ' + W.toFixed(0) + ' ' + H.toFixed(0) + '" width="' + W.toFixed(0) + '" height="' + H.toFixed(0) + '" role="img" aria-label="Topology of the chain relative to the bilayer">' +
       '<defs><marker id="topo-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--ss-strand)"/></marker></defs>' +
       '<rect class="topo-band" x="' + L + '" y="' + Y(up) + '" width="' + (xo * S).toFixed(1) + '" height="' + (half * 2 * S).toFixed(1) + '"/>' +
       '<line class="topo-plane" x1="' + L + '" x2="' + X(xo) + '" y1="' + Y(up) + '" y2="' + Y(up) + '"/><line class="topo-plane" x1="' + L + '" x2="' + X(xo) + '" y1="' + Y(lo) + '" y2="' + Y(lo) + '"/>' +
       '<line class="topo-measure" x1="40" x2="40" y1="' + Y(up) + '" y2="' + Y(lo) + '"/><line class="topo-measure" x1="34" x2="46" y1="' + Y(up) + '" y2="' + Y(up) + '"/><line class="topo-measure" x1="34" x2="46" y1="' + Y(lo) + '" y2="' + Y(lo) + '"/>' +
-      '<text class="topo-lbl" x="32" y="' + ((+Y(up) + +Y(lo)) / 2 + 4).toFixed(1) + '" text-anchor="end">' + (half * 2 / 10).toFixed(1) + '</text><text class="topo-lbl" x="32" y="' + ((+Y(up) + +Y(lo)) / 2 + 16).toFixed(1) + '" text-anchor="end">nm</text>';
+      '<text class="topo-lbl" x="32" y="' + ((+Y(up) + +Y(lo)) / 2 + 4).toFixed(1) + '" text-anchor="end">' + (half * 2).toFixed(1) + '</text><text class="topo-lbl" x="32" y="' + ((+Y(up) + +Y(lo)) / 2 + 16).toFixed(1) + '" text-anchor="end">\u00c5</text>';
+    if (thin != null) {
+      h += '<line class="topo-bulk" x1="' + L + '" x2="' + X(xo) + '" y1="' + Y(bh) + '" y2="' + Y(bh) + '"/><line class="topo-bulk" x1="' + L + '" x2="' + X(xo) + '" y1="' + Y(-bh) + '" y2="' + Y(-bh) + '"/>' +
+        '<text class="topo-lbl" x="' + L + '" y="' + (H - 6) + '">At protein ' + (2 * half).toFixed(1) + ' \u00c5 (shaded) \u00b7 bulk ' + (2 * bh).toFixed(1) + ' \u00c5 (dotted) \u00b7 ' + (thin < 0 ? '\u2212' : '+') + Math.abs(thin).toFixed(1) + ' \u00c5</text>';
+    }
     if (ov) pts.forEach(function (q, i) { var v = rows[i] ? parseFloat(rows[i][ov]) || 0 : 0; if (q && v > 0.02) h += '<circle class="topo-ov" cx="' + X(q[0]) + '" cy="' + Y(q[1]) + '" r="' + (1.5 + Math.sqrt(v) * 9).toFixed(1) + '"/>'; });
     shapes.forEach(function (sh) {
       var k = sh.k;
@@ -1342,6 +1347,45 @@
     });
     return out;
   }
+  /* zoom and pan for a plot in a scrolling box: buttons, ctrl/pinch wheel, two-finger pinch, drag to pan */
+  function zoomBox(box, st) {
+    var svg = box && box.querySelector('svg'); if (!svg) return;
+    var bw = +svg.getAttribute('width'), bh = +svg.getAttribute('height'); if (!bw || !bh) return;
+    var ctl = document.createElement('div'); ctl.className = 'zoom-ctl';
+    ctl.innerHTML = '<button type="button" data-z="out" aria-label="Zoom out">\u2212</button><button type="button" data-z="fit" aria-label="Fit to width">Fit</button><button type="button" data-z="in" aria-label="Zoom in">+</button>';
+    box.parentNode.insertBefore(ctl, box);
+    box.classList.add('zoomable'); box.style.maxHeight = Math.max(260, Math.min(bh + 20, innerHeight * 0.8)) + 'px';
+    function fit() { return Math.min(1, (box.clientWidth - 18) / bw); }
+    if (st.z == null) st.z = 1;
+    function set(z, cx, cy) {
+      z = Math.max(Math.min(fit(), 0.3), Math.min(4, z));
+      var r = box.getBoundingClientRect(); cx = cx == null ? box.clientWidth / 2 : cx - r.left; cy = cy == null ? box.clientHeight / 2 : cy - r.top;
+      var fx = (box.scrollLeft + cx) / (bw * st.z), fy = (box.scrollTop + cy) / (bh * st.z);
+      st.z = z; svg.setAttribute('width', Math.round(bw * z)); svg.setAttribute('height', Math.round(bh * z));
+      box.scrollLeft = fx * bw * z - cx; box.scrollTop = fy * bh * z - cy;
+    }
+    svg.setAttribute('width', Math.round(bw * st.z)); svg.setAttribute('height', Math.round(bh * st.z));
+    if (st.x != null) { box.scrollLeft = st.x; box.scrollTop = st.y; }
+    box.addEventListener('scroll', function () { st.x = box.scrollLeft; st.y = box.scrollTop; }, { passive: true });
+    ctl.addEventListener('click', function (e) { var b = e.target.closest('[data-z]'); if (!b) return; var k = b.getAttribute('data-z'); set(k === 'in' ? st.z * 1.25 : k === 'out' ? st.z / 1.25 : fit()); });
+    box.addEventListener('wheel', function (e) { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); set(st.z * Math.exp(-e.deltaY * 0.01), e.clientX, e.clientY); }, { passive: false });
+    var pts = {}, drag = null, pinch = null, moved = false;
+    box.addEventListener('pointerdown', function (e) {
+      pts[e.pointerId] = [e.clientX, e.clientY];
+      var k = Object.keys(pts);
+      if (k.length === 2) { var a = pts[k[0]], b = pts[k[1]]; pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), z: st.z }; drag = null; }
+      else if (e.pointerType === 'mouse' && e.button === 0) { drag = { x: e.clientX, y: e.clientY, l: box.scrollLeft, t: box.scrollTop }; moved = false; }
+    });
+    box.addEventListener('pointermove', function (e) {
+      if (!pts[e.pointerId]) return; pts[e.pointerId] = [e.clientX, e.clientY];
+      var k = Object.keys(pts);
+      if (pinch && k.length === 2) { var a = pts[k[0]], b = pts[k[1]]; set(pinch.z * Math.hypot(a[0] - b[0], a[1] - b[1]) / pinch.d, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); e.preventDefault(); return; }
+      if (drag) { var dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (!moved && Math.hypot(dx, dy) > 4) { moved = true; box.classList.add('panning'); } if (moved) { box.scrollLeft = drag.l - dx; box.scrollTop = drag.t - dy; } }
+    });
+    function up(e) { delete pts[e.pointerId]; if (Object.keys(pts).length < 2) pinch = null; drag = null; box.classList.remove('panning'); }
+    box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up); box.addEventListener('pointerleave', up);
+    box.addEventListener('click', function (e) { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+  }
   function snakeSvg(rows, th, ov, sel) {
     var tm = tmSpans(rows);
     if (!tm.length) return '';
@@ -1406,9 +1450,9 @@
     P.forEach(function (p) { if (p) { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); } });
     /* the bilayer: bulk thickness away from the protein, thinning (or thickening) to its annular thickness next to it */
     var am = th && th.annular_mid != null && th.bulk_mid != null ? +th.annular_mid - +th.bulk_mid : 0, ah = th && th.annular_thickness ? +th.annular_thickness / 2 : half;
-    var last = tm[tm.length - 1], pL = tm[0].cx - (tm[0].k === 'H' ? NW : 36) / 2 - 22, pR = last.cx + (last.k === 'H' ? NW : 36) / 2 + 22;
+    var last = tm[tm.length - 1], pL = tm[0].cx - (tm[0].k === 'H' ? NW : 36) / 2 - 22, pR = last.cx + (last.k === 'H' ? NW : 36) / 2 + 46;
     var top = Math.max(half, am + ah), bot = Math.min(-half, am - ah);
-    y0 = Math.min(y0, Yz(top)) - 34; y1 = Math.max(y1, Yz(bot)) + 26; x0 = Math.min(x0, 0, pL - 120) - 20; x1 = Math.max(x1, W, pR + 60) + 20;
+    y0 = Math.min(y0, Yz(top)) - 34; y1 = Math.max(y1, Yz(bot)) + 26; x0 = Math.min(x0, 0, pL - 120) - 20; x1 = Math.max(x1, W, pR + 110) + 20;
     function edge(zb, za) {
       var b = Yz(zb).toFixed(1), a = Yz(za).toFixed(1);
       return x0 + ',' + b + ' L' + (pL - 40) + ',' + b + ' C' + (pL - 18) + ',' + b + ' ' + (pL - 22) + ',' + a + ' ' + pL + ',' + a + ' L' + pR + ',' + a + ' C' + (pR + 22) + ',' + a + ' ' + (pR + 18) + ',' + b + ' ' + (pR + 40) + ',' + b + ' L' + x1 + ',' + b;
@@ -1424,7 +1468,9 @@
       '<g class="sn-dim"><line x1="' + ax + '" x2="' + ax + '" y1="' + (Yz(half) + 3) + '" y2="' + (Yz(-half) - 3) + '"/><path d="M' + (ax - 3.5) + ',' + (Yz(half) + 8) + ' L' + ax + ',' + (Yz(half) + 2) + ' L' + (ax + 3.5) + ',' + (Yz(half) + 8) + ' M' + (ax - 3.5) + ',' + (Yz(-half) - 8) + ' L' + ax + ',' + (Yz(-half) - 2) + ' L' + (ax + 3.5) + ',' + (Yz(-half) - 8) + '"/>' +
       '<text x="' + (ax + 7) + '" y="' + (Yz(0) - 2) + '">' + bulkT.toFixed(1) + ' \u00c5</text><text class="sub" x="' + (ax + 7) + '" y="' + (Yz(0) + 10) + '">bulk</text></g>';
     if (th && th.annular_thickness) {
-      var d = annT - bulkT;
+      var d = annT - bulkT, bx = pR - 10;
+      h += '<g class="sn-dim"><line x1="' + bx + '" x2="' + bx + '" y1="' + (Yz(am + ah) + 3) + '" y2="' + (Yz(am - ah) - 3) + '"/><path d="M' + (bx - 3.5) + ',' + (Yz(am + ah) + 8) + ' L' + bx + ',' + (Yz(am + ah) + 2) + ' L' + (bx + 3.5) + ',' + (Yz(am + ah) + 8) + ' M' + (bx - 3.5) + ',' + (Yz(am - ah) - 8) + ' L' + bx + ',' + (Yz(am - ah) - 2) + ' L' + (bx + 3.5) + ',' + (Yz(am - ah) - 8) + '"/>' +
+        '<text x="' + (bx + 7) + '" y="' + (Yz(am) - 8) + '">' + annT.toFixed(1) + ' \u00c5</text><text class="sub" x="' + (bx + 7) + '" y="' + (Yz(am) + 4) + '">at protein</text><text class="sub" x="' + (bx + 7) + '" y="' + (Yz(am) + 16) + '">' + (d >= 0 ? '+' : '\u2212') + Math.abs(d).toFixed(1) + ' \u00c5</text></g>';
       h += '<text class="sn-side" x="' + (x0 + 6) + '" y="__CY__">Bilayer ' + bulkT.toFixed(1) + ' \u00c5 thick in bulk, ' + annT.toFixed(1) + ' \u00c5 next to the protein (' + (d >= 0 ? '+' : '\u2212') + Math.abs(d).toFixed(1) + ' \u00c5 from bulk)</text>';
     }
     /* backbone trace, broken where residues are left out */
@@ -1548,6 +1594,7 @@
           '<p class="small" id="cv-sel">' + selText() + '</p>' +
           (rows.length ? '<h3>Sequence view</h3><p class="small muted">Contacts along the sequence, as the share of the simulation each residue spends within 6 Å of each group: pale is rarely, strong is always. Helices are blue, strands green. Click a residue to select it; shift-click to extend the selection.</p><div class="ct-key" aria-hidden="true"><span>0%</span><i class="seq-key"></i><span>100%</span></div>' + seqSvgs(rows, tracks, cv.sel) : '');
         wire();
+        cv.zoom = cv.zoom || {}; zoomBox(host.querySelector('.topo-box'), cv.zoom[cv.view] || (cv.zoom[cv.view] = {}));
       }
       function setSel(a, b) {
         cv.sel = a == null ? null : [Math.min(a, b), Math.max(a, b)];
