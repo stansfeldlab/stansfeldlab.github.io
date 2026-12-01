@@ -1270,7 +1270,7 @@
      Both are drawn from the per-residue table: DSSP code, average position (x, y, and z from the bilayer
      centre) and contacts. Transmembrane helices and strands are runs of one kind of secondary structure that
      cross the hydrophobic core. */
-  var SN_R = 7, SN_ZS = 7.2, SN_MAXLOOP = 34, SN_KEEP = 9;
+  var SN_R = 7, SN_RS = 10, SN_ZS = 7.2, SN_MAXLOOP = 34, SN_KEEP = 9;
   function snZ(r) { var z = parseFloat(r.z); return isFinite(z) ? z : NaN; }
   function tmSpans(rows) {
     var runs = [], cur = null;
@@ -1306,10 +1306,11 @@
     var v = Math.min(1, Math.max(0, parseFloat(r[ov]) || 0)), t = Math.sqrt(v);
     return v < 0.005 ? ['var(--surface)', 0] : ['color-mix(in oklab, var(--heat-pos) ' + Math.round(t * 100) + '%, var(--surface))', t > 0.62 ? 1 : 0];
   }
-  function resDot(r, i, x, y, ov, sel, extra) {
+  function resDot(r, i, x, y, ov, sel, extra, rad) {
+    var R = rad || SN_R;
     var f = resFill(r, ov), on = sel && i >= sel[0] && i <= sel[1], v = ov ? Math.round(100 * (parseFloat(r[ov]) || 0)) : null;
-    return '<g class="sn-r' + (on ? ' on' : '') + (extra || '') + '" data-res="' + i + '-' + i + '" tabindex="-1"><circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + SN_R + '" style="fill:' + f[0] + '"/>' +
-      '<text x="' + x.toFixed(1) + '" y="' + (y + 2.9).toFixed(1) + '" text-anchor="middle"' + (f[1] ? ' class="on-dark"' : '') + '>' + (AA1[r.resName] || 'X') + '</text>' +
+    return '<g class="sn-r' + (on ? ' on' : '') + (extra || '') + '" data-res="' + i + '-' + i + '" tabindex="-1"><circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + R + '" style="fill:' + f[0] + '"/>' +
+      '<text x="' + x.toFixed(1) + '" y="' + (y + R * 0.41).toFixed(1) + '" text-anchor="middle"' + (R > SN_R ? ' style="font-size:' + (R * 1.2).toFixed(1) + 'px"' : '') + (f[1] ? ' class="on-dark"' : '') + '>' + (AA1[r.resName] || 'X') + '</text>' +
       '<title>' + esc(r.resName + ' ' + r.resSeq) + (v != null ? ': ' + v + '% of the simulation in contact' : '') + '</title></g>';
   }
   /* for strands: which residues face out of the barrel, into the lipids */
@@ -1331,7 +1332,7 @@
   function snakeSvg(rows, th, ov, sel) {
     var tm = tmSpans(rows);
     if (!tm.length) return '';
-    var half = th && th.bulk_thickness ? +th.bulk_thickness / 2 : 20, P = [], out = facingOut(rows, tm), x = 40, NW = 64, labels = [];
+    var half = th && th.bulk_thickness ? +th.bulk_thickness / 2 : 20, P = [], out = facingOut(rows, tm), x = 40, NW = 76, labels = [];
     function Yz(z) { return -z * SN_ZS; }
     /* transmembrane columns */
     tm.forEach(function (t, n) {
@@ -1344,9 +1345,9 @@
       var b = sxx ? sxz / sxx : 0, minb = t.k === 'H' ? 1.05 : 2.6;
       if (Math.abs(b) < minb) b = (b < 0 ? -1 : 1) * minb;
       t.dir = b > 0 ? 1 : -1;
-      var w = t.k === 'H' ? NW : 30, cx = x + w / 2;
+      var w = t.k === 'H' ? NW : 36, cx = x + w / 2;
       idx.forEach(function (i, j) {
-        var px = t.k === 'H' ? cx + (((j * 100) % 360) / 360 - 0.5) * NW : cx + (out[i] ? 8 : -8);
+        var px = t.k === 'H' ? cx + (((j * 100) % 360) / 360 - 0.5) * NW : cx + (out[i] ? 10 : -10);
         P[i] = [px, Yz(mz + b * (j - mk))];
       });
       labels.push([cx, t]);
@@ -1358,10 +1359,10 @@
     var gaps = [], gapAt = null;
     function place(list, A, B, up) {
       var n = list.length; if (!n) return;
-      var ax = A[0], bx = B[0], base = up ? Math.min(A[1], B[1]) : Math.max(A[1], B[1]), a = Math.max(12, Math.abs(bx - ax) / 2), L = (n + 1) * (2 * SN_R + 2);
+      var ax = A[0], bx = B[0], base = up ? Math.min(A[1], B[1]) : Math.max(A[1], B[1]), a = Math.max(12, Math.abs(bx - ax) / 2), L = (n + 1) * (2 * SN_RS + 2);
       var bb = Math.sqrt(Math.max(0, 2 * Math.pow(L / Math.PI, 2) - a * a)); bb = Math.max(16, Math.min(bb, 240));
       var mx = (ax + bx) / 2, sx = ax < bx ? 1 : -1, K = 400, pts = [], cum = [0];
-      for (var q = 0; q <= K; q++) { var t = Math.PI * (1 - q / K); pts.push([mx - sx * a * Math.cos(t), base + (up ? -1 : 1) * bb * Math.sin(t)]); if (q) cum.push(cum[q - 1] + Math.hypot(pts[q][0] - pts[q - 1][0], pts[q][1] - pts[q - 1][1])); }
+      for (var q = 0; q <= K; q++) { var t = Math.PI * (1 - q / K); pts.push([mx + sx * a * Math.cos(t), base + (up ? -1 : 1) * bb * Math.sin(t)]); if (q) cum.push(cum[q - 1] + Math.hypot(pts[q][0] - pts[q - 1][0], pts[q][1] - pts[q - 1][1])); }
       var tot = cum[K], q2 = 0;
       list.forEach(function (i, j) {
         var want = tot * (j + 1) / (n + 1); while (q2 < K && cum[q2] < want) q2++;
@@ -1383,7 +1384,7 @@
       var l = []; for (var i = from; i !== to + sign; i += sign) l.push(i);
       var gone = 0; if (l.length > 14) { gone = l.length - 12; l = l.slice(0, 12); }
       var A = P[at], up = snZ(rows[at]) > 0;
-      l.forEach(function (i, j) { P[i] = [A[0] - sign * (j % 2 ? 9 : 0) - sign * 4, A[1] + (up ? -1 : 1) * (j + 1) * (2 * SN_R + 1)]; });
+      l.forEach(function (i, j) { P[i] = [A[0] + sign * ((j % 2 ? 11 : 0) + 6), A[1] + (up ? -1 : 1) * (j + 1) * (2 * SN_RS + 1)]; });
       return gone ? [l[l.length - 1], gone, up] : null;
     }
     var nt = tm[0].a > 0 ? tail(tm[0].a - 1, 0, tm[0].a, -1) : null, ctl = tm[tm.length - 1].b < rows.length - 1 ? tail(tm[tm.length - 1].b + 1, rows.length - 1, tm[tm.length - 1].b, 1) : null;
@@ -1395,13 +1396,17 @@
       '<line class="sn-plane" x1="' + x0 + '" x2="' + x1 + '" y1="' + Yz(half) + '" y2="' + Yz(half) + '"/><line class="sn-plane" x1="' + x0 + '" x2="' + x1 + '" y1="' + Yz(-half) + '" y2="' + Yz(-half) + '"/>' +
       '<text class="sn-side" x="' + (x0 + 6) + '" y="' + (Yz(half) - 6) + '">Upper leaflet</text><text class="sn-side" x="' + (x0 + 6) + '" y="' + (Yz(-half) + 14) + '">Lower leaflet</text>';
     /* backbone trace, broken where residues are left out */
-    var seg = [], d = '';
-    rows.forEach(function (r, i) { if (P[i]) seg.push(P[i]); else if (seg.length) { d += 'M' + seg.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join('L'); seg = []; } });
-    if (seg.length) d += 'M' + seg.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join('L');
+    var inH = []; tm.forEach(function (t) { if (t.k === 'H') for (var k = t.a; k < t.b; k++) inH[k] = 1; });
+    var d = '', pen = false;
+    rows.forEach(function (r, i) {
+      if (!P[i]) { pen = false; return; }
+      var xy = P[i][0].toFixed(1) + ',' + P[i][1].toFixed(1);
+      d += (pen && !inH[i - 1] ? 'L' : 'M') + xy; pen = true;
+    });
     h += '<path class="sn-trace" d="' + d + '"/>';
     gaps.forEach(function (g) {
       var l = g[0], a = P[l[SN_KEEP - 1]], b = P[l[SN_KEEP + 1]], at = g[2]; if (!a || !b) return;
-      var tx = at ? at[0][0] : (a[0] + b[0]) / 2, ty = at ? at[0][1] + (at[1] ? -SN_R - 6 : SN_R + 14) : (a[1] + b[1]) / 2;
+      var tx = at ? at[0][0] : (a[0] + b[0]) / 2, ty = at ? at[0][1] + (at[1] ? -SN_RS - 6 : SN_RS + 14) : (a[1] + b[1]) / 2;
       h += '<line class="sn-gap" x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '"/><text class="sn-gapt" x="' + tx.toFixed(1) + '" y="' + ty.toFixed(1) + '" text-anchor="middle">' + g[1] + ' more</text>';
       if (at) { y0 = Math.min(y0, ty - 12); y1 = Math.max(y1, ty + 4); }
     });
@@ -1413,7 +1418,7 @@
     });
     var ends = [['N', 0], ['C', rows.length - 1]];
     ends.forEach(function (e) { var p = P[e[1]]; if (p) h += '<text class="sn-end" x="' + (p[0] - 14) + '" y="' + (p[1] + 4) + '" text-anchor="end">' + e[0] + '</text>'; });
-    rows.forEach(function (r, i) { if (P[i]) h += resDot(r, i, P[i][0], P[i][1], ov, sel, out[i] ? ' out' : ''); });
+    rows.forEach(function (r, i) { if (P[i]) h += resDot(r, i, P[i][0], P[i][1], ov, sel, out[i] ? ' out' : '', SN_RS); });
     var VW = x1 - x0, VH = y1 - y0;
     h = h.replace(/__X0__/g, x0).replace(/__W__/g, VW);
     return '<svg class="snake" viewBox="' + x0 + ' ' + y0 + ' ' + VW + ' ' + VH + '" width="' + Math.round(VW) + '" height="' + Math.round(VH) + '" role="img" aria-label="Snake plot of the chain">' + h + '</svg>';
