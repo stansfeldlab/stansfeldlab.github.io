@@ -529,3 +529,10 @@ details.stalled li { display: grid; grid-template-columns: 4.5rem minmax(0, 12re
 .mascot.playing { background: none; padding: 0; }
 .tools-wrap .mascot.playing { grid-column: 1 / -1; width: auto; max-width: 720px; }
 .tools-wrap .mascot.playing + .tools { grid-column: 1 / -1; }
+
+/* ligands by CCD code */
+a.lig { text-decoration: none; white-space: nowrap; }
+a.lig b { font-weight: 600; }
+a.lig:hover { text-decoration: underline; }
+.lig-full { max-width: 46rem; overflow-wrap: anywhere; }
+details.lig-full summary { cursor: pointer; color: var(--muted); }
