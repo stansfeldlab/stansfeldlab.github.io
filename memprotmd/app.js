@@ -80,6 +80,8 @@
   function ionFix(t) { return String(t || '').replace(/\b(Mg|Ca|Zn|Na|K|Cu|Fe|Mn|Ni|Co|Cl|H|Li|Cd|Ba|Sr|Cs|Rb) (\d[+\-\u2212]|[+\-\u2212](?=[,.;:)\/]| [a-z]|$))/g, '$1$2'); }
   /* four-character PDB codes are shown in capitals, extended ones (pdb_00001abc) as the PDB writes them */
   function PID(p) { p = String(p).toLowerCase(); var m = p.match(/^pdb_0000([0-9a-z]{4})$/); return m ? m[1].toUpperCase() : /^pdb_/.test(p) ? p : p.toUpperCase(); }
+  /* the extended form, pdb_00001a0s, shown beside the four-character code whichever form the data uses */
+  function extId(p) { p = String(p).toLowerCase(); return /^pdb_/.test(p) ? p : altId(p) || p; }
   /* the code other databases (PDBe, PDBj, OPM, PDBTM) look entries up by */
   function pdbCode(p) { p = String(p).toLowerCase(); var m = p.match(/^pdb_0000([0-9a-z]{4})$/); return m ? m[1] : p; }
   /* The PDB's extended IDs pad a code with zeros to eight characters after pdb_: 1k4c is pdb_00001k4c, and a
@@ -331,8 +333,8 @@
           return '<div class="panel" data-job="' + esc(j.id) + '"><div class="job-top">' +
             (page ? '<a href="' + esc(page) + '" target="_blank" rel="noopener" title="' + esc(j.id) + ' at the RCSB PDB"><img src="' + esc(rcsbImg(j.id)) + '" alt="' + esc(j.id) + ' at the RCSB PDB" loading="lazy" onerror="this.onerror=null;this.src=\'' + PH + '\'"></a>' : imgTag('pdb100', sid)) + '<div>' +
             (byId[sid] ? '<a class="mono" style="font-size:1.25rem;font-weight:500;text-decoration:none" href="' + refHref('PDB', sid) + '">' + esc(PID(j.id)) + '</a>' : '<span class="mono" style="font-size:1.25rem;font-weight:500">' + esc(PID(j.id)) + '</span>') +
-            (PID(j.id) !== String(j.id).toLowerCase() ? ' <span class="mono small muted">' + esc(String(j.id).toLowerCase()) + '</span>' : '') +
-            '<p class="small muted">' + esc(j.status.charAt(0).toUpperCase() + j.status.slice(1)) + ' since ' + esc(fmtDate(j.time)) + (page ? ' · ' + extA(page, 'RCSB PDB ↗') : '') + '</p></div></div>' +
+            (PID(j.id) !== extId(j.id) ? ' <span class="mono small muted">' + esc(extId(j.id)) + '</span>' : '') +
+            '<p class="small muted">' + esc(j.status.charAt(0).toUpperCase() + j.status.slice(1)) + ' since ' + esc(fmtDate(j.time)) + (page ? '<br>' + extA(page, 'RCSB PDB ↗') : '') + '</p></div></div>' +
             '<div class="steps">' + STAGES.map(function (st, i) { return '<span class="' + (i < at ? 'done' : i === at ? 'now' : '') + '">' + st.charAt(0).toUpperCase() + st.slice(1) + '</span>'; }).join('') + '</div></div>';
         }).join('') + '</div>' + (jobs.length ? '' : '<p class="muted">' + (old ? 'Nothing was part-way through the pipeline at the last report.' : 'Nothing is running through the pipeline at the moment.') + '</p>') +
         (stalled.length ? '<details class="stalled" id="st-stalled"><summary>Waiting or stopped <span class="muted">· ' + num(stalled.length) + '</span></summary><p class="small muted">Structures the pipeline has found but not finished, so they are not in the database yet: ' + parts.join(', ') + '. Stopped jobs need restarting by hand.</p><ul>' + stalled.map(function (j) {
@@ -547,12 +549,12 @@
   function citeBox(pdb, cit) {
     var u = SITE + 'pdb/' + pdb + '/', P = PID(pdb);
     return '<section class="panel stack"><h2>Cite this entry</h2><p class="cite">' + esc(CITE).replace('doi:10.1093/nar/gky1047', extA('https://doi.org/10.1093/nar/gky1047', 'doi:10.1093/nar/gky1047')) + '</p>' +
-      '<p class="small muted">Entry: MemProtMD PDB ' + P + (P !== pdb ? ' (' + esc(pdb) + ')' : '') + ', <a href="' + esc(u) + '">' + esc(u) + '</a> (accessed ' + today() + '). Please also cite the original structure' + (cit && cit.DOI ? ', ' + extA('https://doi.org/' + cit.DOI, 'doi:' + esc(cit.DOI)) : '') + '.</p>' +
+      '<p class="small muted">Entry: MemProtMD PDB ' + P + (P !== extId(pdb) ? ' (' + esc(extId(pdb)) + ')' : '') + ', <a href="' + esc(u) + '">' + esc(u) + '</a> (accessed ' + today() + '). Please also cite the original structure' + (cit && cit.DOI ? ', ' + extA('https://doi.org/' + cit.DOI, 'doi:' + esc(cit.DOI)) : '') + '.</p>' +
       '<div class="btns"><button class="btn ghost" type="button" data-copy="txt">Copy citation</button><button class="btn ghost" type="button" data-copy="bib">Copy BibTeX</button><span class="small muted" id="cite-msg" role="status"></span></div></section>';
   }
   function wireCite(pdb, cit) {
     var u = SITE + 'pdb/' + pdb + '/', P = PID(pdb);
-    var txt = CITE + '\nMemProtMD entry PDB ' + P + (P !== pdb ? ' (' + pdb + ')' : '') + ', ' + u + ' (accessed ' + today() + ').' + (cit && cit.DOI ? '\nOriginal structure: doi:' + cit.DOI : '');
+    var txt = CITE + '\nMemProtMD entry PDB ' + P + (P !== extId(pdb) ? ' (' + extId(pdb) + ')' : '') + ', ' + u + ' (accessed ' + today() + ').' + (cit && cit.DOI ? '\nOriginal structure: doi:' + cit.DOI : '');
     var bib = CITE_BIB + '\n@misc{memprotmd_' + pdb + ',\n  title = {{MemProtMD} entry {PDB} ' + P + '},\n  howpublished = {\\url{' + u + '}},\n  note = {Accessed ' + today() + '}\n}';
     each('[data-copy]', function (b) {
       b.addEventListener('click', function () {
@@ -882,7 +884,7 @@
       var h = '<div class="stack-lg"><div class="cols entry"><div class="herocol"><div class="well herowell" id="mol-host"><img class="heroimg' + (fl ? ' flipped' : '') + '" src="' + (imgUrl('pdbhero', pdb) || PH) + '"' + fbAttr('pdbhero', pdb) + ' alt="' + esc(PID(pdb)) + ' in its simulated bilayer" onerror="mpmFb(this)">' +
           '<button type="button" class="btn mol-open" id="mol-open"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 17 6v8l-7 4-7-4V6z M10 2v8m0 0 7-4m-7 4-7-4m7 4v8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>3D view</button></div><div id="mol-ctrl"></div></div>' +
         '<div class="stack"><div class="pagehead">' + crumbs([['Home', href('home')], ['Structures', refHref('mpm', 'membrane_proteins')], [PID(pdb), null]]) +
-        '<h1>' + ttl(pdbTitle(r.title || e[1], pdb)) + '</h1><div class="idline"><span class="tag">PDB ' + PID(pdb) + '</span>' + (PID(pdb) !== pdb ? '<span class="mono small muted">' + esc(pdb) + '</span>' : '') + '' + ((r.subtitle || e[2]) ? '<span>' + esc(sentence(r.subtitle || e[2])) + '</span>' : '') + '</div></div>' +
+        '<h1>' + ttl(pdbTitle(r.title || e[1], pdb)) + '</h1><div class="idline"><span class="tag">PDB ' + PID(pdb) + '</span>' + (PID(pdb) !== extId(pdb) ? '<span class="mono small muted">' + esc(extId(pdb)) + '</span>' : '') + '' + ((r.subtitle || e[2]) ? '<span>' + esc(sentence(r.subtitle || e[2])) + '</span>' : '') + '</div></div>' +
         '<dl class="facts">' + [['Released', fmtDate(e[5])], ['Method', esc(sentence(e[3] || ''))], ['Resolution', e[4] ? Number(e[4]).toFixed(2).replace(/0$/, '') + ' Å' : ''], ['Organism', orgNames(e).map(function (n) { return '<a href="' + href('search/text') + '?o=' + encodeURIComponent(n) + '"><i>' + esc(n) + '</i></a>'; }).join(', ')],
           ['Ligands', esc((r.ligands || []).map(function (l) { return sentence(l.description); }).join(', '))], ['Keywords', esc((r.keywords || []).join(', '))]].filter(function (p) { return p[1]; }).map(function (p) { return '<dt>' + p[0] + '</dt><dd>' + p[1] + '</dd>'; }).join('') + '</dl>' +
         (cit.title ? '<p class="cite">' + esc(ionFix(cit.title)) + ' <span class="muted">' + (r.primary_authors || []).slice(0, 4).map(function (n) { return '<a href="' + authorHref(String(n).trim()) + '">' + esc(String(n).trim().replace(/\.$/, '')) + '</a>'; }).join(', ') + ((r.primary_authors || []).length > 4 ? ' et al' : '') + '. ' + esc([cit.journal, cit.year].filter(Boolean).join(' ')) + '.</span> ' + (cit.DOI ? extA('https://doi.org/' + cit.DOI, 'doi:' + esc(cit.DOI)) : '') + '</p>' : '') +
