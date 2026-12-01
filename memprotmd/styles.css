@@ -551,7 +551,10 @@ details.lig-full summary { cursor: pointer; color: var(--muted); }
 /* snake plot and top view */
 .snake { display: block; font-family: var(--sans); }
 .snake .sn-band { fill: var(--tint); }
-.snake .sn-plane { stroke: var(--muted); stroke-dasharray: 3 3; stroke-width: 1; }
+.snake .sn-plane { fill: none; stroke: var(--muted); stroke-dasharray: 3 3; stroke-width: 1; }
+.snake .sn-dim line, .snake .sn-dim path { stroke: var(--muted); stroke-width: 1; fill: none; }
+.snake .sn-dim text { fill: var(--ink); font-size: 10.5px; font-weight: 600; }
+.snake .sn-dim text.sub { fill: var(--muted); font-weight: 400; font-size: 9.5px; }
 .snake .sn-side, .snake .sn-gapt, .snake .sn-end { fill: var(--muted); font-size: 10px; }
 .snake .sn-end { font-weight: 600; font-size: 12px; }
 .snake .sn-tm, .snake .wh-tm { fill: var(--ink); font-size: 11px; font-weight: 600; }

@@ -1404,10 +1404,29 @@
     /* bounds */
     var x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
     P.forEach(function (p) { if (p) { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); } });
-    y0 = Math.min(y0, Yz(half)) - 34; y1 = Math.max(y1, Yz(-half)) + 26; x0 = Math.min(x0, 0) - 20; x1 = Math.max(x1, W) + 20;
-    var h = '<rect class="sn-band" x="__X0__" y="' + Yz(half) + '" width="__W__" height="' + (2 * half * SN_ZS) + '"/>' +
-      '<line class="sn-plane" x1="' + x0 + '" x2="' + x1 + '" y1="' + Yz(half) + '" y2="' + Yz(half) + '"/><line class="sn-plane" x1="' + x0 + '" x2="' + x1 + '" y1="' + Yz(-half) + '" y2="' + Yz(-half) + '"/>' +
-      '<text class="sn-side" x="' + (x0 + 6) + '" y="' + (Yz(half) - 6) + '">Upper leaflet</text><text class="sn-side" x="' + (x0 + 6) + '" y="' + (Yz(-half) + 14) + '">Lower leaflet</text>';
+    /* the bilayer: bulk thickness away from the protein, thinning (or thickening) to its annular thickness next to it */
+    var am = th && th.annular_mid != null && th.bulk_mid != null ? +th.annular_mid - +th.bulk_mid : 0, ah = th && th.annular_thickness ? +th.annular_thickness / 2 : half;
+    var last = tm[tm.length - 1], pL = tm[0].cx - (tm[0].k === 'H' ? NW : 36) / 2 - 22, pR = last.cx + (last.k === 'H' ? NW : 36) / 2 + 22;
+    var top = Math.max(half, am + ah), bot = Math.min(-half, am - ah);
+    y0 = Math.min(y0, Yz(top)) - 34; y1 = Math.max(y1, Yz(bot)) + 26; x0 = Math.min(x0, 0, pL - 120) - 20; x1 = Math.max(x1, W, pR + 60) + 20;
+    function edge(zb, za) {
+      var b = Yz(zb).toFixed(1), a = Yz(za).toFixed(1);
+      return x0 + ',' + b + ' L' + (pL - 40) + ',' + b + ' C' + (pL - 18) + ',' + b + ' ' + (pL - 22) + ',' + a + ' ' + pL + ',' + a + ' L' + pR + ',' + a + ' C' + (pR + 22) + ',' + a + ' ' + (pR + 18) + ',' + b + ' ' + (pR + 40) + ',' + b + ' L' + x1 + ',' + b;
+    }
+    function edgeBack(zb, za) {
+      var b = Yz(zb).toFixed(1), a = Yz(za).toFixed(1);
+      return x1 + ',' + b + ' L' + (pR + 40) + ',' + b + ' C' + (pR + 18) + ',' + b + ' ' + (pR + 22) + ',' + a + ' ' + pR + ',' + a + ' L' + pL + ',' + a + ' C' + (pL - 22) + ',' + a + ' ' + (pL - 18) + ',' + b + ' ' + (pL - 40) + ',' + b + ' L' + x0 + ',' + b;
+    }
+    var ax = x0 + 22, bulkT = 2 * half, annT = 2 * ah;
+    var h = '<path class="sn-band" d="M' + edge(half, am + ah) + ' L' + edgeBack(-half, am - ah) + ' Z"/>' +
+      '<path class="sn-plane" d="M' + edge(half, am + ah) + '"/><path class="sn-plane" d="M' + edge(-half, am - ah) + '"/>' +
+      '<text class="sn-side" x="' + (x0 + 6) + '" y="' + (Yz(half) - 6) + '">Upper leaflet</text><text class="sn-side" x="' + (x0 + 6) + '" y="' + (Yz(-half) + 14) + '">Lower leaflet</text>' +
+      '<g class="sn-dim"><line x1="' + ax + '" x2="' + ax + '" y1="' + (Yz(half) + 3) + '" y2="' + (Yz(-half) - 3) + '"/><path d="M' + (ax - 3.5) + ',' + (Yz(half) + 8) + ' L' + ax + ',' + (Yz(half) + 2) + ' L' + (ax + 3.5) + ',' + (Yz(half) + 8) + ' M' + (ax - 3.5) + ',' + (Yz(-half) - 8) + ' L' + ax + ',' + (Yz(-half) - 2) + ' L' + (ax + 3.5) + ',' + (Yz(-half) - 8) + '"/>' +
+      '<text x="' + (ax + 7) + '" y="' + (Yz(0) - 2) + '">' + bulkT.toFixed(1) + ' \u00c5</text><text class="sub" x="' + (ax + 7) + '" y="' + (Yz(0) + 10) + '">bulk</text></g>';
+    if (th && th.annular_thickness) {
+      var d = annT - bulkT;
+      h += '<text class="sn-side" x="' + (x0 + 6) + '" y="__CY__">Bilayer ' + bulkT.toFixed(1) + ' \u00c5 thick in bulk, ' + annT.toFixed(1) + ' \u00c5 next to the protein (' + (d >= 0 ? '+' : '\u2212') + Math.abs(d).toFixed(1) + ' \u00c5 from bulk)</text>';
+    }
     /* backbone trace, broken where residues are left out */
     var inH = []; tm.forEach(function (t) { if (t.k === 'H') for (var k = t.a; k < t.b; k++) inH[k] = 1; });
     var d = '', pen = false;
@@ -1432,6 +1451,7 @@
     var ends = [['N', 0], ['C', rows.length - 1]];
     ends.forEach(function (e) { var p = P[e[1]]; if (p) h += '<text class="sn-end" x="' + (p[0] - 14) + '" y="' + (p[1] + 4) + '" text-anchor="end">' + e[0] + '</text>'; });
     rows.forEach(function (r, i) { if (P[i]) h += resDot(r, i, P[i][0], P[i][1], ov, sel, out[i] ? ' out' : '', SN_RS); });
+    if (h.indexOf('__CY__') > 0) { h = h.replace('__CY__', (y1 + 2).toFixed(1)); y1 += 12; }
     var VW = x1 - x0, VH = y1 - y0;
     h = h.replace(/__X0__/g, x0).replace(/__W__/g, VW);
     return '<svg class="snake" viewBox="' + x0 + ' ' + y0 + ' ' + VW + ' ' + VH + '" width="' + Math.round(VW) + '" height="' + Math.round(VH) + '" role="img" aria-label="Snake plot of the chain">' + h + '</svg>';
