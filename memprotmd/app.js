@@ -195,14 +195,14 @@
   var pending = '';
 
   /* ---------- home ---------- */
-  /* [name, what it does, GitHub, paper: [first author, year, journal, DOI or '' when in preparation, title]] */
+  /* [name, what it does, GitHub, paper: [authors as cited (two: 'X & Y', more: 'X et al.'), year, journal, DOI or '' when in preparation, title]] */
   var TOOLS = [
-    ['MemProtMD notebooks', 'Run the MemProtMD pipeline on your own structure in Google Colab.', 'https://github.com/pstansfeld/memprotmd', ['Stansfeld', '2015', 'Structure', '10.1016/j.str.2015.05.006', 'MemProtMD: automated insertion of membrane protein structures into explicit lipid membranes']],
-    ['MemPrO', 'Orient a membrane protein in the bilayer, and build a coarse-grained system around it with Insane4MemPrO.', 'https://github.com/pstansfeld/MemPrO', ['Parrag', '2026', 'J Chem Theory Comput', '10.1021/acs.jctc.5c01433', 'MemPrO: a predictive tool for membrane protein orientation']],
-    ['MemPrOD', 'Predict how the bilayer deforms around a membrane protein.', 'https://github.com/pstansfeld/MemPrOD', ['Parrag', '', 'in preparation', '', '']],
-    ['CG2AT', 'Convert coarse-grained systems back to atomistic detail.', 'https://github.com/pstansfeld/cg2at-lite', ['Vickery', '2021', 'J Chem Theory Comput', '10.1021/acs.jctc.1c00295', 'CG2AT2: an enhanced fragment-based approach for serial multi-scale molecular dynamics simulations']],
-    ['CCD2MD', 'Set up molecular dynamics simulations from co-folded complexes.', 'https://github.com/pstansfeld/CCD2MD', ['Blow', '2025', 'J Chem Inf Model', '10.1021/acs.jcim.5c02066', 'CCD2MD: a suite of packages for preparing co-folded outputs for molecular dynamics simulations']],
-    ['PyLipID', 'Analyse protein–lipid interactions in membrane protein simulations.', 'https://github.com/pstansfeld/PyLipID', ['Song', '2022', 'J Chem Theory Comput', '10.1021/acs.jctc.1c00708', 'PyLipID: a Python package for analysis of protein–lipid interactions from molecular dynamics simulations']]
+    ['MemProtMD notebooks', 'Run the MemProtMD pipeline on your own structure in Google Colab.', 'https://github.com/pstansfeld/memprotmd', ['Stansfeld et al.', '2015', 'Structure', '10.1016/j.str.2015.05.006', 'MemProtMD: automated insertion of membrane protein structures into explicit lipid membranes']],
+    ['MemPrO', 'Orient a membrane protein in the bilayer, and build a coarse-grained system around it with Insane4MemPrO.', 'https://github.com/pstansfeld/MemPrO', ['Parrag & Stansfeld', '2026', 'J Chem Theory Comput', '10.1021/acs.jctc.5c01433', 'MemPrO: a predictive tool for membrane protein orientation']],
+    ['MemPrOD', 'Predict how the bilayer deforms around a membrane protein.', 'https://github.com/pstansfeld/MemPrOD', ['Parrag et al.', '', 'in preparation', '', '']],
+    ['CCD2MD', 'Set up molecular dynamics simulations from co-folded complexes.', 'https://github.com/pstansfeld/CCD2MD', ['Blow et al.', '2025', 'J Chem Inf Model', '10.1021/acs.jcim.5c02066', 'CCD2MD: a suite of packages for preparing co-folded outputs for molecular dynamics simulations']],
+    ['CG2AT', 'Convert coarse-grained systems back to atomistic detail.', 'https://github.com/pstansfeld/cg2at-lite', ['Vickery & Stansfeld', '2021', 'J Chem Theory Comput', '10.1021/acs.jctc.1c00295', 'CG2AT2: an enhanced fragment-based approach for serial multi-scale molecular dynamics simulations']],
+    ['PyLipID', 'Analyse protein–lipid interactions in membrane protein simulations.', 'https://github.com/pstansfeld/PyLipID', ['Song et al.', '2022', 'J Chem Theory Comput', '10.1021/acs.jctc.1c00708', 'PyLipID: a Python package for analysis of protein–lipid interactions from molecular dynamics simulations']]
   ];
   var PAPERS = [
     ['The MemProtMD database: a resource for membrane-embedded protein structures and their lipid interactions', 'Newport TD, Sansom MSP, Stansfeld PJ', 'Nucleic Acids Res', '2019', '10.1093/nar/gky1047'],
@@ -211,7 +211,7 @@
   ];
   function paperLine(p) { return '<li><a href="https://doi.org/' + p[4] + '" target="_blank" rel="noopener">' + esc(p[0]) + '</a><span>' + esc(p[1]) + ' · <i>' + esc(p[2]) + '</i> ' + p[3] + '</span></li>'; }
   function toolCite(c) {
-    var t = esc(c[0]) + ' et al. ' + (c[1] ? c[1] + ' ' : '') + (c[3] ? '<i>' + esc(c[2]) + '</i>' : esc(c[2]));
+    var t = esc(c[0]) + ' ' + (c[1] ? c[1] + ' ' : '') + (c[3] ? '<i>' + esc(c[2]) + '</i>' : esc(c[2]));
     return c[3] ? '<a href="https://doi.org/' + c[3] + '" target="_blank" rel="noopener" title="' + esc(c[4]) + '">' + t + '</a>' : '<span class="muted">' + t + '</span>';
   }
   function homeTools() {
