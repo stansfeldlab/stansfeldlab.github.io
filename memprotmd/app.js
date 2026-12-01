@@ -528,16 +528,110 @@
         (mine.median != null && ALL.median != null ? '<p class="small">Median bilayer thickness next to the protein: <b>' + mine.median.toFixed(1) + ' Å</b> <span class="muted">(all entries ' + ALL.median.toFixed(1) + ' Å)</span></p>' : '') +
         hist('Bilayer thickness next to the protein (Å)', ALL.thick, mine.thick) + hist('Thickness change from bulk (Å)', ALL.thin, mine.thin) + hist('Most TM helices in one chain', ALL.tm, mine.tm) +
         hist('Domain of life', ALL.dom, mine.dom) + hist('Publication year', ALL.year, mine.year) + hist('Experimental method', ALL.method, mine.method) + hist('Resolution (Å)', ALL.res, mine.res) +
-        '</div><p class="small muted">Each set is normalised separately. Thickness is measured from the simulations; values beyond the ends of each scale are counted in the end bars.</p></section></aside></div>' + (st.aa ? aaPanel(st.aa, st.aaAll, 'grp', 'in this group') : '') + '</div>';
+        '</div><p class="small muted">Each set is normalised separately. Thickness is measured from the simulations; values beyond the ends of each scale are counted in the end bars.</p></section></aside></div>' + (st.aln ? alignPanel(st.aln, st) : '') + (st.aa ? aaPanel(st.aa, st.aaAll, 'grp', 'in this group') : '') + '</div>';
       show(null, h, plain(c.title));
       if (st.aa) aaWire(st.aa, 'grp', st.aaAll);
+      if (st.aln) {
+        var sc = document.getElementById('aln-scroll'); if (sc && st.alnX != null) { sc.scrollLeft = st.alnX; sc.scrollTop = st.alnY; }
+        if (sc) sc.addEventListener('scroll', function () { st.alnX = sc.scrollLeft; st.alnY = sc.scrollTop; var p = document.getElementById('res-pop'); if (p) p.hidden = true; }, { passive: true });
+        alignDraw(st.aln, st);
+        each('[data-aov]', function (b) { b.addEventListener('click', function () { st.alnOv = +b.getAttribute('data-aov'); keep(); }); });
+      }
       each('[data-act]', function (b) { b.addEventListener('click', function () { var a = b.getAttribute('data-act'); if (a === 'more') st.n += 25; else st.kidsAll = !st.kidsAll; keep(); }); });
       each('[data-sort]', function (b) { b.addEventListener('click', function () { var k = b.getAttribute('data-sort'); if (st.sort === k) st.dir = -st.dir; else { st.sort = k; st.dir = k === 'date' ? -1 : 1; } keep(); }); });
     }
     function keep() { var y = window.scrollY; render(); window.scrollTo(0, y); }
     render();
     groupInfo(db).then(function (g) { if (g[id]) { st.full = g[id]; if (route.current === 'ref/' + db + '/' + acc) keep(); } });
+    if (db === 'UniProt' && acc !== 'UniProt') getJSON('data/align/' + enc(acc) + '.json').then(function (d) { if (d && d.rows && d.rows.length && route.current === 'ref/' + db + '/' + acc) { st.aln = d; if (st.alnOv == null) st.alnOv = 1; keep(); } }).catch(function () {});
     if (mem.length >= 5) Promise.all([aaData(db, acc), aaData(null)]).then(function (r) { if (r[0] && route.current === 'ref/' + db + '/' + acc) { st.aa = r[0]; st.aaAll = r[1]; keep(); } });
+  }
+
+
+  /* ---------- one protein's structures aligned on its UniProt sequence (data/align/<accession>.json, from residues.py) ---------- */
+  var ALN_OV = [['Secondary structure', 'ss'], ['Lipids', 'lipids'], ['Tails', 'tail'], ['Heads', 'head'], ['Solvent', 'solvent'], ['Upper leaflet', 'upper'], ['Lower leaflet', 'lower']];
+  var ALN_CW = 11, ALN_RH = 14, ALN_LH = 64;
+  function alnLevel(ch) { return ch && ch !== '-' ? (ch.charCodeAt(0) - 65) / 20 : null; }
+  function alnResNum(row, c) { var n = null; (row.num || []).forEach(function (x) { if (x[0] <= c) n = x[1] + (c - x[0]); }); return n; }
+  function alignPanel(d, st) {
+    var n = d.rows.length, a = d.start, b = d.start + d.seq.length - 1;
+    return '<section class="panel stack aln-panel"><h2>Structures aligned</h2><p class="small muted" style="max-width:52rem">The simulated chain of ' + num(n) + ' structures of ' + esc(d.title || d.acc) + ', aligned on its UniProt sequence (residues ' + a + '–' + b + '). Each row is one structure; the logo shows the residues at each position, stacked by how often they occur, with the height of each column the average contact across the structures (for secondary structure, how conserved the residue is). Residues that differ from UniProt are outlined. Hover for detail; click a row to open that chain.</p>' +
+      '<div class="seg" role="group" aria-label="Colour by">' + ALN_OV.map(function (o, i) { return '<button type="button" data-aov="' + i + '" aria-pressed="' + (i === st.alnOv) + '">' + o[0] + '</button>'; }).join('') + '</div>' +
+      (st.alnOv ? '<div class="ct-key" aria-hidden="true"><span>0%</span><i class="seq-key"></i><span>100%</span></div>' : '<div class="ct-key aln-sskey" aria-hidden="true"><span><i class="h"></i>Helix</span><span><i class="e"></i>Strand</span><span><i class="c"></i>Other</span></div>') +
+      '<div class="aln-scroll" id="aln-scroll"><div class="aln-head"><div class="aln-corner small muted">UniProt</div><canvas id="aln-logo"></canvas></div>' +
+      '<div class="aln-body"><div class="aln-labs">' + d.rows.map(function (r) { return '<a href="' + refHref('PDB', r.id) + '/chain/' + enc(r.ch) + '" style="height:' + ALN_RH + 'px">' + PID(r.id) + ' <span class="muted">' + esc(r.ch) + '</span></a>'; }).join('') + '</div><canvas id="aln-grid"></canvas></div></div></section>';
+  }
+  function alignDraw(d, st) {
+    var logo = document.getElementById('aln-logo'), grid = document.getElementById('aln-grid'); if (!logo || !grid) return;
+    var key = ALN_OV[st.alnOv][1], L = d.seq.length, N = d.rows.length, W = L * ALN_CW, dpr = window.devicePixelRatio || 1;
+    var probe = document.createElement('i'); probe.style.display = 'none'; document.body.appendChild(probe);
+    function css(v) { probe.style.color = v; return getComputedStyle(probe).color; }
+    var heat = []; for (var k = 0; k <= 20; k++) heat.push(css('color-mix(in oklab, var(--heat-pos) ' + Math.round(Math.sqrt(k / 20) * 100) + '%, var(--surface))'));
+    var C = { helix: css('var(--ss-helix)'), strand: css('var(--ss-strand)'), coil: css('var(--line)'), ink: css('var(--ink)'), muted: css('var(--muted)'), line: css('var(--line)'), sel: css('var(--sel)') };
+    document.body.removeChild(probe);
+    function size(cv, w, h) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); cv.style.width = w + 'px'; cv.style.height = h + 'px'; var x = cv.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0); return x; }
+    /* the grid */
+    var g = size(grid, W, N * ALN_RH), font = '600 8.5px ' + getComputedStyle(document.body).fontFamily;
+    g.font = font; g.textAlign = 'center'; g.textBaseline = 'middle';
+    d.rows.forEach(function (r, i) {
+      var y = i * ALN_RH, m = key === 'ss' ? null : r.m[key];
+      for (var c = 0; c < L; c++) {
+        var aa = r.aa[c]; if (aa === '-') continue;
+        var x = c * ALN_CW, dark = false;
+        if (key === 'ss') { var s2 = r.ss[c]; g.fillStyle = s2 === 'H' ? C.helix : s2 === 'E' ? C.strand : C.coil; dark = s2 !== 'C'; }
+        else { var lv = m.charCodeAt(c) - 65; g.fillStyle = heat[lv]; dark = lv > 9; }
+        g.fillRect(x + 0.5, y + 0.5, ALN_CW - 1, ALN_RH - 1);
+        if (aa !== d.seq[c]) { g.strokeStyle = C.ink; g.lineWidth = 1.2; g.strokeRect(x + 1.1, y + 1.1, ALN_CW - 2.2, ALN_RH - 2.2); }
+        g.fillStyle = dark ? '#fff' : C.ink; g.fillText(aa, x + ALN_CW / 2, y + ALN_RH / 2 + 0.5);
+      }
+    });
+    /* the logo and the UniProt numbering under it */
+    var RL = 18, lg = size(logo, W, ALN_LH + RL + 5), big = 40; lg.translate(0, 5);
+    lg.font = '700 ' + big + 'px ' + getComputedStyle(document.body).fontFamily; lg.textBaseline = 'alphabetic'; lg.textAlign = 'left';
+    var COL = function (a) { return 'AVLIMFWC'.indexOf(a) >= 0 ? C.ink : 'KRH'.indexOf(a) >= 0 ? '#2f6fd0' : 'DE'.indexOf(a) >= 0 ? '#c43c4b' : 'PG'.indexOf(a) >= 0 ? '#d98a00' : '#17946b'; };
+    var capH = big * 0.72;
+    for (var c = 0; c < L; c++) {
+      var cnt = {}, tot = 0, sum = 0, nv = 0;
+      d.rows.forEach(function (r) { var aa = r.aa[c]; if (aa === '-') return; cnt[aa] = (cnt[aa] || 0) + 1; tot++; if (key !== 'ss') { var v = alnLevel(r.m[key][c]); if (v != null) { sum += v; nv++; } } });
+      if (!tot) continue;
+      var order = Object.keys(cnt).sort(function (p, q) { return cnt[p] - cnt[q]; });
+      var H = (key === 'ss' ? cnt[order[order.length - 1]] / tot : (nv ? sum / nv : 0)) * ALN_LH, y = ALN_LH;
+      order.forEach(function (aa) {
+        var h = H * cnt[aa] / tot; if (h < 0.8) { y -= h; return; }
+        var w = lg.measureText(aa).width;
+        lg.save(); lg.translate(c * ALN_CW + 0.5, y); lg.scale((ALN_CW - 1) / w, h / capH); lg.fillStyle = COL(aa); lg.fillText(aa, 0, 0); lg.restore();
+        y -= h;
+      });
+    }
+    lg.fillStyle = C.muted; lg.font = '9px ' + getComputedStyle(document.body).fontFamily; lg.textAlign = 'center'; lg.textBaseline = 'top';
+    lg.fillRect(0, ALN_LH + 0.5, W, 0.6);
+    for (c = 0; c < L; c++) { var u = d.start + c; if (u % 10 === 0) { lg.fillRect(c * ALN_CW + ALN_CW / 2, ALN_LH, 0.8, 4); lg.fillText(String(u), c * ALN_CW + ALN_CW / 2, ALN_LH + 5); } }
+    /* detail on hover; a click opens the chain */
+    var pop = document.getElementById('res-pop');
+    if (!pop) { pop = document.createElement('div'); pop.id = 'res-pop'; pop.className = 'res-pop'; pop.setAttribute('role', 'status'); document.body.appendChild(pop); }
+    function bars(vals) { return ALN_OV.slice(1).map(function (o) { var v = vals[o[1]]; return v == null ? '' : '<div class="rc-row"><span>' + o[0] + '</span><i><b style="width:' + Math.round(v * 100) + '%"></b></i><span>' + Math.round(v * 100) + '%</span></div>'; }).join(''); }
+    function place(e) { pop.hidden = false; var w = pop.offsetWidth, hh = pop.offsetHeight, x = e.clientX - w / 2, y = e.clientY - hh - 14; if (y < 8) y = e.clientY + 16; pop.style.left = Math.max(8, Math.min(x, innerWidth - w - 8)) + 'px'; pop.style.top = y + 'px'; }
+    function at(e, cv) { var b = cv.getBoundingClientRect(); return [Math.floor((e.clientX - b.left) / ALN_CW), Math.floor((e.clientY - b.top) / ALN_RH)]; }
+    grid.onmousemove = function (e) {
+      var p = at(e, grid), c = p[0], r = d.rows[p[1]]; if (!r || c < 0 || c >= L || r.aa[c] === '-') { pop.hidden = true; grid.style.cursor = ''; return; }
+      grid.style.cursor = 'pointer';
+      var vals = {}; ALN_OV.slice(1).forEach(function (o) { vals[o[1]] = alnLevel(r.m[o[1]][c]); });
+      var ss = r.ss[c] === 'H' ? 'Helix' : r.ss[c] === 'E' ? 'Strand' : 'Loop', n = alnResNum(r, c);
+      pop.innerHTML = '<b>' + PID(r.id) + ' ' + esc(r.ch) + ' · ' + esc(r.aa[c]) + (n != null ? n : '') + '</b> <span class="muted">' + ss + ' · UniProt ' + esc(d.seq[c]) + (d.start + c) + (r.aa[c] !== d.seq[c] ? ' (differs)' : '') + '</span>' + bars(vals);
+      place(e);
+    };
+    grid.onmouseleave = function () { pop.hidden = true; };
+    grid.onclick = function (e) { var p = at(e, grid), r = d.rows[p[1]]; if (r) location.hash = refHref('PDB', r.id).slice(1) + '/chain/' + enc(r.ch); };
+    logo.onmousemove = function (e) {
+      var b = logo.getBoundingClientRect(), c = Math.floor((e.clientX - b.left) / ALN_CW); if (c < 0 || c >= L) { pop.hidden = true; return; }
+      var vals = {}, nr = 0, cnt = {};
+      ALN_OV.slice(1).forEach(function (o) { var s3 = 0, k3 = 0; d.rows.forEach(function (r) { var v = alnLevel(r.m[o[1]][c]); if (v != null) { s3 += v; k3++; } }); vals[o[1]] = k3 ? s3 / k3 : null; });
+      d.rows.forEach(function (r) { if (r.aa[c] !== '-') { nr++; cnt[r.aa[c]] = (cnt[r.aa[c]] || 0) + 1; } });
+      if (!nr) { pop.hidden = true; return; }
+      pop.innerHTML = '<b>UniProt ' + esc(d.seq[c]) + (d.start + c) + '</b> <span class="muted">' + nr + ' of ' + N + ' structures · ' + Object.keys(cnt).sort(function (p, q) { return cnt[q] - cnt[p]; }).map(function (k) { return k + ' ' + cnt[k]; }).join(', ') + '</span>' + bars(vals) + '<div class="small muted" style="margin-top:.3rem">Average across the structures</div>';
+      place(e);
+    };
+    logo.onmouseleave = function () { pop.hidden = true; };
   }
 
   /* ---------- entry ---------- */
