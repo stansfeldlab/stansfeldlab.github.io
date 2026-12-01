@@ -1053,7 +1053,7 @@
   /* ---------- chain analysis: topology and sequence views, drawn from each simulation's own files ---------- */
   var YAML_LIB = CFG.yaml || 'https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js', yamlLib = null, CHAIN_DATA = {};
   var AA1 = { ALA: 'A', ARG: 'R', ASN: 'N', ASP: 'D', CYS: 'C', GLN: 'Q', GLU: 'E', GLY: 'G', HIS: 'H', ILE: 'I', LEU: 'L', LYS: 'K', MET: 'M', PHE: 'F', PRO: 'P', SER: 'S', THR: 'T', TRP: 'W', TYR: 'Y', VAL: 'V', HSD: 'H', HSE: 'H', HSP: 'H', HIE: 'H', HID: 'H', CYX: 'C', MSE: 'M' };
-  var OVERLAYS = [['Secondary structure', null], ['Tails', 'group=Tail'], ['Heads', 'group=Head'], ['Solvent', 'group=Solvent'], ['Upper leaflet', 'leaflet=a'], ['Lower leaflet', 'leaflet=b']];
+  var OVERLAYS = [['Secondary structure', null], ['Lipids', 'lipids'], ['Tails', 'group=Tail'], ['Heads', 'group=Head'], ['Solvent', 'group=Solvent'], ['Upper leaflet', 'leaflet=a'], ['Lower leaflet', 'leaflet=b']];
   var BEADS = ['Choline', 'Phosphate', 'Glycerol', 'Tail_1', 'Tail_2', 'Tail_3', 'Tail_4'];
   function loadYaml() {
     if (window.jsyaml) return Promise.resolve(window.jsyaml);
@@ -1068,7 +1068,10 @@
   }
   function parseCsv(t) {
     var lines = t.split(/\r?\n/).filter(Boolean), head = lines[0].split(',');
-    return { head: head, rows: lines.slice(1).map(function (l) { var f = l.split(','), o = {}; head.forEach(function (h, i) { o[h] = f[i]; }); return o; }) };
+    /* "lipids": contact with any lipid, whatever its name (the largest lipid resname column) */
+    var lip = head.filter(function (h) { return /^resname=/.test(h) && !/^resname=(W|ION|NA|CL|WF)$/.test(h); });
+    return { head: head, rows: lines.slice(1).map(function (l) { var f = l.split(','), o = {}; head.forEach(function (h, i) { o[h] = f[i]; });
+      o.lipids = lip.length ? String(Math.max.apply(null, lip.map(function (h) { return parseFloat(o[h]) || 0; }))) : String(Math.max(parseFloat(o['group=Tail']) || 0, parseFloat(o['group=Head']) || 0)); return o; }) };
   }
   function chainData(base) {
     /* the topology is worked out from the per-residue table for every entry; the pipeline's own topology
@@ -1266,9 +1269,252 @@
     return out.join('');
   }
 
+  /* ---------- snake plot and top view, in the manner of GPCRdb ----------
+     Both are drawn from the per-residue table: DSSP code, average position (x, y, and z from the bilayer
+     centre) and contacts. Transmembrane helices and strands are runs of one kind of secondary structure that
+     cross the hydrophobic core. */
+  var SN_R = 7, SN_RS = 10, SN_ZS = 7.2, SN_MAXLOOP = 34, SN_KEEP = 9;
+  function snZ(r) { var z = parseFloat(r.z); return isFinite(z) ? z : NaN; }
+  function tmSpans(rows) {
+    var runs = [], cur = null;
+    rows.forEach(function (r, i) {
+      var k = isHelix(r.DSSP) ? 'H' : isStrand(r.DSSP) ? 'E' : '';
+      if (k && cur && cur.k === k && i === cur.b + 1) cur.b = i;
+      else if (k) runs.push(cur = { k: k, a: i, b: i }); else cur = null;
+    });
+    /* a helix broken by a kink, or a strand by a bulge, of up to three residues inside the membrane is one element,
+       as long as both pieces run the same way through the membrane (a hairpin turn is not a bulge) */
+    function dir(r) { var d = snZ(rows[r.b]) - snZ(rows[r.a]); return Math.abs(d) < 2 ? 0 : d > 0 ? 1 : -1; }
+    for (var i = runs.length - 1; i > 0; i--) {
+      var p = runs[i - 1], q = runs[i], dp = dir(p), dq = dir(q);
+      if (p.k === q.k && q.a - p.b <= 4 && Math.abs(snZ(rows[p.b])) < 22 && Math.abs(snZ(rows[q.a])) < 22 && (!dp || !dq || dp === dq)) { p.b = q.b; runs.splice(i, 1); }
+    }
+    var tm = [];
+    runs.forEach(function (s) {
+      if (s.b - s.a + 1 < (s.k === 'H' ? 7 : 5)) return;
+      var zs = [], j; for (j = s.a; j <= s.b; j++) { var z = snZ(rows[j]); if (isFinite(z)) zs.push(z); }
+      /* it must cross the core: span enough of the membrane, through its middle */
+      var lo = zs.length ? Math.min.apply(null, zs) : 0, hi = zs.length ? Math.max.apply(null, zs) : 0;
+      if (!zs.length || lo > 4 || hi < -4 || hi - lo < (s.k === 'H' ? 16 : 12)) return;
+      /* the transmembrane part: the run trimmed to the membrane and its head groups */
+      var a = s.a, b = s.b;
+      while (a < b && !(Math.abs(snZ(rows[a])) <= 24)) a++;
+      while (b > a && !(Math.abs(snZ(rows[b])) <= 24)) b--;
+      tm.push({ k: s.k, a: a, b: b });
+    });
+    return tm;
+  }
+  function resFill(r, ov) {
+    if (!ov) return isHelix(r.DSSP) ? ['var(--ss-helix)', 1] : isStrand(r.DSSP) ? ['var(--ss-strand)', 1] : ['var(--surface)', 0];
+    var v = Math.min(1, Math.max(0, parseFloat(r[ov]) || 0)), t = Math.sqrt(v);
+    return v < 0.005 ? ['var(--surface)', 0] : ['color-mix(in oklab, var(--heat-pos) ' + Math.round(t * 100) + '%, var(--surface))', t > 0.62 ? 1 : 0];
+  }
+  function resDot(r, i, x, y, ov, sel, extra, rad) {
+    var R = rad || SN_R, f = resFill(r, ov), on = sel && i >= sel[0] && i <= sel[1], n = parseInt(r.resSeq, 10), ten = n % 10 === 0;
+    return '<g class="sn-r' + (on ? ' on' : '') + (ten ? ' ten' : '') + (extra || '') + '" data-res="' + i + '-' + i + '" tabindex="0" aria-label="' + esc(r.resName + ' ' + r.resSeq) + '"><circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + R + '" style="fill:' + f[0] + '"/>' +
+      '<text x="' + x.toFixed(1) + '" y="' + (y + R * 0.41).toFixed(1) + '" text-anchor="middle"' + (R > SN_R ? ' style="font-size:' + (R * 1.2).toFixed(1) + 'px"' : '') + (f[1] ? ' class="on-dark"' : '') + '>' + (AA1[r.resName] || 'X') + '</text>' +
+      (ten ? '<text class="sn-num" x="' + (x + R + 1.5).toFixed(1) + '" y="' + (y - R + 1).toFixed(1) + '">' + n + '</text>' : '') + '</g>';
+  }
+  /* the detail card for one residue: what it is, where it sits, and every contact share */
+  function resCard(r, tm) {
+    var i = r._i, t = null; tm.forEach(function (s, k) { if (i >= s.a && i <= s.b) t = (s.k === 'H' ? 'TM' : 'β') + (k + 1); });
+    var ss = isHelix(r.DSSP) ? 'Helix' : isStrand(r.DSSP) ? 'Strand' : 'Loop', z = snZ(r);
+    var h = '<b>' + esc(r.resName) + ' ' + esc(r.resSeq) + '</b> <span class="muted">' + ss + (t ? ' · ' + t : '') + (isFinite(z) ? ' · ' + (z > 0 ? '+' : '') + z.toFixed(1) + ' Å' : '') + '</span>';
+    h += OVERLAYS.slice(1).map(function (o) {
+      var v = Math.round(100 * Math.min(1, Math.max(0, parseFloat(r[o[1]]) || 0)));
+      return '<div class="rc-row"><span>' + o[0] + '</span><i><b style="width:' + v + '%"></b></i><span>' + v + '%</span></div>';
+    }).join('');
+    return h;
+  }
+  /* for strands: which residues face out of the barrel, into the lipids */
+  function facingOut(rows, tm) {
+    var xs = [], ys = [];
+    tm.forEach(function (t) { if (t.k !== 'E') return; for (var i = t.a; i <= t.b; i++) { xs.push(+rows[i].x); ys.push(+rows[i].y); } });
+    if (!xs.length) return {};
+    var cx = xs.reduce(function (a, b) { return a + b; }, 0) / xs.length, cy = ys.reduce(function (a, b) { return a + b; }, 0) / ys.length, out = {};
+    function rad(i) { var r = rows[i]; return r ? Math.hypot(+r.x - cx, +r.y - cy) : NaN; }
+    tm.forEach(function (t) {
+      if (t.k !== 'E') return;
+      for (var i = t.a; i <= t.b; i++) {
+        var n = [rad(i - 1), rad(i + 1)].filter(function (v, j) { return isFinite(v) && (j ? i + 1 <= t.b : i - 1 >= t.a); });
+        out[i] = n.length ? rad(i) > n.reduce(function (a, b) { return a + b; }, 0) / n.length : false;
+      }
+    });
+    return out;
+  }
+  function snakeSvg(rows, th, ov, sel) {
+    var tm = tmSpans(rows);
+    if (!tm.length) return '';
+    var half = th && th.bulk_thickness ? +th.bulk_thickness / 2 : 20, P = [], out = facingOut(rows, tm), x = 40, NW = 76, labels = [];
+    function Yz(z) { return -z * SN_ZS; }
+    /* transmembrane columns */
+    tm.forEach(function (t, n) {
+      var idx = [], k, zs = [];
+      for (k = t.a; k <= t.b; k++) { idx.push(k); zs.push(snZ(rows[k])); }
+      /* a straight run through the membrane: the fitted depth, never flatter than the helix or strand allows */
+      var m = idx.length, mk = (m - 1) / 2, mz = 0, sxx = 0, sxz = 0, c = 0;
+      zs.forEach(function (z) { if (isFinite(z)) { mz += z; c++; } }); mz = c ? mz / c : 0;
+      zs.forEach(function (z, j) { if (isFinite(z)) { sxx += (j - mk) * (j - mk); sxz += (j - mk) * (z - mz); } });
+      var b = sxx ? sxz / sxx : 0, minb = t.k === 'H' ? 1.05 : 2.6;
+      if (Math.abs(b) < minb) b = (b < 0 ? -1 : 1) * minb;
+      t.dir = b > 0 ? 1 : -1;
+      var w = t.k === 'H' ? NW : 36, cx = x + w / 2;
+      idx.forEach(function (i, j) {
+        var px = t.k === 'H' ? cx + (((j * 100) % 360) / 360 - 0.5) * NW : cx + (out[i] ? 10 : -10);
+        P[i] = [px, Yz(mz + b * (j - mk))];
+      });
+      labels.push([cx, t]);
+      x += w + (n < tm.length - 1 ? 46 : 0);
+      t.cx = cx;
+    });
+    var W = x + 40;
+    /* loops between them, as arcs on the side the chain leaves the membrane */
+    var gaps = [], gapAt = null;
+    function place(list, A, B, up) {
+      var n = list.length; if (!n) return;
+      var ax = A[0], bx = B[0], base = up ? Math.min(A[1], B[1]) : Math.max(A[1], B[1]), a = Math.max(12, Math.abs(bx - ax) / 2), L = (n + 1) * (2 * SN_RS + 2);
+      var bb = Math.sqrt(Math.max(0, 2 * Math.pow(L / Math.PI, 2) - a * a)); bb = Math.max(16, Math.min(bb, 240));
+      var mx = (ax + bx) / 2, sx = ax < bx ? 1 : -1, K = 400, pts = [], cum = [0];
+      for (var q = 0; q <= K; q++) { var t = Math.PI * (1 - q / K); pts.push([mx + sx * a * Math.cos(t), base + (up ? -1 : 1) * bb * Math.sin(t)]); if (q) cum.push(cum[q - 1] + Math.hypot(pts[q][0] - pts[q - 1][0], pts[q][1] - pts[q - 1][1])); }
+      var tot = cum[K], q2 = 0;
+      list.forEach(function (i, j) {
+        var want = tot * (j + 1) / (n + 1); while (q2 < K && cum[q2] < want) q2++;
+        if (i != null) P[i] = pts[q2].slice(); else gapAt = [pts[q2].slice(), up];
+      });
+    }
+    function shorten(a, b) {   /* residues a..b, with the middle of a long loop left out */
+      var l = []; for (var i = a; i <= b; i++) l.push(i);
+      if (l.length > SN_MAXLOOP) { var gone = l.length - 2 * SN_KEEP; l = l.slice(0, SN_KEEP).concat([null], l.slice(-SN_KEEP)); gaps.push([l, gone]); }
+      return l;
+    }
+    for (var n = 0; n < tm.length - 1; n++) {
+      var A = P[tm[n].b], B = P[tm[n + 1].a], l = shorten(tm[n].b + 1, tm[n + 1].a - 1);
+      gapAt = null; place(l, A, B, snZ(rows[tm[n].b]) > 0);
+      if (gaps.length && gaps[gaps.length - 1][0] === l) gaps[gaps.length - 1].push(gapAt);
+    }
+    /* the two ends, as tails leading away from the membrane */
+    function tail(from, to, at, sign) {
+      var l = []; for (var i = from; i !== to + sign; i += sign) l.push(i);
+      var gone = 0; if (l.length > 14) { gone = l.length - 12; l = l.slice(0, 12); }
+      var A = P[at], up = snZ(rows[at]) > 0;
+      l.forEach(function (i, j) { P[i] = [A[0] + sign * ((j % 2 ? 11 : 0) + 6), A[1] + (up ? -1 : 1) * (j + 1) * (2 * SN_RS + 1)]; });
+      return gone ? [l[l.length - 1], gone, up] : null;
+    }
+    var nt = tm[0].a > 0 ? tail(tm[0].a - 1, 0, tm[0].a, -1) : null, ctl = tm[tm.length - 1].b < rows.length - 1 ? tail(tm[tm.length - 1].b + 1, rows.length - 1, tm[tm.length - 1].b, 1) : null;
+    /* bounds */
+    var x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+    P.forEach(function (p) { if (p) { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); } });
+    /* the bilayer: bulk thickness away from the protein, thinning (or thickening) to its annular thickness next to it */
+    var am = th && th.annular_mid != null && th.bulk_mid != null ? +th.annular_mid - +th.bulk_mid : 0, ah = th && th.annular_thickness ? +th.annular_thickness / 2 : half;
+    var last = tm[tm.length - 1], pL = tm[0].cx - (tm[0].k === 'H' ? NW : 36) / 2 - 22, pR = last.cx + (last.k === 'H' ? NW : 36) / 2 + 22;
+    var top = Math.max(half, am + ah), bot = Math.min(-half, am - ah);
+    y0 = Math.min(y0, Yz(top)) - 34; y1 = Math.max(y1, Yz(bot)) + 26; x0 = Math.min(x0, 0, pL - 120) - 20; x1 = Math.max(x1, W, pR + 60) + 20;
+    function edge(zb, za) {
+      var b = Yz(zb).toFixed(1), a = Yz(za).toFixed(1);
+      return x0 + ',' + b + ' L' + (pL - 40) + ',' + b + ' C' + (pL - 18) + ',' + b + ' ' + (pL - 22) + ',' + a + ' ' + pL + ',' + a + ' L' + pR + ',' + a + ' C' + (pR + 22) + ',' + a + ' ' + (pR + 18) + ',' + b + ' ' + (pR + 40) + ',' + b + ' L' + x1 + ',' + b;
+    }
+    function edgeBack(zb, za) {
+      var b = Yz(zb).toFixed(1), a = Yz(za).toFixed(1);
+      return x1 + ',' + b + ' L' + (pR + 40) + ',' + b + ' C' + (pR + 18) + ',' + b + ' ' + (pR + 22) + ',' + a + ' ' + pR + ',' + a + ' L' + pL + ',' + a + ' C' + (pL - 22) + ',' + a + ' ' + (pL - 18) + ',' + b + ' ' + (pL - 40) + ',' + b + ' L' + x0 + ',' + b;
+    }
+    var ax = x0 + 22, bulkT = 2 * half, annT = 2 * ah;
+    var h = '<path class="sn-band" d="M' + edge(half, am + ah) + ' L' + edgeBack(-half, am - ah) + ' Z"/>' +
+      '<path class="sn-plane" d="M' + edge(half, am + ah) + '"/><path class="sn-plane" d="M' + edge(-half, am - ah) + '"/>' +
+      '<text class="sn-side" x="' + (x0 + 6) + '" y="' + (Yz(half) - 6) + '">Upper leaflet</text><text class="sn-side" x="' + (x0 + 6) + '" y="' + (Yz(-half) + 14) + '">Lower leaflet</text>' +
+      '<g class="sn-dim"><line x1="' + ax + '" x2="' + ax + '" y1="' + (Yz(half) + 3) + '" y2="' + (Yz(-half) - 3) + '"/><path d="M' + (ax - 3.5) + ',' + (Yz(half) + 8) + ' L' + ax + ',' + (Yz(half) + 2) + ' L' + (ax + 3.5) + ',' + (Yz(half) + 8) + ' M' + (ax - 3.5) + ',' + (Yz(-half) - 8) + ' L' + ax + ',' + (Yz(-half) - 2) + ' L' + (ax + 3.5) + ',' + (Yz(-half) - 8) + '"/>' +
+      '<text x="' + (ax + 7) + '" y="' + (Yz(0) - 2) + '">' + bulkT.toFixed(1) + ' \u00c5</text><text class="sub" x="' + (ax + 7) + '" y="' + (Yz(0) + 10) + '">bulk</text></g>';
+    if (th && th.annular_thickness) {
+      var d = annT - bulkT;
+      h += '<text class="sn-side" x="' + (x0 + 6) + '" y="__CY__">Bilayer ' + bulkT.toFixed(1) + ' \u00c5 thick in bulk, ' + annT.toFixed(1) + ' \u00c5 next to the protein (' + (d >= 0 ? '+' : '\u2212') + Math.abs(d).toFixed(1) + ' \u00c5 from bulk)</text>';
+    }
+    /* backbone trace, broken where residues are left out */
+    var inH = []; tm.forEach(function (t) { if (t.k === 'H') for (var k = t.a; k < t.b; k++) inH[k] = 1; });
+    var d = '', pen = false;
+    rows.forEach(function (r, i) {
+      if (!P[i]) { pen = false; return; }
+      var xy = P[i][0].toFixed(1) + ',' + P[i][1].toFixed(1);
+      d += (pen && !inH[i - 1] ? 'L' : 'M') + xy; pen = true;
+    });
+    h += '<path class="sn-trace" d="' + d + '"/>';
+    gaps.forEach(function (g) {
+      var l = g[0], a = P[l[SN_KEEP - 1]], b = P[l[SN_KEEP + 1]], at = g[2]; if (!a || !b) return;
+      var tx = at ? at[0][0] : (a[0] + b[0]) / 2, ty = at ? at[0][1] + (at[1] ? -SN_RS - 6 : SN_RS + 14) : (a[1] + b[1]) / 2;
+      h += '<line class="sn-gap" x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '"/><text class="sn-gapt" x="' + tx.toFixed(1) + '" y="' + ty.toFixed(1) + '" text-anchor="middle">' + g[1] + ' more</text>';
+      if (at) { y0 = Math.min(y0, ty - 12); y1 = Math.max(y1, ty + 4); }
+    });
+    [nt, ctl].forEach(function (g, j) { if (!g) return; var p = P[g[0]]; h += '<text class="sn-gapt" x="' + p[0] + '" y="' + (p[1] + (g[2] ? -14 : 20)) + '" text-anchor="middle">' + g[1] + ' more</text>'; });
+    var ly = y0 + 4; y0 -= 14;
+    labels.forEach(function (l, j) {
+      var t = l[1];
+      h += '<line class="sn-guide" x1="' + l[0] + '" x2="' + l[0] + '" y1="' + (ly + 4) + '" y2="' + Yz(half) + '"/><text class="sn-tm" x="' + l[0] + '" y="' + ly + '" text-anchor="middle">' + (t.k === 'H' ? 'TM' : 'β') + (j + 1) + '</text>';
+    });
+    var ends = [['N', 0], ['C', rows.length - 1]];
+    ends.forEach(function (e) { var p = P[e[1]]; if (p) h += '<text class="sn-end" x="' + (p[0] - 14) + '" y="' + (p[1] + 4) + '" text-anchor="end">' + e[0] + '</text>'; });
+    rows.forEach(function (r, i) { if (P[i]) h += resDot(r, i, P[i][0], P[i][1], ov, sel, out[i] ? ' out' : '', SN_RS); });
+    if (h.indexOf('__CY__') > 0) { h = h.replace('__CY__', (y1 + 2).toFixed(1)); y1 += 12; }
+    var VW = x1 - x0, VH = y1 - y0;
+    h = h.replace(/__X0__/g, x0).replace(/__W__/g, VW);
+    return '<svg class="snake" viewBox="' + x0 + ' ' + y0 + ' ' + VW + ' ' + VH + '" width="' + Math.round(VW) + '" height="' + Math.round(VH) + '" role="img" aria-label="Snake plot of the chain">' + h + '</svg>';
+  }
+  /* top view, from the upper leaflet: each helix as a helical wheel where the helix sits, turned to the way its
+     residues face in the simulation; strands at their own positions */
+  function wheelSvg(rows, ov, sel) {
+    var tm = tmSpans(rows), hel = [], P = {}, cs = [];
+    tm.forEach(function (t, n) {
+      var idx = [], zc = t.k === 'H' ? 22 : 8; for (var i = t.a; i <= t.b; i++) if (Math.abs(snZ(rows[i])) <= zc && isFinite(+rows[i].x)) idx.push(i);
+      if (!idx.length) return;
+      var cx = 0, cy = 0; idx.forEach(function (i) { cx += +rows[i].x; cy += +rows[i].y; }); cx /= idx.length; cy /= idx.length;
+      t.c = [cx, cy]; t.n = n + 1; t.idx = idx; cs.push(t);
+    });
+    if (!cs.length) return '';
+    /* scale: neighbouring helices just clear of each other */
+    var md = 1e9; cs.forEach(function (a, i) { cs.forEach(function (b, j) { if (j > i && a.k === 'H' && b.k === 'H') md = Math.min(md, Math.hypot(a.c[0] - b.c[0], a.c[1] - b.c[1])); }); });
+    var S = md < 1e9 ? Math.max(4.5, Math.min(16, 122 / md)) : 9.5, R0 = 50, h = '', x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+    function put(i, X, Y) { P[i] = [X, Y]; x0 = Math.min(x0, X); x1 = Math.max(x1, X); y0 = Math.min(y0, Y); y1 = Math.max(y1, Y); }
+    cs.forEach(function (t) {
+      var CX = t.c[0] * S, CY = -t.c[1] * S;
+      if (t.k === 'E') { t.idx.forEach(function (i) { put(i, +rows[i].x * S, -rows[i].y * S); }); return; }
+      /* turn the wheel to match the simulation: fit the phase and handedness to where each residue sits */
+      var best = null;
+      [1, -1].forEach(function (s) {
+        var sx = 0, sy = 0;
+        t.idx.forEach(function (i, k) { var a = Math.atan2(+rows[i].y - t.c[1], +rows[i].x - t.c[0]) - s * k * 100 * Math.PI / 180; sx += Math.cos(a); sy += Math.sin(a); });
+        var Rl = Math.hypot(sx, sy) / t.idx.length; if (!best || Rl > best[0]) best = [Rl, s, Math.atan2(sy, sx)];
+      });
+      var n = t.idx.length, step = n > 1 ? Math.min(1.2, 20 / (n - 1)) : 0;
+      h += '<circle class="wh-ring" cx="' + CX.toFixed(1) + '" cy="' + CY.toFixed(1) + '" r="' + (R0 + SN_R + 3) + '"/>';
+      t.idx.forEach(function (i, k) {
+        var a = best[2] + best[1] * k * 100 * Math.PI / 180, rr = R0 - k * step;
+        put(i, CX + rr * Math.cos(a), CY - rr * Math.sin(a));
+      });
+      x0 = Math.min(x0, CX - R0 - 12); x1 = Math.max(x1, CX + R0 + 12); y0 = Math.min(y0, CY - R0 - 12); y1 = Math.max(y1, CY + R0 + 12);
+      /* the spiral in sequence order, outside in */
+      h += '<path class="wh-trace" d="M' + t.idx.map(function (i) { return P[i][0].toFixed(1) + ',' + P[i][1].toFixed(1); }).join('L') + '"/>';
+      t.lab = [CX, CY];
+    });
+    /* strands: the trace along each, and a label at its middle */
+    cs.forEach(function (t) {
+      if (t.k !== 'E') return;
+      h += '<path class="wh-trace" d="M' + t.idx.map(function (i) { return P[i][0].toFixed(1) + ',' + P[i][1].toFixed(1); }).join('L') + '"/>';
+      var m = t.idx[Math.floor(t.idx.length / 2)]; t.lab = P[m];
+    });
+    var bx = 0, by = 0; cs.forEach(function (t) { bx += t.lab[0]; by += t.lab[1]; }); bx /= cs.length; by /= cs.length;
+    cs.forEach(function (t) {
+      if (t.k === 'H') { h += '<text class="wh-tm" x="' + t.lab[0].toFixed(1) + '" y="' + (t.lab[1] + 4).toFixed(1) + '" text-anchor="middle">TM' + t.n + '</text>'; return; }
+      var dx = t.lab[0] - bx, dy = t.lab[1] - by, dl = Math.hypot(dx, dy) || 1;   /* strand labels just outside the barrel */
+      var lx = t.lab[0] + dx / dl * 34, ly = t.lab[1] + dy / dl * 34;
+      h += '<text class="wh-tm" x="' + lx.toFixed(1) + '" y="' + (ly + 4).toFixed(1) + '" text-anchor="middle">β' + t.n + '</text>';
+      x0 = Math.min(x0, lx - 16); x1 = Math.max(x1, lx + 16); y0 = Math.min(y0, ly - 12); y1 = Math.max(y1, ly + 12);
+    });
+    Object.keys(P).forEach(function (i) { h += resDot(rows[i], +i, P[i][0], P[i][1], ov, sel); });
+    x0 -= 14; y0 -= 14; x1 += 14; y1 += 14;
+    var VW = x1 - x0, VH = y1 - y0;
+    return '<svg class="snake wheel" viewBox="' + x0.toFixed(1) + ' ' + y0.toFixed(1) + ' ' + VW.toFixed(1) + ' ' + VH.toFixed(1) + '" width="' + Math.round(VW) + '" height="' + Math.round(VH) + '" role="img" aria-label="Top view of the chain from the upper leaflet">' + h + '</svg>';
+  }
+
   function chainView(pdb, base, chain, th, st) {
     var host = document.getElementById('chain-view'); if (!host) return;
-    var cv = st.cv && st.cv.chain === chain ? st.cv : (st.cv = { chain: chain, ov: 0, sel: null, anchor: null });
+    var cv = st.cv && st.cv.chain === chain ? st.cv : (st.cv = { chain: chain, ov: 0, sel: null, anchor: null, view: 'topo' });
     chainData(base).then(function (d) {
       host = document.getElementById('chain-view'); if (!host || route.current.indexOf('ref/PDB/' + pdb) !== 0) return;
       var rows = d.csv ? d.csv.rows.filter(function (r) { return r.chainID === chain && (r.chainInstance === '1' || r.chainInstance === undefined); }) : [];
@@ -1284,11 +1530,21 @@
         var a = rows[cv.sel[0]] || {}, b = rows[cv.sel[1]] || {};
         return 'Selected ' + (cv.sel[0] === cv.sel[1] ? esc(a.resName + ' ' + a.resSeq) : 'residues ' + esc(a.resSeq) + '–' + esc(b.resSeq)) + (MOL.viewer && MOL.pdb === pdb ? ', also highlighted in the 3D view.' : '.') + ' <button type="button" class="linkbtn" id="cv-clear">Clear</button>';
       }
+      var hasTm = rows.length && tmSpans(rows).length, VIEWS = [['topo', 'Topology'], ['snake', 'Snake plot'], ['wheel', 'Top view']].filter(function (v) { return v[0] === 'topo' ? ct : hasTm; });
+      if (!VIEWS.some(function (v) { return v[0] === cv.view; })) cv.view = VIEWS.length ? VIEWS[0][0] : 'topo';
+      var BLURB = {
+        topo: 'Helices and strands of at least five residues, arranged relative to the bilayer (shaded, with its local thickness). Choose an overlay to show contacts along the backbone: the larger the circle, the more of the simulation a residue spends in contact.',
+        snake: 'Each residue of the chain, with the transmembrane helices unrolled as helical nets and strands as zig-zags (residues facing the lipids on the right), at their depth in the bilayer. Loops are drawn on the side they leave the membrane; long ones are shortened. Choose an overlay to colour residues by how much of the simulation they spend in contact: pale is rarely, strong is always.',
+        wheel: 'Looking down on the membrane from the upper leaflet. Each transmembrane helix is a helical wheel, outside in from its first residue, placed where the helix sits and turned to the way its residues face in the simulation. Strands are drawn where they sit in a slice through the middle of the membrane, so residues facing the lipids and the barrel interior alternate. Choose an overlay to colour residues by contact.'
+      };
       function paint() {
+        var ovk = OVERLAYS[cv.ov][1];
         host.innerHTML =
-          (ct ? '<h3>Topology of chain ' + esc(chain) + '</h3><p class="small muted">Helices and strands of at least five residues, arranged relative to the bilayer (shaded, with its local thickness). Choose an overlay to show contacts along the backbone: the larger the circle, the more of the simulation a residue spends in contact.</p>' +
+          (VIEWS.length ? '<h3>Chain ' + esc(chain) + '</h3>' + (VIEWS.length > 1 ? '<div class="seg" role="group" aria-label="View">' + VIEWS.map(function (v) { return '<button type="button" data-cvv="' + v[0] + '" aria-pressed="' + (v[0] === cv.view) + '">' + v[1] + '</button>'; }).join('') + '</div>' : '') +
+            '<p class="small muted">' + BLURB[cv.view] + '</p>' +
             '<div class="seg" role="group" aria-label="Overlay">' + OVERLAYS.map(function (o, i) { return '<button type="button" data-ov="' + i + '" aria-pressed="' + (i === cv.ov) + '">' + o[0] + '</button>'; }).join('') + '</div>' +
-            '<div class="topo-box scroll">' + topoSvg(ct, rows, th, OVERLAYS[cv.ov][1], cv.sel) + '</div>' : '') +
+            (cv.view !== 'topo' && ovk ? '<div class="ct-key" aria-hidden="true"><span>0%</span><i class="seq-key"></i><span>100%</span></div>' : '') +
+            '<div class="topo-box scroll">' + (cv.view === 'snake' ? snakeSvg(rows, th, ovk, cv.sel) : cv.view === 'wheel' ? wheelSvg(rows, ovk, cv.sel) : topoSvg(ct, rows, th, ovk, cv.sel)) + '</div>' : '') +
           '<p class="small" id="cv-sel">' + selText() + '</p>' +
           (rows.length ? '<h3>Sequence view</h3><p class="small muted">Contacts along the sequence, as the share of the simulation each residue spends within 6 Å of each group: pale is rarely, strong is always. Helices are blue, strands green. Click a residue to select it; shift-click to extend the selection.</p><div class="ct-key" aria-hidden="true"><span>0%</span><i class="seq-key"></i><span>100%</span></div>' + seqSvgs(rows, tracks, cv.sel) : '');
         wire();
@@ -1302,7 +1558,29 @@
       }
       function wire() {
         Array.prototype.forEach.call(host.querySelectorAll('[data-ov]'), function (b) { b.addEventListener('click', function () { cv.ov = +b.getAttribute('data-ov'); var y = window.scrollY; paint(); window.scrollTo(0, y); }); });
-        Array.prototype.forEach.call(host.querySelectorAll('[data-res]'), function (e) {
+        Array.prototype.forEach.call(host.querySelectorAll('[data-cvv]'), function (b) { b.addEventListener('click', function () { cv.view = b.getAttribute('data-cvv'); var y = window.scrollY; paint(); window.scrollTo(0, y); }); });
+        var pop = document.getElementById('res-pop');
+        if (!pop) { pop = document.createElement('div'); pop.id = 'res-pop'; pop.className = 'res-pop'; pop.setAttribute('role', 'status'); document.body.appendChild(pop); }
+        pop.hidden = true;
+        var spans = tmSpans(rows);
+        function show(e) {
+          var i = +e.getAttribute('data-res').split('-')[0], c = e.querySelector('circle').getBoundingClientRect();
+          rows[i]._i = i; pop.innerHTML = resCard(rows[i], spans); pop.hidden = false;
+          var w = pop.offsetWidth, hh = pop.offsetHeight, x = c.left + c.width / 2 - w / 2, y = c.top - hh - 8;
+          if (y < 8) y = c.bottom + 8;
+          pop.style.left = Math.max(8, Math.min(x, innerWidth - w - 8)) + 'px'; pop.style.top = y + 'px';
+        }
+        function hide() { var s = host.querySelector('.sn-r.on'); if (s && cv.sel && cv.sel[0] === cv.sel[1]) show(s); else pop.hidden = true; }
+        Array.prototype.forEach.call(host.querySelectorAll('.sn-r'), function (e) {
+          function go(ev) { var i = +e.getAttribute('data-res').split('-')[0]; if (ev.shiftKey && cv.anchor != null) setSel(cv.anchor, i); else { cv.anchor = i; setSel(i, i); } }
+          e.addEventListener('click', go);
+          e.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); go(ev); } });
+          e.addEventListener('mouseenter', function () { show(e); }); e.addEventListener('focus', function () { show(e); });
+          e.addEventListener('mouseleave', hide); e.addEventListener('blur', hide);
+        });
+        hide();
+        if (!window._resPopScroll) { window._resPopScroll = 1; window.addEventListener('scroll', function () { var p = document.getElementById('res-pop'); if (p) p.hidden = true; }, { passive: true }); window.addEventListener('hashchange', function () { var p = document.getElementById('res-pop'); if (p) p.hidden = true; }); }
+        Array.prototype.forEach.call(host.querySelectorAll('[data-res]:not(.sn-r)'), function (e) {
           function go() { var r = e.getAttribute('data-res').split('-'); cv.anchor = +r[0]; setSel(+r[0], +r[1]); }
           e.addEventListener('click', go); e.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); go(); } });
         });
@@ -1865,7 +2143,7 @@
       '<p class="small muted">If one structure sits upside down in its membrane, Flip turns it over everywhere: the picture, the 3D view, the plots and the topology, here and on its entry page. Your choice is remembered in this browser.</p></section>';
     show(null, '<div class="stack-lg">' + head() + structs + '<div id="cmp-body"><p class="muted">Loading both entries…</p></div>' + picker() + '</div>', 'Compare ' + PID(a) + ' and ' + PID(b));
     wirePicker();
-    var st = { metric: 0, ch: [null, null], ov: 1, flip: [isFlip(a), isFlip(b)], link: true, d3: [false, false] };
+    var st = { metric: 0, ch: [null, null], ov: 2, flip: [isFlip(a), isFlip(b)], link: true, d3: [false, false] };
     Promise.all(P.map(function (p) { return getJSON('data/entries/' + p + '.json').catch(function () { return null; }); }).concat(P.map(function (p) { return chainData(baseOf(p)); }))).then(function (res) {
       var rec = res.slice(0, 2), dat = res.slice(2), host = document.getElementById('cmp-body');
       if (!host || route.current !== 'compare/' + a + '/' + b) return;
