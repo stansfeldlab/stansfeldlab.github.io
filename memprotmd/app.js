@@ -1280,32 +1280,54 @@
      cross the hydrophobic core. */
   var SN_R = 7, SN_RS = 10, SN_ZS = 7.2, SN_MAXLOOP = 34, SN_KEEP = 9;
   function snZ(r) { var z = parseFloat(r.z); return isFinite(z) ? z : NaN; }
-  function tmSpans(rows) {
+  /* Membrane elements, judged against the local bilayer (its centre and thickness next to the protein):
+     - a transmembrane helix crosses the core, reaching at least 6 Å either side of the centre and spanning 18 Å or more;
+     - a half helix (re-entrant or pore helix) dips from one surface into the core and stops, reaching within 6 Å of the
+       centre and spanning 8 Å or more without crossing;
+     - a transmembrane strand crosses the middle and spans 12 Å or more.
+     Helices broken by a kink or a short unwound stretch inside the membrane count as one, if both pieces run the same way. */
+  function tmSpans(rows, th) {
+    var am = th && th.annular_mid != null && th.bulk_mid != null ? +th.annular_mid - +th.bulk_mid : 0, ah = th && th.annular_thickness ? +th.annular_thickness / 2 : 20;
+    function Z(i) { return snZ(rows[i]) - am; }
     var runs = [], cur = null;
     rows.forEach(function (r, i) {
       var k = isHelix(r.DSSP) ? 'H' : isStrand(r.DSSP) ? 'E' : '';
       if (k && cur && cur.k === k && i === cur.b + 1) cur.b = i;
       else if (k) runs.push(cur = { k: k, a: i, b: i }); else cur = null;
     });
-    /* a helix broken by a kink, or a strand by a bulge, of up to three residues inside the membrane is one element,
-       as long as both pieces run the same way through the membrane (a hairpin turn is not a bulge) */
-    function dir(r) { var d = snZ(rows[r.b]) - snZ(rows[r.a]); return Math.abs(d) < 2 ? 0 : d > 0 ? 1 : -1; }
+    function dir(r) { var d = Z(r.b) - Z(r.a); return Math.abs(d) < 2 ? 0 : d > 0 ? 1 : -1; }
     for (var i = runs.length - 1; i > 0; i--) {
-      var p = runs[i - 1], q = runs[i], dp = dir(p), dq = dir(q);
-      if (p.k === q.k && q.a - p.b <= 4 && Math.abs(snZ(rows[p.b])) < 22 && Math.abs(snZ(rows[q.a])) < 22 && (!dp || !dq || dp === dq)) { p.b = q.b; runs.splice(i, 1); }
+      var p = runs[i - 1], q = runs[i], dp = dir(p), dq = dir(q), za = Math.abs(Z(p.b)), zb = Math.abs(Z(q.a));
+      var gap = q.a - p.b - 1, ok = gap <= 3 ? za < ah + 6 && zb < ah + 6 : gap <= 5 && za < 12 && zb < 12;
+      if (p.k === q.k && ok && (!dp || !dq || dp === dq)) { p.b = q.b; runs.splice(i, 1); }
     }
-    var tm = [];
+    var tm = [], nT = 0, nH = 0;
     runs.forEach(function (s) {
-      if (s.b - s.a + 1 < (s.k === 'H' ? 7 : 5)) return;
-      var zs = [], j; for (j = s.a; j <= s.b; j++) { var z = snZ(rows[j]); if (isFinite(z)) zs.push(z); }
-      /* it must cross the core: span enough of the membrane, through its middle */
-      var lo = zs.length ? Math.min.apply(null, zs) : 0, hi = zs.length ? Math.max.apply(null, zs) : 0;
-      if (!zs.length || lo > 4 || hi < -4 || hi - lo < (s.k === 'H' ? 16 : 12)) return;
-      /* the transmembrane part: the run trimmed to the membrane and its head groups */
+      var n = s.b - s.a + 1; if (n < (s.k === 'H' ? 7 : 5)) return;
+      var zs = [], j; for (j = s.a; j <= s.b; j++) { var z = Z(j); if (isFinite(z)) zs.push(z); }
+      if (!zs.length) return;
+      var lo = Math.min.apply(null, zs), hi = Math.max.apply(null, zs);
+      /* trimmed to the membrane and its head groups */
       var a = s.a, b = s.b;
-      while (a < b && !(Math.abs(snZ(rows[a])) <= 24)) a++;
-      while (b > a && !(Math.abs(snZ(rows[b])) <= 24)) b--;
-      tm.push({ k: s.k, a: a, b: b });
+      while (a < b && !(Math.abs(Z(a)) <= ah + 8)) a++;
+      while (b > a && !(Math.abs(Z(b)) <= ah + 8)) b--;
+      var half = false;
+      if (s.k === 'H') {
+        var core = Math.min(Math.abs(lo), Math.abs(hi)) <= 6 || lo * hi < 0, sunk = Math.max(Math.abs(Z(a)), Math.abs(Z(b))) <= ah + 8;
+        if (lo <= -6 && hi >= 6 && hi - lo >= 18) half = false;
+        else if (core && hi - lo >= 15) half = false;          /* a short TM helix: into the core from one side, over 15 Å or more */
+        else if (core && Math.max(Math.abs(lo), Math.abs(hi)) >= 8 && hi - lo >= 8 && sunk) half = true;
+        else return;
+      } else if (lo > 4 || hi < -4 || hi - lo < 12) return;
+      tm.push({ k: s.k, a: a, b: b, half: half, za: Z(a), zb: Z(b) });
+    });
+    /* half helices only in helical proteins (in a β-barrel, a helix in the membrane is part of a plug) */
+    if (!tm.some(function (t) { return t.k === 'H' && !t.half; })) tm = tm.filter(function (t) { return !t.half; });
+    tm.forEach(function (t) {
+      t.lbl = t.half ? 'HH' + (++nH) : (t.k === 'H' ? 'TM' : '\u03b2') + (++nT);
+      /* the side the chain comes in from and leaves to: across for a TM element, back out the same way for a half helix */
+      if (t.half) { t.entry = t.exit = Math.abs(t.za) >= Math.abs(t.zb) ? (t.za > 0 ? 1 : -1) : (t.zb > 0 ? 1 : -1); }
+      else { t.entry = t.za >= t.zb ? 1 : -1; t.exit = -t.entry; }
     });
     return tm;
   }
@@ -1322,7 +1344,7 @@
   }
   /* the detail card for one residue: what it is, where it sits, and every contact share */
   function resCard(r, tm) {
-    var i = r._i, t = null; tm.forEach(function (s, k) { if (i >= s.a && i <= s.b) t = (s.k === 'H' ? 'TM' : 'β') + (k + 1); });
+    var i = r._i, t = null; tm.forEach(function (s) { if (i >= s.a && i <= s.b) t = s.half ? 'half helix ' + s.lbl.slice(2) : s.lbl; });
     var ss = isHelix(r.DSSP) ? 'Helix' : isStrand(r.DSSP) ? 'Strand' : 'Loop', z = snZ(r);
     var h = '<b>' + esc(r.resName) + ' ' + esc(r.resSeq) + '</b> <span class="muted">' + ss + (t ? ' · ' + t : '') + (isFinite(z) ? ' · ' + (z > 0 ? '+' : '') + z.toFixed(1) + ' Å' : '') + '</span>';
     h += OVERLAYS.slice(1).map(function (o) {
@@ -1388,7 +1410,7 @@
     box.addEventListener('click', function (e) { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
   }
   function snakeSvg(rows, th, ov, sel) {
-    var tm = tmSpans(rows);
+    var tm = tmSpans(rows, th);
     if (!tm.length) return '';
     var half = th && th.bulk_thickness ? +th.bulk_thickness / 2 : 20, P = [], out = facingOut(rows, tm), x = 40, NW = 76, labels = [];
     function Yz(z) { return -z * SN_ZS; }
@@ -1409,18 +1431,30 @@
         P[i] = [px, Yz(mz + b * (j - mk))];
       });
       labels.push([cx, t]);
-      x += w + (n < tm.length - 1 ? 46 : 0);
+      /* room for a loop that climbs out of the core beside a half helix */
+      var nx = tm[n + 1], leg = (t.half && Math.abs(t.zb) < Math.abs(t.za)) || (nx && nx.half && Math.abs(nx.za) < Math.abs(nx.zb));
+      x += w + (n < tm.length - 1 ? 46 + (leg ? 2 * SN_RS + 14 : 0) : 0);
       t.cx = cx;
     });
     var W = x + 40;
     /* loops between them, as arcs on the side the chain leaves the membrane */
     var gaps = [], gapAt = null;
-    function place(list, A, B, up) {
+    function place(list, A, B, up, ea, eb) {
       var n = list.length; if (!n) return;
-      var ax = A[0], bx = B[0], base = up ? Math.min(A[1], B[1]) : Math.max(A[1], B[1]), a = Math.max(12, Math.abs(bx - ax) / 2), L = (n + 1) * (2 * SN_RS + 2);
-      var bb = Math.sqrt(Math.max(0, 2 * Math.pow(L / Math.PI, 2) - a * a)); bb = Math.max(16, Math.min(bb, 240));
-      var mx = (ax + bx) / 2, sx = ax < bx ? 1 : -1, K = 400, pts = [], cum = [0];
-      for (var q = 0; q <= K; q++) { var t = Math.PI * (1 - q / K); pts.push([mx + sx * a * Math.cos(t), base + (up ? -1 : 1) * bb * Math.sin(t)]); if (q) cum.push(cum[q - 1] + Math.hypot(pts[q][0] - pts[q - 1][0], pts[q][1] - pts[q - 1][1])); }
+      /* out from the last residue to the surface on the loop's side, over in an arc, and in to the next element */
+      var base = up ? Math.min(A[1], B[1]) : Math.max(A[1], B[1]), l1 = Math.abs(A[1] - base), l2 = Math.abs(B[1] - base);
+      /* a long way out runs alongside the element, clear of its residues */
+      var ax = l1 > 3 * SN_RS && ea != null ? ea : A[0], bx = l2 > 3 * SN_RS && eb != null ? eb : B[0];
+      var a = Math.max(12, Math.abs(bx - ax) / 2), L = (n + 1) * (2 * SN_RS + 2);
+      l1 += Math.abs(ax - A[0]); l2 += Math.abs(bx - B[0]);
+      var La = Math.max(L - l1 - l2, Math.PI * a);
+      var bb = Math.sqrt(Math.max(0, 2 * Math.pow(La / Math.PI, 2) - a * a)); bb = Math.max(16, Math.min(bb, 240));
+      var mx = (ax + bx) / 2, sx = ax < bx ? 1 : -1, K = 400, pts = [], cum = [0], q;
+      pts.push(A.slice()); for (q = 0; q <= 40; q++) pts.push([ax, A[1] + (base - A[1]) * q / 40]);
+      for (q = 1; q <= K; q++) { var t = Math.PI * (1 - q / K); pts.push([mx + sx * a * Math.cos(t), base + (up ? -1 : 1) * bb * Math.sin(t)]); }
+      for (q = 1; q <= 40; q++) pts.push([bx, base + (B[1] - base) * q / 40]); pts.push(B.slice());
+      for (q = 1; q < pts.length; q++) cum.push(cum[q - 1] + Math.hypot(pts[q][0] - pts[q - 1][0], pts[q][1] - pts[q - 1][1]));
+      K = pts.length - 1;
       var tot = cum[K], q2 = 0;
       list.forEach(function (i, j) {
         var want = tot * (j + 1) / (n + 1); while (q2 < K && cum[q2] < want) q2++;
@@ -1434,18 +1468,20 @@
     }
     for (var n = 0; n < tm.length - 1; n++) {
       var A = P[tm[n].b], B = P[tm[n + 1].a], l = shorten(tm[n].b + 1, tm[n + 1].a - 1);
-      gapAt = null; place(l, A, B, snZ(rows[tm[n].b]) > 0);
+      var ex = tm[n].exit, en = tm[n + 1].entry, zA = tm[n].zb, zB = tm[n + 1].za;
+      var wa = tm[n].k === 'H' ? NW : 36, wb = tm[n + 1].k === 'H' ? NW : 36;
+      gapAt = null; place(l, A, B, ex === en ? ex > 0 : (Math.abs(zA) >= Math.abs(zB) ? zA : zB) > 0, tm[n].cx + wa / 2 + SN_RS + 14, tm[n + 1].cx - wb / 2 - SN_RS - 14);
       if (gaps.length && gaps[gaps.length - 1][0] === l) gaps[gaps.length - 1].push(gapAt);
     }
     /* the two ends, as tails leading away from the membrane */
-    function tail(from, to, at, sign) {
+    function tail(from, to, at, sign, up) {
       var l = []; for (var i = from; i !== to + sign; i += sign) l.push(i);
       var gone = 0; if (l.length > 14) { gone = l.length - 12; l = l.slice(0, 12); }
-      var A = P[at], up = snZ(rows[at]) > 0;
+      var A = P[at];
       l.forEach(function (i, j) { P[i] = [A[0] + sign * ((j % 2 ? 11 : 0) + 6), A[1] + (up ? -1 : 1) * (j + 1) * (2 * SN_RS + 1)]; });
       return gone ? [l[l.length - 1], gone, up] : null;
     }
-    var nt = tm[0].a > 0 ? tail(tm[0].a - 1, 0, tm[0].a, -1) : null, ctl = tm[tm.length - 1].b < rows.length - 1 ? tail(tm[tm.length - 1].b + 1, rows.length - 1, tm[tm.length - 1].b, 1) : null;
+    var nt = tm[0].a > 0 ? tail(tm[0].a - 1, 0, tm[0].a, -1, tm[0].entry > 0) : null, ctl = tm[tm.length - 1].b < rows.length - 1 ? tail(tm[tm.length - 1].b + 1, rows.length - 1, tm[tm.length - 1].b, 1, tm[tm.length - 1].exit > 0) : null;
     /* bounds */
     var x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
     P.forEach(function (p) { if (p) { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); } });
@@ -1493,7 +1529,7 @@
     var ly = y0 + 4; y0 -= 14;
     labels.forEach(function (l, j) {
       var t = l[1];
-      h += '<line class="sn-guide" x1="' + l[0] + '" x2="' + l[0] + '" y1="' + (ly + 4) + '" y2="' + Yz(half) + '"/><text class="sn-tm" x="' + l[0] + '" y="' + ly + '" text-anchor="middle">' + (t.k === 'H' ? 'TM' : 'β') + (j + 1) + '</text>';
+      h += '<line class="sn-guide" x1="' + l[0] + '" x2="' + l[0] + '" y1="' + (ly + 4) + '" y2="' + Yz(half) + '"/><text class="sn-tm' + (t.half ? ' half' : '') + '" x="' + l[0] + '" y="' + ly + '" text-anchor="middle">' + t.lbl + '</text>';
     });
     var ends = [['N', 0], ['C', rows.length - 1]];
     ends.forEach(function (e) { var p = P[e[1]]; if (p) h += '<text class="sn-end" x="' + (p[0] - 14) + '" y="' + (p[1] + 4) + '" text-anchor="end">' + e[0] + '</text>'; });
@@ -1505,8 +1541,8 @@
   }
   /* top view, from the upper leaflet: each helix as a helical wheel where the helix sits, turned to the way its
      residues face in the simulation; strands at their own positions */
-  function wheelSvg(rows, ov, sel) {
-    var tm = tmSpans(rows), hel = [], P = {}, cs = [];
+  function wheelSvg(rows, ov, sel, th) {
+    var tm = tmSpans(rows, th), hel = [], P = {}, cs = [];
     tm.forEach(function (t, n) {
       var idx = [], zc = t.k === 'H' ? 22 : 8; for (var i = t.a; i <= t.b; i++) if (Math.abs(snZ(rows[i])) <= zc && isFinite(+rows[i].x)) idx.push(i);
       if (!idx.length) return;
@@ -1515,11 +1551,25 @@
     });
     if (!cs.length) return '';
     /* scale: neighbouring helices just clear of each other */
-    var md = 1e9; cs.forEach(function (a, i) { cs.forEach(function (b, j) { if (j > i && a.k === 'H' && b.k === 'H') md = Math.min(md, Math.hypot(a.c[0] - b.c[0], a.c[1] - b.c[1])); }); });
-    var S = md < 1e9 ? Math.max(4.5, Math.min(16, 122 / md)) : 9.5, R0 = 50, h = '', x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+    /* scale from the typical spacing between neighbouring helices, then nudge apart any wheels that would still
+       overlap (short or half helices can sit very close), keeping the arrangement */
+    var HX = cs.filter(function (t) { return t.k === 'H'; }), nn = HX.map(function (a) { var m = 1e9; HX.forEach(function (b) { if (b !== a) m = Math.min(m, Math.hypot(a.c[0] - b.c[0], a.c[1] - b.c[1])); }); return m; }).filter(function (m) { return m < 1e9; }).sort(function (a, b) { return a - b; });
+    var med = nn.length ? nn[Math.floor(nn.length / 2)] : 0;
+    var S = med ? Math.max(3, Math.min(16, 124 / med)) : 9.5, R0 = 50, DMIN = 2 * (R0 + SN_R + 3) + 8;
+    HX.forEach(function (t) { t.p = [t.c[0] * S, -t.c[1] * S]; });
+    for (var it = 0; it < 400; it++) {
+      var moved = false;
+      HX.forEach(function (a, i) { HX.forEach(function (b, j) {
+        if (j <= i) return; var dx = b.p[0] - a.p[0], dy = b.p[1] - a.p[1], d = Math.hypot(dx, dy);
+        if (d >= DMIN) return; if (d < 0.01) { dx = 1; dy = 0; d = 1; }
+        var m = (DMIN - d) / 2 + 0.5; a.p[0] -= dx / d * m; a.p[1] -= dy / d * m; b.p[0] += dx / d * m; b.p[1] += dy / d * m; moved = true;
+      }); });
+      if (!moved) break;
+    }
+    var h = '', x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
     function put(i, X, Y) { P[i] = [X, Y]; x0 = Math.min(x0, X); x1 = Math.max(x1, X); y0 = Math.min(y0, Y); y1 = Math.max(y1, Y); }
     cs.forEach(function (t) {
-      var CX = t.c[0] * S, CY = -t.c[1] * S;
+      var CX = t.p ? t.p[0] : t.c[0] * S, CY = t.p ? t.p[1] : -t.c[1] * S;
       if (t.k === 'E') { t.idx.forEach(function (i) { put(i, +rows[i].x * S, -rows[i].y * S); }); return; }
       /* turn the wheel to match the simulation: fit the phase and handedness to where each residue sits */
       var best = null;
@@ -1547,10 +1597,10 @@
     });
     var bx = 0, by = 0; cs.forEach(function (t) { bx += t.lab[0]; by += t.lab[1]; }); bx /= cs.length; by /= cs.length;
     cs.forEach(function (t) {
-      if (t.k === 'H') { h += '<text class="wh-tm" x="' + t.lab[0].toFixed(1) + '" y="' + (t.lab[1] + 4).toFixed(1) + '" text-anchor="middle">TM' + t.n + '</text>'; return; }
+      if (t.k === 'H') { h += '<text class="wh-tm' + (t.half ? ' half' : '') + '" x="' + t.lab[0].toFixed(1) + '" y="' + (t.lab[1] + 4).toFixed(1) + '" text-anchor="middle">' + t.lbl + '</text>'; return; }
       var dx = t.lab[0] - bx, dy = t.lab[1] - by, dl = Math.hypot(dx, dy) || 1;   /* strand labels just outside the barrel */
       var lx = t.lab[0] + dx / dl * 34, ly = t.lab[1] + dy / dl * 34;
-      h += '<text class="wh-tm" x="' + lx.toFixed(1) + '" y="' + (ly + 4).toFixed(1) + '" text-anchor="middle">β' + t.n + '</text>';
+      h += '<text class="wh-tm" x="' + lx.toFixed(1) + '" y="' + (ly + 4).toFixed(1) + '" text-anchor="middle">' + t.lbl + '</text>';
       x0 = Math.min(x0, lx - 16); x1 = Math.max(x1, lx + 16); y0 = Math.min(y0, ly - 12); y1 = Math.max(y1, ly + 12);
     });
     Object.keys(P).forEach(function (i) { h += resDot(rows[i], +i, P[i][0], P[i][1], ov, sel); });
@@ -1577,12 +1627,12 @@
         var a = rows[cv.sel[0]] || {}, b = rows[cv.sel[1]] || {};
         return 'Selected ' + (cv.sel[0] === cv.sel[1] ? esc(a.resName + ' ' + a.resSeq) : 'residues ' + esc(a.resSeq) + '–' + esc(b.resSeq)) + (MOL.viewer && MOL.pdb === pdb ? ', also highlighted in the 3D view.' : '.') + ' <button type="button" class="linkbtn" id="cv-clear">Clear</button>';
       }
-      var hasTm = rows.length && tmSpans(rows).length, VIEWS = [['topo', 'Topology'], ['snake', 'Snake plot'], ['wheel', 'Top view']].filter(function (v) { return v[0] === 'topo' ? ct : hasTm; });
+      var hasTm = rows.length && tmSpans(rows, th).some(function (t) { return !t.half; }), VIEWS = [['topo', 'Topology'], ['snake', 'Snake plot'], ['wheel', 'Top view']].filter(function (v) { return v[0] === 'topo' ? ct : hasTm; });
       if (!VIEWS.some(function (v) { return v[0] === cv.view; })) cv.view = VIEWS.length ? VIEWS[0][0] : 'topo';
       var BLURB = {
         topo: 'Helices and strands of at least five residues, arranged relative to the bilayer (shaded, with its local thickness). Choose an overlay to show contacts along the backbone: the larger the circle, the more of the simulation a residue spends in contact.',
-        snake: 'Each residue of the chain, with the transmembrane helices unrolled as helical nets and strands as zig-zags (residues facing the lipids on the right), at their depth in the bilayer. Loops are drawn on the side they leave the membrane; long ones are shortened. Choose an overlay to colour residues by how much of the simulation they spend in contact: pale is rarely, strong is always.',
-        wheel: 'Looking down on the membrane from the upper leaflet. Each transmembrane helix is a helical wheel, outside in from its first residue, placed where the helix sits and turned to the way its residues face in the simulation. Strands are drawn where they sit in a slice through the middle of the membrane, so residues facing the lipids and the barrel interior alternate. Choose an overlay to colour residues by contact.'
+        snake: 'Each residue of the chain, with the transmembrane helices unrolled as helical nets and strands as zig-zags (residues facing the lipids on the right), at their depth in the bilayer. TM helices cross the core; half helices (HH, such as pore or re-entrant helices) dip into it from one side and stop. Loops are drawn on the side they leave the membrane; long ones are shortened. Choose an overlay to colour residues by how much of the simulation they spend in contact: pale is rarely, strong is always.',
+        wheel: 'Looking down on the membrane from the upper leaflet. Each transmembrane helix is a helical wheel, outside in from its first residue, placed where the helix sits and turned to the way its residues face in the simulation. Wheels are nudged apart where helices sit too close to show without overlapping. Strands are drawn where they sit in a slice through the middle of the membrane, so residues facing the lipids and the barrel interior alternate. Choose an overlay to colour residues by contact.'
       };
       function paint() {
         var ovk = OVERLAYS[cv.ov][1];
@@ -1591,7 +1641,7 @@
             '<p class="small muted">' + BLURB[cv.view] + '</p>' +
             '<div class="seg" role="group" aria-label="Overlay">' + OVERLAYS.map(function (o, i) { return '<button type="button" data-ov="' + i + '" aria-pressed="' + (i === cv.ov) + '">' + o[0] + '</button>'; }).join('') + '</div>' +
             (cv.view !== 'topo' && ovk ? '<div class="ct-key" aria-hidden="true"><span>0%</span><i class="seq-key"></i><span>100%</span></div>' : '') +
-            '<div class="topo-box scroll">' + (cv.view === 'snake' ? snakeSvg(rows, th, ovk, cv.sel) : cv.view === 'wheel' ? wheelSvg(rows, ovk, cv.sel) : topoSvg(ct, rows, th, ovk, cv.sel)) + '</div>' : '') +
+            '<div class="topo-box scroll">' + (cv.view === 'snake' ? snakeSvg(rows, th, ovk, cv.sel) : cv.view === 'wheel' ? wheelSvg(rows, ovk, cv.sel, th) : topoSvg(ct, rows, th, ovk, cv.sel)) + '</div>' : '') +
           '<p class="small" id="cv-sel">' + selText() + '</p>' +
           (rows.length ? '<h3>Sequence view</h3><p class="small muted">Contacts along the sequence, as the share of the simulation each residue spends within 6 Å of each group: pale is rarely, strong is always. Helices are blue, strands green. Click a residue to select it; shift-click to extend the selection.</p><div class="ct-key" aria-hidden="true"><span>0%</span><i class="seq-key"></i><span>100%</span></div>' + seqSvgs(rows, tracks, cv.sel) : '');
         wire();
@@ -1610,7 +1660,7 @@
         var pop = document.getElementById('res-pop');
         if (!pop) { pop = document.createElement('div'); pop.id = 'res-pop'; pop.className = 'res-pop'; pop.setAttribute('role', 'status'); document.body.appendChild(pop); }
         pop.hidden = true;
-        var spans = tmSpans(rows);
+        var spans = tmSpans(rows, th);
         function show(e) {
           var i = +e.getAttribute('data-res').split('-')[0], c = e.querySelector('circle').getBoundingClientRect();
           rows[i]._i = i; pop.innerHTML = resCard(rows[i], spans); pop.hidden = false;
