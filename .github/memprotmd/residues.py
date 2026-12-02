@@ -7,6 +7,7 @@ Reads each simulation's files/contacts/by_resid_postprocess.csv from file storag
   memprotmd/data/residues/<db>/<group>.json   the same for every group with at least MIN_GROUP entries
   memprotmd/data/align/<accession>.json        each protein's structures aligned on its UniProt sequence (align.py)
   memprotmd/data/pfam/<accession>.json         each Pfam family's structures aligned on the family's profile (align.py)
+  memprotmd/data/seqs.json                     every distinct simulated chain sequence, for sequence search (align.py)
   <out>/memprotmd-residues.parquet             one row per residue of every entry, for analysis elsewhere
   .github/memprotmd/residues_state.json       which simulations went in, so a rebuild only runs when needed
 
@@ -271,6 +272,7 @@ def main(site, out, force=False, limit=None, minutes=None):
     # and each Pfam family's structures on the family's profile
     fams = [(c[0], c[1], c[5].split()) for c in idx['cols'].get('Pfam', []) if c[0] != 'Pfam']
     families = A.build_pfam(site, fams, residues_of, cache, U.UA, thick)
+    A.write_seqs(site, sorted(per), residues_of)
     U.dump(state_path, {'sims': stamp, 'entries': len(per), 'groups': written, 'missing': missing, 'align': A.VERSION, 'aligned': aligned, 'families': families})
     open(os.path.join(out, 'changed'), 'w').write('yes')
     print('Residues: summaries for all entries and %d groups' % written)
