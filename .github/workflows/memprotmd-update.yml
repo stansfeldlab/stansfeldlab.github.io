@@ -56,9 +56,12 @@ jobs:
             exit 0
           fi
           git diff --cached --stat | tail -1 | tee -a "$GITHUB_STEP_SUMMARY"
-          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-            commit -q -m "MemProtMD data release $RELEASE"
-          git push
+          # set for the rebase as well as the commit: the rebase rewrites the commit when main has moved on during the run
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "MemProtMD data release $RELEASE"
+          ok=; for i in 1 2 3; do git pull -q --rebase && git push -q && ok=1 && break; sleep 10; done
+          [ -n "$ok" ] || { echo "Could not push after three tries."; exit 1; }
           # pushes made with the workflow token do not always start a Pages build, so ask for one
           gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" >/dev/null || echo "Pages will rebuild on its next run."
 
