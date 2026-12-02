@@ -217,6 +217,9 @@ a.chip:hover, button.chip:hover { border-color: var(--brand); color: var(--brand
 .topo .topo-helix { stroke: var(--ss-helix); stroke-width: 9; cursor: pointer; }
 .topo .topo-strand { stroke: var(--ss-strand); stroke-width: 6; cursor: pointer; }
 .topo .topo-helix:hover, .topo .topo-strand:hover, .topo .topo-el.on { stroke: var(--sel); }
+.topo .topo-tube { stroke-linecap: round; pointer-events: none; }
+.topo .topo-hit { stroke: transparent; stroke-width: 16; }
+.topo .topo-hit:hover, .topo .topo-hit.on { stroke: var(--sel); stroke-opacity: 0.35; }
 .topo .topo-el:focus-visible { outline: none; stroke: var(--sel); }
 .topo .topo-sel { fill: var(--sel); }
 .seq-block { margin-top: 0.25rem; }
