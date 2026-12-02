@@ -8,8 +8,13 @@ family (two or more entries), each entry's best-scoring domain (above the family
 profile's match states with pyhmmer (HMMER's hmmsearch); insertions relative to the profile are left out. Writes
 memprotmd/data/align/<UniProt accession>.json and memprotmd/data/pfam/<Pfam accession>.json:
 
-  {"acc", "title", "start": first UniProt (or profile) position shown, "seq": UniProt sequence (or profile consensus) from there,
-   "rows": [{"id": entry, "ch": chain, "aa": residues, "ss": H/E/C, "m": {measure: levels}, "num": [[column, resSeq], ...]}]}
+  {"acc", "title", "kind": "uniprot" or "pfam", "start": first UniProt (or profile) position shown,
+   "seq": UniProt sequence (or profile consensus) from there,
+   "rows": [{"id": entry, "ch": chain, "aa": residues, "ss": H/E/C, "m": {measure: levels}, "num": [[column, resSeq], ...],
+             "el": [[first column, last column, label, kind], ...]}]}
+
+"el" lists the chain's membrane elements, found as on the chain's page (app.js tmSpans): TM helices (kind "T", labelled
+TM1, TM2, ...), half helices ("h", HH1, ...) and TM strands ("B", β1, ...).
 
 Every string has one character per column, "-" where the chain has no residue. Contacts are the share of the
 simulation in contact, in 21 levels, "A" (0) to "U" (100%). "num" gives the chain's own residue number at the start of
@@ -26,7 +31,7 @@ AA1 = {'ALA': 'A', 'ARG': 'R', 'ASN': 'N', 'ASP': 'D', 'CYS': 'C', 'GLN': 'Q', '
        'HSD': 'H', 'HSE': 'H', 'HSP': 'H', 'HID': 'H', 'HIE': 'H', 'HIP': 'H', 'CYX': 'C', 'MSE': 'M'}
 MEAS = ['lipids', 'tail', 'head', 'solvent', 'upper', 'lower']
 UNIPROT = 'https://rest.uniprot.org/uniprotkb/accessions?accessions=%s&format=fasta'
-VERSION = 2
+VERSION = 3
 PFAM_HMM = 'https://www.ebi.ac.uk/interpro/api/entry/pfam/%s?annotation=hmm'
 
 
@@ -111,7 +116,7 @@ def place(al, ref, rows):
     return pos, same
 
 
-def build(site, groups, residues_of, cache_dir, ua):
+def build(site, groups, residues_of, cache_dir, ua, thick=None):
     """groups: [(accession, title, [entry ids])]; residues_of(entry) -> list of residue dicts (as residues.py writes)."""
     out_dir = os.path.join(site, 'data', 'align')
     os.makedirs(out_dir, exist_ok=True)
@@ -129,13 +134,13 @@ def build(site, groups, residues_of, cache_dir, ua):
             for ch, rows in chains.items():
                 pos, same = place(al, ref, rows)
                 if same >= 20 and same >= 0.5 * len(pos) and (not best or same > best[2]):
-                    best = (ch, pos, same)
+                    best = (ch, pos, same, rows)
             if best:
-                found.append((pid, best[0], best[1]))
+                found.append((pid, best[0], best[1], best[3]))
         if len(found) < 2:
             continue
         path = os.path.join(out_dir, acc + '.json')
-        write(path, acc, title, ref, found, 'uniprot')
+        write(path, acc, title, ref, found, 'uniprot', thick)
         keep.add(path)
         written += 1
     for fn in os.listdir(out_dir):
@@ -145,13 +150,16 @@ def build(site, groups, residues_of, cache_dir, ua):
     return written
 
 
-def write(path, acc, title, ref, found, kind):
-    """found: [(entry, chain, {reference index: residue row})]. Rows sorted by sequence, so the same protein sits together."""
-    c0 = min(min(p) for _, _, p in found)
-    c1 = max(max(p) for _, _, p in found)
+def write(path, acc, title, ref, found, kind, thick=None):
+    """found: [(entry, chain, {reference index: residue row}, the chain's rows)]; thick(entry) gives its bilayer thinning.
+    Rows sorted by sequence for families, so the same protein sits together."""
+    c0 = min(min(f[2]) for f in found)
+    c1 = max(max(f[2]) for f in found)
     rows = []
-    for pid, ch, pos in found:
+    for pid, ch, pos, chain_rows in found:
         aa, ss, m, num, prev = [], [], {k: [] for k in MEAS}, [], None
+        at = {id(r): i for i, r in enumerate(chain_rows)}
+        spans = tm_spans(chain_rows, thick(pid) if thick else None)
         for c in range(c0, c1 + 1):
             r = pos.get(c)
             if not r:
@@ -170,7 +178,12 @@ def write(path, acc, title, ref, found, kind):
             if prev is None or n != prev + 1:
                 num.append([c - c0, n])
             prev = n
-        rows.append({'id': pid, 'ch': ch, 'aa': ''.join(aa), 'ss': ''.join(ss), 'm': {k: ''.join(v) for k, v in m.items()}, 'num': num})
+        el = []
+        for a, b, lab, kd in spans:
+            cols = [c - c0 for c, r in pos.items() if a <= at.get(id(r), -1) <= b]
+            if cols:
+                el.append([min(cols), max(cols), lab, kd])
+        rows.append({'id': pid, 'ch': ch, 'aa': ''.join(aa), 'ss': ''.join(ss), 'm': {k: ''.join(v) for k, v in m.items()}, 'num': num, 'el': el})
     if kind == 'pfam':
         rows.sort(key=lambda r: (r['aa'].strip('-'), r['id']))
     else:
@@ -216,7 +229,7 @@ def hmm_files(accs, folder, ua):
         return dict(ex.map(get, accs))
 
 
-def build_pfam(site, groups, residues_of, cache_dir, ua):
+def build_pfam(site, groups, residues_of, cache_dir, ua, thick=None):
     """groups: [(Pfam accession, title, [entry ids])]."""
     import pyhmmer
     from pyhmmer.easel import Alphabet, TextSequence, DigitalSequenceBlock
@@ -267,14 +280,14 @@ def build_pfam(site, groups, residues_of, cache_dir, ua):
                     t += 1
                 k += 1
             if len(pos) >= 10:
-                found.append((pid, ch, pos))
+                found.append((pid, ch, pos, rows))
         if len(found) < 2:
             continue
         cons = (hmm.consensus or '').upper()
         if len(cons) < hmm.M:
             cons = cons + 'X' * (hmm.M - len(cons))
         path = os.path.join(out_dir, acc + '.json')
-        write(path, acc, title, cons, found, 'pfam')
+        write(path, acc, title, cons, found, 'pfam', thick)
         keep.add(path)
         written += 1
     for fn in os.listdir(out_dir):
@@ -282,3 +295,86 @@ def build_pfam(site, groups, residues_of, cache_dir, ua):
             os.remove(os.path.join(out_dir, fn))
     print('Pfam alignments: %d families' % written, flush=True)
     return written
+
+
+def is_helix(d):
+    return d in ('H', 'G', 'I')
+
+
+def is_strand(d):
+    return d in ('E', 'B')
+
+
+def tm_spans(rows, th):
+    """The chain's membrane elements, as app.js tmSpans finds them: [(first row, last row, label, kind)]."""
+    th = th or {}
+    am = float(th['annular_mid']) - float(th['bulk_mid']) if th.get('annular_mid') is not None and th.get('bulk_mid') is not None else 0.0
+    ah = float(th['annular_thickness']) / 2 if th.get('annular_thickness') else 20.0
+
+    def Z(i):
+        z = rows[i].get('z')
+        return float('nan') if z is None else float(z) - am
+    runs, cur = [], None
+    for i, r in enumerate(rows):
+        d = r.get('dssp') or ''
+        k = 'H' if is_helix(d) else 'E' if is_strand(d) else ''
+        if k and cur and cur[0] == k and i == cur[2] + 1:
+            cur[2] = i
+        elif k:
+            cur = [k, i, i]
+            runs.append(cur)
+        else:
+            cur = None
+
+    def direction(s):
+        d = Z(s[2]) - Z(s[1])
+        return 0 if not (abs(d) >= 2) else (1 if d > 0 else -1)
+    for i in range(len(runs) - 1, 0, -1):
+        p, q = runs[i - 1], runs[i]
+        dp, dq, za, zb = direction(p), direction(q), abs(Z(p[2])), abs(Z(q[1]))
+        gap = q[1] - p[2] - 1
+        ok = (za < ah + 6 and zb < ah + 6) if gap <= 3 else (gap <= 5 and za < 12 and zb < 12)
+        if p[0] == q[0] and ok and (not dp or not dq or dp == dq):
+            p[2] = q[2]
+            runs.pop(i)
+    out = []
+    for k, a0, b0 in runs:
+        n = b0 - a0 + 1
+        if n < (7 if k == 'H' else 5):
+            continue
+        zs = [Z(j) for j in range(a0, b0 + 1) if Z(j) == Z(j)]
+        if not zs:
+            continue
+        lo, hi = min(zs), max(zs)
+        a, b = a0, b0
+        while a < b and not (abs(Z(a)) <= ah + 8):
+            a += 1
+        while b > a and not (abs(Z(b)) <= ah + 8):
+            b -= 1
+        half = False
+        if k == 'H':
+            core = min(abs(lo), abs(hi)) <= 6 or lo * hi < 0
+            sunk = max(abs(Z(a)), abs(Z(b))) <= ah + 8
+            if lo <= -6 and hi >= 6 and hi - lo >= 18:
+                half = False
+            elif core and hi - lo >= 15:
+                half = False
+            elif core and max(abs(lo), abs(hi)) >= 8 and hi - lo >= 8 and sunk:
+                half = True
+            else:
+                continue
+        elif lo > 4 or hi < -4 or hi - lo < 12:
+            continue
+        out.append([k, a, b, half])
+    if not any(t[0] == 'H' and not t[3] for t in out):
+        out = [t for t in out if not t[3]]
+    nt = nh = 0
+    res = []
+    for k, a, b, half in out:
+        if half:
+            nh += 1
+            res.append((a, b, 'HH%d' % nh, 'h'))
+        else:
+            nt += 1
+            res.append((a, b, ('TM%d' if k == 'H' else '\u03b2%d') % nt, 'T' if k == 'H' else 'B'))
+    return res

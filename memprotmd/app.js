@@ -550,8 +550,9 @@
         var sc = document.getElementById('aln-scroll'); if (sc && st.alnX != null) { sc.scrollLeft = st.alnX; sc.scrollTop = st.alnY; }
         if (sc) sc.addEventListener('scroll', function () { st.alnX = sc.scrollLeft; st.alnY = sc.scrollTop; var p = document.getElementById('res-pop'); if (p) p.hidden = true; }, { passive: true });
         alignDraw(st.aln, st);
+        var tk = document.getElementById('aln-track'); if (tk) tk.addEventListener('change', function () { st.alnTrack = tk.checked; keep(); });
         var ad = document.getElementById('aln-dl'), akey = ALN_OV[st.alnOv][1];
-        if (ad) { var aitems = [['Alignment as SVG', function () { alnSvgFile(st.aln, akey); }], ['Alignment as PDF (A4, 100 residues a line)', function () { return alnPdfFile(st.aln, akey); }], ['Alignment as FASTA', function () { alnFastaFile(st.aln); }]]; ad.innerHTML = dlMenu(aitems); dlWire(ad, aitems); }
+        if (ad) { var aitems = [['Alignment as SVG', function () { alnSvgFile(st.aln, akey, st.alnTrack); }], ['Alignment as PDF (A4, 100 residues a line)', function () { return alnPdfFile(st.aln, akey, st.alnTrack); }], ['Alignment as FASTA', function () { alnFastaFile(st.aln); }]]; ad.innerHTML = dlMenu(aitems); dlWire(ad, aitems); }
         each('[data-aov]', function (b) { b.addEventListener('click', function () { st.alnOv = +b.getAttribute('data-aov'); keep(); }); });
       }
       each('[data-act]', function (b) { b.addEventListener('click', function () { var a = b.getAttribute('data-act'); if (a === 'more') st.n += 25; else st.kidsAll = !st.kidsAll; keep(); }); });
@@ -560,7 +561,7 @@
     function keep() { var y = window.scrollY; render(); window.scrollTo(0, y); }
     render();
     groupInfo(db).then(function (g) { if (g[id]) { st.full = g[id]; if (route.current === 'ref/' + db + '/' + acc) keep(); } });
-    if ((db === 'UniProt' || db === 'Pfam') && acc !== db) getJSON('data/' + (db === 'Pfam' ? 'pfam/' : 'align/') + enc(acc) + '.json').then(function (d) { if (d && d.rows && d.rows.length && route.current === 'ref/' + db + '/' + acc) { st.aln = d; if (st.alnOv == null) st.alnOv = 1; keep(); } }).catch(function () {});
+    if ((db === 'UniProt' || db === 'Pfam') && acc !== db) getJSON('data/' + (db === 'Pfam' ? 'pfam/' : 'align/') + enc(acc) + '.json').then(function (d) { if (d && d.rows && d.rows.length && route.current === 'ref/' + db + '/' + acc) { st.aln = d; if (st.alnOv == null) st.alnOv = 1; if (st.alnTrack == null) st.alnTrack = true; keep(); } }).catch(function () {});
     if (mem.length >= 5) Promise.all([aaData(db, acc), aaData(null)]).then(function (r) { if (r[0] && route.current === 'ref/' + db + '/' + acc) { st.aa = r[0]; st.aaAll = r[1]; keep(); } });
   }
 
@@ -574,28 +575,63 @@
   function alnDiffers(d, aa, c) { return !alnPf(d) && aa !== d.seq[c]; }
   function alnLevel(ch) { return ch && ch !== '-' ? (ch.charCodeAt(0) - 65) / 20 : null; }
   function alnResNum(row, c) { var n = null; (row.num || []).forEach(function (x) { if (x[0] <= c) n = x[1] + (c - x[0]); }); return n; }
+  /* a structure's secondary structure as a one-line diagram, with its membrane elements labelled (TM1, HH1, β1):
+     marks for columns c0..c1, drawn by each of the canvas, PDF and SVG */
+  function alnTrack(r, c0, c1) {
+    var out = [], a = null, k = null;
+    for (var c = c0; c <= c1 + 1; c++) {
+      var s = c <= c1 ? r.ss[c] : '-';
+      if (s !== k || s === '-') { if (k && k !== '-') out.push({ t: k === 'H' ? 'helix' : k === 'E' ? 'strand' : 'line', a: a, b: c - 1 }); a = c; k = s; }
+    }
+    (r.el || []).forEach(function (e) { var x = Math.max(e[0], c0), y = Math.min(e[1], c1); if (x <= y) out.push({ t: 'el', a: x, b: y, lab: e[2], kd: e[3], tip: e[1] <= c1 }); });
+    return out;
+  }
+  var TRK = { helixSoft: 'color-mix(in oklab, var(--ss-helix) 35%, var(--surface))', strandSoft: 'color-mix(in oklab, var(--ss-strand) 40%, var(--surface))', half: 'color-mix(in oklab, var(--ss-helix) 55%, var(--surface))' };
+  /* draws the marks with a small drawing interface: line(x0, x1, y), box(x, y, w, h, fill, round), tri(x0, y0, x1, y1, x2, y2, fill), text(s, x, y, size, fill, bold) */
+  function trackPaint(marks, X, cw, y, rh, D) {
+    marks.forEach(function (m) {
+      var x = X(m.a), w = (m.b - m.a + 1) * cw, cy = y + rh / 2;
+      if (m.t === 'line') D.line(x, x + w, cy);
+      else if (m.t === 'helix') D.box(x + cw * 0.1, cy - rh * 0.22, w - cw * 0.2, rh * 0.44, TRK.helixSoft, true);
+      else if (m.t === 'strand') { D.box(x, cy - rh * 0.14, Math.max(0, w - cw * 0.9), rh * 0.28, TRK.strandSoft, false); D.tri(x + w - cw * 0.9, cy - rh * 0.3, x + w, cy, x + w - cw * 0.9, cy + rh * 0.3, TRK.strandSoft); }
+    });
+    marks.forEach(function (m) {
+      if (m.t !== 'el') return;
+      var x = X(m.a), w = (m.b - m.a + 1) * cw, cy = y + rh / 2, dark = m.kd !== 'h';
+      if (m.kd === 'B') { var tw = m.tip ? cw * 1.2 : 0; D.box(x, cy - rh * 0.26, w - tw, rh * 0.52, 'var(--ss-strand)', false); if (m.tip) D.tri(x + w - tw, cy - rh * 0.42, x + w, cy, x + w - tw, cy + rh * 0.42, 'var(--ss-strand)'); }
+      else D.box(x, cy - rh * 0.36, w, rh * 0.72, m.kd === 'h' ? TRK.half : 'var(--ss-helix)', true);
+      if (w > m.lab.length * rh * 0.42 + 2) D.text(m.lab, x + w / 2, cy, rh * 0.6, dark ? '#ffffff' : 'var(--ink)', true);
+    });
+  }
   function alignPanel(d, st) {
     var n = d.rows.length, a = d.start, b = d.start + d.seq.length - 1;
     return '<section class="panel stack aln-panel"><h2>Structures aligned</h2><p class="small muted" style="max-width:52rem">' + (alnPf(d) ? 'The simulated chains of ' + num(n) + ' structures in this family, aligned on the Pfam profile (positions ' + a + '–' + b + '; residues the profile has no position for are left out, and each structure contributes its best-matching domain). Rows of the same protein sit together.' : 'The simulated chain of ' + num(n) + ' structures of ' + esc(d.title || d.acc) + ', aligned on its UniProt sequence (residues ' + a + '–' + b + ').') + ' Each row is one structure; the logo shows the residues at each position, stacked by how often they occur, with the height of each column the average contact across the structures (for secondary structure, how conserved the residue is).' + (alnPf(d) ? '' : ' Residues that differ from UniProt are outlined.') + ' Hover for detail; click a row to open that chain.</p>' +
-      '<div class="aln-tools"><div class="seg" role="group" aria-label="Colour by">' + ALN_OV.map(function (o, i) { return '<button type="button" data-aov="' + i + '" aria-pressed="' + (i === st.alnOv) + '">' + o[0] + '</button>'; }).join('') + '</div><span id="aln-dl"></span></div>' +
+      '<div class="aln-tools"><div class="seg" role="group" aria-label="Colour by">' + ALN_OV.map(function (o, i) { return '<button type="button" data-aov="' + i + '" aria-pressed="' + (i === st.alnOv) + '">' + o[0] + '</button>'; }).join('') + '</div><label class="small aln-trk"><input type="checkbox" id="aln-track"' + (st.alnTrack ? ' checked' : '') + '> Structure diagrams</label><span id="aln-dl"></span></div>' +
       (st.alnOv ? '<div class="ct-key" aria-hidden="true"><span>0%</span><i class="seq-key"></i><span>100%</span></div>' : '<div class="ct-key aln-sskey" aria-hidden="true"><span><i class="h"></i>Helix</span><span><i class="e"></i>Strand</span><span><i class="c"></i>Other</span></div>') +
       '<div class="aln-scroll" id="aln-scroll"><div class="aln-head"><div class="aln-corner small muted">' + alnRefName(d) + '</div><canvas id="aln-logo"></canvas></div>' +
-      '<div class="aln-body"><div class="aln-labs">' + d.rows.map(function (r) { return '<a href="' + refHref('PDB', r.id) + '/chain/' + enc(r.ch) + '" style="height:' + ALN_RH + 'px">' + PID(r.id) + ' <span class="muted">' + esc(r.ch) + '</span></a>'; }).join('') + '</div><canvas id="aln-grid"></canvas></div></div></section>';
+      '<div class="aln-body"><div class="aln-labs">' + d.rows.map(function (r) { return '<a href="' + refHref('PDB', r.id) + '/chain/' + enc(r.ch) + '" style="height:' + (st.alnTrack ? 2 : 1) * ALN_RH + 'px">' + PID(r.id) + ' <span class="muted">' + esc(r.ch) + '</span></a>'; }).join('') + '</div><canvas id="aln-grid"></canvas></div></div></section>';
   }
   function alignDraw(d, st) {
     var logo = document.getElementById('aln-logo'), grid = document.getElementById('aln-grid'); if (!logo || !grid) return;
     var key = ALN_OV[st.alnOv][1], L = d.seq.length, N = d.rows.length, W = L * ALN_CW, dpr = window.devicePixelRatio || 1;
     var probe = document.createElement('i'); probe.style.display = 'none'; document.body.appendChild(probe);
-    function css(v) { probe.style.color = v; return getComputedStyle(probe).color; }
+    var CSSC = {}; function css(v) { if (!CSSC[v]) { probe.style.color = v; CSSC[v] = getComputedStyle(probe).color; } return CSSC[v]; }
     var heat = []; for (var k = 0; k <= 20; k++) heat.push(css('color-mix(in oklab, var(--heat-pos) ' + Math.round(Math.sqrt(k / 20) * 100) + '%, var(--surface))'));
     var C = { helix: css('var(--ss-helix)'), strand: css('var(--ss-strand)'), coil: css('var(--line)'), ink: css('var(--ink)'), muted: css('var(--muted)'), line: css('var(--line)'), sel: css('var(--sel)') };
-    document.body.removeChild(probe);
     function size(cv, w, h) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); cv.style.width = w + 'px'; cv.style.height = h + 'px'; var x = cv.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0); return x; }
     /* the grid */
-    var g = size(grid, W, N * ALN_RH), font = '600 8.5px ' + getComputedStyle(document.body).fontFamily;
+    var TR = st.alnTrack ? 1 : 0, RHH = (TR + 1) * ALN_RH, ff = getComputedStyle(document.body).fontFamily;
+    var g = size(grid, W, N * RHH), font = '600 8.5px ' + ff;
+    var CD = {
+      line: function (x0, x1, y) { g.fillStyle = C.muted; g.fillRect(x0, y - 0.5, x1 - x0, 1); },
+      box: function (x, y, w, h, f, round) { g.fillStyle = css(f); g.beginPath(); if (round && g.roundRect) g.roundRect(x, y, w, h, h / 2.2); else g.rect(x, y, w, h); g.fill(); },
+      tri: function (a, b, c2, d2, e2, f2, f) { g.fillStyle = css(f); g.beginPath(); g.moveTo(a, b); g.lineTo(c2, d2); g.lineTo(e2, f2); g.closePath(); g.fill(); },
+      text: function (t, x, y, sz, f) { g.fillStyle = css(f); g.font = '700 ' + sz + 'px ' + ff; g.fillText(t, x, y + 0.5); g.font = font; }
+    };
     g.font = font; g.textAlign = 'center'; g.textBaseline = 'middle';
     d.rows.forEach(function (r, i) {
-      var y = i * ALN_RH, m = key === 'ss' ? null : r.m[key];
+      if (TR) trackPaint(alnTrack(r, 0, L - 1), function (c) { return c * ALN_CW; }, ALN_CW, i * RHH, ALN_RH, CD);
+      var y = i * RHH + TR * ALN_RH, m = key === 'ss' ? null : r.m[key];
       for (var c = 0; c < L; c++) {
         var aa = r.aa[c]; if (aa === '-') continue;
         var x = c * ALN_CW, dark = false;
@@ -627,14 +663,22 @@
     lg.fillStyle = C.muted; lg.font = '9px ' + getComputedStyle(document.body).fontFamily; lg.textAlign = 'center'; lg.textBaseline = 'top';
     lg.fillRect(0, ALN_LH + 0.5, W, 0.6);
     for (c = 0; c < L; c++) { var u = d.start + c; if (u % 10 === 0) { lg.fillRect(c * ALN_CW + ALN_CW / 2, ALN_LH, 0.8, 4); lg.fillText(String(u), c * ALN_CW + ALN_CW / 2, ALN_LH + 5); } }
+    if (probe.parentNode) probe.parentNode.removeChild(probe);
     /* detail on hover; a click opens the chain */
     var pop = document.getElementById('res-pop');
     if (!pop) { pop = document.createElement('div'); pop.id = 'res-pop'; pop.className = 'res-pop'; pop.setAttribute('role', 'status'); document.body.appendChild(pop); }
     function bars(vals) { return ALN_OV.slice(1).map(function (o) { var v = vals[o[1]]; return v == null ? '' : '<div class="rc-row"><span>' + o[0] + '</span><i><b style="width:' + Math.round(v * 100) + '%"></b></i><span>' + Math.round(v * 100) + '%</span></div>'; }).join(''); }
     function place(e) { pop.hidden = false; var w = pop.offsetWidth, hh = pop.offsetHeight, x = e.clientX - w / 2, y = e.clientY - hh - 14; if (y < 8) y = e.clientY + 16; pop.style.left = Math.max(8, Math.min(x, innerWidth - w - 8)) + 'px'; pop.style.top = y + 'px'; }
-    function at(e, cv) { var b = cv.getBoundingClientRect(); return [Math.floor((e.clientX - b.left) / ALN_CW), Math.floor((e.clientY - b.top) / ALN_RH)]; }
+    function at(e, cv) { var b = cv.getBoundingClientRect(), yy = e.clientY - b.top; return [Math.floor((e.clientX - b.left) / ALN_CW), Math.floor(yy / RHH), TR && yy % RHH < ALN_RH]; }
     grid.onmousemove = function (e) {
       var p = at(e, grid), c = p[0], r = d.rows[p[1]]; if (!r || c < 0 || c >= L || r.aa[c] === '-') { pop.hidden = true; grid.style.cursor = ''; return; }
+      if (p[2]) {
+        var el = (r.el || []).filter(function (x) { return c >= x[0] && c <= x[1]; })[0], k0 = c, k1 = c, s0 = r.ss[c];
+        while (k0 > 0 && r.ss[k0 - 1] === s0) k0--; while (k1 < L - 1 && r.ss[k1 + 1] === s0) k1++;
+        var n0 = alnResNum(r, el ? el[0] : k0), n1 = alnResNum(r, el ? el[1] : k1);
+        pop.innerHTML = '<b>' + PID(r.id) + ' ' + esc(r.ch) + (el ? ' \u00b7 ' + esc(el[2]) : '') + '</b> <span class="muted">' + (el ? { T: 'transmembrane helix', h: 'half helix', B: 'transmembrane strand' }[el[3]] : s0 === 'H' ? 'helix' : s0 === 'E' ? 'strand' : 'loop') + (n0 != null && n1 != null ? ', residues ' + n0 + '\u2013' + n1 : '') + '</span>';
+        grid.style.cursor = 'pointer'; place(e); return;
+      }
       grid.style.cursor = 'pointer';
       var vals = {}; ALN_OV.slice(1).forEach(function (o) { vals[o[1]] = alnLevel(r.m[o[1]][c]); });
       var ss = r.ss[c] === 'H' ? 'Helix' : r.ss[c] === 'E' ? 'Strand' : 'Loop', n = alnResNum(r, c);
@@ -841,7 +885,7 @@
     var lv = r.m[key].charCodeAt(c) - 65; return [heatCss(lv), lv > 9];
   }
   /* walks the layout once to count pages and again to draw; draw(kind, args) is called for each mark */
-  function alnLayout(d, key, paged, draw) {
+  function alnLayout(d, key, paged, draw, track) {
     var L = d.seq.length, LW = 24, X0 = 12 + LW, cw = (210 - 24 - LW) / ALN_PER, rh = 2.8, top = 31, bottom = 297 - 17, y = top, page = 1;
     function newPage() { page++; y = top; draw('page', page); }
     function head(c0, c1, cont) {
@@ -855,9 +899,11 @@
       d.rows.forEach(function (r) {
         var any = false; for (var c = c0; c <= c1; c++) if (r.aa[c] !== '-') { any = true; break; }
         if (!any) return;
-        if (paged && y + rh > bottom) { newPage(); head(c0, c1, true); }
+        var need = (track ? 2 : 1) * rh;
+        if (paged && y + need > bottom) { newPage(); head(c0, c1, true); }
+        if (track) { draw('track', { y: y, r: r, c0: c0, c1: c1, cw: cw, X0: X0, rh: rh }); y += rh; }
         draw('row', { y: y, r: r, c0: c0, c1: c1, cw: cw, X0: X0, rh: rh });
-        y += rh;
+        y += rh + (track ? 0.6 : 0);
       });
       y += 4;
     }
@@ -869,9 +915,15 @@
     return { title: (d.title || d.acc) + (pf ? ' (Pfam ' : ' (UniProt ') + d.acc + ')', sub: d.rows.length + (pf ? ' structures aligned on the Pfam profile, positions ' + d.start + '–' + end + ', coloured by ' + o[0].toLowerCase() + (key === 'ss' ? '' : ' contact') + '. Consensus above each block.' : ' structures aligned on the UniProt sequence, residues ' + d.start + '–' + end + ', coloured by ' + o[0].toLowerCase() + (key === 'ss' ? '' : ' contact') + '. Outlined: differs from UniProt.'),
       url: 'stansfeldlab.github.io/memprotmd/#/ref/' + (pf ? 'Pfam/' : 'UniProt/') + d.acc, file: 'memprotmd_' + d.acc + '_alignment_' + slug(o[0]), key: key, keyLabel: key === 'ss' ? '' : o[0] + ' contact' };
   }
-  function alnPdfFile(d, key) {
+  function alnPdfFile(d, key, track) {
     return pdfLibs().then(function () {
-      var meta = alnMeta(d, key), doc = newPdf(false), total = alnLayout(d, key, true, function () {}).pages;
+      var meta = alnMeta(d, key), doc = newPdf(false), total = alnLayout(d, key, true, function () {}, track).pages;
+      var PD = {
+        line: function (x0, x1, y) { var c = rgbOf('var(--muted)'); doc.setDrawColor(c[0], c[1], c[2]); doc.setLineWidth(0.12); doc.line(x0, y, x1, y); },
+        box: function (x, y, w, h, f, round) { var c = rgbOf(f); doc.setFillColor(c[0], c[1], c[2]); if (round) doc.roundedRect(x, y, w, h, Math.min(h / 2.2, w / 2), h / 2.2, 'F'); else doc.rect(x, y, w, h, 'F'); },
+        tri: function (a, b, c2, d2, e2, f2, f) { var c = rgbOf(f); doc.setFillColor(c[0], c[1], c[2]); doc.triangle(a, b, c2, d2, e2, f2, 'F'); },
+        text: function (t, x, y, sz, f) { var c = rgbOf(f); doc.setTextColor(c[0], c[1], c[2]); doc.setFont('Roboto', 'bold'); doc.setFontSize(sz * 2.2); doc.text(t, x, y + sz * 0.35, { align: 'center' }); doc.setFont('Roboto', 'normal'); }
+      };
       var ink = rgbOf('var(--ink)'), mu = rgbOf('var(--muted)');
       function frame(p) { pdfHead(doc, meta, p, total); pdfKey(doc, key, 12, 27, meta.keyLabel); }
       frame(1);
@@ -883,6 +935,7 @@
           for (var c = a.c0; c <= a.c1; c++) { var u = d.start + c; if (u % 10 === 0) doc.text(String(u), a.X0 + (c - a.c0 + 0.5) * a.cw, a.y + 2.2, { align: 'center' }); }
           return;
         }
+        if (k === 'track') { trackPaint(alnTrack(a.r, a.c0, a.c1), function (c) { return a.X0 + (c - a.c0) * a.cw; }, a.cw, a.y, a.rh, PD); return; }
         if (k === 'ref') {
           doc.setFont('Roboto', 'bold'); doc.setFontSize(5); doc.setTextColor(ink[0], ink[1], ink[2]); doc.text(alnPf(d) ? 'Consensus' : 'UniProt', 12, a.y + a.rh * 0.75);
           doc.setFontSize(4.6); for (var c2 = a.c0; c2 <= a.c1; c2++) doc.text(d.seq[c2], a.X0 + (c2 - a.c0 + 0.5) * a.cw, a.y + a.rh * 0.75, { align: 'center' });
@@ -898,14 +951,21 @@
           if (f[1]) doc.setTextColor(255, 255, 255); else doc.setTextColor(ink[0], ink[1], ink[2]);
           doc.text(aa, x + a.cw / 2, a.y + a.rh * 0.74, { align: 'center' });
         }
-      });
+      }, track);
       saveBlob(meta.file + '.pdf', doc.output('blob'));
     });
   }
-  function alnSvgFile(d, key) {
+  function alnSvgFile(d, key, track) {
     var meta = alnMeta(d, key), ink = hexOf('var(--ink)'), mu = hexOf('var(--muted)'), parts = [];
     function f1(n) { return n.toFixed(2).replace(/\.?0+$/, ''); }
+    var SD = {
+      line: function (x0, x1, y) { parts.push('<line x1="' + f1(x0) + '" x2="' + f1(x1) + '" y1="' + f1(y) + '" y2="' + f1(y) + '" stroke="' + mu + '" stroke-width="0.12"/>'); },
+      box: function (x, y, w, h, f, round) { parts.push('<rect x="' + f1(x) + '" y="' + f1(y) + '" width="' + f1(Math.max(0, w)) + '" height="' + f1(h) + '"' + (round ? ' rx="' + f1(Math.min(h / 2.2, w / 2)) + '"' : '') + ' fill="' + hexOf(f) + '"/>'); },
+      tri: function (a, b, c2, d2, e2, f2, f) { parts.push('<path d="M' + f1(a) + ' ' + f1(b) + 'L' + f1(c2) + ' ' + f1(d2) + 'L' + f1(e2) + ' ' + f1(f2) + 'Z" fill="' + hexOf(f) + '"/>'); },
+      text: function (t, x, y, sz, f) { parts.push('<text x="' + f1(x) + '" y="' + f1(y + sz * 0.35) + '" font-size="' + f1(sz * 0.78) + '" font-weight="700" text-anchor="middle" fill="' + hexOf(f) + '">' + esc(t) + '</text>'); }
+    };
     var H = alnLayout(d, key, false, function (k, a) {
+      if (k === 'track') { trackPaint(alnTrack(a.r, a.c0, a.c1), function (c) { return a.X0 + (c - a.c0) * a.cw; }, a.cw, a.y, a.rh, SD); return; }
       if (k === 'ruler') {
         var t = '<text x="12" y="' + f1(a.y + 2.2) + '" font-size="1.6" fill="' + mu + '">' + (d.start + a.c0) + '–' + (d.start + a.c1) + '</text>';
         for (var c = a.c0; c <= a.c1; c++) { var u = d.start + c; if (u % 10 === 0) t += '<text x="' + f1(a.X0 + (c - a.c0 + 0.5) * a.cw) + '" y="' + f1(a.y + 2.2) + '" font-size="1.6" text-anchor="middle" fill="' + mu + '">' + u + '</text>'; }
@@ -929,7 +989,7 @@
       flush();
       [[lt, ink], [dk, '#ffffff']].forEach(function (q) { if (q[0][1]) g += '<text x="' + q[0][0].join(' ') + '" y="' + f1(a.y + a.rh * 0.74) + '" font-size="1.55" text-anchor="middle" fill="' + q[1] + '">' + esc(q[0][1]) + '</text>'; });
       parts.push(g + ol);
-    }).height;
+    }, track).height;
     var keyG = '<g transform="translate(12 24.1) scale(0.3)" fill="' + ink + '">' + keySvg(key, 0, 9, meta.keyLabel) + '</g>';
     var s = '<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="' + f1(H) + 'mm" viewBox="0 0 210 ' + f1(H) + '" font-family="Roboto, Helvetica, Arial, sans-serif"><rect width="210" height="' + f1(H) + '" fill="#ffffff"/>' +
       '<text x="12" y="15" font-size="4.2" font-weight="700" fill="' + ink + '">' + esc(meta.title) + '</text><text x="12" y="20" font-size="2.6" fill="' + mu + '">' + esc(meta.sub) + '</text>' + keyG + parts.join('') + '</svg>';

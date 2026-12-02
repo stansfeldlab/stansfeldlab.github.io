@@ -264,10 +264,13 @@ def main(site, out, force=False, limit=None, minutes=None):
     def residues_of(p):
         f = os.path.join(cache, p + '.parquet')
         return pq.read_table(f).to_pylist() if os.path.exists(f) else []
-    aligned = A.build(site, prot, residues_of, cache, U.UA)
+    def thick(p):
+        e = U.load(os.path.join(site, 'data', 'entries', p + '.json'), {}) or {}
+        return (e.get('sim') or {}).get('thinning')
+    aligned = A.build(site, prot, residues_of, cache, U.UA, thick)
     # and each Pfam family's structures on the family's profile
     fams = [(c[0], c[1], c[5].split()) for c in idx['cols'].get('Pfam', []) if c[0] != 'Pfam']
-    families = A.build_pfam(site, fams, residues_of, cache, U.UA)
+    families = A.build_pfam(site, fams, residues_of, cache, U.UA, thick)
     U.dump(state_path, {'sims': stamp, 'entries': len(per), 'groups': written, 'missing': missing, 'align': A.VERSION, 'aligned': aligned, 'families': families})
     open(os.path.join(out, 'changed'), 'w').write('yes')
     print('Residues: summaries for all entries and %d groups' % written)
