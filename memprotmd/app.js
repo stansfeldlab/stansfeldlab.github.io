@@ -1466,9 +1466,35 @@
   }
   function fetchText(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }); }
   function pdbLines(t, f) { t.split('\n').forEach(function (l) { var k = l.slice(0, 6); if (k === 'ATOM  ' || k === 'HETATM') f(l); }); }
+  /* lipids left outside the bilayer (stuck to a large soluble domain, or adrift in the water): drop any whose
+     phosphate lies more than 10 Å beyond its leaflet's phosphate plane. The planes come from the lipids in the
+     outer half of the box, away from the protein. */
+  function dropStray(t) {
+    var L = t.split('\n'), res = [], cur = null, key = null, prot = [0, 0, 0];
+    L.forEach(function (l, i) {
+      var k = l.slice(0, 6); if (k !== 'ATOM  ' && k !== 'HETATM') { key = null; return; }
+      var rn = l.substr(17, 3), x = +l.substr(30, 8), y = +l.substr(38, 8), z = +l.substr(46, 8);
+      if (AA1[rn]) { prot[0] += x; prot[1] += y; prot[2]++; key = null; return; }
+      var kk = l.substr(17, 10);
+      if (kk !== key) { cur = { a: i, b: i, p: null }; res.push(cur); key = kk; }
+      cur.b = i; if (/^P\d*$/.test(l.substr(12, 4).trim())) cur.p = [x, y, z];
+    });
+    var lp = res.filter(function (r) { return r.p; });
+    if (lp.length < 40 || !prot[2]) return t;
+    var cx = prot[0] / prot[2], cy = prot[1] / prot[2];
+    lp.forEach(function (r) { r.d = Math.hypot(r.p[0] - cx, r.p[1] - cy); });
+    var med = function (v) { v = v.slice().sort(function (p, q) { return p - q; }); return v[v.length >> 1]; };
+    var dm = med(lp.map(function (r) { return r.d; })), zs = lp.filter(function (r) { return r.d > dm; }).map(function (r) { return r.p[2]; });
+    var zm = med(zs), up = med(zs.filter(function (z) { return z > zm; })), lo = med(zs.filter(function (z) { return z <= zm; }));
+    if (!(up - lo > 25)) return t;
+    var drop = {};
+    lp.forEach(function (r) { if (r.p[2] > up + 10 || r.p[2] < lo - 10) for (var i = r.a; i <= r.b; i++) drop[i] = 1; });
+    return L.filter(function (l, i) { return !drop[i]; }).join('\n');
+  }
   function molSource(pdb, base) {
     return fetchText(base + 'files/structures/web_vis.pdb').then(function (t) {
       if (!/\n(ATOM|HETATM)/.test('\n' + t)) throw new Error('empty');
+      t = dropStray(t);
       /* some snapshots leave the chain ID blank; Mol* then cannot match their HELIX and SHEET records to the
          protein and draws helices as thin coils, so give the protein and those records chain A */
       if (/\nATOM  .{15} /.test('\n' + t)) t = t.split('\n').map(function (l) {
