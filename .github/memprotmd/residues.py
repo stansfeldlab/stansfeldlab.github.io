@@ -162,7 +162,7 @@ def main(site, out, force=False, limit=None, minutes=None):
     for p in pids:
         e = U.load(os.path.join(site, 'data', 'entries', p + '.json'), {}) or {}
         stamp[p] = str(((e.get('sim') or {}).get('sim_complete_time')) or '')
-    if not force and state.get('sims') == stamp and state.get('align') == A.VERSION:
+    if not force and state.get('sims') == stamp and state.get('align') == A.VERSION and os.path.exists(os.path.join(site, 'data', 'seqs.json')):
         print('Residues: no simulation has changed since the last build; nothing to do')
         return False
     import pyarrow as pa
