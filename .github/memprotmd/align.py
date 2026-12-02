@@ -170,5 +170,5 @@ def build(site, groups, residues_of, cache_dir, ua):
     for fn in os.listdir(out_dir):
         if os.path.join(out_dir, fn) not in keep:
             os.remove(os.path.join(out_dir, fn))
-    print('Alignments: %d proteins' % written)
+    print('Alignments: %d proteins' % written, flush=True)
     return written
