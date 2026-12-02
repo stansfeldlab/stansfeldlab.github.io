@@ -550,6 +550,9 @@
         var sc = document.getElementById('aln-scroll'); if (sc && st.alnX != null) { sc.scrollLeft = st.alnX; sc.scrollTop = st.alnY; }
         if (sc) sc.addEventListener('scroll', function () { st.alnX = sc.scrollLeft; st.alnY = sc.scrollTop; var p = document.getElementById('res-pop'); if (p) p.hidden = true; }, { passive: true });
         alignDraw(st.aln, st);
+        var tk = document.getElementById('aln-track'); if (tk) tk.addEventListener('change', function () { st.alnTrack = tk.checked; keep(); });
+        var ad = document.getElementById('aln-dl'), akey = ALN_OV[st.alnOv][1];
+        if (ad) { var aitems = [['Alignment as SVG', function () { alnSvgFile(st.aln, akey, st.alnTrack); }], ['Alignment as PDF (A4, 100 residues a line)', function () { return alnPdfFile(st.aln, akey, st.alnTrack); }], ['Alignment as FASTA', function () { alnFastaFile(st.aln); }]]; ad.innerHTML = dlMenu(aitems); dlWire(ad, aitems); }
         each('[data-aov]', function (b) { b.addEventListener('click', function () { st.alnOv = +b.getAttribute('data-aov'); keep(); }); });
       }
       each('[data-act]', function (b) { b.addEventListener('click', function () { var a = b.getAttribute('data-act'); if (a === 'more') st.n += 25; else st.kidsAll = !st.kidsAll; keep(); }); });
@@ -558,7 +561,7 @@
     function keep() { var y = window.scrollY; render(); window.scrollTo(0, y); }
     render();
     groupInfo(db).then(function (g) { if (g[id]) { st.full = g[id]; if (route.current === 'ref/' + db + '/' + acc) keep(); } });
-    if (db === 'UniProt' && acc !== 'UniProt') getJSON('data/align/' + enc(acc) + '.json').then(function (d) { if (d && d.rows && d.rows.length && route.current === 'ref/' + db + '/' + acc) { st.aln = d; if (st.alnOv == null) st.alnOv = 1; keep(); } }).catch(function () {});
+    if ((db === 'UniProt' || db === 'Pfam') && acc !== db) getJSON('data/' + (db === 'Pfam' ? 'pfam/' : 'align/') + enc(acc) + '.json').then(function (d) { if (d && d.rows && d.rows.length && route.current === 'ref/' + db + '/' + acc) { st.aln = d; if (st.alnOv == null) st.alnOv = 1; if (st.alnTrack == null) st.alnTrack = true; keep(); } }).catch(function () {});
     if (mem.length >= 5) Promise.all([aaData(db, acc), aaData(null)]).then(function (r) { if (r[0] && route.current === 'ref/' + db + '/' + acc) { st.aa = r[0]; st.aaAll = r[1]; keep(); } });
   }
 
@@ -566,37 +569,76 @@
   /* ---------- one protein's structures aligned on its UniProt sequence (data/align/<accession>.json, from residues.py) ---------- */
   var ALN_OV = [['Secondary structure', 'ss'], ['Lipids', 'lipids'], ['Tails', 'tail'], ['Heads', 'head'], ['Solvent', 'solvent'], ['Upper leaflet', 'upper'], ['Lower leaflet', 'lower']];
   var ALN_CW = 11, ALN_RH = 14, ALN_LH = 64;
+  /* a Pfam family's alignment is on the family's profile (consensus), a protein's on its UniProt sequence */
+  function alnPf(d) { return d.kind === 'pfam'; }
+  function alnRefName(d) { return alnPf(d) ? 'Profile' : 'UniProt'; }
+  function alnDiffers(d, aa, c) { return !alnPf(d) && aa !== d.seq[c]; }
   function alnLevel(ch) { return ch && ch !== '-' ? (ch.charCodeAt(0) - 65) / 20 : null; }
   function alnResNum(row, c) { var n = null; (row.num || []).forEach(function (x) { if (x[0] <= c) n = x[1] + (c - x[0]); }); return n; }
+  /* a structure's secondary structure as a one-line diagram, with its membrane elements labelled (TM1, HH1, β1):
+     marks for columns c0..c1, drawn by each of the canvas, PDF and SVG */
+  function alnTrack(r, c0, c1) {
+    var out = [], a = null, k = null;
+    for (var c = c0; c <= c1 + 1; c++) {
+      var s = c <= c1 ? r.ss[c] : '-';
+      if (s !== k || s === '-') { if (k && k !== '-') out.push({ t: k === 'H' ? 'helix' : k === 'E' ? 'strand' : 'line', a: a, b: c - 1 }); a = c; k = s; }
+    }
+    (r.el || []).forEach(function (e) { var x = Math.max(e[0], c0), y = Math.min(e[1], c1); if (x <= y) out.push({ t: 'el', a: x, b: y, lab: e[2], kd: e[3], tip: e[1] <= c1 }); });
+    return out;
+  }
+  var TRK = { helixSoft: 'color-mix(in oklab, var(--ss-helix) 35%, var(--surface))', strandSoft: 'color-mix(in oklab, var(--ss-strand) 40%, var(--surface))', half: 'color-mix(in oklab, var(--ss-helix) 55%, var(--surface))' };
+  /* draws the marks with a small drawing interface: line(x0, x1, y), box(x, y, w, h, fill, round), tri(x0, y0, x1, y1, x2, y2, fill), text(s, x, y, size, fill, bold) */
+  function trackPaint(marks, X, cw, y, rh, D) {
+    marks.forEach(function (m) {
+      var x = X(m.a), w = (m.b - m.a + 1) * cw, cy = y + rh / 2;
+      if (m.t === 'line') D.line(x, x + w, cy);
+      else if (m.t === 'helix') D.box(x + cw * 0.1, cy - rh * 0.22, w - cw * 0.2, rh * 0.44, TRK.helixSoft, true);
+      else if (m.t === 'strand') { D.box(x, cy - rh * 0.14, Math.max(0, w - cw * 0.9), rh * 0.28, TRK.strandSoft, false); D.tri(x + w - cw * 0.9, cy - rh * 0.3, x + w, cy, x + w - cw * 0.9, cy + rh * 0.3, TRK.strandSoft); }
+    });
+    marks.forEach(function (m) {
+      if (m.t !== 'el') return;
+      var x = X(m.a), w = (m.b - m.a + 1) * cw, cy = y + rh / 2, dark = m.kd !== 'h';
+      if (m.kd === 'B') { var tw = m.tip ? cw * 1.2 : 0; D.box(x, cy - rh * 0.26, w - tw, rh * 0.52, 'var(--ss-strand)', false); if (m.tip) D.tri(x + w - tw, cy - rh * 0.42, x + w, cy, x + w - tw, cy + rh * 0.42, 'var(--ss-strand)'); }
+      else D.box(x, cy - rh * 0.36, w, rh * 0.72, m.kd === 'h' ? TRK.half : 'var(--ss-helix)', true);
+      if (w > m.lab.length * rh * 0.42 + 2) D.text(m.lab, x + w / 2, cy, rh * 0.6, dark ? '#ffffff' : 'var(--ink)', true);
+    });
+  }
   function alignPanel(d, st) {
     var n = d.rows.length, a = d.start, b = d.start + d.seq.length - 1;
-    return '<section class="panel stack aln-panel"><h2>Structures aligned</h2><p class="small muted" style="max-width:52rem">The simulated chain of ' + num(n) + ' structures of ' + esc(d.title || d.acc) + ', aligned on its UniProt sequence (residues ' + a + '–' + b + '). Each row is one structure; the logo shows the residues at each position, stacked by how often they occur, with the height of each column the average contact across the structures (for secondary structure, how conserved the residue is). Residues that differ from UniProt are outlined. Hover for detail; click a row to open that chain.</p>' +
-      '<div class="seg" role="group" aria-label="Colour by">' + ALN_OV.map(function (o, i) { return '<button type="button" data-aov="' + i + '" aria-pressed="' + (i === st.alnOv) + '">' + o[0] + '</button>'; }).join('') + '</div>' +
+    return '<section class="panel stack aln-panel"><h2>Structures aligned</h2><p class="small muted" style="max-width:52rem">' + (alnPf(d) ? 'The simulated chains of ' + num(n) + ' structures in this family, aligned on the Pfam profile (positions ' + a + '–' + b + '; residues the profile has no position for are left out, and each structure contributes its best-matching domain). Rows of the same protein sit together.' : 'The simulated chain of ' + num(n) + ' structures of ' + esc(d.title || d.acc) + ', aligned on its UniProt sequence (residues ' + a + '–' + b + ').') + ' Each row is one structure; the logo shows the residues at each position, stacked by how often they occur, with the height of each column the average contact across the structures (for secondary structure, how conserved the residue is).' + (alnPf(d) ? '' : ' Residues that differ from UniProt are outlined.') + ' Hover for detail; click a row to open that chain.</p>' +
+      '<div class="aln-tools"><div class="seg" role="group" aria-label="Colour by">' + ALN_OV.map(function (o, i) { return '<button type="button" data-aov="' + i + '" aria-pressed="' + (i === st.alnOv) + '">' + o[0] + '</button>'; }).join('') + '</div><label class="small aln-trk"><input type="checkbox" id="aln-track"' + (st.alnTrack ? ' checked' : '') + '> Structure diagrams</label><span id="aln-dl"></span></div>' +
       (st.alnOv ? '<div class="ct-key" aria-hidden="true"><span>0%</span><i class="seq-key"></i><span>100%</span></div>' : '<div class="ct-key aln-sskey" aria-hidden="true"><span><i class="h"></i>Helix</span><span><i class="e"></i>Strand</span><span><i class="c"></i>Other</span></div>') +
-      '<div class="aln-scroll" id="aln-scroll"><div class="aln-head"><div class="aln-corner small muted">UniProt</div><canvas id="aln-logo"></canvas></div>' +
-      '<div class="aln-body"><div class="aln-labs">' + d.rows.map(function (r) { return '<a href="' + refHref('PDB', r.id) + '/chain/' + enc(r.ch) + '" style="height:' + ALN_RH + 'px">' + PID(r.id) + ' <span class="muted">' + esc(r.ch) + '</span></a>'; }).join('') + '</div><canvas id="aln-grid"></canvas></div></div></section>';
+      '<div class="aln-scroll" id="aln-scroll"><div class="aln-head"><div class="aln-corner small muted">' + alnRefName(d) + '</div><canvas id="aln-logo"></canvas></div>' +
+      '<div class="aln-body"><div class="aln-labs">' + d.rows.map(function (r) { return '<a href="' + refHref('PDB', r.id) + '/chain/' + enc(r.ch) + '" style="height:' + (st.alnTrack ? 2 : 1) * ALN_RH + 'px">' + PID(r.id) + ' <span class="muted">' + esc(r.ch) + '</span></a>'; }).join('') + '</div><canvas id="aln-grid"></canvas></div></div></section>';
   }
   function alignDraw(d, st) {
     var logo = document.getElementById('aln-logo'), grid = document.getElementById('aln-grid'); if (!logo || !grid) return;
     var key = ALN_OV[st.alnOv][1], L = d.seq.length, N = d.rows.length, W = L * ALN_CW, dpr = window.devicePixelRatio || 1;
     var probe = document.createElement('i'); probe.style.display = 'none'; document.body.appendChild(probe);
-    function css(v) { probe.style.color = v; return getComputedStyle(probe).color; }
+    var CSSC = {}; function css(v) { if (!CSSC[v]) { probe.style.color = v; CSSC[v] = getComputedStyle(probe).color; } return CSSC[v]; }
     var heat = []; for (var k = 0; k <= 20; k++) heat.push(css('color-mix(in oklab, var(--heat-pos) ' + Math.round(Math.sqrt(k / 20) * 100) + '%, var(--surface))'));
     var C = { helix: css('var(--ss-helix)'), strand: css('var(--ss-strand)'), coil: css('var(--line)'), ink: css('var(--ink)'), muted: css('var(--muted)'), line: css('var(--line)'), sel: css('var(--sel)') };
-    document.body.removeChild(probe);
     function size(cv, w, h) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); cv.style.width = w + 'px'; cv.style.height = h + 'px'; var x = cv.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0); return x; }
     /* the grid */
-    var g = size(grid, W, N * ALN_RH), font = '600 8.5px ' + getComputedStyle(document.body).fontFamily;
+    var TR = st.alnTrack ? 1 : 0, RHH = (TR + 1) * ALN_RH, ff = getComputedStyle(document.body).fontFamily;
+    var g = size(grid, W, N * RHH), font = '600 8.5px ' + ff;
+    var CD = {
+      line: function (x0, x1, y) { g.fillStyle = C.muted; g.fillRect(x0, y - 0.5, x1 - x0, 1); },
+      box: function (x, y, w, h, f, round) { g.fillStyle = css(f); g.beginPath(); if (round && g.roundRect) g.roundRect(x, y, w, h, h / 2.2); else g.rect(x, y, w, h); g.fill(); },
+      tri: function (a, b, c2, d2, e2, f2, f) { g.fillStyle = css(f); g.beginPath(); g.moveTo(a, b); g.lineTo(c2, d2); g.lineTo(e2, f2); g.closePath(); g.fill(); },
+      text: function (t, x, y, sz, f) { g.fillStyle = css(f); g.font = '700 ' + sz + 'px ' + ff; g.fillText(t, x, y + 0.5); g.font = font; }
+    };
     g.font = font; g.textAlign = 'center'; g.textBaseline = 'middle';
     d.rows.forEach(function (r, i) {
-      var y = i * ALN_RH, m = key === 'ss' ? null : r.m[key];
+      if (TR) trackPaint(alnTrack(r, 0, L - 1), function (c) { return c * ALN_CW; }, ALN_CW, i * RHH, ALN_RH, CD);
+      var y = i * RHH + TR * ALN_RH, m = key === 'ss' ? null : r.m[key];
       for (var c = 0; c < L; c++) {
         var aa = r.aa[c]; if (aa === '-') continue;
         var x = c * ALN_CW, dark = false;
         if (key === 'ss') { var s2 = r.ss[c]; g.fillStyle = s2 === 'H' ? C.helix : s2 === 'E' ? C.strand : C.coil; dark = s2 !== 'C'; }
         else { var lv = m.charCodeAt(c) - 65; g.fillStyle = heat[lv]; dark = lv > 9; }
         g.fillRect(x + 0.5, y + 0.5, ALN_CW - 1, ALN_RH - 1);
-        if (aa !== d.seq[c]) { g.strokeStyle = C.ink; g.lineWidth = 1.2; g.strokeRect(x + 1.1, y + 1.1, ALN_CW - 2.2, ALN_RH - 2.2); }
+        if (alnDiffers(d, aa, c)) { g.strokeStyle = C.ink; g.lineWidth = 1.2; g.strokeRect(x + 1.1, y + 1.1, ALN_CW - 2.2, ALN_RH - 2.2); }
         g.fillStyle = dark ? '#fff' : C.ink; g.fillText(aa, x + ALN_CW / 2, y + ALN_RH / 2 + 0.5);
       }
     });
@@ -621,18 +663,26 @@
     lg.fillStyle = C.muted; lg.font = '9px ' + getComputedStyle(document.body).fontFamily; lg.textAlign = 'center'; lg.textBaseline = 'top';
     lg.fillRect(0, ALN_LH + 0.5, W, 0.6);
     for (c = 0; c < L; c++) { var u = d.start + c; if (u % 10 === 0) { lg.fillRect(c * ALN_CW + ALN_CW / 2, ALN_LH, 0.8, 4); lg.fillText(String(u), c * ALN_CW + ALN_CW / 2, ALN_LH + 5); } }
+    if (probe.parentNode) probe.parentNode.removeChild(probe);
     /* detail on hover; a click opens the chain */
     var pop = document.getElementById('res-pop');
     if (!pop) { pop = document.createElement('div'); pop.id = 'res-pop'; pop.className = 'res-pop'; pop.setAttribute('role', 'status'); document.body.appendChild(pop); }
     function bars(vals) { return ALN_OV.slice(1).map(function (o) { var v = vals[o[1]]; return v == null ? '' : '<div class="rc-row"><span>' + o[0] + '</span><i><b style="width:' + Math.round(v * 100) + '%"></b></i><span>' + Math.round(v * 100) + '%</span></div>'; }).join(''); }
     function place(e) { pop.hidden = false; var w = pop.offsetWidth, hh = pop.offsetHeight, x = e.clientX - w / 2, y = e.clientY - hh - 14; if (y < 8) y = e.clientY + 16; pop.style.left = Math.max(8, Math.min(x, innerWidth - w - 8)) + 'px'; pop.style.top = y + 'px'; }
-    function at(e, cv) { var b = cv.getBoundingClientRect(); return [Math.floor((e.clientX - b.left) / ALN_CW), Math.floor((e.clientY - b.top) / ALN_RH)]; }
+    function at(e, cv) { var b = cv.getBoundingClientRect(), yy = e.clientY - b.top; return [Math.floor((e.clientX - b.left) / ALN_CW), Math.floor(yy / RHH), TR && yy % RHH < ALN_RH]; }
     grid.onmousemove = function (e) {
       var p = at(e, grid), c = p[0], r = d.rows[p[1]]; if (!r || c < 0 || c >= L || r.aa[c] === '-') { pop.hidden = true; grid.style.cursor = ''; return; }
+      if (p[2]) {
+        var el = (r.el || []).filter(function (x) { return c >= x[0] && c <= x[1]; })[0], k0 = c, k1 = c, s0 = r.ss[c];
+        while (k0 > 0 && r.ss[k0 - 1] === s0) k0--; while (k1 < L - 1 && r.ss[k1 + 1] === s0) k1++;
+        var n0 = alnResNum(r, el ? el[0] : k0), n1 = alnResNum(r, el ? el[1] : k1);
+        pop.innerHTML = '<b>' + PID(r.id) + ' ' + esc(r.ch) + (el ? ' \u00b7 ' + esc(el[2]) : '') + '</b> <span class="muted">' + (el ? { T: 'transmembrane helix', h: 'half helix', B: 'transmembrane strand' }[el[3]] : s0 === 'H' ? 'helix' : s0 === 'E' ? 'strand' : 'loop') + (n0 != null && n1 != null ? ', residues ' + n0 + '\u2013' + n1 : '') + '</span>';
+        grid.style.cursor = 'pointer'; place(e); return;
+      }
       grid.style.cursor = 'pointer';
       var vals = {}; ALN_OV.slice(1).forEach(function (o) { vals[o[1]] = alnLevel(r.m[o[1]][c]); });
       var ss = r.ss[c] === 'H' ? 'Helix' : r.ss[c] === 'E' ? 'Strand' : 'Loop', n = alnResNum(r, c);
-      pop.innerHTML = '<b>' + PID(r.id) + ' ' + esc(r.ch) + ' · ' + esc(r.aa[c]) + (n != null ? n : '') + '</b> <span class="muted">' + ss + ' · UniProt ' + esc(d.seq[c]) + (d.start + c) + (r.aa[c] !== d.seq[c] ? ' (differs)' : '') + '</span>' + bars(vals);
+      pop.innerHTML = '<b>' + PID(r.id) + ' ' + esc(r.ch) + ' · ' + esc(r.aa[c]) + (n != null ? n : '') + '</b> <span class="muted">' + ss + (alnPf(d) ? ' · profile position ' + (d.start + c) + ', consensus ' + esc(d.seq[c]) : ' · UniProt ' + esc(d.seq[c]) + (d.start + c) + (r.aa[c] !== d.seq[c] ? ' (differs)' : '')) + '</span>' + bars(vals);
       place(e);
     };
     grid.onmouseleave = function () { pop.hidden = true; };
@@ -643,10 +693,312 @@
       ALN_OV.slice(1).forEach(function (o) { var s3 = 0, k3 = 0; d.rows.forEach(function (r) { var v = alnLevel(r.m[o[1]][c]); if (v != null) { s3 += v; k3++; } }); vals[o[1]] = k3 ? s3 / k3 : null; });
       d.rows.forEach(function (r) { if (r.aa[c] !== '-') { nr++; cnt[r.aa[c]] = (cnt[r.aa[c]] || 0) + 1; } });
       if (!nr) { pop.hidden = true; return; }
-      pop.innerHTML = '<b>UniProt ' + esc(d.seq[c]) + (d.start + c) + '</b> <span class="muted">' + nr + ' of ' + N + ' structures · ' + Object.keys(cnt).sort(function (p, q) { return cnt[q] - cnt[p]; }).map(function (k) { return k + ' ' + cnt[k]; }).join(', ') + '</span>' + bars(vals) + '<div class="small muted" style="margin-top:.3rem">Average across the structures</div>';
+      pop.innerHTML = '<b>' + (alnPf(d) ? 'Profile position ' + (d.start + c) + ', consensus ' + esc(d.seq[c]) : 'UniProt ' + esc(d.seq[c]) + (d.start + c)) + '</b> <span class="muted">' + nr + ' of ' + N + ' structures · ' + Object.keys(cnt).sort(function (p, q) { return cnt[q] - cnt[p]; }).map(function (k) { return k + ' ' + cnt[k]; }).join(', ') + '</span>' + bars(vals) + '<div class="small muted" style="margin-top:.3rem">Average across the structures</div>';
       place(e);
     };
     logo.onmouseleave = function () { pop.hidden = true; };
+  }
+
+  /* ---------- downloads: plots as SVG, and as PDF on A4 pages (jsPDF and svg2pdf.js, loaded only when asked for) ---------- */
+  var DL = {};
+  function loadScript(src) { return new Promise(function (ok, no) { var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
+  function pdfLibs() {
+    if (!DL.libs) DL.libs = loadScript('vendor/jspdf.umd.min.js').then(function () { return Promise.all([loadScript('vendor/svg2pdf.umd.min.js'), loadScript('vendor/roboto-pdf.js')]); });
+    return DL.libs;
+  }
+  function newPdf(landscape) {
+    var doc = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4', orientation: landscape ? 'landscape' : 'portrait', compress: true });
+    doc.addFileToVFS('Roboto-Regular.ttf', window.MPM_ROBOTO.regular); doc.addFont('Roboto-Regular.ttf', 'Roboto', 'normal');
+    doc.addFileToVFS('Roboto-Bold.ttf', window.MPM_ROBOTO.bold); doc.addFont('Roboto-Bold.ttf', 'Roboto', 'bold');
+    doc.setFont('Roboto', 'normal');
+    return doc;
+  }
+  function saveBlob(name, blob) {
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+  }
+  function slug(s) { return String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+  /* any CSS colour (custom properties and color-mix included) as [r, g, b, alpha] in sRGB */
+  var RGB = {};
+  function rgbOf(c) {
+    if (RGB[c]) return RGB[c];
+    var p = DL.probe || (DL.probe = document.createElement('i')); p.style.display = 'none'; if (!p.parentNode) document.body.appendChild(p);
+    p.style.color = ''; p.style.color = c; var cc = getComputedStyle(p).color;
+    var cv = DL.cv || (DL.cv = document.createElement('canvas')); cv.width = cv.height = 1;
+    var x = cv.getContext('2d', { willReadFrequently: true }); x.clearRect(0, 0, 1, 1); x.fillStyle = '#000'; x.fillStyle = cc; x.fillRect(0, 0, 1, 1);
+    var d = x.getImageData(0, 0, 1, 1).data, a = d[3] / 255;
+    /* the canvas stores colour multiplied by alpha; undo it */
+    return (RGB[c] = a ? [Math.round(d[0] / a), Math.round(d[1] / a), Math.round(d[2] / a), a] : [0, 0, 0, 0]);
+  }
+  function hexOf(c) { var v = rgbOf(c); return '#' + v.slice(0, 3).map(function (n) { return ('0' + Math.min(255, n).toString(16)).slice(-2); }).join(''); }
+  function heatCss(k) { return 'color-mix(in oklab, var(--heat-pos) ' + Math.round(Math.sqrt(k / 20) * 100) + '%, var(--surface))'; }
+  /* a copy of an on-page SVG that stands alone: computed styles written in as attributes, colours as hex */
+  var SPROPS = ['fill', 'stroke', 'fill-opacity', 'stroke-opacity', 'stroke-width', 'stroke-dasharray', 'stroke-linecap', 'stroke-linejoin', 'opacity', 'font-size', 'font-weight', 'font-style', 'text-anchor', 'dominant-baseline'];
+  function flatSvg(svg) {
+    var out = svg.cloneNode(true), src = [svg].concat([].slice.call(svg.querySelectorAll('*'))), dst = [out].concat([].slice.call(out.querySelectorAll('*'))), drop = [];
+    src.forEach(function (e, i) {
+      var d = dst[i], cs = getComputedStyle(e);
+      if (d.tagName.toLowerCase() === 'title' || cs.display === 'none' || cs.visibility === 'hidden') { drop.push(d); return; }
+      SPROPS.forEach(function (p) {
+        var v = cs.getPropertyValue(p); if (!v) return;
+        if ((p === 'fill' || p === 'stroke') && v !== 'none' && v.indexOf('url(') < 0) {
+          var c = rgbOf(v), op = parseFloat(cs.getPropertyValue(p + '-opacity')); if (!isFinite(op)) op = 1;
+          d.setAttribute(p, hexOf(v)); if (c[3] * op < 0.999) d.setAttribute(p + '-opacity', (c[3] * op).toFixed(3));
+          return;
+        }
+        if ((p === 'fill-opacity' || p === 'stroke-opacity')) return;
+        if (p === 'opacity' && v === '1') return;
+        if (p === 'stroke-dasharray' && v === 'none') return;
+        d.setAttribute(p, v);
+      });
+      /* text drawn with a halo (paint-order: stroke) becomes a halo copy behind plain text, which every program draws alike */
+      if (d.tagName.toLowerCase() === 'text' && /^stroke/.test(cs.getPropertyValue('paint-order')) && d.getAttribute('stroke') && d.getAttribute('stroke') !== 'none') {
+        var h = d.cloneNode(true); h.setAttribute('fill', d.getAttribute('stroke')); d.parentNode.insertBefore(h, d); d.setAttribute('stroke', 'none');
+      }
+      ['class', 'style', 'tabindex', 'role', 'aria-label', 'aria-hidden', 'aria-pressed'].forEach(function (a) { d.removeAttribute(a); });
+      [].slice.call(d.attributes).forEach(function (a) { if (/^data-/.test(a.name)) d.removeAttribute(a.name); });
+    });
+    drop.forEach(function (d) { if (d.parentNode) d.parentNode.removeChild(d); });
+    out.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+    out.setAttribute('font-family', 'Roboto, Helvetica, Arial, sans-serif');
+    out.removeAttribute('width'); out.removeAttribute('height');
+    return out;
+  }
+  function vbOf(svg) { var v = (svg.getAttribute('viewBox') || '').split(/[\s,]+/).map(Number); return v.length === 4 && v[2] > 0 ? v : [0, 0, +svg.getAttribute('width') || 600, +svg.getAttribute('height') || 400]; }
+  /* the colour key under a plot: a 0–100% ramp, or the secondary structure colours */
+  function keySvg(key, x, y, label) {
+    var h = '';
+    if (key === 'ss') {
+      [['Helix', 'var(--ss-helix)'], ['Strand', 'var(--ss-strand)'], ['Loop', 'var(--line)']].forEach(function (k, i) { h += '<rect x="' + (x + i * 70) + '" y="' + (y - 9) + '" width="14" height="10" rx="2" fill="' + hexOf(k[1]) + '"/><text x="' + (x + i * 70 + 19) + '" y="' + y + '" font-size="11">' + k[0] + '</text>'; });
+      return h;
+    }
+    h += '<text x="' + x + '" y="' + y + '" font-size="11">0%</text>';
+    for (var k = 0; k <= 20; k++) h += '<rect x="' + (x + 24 + k * 7) + '" y="' + (y - 9) + '" width="7.4" height="10" fill="' + hexOf(heatCss(k)) + '"/>';
+    return h + '<text x="' + (x + 24 + 21 * 7 + 5) + '" y="' + y + '" font-size="11">100%</text>' + (label ? '<text x="' + (x + 24 + 21 * 7 + 40) + '" y="' + y + '" font-size="11" fill="' + hexOf('var(--muted)') + '">' + esc(label) + '</text>' : '');
+  }
+  /* SVG download: the plot with its title above and colour key below */
+  function plotSvgFile(svg, meta) {
+    var f = flatSvg(svg), v = vbOf(svg), W = Math.max(v[2], 420), top = 44, bot = meta.key ? 30 : 8, ink = hexOf('var(--ink)'), mu = hexOf('var(--muted)');
+    f.setAttribute('x', ((W - v[2]) / 2).toFixed(1)); f.setAttribute('y', top); f.setAttribute('width', v[2]); f.setAttribute('height', v[3]);
+    var s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + (v[3] + top + bot) + '" width="' + W + '" height="' + (v[3] + top + bot) + '" font-family="Roboto, Helvetica, Arial, sans-serif">' +
+      '<rect width="100%" height="100%" fill="#ffffff"/><text x="8" y="18" font-size="15" font-weight="700" fill="' + ink + '">' + esc(meta.title) + '</text><text x="8" y="34" font-size="11" fill="' + mu + '">' + esc(meta.sub) + '</text>' +
+      new XMLSerializer().serializeToString(f) + (meta.key ? '<g fill="' + ink + '">' + keySvg(meta.key, 8, v[3] + top + 20, meta.keyLabel) + '</g>' : '') + '</svg>';
+    saveBlob(meta.file + '.svg', new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n' + s], { type: 'image/svg+xml' }));
+  }
+  function pdfHead(doc, meta, page, pages) {
+    var pw = doc.internal.pageSize.getWidth(), ph = doc.internal.pageSize.getHeight(), ink = rgbOf('var(--ink)'), mu = rgbOf('var(--muted)');
+    doc.setTextColor(ink[0], ink[1], ink[2]); doc.setFont('Roboto', 'bold'); doc.setFontSize(12); doc.text(meta.title, 12, 17);
+    doc.setFont('Roboto', 'normal'); doc.setFontSize(8); doc.setTextColor(mu[0], mu[1], mu[2]); doc.text(meta.sub, 12, 22);
+    doc.setFontSize(7); doc.text('MemProtMD · ' + meta.url, 12, ph - 7);
+    if (pages > 1) doc.text('Page ' + page + ' of ' + pages, pw - 12, ph - 7, { align: 'right' });
+    doc.setTextColor(0, 0, 0);
+  }
+  function pdfKey(doc, key, x, y, label) {
+    var ink = rgbOf('var(--ink)'), mu = rgbOf('var(--muted)'); doc.setFontSize(7); doc.setTextColor(ink[0], ink[1], ink[2]);
+    if (key === 'ss') {
+      [['Helix', 'var(--ss-helix)'], ['Strand', 'var(--ss-strand)'], ['Loop', 'var(--line)']].forEach(function (k, i) { var c = rgbOf(k[1]); doc.setFillColor(c[0], c[1], c[2]); doc.rect(x + i * 22, y - 2.6, 4.5, 3, 'F'); doc.text(k[0], x + i * 22 + 6, y); });
+      return;
+    }
+    doc.text('0%', x, y);
+    for (var k = 0; k <= 20; k++) { var c = rgbOf(heatCss(k)); doc.setFillColor(c[0], c[1], c[2]); doc.rect(x + 5 + k * 2, y - 2.6, 2.05, 3, 'F'); }
+    doc.text('100%', x + 5 + 21 * 2 + 1.5, y);
+    if (label) { doc.setTextColor(mu[0], mu[1], mu[2]); doc.text(label, x + 5 + 21 * 2 + 10, y); }
+    doc.setTextColor(0, 0, 0);
+  }
+  /* PDF: the whole plot on one A4 page, or at a readable size over as many pages as it needs */
+  function plotLayout(svg, tiled, read) {
+    var v = vbOf(svg), land = v[2] > v[3], pw = land ? 297 : 210, ph = land ? 210 : 297, W = pw - 24, H = ph - 24 - 14 - 8;
+    var fit = Math.min(W / v[2], H / v[3]), s = tiled ? Math.max(fit, read || 0.16) : fit;
+    var nx = Math.max(1, Math.ceil(v[2] * s / W - 0.01)), ny = Math.max(1, Math.ceil(v[3] * s / H - 0.01));
+    return { v: v, land: land, W: W, H: H, s: s, nx: nx, ny: ny, n: nx * ny };
+  }
+  function plotPdfFile(svg, meta, tiled) {
+    return pdfLibs().then(function () {
+      var L = plotLayout(svg, tiled, meta.read), f = flatSvg(svg), doc = newPdf(L.land), host = document.createElement('div'), n = 0, chain = Promise.resolve();
+      host.style.cssText = 'position:absolute;left:-99999px;top:0;width:10px;height:10px;overflow:hidden'; document.body.appendChild(host);
+      var tw = L.W / L.s, th2 = L.H / L.s;
+      for (var j = 0; j < L.ny; j++) for (var i = 0; i < L.nx; i++) (function (i, j) {
+        chain = chain.then(function () {
+          n++; if (n > 1) doc.addPage('a4', L.land ? 'landscape' : 'portrait');
+          pdfHead(doc, meta, n, L.n);
+          var x0 = L.v[0] + i * tw, y0 = L.v[1] + j * th2, w = Math.min(tw, L.v[0] + L.v[2] - x0), h = Math.min(th2, L.v[1] + L.v[3] - y0);
+          var pg = f.cloneNode(true); pg.setAttribute('viewBox', [x0, y0, w, h].join(' ')); pg.setAttribute('width', w); pg.setAttribute('height', h);
+          pg.setAttribute('font-family', 'Roboto'); Array.prototype.forEach.call(pg.querySelectorAll('[font-family]'), function (e) { e.setAttribute('font-family', 'Roboto'); });
+          Array.prototype.forEach.call(pg.querySelectorAll('[font-weight]'), function (e) { e.setAttribute('font-weight', +e.getAttribute('font-weight') >= 600 || e.getAttribute('font-weight') === 'bold' ? 'bold' : 'normal'); });
+          host.innerHTML = ''; host.appendChild(pg);
+          var ox = 12 + (L.n === 1 ? (L.W - w * L.s) / 2 : 0);
+          return window.svg2pdf.svg2pdf(pg, doc, { x: ox, y: 27, width: w * L.s, height: h * L.s }).then(function () {
+            if (meta.key) pdfKey(doc, meta.key, 12, doc.internal.pageSize.getHeight() - 13, meta.keyLabel);
+          });
+        });
+      })(i, j);
+      return chain.then(function () { host.remove(); saveBlob(meta.file + (tiled && L.n > 1 ? '_pages' : '') + '.pdf', doc.output('blob')); });
+    });
+  }
+  /* the download menu */
+  function dlMenu(items) {
+    return '<details class="dl"><summary>Download</summary><div class="dl-pop">' + items.map(function (it, i) { return it ? '<button type="button" data-dl="' + i + '">' + it[0] + '</button>' : '<hr>'; }).join('') + '</div></details>';
+  }
+  function dlWire(root, items) {
+    var d = root.querySelector('details.dl'); if (!d) return;
+    Array.prototype.forEach.call(d.querySelectorAll('[data-dl]'), function (b) {
+      b.addEventListener('click', function () {
+        var it = items[+b.getAttribute('data-dl')], lab = b.textContent; b.disabled = true; b.textContent = 'Preparing…';
+        Promise.resolve().then(it[1]).catch(function (e) { console.error(e); alert('Sorry, that download could not be made.'); })
+          .then(function () { b.disabled = false; b.textContent = lab; d.open = false; });
+      });
+    });
+    document.addEventListener('click', function (e) { if (d.open && !d.contains(e.target)) d.open = false; });
+  }
+  function csvCell(v) { v = v == null ? '' : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+  /* the residue table of one chain: CSV with every column of the simulation's file, or a PDF of the main ones */
+  function residueCsv(rows, head, file) {
+    var cols = head.filter(function (h) { return h; });
+    saveBlob(file + '.csv', new Blob([[cols.join(',')].concat(rows.map(function (r) { return cols.map(function (h) { return csvCell(r[h]); }).join(','); })).join('\n') + '\n'], { type: 'text/csv' }));
+  }
+  function residuePdf(rows, meta) {
+    return pdfLibs().then(function () {
+      var doc = newPdf(false), cols = [['Residue', 16], ['No.', 14], ['Structure', 18], ['Depth (Å)', 18]].concat(OVERLAYS.slice(1).map(function (o) { return [o[0], 18]; }));
+      var per = 58, pages = Math.ceil(rows.length / per) || 1, line = rgbOf('var(--line)'), mu = rgbOf('var(--muted)');
+      for (var p = 0; p < pages; p++) {
+        if (p) doc.addPage();
+        pdfHead(doc, meta, p + 1, pages);
+        var x = 12, y = 32; doc.setFontSize(7); doc.setFont('Roboto', 'bold');
+        cols.forEach(function (c) { doc.text(c[0], x + (c === cols[0] ? 0 : c[1] - 2), y, { align: c === cols[0] ? 'left' : 'right' }); x += c[1]; });
+        doc.setDrawColor(line[0], line[1], line[2]); doc.setLineWidth(0.2); doc.line(12, y + 1.5, x, y + 1.5); doc.setFont('Roboto', 'normal');
+        rows.slice(p * per, p * per + per).forEach(function (r, k) {
+          var yy = y + 6 + k * 4.2, z = snZ(r), vals = [r.resName, r.resSeq, isHelix(r.DSSP) ? 'Helix' : isStrand(r.DSSP) ? 'Strand' : 'Loop', isFinite(z) ? z.toFixed(1) : ''].concat(OVERLAYS.slice(1).map(function (o) { var v = parseFloat(r[o[1]]); return isFinite(v) ? Math.round(v * 100) + '%' : ''; }));
+          var xx = 12; cols.forEach(function (c, i) { doc.text(String(vals[i]), xx + (i ? c[1] - 2 : 0), yy, { align: i ? 'right' : 'left' }); xx += c[1]; });
+          if (k % 5 === 4) { doc.setDrawColor(line[0], line[1], line[2]); doc.line(12, yy + 1.4, xx, yy + 1.4); }
+        });
+        doc.setTextColor(mu[0], mu[1], mu[2]); doc.setFontSize(6.5);
+        doc.text('Depth: Å from the bilayer centre. Contacts: share of the simulation within 6 Å of each group.', 12, 287);
+        doc.setTextColor(0, 0, 0);
+      }
+      saveBlob(meta.file + '.pdf', doc.output('blob'));
+    });
+  }
+  /* ---------- the alignment, 100 residues to a line: SVG (one long A4-wide sheet), PDF (A4 pages) and FASTA ---------- */
+  var ALN_PER = 100;
+  function alnCellCss(r, c, key) {
+    if (key === 'ss') { var s = r.ss[c]; return [s === 'H' ? 'var(--ss-helix)' : s === 'E' ? 'var(--ss-strand)' : 'var(--line)', s === 'H' || s === 'E']; }
+    var lv = r.m[key].charCodeAt(c) - 65; return [heatCss(lv), lv > 9];
+  }
+  /* walks the layout once to count pages and again to draw; draw(kind, args) is called for each mark */
+  function alnLayout(d, key, paged, draw, track) {
+    var L = d.seq.length, LW = 24, X0 = 12 + LW, cw = (210 - 24 - LW) / ALN_PER, rh = 2.8, top = 31, bottom = 297 - 17, y = top, page = 1;
+    function newPage() { page++; y = top; draw('page', page); }
+    function head(c0, c1, cont) {
+      draw('ruler', { y: y, c0: c0, c1: c1, cw: cw, X0: X0, cont: cont }); y += 3.4;
+      draw('ref', { y: y, c0: c0, c1: c1, cw: cw, X0: X0, rh: rh }); y += rh + 0.6;
+    }
+    for (var c0 = 0; c0 < L; c0 += ALN_PER) {
+      var c1 = Math.min(L, c0 + ALN_PER) - 1;
+      if (paged && y + 3.4 + rh * 3 > bottom) newPage();
+      head(c0, c1, false);
+      d.rows.forEach(function (r) {
+        var any = false; for (var c = c0; c <= c1; c++) if (r.aa[c] !== '-') { any = true; break; }
+        if (!any) return;
+        var need = (track ? 2 : 1) * rh;
+        if (paged && y + need > bottom) { newPage(); head(c0, c1, true); }
+        if (track) { draw('track', { y: y, r: r, c0: c0, c1: c1, cw: cw, X0: X0, rh: rh }); y += rh; }
+        draw('row', { y: y, r: r, c0: c0, c1: c1, cw: cw, X0: X0, rh: rh });
+        y += rh + (track ? 0.6 : 0);
+      });
+      y += 4;
+    }
+    return { pages: page, height: y + 8 };
+  }
+  function alnMeta(d, key) {
+    var o = ALN_OV.filter(function (x) { return x[1] === key; })[0];
+    var pf = alnPf(d), end = d.start + d.seq.length - 1;
+    return { title: (d.title || d.acc) + (pf ? ' (Pfam ' : ' (UniProt ') + d.acc + ')', sub: d.rows.length + (pf ? ' structures aligned on the Pfam profile, positions ' + d.start + '–' + end + ', coloured by ' + o[0].toLowerCase() + (key === 'ss' ? '' : ' contact') + '. Consensus above each block.' : ' structures aligned on the UniProt sequence, residues ' + d.start + '–' + end + ', coloured by ' + o[0].toLowerCase() + (key === 'ss' ? '' : ' contact') + '. Outlined: differs from UniProt.'),
+      url: 'stansfeldlab.github.io/memprotmd/#/ref/' + (pf ? 'Pfam/' : 'UniProt/') + d.acc, file: 'memprotmd_' + d.acc + '_alignment_' + slug(o[0]), key: key, keyLabel: key === 'ss' ? '' : o[0] + ' contact' };
+  }
+  function alnPdfFile(d, key, track) {
+    return pdfLibs().then(function () {
+      var meta = alnMeta(d, key), doc = newPdf(false), total = alnLayout(d, key, true, function () {}, track).pages;
+      var PD = {
+        line: function (x0, x1, y) { var c = rgbOf('var(--muted)'); doc.setDrawColor(c[0], c[1], c[2]); doc.setLineWidth(0.12); doc.line(x0, y, x1, y); },
+        box: function (x, y, w, h, f, round) { var c = rgbOf(f); doc.setFillColor(c[0], c[1], c[2]); if (round) doc.roundedRect(x, y, w, h, Math.min(h / 2.2, w / 2), h / 2.2, 'F'); else doc.rect(x, y, w, h, 'F'); },
+        tri: function (a, b, c2, d2, e2, f2, f) { var c = rgbOf(f); doc.setFillColor(c[0], c[1], c[2]); doc.triangle(a, b, c2, d2, e2, f2, 'F'); },
+        text: function (t, x, y, sz, f) { var c = rgbOf(f); doc.setTextColor(c[0], c[1], c[2]); doc.setFont('Roboto', 'bold'); doc.setFontSize(sz * 2.2); doc.text(t, x, y + sz * 0.35, { align: 'center' }); doc.setFont('Roboto', 'normal'); }
+      };
+      var ink = rgbOf('var(--ink)'), mu = rgbOf('var(--muted)');
+      function frame(p) { pdfHead(doc, meta, p, total); pdfKey(doc, key, 12, 27, meta.keyLabel); }
+      frame(1);
+      alnLayout(d, key, true, function (k, a) {
+        if (k === 'page') { doc.addPage(); frame(a); return; }
+        if (k === 'ruler') {
+          doc.setFontSize(4.6); doc.setTextColor(mu[0], mu[1], mu[2]);
+          doc.text((d.start + a.c0) + '–' + (d.start + a.c1) + (a.cont ? ' (cont.)' : ''), 12, a.y + 2.2);
+          for (var c = a.c0; c <= a.c1; c++) { var u = d.start + c; if (u % 10 === 0) doc.text(String(u), a.X0 + (c - a.c0 + 0.5) * a.cw, a.y + 2.2, { align: 'center' }); }
+          return;
+        }
+        if (k === 'track') { trackPaint(alnTrack(a.r, a.c0, a.c1), function (c) { return a.X0 + (c - a.c0) * a.cw; }, a.cw, a.y, a.rh, PD); return; }
+        if (k === 'ref') {
+          doc.setFont('Roboto', 'bold'); doc.setFontSize(5); doc.setTextColor(ink[0], ink[1], ink[2]); doc.text(alnPf(d) ? 'Consensus' : 'UniProt', 12, a.y + a.rh * 0.75);
+          doc.setFontSize(4.6); for (var c2 = a.c0; c2 <= a.c1; c2++) doc.text(d.seq[c2], a.X0 + (c2 - a.c0 + 0.5) * a.cw, a.y + a.rh * 0.75, { align: 'center' });
+          doc.setFont('Roboto', 'normal'); return;
+        }
+        var r = a.r; doc.setFontSize(5); doc.setTextColor(ink[0], ink[1], ink[2]); doc.text(PID(r.id) + ' ' + r.ch, 12, a.y + a.rh * 0.75);
+        doc.setFontSize(4.4);
+        for (var c3 = a.c0; c3 <= a.c1; c3++) {
+          var aa = r.aa[c3]; if (aa === '-') continue;
+          var x = a.X0 + (c3 - a.c0) * a.cw, f = alnCellCss(r, c3, key), col = rgbOf(f[0]);
+          doc.setFillColor(col[0], col[1], col[2]); doc.rect(x + 0.05, a.y + 0.05, a.cw - 0.1, a.rh - 0.1, 'F');
+          if (alnDiffers(d, aa, c3)) { doc.setDrawColor(ink[0], ink[1], ink[2]); doc.setLineWidth(0.18); doc.rect(x + 0.18, a.y + 0.18, a.cw - 0.36, a.rh - 0.36, 'S'); }
+          if (f[1]) doc.setTextColor(255, 255, 255); else doc.setTextColor(ink[0], ink[1], ink[2]);
+          doc.text(aa, x + a.cw / 2, a.y + a.rh * 0.74, { align: 'center' });
+        }
+      }, track);
+      saveBlob(meta.file + '.pdf', doc.output('blob'));
+    });
+  }
+  function alnSvgFile(d, key, track) {
+    var meta = alnMeta(d, key), ink = hexOf('var(--ink)'), mu = hexOf('var(--muted)'), parts = [];
+    function f1(n) { return n.toFixed(2).replace(/\.?0+$/, ''); }
+    var SD = {
+      line: function (x0, x1, y) { parts.push('<line x1="' + f1(x0) + '" x2="' + f1(x1) + '" y1="' + f1(y) + '" y2="' + f1(y) + '" stroke="' + mu + '" stroke-width="0.12"/>'); },
+      box: function (x, y, w, h, f, round) { parts.push('<rect x="' + f1(x) + '" y="' + f1(y) + '" width="' + f1(Math.max(0, w)) + '" height="' + f1(h) + '"' + (round ? ' rx="' + f1(Math.min(h / 2.2, w / 2)) + '"' : '') + ' fill="' + hexOf(f) + '"/>'); },
+      tri: function (a, b, c2, d2, e2, f2, f) { parts.push('<path d="M' + f1(a) + ' ' + f1(b) + 'L' + f1(c2) + ' ' + f1(d2) + 'L' + f1(e2) + ' ' + f1(f2) + 'Z" fill="' + hexOf(f) + '"/>'); },
+      text: function (t, x, y, sz, f) { parts.push('<text x="' + f1(x) + '" y="' + f1(y + sz * 0.35) + '" font-size="' + f1(sz * 0.78) + '" font-weight="700" text-anchor="middle" fill="' + hexOf(f) + '">' + esc(t) + '</text>'); }
+    };
+    var H = alnLayout(d, key, false, function (k, a) {
+      if (k === 'track') { trackPaint(alnTrack(a.r, a.c0, a.c1), function (c) { return a.X0 + (c - a.c0) * a.cw; }, a.cw, a.y, a.rh, SD); return; }
+      if (k === 'ruler') {
+        var t = '<text x="12" y="' + f1(a.y + 2.2) + '" font-size="1.6" fill="' + mu + '">' + (d.start + a.c0) + '–' + (d.start + a.c1) + '</text>';
+        for (var c = a.c0; c <= a.c1; c++) { var u = d.start + c; if (u % 10 === 0) t += '<text x="' + f1(a.X0 + (c - a.c0 + 0.5) * a.cw) + '" y="' + f1(a.y + 2.2) + '" font-size="1.6" text-anchor="middle" fill="' + mu + '">' + u + '</text>'; }
+        parts.push(t); return;
+      }
+      if (k === 'ref') {
+        var xs = [], s = ''; for (var c2 = a.c0; c2 <= a.c1; c2++) { xs.push(f1(a.X0 + (c2 - a.c0 + 0.5) * a.cw)); s += d.seq[c2]; }
+        parts.push('<text x="12" y="' + f1(a.y + a.rh * 0.75) + '" font-size="1.75" font-weight="700" fill="' + ink + '">' + (alnPf(d) ? 'Consensus' : 'UniProt') + '</text><text x="' + xs.join(' ') + '" y="' + f1(a.y + a.rh * 0.75) + '" font-size="1.6" font-weight="700" text-anchor="middle" fill="' + ink + '">' + s + '</text>');
+        return;
+      }
+      var r = a.r, g = '<text x="12" y="' + f1(a.y + a.rh * 0.75) + '" font-size="1.75" fill="' + ink + '">' + esc(PID(r.id) + ' ' + r.ch) + '</text>', run = null, dk = [[], ''], lt = [[], ''], ol = '';
+      function flush() { if (run) g += '<rect x="' + f1(run.x) + '" y="' + f1(a.y + 0.05) + '" width="' + f1(run.w) + '" height="' + f1(a.rh - 0.1) + '" fill="' + run.f + '"/>'; run = null; }
+      for (var c3 = a.c0; c3 <= a.c1; c3++) {
+        var aa = r.aa[c3], x = a.X0 + (c3 - a.c0) * a.cw;
+        if (aa === '-') { flush(); continue; }
+        var f = alnCellCss(r, c3, key), hx = hexOf(f[0]);
+        if (run && run.f === hx && Math.abs(run.x + run.w - x) < 1e-6) run.w += a.cw; else { flush(); run = { x: x, w: a.cw, f: hx }; }
+        var tgt = f[1] ? dk : lt; tgt[0].push(f1(x + a.cw / 2)); tgt[1] += aa;
+        if (alnDiffers(d, aa, c3)) ol += '<rect x="' + f1(x + 0.18) + '" y="' + f1(a.y + 0.18) + '" width="' + f1(a.cw - 0.36) + '" height="' + f1(a.rh - 0.36) + '" fill="none" stroke="' + ink + '" stroke-width="0.18"/>';
+      }
+      flush();
+      [[lt, ink], [dk, '#ffffff']].forEach(function (q) { if (q[0][1]) g += '<text x="' + q[0][0].join(' ') + '" y="' + f1(a.y + a.rh * 0.74) + '" font-size="1.55" text-anchor="middle" fill="' + q[1] + '">' + esc(q[0][1]) + '</text>'; });
+      parts.push(g + ol);
+    }, track).height;
+    var keyG = '<g transform="translate(12 24.1) scale(0.3)" fill="' + ink + '">' + keySvg(key, 0, 9, meta.keyLabel) + '</g>';
+    var s = '<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="' + f1(H) + 'mm" viewBox="0 0 210 ' + f1(H) + '" font-family="Roboto, Helvetica, Arial, sans-serif"><rect width="210" height="' + f1(H) + '" fill="#ffffff"/>' +
+      '<text x="12" y="15" font-size="4.2" font-weight="700" fill="' + ink + '">' + esc(meta.title) + '</text><text x="12" y="20" font-size="2.6" fill="' + mu + '">' + esc(meta.sub) + '</text>' + keyG + parts.join('') + '</svg>';
+    saveBlob(meta.file + '.svg', new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n' + s], { type: 'image/svg+xml' }));
+  }
+  function alnFastaFile(d) {
+    var out = d.rows.map(function (r) { var s = r.aa, w = []; for (var i = 0; i < s.length; i += ALN_PER) w.push(s.slice(i, i + ALN_PER)); return '>' + r.id + '_' + r.ch + ' ' + PID(r.id) + ' chain ' + r.ch + (alnPf(d) ? ', aligned on the Pfam ' + d.acc + ' profile ' : ', aligned on UniProt ' + d.acc + ' ') + d.start + '-' + (d.start + d.seq.length - 1) + '\n' + w.join('\n'); });
+    var ref = []; for (var i = 0; i < d.seq.length; i += ALN_PER) ref.push(d.seq.slice(i, i + ALN_PER));
+    saveBlob('memprotmd_' + d.acc + '_alignment.fasta', new Blob(['>' + d.acc + (alnPf(d) ? ' Pfam profile consensus ' : ' UniProt ') + d.start + '-' + (d.start + d.seq.length - 1) + '\n' + ref.join('\n') + '\n' + out.join('\n') + '\n'], { type: 'text/plain' }));
   }
 
   /* ---------- entry ---------- */
@@ -1755,6 +2107,17 @@
           (rows.length ? '<h3>Sequence view</h3><p class="small muted">Contacts along the sequence, as the share of the simulation each residue spends within 6 Å of each group: pale is rarely, strong is always. Helices are blue, strands green. Click a residue to select it; shift-click to extend the selection.</p><div class="ct-key" aria-hidden="true"><span>0%</span><i class="seq-key"></i><span>100%</span></div>' + seqSvgs(rows, tracks, cv.sel) : '');
         wire();
         cv.zoom = cv.zoom || {}; zoomBox(host.querySelector('.topo-box'), cv.zoom[cv.view] || (cv.zoom[cv.view] = {}));
+        var svgEl = host.querySelector('.topo-box svg'), zc = host.querySelector('.zoom-ctl');
+        if (svgEl && zc) {
+          var vname = { topo: 'Topology', snake: 'Snake plot', wheel: 'Top view' }[cv.view], oname = OVERLAYS[cv.ov][0];
+          var meta = { title: PID(pdb) + ' chain ' + chain + ' \u00b7 ' + vname, sub: (ovk ? 'Coloured by ' + oname.toLowerCase() + ' contact' : 'Coloured by secondary structure') + (cv.view === 'wheel' ? ' \u00b7 viewed from the upper leaflet' : '') + ' \u00b7 MemProtMD coarse-grained simulation in a DPPC bilayer',
+            url: 'stansfeldlab.github.io/memprotmd/#/ref/PDB/' + pdb + '/chain/' + chain, file: pdb + '_' + chain + '_' + slug(vname) + '_' + slug(oname), key: ovk ? 'heat' : (cv.view === 'topo' ? null : 'ss'), keyLabel: ovk ? oname + ' contact' : '', read: cv.view === 'topo' ? 0.2 : 0.16 };
+          var lay = plotLayout(svgEl, true, meta.read), tmeta = { title: PID(pdb) + ' chain ' + chain + ' residues', sub: 'Every residue of the chain in the simulation', url: meta.url, file: pdb + '_' + chain + '_residues' };
+          var items = [['Plot as SVG', function () { plotSvgFile(svgEl, meta); }], ['Plot as PDF, one A4 page', function () { return plotPdfFile(svgEl, meta, false); }]];
+          if (lay.n > 1) items.push(['Plot as PDF, ' + lay.n + ' A4 pages at a readable size', function () { return plotPdfFile(svgEl, meta, true); }]);
+          if (rows.length && d.csv) items.push(null, ['Residues as CSV (every column)', function () { residueCsv(rows, d.csv.head, tmeta.file); }], ['Residues as PDF table', function () { return residuePdf(rows, tmeta); }]);
+          var wrap = document.createElement('div'); wrap.innerHTML = dlMenu(items); zc.insertBefore(wrap.firstChild, zc.firstChild); dlWire(zc, items);
+        }
       }
       function setSel(a, b) {
         cv.sel = a == null ? null : [Math.min(a, b), Math.max(a, b)];
