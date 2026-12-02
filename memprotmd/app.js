@@ -3205,11 +3205,17 @@
   function notFound(what) { show(null, '<div class="stack nf"><figure class="mascot small"><img src="mr-membrane-protein.svg" alt="Mr Membrane Protein" width="1932" height="1740"></figure><h1>Not found</h1><p>There is no MemProtMD record for <b>' + esc(what) + '</b>.</p><p><a class="btn" href="' + href('home') + '">Back to home</a></p></div>', 'Not found'); }
 
   /* ---------- router ---------- */
+  /* page views for GoatCounter: the views change in the address after '#', which it does not see by itself */
+  function gcCount(path) {
+    if (gcCount.last === path) return; gcCount.last = path;
+    (function t(n) { var g = window.goatcounter; if (g && g.count) g.count({ path: path }); else if (n < 40) setTimeout(function () { t(n + 1); }, 250); })(0);
+  }
   function route() {
     var h = location.hash.replace(/^#/, ''), p = h.charAt(0) === '/' ? h.slice(1) : dec(h), m, qi = p.indexOf('?');
     route.query = qi >= 0 ? p.slice(qi + 1) : '';
     p = (qi >= 0 ? p.slice(0, qi) : p).replace(/\/+$/, '');
     if (!p) p = window.MPM_ROUTE || 'home';
+    gcCount('/memprotmd/' + (p === 'home' ? '' : p));
     /* an entry asked for by its other ID form is shown at the address of the form the database uses */
     var q2 = p.split('/'), ix = q2[0] === 'ref' && q2[1] === 'PDB' ? [2] : q2[0] === 'compare' ? [1, 2] : [];
     if (DB) ix.forEach(function (i) { if (q2[i]) q2[i] = canonId(q2[i]); });
