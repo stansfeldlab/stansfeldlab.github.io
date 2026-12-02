@@ -568,7 +568,8 @@
   /* a Pfam family's alignment is on the family's profile (consensus), a protein's on its UniProt sequence */
   function alnPf(d) { return d.kind === 'pfam'; }
   function alnPair(d) { return d.kind === 'pair'; }
-  function alnRefName(d) { return alnPair(d) ? 'Match' : alnPf(d) ? 'Profile' : 'UniProt'; }
+  function alnQuery(d) { return d.kind === 'query'; }
+  function alnRefName(d) { return alnPair(d) ? 'Match' : alnPf(d) ? 'Profile' : alnQuery(d) ? 'Query' : 'UniProt'; }
   function alnDiffers(d, aa, c) { return alnPair(d) ? d.seq[c] !== '|' && d.seq[c] !== ' ' : !alnPf(d) && aa !== d.seq[c]; }
   function alnLevel(ch) { return ch && ch !== '-' ? (ch.charCodeAt(0) - 65) / 20 : null; }
   function alnResNum(row, c) { var n = null; (row.num || []).forEach(function (x) { if (x[0] <= c) n = x[1] + (c - x[0]); }); return n; }
@@ -665,8 +666,15 @@
     return cand.slice(0, 80).map(function (c) {
       var s = data.s[c[1]], al = pairAlign(q, s), same = 0, both = 0, sc = 0, qa = 1e9, qb = -1;
       al.forEach(function (p) { if (p[0] >= 0 && p[1] >= 0) { both++; sc += B62(q[p[0]], s[p[1]]); if (q[p[0]] === s[p[1]]) same++; qa = Math.min(qa, p[0]); qb = Math.max(qb, p[0]); } });
-      return { j: c[1], seq: s, al: al, same: same, both: both, score: sc, id: both ? same / both : 0, cov: both ? (qb - qa + 1) / q.length : 0, where: data.w[c[1]].split(';').map(function (x) { var y = x.split(' '); return [y[0], y[1].split(',')]; }) };
-    }).filter(function (h) { return h.score > 20 && h.both >= 10; }).sort(function (a, b) { return b.score - a.score; }).slice(0, max || 30);
+      /* against the same chain shuffled (same composition, no shared ancestry), five times: a real match scores far above */
+      var seed = 7 + c[1], sh = [], arr = s.split('');
+      for (var t = 0; t < 5; t++) {
+        for (var k = arr.length - 1; k > 0; k--) { seed = (seed * 1103515245 + 12345) % 2147483648; var x = seed % (k + 1), tmp = arr[k]; arr[k] = arr[x]; arr[x] = tmp; }
+        var rs = arr.join(''), rsc = 0; pairAlign(q, rs).forEach(function (p) { if (p[0] >= 0 && p[1] >= 0) rsc += B62(q[p[0]], rs[p[1]]); }); sh.push(rsc);
+      }
+      var mu = sh.reduce(function (a, b) { return a + b; }, 0) / sh.length, sd = Math.sqrt(sh.reduce(function (a, b) { return a + (b - mu) * (b - mu); }, 0) / sh.length) || 1;
+      return { j: c[1], seq: s, al: al, same: same, both: both, score: sc, z: (sc - mu) / Math.max(sd, 5), sig: (sc - mu) / Math.max(sd, 5) >= 10, id: both ? same / both : 0, cov: both / q.length, where: data.w[c[1]].split(';').map(function (x) { var y = x.split(' '); return [y[0], y[1].split(',')]; }) };
+    }).filter(function (h) { return h.sig && h.both >= 10; }).sort(function (a, b) { return b.score - a.score; }).slice(0, max || 30);
   }
   /* your sequence and one chain, in the alignment panel; your sequence has no contacts, so it is drawn plain */
   function queryPair(q, pdb, ch, rows, th) {
@@ -691,6 +699,45 @@
     return { kind: 'pair', acc: 'query_' + pdb, title: 'Your sequence and ' + PID(pdb) + ' chain ' + ch, start: 1, seq: match, same: same, both: both, al: al, P: ['query', pdb], weak: false,
       rows: [{ id: 'query', ch: '', q: true, aa: qa, ss: qa.replace(/./g, '-'), m: none, num: qn, el: [] }, hit] };
   }
+  /* one entry's chain, with its thinning, turned over if the entry is shown flipped */
+  function chainRows(pdb, ch) {
+    return Promise.all([chainData(STORE + 'simulations/' + oxId(pdb) + '_default_dppc/'), getJSON('data/entries/' + pdb + '.json').catch(function () { return {}; })]).then(function (res) {
+      var d = res[0], rec = res[1], rows = d && d.csv ? d.csv.rows.filter(function (r) { return r.chainID === ch && (r.chainInstance === '1' || r.chainInstance === undefined); }) : [];
+      var th = rec.sim && rec.sim.thinning; if (typeof th === 'string') { try { th = JSON.parse(th.replace(/'/g, '"')); } catch (e) { th = null; } }
+      if (isFlip(pdb)) { rows = flipRows(rows); th = flipTh(th); }
+      return { pdb: pdb, ch: ch, rows: rows, th: th };
+    });
+  }
+  /* the closest chains placed on your sequence, and their mean contact for each of your residues */
+  function queryMap(q, got) {
+    var L = q.length, keys = Object.keys(PAIR_KEYS), sum = {}, cnt = [], ssc = [];
+    keys.forEach(function (k) { sum[k] = new Float64Array(L); });
+    for (var c = 0; c < L; c++) { cnt.push(0); ssc.push({}); }
+    var rows = got.filter(function (g) { return g.rows.length; }).map(function (g) {
+      var s = g.rows.map(function (r) { return AA1[r.resName] || 'X'; }).join(''), al = pairAlign(q, s), at = {}, idx = {};
+      al.forEach(function (p) { if (p[0] >= 0 && p[1] >= 0) at[p[0]] = p[1]; });
+      var aa = '', ss = '', m = {}, num = [], pv = null;
+      keys.forEach(function (k) { m[k] = ''; });
+      for (var c = 0; c < L; c++) {
+        var i = at[c];
+        if (i == null) { aa += '-'; ss += '-'; keys.forEach(function (k) { m[k] += '-'; }); pv = null; continue; }
+        var r = g.rows[i], sc = isHelix(r.DSSP) ? 'H' : isStrand(r.DSSP) ? 'E' : 'C'; idx[i] = c;
+        aa += AA1[r.resName] || 'X'; ss += sc; cnt[c]++; ssc[c][sc] = (ssc[c][sc] || 0) + 1;
+        keys.forEach(function (k) { var v = parseFloat(r[PAIR_KEYS[k]]); v = isFinite(v) ? Math.max(0, Math.min(1, v)) : 0; sum[k][c] += v; m[k] += String.fromCharCode(65 + Math.round(v * 20)); });
+        var nn = parseInt(r.resSeq, 10); if (pv == null || nn !== pv + 1) num.push([c, nn]); pv = nn;
+      }
+      var el = tmSpans(g.rows, g.th).map(function (t) { var cs = []; for (var k = t.a; k <= t.b; k++) if (idx[k] != null) cs.push(idx[k]); return cs.length ? [Math.min.apply(null, cs), Math.max.apply(null, cs), t.lbl, t.half ? 'h' : t.k === 'H' ? 'T' : 'B'] : null; }).filter(Boolean);
+      return { id: g.pdb, ch: g.ch, aa: aa, ss: ss, m: m, num: num, el: el };
+    });
+    var avg = { id: 'query', ch: '', avg: true, aa: q, ss: '', m: {}, num: [[0, 1]], el: [], k: cnt };
+    keys.forEach(function (k) { avg.m[k] = ''; });
+    for (c = 0; c < L; c++) {
+      var best = 'C', bn = 0; Object.keys(ssc[c]).forEach(function (x) { if (ssc[c][x] > bn) { bn = ssc[c][x]; best = x; } });
+      avg.ss += cnt[c] ? best : 'C';
+      keys.forEach(function (k) { avg.m[k] += cnt[c] ? String.fromCharCode(65 + Math.round(sum[k][c] / cnt[c] * 20)) : 'A'; });
+    }
+    return { kind: 'query', acc: 'query', title: 'Your sequence', start: 1, seq: q, rows: [avg].concat(rows) };
+  }
   function pageSeqSearch() {
     var st = { alnOv: 2, alnTrack: true }, q = sessGet('seq-q') || '';
     show('search/text', '<div class="stack"><div class="pagehead">' + crumbs([['Home', href('home')], ['Search', href('search/text')], ['By sequence', null]]) + '<h1>Search by sequence</h1><p class="muted" style="max-width:46rem">Paste a protein sequence (plain or FASTA) to find the simulated chains most like it. Every chain in the database is searched in your browser: chains sharing short stretches with yours are aligned to it in full and ranked by alignment score. Open a match to see your sequence aligned against it, coloured by that chain\'s contacts in the simulation.</p></div>' +
@@ -708,23 +755,34 @@
           var t0 = performance.now(), hits = seqSearch(s, data, 30);
           msg.textContent = num(data.s.length) + ' distinct chain sequences searched in ' + Math.round(performance.now() - t0) + ' ms.';
           if (!hits.length) { out.innerHTML = '<section class="panel"><p class="muted">No simulated chain is similar enough to your sequence.</p></section>'; return; }
-          out.innerHTML = '<section class="panel stack"><h2>Closest chains</h2><div class="scroll"><table class="tbl sq-tbl"><thead><tr><th>Entries</th><th>Identity</th><th>Of your sequence</th><th>Aligned</th><th>Score</th><th></th></tr></thead><tbody>' +
+          var close = hits.filter(function (h) { return h.id >= 0.3 && h.cov >= 0.5; }).slice(0, 12);   /* cov: share of your residues aligned */
+          out.innerHTML = '<section class="panel stack"><h2>Closest chains</h2><div class="scroll"><table class="tbl sq-tbl"><thead><tr><th>Entries</th><th>Identity</th><th>Of your sequence</th><th>Aligned</th><th>Score</th><th>Z</th><th></th></tr></thead><tbody>' +
             hits.map(function (h, k) {
               var first = h.where[0], more = h.where.length - 1, t = byId[first[0]] ? pdbTitle(byId[first[0]][1], first[0]) : '';
               return '<tr><td><a href="' + refHref('PDB', first[0]) + '/chain/' + enc(first[1][0]) + '"><b>' + PID(first[0]) + '</b> ' + esc(first[1].join(', ')) + '</a>' + (more ? ' <span class="small muted">and ' + more + ' more ' + (more === 1 ? 'entry' : 'entries') + '</span>' : '') + '<div class="small muted">' + esc(t) + '</div></td>' +
-                '<td>' + Math.round(h.id * 100) + '%</td><td>' + Math.round(h.cov * 100) + '%</td><td>' + num(h.both) + '</td><td>' + num(h.score) + '</td><td><button type="button" class="btn ghost" data-sqh="' + k + '">Align</button></td></tr>';
-            }).join('') + '</tbody></table></div><p class="small muted">Identity: identical residues as a share of the aligned residues. Of your sequence: how much of it the alignment spans. Score: BLOSUM62 total over the aligned residues. Each row is one distinct sequence; identical chains in other entries are counted under it.</p></section>';
+                '<td>' + Math.round(h.id * 100) + '%</td><td>' + Math.round(h.cov * 100) + '%</td><td>' + num(h.both) + '</td><td>' + num(h.score) + '</td><td>' + Math.round(h.z) + '</td><td><button type="button" class="btn ghost" data-sqh="' + k + '">Align</button></td></tr>';
+            }).join('') + '</tbody></table></div>' + (close.length ? '<p><button type="button" class="btn" id="sq-map">Map contacts onto your sequence</button> <span class="small muted">from the ' + close.length + ' closest chains (at least 30% identical over half your sequence)</span></p>' : '<p class="small muted">No chain is close enough (30% identical over half your sequence) to map contacts onto yours.</p>') + '<p class="small muted">Identity: identical residues as a share of the aligned residues. Of your sequence: the share of your residues aligned to it. Score: BLOSUM62 total over the aligned residues; Z: how many standard deviations the score is above the same chain shuffled; only chains with Z of 10 or more are listed, which removes chance matches between hydrophobic membrane segments. Each row is one distinct sequence; identical chains in other entries are counted under it.</p></section>';
           each('[data-sqh]', function (b) { b.addEventListener('click', function () { openHit(hits[+b.getAttribute('data-sqh')]); }); });
+          var mb = document.getElementById('sq-map');
+          if (mb) mb.addEventListener('click', function () {
+            var host = document.getElementById('sq-aln'); mb.disabled = true;
+            host.innerHTML = '<p class="muted">Loading ' + close.length + ' chains\u2026</p>';
+            Promise.all(close.map(function (h) { return chainRows(h.where[0][0], h.where[0][1][0]).catch(function () { return { rows: [] }; }); })).then(function (got) {
+              mb.disabled = false;
+              if (!got.some(function (g) { return g.rows.length; })) { host.innerHTML = '<p class="muted">The per-residue files could not be loaded from file storage.</p>'; return; }
+              st.aln = queryMap(s, got); st.alnTrack = true;
+              function paint() { host.innerHTML = alignPanel(st.aln, st); alignWire(st.aln, st, paint); }
+              paint(); host.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+          });
         }, 20);
       }).catch(function () { msg.textContent = 'The sequence file could not be loaded.'; });
       function openHit(h) {
         var pdb = h.where[0][0], ch = h.where[0][1][0], host = document.getElementById('sq-aln');
         host.innerHTML = '<p class="muted">Loading ' + PID(pdb) + ' chain ' + esc(ch) + '…</p>';
-        Promise.all([chainData(STORE + 'simulations/' + oxId(pdb) + '_default_dppc/'), getJSON('data/entries/' + pdb + '.json').catch(function () { return {}; })]).then(function (res) {
-          var d = res[0], rec = res[1], rows = d && d.csv ? d.csv.rows.filter(function (r) { return r.chainID === ch && (r.chainInstance === '1' || r.chainInstance === undefined); }) : [];
+        chainRows(pdb, ch).then(function (g) {
+          var rows = g.rows, th = g.th;
           if (!rows.length) { host.innerHTML = '<p class="muted">The per-residue file for this chain could not be loaded from file storage.</p>'; return; }
-          var th = rec.sim && rec.sim.thinning; if (typeof th === 'string') { try { th = JSON.parse(th.replace(/'/g, '"')); } catch (e) { th = null; } }
-          if (isFlip(pdb)) { rows = flipRows(rows); th = flipTh(th); }
           st.aln = queryPair(s, pdb, ch, rows, th);
           function paint() { host.innerHTML = alignPanel(st.aln, st); alignWire(st.aln, st, paint); }
           paint(); host.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -767,11 +825,11 @@
   }
   function alignPanel(d, st) {
     var n = d.rows.length, a = d.start, b = d.start + d.seq.length - 1;
-    return '<section class="panel stack aln-panel"><h2>' + (alnPair(d) ? 'Sequence alignment' : 'Structures aligned') + '</h2><p class="small muted" style="max-width:52rem">' + (alnPair(d) ? 'The two chains aligned by sequence in your browser: ' + Math.round(100 * d.same / Math.max(1, d.both)) + '% identical over ' + num(d.both) + ' aligned residues.' + (d.weak ? ' <b>These sequences share too little for the alignment to mean much</b>; the plots below compare them by position along each chain instead.' : '') + ' Residues that differ are outlined; the Match row marks identical (|) and similar (:) pairs. Each chain has its structure diagram above it.' : alnPf(d) ? 'The simulated chains of ' + num(n) + ' structures in this family, aligned on the Pfam profile (positions ' + a + '–' + b + '; residues the profile has no position for are left out, and each structure contributes its best-matching domain). Rows of the same protein sit together.' : 'The simulated chain of ' + num(n) + ' structures of ' + esc(d.title || d.acc) + ', aligned on its UniProt sequence (residues ' + a + '–' + b + ').') + (alnPair(d) ? '' : ' Each row is one structure; the logo shows the residues at each position, stacked by how often they occur, with the height of each column the average contact across the structures (for secondary structure, how conserved the residue is).' + (alnPf(d) ? '' : ' Residues that differ from UniProt are outlined.')) + ' Hover for detail; click a row to open that chain.</p>' +
+    return '<section class="panel stack aln-panel"><h2>' + (alnPair(d) ? 'Sequence alignment' : alnQuery(d) ? 'Contacts mapped onto your sequence' : 'Structures aligned') + '</h2><p class="small muted" style="max-width:52rem">' + (alnPair(d) ? 'The two chains aligned by sequence in your browser: ' + Math.round(100 * d.same / Math.max(1, d.both)) + '% identical over ' + num(d.both) + ' aligned residues.' + (d.weak ? ' <b>These sequences share too little for the alignment to mean much</b>; the plots below compare them by position along each chain instead.' : '') + ' Residues that differ are outlined; the Match row marks identical (|) and similar (:) pairs. Each chain has its structure diagram above it.' : alnQuery(d) ? 'Your sequence with the ' + num(n - 1) + ' closest simulated chains (at least 30% identical over half your sequence) placed on it; residues they have beyond yours are left out. The top row gives each of your residues the average contact of the residues aligned to it, its structure the most common among them: a prediction of how your protein sits in a membrane, as good as the matches are close.' : alnPf(d) ? 'The simulated chains of ' + num(n) + ' structures in this family, aligned on the Pfam profile (positions ' + a + '–' + b + '; residues the profile has no position for are left out, and each structure contributes its best-matching domain). Rows of the same protein sit together.' : 'The simulated chain of ' + num(n) + ' structures of ' + esc(d.title || d.acc) + ', aligned on its UniProt sequence (residues ' + a + '–' + b + ').') + (alnPair(d) ? '' : ' Each row is one structure; the logo shows the residues at each position, stacked by how often they occur, with the height of each column the average contact across the structures (for secondary structure, how conserved the residue is).' + (alnPf(d) ? '' : (alnQuery(d) ? ' Residues that differ from yours are outlined.' : ' Residues that differ from UniProt are outlined.'))) + ' Hover for detail; click a row to open that chain.</p>' +
       '<div class="aln-tools"><div class="seg" role="group" aria-label="Colour by">' + ALN_OV.map(function (o, i) { return '<button type="button" data-aov="' + i + '" aria-pressed="' + (i === st.alnOv) + '">' + o[0] + '</button>'; }).join('') + '</div><label class="small aln-trk"><input type="checkbox" id="aln-track"' + (st.alnTrack ? ' checked' : '') + '> Structure diagrams</label><span id="aln-dl"></span></div>' +
       (st.alnOv ? '<div class="ct-key" aria-hidden="true"><span>0%</span><i class="seq-key"></i><span>100%</span></div>' : '<div class="ct-key aln-sskey" aria-hidden="true"><span><i class="h"></i>Helix</span><span><i class="e"></i>Strand</span><span><i class="c"></i>Other</span></div>') +
       '<div class="aln-scroll" id="aln-scroll"><div class="aln-head"><div class="aln-corner small muted">' + alnRefName(d) + '</div><canvas id="aln-logo"></canvas></div>' +
-      '<div class="aln-body"><div class="aln-labs">' + d.rows.map(function (r) { return r.q ? '<a style="height:' + (st.alnTrack ? 2 : 1) * ALN_RH + 'px"><b>Your sequence</b></a>' : '<a href="' + refHref('PDB', r.id) + '/chain/' + enc(r.ch) + '" style="height:' + (st.alnTrack ? 2 : 1) * ALN_RH + 'px">' + PID(r.id) + ' <span class="muted">' + esc(r.ch) + '</span></a>'; }).join('') + '</div><div id="aln-grid" class="aln-grid"></div></div></div></section>';
+      '<div class="aln-body"><div class="aln-labs">' + d.rows.map(function (r) { return r.q || r.avg ? '<a style="height:' + (st.alnTrack ? 2 : 1) * ALN_RH + 'px"><b>Your sequence</b>' + (r.avg ? ' <span class="muted">mean</span>' : '') + '</a>' : '<a href="' + refHref('PDB', r.id) + '/chain/' + enc(r.ch) + '" style="height:' + (st.alnTrack ? 2 : 1) * ALN_RH + 'px">' + PID(r.id) + ' <span class="muted">' + esc(r.ch) + '</span></a>'; }).join('') + '</div><div id="aln-grid" class="aln-grid"></div></div></div></section>';
   }
   /* after the panel is on the page: draw it, keep its scroll place, and wire its buttons; redo() repaints the page */
   function alignWire(d, st, redo) {
@@ -854,6 +912,7 @@
     grid.onmousemove = function (e) {
       var p = at(e, grid), c = p[0], r = d.rows[p[1]]; if (!r || c < 0 || c >= L || r.aa[c] === '-') { pop.hidden = true; grid.style.cursor = ''; return; }
       if (r.q) { if (p[2]) { pop.hidden = true; return; } pop.innerHTML = '<b>Your sequence \u00b7 ' + esc(r.aa[c]) + alnResNum(r, c) + '</b>'; grid.style.cursor = ''; place(e); return; }
+      if (r.avg) { if (p[2]) { pop.hidden = true; return; } var va = {}; ALN_OV.slice(1).forEach(function (o) { va[o[1]] = alnLevel(r.m[o[1]][c]); }); pop.innerHTML = '<b>Your sequence \u00b7 ' + esc(r.aa[c]) + (c + 1) + '</b> <span class="muted">mean of the ' + (r.k[c] || 0) + ' residues aligned to it</span>' + bars(va); grid.style.cursor = ''; place(e); return; }
       if (p[2]) {
         var el = (r.el || []).filter(function (x) { return c >= x[0] && c <= x[1]; })[0], k0 = c, k1 = c, s0 = r.ss[c];
         while (k0 > 0 && r.ss[k0 - 1] === s0) k0--; while (k1 < L - 1 && r.ss[k1 + 1] === s0) k1++;
@@ -868,7 +927,7 @@
       place(e);
     };
     grid.onmouseleave = function () { pop.hidden = true; };
-    grid.onclick = function (e) { var p = at(e, grid), r = d.rows[p[1]]; if (r && !r.q) location.hash = refHref('PDB', r.id).slice(1) + '/chain/' + enc(r.ch); };
+    grid.onclick = function (e) { var p = at(e, grid), r = d.rows[p[1]]; if (r && !r.q && !r.avg) location.hash = refHref('PDB', r.id).slice(1) + '/chain/' + enc(r.ch); };
     logo.onmousemove = function (e) {
       var b = logo.getBoundingClientRect(), c = Math.floor((e.clientX - b.left) / ALN_CW); if (c < 0 || c >= L) { pop.hidden = true; return; }
       var vals = {}, nr = 0, cnt = {};
@@ -1096,6 +1155,8 @@
   function alnMeta(d, key) {
     var o = ALN_OV.filter(function (x) { return x[1] === key; })[0];
     var pf = alnPf(d), end = d.start + d.seq.length - 1;
+    if (alnQuery(d)) return { title: 'Your sequence and its closest simulated chains', sub: (d.rows.length - 1) + ' chains placed on your sequence; top row: mean contact of the residues aligned to each of yours; coloured by ' + o[0].toLowerCase() + (key === 'ss' ? '' : ' contact') + '.',
+      url: 'stansfeldlab.github.io/memprotmd/#/search/sequence', file: 'memprotmd_sequence_contacts_' + slug(o[0]), key: key, keyLabel: key === 'ss' ? '' : o[0] + ' contact' };
     if (alnPair(d)) return { title: d.title, sub: 'Aligned by sequence: ' + Math.round(100 * d.same / Math.max(1, d.both)) + '% identical over ' + d.both + ' aligned residues; coloured by ' + o[0].toLowerCase() + (key === 'ss' ? '' : ' contact') + '. Outlined: the two differ.',
       url: 'stansfeldlab.github.io/memprotmd/#/compare/' + d.P[0] + '/' + d.P[1], file: 'memprotmd_' + d.P[0] + '_' + d.rows[0].ch + '_vs_' + d.P[1] + '_' + d.rows[1].ch + '_' + slug(o[0]), key: key, keyLabel: key === 'ss' ? '' : o[0] + ' contact' };
     return { title: (d.title || d.acc) + (pf ? ' (Pfam ' : ' (UniProt ') + d.acc + ')', sub: d.rows.length + (pf ? ' structures aligned on the Pfam profile, positions ' + d.start + '–' + end + ', coloured by ' + o[0].toLowerCase() + (key === 'ss' ? '' : ' contact') + '. Consensus above each block.' : ' structures aligned on the UniProt sequence, residues ' + d.start + '–' + end + ', coloured by ' + o[0].toLowerCase() + (key === 'ss' ? '' : ' contact') + '. Outlined: differs from UniProt.'),
@@ -1127,7 +1188,7 @@
           doc.setFontSize(4.6); for (var c2 = a.c0; c2 <= a.c1; c2++) doc.text(d.seq[c2], a.X0 + (c2 - a.c0 + 0.5) * a.cw, a.y + a.rh * 0.75, { align: 'center' });
           doc.setFont('Roboto', 'normal'); return;
         }
-        var r = a.r; doc.setFontSize(5); doc.setTextColor(ink[0], ink[1], ink[2]); doc.text(r.q ? 'Your sequence' : PID(r.id) + ' ' + r.ch, 12, a.y + a.rh * 0.75);
+        var r = a.r; doc.setFontSize(5); doc.setTextColor(ink[0], ink[1], ink[2]); doc.text(r.q || r.avg ? 'Your sequence' : PID(r.id) + ' ' + r.ch, 12, a.y + a.rh * 0.75);
         doc.setFontSize(4.4);
         for (var c3 = a.c0; c3 <= a.c1; c3++) {
           var aa = r.aa[c3]; if (aa === '-') continue;
@@ -1162,7 +1223,7 @@
         parts.push('<text x="12" y="' + f1(a.y + a.rh * 0.75) + '" font-size="1.75" font-weight="700" fill="' + ink + '">' + (alnRefName(d) === 'Profile' ? 'Consensus' : alnRefName(d)) + '</text><text x="' + xs.join(' ') + '" y="' + f1(a.y + a.rh * 0.75) + '" font-size="1.6" font-weight="700" text-anchor="middle" fill="' + ink + '">' + s + '</text>');
         return;
       }
-      var r = a.r, g = '<text x="12" y="' + f1(a.y + a.rh * 0.75) + '" font-size="1.75" fill="' + ink + '">' + esc(r.q ? 'Your sequence' : PID(r.id) + ' ' + r.ch) + '</text>', run = null, dk = [[], ''], lt = [[], ''], ol = '';
+      var r = a.r, g = '<text x="12" y="' + f1(a.y + a.rh * 0.75) + '" font-size="1.75" fill="' + ink + '">' + esc(r.q || r.avg ? 'Your sequence' : PID(r.id) + ' ' + r.ch) + '</text>', run = null, dk = [[], ''], lt = [[], ''], ol = '';
       function flush() { if (run) g += '<rect x="' + f1(run.x) + '" y="' + f1(a.y + 0.05) + '" width="' + f1(run.w) + '" height="' + f1(a.rh - 0.1) + '" fill="' + run.f + '"/>'; run = null; }
       for (var c3 = a.c0; c3 <= a.c1; c3++) {
         var aa = r.aa[c3], x = a.X0 + (c3 - a.c0) * a.cw;
@@ -1184,6 +1245,7 @@
   function alnFastaFile(d) {
     var out = d.rows.map(function (r) { var s = r.aa, w = []; for (var i = 0; i < s.length; i += ALN_PER) w.push(s.slice(i, i + ALN_PER)); return '>' + r.id + '_' + r.ch + ' ' + PID(r.id) + ' chain ' + r.ch + (alnPf(d) ? ', aligned on the Pfam ' + d.acc + ' profile ' : ', aligned on UniProt ' + d.acc + ' ') + d.start + '-' + (d.start + d.seq.length - 1) + '\n' + w.join('\n'); });
     var ref = []; for (var i = 0; i < d.seq.length; i += ALN_PER) ref.push(d.seq.slice(i, i + ALN_PER));
+    if (alnQuery(d)) { out = d.rows.map(function (r) { var w = []; for (var i = 0; i < r.aa.length; i += ALN_PER) w.push(r.aa.slice(i, i + ALN_PER)); return (r.avg ? '>query Your sequence' : '>' + r.id + '_' + r.ch + ' ' + PID(r.id) + ' chain ' + r.ch + ', placed on your sequence') + '\n' + w.join('\n'); }); saveBlob('memprotmd_sequence_search.fasta', new Blob([out.join('\n') + '\n'], { type: 'text/plain' })); return; }
     if (alnPair(d)) { out = d.rows.map(function (r) { var w = []; for (var i = 0; i < r.aa.length; i += ALN_PER) w.push(r.aa.slice(i, i + ALN_PER)); return r.q ? '>query Your sequence\n' + w.join('\n') : '>' + r.id + '_' + r.ch + ' ' + PID(r.id) + ' chain ' + r.ch + '\n' + w.join('\n'); }); saveBlob('memprotmd_' + d.acc + '_alignment.fasta', new Blob([out.join('\n') + '\n'], { type: 'text/plain' })); return; }
     saveBlob('memprotmd_' + d.acc + '_alignment.fasta', new Blob(['>' + d.acc + (alnPf(d) ? ' Pfam profile consensus ' : ' UniProt ') + d.start + '-' + (d.start + d.seq.length - 1) + '\n' + ref.join('\n') + '\n' + out.join('\n') + '\n'], { type: 'text/plain' }));
   }
