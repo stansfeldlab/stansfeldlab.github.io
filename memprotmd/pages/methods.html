@@ -1,0 +1,50 @@
+<article class="prose"><h1>Methods</h1>
+<p>How the data on this site are made, from the simulations to the plots and alignments, so that they can be checked, cited and reproduced. The site's code, and every script that builds its data, is open at <a href="https://github.com/stansfeldlab/stansfeldlab.github.io" target="_blank" rel="noopener">github.com/stansfeldlab/stansfeldlab.github.io</a>. To learn to use the site, try the <a href="#/learn">exercises</a>.</p>
+
+<h2 id="simulations">Simulations</h2>
+<p>Membrane protein structures are identified in the Protein Data Bank, converted to a coarse-grained (MARTINI) representation and surrounded by DPPC lipids, water and ions. A 1000 ns coarse-grained simulation lets a bilayer self-assemble around each protein, and the final 800 ns are analysed. The final frame is converted to atomistic resolution with CG2AT. The method is described in Stansfeld <i>et al.</i> (2015) <i>Structure</i> and Newport <i>et al.</i> (2019) <i>Nucleic Acids Research</i>; see <a href="#/about">About</a>.</p>
+
+<h2 id="contacts">Contacts and depth</h2>
+<p>Each residue's contact with a group is the share of frames, over the final 800 ns, in which any particle of that group is within 6 Å of the residue: 0 if never, 1 (100%) if always. The groups are:</p>
+<ul>
+<li><b>Heads</b>: lipid head groups (choline, phosphate and glycerol particles).</li>
+<li><b>Tails</b>: lipid acyl tails.</li>
+<li><b>Solvent</b>: water and ions.</li>
+<li><b>Upper leaflet</b> and <b>Lower leaflet</b>: any particle of a lipid in that leaflet.</li>
+<li><b>Lipids</b>: contact with any lipid, taken as the largest of the per-lipid contact values.</li>
+</ul>
+<p><b>Depth</b> is each residue's position along the bilayer normal, in ångströms from the centre of the bulk bilayer (positive towards the upper leaflet). Where an entry has been turned over with <b>Flip</b>, depths change sign and the two leaflets swap, everywhere on the site.</p>
+
+<h2 id="thinning">Bilayer thickness and thinning</h2>
+<p>From the average positions of the lipid phosphates over the analysed part of the simulation, the bilayer's thickness is measured in the bulk, away from the protein, and in the annulus next to it, together with the centre of each. <b>Thinning</b> is the thickness next to the protein minus the bulk thickness (negative when the bilayer thins). The topology and snake plots draw the membrane at these thicknesses, and the membrane elements below are judged against the local bilayer: its centre and half-thickness next to the protein.</p>
+
+<h2 id="elements">Transmembrane helices, half helices and strands</h2>
+<p>Secondary structure is assigned by DSSP. Runs of helix (H, G, I) and of strand (E, B) are taken in sequence order. Two runs of the same kind are joined when they run the same way across the bilayer and are separated by a kink of up to three residues, or by an unwound stretch of up to five residues within 12 Å of the centre. Each run is trimmed to the membrane and its head groups (up to 8 Å beyond the local half-thickness), and then, with depths measured from the local centre:</p>
+<ul>
+<li>a <b>transmembrane helix</b> (TM) has at least 7 residues and either reaches at least 6 Å either side of the centre and spans 18 Å or more, or, if short, reaches within 6 Å of the centre from one side and spans 15 Å or more;</li>
+<li>a <b>half helix</b> (HH), such as a pore or re-entrant helix, has at least 7 residues, reaches within 6 Å of the centre, spans 8 to 15 Å, and stays within the membrane and head groups; half helices are kept only in proteins that also have TM helices, so a helix in the plug of a β-barrel is not counted;</li>
+<li>a <b>transmembrane strand</b> (β) has at least 5 residues, crosses within 4 Å of the centre and spans 12 Å or more.</li>
+</ul>
+<p>Elements are numbered in sequence order within each kind (TM1, TM2…, HH1…, β1…). The same rules are used in the snake plot, the top view, the alignments and the comparison page.</p>
+
+<h2 id="plots">Topology, snake plot and top view</h2>
+<p><b>Topology</b> draws each helix and strand of at least five residues along its path relative to the bilayer, worked out from the per-residue depths. <b>Snake plot</b>: transmembrane helices are unrolled as helical nets (100° per residue), strands as zig-zags with residues facing the lipids on one side, each at its fitted depth; loops are drawn as arcs on the side of the membrane they leave from (the opposite side for a TM element, the same side for a half helix), and long loops and termini are shortened. <b>Top view</b>: looking down from the upper leaflet, each transmembrane helix is a helical wheel placed at the helix's position in the simulation and turned to the way its residues face; wheels are nudged apart where helices sit too close to draw without overlap. β-barrels are shown as a slice through the middle of the membrane. Residues are coloured by any of the contact measures, or by secondary structure.</p>
+
+<h2 id="alignments">Alignments</h2>
+<p><b>Protein (UniProt) alignments.</b> For each UniProt accession with two or more entries, each entry's simulated chain that best matches the UniProt sequence is aligned to it by local alignment (Biopython; BLOSUM62; gap opening −10, extension −0.5), accepted when at least 20 residues, and at least half of the aligned residues, are identical. Residues are then shown in UniProt numbering; those that differ from UniProt are outlined.</p>
+<p><b>Pfam family alignments.</b> For each Pfam family with two or more entries, every simulated chain of each entry is searched with the family's profile hidden Markov model from InterPro (HMMER, via pyhmmer), using the family's gathering threshold. Each entry contributes its best-scoring domain, placed on the profile's match states; residues the profile has no position for (insertions) are left out. The reference row is the profile's consensus.</p>
+<p><b>Pairwise alignments</b>, on the comparison page and in sequence search, are made in your browser: global alignment with free gaps at the ends, BLOSUM62, gap opening −10 and extension −1. On the comparison page, when fewer than half of the shorter chain's residues align, or fewer than 20% of those are identical, the sequences are treated as too different to align and the chains are compared by position along each chain.</p>
+<p>Above each sequence, a one-line diagram shows its helices, strands and loops, with its TM helices, half helices and TM strands (as defined above) labelled. In the logo, letters at each position are stacked by how often they occur; the column height is the average contact across the structures, or, for secondary structure, the share of the most common residue.</p>
+
+<h2 id="search">Search by sequence</h2>
+<p>Every distinct sequence of a simulated chain is searched in your browser. Chains sharing at least four three-residue words with the query are ranked by the number shared; the top 80 are aligned to the query in full as above and ranked by BLOSUM62 score. Identity is the share of aligned residues that are identical; coverage is the stretch of the query the alignment spans.</p>
+
+<h2 id="summaries">Amino acid summaries</h2>
+<p>For the whole database, and for each group of at least five entries, residues are pooled by amino acid type: how often each type is found in 4 Å slices along the bilayer normal, and its mean contact with solvent, head groups, tails and each kind of lipid and solvent particle.</p>
+
+<h2 id="updates">Updates</h2>
+<p>New structures are found and simulated by the MemProtMD pipeline, and the site's index is rebuilt from them. The residue summaries, alignments and sequence file are rebuilt each week when simulations have changed. Each data file's format is given on the <a href="#/data">Data files</a> page.</p>
+
+<h2 id="cite">Citing</h2>
+<p>Newport TD, Sansom MSP, Stansfeld PJ. The MemProtMD database: a resource for membrane-embedded protein structures and their lipid interactions. <i>Nucleic Acids Research</i> (2019) 47:D390–D397. <a href="https://doi.org/10.1093/nar/gky1047" target="_blank" rel="noopener">doi:10.1093/nar/gky1047</a></p>
+</article>

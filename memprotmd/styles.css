@@ -623,3 +623,13 @@ details.dl[open] > summary { border-color: var(--muted); }
 .aln-labs a { display: flex; align-items: flex-end; gap: 0.3em; }
 .aln-grid { flex: none; }
 .aln-grid canvas { display: block; }
+.learn .learn-toc ol { columns: 2; column-gap: 2rem; padding-left: 1.2rem; }
+@media (max-width: 640px) { .learn .learn-toc ol { columns: 1; } }
+.learn .ex { margin-top: 2.2rem; padding-top: 1.4rem; border-top: 1px solid var(--line); scroll-margin-top: 5rem; }
+.learn figure { margin: 1rem 0; }
+.learn figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; }
+.learn figure.small-fig img { max-width: 34rem; }
+.learn figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.35rem; }
+.learn .q { background: var(--tint); border-radius: 8px; padding: 0.6rem 0.8rem; }
+.learn details { margin: 0.5rem 0 0; }
+.learn details > summary { cursor: pointer; color: var(--muted); font-weight: 600; }

@@ -1,0 +1,27 @@
+# Opens the main MemProtMD pages in a headless browser after every change to the site, and fails on script errors
+# or pages that do not show what they should (.github/memprotmd/smoke.py).
+name: MemProtMD smoke test
+on:
+  pull_request:
+    paths: ['memprotmd/**', '.github/memprotmd/smoke.py', '.github/workflows/memprotmd-smoke.yml']
+  push:
+    branches: [main]
+    paths: ['memprotmd/*.js', 'memprotmd/*.css', 'memprotmd/*.html', 'memprotmd/pages/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with: { fetch-depth: 1 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install playwright==1.49.1 && python -m playwright install --with-deps chromium
+      - name: Serve the site and open its pages
+        run: |
+          python -m http.server 8000 >/dev/null 2>&1 &
+          sleep 2
+          python .github/memprotmd/smoke.py http://localhost:8000/memprotmd/

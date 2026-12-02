@@ -63,7 +63,7 @@ jobs:
           # set for the rebase as well as the commit: the rebase rewrites the commit when main has moved on during the run
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A memprotmd/data/residues memprotmd/data/align memprotmd/data/pfam .github/memprotmd/residues_state.json
+          git add -A memprotmd/data/residues memprotmd/data/align memprotmd/data/pfam memprotmd/data/seqs.json .github/memprotmd/residues_state.json
           git commit -q -m "MemProtMD residue summaries" || exit 0
           for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 10; done
           # pushes made with the workflow token do not always start a Pages build, so ask for one

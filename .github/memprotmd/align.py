@@ -31,7 +31,7 @@ AA1 = {'ALA': 'A', 'ARG': 'R', 'ASN': 'N', 'ASP': 'D', 'CYS': 'C', 'GLN': 'Q', '
        'HSD': 'H', 'HSE': 'H', 'HSP': 'H', 'HID': 'H', 'HIE': 'H', 'HIP': 'H', 'CYX': 'C', 'MSE': 'M'}
 MEAS = ['lipids', 'tail', 'head', 'solvent', 'upper', 'lower']
 UNIPROT = 'https://rest.uniprot.org/uniprotkb/accessions?accessions=%s&format=fasta'
-VERSION = 3
+VERSION = 4
 PFAM_HMM = 'https://www.ebi.ac.uk/interpro/api/entry/pfam/%s?annotation=hmm'
 
 
@@ -210,6 +210,8 @@ def hmm_files(accs, folder, ua):
         path = os.path.join(folder, a + '.hmm')
         if os.path.exists(path):
             return a, path
+        if os.path.exists(path + '.gone'):
+            return a, None
         for t in range(3):
             try:
                 with urllib.request.urlopen(urllib.request.Request(PFAM_HMM % a, headers=ua), timeout=60) as r:
@@ -222,6 +224,9 @@ def hmm_files(accs, folder, ua):
                     fh.write(data)
                 return a, path
             except Exception as e:   # noqa: BLE001
+                if getattr(e, 'code', None) in (404, 410):    # retired from Pfam: remember, so it is not asked for again
+                    open(path + '.gone', 'w').close()
+                    return a, None
                 print('Pfam HMM %s: %s' % (a, e))
                 time.sleep(3 * (t + 1))
         return a, None
@@ -378,3 +383,21 @@ def tm_spans(rows, th):
             nt += 1
             res.append((a, b, ('TM%d' if k == 'H' else '\u03b2%d') % nt, 'T' if k == 'H' else 'B'))
     return res
+
+
+def write_seqs(site, pids, residues_of):
+    """data/seqs.json, for searching by sequence on the site: every distinct sequence of a simulated chain, and where
+    it occurs. {"s": [sequence, ...], "w": ["pdb_00001k4c A,B,C,D;pdb_00001bl8 A,B,C,D", ...] (one string per sequence)}"""
+    where = {}
+    for p in pids:
+        chains = chains_of(residues_of(p) or [])
+        for ch in sorted(chains):
+            q = ''.join(AA1.get(r['resName'], 'X') for r in chains[ch])
+            if len(q) >= 10:
+                where.setdefault(q, {}).setdefault(p, []).append(ch)
+    seqs = sorted(where, key=lambda q: -len(where[q]))
+    out = {'s': seqs, 'w': [';'.join('%s %s' % (p, ','.join(chs)) for p, chs in sorted(where[q].items())) for q in seqs]}
+    with open(os.path.join(site, 'data', 'seqs.json'), 'w') as fh:
+        json.dump(out, fh, separators=(',', ':'))
+    print('Sequences: %d distinct, from %d entries' % (len(seqs), len(pids)), flush=True)
+    return len(seqs)

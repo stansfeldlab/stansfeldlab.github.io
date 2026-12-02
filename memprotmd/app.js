@@ -165,7 +165,7 @@
   }
 
   /* ---------- chrome ---------- */
-  var NAV = [['search/text', 'Search'], ['about', 'About'], ['stats', 'Statistics'], ['status', 'Status'], ['data', 'Data'], ['api', 'API']];
+  var NAV = [['search/text', 'Search'], ['about', 'About'], ['learn', 'Learn'], ['stats', 'Statistics'], ['status', 'Status'], ['data', 'Data'], ['api', 'API']];
   function chrome(active, main) {
     return '<header class="bar"><div class="wrap"><a class="logo" href="' + href('home') + '" aria-label="MemProtMD home"><img src="logo.svg" alt="MemProtMD"></a>' +
       '<nav class="nav" aria-label="Main">' + NAV.map(function (n) { return '<a href="' + href(n[0]) + '"' + (active === n[0] ? ' aria-current="page"' : '') + '>' + n[1] + '</a>'; }).join('') + '</nav>' +
@@ -173,7 +173,7 @@
       '</div></header>' + (CFG.banner ? '<div class="draft"><div class="wrap">' + CFG.banner + '</div></div>' : '') +
       '<main class="wrap">' + main + '</main>' +
       '<footer class="foot"><div class="wrap"><div><h3>Reuse this work</h3><p>Except where indicated otherwise, data on this site is part of the MemProtMD database, by Thomas D. Newport, Mark S.P. Sansom and Phillip J. Stansfeld, licensed under ' + extA('https://creativecommons.org/licenses/by/4.0/', 'Creative Commons Attribution 4.0') + '.</p>' +
-        '<p style="margin-top:.5rem">Data release <span class="mono">' + esc(String(DB.built || '').slice(0, 10)) + '</span>' + (DB.updated && DB.updated > DB.built ? ', updated <span class="mono">' + esc(String(DB.updated).slice(0, 10)) + '</span>' : '') + ' · ' + num(DB.pdb.length) + ' entries · <a href="' + href('api') + '">API</a> · <a href="' + href('data') + '">Data files</a></p></div>' +
+        '<p style="margin-top:.5rem">Data release <span class="mono">' + esc(String(DB.built || '').slice(0, 10)) + '</span>' + (DB.updated && DB.updated > DB.built ? ', updated <span class="mono">' + esc(String(DB.updated).slice(0, 10)) + '</span>' : '') + ' · ' + num(DB.pdb.length) + ' entries · <a href="' + href('methods') + '">Methods</a> · <a href="' + href('api') + '">API</a> · <a href="' + href('data') + '">Data files</a></p></div>' +
       '<div><h3>Cite</h3><p>Newport TD, Sansom MSP, Stansfeld PJ. The MemProtMD database. <i>Nucleic Acids Research</i> (2019). ' + extA('https://doi.org/10.1093/nar/gky1047', 'doi:10.1093/nar/gky1047') + '</p></div>' +
       '<div><h3>Get in touch</h3><p>' + extA('https://stansfeldlab.github.io/', 'Stansfeld Research Group') + '<br>' + extA('https://bsky.app/profile/pstansfeld.bsky.social', 'Bluesky: @pstansfeld.bsky.social') + '</p><p style="margin-top:.5rem">Supported by BBSRC, Wellcome and EPSRC.</p></div>' +
       '<div class="unis"><h3>Universities</h3><p>MemProtMD was developed at the University of Oxford and continues both there and at the University of Warwick.</p><div class="unilogos">' +
@@ -348,7 +348,7 @@
     if (pending) { Q.q = pending; pending = ''; }
     function yopts(sel, blank) { return '<option value="">' + blank + '</option>' + years.map(function (y) { return '<option' + (y === sel ? ' selected' : '') + '>' + y + '</option>'; }).join(''); }
     var active = F.m.length || F.r || F.y0 || F.y1 || F.f || F.o || F.d.length || F.x || F.a;
-    show('search/text', '<div class="stack"><div class="pagehead"><h1>Search</h1><p class="muted" style="max-width:44rem">Search works on whole words. Put a phrase <code>"in quotes"</code> to match it exactly, or add a minus sign to leave words out, for example <code>lipoprotein -mlaa</code>.</p></div>' +
+    show('search/text', '<div class="stack"><div class="pagehead"><h1>Search</h1><p class="muted" style="max-width:44rem"><a href="' + href('search/sequence') + '">Search by sequence instead.</a> Search works on whole words. Put a phrase <code>"in quotes"</code> to match it exactly, or add a minus sign to leave words out, for example <code>lipoprotein -mlaa</code>.</p></div>' +
       '<input class="field big" id="ts-q" type="search" placeholder="Protein, family, process or PDB code" aria-label="Search term" autocomplete="off">' +
       '<div class="chips" id="ts-src" role="group" aria-label="Sources">' + SOURCES.map(function (s) { return '<button class="chip" type="button" aria-pressed="true" data-db="' + s[0] + '">' + s[1] + '</button>'; }).join('') + '</div>' +
       '<details class="filters"' + (active ? ' open' : '') + '><summary>Filter structures <span class="muted" id="f-sum"></span></summary><div class="fbody">' +
@@ -429,6 +429,8 @@
         months.map(function (k) { var d = new Date(k + '-01T00:00:00Z'); return '<h2>' + d.toLocaleString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }) + '</h2><ul class="news">' + by[k].map(newsItem).join('') + '</ul>'; }).join('') + '</article>', 'News');
     }).catch(function () { show('news', '<p class="muted">The news could not be loaded.</p>', 'News'); });
   }
+  /* in-page contents links on static pages (the hash is the route, so they scroll instead) */
+  document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('[data-jump]'); if (!a) return; var t = document.getElementById(a.getAttribute('data-jump')); if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
   function pageStatic(name, active, title) {
     show(active, '<p class="muted">Loading…</p>', title);
     getText('pages/' + name + '.html').then(function (t) { if (route.current === active) show(active, t, title); });
@@ -538,6 +540,7 @@
         (mem.length ? '<section class="panel"><h2>Structures in this group</h2><div class="scroll"><table class="tbl"><thead><tr>' + th('id', 'PDB') + '<th>Title</th>' + th('date', 'Released', 'opt') + '<th class="opt">Method</th>' + th('res', 'Å', 'num') + '</tr></thead><tbody>' +
           list.slice(0, st.n).map(function (m) { var e = byId[m]; return '<tr><td class="id"><a href="' + refHref('PDB', m) + '">' + m + '</a></td><td>' + ttl(pdbTitle(e[1], m)) + '</td><td class="nw opt">' + esc(e[5] || '') + '</td><td class="opt small muted method">' + esc(sentence(e[3] || '')) + '</td><td class="num">' + (e[4] ? Number(e[4]).toFixed(1) : '') + '</td></tr>'; }).join('') +
           '</tbody></table></div>' + (mem.length > st.n ? '<p style="margin-top:1rem"><button class="btn ghost" type="button" data-act="more">Show 25 more of ' + num(mem.length) + '</button></p>' : '') + '</section>' : '') +
+        (mem.length ? groupDlPanel(db, acc, mem) : '') +
         '</div><aside class="stack">' + (hero ? '<div class="well"><img class="heroimg" src="' + hero + '" data-fb="hide" alt="Example structures from this group in their bilayers" onerror="mpmFb(this)"></div>' : '') +
         '<section class="panel stack"><h2>How this group compares</h2><div class="legend"><span><i class="s"></i>This group</span><span><i></i>All entries</span></div><div class="hists">' +
         (mine.median != null && ALL.median != null ? '<p class="small">Median bilayer thickness next to the protein: <b>' + mine.median.toFixed(1) + ' Å</b> <span class="muted">(all entries ' + ALL.median.toFixed(1) + ' Å)</span></p>' : '') +
@@ -547,6 +550,7 @@
       show(null, h, plain(c.title));
       if (st.aa) aaWire(st.aa, 'grp', st.aaAll);
       if (st.aln) alignWire(st.aln, st, keep);
+      groupDlWire(db, acc, mem);
       each('[data-act]', function (b) { b.addEventListener('click', function () { var a = b.getAttribute('data-act'); if (a === 'more') st.n += 25; else st.kidsAll = !st.kidsAll; keep(); }); });
       each('[data-sort]', function (b) { b.addEventListener('click', function () { var k = b.getAttribute('data-sort'); if (st.sort === k) st.dir = -st.dir; else { st.sort = k; st.dir = k === 'date' ? -1 : 1; } keep(); }); });
     }
@@ -641,6 +645,98 @@
     return { weak: weak, acc: P[0] + '_' + P[1], title: PID(P[0]) + ' chain ' + ch[0] + ' and ' + PID(P[1]) + ' chain ' + ch[1], kind: 'pair', start: 1, seq: match, rows: rows, same: same, both: both, al: al, P: P };
   }
 
+  /* ---------- search by sequence: every simulated chain's sequence (data/seqs.json), a 3-mer pre-filter, then alignment ---------- */
+  var SEQS = null;
+  function seqData() { if (!SEQS) SEQS = getJSON('data/seqs.json').catch(function (e) { SEQS = null; throw e; }); return SEQS; }
+  function cleanSeq(t) {
+    t = String(t || '').split(/\r?\n/).filter(function (l) { return l.charAt(0) !== '>'; }).join('');
+    return t.toUpperCase().replace(/[^A-Z]/g, '');
+  }
+  function seqSearch(q, data, max) {
+    var K = 3, set = {}, n = 0, i;
+    for (i = 0; i + K <= q.length; i++) { var k = q.substr(i, K); if (!set[k]) { set[k] = 1; n++; } }
+    var cand = [];
+    data.s.forEach(function (s, j) {
+      var hit = 0, seen = {};
+      for (var p = 0; p + K <= s.length; p++) { var k2 = s.substr(p, K); if (set[k2] && !seen[k2]) { seen[k2] = 1; hit++; } }
+      if (hit >= Math.min(4, n)) cand.push([hit / Math.sqrt(Math.max(1, Math.min(n, s.length))), j]);
+    });
+    cand.sort(function (a, b) { return b[0] - a[0]; });
+    return cand.slice(0, 80).map(function (c) {
+      var s = data.s[c[1]], al = pairAlign(q, s), same = 0, both = 0, sc = 0, qa = 1e9, qb = -1;
+      al.forEach(function (p) { if (p[0] >= 0 && p[1] >= 0) { both++; sc += B62(q[p[0]], s[p[1]]); if (q[p[0]] === s[p[1]]) same++; qa = Math.min(qa, p[0]); qb = Math.max(qb, p[0]); } });
+      return { j: c[1], seq: s, al: al, same: same, both: both, score: sc, id: both ? same / both : 0, cov: both ? (qb - qa + 1) / q.length : 0, where: data.w[c[1]].split(';').map(function (x) { var y = x.split(' '); return [y[0], y[1].split(',')]; }) };
+    }).filter(function (h) { return h.score > 20 && h.both >= 10; }).sort(function (a, b) { return b.score - a.score; }).slice(0, max || 30);
+  }
+  /* your sequence and one chain, in the alignment panel; your sequence has no contacts, so it is drawn plain */
+  function queryPair(q, pdb, ch, rows, th) {
+    var s = rows.map(function (r) { return AA1[r.resName] || 'X'; }).join(''), al = pairAlign(q, s), same = 0, both = 0;
+    al.forEach(function (p) { if (p[0] >= 0 && p[1] >= 0) { both++; if (q[p[0]] === s[p[1]]) same++; } });
+    var none = {}; Object.keys(PAIR_KEYS).forEach(function (k) { none[k] = ''; });
+    var qa = '', qn = [], prev = null;
+    al.forEach(function (p, c) { if (p[0] < 0) { qa += '-'; prev = null; return; } qa += q[p[0]]; if (prev == null || p[0] !== prev + 1) qn.push([c, p[0] + 1]); prev = p[0]; });
+    Object.keys(none).forEach(function (k) { none[k] = qa.replace(/[^-]/g, 'A'); });
+    var hit, idx = {}, aa = '', ss = '', m = {}, num = [], pv = null;
+    Object.keys(PAIR_KEYS).forEach(function (k) { m[k] = ''; });
+    al.forEach(function (p, c) {
+      var i = p[1];
+      if (i < 0) { aa += '-'; ss += '-'; Object.keys(PAIR_KEYS).forEach(function (k) { m[k] += '-'; }); pv = null; return; }
+      var r = rows[i]; idx[i] = c; aa += AA1[r.resName] || 'X'; ss += isHelix(r.DSSP) ? 'H' : isStrand(r.DSSP) ? 'E' : 'C';
+      Object.keys(PAIR_KEYS).forEach(function (k) { var v = parseFloat(r[PAIR_KEYS[k]]); v = isFinite(v) ? Math.max(0, Math.min(1, v)) : 0; m[k] += String.fromCharCode(65 + Math.round(v * 20)); });
+      var nn = parseInt(r.resSeq, 10); if (pv == null || nn !== pv + 1) num.push([c, nn]); pv = nn;
+    });
+    var el = tmSpans(rows, th).map(function (t) { var cs = []; for (var k = t.a; k <= t.b; k++) if (idx[k] != null) cs.push(idx[k]); return cs.length ? [Math.min.apply(null, cs), Math.max.apply(null, cs), t.lbl, t.half ? 'h' : t.k === 'H' ? 'T' : 'B'] : null; }).filter(Boolean);
+    hit = { id: pdb, ch: ch, aa: aa, ss: ss, m: m, num: num, el: el };
+    var match = al.map(function (p) { if (p[0] < 0 || p[1] < 0) return ' '; var x = q[p[0]], y = s[p[1]]; return x === y ? '|' : B62(x, y) > 0 ? ':' : '·'; }).join('');
+    return { kind: 'pair', acc: 'query_' + pdb, title: 'Your sequence and ' + PID(pdb) + ' chain ' + ch, start: 1, seq: match, same: same, both: both, al: al, P: ['query', pdb], weak: false,
+      rows: [{ id: 'query', ch: '', q: true, aa: qa, ss: qa.replace(/./g, '-'), m: none, num: qn, el: [] }, hit] };
+  }
+  function pageSeqSearch() {
+    var st = { alnOv: 2, alnTrack: true }, q = sessGet('seq-q') || '';
+    show('search/text', '<div class="stack"><div class="pagehead">' + crumbs([['Home', href('home')], ['Search', href('search/text')], ['By sequence', null]]) + '<h1>Search by sequence</h1><p class="muted" style="max-width:46rem">Paste a protein sequence (plain or FASTA) to find the simulated chains most like it. Every chain in the database is searched in your browser: chains sharing short stretches with yours are aligned to it in full and ranked by alignment score. Open a match to see your sequence aligned against it, coloured by that chain\'s contacts in the simulation.</p></div>' +
+      '<section class="panel stack"><textarea class="field" id="sq" rows="6" spellcheck="false" placeholder="&gt;my protein&#10;MPPMLSGLLARLVKLLLGRHGSALHWRAAGAATVLLVIVLLAGSYLAVLAERGAPGAQLITYPRALWWSVETATTVGYGDLYPVTLWGRLVAVVVMVAGITSFGLVTAALATWFVGREQERRGHFVRHSEKAAEEAYTRTTRALHERFDRLERMLDDNRR" style="width:100%;font-family:var(--mono, monospace);font-size:.85rem"></textarea>' +
+      '<div class="btns"><button type="button" class="btn" id="sq-go">Search</button><button type="button" class="btn ghost" id="sq-ex">Try KcsA</button><span class="small muted" id="sq-msg"></span></div></section>' +
+      '<div id="sq-out"></div><div id="sq-aln"></div></div>', 'Search by sequence');
+    var ta = document.getElementById('sq'), msg = document.getElementById('sq-msg'), out = document.getElementById('sq-out');
+    ta.value = q;
+    function run() {
+      var s = cleanSeq(ta.value); sessSet('seq-q', ta.value);
+      if (s.length < 10) { msg.textContent = 'Paste a sequence of at least 10 residues.'; return; }
+      msg.textContent = 'Searching ' + (SEQS ? '' : '(loading the sequences first) ') + '…'; out.innerHTML = ''; document.getElementById('sq-aln').innerHTML = '';
+      seqData().then(function (data) {
+        setTimeout(function () {
+          var t0 = performance.now(), hits = seqSearch(s, data, 30);
+          msg.textContent = num(data.s.length) + ' distinct chain sequences searched in ' + Math.round(performance.now() - t0) + ' ms.';
+          if (!hits.length) { out.innerHTML = '<section class="panel"><p class="muted">No simulated chain is similar enough to your sequence.</p></section>'; return; }
+          out.innerHTML = '<section class="panel stack"><h2>Closest chains</h2><div class="scroll"><table class="tbl sq-tbl"><thead><tr><th>Entries</th><th>Identity</th><th>Of your sequence</th><th>Aligned</th><th>Score</th><th></th></tr></thead><tbody>' +
+            hits.map(function (h, k) {
+              var first = h.where[0], more = h.where.length - 1, t = byId[first[0]] ? pdbTitle(byId[first[0]][1], first[0]) : '';
+              return '<tr><td><a href="' + refHref('PDB', first[0]) + '/chain/' + enc(first[1][0]) + '"><b>' + PID(first[0]) + '</b> ' + esc(first[1].join(', ')) + '</a>' + (more ? ' <span class="small muted">and ' + more + ' more ' + (more === 1 ? 'entry' : 'entries') + '</span>' : '') + '<div class="small muted">' + esc(t) + '</div></td>' +
+                '<td>' + Math.round(h.id * 100) + '%</td><td>' + Math.round(h.cov * 100) + '%</td><td>' + num(h.both) + '</td><td>' + num(h.score) + '</td><td><button type="button" class="btn ghost" data-sqh="' + k + '">Align</button></td></tr>';
+            }).join('') + '</tbody></table></div><p class="small muted">Identity: identical residues as a share of the aligned residues. Of your sequence: how much of it the alignment spans. Score: BLOSUM62 total over the aligned residues. Each row is one distinct sequence; identical chains in other entries are counted under it.</p></section>';
+          each('[data-sqh]', function (b) { b.addEventListener('click', function () { openHit(hits[+b.getAttribute('data-sqh')]); }); });
+        }, 20);
+      }).catch(function () { msg.textContent = 'The sequence file could not be loaded.'; });
+      function openHit(h) {
+        var pdb = h.where[0][0], ch = h.where[0][1][0], host = document.getElementById('sq-aln');
+        host.innerHTML = '<p class="muted">Loading ' + PID(pdb) + ' chain ' + esc(ch) + '…</p>';
+        Promise.all([chainData(STORE + 'simulations/' + oxId(pdb) + '_default_dppc/'), getJSON('data/entries/' + pdb + '.json').catch(function () { return {}; })]).then(function (res) {
+          var d = res[0], rec = res[1], rows = d && d.csv ? d.csv.rows.filter(function (r) { return r.chainID === ch && (r.chainInstance === '1' || r.chainInstance === undefined); }) : [];
+          if (!rows.length) { host.innerHTML = '<p class="muted">The per-residue file for this chain could not be loaded from file storage.</p>'; return; }
+          var th = rec.sim && rec.sim.thinning; if (typeof th === 'string') { try { th = JSON.parse(th.replace(/'/g, '"')); } catch (e) { th = null; } }
+          if (isFlip(pdb)) { rows = flipRows(rows); th = flipTh(th); }
+          st.aln = queryPair(s, pdb, ch, rows, th);
+          function paint() { host.innerHTML = alignPanel(st.aln, st); alignWire(st.aln, st, paint); }
+          paint(); host.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+    }
+    document.getElementById('sq-go').addEventListener('click', run);
+    document.getElementById('sq-ex').addEventListener('click', function () { ta.value = '>KcsA (UniProt P0A334)\nMPPMLSGLLARLVKLLLGRHGSALHWRAAGAATVLLVIVLLAGSYLAVLAERGAPGAQLITYPRALWWSVETATTVGYGDLYPVTLWGRLVAVVVMVAGITSFGLVTAALATWFVGREQERRGHFVRHSEKAAEEAYTRTTRALHERFDRLERMLDDNRR'; run(); });
+    ta.addEventListener('keydown', function (e) { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) run(); });
+    if (cleanSeq(q).length >= 10) run();
+  }
+
   /* a structure's secondary structure as a one-line diagram, with its membrane elements labelled (TM1, HH1, β1):
      marks for columns c0..c1, drawn by each of the canvas, PDF and SVG */
   function alnTrack(r, c0, c1) {
@@ -675,7 +771,7 @@
       '<div class="aln-tools"><div class="seg" role="group" aria-label="Colour by">' + ALN_OV.map(function (o, i) { return '<button type="button" data-aov="' + i + '" aria-pressed="' + (i === st.alnOv) + '">' + o[0] + '</button>'; }).join('') + '</div><label class="small aln-trk"><input type="checkbox" id="aln-track"' + (st.alnTrack ? ' checked' : '') + '> Structure diagrams</label><span id="aln-dl"></span></div>' +
       (st.alnOv ? '<div class="ct-key" aria-hidden="true"><span>0%</span><i class="seq-key"></i><span>100%</span></div>' : '<div class="ct-key aln-sskey" aria-hidden="true"><span><i class="h"></i>Helix</span><span><i class="e"></i>Strand</span><span><i class="c"></i>Other</span></div>') +
       '<div class="aln-scroll" id="aln-scroll"><div class="aln-head"><div class="aln-corner small muted">' + alnRefName(d) + '</div><canvas id="aln-logo"></canvas></div>' +
-      '<div class="aln-body"><div class="aln-labs">' + d.rows.map(function (r) { return '<a href="' + refHref('PDB', r.id) + '/chain/' + enc(r.ch) + '" style="height:' + (st.alnTrack ? 2 : 1) * ALN_RH + 'px">' + PID(r.id) + ' <span class="muted">' + esc(r.ch) + '</span></a>'; }).join('') + '</div><div id="aln-grid" class="aln-grid"></div></div></div></section>';
+      '<div class="aln-body"><div class="aln-labs">' + d.rows.map(function (r) { return r.q ? '<a style="height:' + (st.alnTrack ? 2 : 1) * ALN_RH + 'px"><b>Your sequence</b></a>' : '<a href="' + refHref('PDB', r.id) + '/chain/' + enc(r.ch) + '" style="height:' + (st.alnTrack ? 2 : 1) * ALN_RH + 'px">' + PID(r.id) + ' <span class="muted">' + esc(r.ch) + '</span></a>'; }).join('') + '</div><div id="aln-grid" class="aln-grid"></div></div></div></section>';
   }
   /* after the panel is on the page: draw it, keep its scroll place, and wire its buttons; redo() repaints the page */
   function alignWire(d, st, redo) {
@@ -717,7 +813,8 @@
       for (var c = 0; c < L; c++) {
         var aa = r.aa[c]; if (aa === '-') continue;
         var x = c * ALN_CW, dark = false;
-        if (key === 'ss') { var s2 = r.ss[c]; g.fillStyle = s2 === 'H' ? C.helix : s2 === 'E' ? C.strand : C.coil; dark = s2 !== 'C'; }
+        if (r.q) { g.fillStyle = C.coil; }
+        else if (key === 'ss') { var s2 = r.ss[c]; g.fillStyle = s2 === 'H' ? C.helix : s2 === 'E' ? C.strand : C.coil; dark = s2 !== 'C'; }
         else { var lv = m.charCodeAt(c) - 65; g.fillStyle = heat[lv]; dark = lv > 9; }
         g.fillRect(x + 0.5, y + 0.5, ALN_CW - 1, ALN_RH - 1);
         if (alnDiffers(d, aa, c)) { g.strokeStyle = C.ink; g.lineWidth = 1.2; g.strokeRect(x + 1.1, y + 1.1, ALN_CW - 2.2, ALN_RH - 2.2); }
@@ -756,6 +853,7 @@
     function at(e, cv) { var b = cv.getBoundingClientRect(), yy = e.clientY - b.top; return [Math.floor((e.clientX - b.left) / ALN_CW), Math.floor(yy / RHH), TR && yy % RHH < ALN_RH]; }
     grid.onmousemove = function (e) {
       var p = at(e, grid), c = p[0], r = d.rows[p[1]]; if (!r || c < 0 || c >= L || r.aa[c] === '-') { pop.hidden = true; grid.style.cursor = ''; return; }
+      if (r.q) { if (p[2]) { pop.hidden = true; return; } pop.innerHTML = '<b>Your sequence \u00b7 ' + esc(r.aa[c]) + alnResNum(r, c) + '</b>'; grid.style.cursor = ''; place(e); return; }
       if (p[2]) {
         var el = (r.el || []).filter(function (x) { return c >= x[0] && c <= x[1]; })[0], k0 = c, k1 = c, s0 = r.ss[c];
         while (k0 > 0 && r.ss[k0 - 1] === s0) k0--; while (k1 < L - 1 && r.ss[k1 + 1] === s0) k1++;
@@ -770,7 +868,7 @@
       place(e);
     };
     grid.onmouseleave = function () { pop.hidden = true; };
-    grid.onclick = function (e) { var p = at(e, grid), r = d.rows[p[1]]; if (r) location.hash = refHref('PDB', r.id).slice(1) + '/chain/' + enc(r.ch); };
+    grid.onclick = function (e) { var p = at(e, grid), r = d.rows[p[1]]; if (r && !r.q) location.hash = refHref('PDB', r.id).slice(1) + '/chain/' + enc(r.ch); };
     logo.onmousemove = function (e) {
       var b = logo.getBoundingClientRect(), c = Math.floor((e.clientX - b.left) / ALN_CW); if (c < 0 || c >= L) { pop.hidden = true; return; }
       var vals = {}, nr = 0, cnt = {};
@@ -965,6 +1063,7 @@
   /* ---------- the alignment, 100 residues to a line: SVG (one long A4-wide sheet), PDF (A4 pages) and FASTA ---------- */
   var ALN_PER = 100;
   function alnCellCss(r, c, key) {
+    if (r.q) return ['var(--line)', false];
     if (key === 'ss') { var s = r.ss[c]; return [s === 'H' ? 'var(--ss-helix)' : s === 'E' ? 'var(--ss-strand)' : 'var(--line)', s === 'H' || s === 'E']; }
     var lv = r.m[key].charCodeAt(c) - 65; return [heatCss(lv), lv > 9];
   }
@@ -1027,7 +1126,7 @@
           doc.setFontSize(4.6); for (var c2 = a.c0; c2 <= a.c1; c2++) doc.text(d.seq[c2], a.X0 + (c2 - a.c0 + 0.5) * a.cw, a.y + a.rh * 0.75, { align: 'center' });
           doc.setFont('Roboto', 'normal'); return;
         }
-        var r = a.r; doc.setFontSize(5); doc.setTextColor(ink[0], ink[1], ink[2]); doc.text(PID(r.id) + ' ' + r.ch, 12, a.y + a.rh * 0.75);
+        var r = a.r; doc.setFontSize(5); doc.setTextColor(ink[0], ink[1], ink[2]); doc.text(r.q ? 'Your sequence' : PID(r.id) + ' ' + r.ch, 12, a.y + a.rh * 0.75);
         doc.setFontSize(4.4);
         for (var c3 = a.c0; c3 <= a.c1; c3++) {
           var aa = r.aa[c3]; if (aa === '-') continue;
@@ -1062,7 +1161,7 @@
         parts.push('<text x="12" y="' + f1(a.y + a.rh * 0.75) + '" font-size="1.75" font-weight="700" fill="' + ink + '">' + (alnRefName(d) === 'Profile' ? 'Consensus' : alnRefName(d)) + '</text><text x="' + xs.join(' ') + '" y="' + f1(a.y + a.rh * 0.75) + '" font-size="1.6" font-weight="700" text-anchor="middle" fill="' + ink + '">' + s + '</text>');
         return;
       }
-      var r = a.r, g = '<text x="12" y="' + f1(a.y + a.rh * 0.75) + '" font-size="1.75" fill="' + ink + '">' + esc(PID(r.id) + ' ' + r.ch) + '</text>', run = null, dk = [[], ''], lt = [[], ''], ol = '';
+      var r = a.r, g = '<text x="12" y="' + f1(a.y + a.rh * 0.75) + '" font-size="1.75" fill="' + ink + '">' + esc(r.q ? 'Your sequence' : PID(r.id) + ' ' + r.ch) + '</text>', run = null, dk = [[], ''], lt = [[], ''], ol = '';
       function flush() { if (run) g += '<rect x="' + f1(run.x) + '" y="' + f1(a.y + 0.05) + '" width="' + f1(run.w) + '" height="' + f1(a.rh - 0.1) + '" fill="' + run.f + '"/>'; run = null; }
       for (var c3 = a.c0; c3 <= a.c1; c3++) {
         var aa = r.aa[c3], x = a.X0 + (c3 - a.c0) * a.cw;
@@ -1084,8 +1183,60 @@
   function alnFastaFile(d) {
     var out = d.rows.map(function (r) { var s = r.aa, w = []; for (var i = 0; i < s.length; i += ALN_PER) w.push(s.slice(i, i + ALN_PER)); return '>' + r.id + '_' + r.ch + ' ' + PID(r.id) + ' chain ' + r.ch + (alnPf(d) ? ', aligned on the Pfam ' + d.acc + ' profile ' : ', aligned on UniProt ' + d.acc + ' ') + d.start + '-' + (d.start + d.seq.length - 1) + '\n' + w.join('\n'); });
     var ref = []; for (var i = 0; i < d.seq.length; i += ALN_PER) ref.push(d.seq.slice(i, i + ALN_PER));
-    if (alnPair(d)) { out = d.rows.map(function (r) { var w = []; for (var i = 0; i < r.aa.length; i += ALN_PER) w.push(r.aa.slice(i, i + ALN_PER)); return '>' + r.id + '_' + r.ch + ' ' + PID(r.id) + ' chain ' + r.ch + '\n' + w.join('\n'); }); saveBlob('memprotmd_' + d.acc + '_alignment.fasta', new Blob([out.join('\n') + '\n'], { type: 'text/plain' })); return; }
+    if (alnPair(d)) { out = d.rows.map(function (r) { var w = []; for (var i = 0; i < r.aa.length; i += ALN_PER) w.push(r.aa.slice(i, i + ALN_PER)); return r.q ? '>query Your sequence\n' + w.join('\n') : '>' + r.id + '_' + r.ch + ' ' + PID(r.id) + ' chain ' + r.ch + '\n' + w.join('\n'); }); saveBlob('memprotmd_' + d.acc + '_alignment.fasta', new Blob([out.join('\n') + '\n'], { type: 'text/plain' })); return; }
     saveBlob('memprotmd_' + d.acc + '_alignment.fasta', new Blob(['>' + d.acc + (alnPf(d) ? ' Pfam profile consensus ' : ' UniProt ') + d.start + '-' + (d.start + d.seq.length - 1) + '\n' + ref.join('\n') + '\n' + out.join('\n') + '\n'], { type: 'text/plain' }));
+  }
+
+
+  /* ---------- downloads for a whole group ---------- */
+  var PARQUET = 'https://github.com/stansfeldlab/stansfeldlab.github.io/releases/download/memprotmd-residues/memprotmd-residues.parquet', GROUP_CSV_MAX = 60;
+  function groupDlPanel(db, acc, mem) {
+    var ids = mem.map(function (m) { return "'" + m + "'"; }).join(', ');
+    return '<section class="panel stack"><h2>Download this group</h2><p class="small muted">For the ' + num(mem.length) + ' structures listed above.</p><div class="btns">' +
+      '<button type="button" class="btn ghost" data-gdl="tsv">Entry list (TSV)</button><button type="button" class="btn ghost" data-gdl="fasta">Chain sequences (FASTA)</button>' +
+      (mem.length <= GROUP_CSV_MAX ? '<button type="button" class="btn ghost" data-gdl="csv">Every residue (CSV)</button>' : '') + '</div>' +
+      '<details class="small"><summary>' + (mem.length > GROUP_CSV_MAX ? 'Every residue of all ' + num(mem.length) + ' structures, from the Parquet file' : 'The same from the Parquet file, with Python or R') + '</summary>' +
+      '<p class="muted">Every residue of every simulation is in one Parquet file (about 420 MB): <a href="' + PARQUET + '">memprotmd-residues.parquet</a>. To take this group\'s rows from it:</p>' +
+      '<pre><code>import duckdb\ndf = duckdb.sql("""\n  SELECT * FROM \'' + PARQUET + '\'\n  WHERE pdb IN (' + esc(ids) + ')\n""").df()</code></pre>' +
+      '<pre><code>library(arrow); library(dplyr)\ndf &lt;- read_parquet("memprotmd-residues.parquet") |&gt;\n  filter(pdb %in% c(' + esc(mem.map(function (m) { return '"' + m + '"'; }).join(', ')) + '))</code></pre></details>' +
+      '<p class="small muted" id="gdl-msg"></p></section>';
+  }
+  function groupDlWire(db, acc, mem) {
+    var msg = document.getElementById('gdl-msg'), name = 'memprotmd_' + slug(db) + '_' + slug(acc);
+    each('[data-gdl]', function (b) {
+      b.addEventListener('click', function () {
+        var k = b.getAttribute('data-gdl');
+        if (k === 'tsv') {
+          var lines = ['pdb\ttitle\tmethod\tresolution\treleased'].concat(mem.map(function (m) { var e = byId[m]; return [m, pdbTitle(e[1], m), e[3] || '', e[4] || '', e[5] || ''].join('\t'); }));
+          saveBlob(name + '_entries.tsv', new Blob([lines.join('\n') + '\n'], { type: 'text/tab-separated-values' })); return;
+        }
+        if (k === 'fasta') {
+          msg.textContent = 'Loading the sequences…';
+          seqData().then(function (data) {
+            var want = {}, out = []; mem.forEach(function (m) { want[m] = 1; });
+            data.w.forEach(function (w, i) { w.split(';').forEach(function (x) { var y = x.split(' '); if (want[y[0]]) y[1].split(',').forEach(function (ch) { out.push([y[0], ch, data.s[i]]); }); }); });
+            out.sort(function (a, b2) { return a[0] === b2[0] ? a[1].localeCompare(b2[1]) : a[0].localeCompare(b2[0]); });
+            saveBlob(name + '_chains.fasta', new Blob([out.map(function (o) { var w2 = []; for (var i = 0; i < o[2].length; i += 60) w2.push(o[2].slice(i, i + 60)); return '>' + o[0] + '_' + o[1] + ' ' + PID(o[0]) + ' chain ' + o[1] + ' (as simulated)\n' + w2.join('\n'); }).join('\n') + '\n'], { type: 'text/plain' }));
+            msg.textContent = out.length + ' chains.';
+          }).catch(function () { msg.textContent = 'The sequence file could not be loaded.'; });
+          return;
+        }
+        /* every residue: each entry's file from file storage, a few at a time */
+        var head = null, rows = [], done = 0, failed = 0, queue = mem.slice(); b.disabled = true;
+        function next() {
+          var p = queue.shift(); if (!p) return Promise.resolve();
+          return chainData(STORE + 'simulations/' + oxId(p) + '_default_dppc/').then(function (d) {
+            if (d && d.csv) { if (!head) head = d.csv.head.filter(function (h) { return h && h !== 'lipids'; }); d.csv.rows.forEach(function (r) { rows.push([p].concat(head.map(function (h) { return csvCell(r[h]); })).join(',')); }); } else failed++;
+          }).catch(function () { failed++; }).then(function () { done++; msg.textContent = 'Fetched ' + done + ' of ' + mem.length + ' entries…'; return next(); });
+        }
+        Promise.all([next(), next(), next(), next()]).then(function () {
+          b.disabled = false;
+          if (!head) { msg.textContent = 'The per-residue files could not be loaded from file storage.'; return; }
+          saveBlob(name + '_residues.csv', new Blob([['pdb'].concat(head).join(',') + '\n' + rows.join('\n') + '\n'], { type: 'text/csv' }));
+          msg.textContent = num(rows.length) + ' residues from ' + (mem.length - failed) + ' entries' + (failed ? '; ' + failed + ' could not be loaded' : '') + '.';
+        });
+      });
+    });
   }
 
   /* ---------- entry ---------- */
@@ -1222,10 +1373,10 @@
   /* ---------- 3D viewer (Mol*, loaded on demand) ---------- */
   var MOLSTAR = CFG.molstar || 'https://cdn.jsdelivr.net/npm/molstar@5.13.1/build/viewer/';
   var CHAIN_COLS = ['#1f499e', '#c8003f', '#0f8b7a', '#d48a00', '#6b4fbb', '#2f86c9', '#b5476b', '#5a7d1a'];
-  var MOL_COLOR = [['Structure', null], ['Head groups', 'head'], ['Tails', 'tail'], ['Solvent', 'solvent']];
+  var MOL_COLOR = [['Structure', null], ['Lipids', 'lipids'], ['Head groups', 'head'], ['Tails', 'tail'], ['Solvent', 'solvent'], ['Upper leaflet', 'upper'], ['Lower leaflet', 'lower']];
   var MOL_STYLE = ['Cartoon', 'Surface'];
   var MOL_MEM = ['Phosphates', 'Lipids', 'Hidden'];
-  var CON_PAL = { head: ['#eef1f6', '#f2b552', '#c8003f'], tail: ['#eef1f6', '#7fcfc0', '#0b6e60'], solvent: ['#eef1f6', '#8fb0f2', '#17397b'] };
+  var CON_PAL = { head: ['#eef1f6', '#f2b552', '#c8003f'], tail: ['#eef1f6', '#7fcfc0', '#0b6e60'], solvent: ['#eef1f6', '#8fb0f2', '#17397b'], lipids: ['#eef1f6', '#e58a8f', '#b2182b'], upper: ['#eef1f6', '#e0a3d8', '#7b2a8c'], lower: ['#eef1f6', '#a3c9e0', '#1c5a7d'] };
   var AA = ' ALA ARG ASN ASP CYS GLN GLU GLY HIS HSD HSE HSP ILE LEU LYS MET PHE PRO SER THR TRP TYR VAL ';
   function molFresh() { return { pdb: null, open: false, viewer: null, el: null, src: null, con: {}, color: 0, style: 0, mem: 0, cam: +(sessGet('mol-cam') || 0), busy: false, again: false, first: true, note: '', sel: null }; }
   /* orthographic by default, as molecular graphics usually are; perspective on request */
@@ -1277,9 +1428,22 @@
       return { url: URL.createObjectURL(new Blob([t], { type: 'text/plain' })), format: 'pdb', blob: true, ss: ss };
     }).catch(function () { return { url: 'https://models.rcsb.org/' + pdbCode(pdb) + '.bcif', format: 'bcif', rcsb: true, chains: null }; });
   }
+  /* lipids and the two leaflets come from the per-residue file (by chain and residue); heads, tails and solvent from the contact PDB files */
+  var MOL_CSV = { lipids: 'lipids', upper: 'leaflet=a', lower: 'leaflet=b' };
   function molContacts(base, g) {
     if (g in MOL.con) return Promise.resolve(MOL.con[g]);
     var m = MOL;
+    if (MOL_CSV[g]) {
+      var col = MOL_CSV[g];
+      if (m.pdb && isFlip(m.pdb) && g !== 'lipids') col = g === 'upper' ? 'leaflet=b' : 'leaflet=a';   /* the entry is shown turned over */
+      return chainData(base).then(function (d) {
+        if (!d || !d.csv) throw new Error('none');
+        var rows = d.csv.rows.filter(function (r) { return r.chainInstance === '1' || r.chainInstance === undefined; }).map(function (r) { return { auth_asym_id: r.chainID, auth_seq_id: parseInt(r.resSeq, 10), value: Math.max(0, Math.min(1, parseFloat(r[col]) || 0)) }; })
+          .filter(function (x) { return isFinite(x.auth_seq_id); });
+        if (!rows.length) throw new Error('empty');
+        return URL.createObjectURL(new Blob([JSON.stringify(rows)], { type: 'application/json' }));
+      }).catch(function () { return null; }).then(function (u) { if (m === MOL) m.con[g] = u; else if (u) URL.revokeObjectURL(u); return u; });
+    }
     return fetchText(base + 'files/structures/group_' + g + '.contacts.pdb').then(function (t) {
       var rows = [], at = {};
       pdbLines(t, function (l) {
@@ -2967,10 +3131,11 @@
     if (DYN && (!mp || mp[1].toLowerCase() !== DYN.pdb)) dynDispose();
     if (p === 'home') pageHome();
     else if (p === 'search/text') pageSearch();
+    else if (p === 'search/sequence') pageSeqSearch();
     else if (p === 'stats') pageStats();
     else if ((m = p.match(/^compare\/((?:pdb_[0-9a-z]{8}|[0-9a-z]{4,7}))(?:\/((?:pdb_[0-9a-z]{8}|[0-9a-z]{4,7})))?$/i))) pageCompare(m[1], m[2]);
     else if ((m = p.match(/^authors(?:\/(.+))?$/))) pageAuthors(m[1] ? (function (x) { try { return decodeURIComponent(x); } catch (e) { return x; } })(m[1]) : null);
-    else if (p === 'about' || p === 'api' || p === 'data') pageStatic(p, p, { about: 'About', api: 'API', data: 'Data files' }[p]);
+    else if (p === 'about' || p === 'api' || p === 'data' || p === 'methods' || p === 'learn') pageStatic(p, p, { about: 'About', api: 'API', data: 'Data files', methods: 'Methods', learn: 'Learn to use MemProtMD' }[p]);
     else if (p === 'status') pageStatus();
     else if (p === 'news') pageNews();
     else if ((m = p.match(/^ref\/PDB\/((?:pdb_[0-9a-z]{8}|[0-9a-z]{4,7}))(?:\/chain\/(\w+))?$/i))) pageEntry(m[1].toLowerCase(), m[2] || null);
