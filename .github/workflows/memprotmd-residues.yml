@@ -1,6 +1,7 @@
 # MemProtMD residues: every Monday (and when run by hand) gathers the per-residue contacts file of every
 # simulation, rebuilds the per-group amino acid summaries the site shows (memprotmd/data/residues/), aligns
-# the structures of each protein on its UniProt sequence (memprotmd/data/align/) and
+# the structures of each protein on its UniProt sequence (memprotmd/data/align/) and of each Pfam family on
+# its profile (memprotmd/data/pfam/), and
 # publishes one parquet file of every residue as the GitHub release "memprotmd-residues". It only does the
 # work when a simulation has changed since the last build; "force" rebuilds anyway.
 # Files already read are cached between runs; a run that reaches its time limit starts the next one, which
@@ -35,7 +36,7 @@ jobs:
         with: { fetch-depth: 1 }
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
-      - run: pip install pyyaml==6.0.2 pyarrow==18.1.0 biopython==1.84
+      - run: pip install pyyaml==6.0.2 pyarrow==18.1.0 biopython==1.84 pyhmmer==0.12.3
       - name: Restore the files already read
         uses: actions/cache/restore@v4
         with: { path: build/cache, key: 'residues-${{ github.run_id }}', restore-keys: 'residues-' }
@@ -62,7 +63,7 @@ jobs:
           # set for the rebase as well as the commit: the rebase rewrites the commit when main has moved on during the run
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A memprotmd/data/residues memprotmd/data/align .github/memprotmd/residues_state.json
+          git add -A memprotmd/data/residues memprotmd/data/align memprotmd/data/pfam .github/memprotmd/residues_state.json
           git commit -q -m "MemProtMD residue summaries" || exit 0
           for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 10; done
           # pushes made with the workflow token do not always start a Pages build, so ask for one

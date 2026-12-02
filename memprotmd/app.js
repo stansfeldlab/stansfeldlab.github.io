@@ -560,7 +560,7 @@
     function keep() { var y = window.scrollY; render(); window.scrollTo(0, y); }
     render();
     groupInfo(db).then(function (g) { if (g[id]) { st.full = g[id]; if (route.current === 'ref/' + db + '/' + acc) keep(); } });
-    if (db === 'UniProt' && acc !== 'UniProt') getJSON('data/align/' + enc(acc) + '.json').then(function (d) { if (d && d.rows && d.rows.length && route.current === 'ref/' + db + '/' + acc) { st.aln = d; if (st.alnOv == null) st.alnOv = 1; keep(); } }).catch(function () {});
+    if ((db === 'UniProt' || db === 'Pfam') && acc !== db) getJSON('data/' + (db === 'Pfam' ? 'pfam/' : 'align/') + enc(acc) + '.json').then(function (d) { if (d && d.rows && d.rows.length && route.current === 'ref/' + db + '/' + acc) { st.aln = d; if (st.alnOv == null) st.alnOv = 1; keep(); } }).catch(function () {});
     if (mem.length >= 5) Promise.all([aaData(db, acc), aaData(null)]).then(function (r) { if (r[0] && route.current === 'ref/' + db + '/' + acc) { st.aa = r[0]; st.aaAll = r[1]; keep(); } });
   }
 
@@ -568,14 +568,18 @@
   /* ---------- one protein's structures aligned on its UniProt sequence (data/align/<accession>.json, from residues.py) ---------- */
   var ALN_OV = [['Secondary structure', 'ss'], ['Lipids', 'lipids'], ['Tails', 'tail'], ['Heads', 'head'], ['Solvent', 'solvent'], ['Upper leaflet', 'upper'], ['Lower leaflet', 'lower']];
   var ALN_CW = 11, ALN_RH = 14, ALN_LH = 64;
+  /* a Pfam family's alignment is on the family's profile (consensus), a protein's on its UniProt sequence */
+  function alnPf(d) { return d.kind === 'pfam'; }
+  function alnRefName(d) { return alnPf(d) ? 'Profile' : 'UniProt'; }
+  function alnDiffers(d, aa, c) { return !alnPf(d) && aa !== d.seq[c]; }
   function alnLevel(ch) { return ch && ch !== '-' ? (ch.charCodeAt(0) - 65) / 20 : null; }
   function alnResNum(row, c) { var n = null; (row.num || []).forEach(function (x) { if (x[0] <= c) n = x[1] + (c - x[0]); }); return n; }
   function alignPanel(d, st) {
     var n = d.rows.length, a = d.start, b = d.start + d.seq.length - 1;
-    return '<section class="panel stack aln-panel"><h2>Structures aligned</h2><p class="small muted" style="max-width:52rem">The simulated chain of ' + num(n) + ' structures of ' + esc(d.title || d.acc) + ', aligned on its UniProt sequence (residues ' + a + '–' + b + '). Each row is one structure; the logo shows the residues at each position, stacked by how often they occur, with the height of each column the average contact across the structures (for secondary structure, how conserved the residue is). Residues that differ from UniProt are outlined. Hover for detail; click a row to open that chain.</p>' +
+    return '<section class="panel stack aln-panel"><h2>Structures aligned</h2><p class="small muted" style="max-width:52rem">' + (alnPf(d) ? 'The simulated chains of ' + num(n) + ' structures in this family, aligned on the Pfam profile (positions ' + a + '–' + b + '; residues the profile has no position for are left out, and each structure contributes its best-matching domain). Rows of the same protein sit together.' : 'The simulated chain of ' + num(n) + ' structures of ' + esc(d.title || d.acc) + ', aligned on its UniProt sequence (residues ' + a + '–' + b + ').') + ' Each row is one structure; the logo shows the residues at each position, stacked by how often they occur, with the height of each column the average contact across the structures (for secondary structure, how conserved the residue is).' + (alnPf(d) ? '' : ' Residues that differ from UniProt are outlined.') + ' Hover for detail; click a row to open that chain.</p>' +
       '<div class="aln-tools"><div class="seg" role="group" aria-label="Colour by">' + ALN_OV.map(function (o, i) { return '<button type="button" data-aov="' + i + '" aria-pressed="' + (i === st.alnOv) + '">' + o[0] + '</button>'; }).join('') + '</div><span id="aln-dl"></span></div>' +
       (st.alnOv ? '<div class="ct-key" aria-hidden="true"><span>0%</span><i class="seq-key"></i><span>100%</span></div>' : '<div class="ct-key aln-sskey" aria-hidden="true"><span><i class="h"></i>Helix</span><span><i class="e"></i>Strand</span><span><i class="c"></i>Other</span></div>') +
-      '<div class="aln-scroll" id="aln-scroll"><div class="aln-head"><div class="aln-corner small muted">UniProt</div><canvas id="aln-logo"></canvas></div>' +
+      '<div class="aln-scroll" id="aln-scroll"><div class="aln-head"><div class="aln-corner small muted">' + alnRefName(d) + '</div><canvas id="aln-logo"></canvas></div>' +
       '<div class="aln-body"><div class="aln-labs">' + d.rows.map(function (r) { return '<a href="' + refHref('PDB', r.id) + '/chain/' + enc(r.ch) + '" style="height:' + ALN_RH + 'px">' + PID(r.id) + ' <span class="muted">' + esc(r.ch) + '</span></a>'; }).join('') + '</div><canvas id="aln-grid"></canvas></div></div></section>';
   }
   function alignDraw(d, st) {
@@ -598,7 +602,7 @@
         if (key === 'ss') { var s2 = r.ss[c]; g.fillStyle = s2 === 'H' ? C.helix : s2 === 'E' ? C.strand : C.coil; dark = s2 !== 'C'; }
         else { var lv = m.charCodeAt(c) - 65; g.fillStyle = heat[lv]; dark = lv > 9; }
         g.fillRect(x + 0.5, y + 0.5, ALN_CW - 1, ALN_RH - 1);
-        if (aa !== d.seq[c]) { g.strokeStyle = C.ink; g.lineWidth = 1.2; g.strokeRect(x + 1.1, y + 1.1, ALN_CW - 2.2, ALN_RH - 2.2); }
+        if (alnDiffers(d, aa, c)) { g.strokeStyle = C.ink; g.lineWidth = 1.2; g.strokeRect(x + 1.1, y + 1.1, ALN_CW - 2.2, ALN_RH - 2.2); }
         g.fillStyle = dark ? '#fff' : C.ink; g.fillText(aa, x + ALN_CW / 2, y + ALN_RH / 2 + 0.5);
       }
     });
@@ -634,7 +638,7 @@
       grid.style.cursor = 'pointer';
       var vals = {}; ALN_OV.slice(1).forEach(function (o) { vals[o[1]] = alnLevel(r.m[o[1]][c]); });
       var ss = r.ss[c] === 'H' ? 'Helix' : r.ss[c] === 'E' ? 'Strand' : 'Loop', n = alnResNum(r, c);
-      pop.innerHTML = '<b>' + PID(r.id) + ' ' + esc(r.ch) + ' · ' + esc(r.aa[c]) + (n != null ? n : '') + '</b> <span class="muted">' + ss + ' · UniProt ' + esc(d.seq[c]) + (d.start + c) + (r.aa[c] !== d.seq[c] ? ' (differs)' : '') + '</span>' + bars(vals);
+      pop.innerHTML = '<b>' + PID(r.id) + ' ' + esc(r.ch) + ' · ' + esc(r.aa[c]) + (n != null ? n : '') + '</b> <span class="muted">' + ss + (alnPf(d) ? ' · profile position ' + (d.start + c) + ', consensus ' + esc(d.seq[c]) : ' · UniProt ' + esc(d.seq[c]) + (d.start + c) + (r.aa[c] !== d.seq[c] ? ' (differs)' : '')) + '</span>' + bars(vals);
       place(e);
     };
     grid.onmouseleave = function () { pop.hidden = true; };
@@ -645,7 +649,7 @@
       ALN_OV.slice(1).forEach(function (o) { var s3 = 0, k3 = 0; d.rows.forEach(function (r) { var v = alnLevel(r.m[o[1]][c]); if (v != null) { s3 += v; k3++; } }); vals[o[1]] = k3 ? s3 / k3 : null; });
       d.rows.forEach(function (r) { if (r.aa[c] !== '-') { nr++; cnt[r.aa[c]] = (cnt[r.aa[c]] || 0) + 1; } });
       if (!nr) { pop.hidden = true; return; }
-      pop.innerHTML = '<b>UniProt ' + esc(d.seq[c]) + (d.start + c) + '</b> <span class="muted">' + nr + ' of ' + N + ' structures · ' + Object.keys(cnt).sort(function (p, q) { return cnt[q] - cnt[p]; }).map(function (k) { return k + ' ' + cnt[k]; }).join(', ') + '</span>' + bars(vals) + '<div class="small muted" style="margin-top:.3rem">Average across the structures</div>';
+      pop.innerHTML = '<b>' + (alnPf(d) ? 'Profile position ' + (d.start + c) + ', consensus ' + esc(d.seq[c]) : 'UniProt ' + esc(d.seq[c]) + (d.start + c)) + '</b> <span class="muted">' + nr + ' of ' + N + ' structures · ' + Object.keys(cnt).sort(function (p, q) { return cnt[q] - cnt[p]; }).map(function (k) { return k + ' ' + cnt[k]; }).join(', ') + '</span>' + bars(vals) + '<div class="small muted" style="margin-top:.3rem">Average across the structures</div>';
       place(e);
     };
     logo.onmouseleave = function () { pop.hidden = true; };
@@ -861,8 +865,9 @@
   }
   function alnMeta(d, key) {
     var o = ALN_OV.filter(function (x) { return x[1] === key; })[0];
-    return { title: (d.title || d.acc) + ' (UniProt ' + d.acc + ')', sub: d.rows.length + ' structures aligned on the UniProt sequence, residues ' + d.start + '–' + (d.start + d.seq.length - 1) + ', coloured by ' + o[0].toLowerCase() + (key === 'ss' ? '' : ' contact') + '. Outlined: differs from UniProt.',
-      url: 'stansfeldlab.github.io/memprotmd/#/ref/UniProt/' + d.acc, file: 'memprotmd_' + d.acc + '_alignment_' + slug(o[0]), key: key, keyLabel: key === 'ss' ? '' : o[0] + ' contact' };
+    var pf = alnPf(d), end = d.start + d.seq.length - 1;
+    return { title: (d.title || d.acc) + (pf ? ' (Pfam ' : ' (UniProt ') + d.acc + ')', sub: d.rows.length + (pf ? ' structures aligned on the Pfam profile, positions ' + d.start + '–' + end + ', coloured by ' + o[0].toLowerCase() + (key === 'ss' ? '' : ' contact') + '. Consensus above each block.' : ' structures aligned on the UniProt sequence, residues ' + d.start + '–' + end + ', coloured by ' + o[0].toLowerCase() + (key === 'ss' ? '' : ' contact') + '. Outlined: differs from UniProt.'),
+      url: 'stansfeldlab.github.io/memprotmd/#/ref/' + (pf ? 'Pfam/' : 'UniProt/') + d.acc, file: 'memprotmd_' + d.acc + '_alignment_' + slug(o[0]), key: key, keyLabel: key === 'ss' ? '' : o[0] + ' contact' };
   }
   function alnPdfFile(d, key) {
     return pdfLibs().then(function () {
@@ -879,7 +884,7 @@
           return;
         }
         if (k === 'ref') {
-          doc.setFont('Roboto', 'bold'); doc.setFontSize(5); doc.setTextColor(ink[0], ink[1], ink[2]); doc.text('UniProt', 12, a.y + a.rh * 0.75);
+          doc.setFont('Roboto', 'bold'); doc.setFontSize(5); doc.setTextColor(ink[0], ink[1], ink[2]); doc.text(alnPf(d) ? 'Consensus' : 'UniProt', 12, a.y + a.rh * 0.75);
           doc.setFontSize(4.6); for (var c2 = a.c0; c2 <= a.c1; c2++) doc.text(d.seq[c2], a.X0 + (c2 - a.c0 + 0.5) * a.cw, a.y + a.rh * 0.75, { align: 'center' });
           doc.setFont('Roboto', 'normal'); return;
         }
@@ -889,7 +894,7 @@
           var aa = r.aa[c3]; if (aa === '-') continue;
           var x = a.X0 + (c3 - a.c0) * a.cw, f = alnCellCss(r, c3, key), col = rgbOf(f[0]);
           doc.setFillColor(col[0], col[1], col[2]); doc.rect(x + 0.05, a.y + 0.05, a.cw - 0.1, a.rh - 0.1, 'F');
-          if (aa !== d.seq[c3]) { doc.setDrawColor(ink[0], ink[1], ink[2]); doc.setLineWidth(0.18); doc.rect(x + 0.18, a.y + 0.18, a.cw - 0.36, a.rh - 0.36, 'S'); }
+          if (alnDiffers(d, aa, c3)) { doc.setDrawColor(ink[0], ink[1], ink[2]); doc.setLineWidth(0.18); doc.rect(x + 0.18, a.y + 0.18, a.cw - 0.36, a.rh - 0.36, 'S'); }
           if (f[1]) doc.setTextColor(255, 255, 255); else doc.setTextColor(ink[0], ink[1], ink[2]);
           doc.text(aa, x + a.cw / 2, a.y + a.rh * 0.74, { align: 'center' });
         }
@@ -908,7 +913,7 @@
       }
       if (k === 'ref') {
         var xs = [], s = ''; for (var c2 = a.c0; c2 <= a.c1; c2++) { xs.push(f1(a.X0 + (c2 - a.c0 + 0.5) * a.cw)); s += d.seq[c2]; }
-        parts.push('<text x="12" y="' + f1(a.y + a.rh * 0.75) + '" font-size="1.75" font-weight="700" fill="' + ink + '">UniProt</text><text x="' + xs.join(' ') + '" y="' + f1(a.y + a.rh * 0.75) + '" font-size="1.6" font-weight="700" text-anchor="middle" fill="' + ink + '">' + s + '</text>');
+        parts.push('<text x="12" y="' + f1(a.y + a.rh * 0.75) + '" font-size="1.75" font-weight="700" fill="' + ink + '">' + (alnPf(d) ? 'Consensus' : 'UniProt') + '</text><text x="' + xs.join(' ') + '" y="' + f1(a.y + a.rh * 0.75) + '" font-size="1.6" font-weight="700" text-anchor="middle" fill="' + ink + '">' + s + '</text>');
         return;
       }
       var r = a.r, g = '<text x="12" y="' + f1(a.y + a.rh * 0.75) + '" font-size="1.75" fill="' + ink + '">' + esc(PID(r.id) + ' ' + r.ch) + '</text>', run = null, dk = [[], ''], lt = [[], ''], ol = '';
@@ -919,7 +924,7 @@
         var f = alnCellCss(r, c3, key), hx = hexOf(f[0]);
         if (run && run.f === hx && Math.abs(run.x + run.w - x) < 1e-6) run.w += a.cw; else { flush(); run = { x: x, w: a.cw, f: hx }; }
         var tgt = f[1] ? dk : lt; tgt[0].push(f1(x + a.cw / 2)); tgt[1] += aa;
-        if (aa !== d.seq[c3]) ol += '<rect x="' + f1(x + 0.18) + '" y="' + f1(a.y + 0.18) + '" width="' + f1(a.cw - 0.36) + '" height="' + f1(a.rh - 0.36) + '" fill="none" stroke="' + ink + '" stroke-width="0.18"/>';
+        if (alnDiffers(d, aa, c3)) ol += '<rect x="' + f1(x + 0.18) + '" y="' + f1(a.y + 0.18) + '" width="' + f1(a.cw - 0.36) + '" height="' + f1(a.rh - 0.36) + '" fill="none" stroke="' + ink + '" stroke-width="0.18"/>';
       }
       flush();
       [[lt, ink], [dk, '#ffffff']].forEach(function (q) { if (q[0][1]) g += '<text x="' + q[0][0].join(' ') + '" y="' + f1(a.y + a.rh * 0.74) + '" font-size="1.55" text-anchor="middle" fill="' + q[1] + '">' + esc(q[0][1]) + '</text>'; });
@@ -931,9 +936,9 @@
     saveBlob(meta.file + '.svg', new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n' + s], { type: 'image/svg+xml' }));
   }
   function alnFastaFile(d) {
-    var out = d.rows.map(function (r) { var s = r.aa, w = []; for (var i = 0; i < s.length; i += ALN_PER) w.push(s.slice(i, i + ALN_PER)); return '>' + r.id + '_' + r.ch + ' ' + PID(r.id) + ' chain ' + r.ch + ', aligned on UniProt ' + d.acc + ' ' + d.start + '-' + (d.start + d.seq.length - 1) + '\n' + w.join('\n'); });
+    var out = d.rows.map(function (r) { var s = r.aa, w = []; for (var i = 0; i < s.length; i += ALN_PER) w.push(s.slice(i, i + ALN_PER)); return '>' + r.id + '_' + r.ch + ' ' + PID(r.id) + ' chain ' + r.ch + (alnPf(d) ? ', aligned on the Pfam ' + d.acc + ' profile ' : ', aligned on UniProt ' + d.acc + ' ') + d.start + '-' + (d.start + d.seq.length - 1) + '\n' + w.join('\n'); });
     var ref = []; for (var i = 0; i < d.seq.length; i += ALN_PER) ref.push(d.seq.slice(i, i + ALN_PER));
-    saveBlob('memprotmd_' + d.acc + '_alignment.fasta', new Blob(['>' + d.acc + ' UniProt ' + d.start + '-' + (d.start + d.seq.length - 1) + '\n' + ref.join('\n') + '\n' + out.join('\n') + '\n'], { type: 'text/plain' }));
+    saveBlob('memprotmd_' + d.acc + '_alignment.fasta', new Blob(['>' + d.acc + (alnPf(d) ? ' Pfam profile consensus ' : ' UniProt ') + d.start + '-' + (d.start + d.seq.length - 1) + '\n' + ref.join('\n') + '\n' + out.join('\n') + '\n'], { type: 'text/plain' }));
   }
 
   /* ---------- entry ---------- */
