@@ -210,6 +210,8 @@ def hmm_files(accs, folder, ua):
         path = os.path.join(folder, a + '.hmm')
         if os.path.exists(path):
             return a, path
+        if os.path.exists(path + '.gone'):
+            return a, None
         for t in range(3):
             try:
                 with urllib.request.urlopen(urllib.request.Request(PFAM_HMM % a, headers=ua), timeout=60) as r:
@@ -222,6 +224,9 @@ def hmm_files(accs, folder, ua):
                     fh.write(data)
                 return a, path
             except Exception as e:   # noqa: BLE001
+                if getattr(e, 'code', None) in (404, 410):    # retired from Pfam: remember, so it is not asked for again
+                    open(path + '.gone', 'w').close()
+                    return a, None
                 print('Pfam HMM %s: %s' % (a, e))
                 time.sleep(3 * (t + 1))
         return a, None
