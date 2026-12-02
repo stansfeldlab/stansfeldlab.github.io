@@ -1469,27 +1469,36 @@
   /* lipids left outside the bilayer (stuck to a large soluble domain, or adrift in the water): drop any whose
      phosphate lies more than 10 Å beyond its leaflet's phosphate plane. The planes come from the lipids in the
      outer half of the box, away from the protein. */
-  function dropStray(t) {
+  function strayLipids(t) {
     var L = t.split('\n'), res = [], cur = null, key = null, prot = [0, 0, 0];
     L.forEach(function (l, i) {
       var k = l.slice(0, 6); if (k !== 'ATOM  ' && k !== 'HETATM') { key = null; return; }
       var rn = l.substr(17, 3), x = +l.substr(30, 8), y = +l.substr(38, 8), z = +l.substr(46, 8);
       if (AA1[rn]) { prot[0] += x; prot[1] += y; prot[2]++; key = null; return; }
       var kk = l.substr(17, 10);
-      if (kk !== key) { cur = { a: i, b: i, p: null }; res.push(cur); key = kk; }
-      cur.b = i; if (/^P\d*$/.test(l.substr(12, 4).trim())) cur.p = [x, y, z];
+      if (kk !== key) { cur = { a: i, b: i, p: null, n: l.substr(22, 4).trim() }; res.push(cur); key = kk; }
+      cur.b = i; if (/^P(O4|\d*)$/.test(l.substr(12, 4).trim())) cur.p = [x, y, z];
     });
     var lp = res.filter(function (r) { return r.p; });
-    if (lp.length < 40 || !prot[2]) return t;
+    if (lp.length < 40 || !prot[2]) return { L: L, out: [], all: lp };
     var cx = prot[0] / prot[2], cy = prot[1] / prot[2];
     lp.forEach(function (r) { r.d = Math.hypot(r.p[0] - cx, r.p[1] - cy); });
     var med = function (v) { v = v.slice().sort(function (p, q) { return p - q; }); return v[v.length >> 1]; };
     var dm = med(lp.map(function (r) { return r.d; })), zs = lp.filter(function (r) { return r.d > dm; }).map(function (r) { return r.p[2]; });
     var zm = med(zs), up = med(zs.filter(function (z) { return z > zm; })), lo = med(zs.filter(function (z) { return z <= zm; }));
-    if (!(up - lo > 25)) return t;
-    var drop = {};
-    lp.forEach(function (r) { if (r.p[2] > up + 10 || r.p[2] < lo - 10) for (var i = r.a; i <= r.b; i++) drop[i] = 1; });
-    return L.filter(function (l, i) { return !drop[i]; }).join('\n');
+    if (!(up - lo > 25)) return { L: L, out: [], all: lp };
+    return { L: L, all: lp, out: lp.filter(function (r) { return r.p[2] > up + 10 || r.p[2] < lo - 10; }) };
+  }
+  function dropStray(t) {
+    var s = strayLipids(t); if (!s.out.length) return t;
+    var drop = {}; s.out.forEach(function (r) { for (var i = r.a; i <= r.b; i++) drop[i] = 1; });
+    return s.L.filter(function (l, i) { return !drop[i]; }).join('\n');
+  }
+  /* the same lipids in the simulation movie, found in its first frame: their residue numbers, left out of the
+     drawing (the atoms stay, as the trajectory needs them); numbers used by more than one lipid are kept */
+  function strayResi(t) {
+    var s = strayLipids(t), seen = {}; s.all.forEach(function (r) { seen[r.n] = (seen[r.n] || 0) + 1; });
+    return s.out.map(function (r) { return r.n; }).filter(function (n) { return seen[n] === 1 && /^\d+$/.test(n); });
   }
   function molSource(pdb, base) {
     return fetchText(base + 'files/structures/web_vis.pdb').then(function (t) {
@@ -1643,7 +1652,7 @@
   /* About 25 frames from the whole run, from scattered lipids to the assembled bilayer: the coordinates are cut
      down by MDDB on request (about 1 MB, which can take MDDB a minute or two), then played in Mol*. */
   var DYN = null, SIM_NS = 1000;
-  function dynDispose() { if (!DYN) return; DYN.dead = true; if (DYN.viewer) { try { DYN.viewer.dispose(); } catch (e) {} } if (DYN.blob) URL.revokeObjectURL(DYN.blob); DYN = null; }
+  function dynDispose() { if (!DYN) return; DYN.dead = true; if (DYN.viewer) { try { DYN.viewer.dispose(); } catch (e) {} } if (DYN.blob) URL.revokeObjectURL(DYN.blob); if (DYN.model) URL.revokeObjectURL(DYN.model); DYN = null; }
   function dynOffer(pdb, proj) {
     var box = document.getElementById('dyn'); if (!box) return;
     box.hidden = false;
@@ -1685,9 +1694,9 @@
     v.el.innerHTML = '<div class="mol-canvas" role="img" aria-label="Coarse-grained simulation of ' + esc(PID(pdb)) + ', played as a movie"></div><div class="mol-status">Asking MDDB for the trajectory…</div>';
     well.classList.add('is-3d'); well.innerHTML = ''; well.appendChild(v.el);
     var ms = v.el.querySelector('.mol-status');
-    Promise.all([loadMolstar(), dynFetch(api + 'trajectory?frames=1:' + n + ':' + step + '&format=xtc', function (b) { if (!v.dead) ms.textContent = 'Loading the trajectory from MDDB… ' + (b / 1e6).toFixed(1) + ' MB'; })]).then(function (r) {
+    Promise.all([loadMolstar(), dynFetch(api + 'trajectory?frames=1:' + n + ':' + step + '&format=xtc', function (b) { if (!v.dead) ms.textContent = 'Loading the trajectory from MDDB… ' + (b / 1e6).toFixed(1) + ' MB'; }), fetchText(api + 'structure')]).then(function (r) {
       if (v.dead) return;
-      v.blob = URL.createObjectURL(r[1]); ms.textContent = 'Building the movie…';
+      v.blob = URL.createObjectURL(r[1]); v.model = URL.createObjectURL(new Blob([r[2]], { type: 'text/plain' })); v.stray = strayResi(r[2]); ms.textContent = 'Building the movie…';
       return r[0].Viewer.create(v.el.querySelector('.mol-canvas'), {
         layoutIsExpanded: false, layoutShowControls: false, layoutShowRemoteState: false, layoutShowSequence: false, layoutShowLog: false, layoutShowLeftPanel: false,
         viewportShowExpand: true, viewportShowSelectionMode: false, viewportShowAnimation: false, viewportShowTrajectoryControls: true, viewportShowSettings: false,
@@ -1695,7 +1704,7 @@
       }).then(function (vw) {
         if (v.dead) { vw.dispose(); return; }
         v.viewer = vw;
-        return vw.loadTrajectory({ model: { kind: 'model-url', url: api + 'structure', format: 'pdb' }, coordinates: { kind: 'coordinates-url', url: v.blob, format: 'xtc', isBinary: true }, preset: 'default' }).then(function () { return dynStyle(vw.plugin, isFlip(pdb)); });
+        return vw.loadTrajectory({ model: { kind: 'model-url', url: v.model, format: 'pdb' }, coordinates: { kind: 'coordinates-url', url: v.blob, format: 'xtc', isBinary: true }, preset: 'default' }).then(function () { return dynStyle(vw.plugin, isFlip(pdb), v.stray); });
       });
     }).then(function () {
       if (v.dead || !v.viewer) return;
@@ -1703,12 +1712,13 @@
     }).catch(function () { if (!v.dead) ms.textContent = 'The simulation could not be loaded from MDDB just now. Please try again later.'; });
   }
   /* protein beads by chain, lipid phosphates in gold, the rest of each lipid faint; seen side on, membrane level */
-  function dynStyle(pl, flip) {
+  function dynStyle(pl, flip, stray) {
     var s = pl.managers.structure.hierarchy.current.structures[0]; if (!s) return;
+    var lip = 'resn DPPC+DPPE+DPPG+POPC+POPE+POPG+DLPC+DMPC+CHOL+CARD', off = stray && stray.length ? ' and not (' + lip + ' and resi ' + stray.join('+') + ')' : '';
     function comp(expr, key) { return pl.builders.structure.tryCreateComponent(s.cell, { type: { name: 'script', params: { language: 'pymol', expression: expr } }, nullIfEmpty: true, label: key }, key); }
     function show(c, p) { return c ? pl.builders.structure.representation.addRepresentation(c, p) : null; }
     return pl.managers.structure.component.clear([s]).then(function () {
-      return Promise.all([comp('polymer.protein', 'protein'), comp('name PO4', 'phosphates'), comp('resn DPPC+DPPE+DPPG+POPC+POPE+POPG+DLPC+DMPC+CHOL+CARD and not name PO4', 'lipids')]);
+      return Promise.all([comp('polymer.protein', 'protein'), comp('name PO4' + off, 'phosphates'), comp(lip + ' and not name PO4' + off, 'lipids')]);
     }).then(function (c) {
       return Promise.all([show(c[0], { type: 'spacefill', color: 'chain-id', typeParams: { sizeFactor: 1 } }),
         show(c[1], { type: 'spacefill', color: 'uniform', colorParams: { value: 0xe0a526 }, typeParams: { sizeFactor: 1 } }),
