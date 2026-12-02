@@ -546,15 +546,7 @@
         '</div><p class="small muted">Each set is normalised separately. Thickness is measured from the simulations; values beyond the ends of each scale are counted in the end bars.</p></section></aside></div>' + (st.aln ? alignPanel(st.aln, st) : '') + (st.aa ? aaPanel(st.aa, st.aaAll, 'grp', 'in this group') : '') + '</div>';
       show(null, h, plain(c.title));
       if (st.aa) aaWire(st.aa, 'grp', st.aaAll);
-      if (st.aln) {
-        var sc = document.getElementById('aln-scroll'); if (sc && st.alnX != null) { sc.scrollLeft = st.alnX; sc.scrollTop = st.alnY; }
-        if (sc) sc.addEventListener('scroll', function () { st.alnX = sc.scrollLeft; st.alnY = sc.scrollTop; var p = document.getElementById('res-pop'); if (p) p.hidden = true; }, { passive: true });
-        alignDraw(st.aln, st);
-        var tk = document.getElementById('aln-track'); if (tk) tk.addEventListener('change', function () { st.alnTrack = tk.checked; keep(); });
-        var ad = document.getElementById('aln-dl'), akey = ALN_OV[st.alnOv][1];
-        if (ad) { var aitems = [['Alignment as SVG', function () { alnSvgFile(st.aln, akey, st.alnTrack); }], ['Alignment as PDF (A4, 100 residues a line)', function () { return alnPdfFile(st.aln, akey, st.alnTrack); }], ['Alignment as FASTA', function () { alnFastaFile(st.aln); }]]; ad.innerHTML = dlMenu(aitems); dlWire(ad, aitems); }
-        each('[data-aov]', function (b) { b.addEventListener('click', function () { st.alnOv = +b.getAttribute('data-aov'); keep(); }); });
-      }
+      if (st.aln) alignWire(st.aln, st, keep);
       each('[data-act]', function (b) { b.addEventListener('click', function () { var a = b.getAttribute('data-act'); if (a === 'more') st.n += 25; else st.kidsAll = !st.kidsAll; keep(); }); });
       each('[data-sort]', function (b) { b.addEventListener('click', function () { var k = b.getAttribute('data-sort'); if (st.sort === k) st.dir = -st.dir; else { st.sort = k; st.dir = k === 'date' ? -1 : 1; } keep(); }); });
     }
@@ -571,10 +563,84 @@
   var ALN_CW = 11, ALN_RH = 14, ALN_LH = 64;
   /* a Pfam family's alignment is on the family's profile (consensus), a protein's on its UniProt sequence */
   function alnPf(d) { return d.kind === 'pfam'; }
-  function alnRefName(d) { return alnPf(d) ? 'Profile' : 'UniProt'; }
-  function alnDiffers(d, aa, c) { return !alnPf(d) && aa !== d.seq[c]; }
+  function alnPair(d) { return d.kind === 'pair'; }
+  function alnRefName(d) { return alnPair(d) ? 'Match' : alnPf(d) ? 'Profile' : 'UniProt'; }
+  function alnDiffers(d, aa, c) { return alnPair(d) ? d.seq[c] !== '|' && d.seq[c] !== ' ' : !alnPf(d) && aa !== d.seq[c]; }
   function alnLevel(ch) { return ch && ch !== '-' ? (ch.charCodeAt(0) - 65) / 20 : null; }
   function alnResNum(row, c) { var n = null; (row.num || []).forEach(function (x) { if (x[0] <= c) n = x[1] + (c - x[0]); }); return n; }
+  /* ---------- two chains aligned in the browser: global alignment with free end gaps, BLOSUM62, affine gaps ---------- */
+  var B62 = (function () {
+    var aa = 'ARNDCQEGHILKMFPSTWYVBZX', t = [
+      '4 -1 -2 -2 0 -1 -1 0 -2 -1 -1 -1 -1 -2 -1 1 0 -3 -2 0 -2 -1 0', '-1 5 0 -2 -3 1 0 -2 0 -3 -2 2 -1 -3 -2 -1 -1 -3 -2 -3 -1 0 -1',
+      '-2 0 6 1 -3 0 0 0 1 -3 -3 0 -2 -3 -2 1 0 -4 -2 -3 3 0 -1', '-2 -2 1 6 -3 0 2 -1 -1 -3 -4 -1 -3 -3 -1 0 -1 -4 -3 -3 4 1 -1',
+      '0 -3 -3 -3 9 -3 -4 -3 -3 -1 -1 -3 -1 -2 -3 -1 -1 -2 -2 -1 -3 -3 -2', '-1 1 0 0 -3 5 2 -2 0 -3 -2 1 0 -3 -1 0 -1 -2 -1 -2 0 3 -1',
+      '-1 0 0 2 -4 2 5 -2 0 -3 -3 1 -2 -3 -1 0 -1 -3 -2 -2 1 4 -1', '0 -2 0 -1 -3 -2 -2 6 -2 -4 -4 -2 -3 -3 -2 0 -2 -2 -3 -3 -1 -2 -1',
+      '-2 0 1 -1 -3 0 0 -2 8 -3 -3 -1 -2 -1 -2 -1 -2 -2 2 -3 0 0 -1', '-1 -3 -3 -3 -1 -3 -3 -4 -3 4 2 -3 1 0 -3 -2 -1 -3 -1 3 -3 -3 -1',
+      '-1 -2 -3 -4 -1 -2 -3 -4 -3 2 4 -2 2 0 -3 -2 -1 -2 -1 1 -4 -3 -1', '-1 2 0 -1 -3 1 1 -2 -1 -3 -2 5 -1 -3 -1 0 -1 -3 -2 -2 0 1 -1',
+      '-1 -1 -2 -3 -1 0 -2 -3 -2 1 2 -1 5 0 -2 -1 -1 -1 -1 1 -3 -1 -1', '-2 -3 -3 -3 -2 -3 -3 -3 -1 0 0 -3 0 6 -4 -2 -2 1 3 -1 -3 -3 -1',
+      '-1 -2 -2 -1 -3 -1 -1 -2 -2 -3 -3 -1 -2 -4 7 -1 -1 -4 -3 -2 -2 -1 -2', '1 -1 1 0 -1 0 0 0 -1 -2 -2 0 -1 -2 -1 4 1 -3 -2 -2 0 0 0',
+      '0 -1 0 -1 -1 -1 -1 -2 -2 -1 -1 -1 -1 -2 -1 1 5 -2 -2 0 -1 -1 0', '-3 -3 -4 -4 -2 -2 -3 -2 -2 -3 -2 -3 -1 1 -4 -3 -2 11 2 -3 -4 -3 -2',
+      '-2 -2 -2 -3 -2 -1 -2 -3 2 -1 -1 -2 -1 3 -3 -2 -2 2 7 -1 -3 -2 -1', '0 -3 -3 -3 -1 -2 -2 -3 -3 3 1 -2 1 -1 -2 -2 0 -3 -1 4 -3 -2 -1',
+      '-2 -1 3 4 -3 0 1 -1 0 -3 -4 0 -3 -3 -2 0 -1 -4 -3 -3 4 1 -1', '-1 0 0 1 -3 3 4 -2 0 -3 -3 1 -1 -3 -1 0 -1 -3 -2 -2 1 4 -1',
+      '0 -1 -1 -1 -2 -1 -1 -1 -1 -1 -1 -1 -1 -1 -2 0 0 -2 -1 -1 -1 -1 -1'];
+    var m = {}; for (var i = 0; i < 23; i++) { var r = t[i].split(' ').map(Number); for (var j = 0; j < 23; j++) m[aa[i] + aa[j]] = r[j]; }
+    return function (x, y) { var v = m[x + y]; return v == null ? -1 : v; };
+  })();
+  /* pairs of indices [i, j] along the alignment, -1 for a gap; free gaps at either end of either sequence */
+  function pairAlign(A, B) {
+    var n = A.length, m = B.length, GO = 10, GE = 1, NEG = -1e9, W = m + 1;
+    var M = new Float64Array((n + 1) * W), X = new Float64Array((n + 1) * W), Y = new Float64Array((n + 1) * W), T = new Uint8Array((n + 1) * W * 3);
+    for (var i = 0; i <= n; i++) for (var j = 0; j <= m; j++) {
+      var k = i * W + j;
+      if (i === 0 || j === 0) { M[k] = (i === 0 && j === 0) ? 0 : NEG; X[k] = i > 0 && j === 0 ? 0 : NEG; Y[k] = j > 0 && i === 0 ? 0 : NEG; continue; }
+      var d = (i - 1) * W + (j - 1), s = B62(A[i - 1], B[j - 1]), best = M[d], tb = 0;
+      if (X[d] > best) { best = X[d]; tb = 1; } if (Y[d] > best) { best = Y[d]; tb = 2; }
+      M[k] = best + s; T[k * 3] = tb;
+      var u = (i - 1) * W + j, xo = M[u] - GO, xe = X[u] - GE, yo = Y[u] - GO;            /* X: a gap in B (A[i-1] against nothing) */
+      if (xo >= xe && xo >= yo) { X[k] = xo; T[k * 3 + 1] = 0; } else if (xe >= yo) { X[k] = xe; T[k * 3 + 1] = 1; } else { X[k] = yo; T[k * 3 + 1] = 2; }
+      var l = i * W + j - 1, yo2 = M[l] - GO, ye = Y[l] - GE, xo2 = X[l] - GO;          /* Y: a gap in A */
+      if (yo2 >= ye && yo2 >= xo2) { Y[k] = yo2; T[k * 3 + 2] = 0; } else if (ye >= xo2) { Y[k] = ye; T[k * 3 + 2] = 2; } else { Y[k] = xo2; T[k * 3 + 2] = 1; }
+    }
+    /* free end gaps: the best score on the last row or column */
+    var bi = n, bj = m, bs = NEG, bm = 0;
+    function cand(i2, j2) { var k2 = i2 * W + j2; [M[k2], X[k2], Y[k2]].forEach(function (v, q) { if (v > bs) { bs = v; bi = i2; bj = j2; bm = q; } }); }
+    for (var j2 = 0; j2 <= m; j2++) cand(n, j2); for (var i2 = 0; i2 <= n; i2++) cand(i2, m);
+    var out = [], ii, jj;
+    for (ii = n; ii > bi; ii--) out.push([ii - 1, -1]); for (jj = m; jj > bj; jj--) out.push([-1, jj - 1]);
+    i = bi; j = bj; var st = bm;
+    while (i > 0 && j > 0) {
+      var kk = i * W + j;
+      if (st === 0) { var p = T[kk * 3]; out.push([i - 1, j - 1]); i--; j--; st = p; }
+      else if (st === 1) { var p1 = T[kk * 3 + 1]; out.push([i - 1, -1]); i--; st = p1 === 1 ? 1 : p1 === 0 ? 0 : 2; }
+      else { var p2 = T[kk * 3 + 2]; out.push([-1, j - 1]); j--; st = p2 === 2 ? 2 : p2 === 0 ? 0 : 1; }
+    }
+    for (; i > 0; i--) out.push([i - 1, -1]); for (; j > 0; j--) out.push([-1, j - 1]);
+    return out.reverse();
+  }
+  /* the two chains as an alignment the alignment panel can show (kind "pair") */
+  var PAIR_KEYS = { lipids: 'lipids', tail: 'group=Tail', head: 'group=Head', solvent: 'group=Solvent', upper: 'leaflet=a', lower: 'leaflet=b' };
+  function pairData(P, ch, rowsAB, thAB) {
+    var seqs = rowsAB.map(function (rows) { return rows.map(function (r) { return AA1[r.resName] || 'X'; }).join(''); });
+    var al = pairAlign(seqs[0], seqs[1]), same = 0, both = 0;
+    al.forEach(function (p) { if (p[0] >= 0 && p[1] >= 0) { both++; if (seqs[0][p[0]] === seqs[1][p[1]]) same++; } });
+    var rows = [0, 1].map(function (s) {
+      var rws = rowsAB[s], aa = '', ss = '', m = {}, num = [], prev = null, idx = {};
+      Object.keys(PAIR_KEYS).forEach(function (k) { m[k] = ''; });
+      al.forEach(function (p, c) {
+        var i = p[s];
+        if (i < 0) { aa += '-'; ss += '-'; Object.keys(PAIR_KEYS).forEach(function (k) { m[k] += '-'; }); prev = null; return; }
+        var r = rws[i]; idx[i] = c; aa += AA1[r.resName] || 'X'; ss += isHelix(r.DSSP) ? 'H' : isStrand(r.DSSP) ? 'E' : 'C';
+        Object.keys(PAIR_KEYS).forEach(function (k) { var v = parseFloat(r[PAIR_KEYS[k]]); v = isFinite(v) ? Math.max(0, Math.min(1, v)) : 0; m[k] += String.fromCharCode(65 + Math.round(v * 20)); });
+        var nn = parseInt(r.resSeq, 10); if (prev == null || nn !== prev + 1) num.push([c, nn]); prev = nn;
+      });
+      var el = tmSpans(rws, thAB[s]).map(function (t) { var cs = []; for (var q = t.a; q <= t.b; q++) if (idx[q] != null) cs.push(idx[q]); return cs.length ? [Math.min.apply(null, cs), Math.max.apply(null, cs), t.lbl, t.half ? 'h' : t.k === 'H' ? 'T' : 'B'] : null; }).filter(Boolean);
+      return { id: P[s], ch: ch[s], aa: aa, ss: ss, m: m, num: num, el: el };
+    });
+    var match = al.map(function (p) { if (p[0] < 0 || p[1] < 0) return ' '; var x = seqs[0][p[0]], y = seqs[1][p[1]]; return x === y ? '|' : B62(x, y) > 0 ? ':' : '\u00b7'; }).join('');
+    var short = Math.min(seqs[0].length, seqs[1].length), weak = both < 0.5 * short || same < 0.2 * both;
+    return { weak: weak, acc: P[0] + '_' + P[1], title: PID(P[0]) + ' chain ' + ch[0] + ' and ' + PID(P[1]) + ' chain ' + ch[1], kind: 'pair', start: 1, seq: match, rows: rows, same: same, both: both, al: al, P: P };
+  }
+
   /* a structure's secondary structure as a one-line diagram, with its membrane elements labelled (TM1, HH1, β1):
      marks for columns c0..c1, drawn by each of the canvas, PDF and SVG */
   function alnTrack(r, c0, c1) {
@@ -605,11 +671,21 @@
   }
   function alignPanel(d, st) {
     var n = d.rows.length, a = d.start, b = d.start + d.seq.length - 1;
-    return '<section class="panel stack aln-panel"><h2>Structures aligned</h2><p class="small muted" style="max-width:52rem">' + (alnPf(d) ? 'The simulated chains of ' + num(n) + ' structures in this family, aligned on the Pfam profile (positions ' + a + '–' + b + '; residues the profile has no position for are left out, and each structure contributes its best-matching domain). Rows of the same protein sit together.' : 'The simulated chain of ' + num(n) + ' structures of ' + esc(d.title || d.acc) + ', aligned on its UniProt sequence (residues ' + a + '–' + b + ').') + ' Each row is one structure; the logo shows the residues at each position, stacked by how often they occur, with the height of each column the average contact across the structures (for secondary structure, how conserved the residue is).' + (alnPf(d) ? '' : ' Residues that differ from UniProt are outlined.') + ' Hover for detail; click a row to open that chain.</p>' +
+    return '<section class="panel stack aln-panel"><h2>' + (alnPair(d) ? 'Sequence alignment' : 'Structures aligned') + '</h2><p class="small muted" style="max-width:52rem">' + (alnPair(d) ? 'The two chains aligned by sequence in your browser: ' + Math.round(100 * d.same / Math.max(1, d.both)) + '% identical over ' + num(d.both) + ' aligned residues.' + (d.weak ? ' <b>These sequences share too little for the alignment to mean much</b>; the plots below compare them by position along each chain instead.' : '') + ' Residues that differ are outlined; the Match row marks identical (|) and similar (:) pairs. Each chain has its structure diagram above it.' : alnPf(d) ? 'The simulated chains of ' + num(n) + ' structures in this family, aligned on the Pfam profile (positions ' + a + '–' + b + '; residues the profile has no position for are left out, and each structure contributes its best-matching domain). Rows of the same protein sit together.' : 'The simulated chain of ' + num(n) + ' structures of ' + esc(d.title || d.acc) + ', aligned on its UniProt sequence (residues ' + a + '–' + b + ').') + (alnPair(d) ? '' : ' Each row is one structure; the logo shows the residues at each position, stacked by how often they occur, with the height of each column the average contact across the structures (for secondary structure, how conserved the residue is).' + (alnPf(d) ? '' : ' Residues that differ from UniProt are outlined.')) + ' Hover for detail; click a row to open that chain.</p>' +
       '<div class="aln-tools"><div class="seg" role="group" aria-label="Colour by">' + ALN_OV.map(function (o, i) { return '<button type="button" data-aov="' + i + '" aria-pressed="' + (i === st.alnOv) + '">' + o[0] + '</button>'; }).join('') + '</div><label class="small aln-trk"><input type="checkbox" id="aln-track"' + (st.alnTrack ? ' checked' : '') + '> Structure diagrams</label><span id="aln-dl"></span></div>' +
       (st.alnOv ? '<div class="ct-key" aria-hidden="true"><span>0%</span><i class="seq-key"></i><span>100%</span></div>' : '<div class="ct-key aln-sskey" aria-hidden="true"><span><i class="h"></i>Helix</span><span><i class="e"></i>Strand</span><span><i class="c"></i>Other</span></div>') +
       '<div class="aln-scroll" id="aln-scroll"><div class="aln-head"><div class="aln-corner small muted">' + alnRefName(d) + '</div><canvas id="aln-logo"></canvas></div>' +
       '<div class="aln-body"><div class="aln-labs">' + d.rows.map(function (r) { return '<a href="' + refHref('PDB', r.id) + '/chain/' + enc(r.ch) + '" style="height:' + (st.alnTrack ? 2 : 1) * ALN_RH + 'px">' + PID(r.id) + ' <span class="muted">' + esc(r.ch) + '</span></a>'; }).join('') + '</div><canvas id="aln-grid"></canvas></div></div></section>';
+  }
+  /* after the panel is on the page: draw it, keep its scroll place, and wire its buttons; redo() repaints the page */
+  function alignWire(d, st, redo) {
+    var sc = document.getElementById('aln-scroll'); if (sc && st.alnX != null) { sc.scrollLeft = st.alnX; sc.scrollTop = st.alnY; }
+    if (sc) sc.addEventListener('scroll', function () { st.alnX = sc.scrollLeft; st.alnY = sc.scrollTop; var p = document.getElementById('res-pop'); if (p) p.hidden = true; }, { passive: true });
+    alignDraw(d, st);
+    var tk = document.getElementById('aln-track'); if (tk) tk.addEventListener('change', function () { st.alnTrack = tk.checked; redo(); });
+    var ad = document.getElementById('aln-dl'), akey = ALN_OV[st.alnOv][1];
+    if (ad) { var aitems = [['Alignment as SVG', function () { alnSvgFile(d, akey, st.alnTrack); }], ['Alignment as PDF (A4, 100 residues a line)', function () { return alnPdfFile(d, akey, st.alnTrack); }], ['Alignment as FASTA', function () { alnFastaFile(d); }]]; ad.innerHTML = dlMenu(aitems); dlWire(ad, aitems); }
+    each('[data-aov]', function (b) { b.addEventListener('click', function () { st.alnOv = +b.getAttribute('data-aov'); redo(); }); });
   }
   function alignDraw(d, st) {
     var logo = document.getElementById('aln-logo'), grid = document.getElementById('aln-grid'); if (!logo || !grid) return;
@@ -642,17 +718,18 @@
         g.fillStyle = dark ? '#fff' : C.ink; g.fillText(aa, x + ALN_CW / 2, y + ALN_RH / 2 + 0.5);
       }
     });
-    /* the logo and the UniProt numbering under it */
-    var RL = 18, lg = size(logo, W, ALN_LH + RL + 5), big = 40; lg.translate(0, 5);
+    /* the logo and the UniProt numbering under it (two chains: the numbering only) */
+    var LH = alnPair(d) ? 14 : ALN_LH;
+    var RL = 18, lg = size(logo, W, LH + RL + 5), big = 40; lg.translate(0, 5);
     lg.font = '700 ' + big + 'px ' + getComputedStyle(document.body).fontFamily; lg.textBaseline = 'alphabetic'; lg.textAlign = 'left';
     var COL = function (a) { return 'AVLIMFWC'.indexOf(a) >= 0 ? C.ink : 'KRH'.indexOf(a) >= 0 ? '#2f6fd0' : 'DE'.indexOf(a) >= 0 ? '#c43c4b' : 'PG'.indexOf(a) >= 0 ? '#d98a00' : '#17946b'; };
     var capH = big * 0.72;
-    for (var c = 0; c < L; c++) {
+    for (var c = 0; c < (alnPair(d) ? 0 : L); c++) {
       var cnt = {}, tot = 0, sum = 0, nv = 0;
       d.rows.forEach(function (r) { var aa = r.aa[c]; if (aa === '-') return; cnt[aa] = (cnt[aa] || 0) + 1; tot++; if (key !== 'ss') { var v = alnLevel(r.m[key][c]); if (v != null) { sum += v; nv++; } } });
       if (!tot) continue;
       var order = Object.keys(cnt).sort(function (p, q) { return cnt[p] - cnt[q]; });
-      var H = (key === 'ss' ? cnt[order[order.length - 1]] / tot : (nv ? sum / nv : 0)) * ALN_LH, y = ALN_LH;
+      var H = (key === 'ss' ? cnt[order[order.length - 1]] / tot : (nv ? sum / nv : 0)) * LH, y = LH;
       order.forEach(function (aa) {
         var h = H * cnt[aa] / tot; if (h < 0.8) { y -= h; return; }
         var w = lg.measureText(aa).width;
@@ -660,9 +737,10 @@
         y -= h;
       });
     }
+    if (alnPair(d)) { lg.fillStyle = C.ink; lg.font = '700 10px ' + getComputedStyle(document.body).fontFamily; lg.textAlign = 'center'; lg.textBaseline = 'middle'; for (var q = 0; q < L; q++) if (d.seq[q] !== ' ') lg.fillText(d.seq[q], q * ALN_CW + ALN_CW / 2, LH / 2); }
     lg.fillStyle = C.muted; lg.font = '9px ' + getComputedStyle(document.body).fontFamily; lg.textAlign = 'center'; lg.textBaseline = 'top';
-    lg.fillRect(0, ALN_LH + 0.5, W, 0.6);
-    for (c = 0; c < L; c++) { var u = d.start + c; if (u % 10 === 0) { lg.fillRect(c * ALN_CW + ALN_CW / 2, ALN_LH, 0.8, 4); lg.fillText(String(u), c * ALN_CW + ALN_CW / 2, ALN_LH + 5); } }
+    lg.fillRect(0, LH + 0.5, W, 0.6);
+    for (c = 0; c < L; c++) { var u = d.start + c; if (u % 10 === 0) { lg.fillRect(c * ALN_CW + ALN_CW / 2, LH, 0.8, 4); lg.fillText(String(u), c * ALN_CW + ALN_CW / 2, LH + 5); } }
     if (probe.parentNode) probe.parentNode.removeChild(probe);
     /* detail on hover; a click opens the chain */
     var pop = document.getElementById('res-pop');
@@ -912,6 +990,8 @@
   function alnMeta(d, key) {
     var o = ALN_OV.filter(function (x) { return x[1] === key; })[0];
     var pf = alnPf(d), end = d.start + d.seq.length - 1;
+    if (alnPair(d)) return { title: d.title, sub: 'Aligned by sequence: ' + Math.round(100 * d.same / Math.max(1, d.both)) + '% identical over ' + d.both + ' aligned residues; coloured by ' + o[0].toLowerCase() + (key === 'ss' ? '' : ' contact') + '. Outlined: the two differ.',
+      url: 'stansfeldlab.github.io/memprotmd/#/compare/' + d.P[0] + '/' + d.P[1], file: 'memprotmd_' + d.P[0] + '_' + d.rows[0].ch + '_vs_' + d.P[1] + '_' + d.rows[1].ch + '_' + slug(o[0]), key: key, keyLabel: key === 'ss' ? '' : o[0] + ' contact' };
     return { title: (d.title || d.acc) + (pf ? ' (Pfam ' : ' (UniProt ') + d.acc + ')', sub: d.rows.length + (pf ? ' structures aligned on the Pfam profile, positions ' + d.start + '–' + end + ', coloured by ' + o[0].toLowerCase() + (key === 'ss' ? '' : ' contact') + '. Consensus above each block.' : ' structures aligned on the UniProt sequence, residues ' + d.start + '–' + end + ', coloured by ' + o[0].toLowerCase() + (key === 'ss' ? '' : ' contact') + '. Outlined: differs from UniProt.'),
       url: 'stansfeldlab.github.io/memprotmd/#/ref/' + (pf ? 'Pfam/' : 'UniProt/') + d.acc, file: 'memprotmd_' + d.acc + '_alignment_' + slug(o[0]), key: key, keyLabel: key === 'ss' ? '' : o[0] + ' contact' };
   }
@@ -937,7 +1017,7 @@
         }
         if (k === 'track') { trackPaint(alnTrack(a.r, a.c0, a.c1), function (c) { return a.X0 + (c - a.c0) * a.cw; }, a.cw, a.y, a.rh, PD); return; }
         if (k === 'ref') {
-          doc.setFont('Roboto', 'bold'); doc.setFontSize(5); doc.setTextColor(ink[0], ink[1], ink[2]); doc.text(alnPf(d) ? 'Consensus' : 'UniProt', 12, a.y + a.rh * 0.75);
+          doc.setFont('Roboto', 'bold'); doc.setFontSize(5); doc.setTextColor(ink[0], ink[1], ink[2]); doc.text(alnRefName(d) === 'Profile' ? 'Consensus' : alnRefName(d), 12, a.y + a.rh * 0.75);
           doc.setFontSize(4.6); for (var c2 = a.c0; c2 <= a.c1; c2++) doc.text(d.seq[c2], a.X0 + (c2 - a.c0 + 0.5) * a.cw, a.y + a.rh * 0.75, { align: 'center' });
           doc.setFont('Roboto', 'normal'); return;
         }
@@ -973,7 +1053,7 @@
       }
       if (k === 'ref') {
         var xs = [], s = ''; for (var c2 = a.c0; c2 <= a.c1; c2++) { xs.push(f1(a.X0 + (c2 - a.c0 + 0.5) * a.cw)); s += d.seq[c2]; }
-        parts.push('<text x="12" y="' + f1(a.y + a.rh * 0.75) + '" font-size="1.75" font-weight="700" fill="' + ink + '">' + (alnPf(d) ? 'Consensus' : 'UniProt') + '</text><text x="' + xs.join(' ') + '" y="' + f1(a.y + a.rh * 0.75) + '" font-size="1.6" font-weight="700" text-anchor="middle" fill="' + ink + '">' + s + '</text>');
+        parts.push('<text x="12" y="' + f1(a.y + a.rh * 0.75) + '" font-size="1.75" font-weight="700" fill="' + ink + '">' + (alnRefName(d) === 'Profile' ? 'Consensus' : alnRefName(d)) + '</text><text x="' + xs.join(' ') + '" y="' + f1(a.y + a.rh * 0.75) + '" font-size="1.6" font-weight="700" text-anchor="middle" fill="' + ink + '">' + s + '</text>');
         return;
       }
       var r = a.r, g = '<text x="12" y="' + f1(a.y + a.rh * 0.75) + '" font-size="1.75" fill="' + ink + '">' + esc(PID(r.id) + ' ' + r.ch) + '</text>', run = null, dk = [[], ''], lt = [[], ''], ol = '';
@@ -998,6 +1078,7 @@
   function alnFastaFile(d) {
     var out = d.rows.map(function (r) { var s = r.aa, w = []; for (var i = 0; i < s.length; i += ALN_PER) w.push(s.slice(i, i + ALN_PER)); return '>' + r.id + '_' + r.ch + ' ' + PID(r.id) + ' chain ' + r.ch + (alnPf(d) ? ', aligned on the Pfam ' + d.acc + ' profile ' : ', aligned on UniProt ' + d.acc + ' ') + d.start + '-' + (d.start + d.seq.length - 1) + '\n' + w.join('\n'); });
     var ref = []; for (var i = 0; i < d.seq.length; i += ALN_PER) ref.push(d.seq.slice(i, i + ALN_PER));
+    if (alnPair(d)) { out = d.rows.map(function (r) { var w = []; for (var i = 0; i < r.aa.length; i += ALN_PER) w.push(r.aa.slice(i, i + ALN_PER)); return '>' + r.id + '_' + r.ch + ' ' + PID(r.id) + ' chain ' + r.ch + '\n' + w.join('\n'); }); saveBlob('memprotmd_' + d.acc + '_alignment.fasta', new Blob([out.join('\n') + '\n'], { type: 'text/plain' })); return; }
     saveBlob('memprotmd_' + d.acc + '_alignment.fasta', new Blob(['>' + d.acc + (alnPf(d) ? ' Pfam profile consensus ' : ' UniProt ') + d.start + '-' + (d.start + d.seq.length - 1) + '\n' + ref.join('\n') + '\n' + out.join('\n') + '\n'], { type: 'text/plain' }));
   }
 
@@ -2713,7 +2794,7 @@
       '<p class="small muted">If one structure sits upside down in its membrane, Flip turns it over everywhere: the picture, the 3D view, the plots and the topology, here and on its entry page. Your choice is remembered in this browser.</p></section>';
     show(null, '<div class="stack-lg">' + head() + structs + '<div id="cmp-body"><p class="muted">Loading both entries…</p></div>' + picker() + '</div>', 'Compare ' + PID(a) + ' and ' + PID(b));
     wirePicker();
-    var st = { metric: 0, ch: [null, null], ov: 2, flip: [isFlip(a), isFlip(b)], link: true, d3: [false, false] };
+    var st = { metric: 0, ch: [null, null], ov: 2, flip: [isFlip(a), isFlip(b)], link: true, d3: [false, false], view: 'topo', zoom: {}, alnOv: 2, alnTrack: true, pairs: {} };
     Promise.all(P.map(function (p) { return getJSON('data/entries/' + p + '.json').catch(function () { return null; }); }).concat(P.map(function (p) { return chainData(baseOf(p)); }))).then(function (res) {
       var rec = res.slice(0, 2), dat = res.slice(2), host = document.getElementById('cmp-body');
       if (!host || route.current !== 'compare/' + a + '/' + b) return;
@@ -2734,42 +2815,97 @@
         var R = [['Released', function (i) { return esc(byId[P[i]][5] || '–'); }], ['Method', function (i) { return esc(byId[P[i]][3] || '–'); }], ['Resolution (Å)', function (i) { return byId[P[i]][4] ? byId[P[i]][4] : '–'; }],
           ['Bilayer thickness next to the protein (Å)', function (i) { return f1(th[i].annular_thickness); }], ['Bilayer thickness away from it (Å)', function (i) { return f1(th[i].bulk_thickness); }],
           ['Thickness change (Å)', function (i) { return f1(th[i].thickness_diff); }], ['Membrane-spanning helices', function (i) { return tm(i, 'tm_alpha'); }], ['Membrane-spanning strands', function (i) { return tm(i, 'tm_beta'); }],
+          ['Chosen chain: TM helices, half helices, TM strands', function (i) { var rr = rowsOf(i); if (!rr.length) return '–'; var sp = tmSpans(rr, thOf(i)); return esc(st.ch[i]) + ': ' + sp.filter(function (t) { return t.k === 'H' && !t.half; }).length + ', ' + sp.filter(function (t) { return t.half; }).length + ', ' + sp.filter(function (t) { return t.k === 'E'; }).length; }],
+          ['Sequence identity of the chosen chains', function (i) { var pr = pair(); return pr ? Math.round(100 * pr.same / Math.max(1, pr.both)) + '% over ' + num(pr.both) + ' residues' : '–'; }],
           ['Protein residues simulated', function (i) { return val[i].n_protein_residues != null ? num(val[i].n_protein_residues) : '–'; }], ['Lipids', function (i) { return val[i].n_lipid_molecules != null ? num(val[i].n_lipid_molecules) : '–'; }]];
         return '<div class="scroll"><table class="tbl cmp-tbl"><thead><tr><th></th>' + P.map(function (p) { return '<th><a href="' + refHref('PDB', p) + '">' + PID(p) + '</a><div class="small muted">' + ttl(pdbTitle(byId[p][1], p)) + '</div></th>'; }).join('') + '</tr></thead><tbody>' +
           R.map(function (r) { return '<tr><th scope="row">' + r[0] + '</th><td>' + r[1](0) + '</td><td>' + r[1](1) + '</td></tr>'; }).join('') + '</tbody></table></div>';
       }
       function lineChart() {
-        var m = CMP_METRICS[st.metric], A = rowsOf(0), Bv = rowsOf(1), key = m[0];
-        var all = A.concat(Bv); if (!all.length) return '<p class="small muted">The per-residue files for these chains could not be loaded from file storage.</p>';
-        var lo = Math.min.apply(null, all.map(function (r) { return +r.resSeq; })), hi = Math.max.apply(null, all.map(function (r) { return +r.resSeq; }));
-        var W = 1000, H = 260, L = 46, Rr = 12, T = 12, Bb = 30, isZ = key === 'z';
+        var m = CMP_METRICS[st.metric], A = rowsOf(0), Bv = rowsOf(1), key = m[0], pr = pair();
+        var all = A.concat(Bv); if (!all.length || !pr) return '<p class="small muted">The per-residue files for these chains could not be loaded from file storage.</p>';
+        /* residues are placed along the sequence alignment, so different proteins line up too */
+        var al = pr.al, W = 1000, H = 260, L = 46, Rr = 12, T = 12, Bb = 30, isZ = key === 'z';
+        /* sequences too different to align: each chain spread over the full width instead */
+        if (pr.weak) { var NA = A.length, NB = Bv.length, NN = Math.max(NA, NB); al = []; for (var q = 0; q < NN; q++) al.push([-1, -1]); for (q = 0; q < NA; q++) al[Math.round(q * (NN - 1) / Math.max(1, NA - 1))][0] = q; for (q = 0; q < NB; q++) al[Math.round(q * (NN - 1) / Math.max(1, NB - 1))][1] = q; }
+        var n = al.length;
         var vals = all.map(function (r) { return +r[key] || 0; }), y0 = isZ ? Math.min(-30, Math.min.apply(null, vals)) : 0, y1 = isZ ? Math.max(30, Math.max.apply(null, vals)) : 1;
-        function X(n) { return L + (n - lo) / Math.max(1, hi - lo) * (W - L - Rr); }
+        function X(c) { return L + c / Math.max(1, n - 1) * (W - L - Rr); }
         function Y(v) { return T + (1 - (v - y0) / (y1 - y0)) * (H - T - Bb); }
-        function line(rows) { var d = '', prev = null; rows.forEach(function (r) { var n = +r.resSeq; d += (prev !== null && n - prev === 1 ? 'L' : 'M') + X(n).toFixed(1) + ',' + Y(+r[key] || 0).toFixed(1); prev = n; }); return d; }
-        var byN = [{}, {}]; A.forEach(function (r) { byN[0][r.resSeq] = r; }); Bv.forEach(function (r) { byN[1][r.resSeq] = r; });
-        var both = Object.keys(byN[0]).filter(function (n) { return byN[1][n]; }), same = both.filter(function (n) { return byN[0][n].resName === byN[1][n].resName; }).length;
-        var ticks = []; for (var t = Math.ceil(lo / 50) * 50; t <= hi; t += hi - lo > 600 ? 100 : 50) ticks.push(t);
+        function line(rows, s2) { var d = '', pen = false; al.forEach(function (p, c) { var i = p[s2]; if (i < 0) { if (!pr.weak) pen = false; return; } d += (pen ? 'L' : 'M') + X(c).toFixed(1) + ',' + Y(+rows[i][key] || 0).toFixed(1); pen = true; }); return d; }
+        var ticks = [], step = A.length > 600 ? 100 : 50;
+        al.forEach(function (p, c) { if (p[0] >= 0) { var nn = +A[p[0]].resSeq; if (nn % step === 0) ticks.push([c, nn]); } });
         var yt = isZ ? [-40, -20, 0, 20, 40].filter(function (v) { return v >= y0 && v <= y1; }) : [0, 0.25, 0.5, 0.75, 1];
         return '<div class="scroll"><svg class="cmp-chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + m[1] + ' along chains ' + esc(st.ch[0] + ' and ' + st.ch[1]) + '">' +
           (isZ ? '<rect class="band" x="' + L + '" width="' + (W - L - Rr) + '" y="' + Y(20) + '" height="' + (Y(-20) - Y(20)) + '"/>' : '') +
-          yt.map(function (v) { return '<line class="grid" x1="' + L + '" x2="' + (W - Rr) + '" y1="' + Y(v).toFixed(1) + '" y2="' + Y(v).toFixed(1) + '"/><text class="ytick" x="' + (L - 6) + '" y="' + (Y(v) + 4).toFixed(1) + '" text-anchor="end">' + (isZ ? (v < 0 ? '−' + (-v) : v) : Math.round(v * 100) + '%') + '</text>'; }).join('') +
-          ticks.map(function (t) { return '<text class="xtick" x="' + X(t).toFixed(1) + '" y="' + (H - 10) + '" text-anchor="middle">' + t + '</text>'; }).join('') +
-          '<path class="cmp-a" d="' + line(A) + '"/><path class="cmp-b" d="' + line(Bv) + '"/></svg></div>' +
+          yt.map(function (v) { return '<line class="grid" x1="' + L + '" x2="' + (W - Rr) + '" y1="' + Y(v).toFixed(1) + '" y2="' + Y(v).toFixed(1) + '"/><text class="ytick" x="' + (L - 6) + '" y="' + (Y(v) + 4).toFixed(1) + '" text-anchor="end">' + (isZ ? (v > 0 ? '+' : '') + v : Math.round(v * 100) + '%') + '</text>'; }).join('') +
+          ticks.map(function (t) { return '<text class="xtick" x="' + X(t[0]).toFixed(1) + '" y="' + (H - 10) + '" text-anchor="middle">' + t[1] + '</text>'; }).join('') +
+          '<path class="cmp-a" d="' + line(A, 0) + '"/><path class="cmp-b" d="' + line(Bv, 1) + '"/></svg></div>' +
           '<div class="legend"><span><i class="cmp-ka"></i>' + PID(a) + ' chain ' + esc(st.ch[0]) + (st.flip[0] ? ' (flipped)' : '') + '</span><span><i class="cmp-kb"></i>' + PID(b) + ' chain ' + esc(st.ch[1]) + (st.flip[1] ? ' (flipped)' : '') + '</span></div>' +
-          '<p class="small muted">' + m[1] + ': ' + m[2] + ', by residue number. Residues are matched by number, which lines up for structures of the same protein; ' + num(both.length) + ' numbers appear in both chains' + (both.length ? ', and ' + Math.round(same / both.length * 100) + '% of them are the same amino acid' : '') + '.</p>';
+          '<p class="small muted">' + m[1] + ': ' + m[2] + (pr.weak ? '. The two sequences share too little to align, so each chain is spread over the full width, numbered by ' + PID(a) + ' chain ' + esc(st.ch[0]) + '.</p>' : '. Residues are placed along the sequence alignment below (' + Math.round(100 * pr.same / Math.max(1, pr.both)) + '% identical over ' + num(pr.both) + ' aligned residues), numbered by ' + PID(a) + ' chain ' + esc(st.ch[0]) + '; gaps break the lines.</p>');
       }
-      function topo(i) {
-        var rows = rowsOf(i), thi = thOf(i), ct = null;
-        try { ct = rows.length ? topoBuild(rows, thi && thi.bulk_mid != null ? +thi.bulk_mid : 0) : null; } catch (e) { ct = null; }
-        return ct && ct.segments && ct.segments.length ? '<h3>' + PID(P[i]) + ' chain ' + esc(st.ch[i]) + (st.flip[i] ? ' <span class="small muted">(flipped)</span>' : '') + '</h3><div class="topo-box scroll">' + topoSvg(ct, rows, thi, OVERLAYS[st.ov][1], null) + '</div>' : '';
+      /* the two chosen chains aligned by sequence, once per choice of chains and flips */
+      function pair() {
+        var k = st.ch.join('|') + '|' + st.flip.join('|');
+        if (!st.pairs[k]) { var A = rowsOf(0), Bv = rowsOf(1); st.pairs[k] = A.length && Bv.length ? pairData(P, st.ch, [A, Bv], [thOf(0), thOf(1)]) : null; }
+        return st.pairs[k];
+      }
+      function views() {
+        var v = [['topo', 'Topology']], tmOk = [0, 1].some(function (i) { var rr = rowsOf(i); return rr.length && tmSpans(rr, thOf(i)).some(function (t) { return !t.half; }); });
+        if (tmOk) v.push(['snake', 'Snake plot'], ['wheel', 'Top view']);
+        if (!v.some(function (x) { return x[0] === st.view; })) st.view = 'topo';
+        return v;
+      }
+      function plot(i) {
+        var rows = rowsOf(i), thi = thOf(i), ovk = OVERLAYS[st.ov][1], svg = '';
+        if (st.view === 'topo') { var ct = null; try { ct = rows.length ? topoBuild(rows, thi && thi.bulk_mid != null ? +thi.bulk_mid : 0) : null; } catch (e) { ct = null; } if (ct && ct.segments && ct.segments.length) svg = topoSvg(ct, rows, thi, ovk, null); }
+        else if (rows.length && tmSpans(rows, thi).some(function (t) { return !t.half; })) svg = st.view === 'snake' ? snakeSvg(rows, thi, ovk, null) : wheelSvg(rows, ovk, null, thi);
+        return '<h3>' + PID(P[i]) + ' chain ' + esc(st.ch[i]) + (st.flip[i] ? ' <span class="small muted">(flipped)</span>' : '') + '</h3>' + (svg ? '<div class="topo-box scroll" data-cmpbox="' + i + '">' + svg + '</div>' : '<p class="small muted">No ' + (st.view === 'topo' ? 'topology' : 'membrane-spanning elements') + ' for this chain.</p>');
+      }
+      /* each plot: zoom, a download menu and residue cards */
+      function wirePlots() {
+        var pop = document.getElementById('res-pop');
+        if (!pop) { pop = document.createElement('div'); pop.id = 'res-pop'; pop.className = 'res-pop'; pop.setAttribute('role', 'status'); document.body.appendChild(pop); }
+        pop.hidden = true;
+        Array.prototype.forEach.call(host.querySelectorAll('[data-cmpbox]'), function (box) {
+          var i = +box.getAttribute('data-cmpbox'), rows = rowsOf(i), spans = tmSpans(rows, thOf(i)), svgEl = box.querySelector('svg');
+          zoomBox(box, st.zoom[st.view + i] || (st.zoom[st.view + i] = {}));
+          var zc = box.previousElementSibling;
+          if (svgEl && zc && zc.classList.contains('zoom-ctl')) {
+            var vname = { topo: 'Topology', snake: 'Snake plot', wheel: 'Top view' }[st.view], oname = OVERLAYS[st.ov][0], ovk = OVERLAYS[st.ov][1];
+            var meta = { title: PID(P[i]) + ' chain ' + st.ch[i] + ' \u00b7 ' + vname, sub: (ovk ? 'Coloured by ' + oname.toLowerCase() + ' contact' : 'Coloured by secondary structure') + (st.view === 'wheel' ? ' \u00b7 viewed from the upper leaflet' : '') + ' \u00b7 MemProtMD coarse-grained simulation in a DPPC bilayer',
+              url: 'stansfeldlab.github.io/memprotmd/#/ref/PDB/' + P[i] + '/chain/' + st.ch[i], file: P[i] + '_' + st.ch[i] + '_' + slug(vname) + '_' + slug(oname), key: ovk ? 'heat' : (st.view === 'topo' ? null : 'ss'), keyLabel: ovk ? oname + ' contact' : '', read: st.view === 'topo' ? 0.2 : 0.16 };
+            var lay = plotLayout(svgEl, true, meta.read), items = [['Plot as SVG', function () { plotSvgFile(svgEl, meta); }], ['Plot as PDF, one A4 page', function () { return plotPdfFile(svgEl, meta, false); }]];
+            if (lay.n > 1) items.push(['Plot as PDF, ' + lay.n + ' A4 pages at a readable size', function () { return plotPdfFile(svgEl, meta, true); }]);
+            var w = document.createElement('div'); w.innerHTML = dlMenu(items); zc.insertBefore(w.firstChild, zc.firstChild); dlWire(zc, items);
+          }
+          Array.prototype.forEach.call(box.querySelectorAll('.sn-r'), function (e) {
+            e.addEventListener('mouseenter', function () {
+              var k = +e.getAttribute('data-res').split('-')[0], c = e.querySelector('circle').getBoundingClientRect(); rows[k]._i = k;
+              pop.innerHTML = resCard(rows[k], spans); pop.hidden = false;
+              var pw = pop.offsetWidth, ph = pop.offsetHeight, x = c.left + c.width / 2 - pw / 2, y = c.top - ph - 8; if (y < 8) y = c.bottom + 8;
+              pop.style.left = Math.max(8, Math.min(x, innerWidth - pw - 8)) + 'px'; pop.style.top = y + 'px';
+            });
+            e.addEventListener('mouseleave', function () { pop.hidden = true; });
+          });
+        });
       }
       function chainSel(i) { return ids[i].length > 1 ? '<label class="small">' + PID(P[i]) + ' chain <select class="field" data-cmpch="' + i + '">' + ids[i].map(function (c) { return '<option' + (c === st.ch[i] ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join('') + '</select></label>' : ''; }
       function paint() {
         host = document.getElementById('cmp-body'); if (!host) return;
         host.innerHTML = '<div class="stack-lg"><section class="panel stack"><h2>At a glance</h2>' + metricsTable() + '</section>' +
           '<section class="panel stack"><h2>Along the chain</h2><div class="cmp-tools">' + chainSel(0) + chainSel(1) + '<div class="seg" role="group" aria-label="Measure">' + CMP_METRICS.map(function (m, k) { return '<button type="button" data-cmpm="' + k + '" aria-pressed="' + (k === st.metric) + '">' + m[1] + '</button>'; }).join('') + '</div></div>' + lineChart() + '</section>' +
-          '<section class="panel stack"><h2>Topologies</h2><div class="seg" role="group" aria-label="Overlay">' + OVERLAYS.map(function (o, k) { return '<button type="button" data-cmpo="' + k + '" aria-pressed="' + (k === st.ov) + '">' + o[0] + '</button>'; }).join('') + '</div>' + topo(0) + topo(1) + '</section></div>';
+          (pair() ? alignPanel(pair(), st) : '') +
+          '<section class="panel stack"><h2>Plots</h2>' + (function () { var v = views(); return v.length > 1 ? '<div class="seg" role="group" aria-label="View">' + v.map(function (x) { return '<button type="button" data-cmpv="' + x[0] + '" aria-pressed="' + (x[0] === st.view) + '">' + x[1] + '</button>'; }).join('') + '</div>' : ''; })() +
+          '<div class="seg" role="group" aria-label="Overlay">' + OVERLAYS.map(function (o, k) { return '<button type="button" data-cmpo="' + k + '" aria-pressed="' + (k === st.ov) + '">' + o[0] + '</button>'; }).join('') + '</div>' +
+          (st.view !== 'topo' && OVERLAYS[st.ov][1] ? '<div class="ct-key" aria-hidden="true"><span>0%</span><i class="seq-key"></i><span>100%</span></div>' : '') + plot(0) + plot(1) + '</section></div>';
+        if (pair()) alignWire(pair(), st, function () { var y = window.scrollY; paint(); window.scrollTo(0, y); });
+        wirePlots();
+        var lc = host.querySelector('.cmp-chart');
+        if (lc) { var lmeta = { title: PID(a) + ' chain ' + st.ch[0] + ' and ' + PID(b) + ' chain ' + st.ch[1] + ' \u00b7 ' + CMP_METRICS[st.metric][1], sub: CMP_METRICS[st.metric][2] + ', along the sequence alignment \u00b7 blue: ' + PID(a) + ', orange: ' + PID(b), url: 'stansfeldlab.github.io/memprotmd/#/compare/' + a + '/' + b, file: 'memprotmd_' + a + '_vs_' + b + '_' + slug(CMP_METRICS[st.metric][1]), key: null };
+          var litems = [['Chart as SVG', function () { plotSvgFile(lc, lmeta); }], ['Chart as PDF, one A4 page', function () { return plotPdfFile(lc, lmeta, false); }]], lw = document.createElement('div');
+          lw.className = 'cmp-dl'; lw.innerHTML = dlMenu(litems); lc.parentNode.parentNode.insertBefore(lw, lc.parentNode); dlWire(lw, litems); }
+        each('[data-cmpv]', function (x) { x.addEventListener('click', function () { st.view = x.getAttribute('data-cmpv'); var y = window.scrollY; paint(); window.scrollTo(0, y); }); });
         each('[data-cmpm]', function (x) { x.addEventListener('click', function () { st.metric = +x.getAttribute('data-cmpm'); var y = window.scrollY; paint(); window.scrollTo(0, y); }); });
         each('[data-cmpo]', function (x) { x.addEventListener('click', function () { st.ov = +x.getAttribute('data-cmpo'); var y = window.scrollY; paint(); window.scrollTo(0, y); }); });
         each('[data-cmpch]', function (x) { x.addEventListener('change', function () { st.ch[+x.getAttribute('data-cmpch')] = x.value; var y = window.scrollY; paint(); window.scrollTo(0, y); }); });
