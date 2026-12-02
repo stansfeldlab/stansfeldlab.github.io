@@ -675,7 +675,7 @@
       '<div class="aln-tools"><div class="seg" role="group" aria-label="Colour by">' + ALN_OV.map(function (o, i) { return '<button type="button" data-aov="' + i + '" aria-pressed="' + (i === st.alnOv) + '">' + o[0] + '</button>'; }).join('') + '</div><label class="small aln-trk"><input type="checkbox" id="aln-track"' + (st.alnTrack ? ' checked' : '') + '> Structure diagrams</label><span id="aln-dl"></span></div>' +
       (st.alnOv ? '<div class="ct-key" aria-hidden="true"><span>0%</span><i class="seq-key"></i><span>100%</span></div>' : '<div class="ct-key aln-sskey" aria-hidden="true"><span><i class="h"></i>Helix</span><span><i class="e"></i>Strand</span><span><i class="c"></i>Other</span></div>') +
       '<div class="aln-scroll" id="aln-scroll"><div class="aln-head"><div class="aln-corner small muted">' + alnRefName(d) + '</div><canvas id="aln-logo"></canvas></div>' +
-      '<div class="aln-body"><div class="aln-labs">' + d.rows.map(function (r) { return '<a href="' + refHref('PDB', r.id) + '/chain/' + enc(r.ch) + '" style="height:' + (st.alnTrack ? 2 : 1) * ALN_RH + 'px">' + PID(r.id) + ' <span class="muted">' + esc(r.ch) + '</span></a>'; }).join('') + '</div><canvas id="aln-grid"></canvas></div></div></section>';
+      '<div class="aln-body"><div class="aln-labs">' + d.rows.map(function (r) { return '<a href="' + refHref('PDB', r.id) + '/chain/' + enc(r.ch) + '" style="height:' + (st.alnTrack ? 2 : 1) * ALN_RH + 'px">' + PID(r.id) + ' <span class="muted">' + esc(r.ch) + '</span></a>'; }).join('') + '</div><div id="aln-grid" class="aln-grid"></div></div></div></section>';
   }
   /* after the panel is on the page: draw it, keep its scroll place, and wire its buttons; redo() repaints the page */
   function alignWire(d, st, redo) {
@@ -689,7 +689,10 @@
   }
   function alignDraw(d, st) {
     var logo = document.getElementById('aln-logo'), grid = document.getElementById('aln-grid'); if (!logo || !grid) return;
-    var key = ALN_OV[st.alnOv][1], L = d.seq.length, N = d.rows.length, W = L * ALN_CW, dpr = window.devicePixelRatio || 1;
+    var key = ALN_OV[st.alnOv][1], L = d.seq.length, N = d.rows.length, W = L * ALN_CW;
+    /* canvases have size limits (Safari on iPhone and iPad: about 16 million pixels each; any browser: 32,767 across),
+       so the grid is drawn in bands of rows, and the resolution is lowered only when a canvas would be too wide */
+    var dpr = Math.max(1, Math.min(window.devicePixelRatio || 1, 32000 / Math.max(1, W)));
     var probe = document.createElement('i'); probe.style.display = 'none'; document.body.appendChild(probe);
     var CSSC = {}; function css(v) { if (!CSSC[v]) { probe.style.color = v; CSSC[v] = getComputedStyle(probe).color; } return CSSC[v]; }
     var heat = []; for (var k = 0; k <= 20; k++) heat.push(css('color-mix(in oklab, var(--heat-pos) ' + Math.round(Math.sqrt(k / 20) * 100) + '%, var(--surface))'));
@@ -697,17 +700,20 @@
     function size(cv, w, h) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); cv.style.width = w + 'px'; cv.style.height = h + 'px'; var x = cv.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0); return x; }
     /* the grid */
     var TR = st.alnTrack ? 1 : 0, RHH = (TR + 1) * ALN_RH, ff = getComputedStyle(document.body).fontFamily;
-    var g = size(grid, W, N * RHH), font = '600 8.5px ' + ff;
+    var font = '600 8.5px ' + ff, g = null;
+    var band = Math.max(1, Math.floor(12e6 / (W * RHH * dpr * dpr)));
+    grid.innerHTML = ''; grid.style.width = W + 'px';
     var CD = {
       line: function (x0, x1, y) { g.fillStyle = C.muted; g.fillRect(x0, y - 0.5, x1 - x0, 1); },
       box: function (x, y, w, h, f, round) { g.fillStyle = css(f); g.beginPath(); if (round && g.roundRect) g.roundRect(x, y, w, h, h / 2.2); else g.rect(x, y, w, h); g.fill(); },
       tri: function (a, b, c2, d2, e2, f2, f) { g.fillStyle = css(f); g.beginPath(); g.moveTo(a, b); g.lineTo(c2, d2); g.lineTo(e2, f2); g.closePath(); g.fill(); },
       text: function (t, x, y, sz, f) { g.fillStyle = css(f); g.font = '700 ' + sz + 'px ' + ff; g.fillText(t, x, y + 0.5); g.font = font; }
     };
-    g.font = font; g.textAlign = 'center'; g.textBaseline = 'middle';
     d.rows.forEach(function (r, i) {
-      if (TR) trackPaint(alnTrack(r, 0, L - 1), function (c) { return c * ALN_CW; }, ALN_CW, i * RHH, ALN_RH, CD);
-      var y = i * RHH + TR * ALN_RH, m = key === 'ss' ? null : r.m[key];
+      var j = i % band;
+      if (!j) { var cv = document.createElement('canvas'); grid.appendChild(cv); g = size(cv, W, Math.min(band, N - i) * RHH); g.font = font; g.textAlign = 'center'; g.textBaseline = 'middle'; }
+      if (TR) trackPaint(alnTrack(r, 0, L - 1), function (c) { return c * ALN_CW; }, ALN_CW, j * RHH, ALN_RH, CD);
+      var y = j * RHH + TR * ALN_RH, m = key === 'ss' ? null : r.m[key];
       for (var c = 0; c < L; c++) {
         var aa = r.aa[c]; if (aa === '-') continue;
         var x = c * ALN_CW, dark = false;
