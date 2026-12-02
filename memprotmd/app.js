@@ -1950,12 +1950,39 @@
       h += '<line class="topo-bulk" x1="' + L + '" x2="' + X(xo) + '" y1="' + Y(bh) + '" y2="' + Y(bh) + '"/><line class="topo-bulk" x1="' + L + '" x2="' + X(xo) + '" y1="' + Y(-bh) + '" y2="' + Y(-bh) + '"/>' +
         '<text class="topo-lbl" x="' + L + '" y="' + (H - 6) + '">At protein ' + (2 * half).toFixed(1) + ' \u00c5 (shaded) \u00b7 bulk ' + (2 * bh).toFixed(1) + ' \u00c5 (dotted) \u00b7 ' + (thin < 0 ? '\u2212' : '+') + Math.abs(thin).toFixed(1) + ' \u00c5</text>';
     }
-    if (ov) pts.forEach(function (q, i) { var v = rows[i] ? parseFloat(rows[i][ov]) || 0 : 0; if (q && v > 0.02) h += '<circle class="topo-ov" cx="' + X(q[0]) + '" cy="' + Y(q[1]) + '" r="' + (1.5 + Math.sqrt(v) * 9).toFixed(1) + '"/>'; });
+    /* with an overlay, helices and strands become tubes outlined in their structure colour: the tube's width follows
+       contact averaged over about a helical turn (five residues), its fill each residue's own contact; loops thicken
+       and redden where they touch. The shapes below stay on top, invisible, for hover and selection. */
+    if (ov) {
+      var vOf = function (i) { return rows[i] ? Math.max(0, Math.min(1, parseFloat(rows[i][ov]) || 0)) : 0; };
+      var outl = '', fill = '';
+      shapes.forEach(function (sh) {
+        var k = sh.k, el = k === 'helix' || k === 'strand', col = k === 'helix' ? 'var(--ss-helix)' : 'var(--ss-strand)';
+        if (!el) outl += '<path class="topo-el topo-coil' + (k === 'gap' ? ' topo-gap' : '') + '" d="' + (k === 'coil' && sh.res.length ? curve(sh.P) : line(sh.P)) + '"/>';
+        var r2 = sh.res.slice().sort(function (x, y) { return x - y; }), last = null;
+        for (var j = 0; j + 1 < r2.length; j++) {
+          var i = r2[j], p0 = pts[i], p1 = pts[r2[j + 1]]; if (!p0 || !p1) continue;
+          var v = (vOf(i) + vOf(r2[j + 1])) / 2, t = 0, n = 0;
+          for (var q = -2; q <= 2; q++) if (r2[j + q] != null) { t += vOf(r2[j + q]); n++; }
+          var seg = 'x1="' + X(p0[0]) + '" y1="' + Y(p0[1]) + '" x2="' + X(p1[0]) + '" y2="' + Y(p1[1]) + '"', heat = 'color-mix(in oklab, var(--heat-pos) ' + Math.round(v * 100) + '%, ';
+          if (el) { var w = 4 + 10 * t / n; outl += '<line class="topo-tube" ' + seg + ' style="stroke:' + col + ';stroke-width:' + (w + 3).toFixed(1) + '"/>'; fill += '<line class="topo-tube" ' + seg + ' style="stroke:' + heat + 'var(--surface));stroke-width:' + w.toFixed(1) + '"/>'; last = [p0, p1, w]; }
+          else if (v > 0.02) fill += '<line class="topo-tube" ' + seg + ' style="stroke:' + heat + 'var(--muted));stroke-width:' + (1.5 + 3.5 * v).toFixed(1) + '"/>';
+        }
+        /* a strand ends in an arrowhead */
+        if (k === 'strand' && last) {
+          var dx = last[1][0] - last[0][0], dy = last[1][1] - last[0][1], dl = Math.hypot(dx, dy) || 1, ux = dx / dl * S, uy = -dy / dl * S, ex = +X(last[1][0]), ey = +Y(last[1][1]), hw = last[2] / 2 + 5, nx = -uy / S, ny = ux / S;
+          fill += '<path d="M' + (ex + ux * 3.2).toFixed(1) + ',' + (ey + uy * 3.2).toFixed(1) + 'L' + (ex + nx * hw).toFixed(1) + ',' + (ey + ny * hw).toFixed(1) + 'L' + (ex - nx * hw).toFixed(1) + ',' + (ey - ny * hw).toFixed(1) + 'Z" style="fill:var(--ss-strand)"/>';
+        }
+      });
+      h += outl + fill;
+    }
     shapes.forEach(function (sh) {
       var k = sh.k;
+      if (ov && (k === 'gap' || !sh.res.length)) return;
       if (k === 'gap' || !sh.res.length) { h += '<path class="topo-el topo-coil' + (k === 'gap' ? ' topo-gap' : '') + '" d="' + line(sh.P) + '"/>'; return; }
       var a = Math.min.apply(null, sh.res), b = Math.max.apply(null, sh.res), on = sel && sh.res.some(function (i) { return i >= sel[0] && i <= sel[1]; });
-      h += '<path class="topo-el topo-' + k + (on ? ' on' : '') + '" d="' + (k === 'coil' ? curve(sh.P) : line(sh.P)) + '"' + (k === 'strand' ? ' marker-end="url(#topo-arrow)"' : '') + (k !== 'coil' ? ' data-res="' + a + '-' + b + '" tabindex="0" role="button" aria-label="Select residues ' + esc((rows[a] || {}).resSeq || '') + ' to ' + esc((rows[b] || {}).resSeq || '') + '"' : '') + '><title>' + (k === 'coil' ? 'Loop' : k === 'helix' ? 'Helix' : 'Strand') + ' ' + esc((rows[a] || {}).resSeq || '') + '–' + esc((rows[b] || {}).resSeq || '') + '</title></path>';
+      if (ov && k === 'coil') return;
+      h += '<path class="topo-el topo-' + k + (ov ? ' topo-hit' : '') + (on ? ' on' : '') + '" d="' + (k === 'coil' ? curve(sh.P) : line(sh.P)) + '"' + (k === 'strand' && !ov ? ' marker-end="url(#topo-arrow)"' : '') + (k !== 'coil' ? ' data-res="' + a + '-' + b + '" tabindex="0" role="button" aria-label="Select residues ' + esc((rows[a] || {}).resSeq || '') + ' to ' + esc((rows[b] || {}).resSeq || '') + '"' : '') + '><title>' + (k === 'coil' ? 'Loop' : k === 'helix' ? 'Helix' : 'Strand') + ' ' + esc((rows[a] || {}).resSeq || '') + '–' + esc((rows[b] || {}).resSeq || '') + '</title></path>';
     });
     if (sel) pts.forEach(function (q, i) { if (q && i >= sel[0] && i <= sel[1]) h += '<circle class="topo-sel" cx="' + X(q[0]) + '" cy="' + Y(q[1]) + '" r="3"/>'; });
     return h + '</svg>';
