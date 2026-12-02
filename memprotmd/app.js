@@ -791,7 +791,7 @@
     var dpr = Math.max(1, Math.min(window.devicePixelRatio || 1, 32000 / Math.max(1, W)));
     var probe = document.createElement('i'); probe.style.display = 'none'; document.body.appendChild(probe);
     var CSSC = {}; function css(v) { if (!CSSC[v]) { probe.style.color = v; CSSC[v] = getComputedStyle(probe).color; } return CSSC[v]; }
-    var heat = []; for (var k = 0; k <= 20; k++) heat.push(css('color-mix(in oklab, var(--heat-pos) ' + Math.round(Math.sqrt(k / 20) * 100) + '%, var(--surface))'));
+    var heat = []; for (var k = 0; k <= 20; k++) heat.push(css(heatCss(k)));
     var C = { helix: css('var(--ss-helix)'), strand: css('var(--ss-strand)'), coil: css('var(--line)'), ink: css('var(--ink)'), muted: css('var(--muted)'), line: css('var(--line)'), sel: css('var(--sel)') };
     function size(cv, w, h) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); cv.style.width = w + 'px'; cv.style.height = h + 'px'; var x = cv.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0); return x; }
     /* the grid */
@@ -913,7 +913,8 @@
     return (RGB[c] = a ? [Math.round(d[0] / a), Math.round(d[1] / a), Math.round(d[2] / a), a] : [0, 0, 0, 0]);
   }
   function hexOf(c) { var v = rgbOf(c); return '#' + v.slice(0, 3).map(function (n) { return ('0' + Math.min(255, n).toString(16)).slice(-2); }).join(''); }
-  function heatCss(k) { return 'color-mix(in oklab, var(--heat-pos) ' + Math.round(Math.sqrt(k / 20) * 100) + '%, var(--surface))'; }
+  /* contact shading is linear, as in the 3D view: a residue in contact 30% of the time is 30% of the way to full colour */
+  function heatCss(k) { return 'color-mix(in oklab, var(--heat-pos) ' + Math.round(k / 20 * 100) + '%, var(--surface))'; }
   /* a copy of an on-page SVG that stands alone: computed styles written in as attributes, colours as hex */
   var SPROPS = ['fill', 'stroke', 'fill-opacity', 'stroke-opacity', 'stroke-width', 'stroke-dasharray', 'stroke-linecap', 'stroke-linejoin', 'opacity', 'font-size', 'font-weight', 'font-style', 'text-anchor', 'dominant-baseline'];
   function flatSvg(svg) {
@@ -1438,8 +1439,8 @@
       if (m.pdb && isFlip(m.pdb) && g !== 'lipids') col = g === 'upper' ? 'leaflet=b' : 'leaflet=a';   /* the entry is shown turned over */
       return chainData(base).then(function (d) {
         if (!d || !d.csv) throw new Error('none');
-        var rows = d.csv.rows.filter(function (r) { return r.chainInstance === '1' || r.chainInstance === undefined; }).map(function (r) { return { auth_asym_id: r.chainID, auth_seq_id: parseInt(r.resSeq, 10), value: Math.max(0, Math.min(1, parseFloat(r[col]) || 0)) }; })
-          .filter(function (x) { return isFinite(x.auth_seq_id); });
+        /* the 3D files number every residue of every chain in one run from 1, in the per-residue file's order */
+        var rows = d.csv.rows.map(function (r, i) { return { auth_seq_id: i + 1, value: Math.max(0, Math.min(1, parseFloat(r[col]) || 0)) }; });
         if (!rows.length) throw new Error('empty');
         return URL.createObjectURL(new Blob([JSON.stringify(rows)], { type: 'application/json' }));
       }).catch(function () { return null; }).then(function (u) { if (m === MOL) m.con[g] = u; else if (u) URL.revokeObjectURL(u); return u; });
@@ -1974,7 +1975,7 @@
       tracks.forEach(function (t) {
         h += '<text class="seq-lab" x="' + (LW - 8) + '" y="' + (y + 8) + '" text-anchor="end">' + t[0] + '</text>' + blk.map(function (r, j) {
           var v = trackVal(r, t[1]);
-          return '<rect class="seq-bg" x="' + (LW + j * CW) + '" y="' + y + '" width="' + (CW - 1) + '" height="9"/>' + (v > 0.005 ? '<rect class="seq-v" x="' + (LW + j * CW) + '" y="' + y + '" width="' + (CW - 1) + '" height="9" fill-opacity="' + Math.sqrt(v).toFixed(2) + '"/>' : '');
+          return '<rect class="seq-bg" x="' + (LW + j * CW) + '" y="' + y + '" width="' + (CW - 1) + '" height="9"/>' + (v > 0.005 ? '<rect class="seq-v" x="' + (LW + j * CW) + '" y="' + y + '" width="' + (CW - 1) + '" height="9" fill-opacity="' + v.toFixed(2) + '"/>' : '');
         }).join('');
         y += 10;
       });
@@ -2045,7 +2046,7 @@
   }
   function resFill(r, ov) {
     if (!ov) return isHelix(r.DSSP) ? ['var(--ss-helix)', 1] : isStrand(r.DSSP) ? ['var(--ss-strand)', 1] : ['var(--surface)', 0];
-    var v = Math.min(1, Math.max(0, parseFloat(r[ov]) || 0)), t = Math.sqrt(v);
+    var v = Math.min(1, Math.max(0, parseFloat(r[ov]) || 0)), t = v;
     return v < 0.005 ? ['var(--surface)', 0] : ['color-mix(in oklab, var(--heat-pos) ' + Math.round(t * 100) + '%, var(--surface))', t > 0.62 ? 1 : 0];
   }
   function resDot(r, i, x, y, ov, sel, extra, rad) {
