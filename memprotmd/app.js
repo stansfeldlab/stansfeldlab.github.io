@@ -1623,7 +1623,7 @@
     box.hidden = false;
     var n = +((proj.metadata || {}).mdFrames) || 4001, step = Math.max(1, Math.round((n - 1) / 25)), frames = Math.floor((n - 1) / step) + 1;
     var gap = Math.round(SIM_NS * step / (n - 1)), well = box.querySelector('.dyn-well'), stat = box.querySelector('.dyn-status');
-    stat.innerHTML = frames + ' frames, ' + gap + ' ns apart, from the coarse-grained simulation at MDDB (' + extA(MDDB_OX + '#/id/' + encodeURIComponent(proj.accession) + '/overview', esc(proj.accession)) + '): lipids start scattered and assemble into a bilayer around the protein. MDDB prepares the frames on request, so loading can take a minute or two.';
+    stat.innerHTML = frames + ' frames, ' + gap + ' ns apart, from the coarse-grained simulation at MDDB (' + extA(MDDB_OX + '#/id/' + encodeURIComponent(proj.accession) + '/overview', esc(proj.accession)) + '): the protein in its bilayer, lipids moving around it. MDDB prepares the frames on request, so loading can take a minute or two.';
     if (DYN && DYN.pdb === pdb && DYN.el) { well.classList.add('is-3d'); well.innerHTML = ''; well.appendChild(DYN.el); dynWire(box); if (DYN.viewer) DYN.viewer.handleResize(); return; }
     var b = document.getElementById('dyn-open');
     if (b) b.addEventListener('click', function () { dynOpen(box, pdb, proj.accession, n, step); });
