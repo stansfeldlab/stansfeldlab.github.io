@@ -648,3 +648,21 @@ details.dl[open] > summary { border-color: var(--muted); }
 .learn .q { background: var(--tint); border-radius: 8px; padding: 0.6rem 0.8rem; }
 .learn details { margin: 0.5rem 0 0; }
 .learn details > summary { cursor: pointer; color: var(--muted); font-weight: 600; }
+
+/* lipid beads and amino acids (Statistics) */
+.bead-fig svg { width: 100%; height: auto; display: block; max-width: 760px; }
+.bead-fig .bead-bond { stroke: var(--line); stroke-width: 3; }
+.bead-fig .bead-bg { fill: var(--surface); }
+.bead-fig .bead { cursor: pointer; outline: none; }
+.bead-fig .bead:focus-visible circle:last-of-type { stroke: var(--brand); stroke-width: 3; }
+.bead-fig .bead-v { font-size: 11px; fill: var(--ink); font-variant-numeric: tabular-nums; }
+.bead-fig .bead-v.on { fill: #fff; }
+.bead-fig .bead-l { font-size: 12px; font-weight: 600; }
+.bead-fig .bead-aa { font-size: 12px; font-weight: 700; }
+.bead-fig .bead-aa.off { font-weight: 400; }
+.bead-fig .bead-h { font-size: 13px; fill: var(--ink); font-weight: 600; }
+.bead-fig .xtick { font-size: 11px; fill: var(--muted); }
+.bead-aas { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.bead-chip { min-width: 2rem; padding: 0.2rem 0.45rem; font: 700 0.8125rem var(--mono); color: var(--sc); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+.bead-chip[aria-pressed="true"] { background: var(--sc); border-color: var(--sc); color: var(--surface); }
+.bead-key .key i { height: 10px; width: 10px; }
