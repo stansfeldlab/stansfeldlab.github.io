@@ -238,26 +238,118 @@
       el.innerHTML = '<h2>What\'s new</h2><ul class="news">' + items.slice(0, 4).map(newsItem).join('') + '</ul>' +
         (items.length > 4 ? '<p class="small"><a href="' + href('news') + '">All news</a></p>' : '') + (rel ? '<p class="small muted">Current data release: <span class="mono">' + esc(rel) + '</span>. ' + '<a href="' + href('api') + '">Releases</a></p>' : '');
     }).catch(function () { var el = document.getElementById('home-news'); if (el) el.remove(); });
-    getJSON('data/stats.json').then(function (d) {
+    Promise.all([getJSON('data/stats.json').catch(function () { return null; }), getJSON('data/growth.json').catch(function () { return null; })]).then(function (res) {
       var el = document.getElementById('home-find'); if (!el) return;
-      var h = {}; d.groups.forEach(function (g) { Object.keys(g.h).forEach(function (aa) { h[aa] = g.h[aa]; }); });
-      var show = [['TRP', 'Tryptophan', 's2'], ['LEU', 'Leucine', 's1'], ['LYS', 'Lysine', 's3']].filter(function (a) { return h[a[0]]; });
-      if (show.length < 3) { el.remove(); return; }
-      var mid = d.bins.map(function (b) { return (b[0] + b[1]) / 2; });
-      function peak(aa) { var v = h[aa], best = 0; v.forEach(function (x, i) { if (x > v[best]) best = i; }); return Math.round(Math.abs(mid[best])); }
-      var W = 520, H = 190, L = 8, R = 8, T = 10, B = 28, x0 = d.bins[0][0], x1 = d.bins[d.bins.length - 1][1], ym = 0;
-      show.forEach(function (a) { h[a[0]].forEach(function (v) { ym = Math.max(ym, v); }); }); ym *= 1.1;
-      function X(z) { return L + (z - x0) / (x1 - x0) * (W - L - R); }
-      function Y(v) { return T + (1 - v / ym) * (H - T - B); }
-      var svg = '<svg class="find-chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Where tryptophan, leucine and lysine sit across the membrane, from all simulations">' +
-        '<rect class="band" x="' + X(-20) + '" y="' + T + '" width="' + (X(20) - X(-20)) + '" height="' + (H - T - B) + '"/>' +
-        '<line class="phos" x1="' + X(-20) + '" x2="' + X(-20) + '" y1="' + T + '" y2="' + (H - B) + '"/><line class="phos" x1="' + X(20) + '" x2="' + X(20) + '" y1="' + T + '" y2="' + (H - B) + '"/>' +
-        [-40, -20, 0, 20, 40].map(function (z) { return '<text class="xtick" x="' + X(z) + '" y="' + (H - B + 14) + '" text-anchor="middle">' + (z < 0 ? '−' + (-z) : z) + '</text>'; }).join('') +
-        '<text class="xtick" x="' + (W - R) + '" y="' + (H - 2) + '" text-anchor="end">Å from bilayer centre</text>' +
-        show.map(function (a) { return '<path class="sline ' + a[2] + '" d="' + h[a[0]].map(function (v, i) { return (i ? 'L' : 'M') + X(mid[i]).toFixed(1) + ',' + Y(v).toFixed(1); }).join('') + '"><title>' + a[1] + '</title></path>'; }).join('') + '</svg>';
-      el.innerHTML = '<h2>What the simulations show</h2><p class="small">Across ' + num(DB.pdb.length) + ' simulations, tryptophan gathers about ' + peak('TRP') + ' Å from the bilayer centre, just inside the lipid phosphates (dotted). Leucine fills the hydrophobic core, and lysine sits beyond the phosphates, about ' + peak('LYS') + ' Å out.</p>' +
-        svg + '<div class="hlegend">' + show.map(function (a) { return '<span class="key ' + a[2] + '"><i></i>' + a[1] + '</span>'; }).join('') + '</div><p class="small"><a href="' + href('stats') + '">All twenty amino acids, and how often each touches lipid and water</a></p>';
-    }).catch(function () { var el = document.getElementById('home-find'); if (el) el.remove(); });
+      var slides = [findDepth(res[0]), findMethods(res[1]), findThick(), findContacts(res[0])].filter(Boolean);
+      if (!slides.length) { el.remove(); return; }
+      findCycle(el, slides);
+    });
+  }
+  /* "What the simulations show" on the home page: a few findings in turn, each a sentence and a small chart */
+  var FW = 520, FH = 190;
+  function findDepth(d) {
+    if (!d) return null;
+    var h = {}; d.groups.forEach(function (g) { Object.keys(g.h).forEach(function (aa) { h[aa] = g.h[aa]; }); });
+    var show = [['TRP', 'Tryptophan', 's2'], ['LEU', 'Leucine', 's1'], ['LYS', 'Lysine', 's3']].filter(function (a) { return h[a[0]]; });
+    if (show.length < 3) return null;
+    var mid = d.bins.map(function (b) { return (b[0] + b[1]) / 2; });
+    function peak(aa) { var v = h[aa], best = 0; v.forEach(function (x, i) { if (x > v[best]) best = i; }); return Math.round(Math.abs(mid[best])); }
+    var L = 8, R = 8, T = 10, B = 28, x0 = d.bins[0][0], x1 = d.bins[d.bins.length - 1][1], ym = 0;
+    show.forEach(function (a) { h[a[0]].forEach(function (v) { ym = Math.max(ym, v); }); }); ym *= 1.1;
+    function X(z) { return L + (z - x0) / (x1 - x0) * (FW - L - R); }
+    function Y(v) { return T + (1 - v / ym) * (FH - T - B); }
+    var svg = '<svg class="find-chart" viewBox="0 0 ' + FW + ' ' + FH + '" role="img" aria-label="Where tryptophan, leucine and lysine sit across the membrane, from all simulations">' +
+      '<rect class="band" x="' + X(-20) + '" y="' + T + '" width="' + (X(20) - X(-20)) + '" height="' + (FH - T - B) + '"/>' +
+      '<line class="phos" x1="' + X(-20) + '" x2="' + X(-20) + '" y1="' + T + '" y2="' + (FH - B) + '"/><line class="phos" x1="' + X(20) + '" x2="' + X(20) + '" y1="' + T + '" y2="' + (FH - B) + '"/>' +
+      [-40, -20, 0, 20, 40].map(function (z) { return '<text class="xtick" x="' + X(z) + '" y="' + (FH - B + 14) + '" text-anchor="middle">' + (z < 0 ? '−' + (-z) : z) + '</text>'; }).join('') +
+      '<text class="xtick" x="' + (FW - R) + '" y="' + (FH - 2) + '" text-anchor="end">Å from bilayer centre</text>' +
+      show.map(function (a) { return '<path class="sline ' + a[2] + '" d="' + h[a[0]].map(function (v, i) { return (i ? 'L' : 'M') + X(mid[i]).toFixed(1) + ',' + Y(v).toFixed(1); }).join('') + '"><title>' + a[1] + '</title></path>'; }).join('') + '</svg>';
+    return { t: 'Where amino acids sit', p: 'Across ' + num(DB.pdb.length) + ' simulations, tryptophan gathers about ' + peak('TRP') + ' Å from the bilayer centre, just inside the lipid phosphates (dotted). Leucine fills the hydrophobic core, and lysine sits beyond the phosphates, about ' + peak('LYS') + ' Å out.',
+      body: svg + '<div class="hlegend">' + show.map(function (a) { return '<span class="key ' + a[2] + '"><i></i>' + a[1] + '</span>'; }).join('') + '</div>', more: [href('stats'), 'All twenty amino acids, and how often each touches lipid and water'] };
+  }
+  function findMethods(g) {
+    var u = g && g.uniprot, per = u && u.per; if (!per || !per.xray || !per.em) return null;
+    var y0 = g.years[0], n = per.xray.length, last = n - 1, cross = null, ym = 0;
+    for (var i = 0; i < n; i++) { ym = Math.max(ym, per.xray[i], per.em[i]); if (cross == null && per.em[i] > per.xray[i] && per.em[i] >= 10) cross = i; }
+    if (cross == null) return null;
+    var full = last - 1, L = 8, R = 8, T = 10, B = 28; ym *= 1.1;
+    function X(i) { return L + i / last * (FW - L - R); }
+    function Y(v) { return T + (1 - v / ym) * (FH - T - B); }
+    function line(v, c) { return '<path class="sline ' + c + '" d="' + v.map(function (x, i) { return (i ? 'L' : 'M') + X(i).toFixed(1) + ',' + Y(x).toFixed(1); }).join('') + '"/>'; }
+    var ticks = []; for (var yr = Math.ceil(y0 / 10) * 10; yr <= y0 + last; yr += 10) ticks.push(yr);
+    var svg = '<svg class="find-chart" viewBox="0 0 ' + FW + ' ' + FH + '" role="img" aria-label="New membrane proteins each year, by X-ray crystallography and cryo-EM">' +
+      '<line class="axis" x1="' + L + '" x2="' + (FW - R) + '" y1="' + (FH - B) + '" y2="' + (FH - B) + '"/>' +
+      ticks.map(function (yr) { return '<text class="xtick" x="' + X(yr - y0) + '" y="' + (FH - B + 14) + '" text-anchor="middle">' + yr + '</text>'; }).join('') +
+      '<rect class="partial" x="' + X(full) + '" y="' + T + '" width="' + (X(last) - X(full)) + '" height="' + (FH - T - B) + '"><title>' + (y0 + last) + ' so far</title></rect>' +
+      line(per.xray, 's1') + line(per.em, 's2') + '</svg>';
+    return { t: 'The cryo-EM era', p: 'Cryo-EM overtook X-ray crystallography as the main source of new membrane proteins in ' + (y0 + cross) + '. In ' + (y0 + full) + ' it gave ' + num(per.em[full]) + ' of the ' + num(per.all[full]) + ' proteins seen for the first time, and X-ray ' + num(per.xray[full]) + '.',
+      body: svg + '<div class="hlegend"><span class="key s1"><i></i>X-ray</span><span class="key s2"><i></i>Cryo-EM</span><span class="key"><span class="sw-partial"></span>' + (y0 + last) + ' so far</span></div>', more: [href('stats'), 'How the database has grown'] };
+  }
+  function findThick() {
+    var v = DB.pdb.map(function (r) { return r[7] && +r[7][0]; }).filter(function (x) { return x > 15 && x < 50; });
+    if (v.length < 100) return null;
+    v.sort(function (a, b) { return a - b; });
+    var med = v[v.length >> 1], lo = 20, hi = 46, bins = []; for (var b = lo; b < hi; b++) bins.push(0);
+    v.forEach(function (x) { var k = Math.floor(x) - lo; if (k >= 0 && k < bins.length) bins[k]++; });
+    function famMed(k) {
+      var h = DB.thick && DB.thick[k]; if (!h) return null;
+      var z = Object.keys(h).map(Number).sort(function (a, b) { return a - b; }), n = 0, t = 0; z.forEach(function (x) { n += h[String(x)] || h[x.toFixed(1)] || 0; });
+      if (n < 30) return null;
+      for (var i = 0; i < z.length; i++) { t += h[String(z[i])] || h[z[i].toFixed(1)] || 0; if (t >= n / 2) return z[i]; }
+      return null;
+    }
+    var bb = famMed('outer_membrane_proteins') || famMed('beta_barrel'), gp = famMed('gpcrs');
+    var L = 8, R = 8, T = 10, B = 28, ym = Math.max.apply(null, bins) * 1.1, bw = (FW - L - R) / bins.length;
+    function X(x) { return L + (x - lo) / (hi - lo) * (FW - L - R); }
+    var svg = '<svg class="find-chart" viewBox="0 0 ' + FW + ' ' + FH + '" role="img" aria-label="How thick the bilayer is next to each protein">' +
+      bins.map(function (c, i) { var h = c / ym * (FH - T - B); return '<rect class="fbar" x="' + (L + i * bw + 1).toFixed(1) + '" y="' + (FH - B - h).toFixed(1) + '" width="' + (bw - 2).toFixed(1) + '" height="' + h.toFixed(1) + '"><title>' + (lo + i) + '–' + (lo + i + 1) + ' Å: ' + num(c) + '</title></rect>'; }).join('') +
+      '<line class="phos" x1="' + X(med) + '" x2="' + X(med) + '" y1="' + T + '" y2="' + (FH - B) + '"/>' +
+      [20, 25, 30, 35, 40, 45].map(function (z) { return '<text class="xtick" x="' + X(z) + '" y="' + (FH - B + 14) + '" text-anchor="middle">' + z + '</text>'; }).join('') +
+      '<text class="xtick" x="' + (FW - R) + '" y="' + (FH - 2) + '" text-anchor="end">bilayer thickness next to the protein, Å</text></svg>';
+    return { t: 'Proteins shape their membrane', p: 'Next to the protein, the bilayer is typically ' + med.toFixed(1) + ' Å thick (dotted)' + (bb && gp ? '. β-barrel outer membrane proteins thin it to about ' + bb + ' Å, while GPCRs hold it at about ' + gp + ' Å.' : ', and each protein thins or thickens it to fit.'),
+      body: svg, more: [href('methods'), 'How the thickness is measured'] };
+  }
+  function findContacts(d) {
+    var o = d && d.overview; if (!o || !o.rows || !o.cols) return null;
+    var order = ['Tail', 'Head', 'Solvent'], rows = order.map(function (k) { return o.rows.filter(function (r) { return r.label === k; })[0]; });
+    if (rows.some(function (r) { return !r; })) return null;
+    var names = { Tail: 'Lipid tails', Head: 'Head groups', Solvent: 'Water' }, L = 86, R = 4, T = 6, cw = (FW - L - R) / o.cols.length, ch = 34;
+    var H = T + ch * 3 + 24;
+    var svg = '<svg class="find-chart" viewBox="0 0 ' + FW + ' ' + H + '" role="img" aria-label="Which amino acids touch lipid tails, head groups and water">' +
+      rows.map(function (r, ri) {
+        return '<text class="xtick" x="' + (L - 6) + '" y="' + (T + ri * ch + ch / 2 + 4) + '" text-anchor="end">' + names[order[ri]] + '</text>' + r.v.map(function (v, ci) {
+          var a = Math.max(0, Math.min(1, v / 100));
+          return '<rect class="fcell" x="' + (L + ci * cw + 1).toFixed(1) + '" y="' + (T + ri * ch + 1) + '" width="' + (cw - 2).toFixed(1) + '" height="' + (ch - 2) + '" style="fill-opacity:' + (0.06 + 0.94 * a).toFixed(2) + '"><title>' + o.cols[ci] + ', ' + names[order[ri]].toLowerCase() + ': ' + v + '</title></rect>';
+        }).join('');
+      }).join('') +
+      o.cols.map(function (c, ci) { return '<text class="xtick" x="' + (L + ci * cw + cw / 2).toFixed(1) + '" y="' + (T + ch * 3 + 15) + '" text-anchor="middle">' + (AA1[c] || c) + '</text>'; }).join('') + '</svg>';
+    function cap(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
+    function top(r) { var b = 0; r.v.forEach(function (v, i) { if (v > r.v[b]) b = i; }); return o.cols[b]; }
+    var nm = { ALA: 'alanine', ARG: 'arginine', ASN: 'asparagine', ASP: 'aspartate', CYS: 'cysteine', GLN: 'glutamine', GLU: 'glutamate', GLY: 'glycine', HIS: 'histidine', ILE: 'isoleucine', LEU: 'leucine', LYS: 'lysine', MET: 'methionine', PHE: 'phenylalanine', PRO: 'proline', SER: 'serine', THR: 'threonine', TRP: 'tryptophan', TYR: 'tyrosine', VAL: 'valine' };
+    var tt = nm[top(rows[0])] || top(rows[0]), th = nm[top(rows[1])] || top(rows[1]), tw = nm[top(rows[2])] || top(rows[2]);
+    var lead = tt === th ? cap(tt) + ' leads in both the tails and the head groups, and ' + tw + ' in the water.' : cap(tt) + ' leads in the tails, ' + th + ' at the head groups and ' + tw + ' in the water.';
+    return { t: 'Who touches what', p: 'How often each amino acid meets lipid tails, head groups and water, darker for more. ' + lead,
+      body: svg, more: [href('stats'), 'Contacts with each part of the lipid'] };
+  }
+  function findCycle(el, slides) {
+    var i = 0, timer = null, still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches, held = false;
+    el.innerHTML = '<div class="find-head"><h2>What the simulations show</h2>' + (slides.length > 1 ? '<div class="find-nav"><button type="button" class="btn ghost" data-f="-1" aria-label="Previous finding">‹</button>' +
+      slides.map(function (s, k) { return '<button type="button" class="find-dot" data-k="' + k + '" aria-label="' + esc(s.t) + '"></button>'; }).join('') + '<button type="button" class="btn ghost" data-f="1" aria-label="Next finding">›</button></div>' : '') + '</div>' +
+      '<div class="find-slide" aria-live="polite"></div>';
+    var box = el.querySelector('.find-slide');
+    function draw(k) {
+      i = (k + slides.length) % slides.length; var s = slides[i];
+      box.innerHTML = '<h3 class="find-t">' + esc(s.t) + '</h3><p class="small">' + s.p + '</p>' + s.body + '<p class="small"><a href="' + s.more[0] + '">' + s.more[1] + '</a></p>';
+      each('.find-dot', function (d) { d.setAttribute('aria-current', +d.getAttribute('data-k') === i ? 'true' : 'false'); });
+    }
+    function run() { clearInterval(timer); if (!still && slides.length > 1) timer = setInterval(function () { if (!held && document.getElementById('home-find') === el && !document.hidden) draw(i + 1); else if (!document.body.contains(el)) clearInterval(timer); }, 9000); }
+    el.addEventListener('mouseenter', function () { held = true; }); el.addEventListener('mouseleave', function () { held = false; });
+    el.addEventListener('focusin', function () { held = true; }); el.addEventListener('focusout', function () { held = false; });
+    el.addEventListener('click', function (ev) {
+      var b = ev.target.closest('[data-f],[data-k]'); if (!b) return;
+      draw(b.hasAttribute('data-f') ? i + +b.getAttribute('data-f') : +b.getAttribute('data-k')); run();
+    });
+    draw(0); run();
   }
   function pageHome() {
     var latest = DB.pdb.slice().sort(function (a, b) { return String(b[5] || '').localeCompare(String(a[5] || '')); }).slice(0, 8);

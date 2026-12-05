@@ -501,6 +501,18 @@ details.stalled li { display: grid; grid-template-columns: 4.5rem minmax(0, 12re
 .find-chart .phos { stroke: var(--muted); stroke-dasharray: 3 3; stroke-width: 1; }
 .find-chart .xtick { font-size: 11px; fill: var(--muted); }
 .find-chart .sline { fill: none; stroke: var(--sc); stroke-width: 2.2; }
+.find-chart .axis { stroke: var(--line); }
+.find-chart .fbar { fill: var(--c1); opacity: 0.8; }
+.find-chart .fcell { fill: var(--c1); }
+.find-chart .partial { fill: var(--tint); }
+.sw-partial { width: 14px; height: 10px; background: var(--tint); border: 1px solid var(--line); display: inline-block; }
+.find-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; flex-wrap: wrap; }
+.find-nav { display: flex; align-items: center; gap: 0.35rem; }
+.find-nav .btn { padding: 0.1rem 0.55rem; font-size: 1.1rem; line-height: 1.4; }
+.find-dot { width: 9px; height: 9px; border-radius: 50%; border: 1px solid var(--c1); background: transparent; padding: 0; cursor: pointer; }
+.find-dot[aria-current="true"] { background: var(--c1); }
+.find-slide { display: grid; gap: 0.5rem; min-height: 22rem; align-content: start; }
+.find-t { font-size: 1rem; margin: 0; }
 .tools-wrap { display: grid; grid-template-columns: minmax(0, 220px) 1fr; gap: 1.5rem; align-items: start; }
 .tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 1rem; }
 .tool h3 { font-size: 1rem; margin-bottom: 0.25rem; }
