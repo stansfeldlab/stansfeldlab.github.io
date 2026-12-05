@@ -124,6 +124,20 @@ figure a { display: block; }
 .split { display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px; align-items: center; }
 .split p { margin: 0; }
 .split.flip figure { order: -1; }
+/* random MemProtMD entry (mpm-random.js) */
+.mpm-well { position: relative; aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; overflow: hidden;
+  background: #fff; border: 1px solid var(--line); border-radius: var(--radius); }
+.mpm-pic { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
+.mpm-pic img { border: 0; border-radius: 0; width: auto; max-width: 92%; max-height: 92%; }
+.mpm-3d { position: absolute; inset: 0; opacity: 0; transition: opacity .6s; }
+.mpm-well.is-3d .mpm-3d { opacity: 1; }
+.mpm-well.is-3d .mpm-pic { visibility: hidden; }
+.mpm-3d .msp-viewport-controls, .mpm-3d .msp-state-snapshot-viewport-controls { display: none !important; }
+#mpm-random figcaption { margin-top: 10px; font-size: .95rem; line-height: 1.4; }
+#mpm-random figcaption span { display: block; color: var(--muted); font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 2px; }
+#mpm-random figcaption a { text-decoration: none; }
+#mpm-random figcaption a:hover { text-decoration: underline; }
+@media (prefers-reduced-motion: reduce) { .mpm-3d { transition: none; } }
 .explore { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-top: 48px; }
 .explore a {
   display: block; padding: 20px 22px; border-radius: var(--radius);

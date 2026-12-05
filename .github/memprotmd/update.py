@@ -858,6 +858,19 @@ def load(path, default):
         return default
 
 
+def write_random(site, index):
+    """data/random.json: 300 entries with pictures, for the random structure on the lab's home page (index.json is
+    too big to load there). The pick changes with each weekly release. Each row: [site ID, folder name on file
+    storage, title]."""
+    import random
+    short = set((index.get('shortFiles') or '').split())
+    no_t = set(index.get('noThumb') or [])
+    rows = [r for r in index['pdb'] if r[0] not in no_t and r[1]]
+    pick = random.Random(str(index.get('built'))).sample(rows, min(300, len(rows)))
+    ox = lambda i: i[8:] if i.startswith('pdb_0000') and i[8:] in short else i
+    dump(os.path.join(site, 'data', 'random.json'), {'built': index.get('built'), 'e': [[r[0], ox(r[0]), r[1]] for r in sorted(pick)]})
+
+
 def dump(path, obj, pretty=False):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     s = json.dumps(obj, indent=2 if pretty else None, separators=None if pretty else (',', ':'), ensure_ascii=False)
@@ -1158,6 +1171,7 @@ def main(site, dry):
             if os.path.exists(os.path.join(entries_dir, site_id(pid) + '.json')):
                 os.remove(os.path.join(entries_dir, site_id(pid) + '.json'))
         dump(os.path.join(site, 'data', 'index.json'), index)
+        write_random(site, index)
         for db, d in details.items():
             dump(os.path.join(site, 'data', 'groups', db + '.json'), d)
         dump(os.path.join(site, 'data', 'status.json'), status)
