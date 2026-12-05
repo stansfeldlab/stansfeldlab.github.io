@@ -132,6 +132,8 @@ figure a { display: block; }
 .mpm-3d { position: absolute; inset: 0; opacity: 0; transition: opacity .6s; }
 .mpm-well.is-3d .mpm-3d { opacity: 1; }
 .mpm-well.is-3d .mpm-pic { visibility: hidden; }
+.mpm-logo { position: absolute; left: 10px; top: 10px; z-index: 2; line-height: 0; }
+.mpm-logo img { width: 34px; height: 34px; border: 0; border-radius: 6px; background: #1f499e; box-shadow: 0 2px 8px rgba(16, 26, 48, .18); }
 .mpm-btn { position: absolute; right: 10px; bottom: 10px; z-index: 2; font: 600 .9rem var(--sans); color: var(--accent);
   background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; cursor: pointer; box-shadow: 0 2px 10px rgba(16, 26, 48, .15); }
 .mpm-btn:hover { border-color: var(--accent); }

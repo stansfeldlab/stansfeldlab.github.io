@@ -15,10 +15,8 @@
   fetch('memprotmd/data/random.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
     if (!d || !d.e || !d.e.length) return;
     var e = d.e[Math.floor(Math.random() * d.e.length)], id = e[0], ox = e[1], link = 'memprotmd/#/ref/PDB/' + id;
-    box.innerHTML = '<div class="mpm-well"><a class="mpm-pic" href="' + link + '"><img src="' + STORE + 'databases/PDB/thumbs/' + ox + '.jpg" alt="PDB ' + code(id) + ' in its simulated lipid bilayer"></a></div>' +
+    box.innerHTML = '<div class="mpm-well"><a class="mpm-logo" href="memprotmd/" aria-label="MemProtMD"><img src="memprotmd/logo.svg" alt=""></a><a class="mpm-pic" href="' + link + '"><img src="' + STORE + 'databases/PDB/thumbs/' + ox + '.jpg" onerror="this.onerror=null;this.src=\'memprotmd/thumbs/pdb/' + id + '.jpg\'" alt="PDB ' + code(id) + ' in its simulated lipid bilayer"></a></div>' +
       '<figcaption><span>Random MemProtMD entry</span><a href="' + link + '"><b>' + code(id) + '</b> ' + esc(title(e[2])) + '</a></figcaption>';
-    var img = box.querySelector('img');
-    img.onerror = function () { img.onerror = null; img.src = 'memprotmd/thumbs/pdb/' + id + '.jpg'; };
     var wide = window.matchMedia && window.matchMedia('(min-width: 900px)').matches;
     var save = navigator.connection && navigator.connection.saveData;
     if (!wide || save) {
