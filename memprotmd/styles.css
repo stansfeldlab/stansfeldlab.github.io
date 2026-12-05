@@ -133,7 +133,7 @@ a.chip:hover, button.chip:hover { border-color: var(--brand); color: var(--brand
 .hero-new .t:hover { color: var(--brand); }
 .hero-new .k { font-size: 0.8125rem; color: var(--muted); }
 .hero-new .molbar { gap: 0.4rem; }
-@media (max-width: 1099px) { .hero-new { display: none; } }
+@media (max-width: 1099px) { .hero { flex-direction: column; gap: 1.5rem; } .hero-new { flex: none; width: 100%; max-width: 420px; } }
 .hero h1 { max-width: 15em; }
 .hero .lede { max-width: 40rem; color: var(--muted); font-size: 1.0625rem; }
 .hero .find { max-width: 40rem; }
