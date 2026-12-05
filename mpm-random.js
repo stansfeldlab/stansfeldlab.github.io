@@ -15,13 +15,25 @@
   fetch('memprotmd/data/random.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
     if (!d || !d.e || !d.e.length) return;
     var e = d.e[Math.floor(Math.random() * d.e.length)], id = e[0], ox = e[1], link = 'memprotmd/#/ref/PDB/' + id;
-    box.innerHTML = '<div class="mpm-well"><a class="mpm-pic" href="' + link + '"><img src="' + STORE + 'databases/PDB/thumbs/' + ox + '.jpg" alt="PDB ' + code(id) + ' in its simulated lipid bilayer"></a></div>' +
+    box.innerHTML = '<div class="mpm-well"><a class="mpm-logo" href="memprotmd/" aria-label="MemProtMD"><img src="memprotmd/logo.svg" alt=""></a><a class="mpm-pic" href="' + link + '"><img src="' + STORE + 'databases/PDB/thumbs/' + ox + '.jpg" onerror="this.onerror=null;this.src=\'memprotmd/thumbs/pdb/' + id + '.jpg\'" alt="PDB ' + code(id) + ' in its simulated lipid bilayer"></a></div>' +
       '<figcaption><span>Random MemProtMD entry</span><a href="' + link + '"><b>' + code(id) + '</b> ' + esc(title(e[2])) + '</a></figcaption>';
-    var img = box.querySelector('img');
-    img.onerror = function () { img.onerror = null; img.src = 'memprotmd/thumbs/pdb/' + id + '.jpg'; };
     var wide = window.matchMedia && window.matchMedia('(min-width: 900px)').matches;
     var save = navigator.connection && navigator.connection.saveData;
-    if (!wide || save) return;
+    if (!wide || save) {
+      /* phones: the picture, which opens in 3D when clicked or with the button */
+      var well = box.querySelector('.mpm-well'), btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'mpm-btn'; btn.textContent = '3D view';
+      var open = function (ev) {
+        if (ev) ev.preventDefault();
+        if (btn.disabled) return;
+        btn.disabled = true; btn.textContent = 'Loading…'; show3d(well, id, ox, function () { btn.disabled = false; btn.textContent = '3D view'; });
+      };
+      btn.addEventListener('click', open);
+      /* clicking the picture opens the entry here in 3D; the caption links to its MemProtMD page */
+      box.querySelector('.mpm-pic').addEventListener('click', open);
+      well.appendChild(btn);
+      return;
+    }
     var go = function () { (window.requestIdleCallback || function (f) { setTimeout(f, 300); })(function () { show3d(box.querySelector('.mpm-well'), id, ox); }); };
     if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
   }).catch(function () {});
@@ -74,7 +86,7 @@
       ] }] }] }] } };
   }
 
-  function show3d(well, id, ox) {
+  function show3d(well, id, ox, failed) {
     if (!well) return;
     var src;
     Promise.all([loadMolstar(), fetch(STORE + 'simulations/' + ox + '_default_dppc/files/structures/web_vis.pdb').then(function (r) { if (!r.ok) throw 0; return r.text(); })]).then(function (r) {
@@ -90,6 +102,6 @@
         var cam = function () { try { vw.plugin.canvas3d.setProps({ camera: { mode: 'orthographic', helper: { axes: { name: 'off', params: {} } } } }); } catch (e) {} }; cam();
         return vw.loadMvsData(JSON.stringify(tree(src)), 'mvsj', { doNotReportErrors: true }).then(function () { cam(); well.classList.add('is-3d'); });
       });
-    }).catch(function () { var h = well.querySelector('.mpm-3d'); if (h) h.remove(); });
+    }).catch(function () { var h = well.querySelector('.mpm-3d'); if (h) h.remove(); if (failed) failed(); });
   }
 })();
