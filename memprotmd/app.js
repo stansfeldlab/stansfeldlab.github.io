@@ -975,7 +975,7 @@
     var LH = alnPair(d) ? 14 : ALN_LH;
     var RL = 18, lg = size(logo, W, LH + RL + 5), big = 40; lg.translate(0, 5);
     lg.font = '700 ' + big + 'px ' + getComputedStyle(document.body).fontFamily; lg.textBaseline = 'alphabetic'; lg.textAlign = 'left';
-    var COL = function (a) { return 'AVLIMFWC'.indexOf(a) >= 0 ? C.ink : 'KRH'.indexOf(a) >= 0 ? '#2f6fd0' : 'DE'.indexOf(a) >= 0 ? '#c43c4b' : 'PG'.indexOf(a) >= 0 ? '#d98a00' : '#17946b'; };
+    var COL = function (a) { return aaCol(a, C.ink); };
     var capH = big * 0.72;
     for (var c = 0; c < (alnPair(d) ? 0 : L); c++) {
       var cnt = {}, tot = 0, sum = 0, nv = 0;
@@ -1956,7 +1956,12 @@
   /* ---------- chain analysis: topology and sequence views, drawn from each simulation's own files ---------- */
   var YAML_LIB = CFG.yaml || 'https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js', yamlLib = null, CHAIN_DATA = {};
   var AA1 = { ALA: 'A', ARG: 'R', ASN: 'N', ASP: 'D', CYS: 'C', GLN: 'Q', GLU: 'E', GLY: 'G', HIS: 'H', ILE: 'I', LEU: 'L', LYS: 'K', MET: 'M', PHE: 'F', PRO: 'P', SER: 'S', THR: 'T', TRP: 'W', TYR: 'Y', VAL: 'V', HSD: 'H', HSE: 'H', HSP: 'H', HIE: 'H', HID: 'H', CYX: 'C', MSE: 'M' };
-  var OVERLAYS = [['Secondary structure', null], ['Lipids', 'lipids'], ['Tails', 'group=Tail'], ['Heads', 'group=Head'], ['Solvent', 'group=Solvent'], ['Upper leaflet', 'leaflet=a'], ['Lower leaflet', 'leaflet=b']];
+
+  /* amino-acid colours, one scheme across the site (alignment logo, lipid-bead panel): positive blue, His pale blue,
+     negative red, hydrophobic black, aromatic purple, Cys gold, polar green, Gly and Pro orange */
+  var AA_GROUPS = [['KR', '#2f6fd0', 'Positive'], ['H', '#5b9ae0', 'His'], ['DE', '#c43c4b', 'Negative'], ['AILVM', null, 'Hydrophobic'],
+    ['FWY', '#7a4fc4', 'Aromatic'], ['C', '#c09000', 'Cys'], ['STNQ', '#17946b', 'Polar'], ['GP', '#e07b1a', 'Gly, Pro']];
+  function aaCol(a, ink) { for (var k = 0; k < AA_GROUPS.length; k++) if (AA_GROUPS[k][0].indexOf(a) >= 0) return AA_GROUPS[k][1] || ink || 'var(--ink)'; return ink || 'var(--ink)'; }  var OVERLAYS = [['Secondary structure', null], ['Lipids', 'lipids'], ['Tails', 'group=Tail'], ['Heads', 'group=Head'], ['Solvent', 'group=Solvent'], ['Upper leaflet', 'leaflet=a'], ['Lower leaflet', 'leaflet=b']];
   var BEADS = ['Choline', 'Phosphate', 'Glycerol', 'Tail_1', 'Tail_2', 'Tail_3', 'Tail_4'];
   function loadYaml() {
     if (window.jsyaml) return Promise.resolve(window.jsyaml);
@@ -2820,7 +2825,7 @@
      amino acid (with a ranking for the chosen bead), and each amino acid's rank from choline down to the tail end.
      Amino acids take the sequence logo's colours; beads choline blue, phosphate orange, glycerol red, tails grey. */
   var BEADS = ['Choline', 'Phosphate', 'Glycerol', 'Tail 1', 'Tail 2', 'Tail 3', 'Tail 4'], BEAD_COL = ['#378add', '#e8862a', '#d9473f', '#888780', '#888780', '#888780', '#888780'];
-  function aaLogoCol(a) { return 'AVLIMFWC'.indexOf(a) >= 0 ? 'var(--ink)' : 'KRH'.indexOf(a) >= 0 ? '#2f6fd0' : 'DE'.indexOf(a) >= 0 ? '#c43c4b' : 'PG'.indexOf(a) >= 0 ? '#d98a00' : '#17946b'; }
+  function aaLogoCol(a) { return aaCol(a); }
   function beadPanel(t) {
     if (!t || !t.rows) return '';
     var ok = BEADS.every(function (b) { return t.rows.some(function (r) { return r.label === b; }); });
@@ -2828,7 +2833,7 @@
     return '<section class="panel stack" id="bead-panel"><div class="head-row" style="margin:0"><h2>Which lipid beads each amino acid touches</h2>' +
       '<div class="seg" role="group" aria-label="View"><button type="button" data-bv="lipid" aria-pressed="true">Lipid</button><button type="button" data-bv="rank" aria-pressed="false">Rank changes</button></div></div>' +
       '<p class="small muted" style="max-width:46rem" id="bead-note"></p><div id="bead-fig" class="bead-fig"></div><div class="bead-aas" id="bead-aas"></div>' +
-      '<div class="hlegend bead-key">' + [['AVLIMFWC', 'var(--ink)'], ['KRH', '#2f6fd0'], ['DE', '#c43c4b'], ['PG', '#d98a00'], ['STNQY', '#17946b']].map(function (k) { return '<span class="key" style="--sc:' + k[1] + '"><i></i>' + k[0] + '</span>'; }).join('') + '</div></section>';
+      '<div class="hlegend bead-key">' + AA_GROUPS.map(function (k) { return '<span class="key" style="--sc:' + (k[1] || 'var(--ink)') + '"><i></i>' + k[0] + '</span>'; }).join('') + '</div></section>';
   }
   function beadWire(t) {
     var box = document.getElementById('bead-panel'); if (!box) return;
