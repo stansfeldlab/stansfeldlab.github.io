@@ -955,7 +955,7 @@
   /* one entry's chain, with its thinning, turned over if the entry is shown flipped */
   function chainRows(pdb, ch) {
     return Promise.all([chainData(STORE + 'simulations/' + oxId(pdb) + '_default_dppc/'), getJSON('data/entries/' + pdb + '.json').catch(function () { return {}; })]).then(function (res) {
-      var d = res[0], rec = res[1], rows = d && d.csv ? d.csv.rows.filter(function (r) { return r.chainID === ch && (r.chainInstance === '1' || r.chainInstance === undefined); }) : [];
+      var d = res[0], rec = res[1], rows = d && d.csv ? chainRows(d.csv.rows, ch) : [];
       var th = rec.sim && rec.sim.thinning; if (typeof th === 'string') { try { th = JSON.parse(th.replace(/'/g, '"')); } catch (e) { th = null; } }
       if (isFlip(pdb)) { rows = flipRows(rows); th = flipTh(th); }
       return { pdb: pdb, ch: ch, rows: rows, th: th };
@@ -2256,7 +2256,8 @@
   var AA_GROUPS = [['KR', '#2f6fd0', 'Positive'], ['H', '#5b9ae0', 'His'], ['DE', '#c43c4b', 'Negative'], ['AILVM', null, 'Hydrophobic'],
     ['FWY', '#7a4fc4', 'Aromatic'], ['C', '#c09000', 'Cys'], ['STNQ', '#17946b', 'Polar'], ['GP', '#e07b1a', 'Gly, Pro']];
   function aaCol(a, ink) { for (var k = 0; k < AA_GROUPS.length; k++) if (AA_GROUPS[k][0].indexOf(a) >= 0) return AA_GROUPS[k][1] || ink || 'var(--ink)'; return ink || 'var(--ink)'; }  var OVERLAYS = [['Secondary structure', null], ['Lipids', 'lipids'], ['Tails', 'group=Tail'], ['Heads', 'group=Head'], ['Solvent', 'group=Solvent'], ['Upper leaflet', 'leaflet=a'], ['Lower leaflet', 'leaflet=b']];
-  var BEADS = ['Choline', 'Phosphate', 'Glycerol', 'Tail_1', 'Tail_2', 'Tail_3', 'Tail_4'];
+  /* named apart from the lipid-contacts panel's BEADS further down, which would otherwise replace this list (var hoisting) */
+  var SEQ_BEADS = ['Choline', 'Phosphate', 'Glycerol', 'Tail_1', 'Tail_2', 'Tail_3', 'Tail_4'];
   function loadYaml() {
     if (window.jsyaml) return Promise.resolve(window.jsyaml);
     if (yamlLib) return yamlLib;
@@ -2288,7 +2289,7 @@
   function seqTracks(head) {
     function cols(re) { return head.filter(function (h) { return re.test(h); }); }
     var t = [['Flip-flops', cols(/^leaflet=flip$/)], ['Water', cols(/^resname=W$/)], ['Ions', cols(/^resname=ION$/)]];
-    ['a', 'b'].forEach(function (l) { BEADS.forEach(function (b) { t.push([(l === 'a' ? 'Upper' : 'Lower') + ' ' + b.replace('_', ' ').toLowerCase(), cols(new RegExp('^leaflet=' + l + ';resname=[^;]+;bead=' + b + '$'))]); }); });
+    ['a', 'b'].forEach(function (l) { SEQ_BEADS.forEach(function (b) { t.push([(l === 'a' ? 'Upper' : 'Lower') + ' ' + b.replace('_', ' ').toLowerCase(), cols(new RegExp('^leaflet=' + l + ';resname=[^;]+;bead=' + b + '$'))]); }); });
     return t.filter(function (x) { return x[1].length; });
   }
   function trackVal(row, cols) { var v = 0; cols.forEach(function (c) { v += parseFloat(row[c]) || 0; }); return Math.min(1, v); }
@@ -2838,14 +2839,20 @@
     return '<svg class="snake wheel" viewBox="' + x0.toFixed(1) + ' ' + y0.toFixed(1) + ' ' + VW.toFixed(1) + ' ' + VH.toFixed(1) + '" width="' + Math.round(VW) + '" height="' + Math.round(VH) + '" role="img" aria-label="Top view of the chain from the upper leaflet">' + h + '</svg>';
   }
 
+  /* a chain's residues from its first copy in the simulation; the copies are not always numbered from 1 (3M9I's chain A is copy 5) */
+  function chainRows(csvRows, chain) {
+    var first = null;
+    csvRows.forEach(function (r) { if (r.chainID === chain) { var i = r.chainInstance === undefined ? 1 : +r.chainInstance; if (first === null || i < first) first = i; } });
+    return csvRows.filter(function (r) { return r.chainID === chain && (r.chainInstance === undefined ? 1 : +r.chainInstance) === first; });
+  }
   function chainView(pdb, base, chain, th, st) {
     var host = document.getElementById('chain-view'); if (!host) return;
     var cv = st.cv && st.cv.chain === chain ? st.cv : (st.cv = { chain: chain, ov: 0, sel: null, anchor: null, view: 'topo' });
     chainData(base).then(function (d) {
       host = document.getElementById('chain-view'); if (!host || route.current.indexOf('ref/PDB/' + pdb) !== 0) return;
-      var rows = d.csv ? d.csv.rows.filter(function (r) { return r.chainID === chain && (r.chainInstance === '1' || r.chainInstance === undefined); }) : [];
+      var rows = d.csv ? chainRows(d.csv.rows, chain) : [];
       if (rows.length && isFlip(pdb)) rows = flipRows(rows);
-      var ct = !rows.length && d.topo && (d.topo.topology || []).filter(function (t) { return t.chainID === chain && +t.chainInstance === 1; })[0];
+      var ct = !rows.length && d.topo && (d.topo.topology || []).filter(function (t) { return t.chainID === chain; }).sort(function (a, b) { return (+a.chainInstance || 1) - (+b.chainInstance || 1); })[0];
       /* the pipeline's file numbers residues along the whole table, so later chains are shifted back to their own rows */
       if (ct && !ct.shifted) { var off = d.csv && rows.length ? d.csv.rows.indexOf(rows[0]) : 0; ct.shifted = true; if (off > 0) (ct.segments || []).forEach(function (sg) { (sg.elements || []).forEach(function (el) { el.resIdxs = (el.resIdxs || []).map(function (i) { return i - off; }); }); }); }
       if (!ct && rows.length) { try { ct = topoBuild(rows, th && th.bulk_mid != null ? +th.bulk_mid : 0); if (!ct.segments.length) ct = null; } catch (e) { ct = null; } }
@@ -3568,11 +3575,11 @@
       function obj(v) { if (v && typeof v === 'object') return v; try { return JSON.parse(String(v).replace(/'/g, '"').replace(/\bTrue\b/g, 'true').replace(/\bFalse\b/g, 'false').replace(/\bNone\b/g, 'null')); } catch (e) { return {}; } }
       var sims = rec.map(function (r) { return (r && r.sim) || {}; }), th = sims.map(function (s) { return obj(s.thinning); }), val = sims.map(function (s) { return obj(s.sim_validate); });
       var chainsOf = sims.map(function (s) { var c = obj(s.chains); return Array.isArray(c) ? c : []; });
-      function chainIds(i) { var d = dat[i]; if (!d || !d.csv) return []; var seen = {}, out = []; d.csv.rows.forEach(function (r) { if ((r.chainInstance === '1' || r.chainInstance === undefined) && !seen[r.chainID]) { seen[r.chainID] = 1; out.push(r.chainID); } }); return out; }
+      function chainIds(i) { var d = dat[i]; if (!d || !d.csv) return []; var seen = {}, out = []; d.csv.rows.forEach(function (r) { if (!seen[r.chainID]) { seen[r.chainID] = 1; out.push(r.chainID); } }); return out; }
       var ids = [chainIds(0), chainIds(1)];
       [0, 1].forEach(function (i) { var m = chainsOf[i].filter(function (c) { return c.type === 'membrane spanning'; })[0]; st.ch[i] = m && ids[i].indexOf(m.chainID) >= 0 ? m.chainID : ids[i][0] || null; });
       function rowsOf(i) {
-        var d = dat[i], rows = d && d.csv ? d.csv.rows.filter(function (r) { return r.chainID === st.ch[i] && (r.chainInstance === '1' || r.chainInstance === undefined); }) : [];
+        var d = dat[i], rows = d && d.csv ? chainRows(d.csv.rows, st.ch[i]) : [];
         return st.flip[i] ? flipRows(rows) : rows;
       }
       function thOf(i) { return st.flip[i] ? flipTh(th[i]) : th[i]; }
