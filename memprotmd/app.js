@@ -30,6 +30,14 @@
   function colThumb(db, acc) { if (DERIVED[db] || NOG[db + '|' + acc]) { var m = sample(db, acc); return m ? pdbThumb(m) : null; } return 'thumbs/' + db + '/' + enc(acc) + '.jpg'; }
   function sample(db, acc) { var c = colById[db + '|' + acc]; if (!c) return null; var m = members(c); for (var i = 0; i < m.length; i++) if (!NOT[m[i]] && byId[m[i]]) return m[i]; return null; }
   function remote(path) { return CFG.remoteImages === false ? null : STORE + path; }
+  /* one quiet line crediting a description taken from elsewhere: "From Wikipedia: Transmembrane protein · CC BY-SA" */
+  function srcCredit(cr) {
+    if (!cr || !cr.origin) return '';
+    var wiki = /wikipedia\.org/i.test(cr.origin), page = '';
+    try { page = decodeURIComponent(cr.origin.split('/').pop()).replace(/_/g, ' '); } catch (e) { page = ''; }
+    var who = wiki ? 'Wikipedia' + (page ? ': ' + page : '') : String(cr.owner || 'source').replace(/\s+and contributors$/i, '');
+    return '<p class="small muted src-credit">From ' + extA(cr.origin, esc(who) + ' ↗') + (cr.terms ? ' · ' + extA(cr.terms, wiki ? 'CC BY-SA' : 'reuse terms') : '') + '</p>';
+  }
   function imgUrl(kind, a) {
     var p = a.split('/');
     if (kind === 'pdb100') return pdbThumb(a);
@@ -624,7 +632,7 @@
       var h = '<div class="stack-lg"><div class="pagehead">' + crumbs([['Home', href('home')]].concat(line.slice(0, -1).map(function (l) { return [ttl(colById[l].title), refHref(colById[l].db, colById[l].acc)]; })).concat([[ttl(c.title), null]])) +
         '<h1>' + (c.full && c.full !== c.title ? 'Ligand ' + esc(c.title) : ttl(c.title)) + '</h1><div class="idline"><span class="tag">' + esc((DBNAMES[db] || db) + ' · ' + acc) + '</span><span>' + num(c.n) + ' simulated structures</span>' + (c.sub ? '<span>' + esc(c.sub) + '</span>' : '')  + '</div>' +
         (c.full && c.full !== c.title ? (c.full.length > 160 ? '<details class="lig-full"><summary class="small">Full chemical name</summary><p class="small muted">' + esc(c.full) + '</p></details>' : '<p class="small muted lig-full">' + esc(c.full) + '</p>') : '') +
-        (f.description ? '<p style="max-width:46rem">' + esc(f.description) + (f.description_copyright ? ' <span class="small muted">Text by ' + esc(f.description_copyright.owner) + ', ' + extA(f.description_copyright.origin, 'original') + ', ' + extA(f.description_copyright.terms, 'terms') + '.</span>' : '') + '</p>' : '') +
+        (f.description ? '<p style="max-width:46rem">' + esc(f.description) + '</p>' + srcCredit(f.description_copyright) : '') +
         (f.keywords_string || f.auto_keywords ? '<p class="small muted">Keywords: ' + esc(f.keywords_string || f.auto_keywords) + '</p>' : '') +
         (f.href ? '<p class="small">' + extA(f.href, 'View this group at ' + esc((f.copyright && f.copyright.owner) || 'its source') + ' ↗') + '</p>' : '') + '</div>' +
         '<div class="' + (hero ? 'cols' : 'stack') + '"><div class="stack">' +
