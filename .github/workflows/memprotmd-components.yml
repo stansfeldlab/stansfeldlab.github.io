@@ -1,0 +1,59 @@
+# MemProtMD components: every Monday (and when run by hand) builds the experimental-structure overlay for the 3D
+# viewer. For each entry whose simulation has changed (or that has no overlay yet) it reads the deposited mmCIF from
+# the PDB and the simulation snapshot from file storage, labels every component (protein, Fabs and nanobodies,
+# fusion partners, G proteins, lipids, ligands, ions, detergents, additives, glycans) and superposes biological
+# assembly 1 onto the snapshot. Writes memprotmd/data/components/. The script is .github/memprotmd/components.py;
+# the classifier is in .github/memprotmd/components/. A run that reaches its time limit starts the next one.
+name: MemProtMD components
+
+on:
+  schedule:
+    - cron: '23 5 * * 1'   # Mondays 05:23 UTC, after the residues build
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Rebuild every entry, not only the changed ones
+        type: boolean
+        default: false
+      only:
+        description: Only these entries, comma separated (e.g. pdb_00001bl8,pdb_00002rh1), to try it out
+        type: string
+        default: ''
+
+permissions:
+  contents: write
+  pages: write
+  actions: write
+
+concurrency:
+  group: memprotmd-update
+  cancel-in-progress: false
+
+jobs:
+  components:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    steps:
+      - uses: actions/checkout@v5
+        with: { fetch-depth: 1 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install pyyaml==6.0.2 biopython==1.84 numpy
+      - name: Build
+        run: python .github/memprotmd/components.py memprotmd build --minutes=150 ${{ inputs.force && '--force' || '' }} ${{ inputs.only && format('--only={0}', inputs.only) || '' }}
+      - name: Carry on if stopped at the time limit
+        if: hashFiles('build/partial') != ''
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: gh workflow run memprotmd-components.yml --ref ${{ github.ref_name }} -f force=false
+      - name: Commit
+        if: hashFiles('build/changed') != ''
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          # set for the rebase as well as the commit: the rebase rewrites the commit when main has moved on during the run
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A memprotmd/data/components .github/memprotmd/components_state.json
+          git commit -q -m "MemProtMD experimental-structure overlays" || exit 0
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 10; done
+          # pushes made with the workflow token do not always start a Pages build, so ask for one
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" >/dev/null || echo "Pages will rebuild on its next run."

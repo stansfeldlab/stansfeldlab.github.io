@@ -666,3 +666,8 @@ details.dl[open] > summary { border-color: var(--muted); }
 .bead-chip { min-width: 2rem; padding: 0.2rem 0.45rem; font: 700 0.8125rem var(--mono); color: var(--sc); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
 .bead-chip[aria-pressed="true"] { background: var(--sc); border-color: var(--sc); color: var(--surface); }
 .bead-key .key i { height: 10px; width: 10px; }
+
+/* experimental-structure overlay: one toggle per class, with its colour */
+.expseg button { display: inline-flex; align-items: center; gap: 0.35rem; }
+.expseg button[aria-pressed="false"] { opacity: 0.55; }
+.expdot { width: 0.6rem; height: 0.6rem; border-radius: 50%; display: inline-block; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15); }
