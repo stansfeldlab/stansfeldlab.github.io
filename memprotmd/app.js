@@ -26,7 +26,8 @@
   var PH = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#fff"/><rect y="38" width="100" height="24" fill="#eaf0fb"/><g fill="#1f499e" opacity=".45"><rect x="33" y="24" width="8" height="52" rx="4"/><rect x="46" y="20" width="8" height="60" rx="4"/><rect x="59" y="24" width="8" height="52" rx="4"/></g></svg>');
   window.mpmPh = function (el) { el.onerror = null; el.src = PH; };
   /* Thumbnails are hosted with the site. Full-size renders stay on file storage and fall back to the thumbnail. */
-  function pdbThumb(id) { return NOT[id] ? null : 'thumbs/pdb/' + id + '.jpg'; }
+  /* the site's own copy, or for an entry still without one (its picture drawn after it was listed), Oxford's */
+  function pdbThumb(id) { return NOT[id] ? remote('databases/PDB/thumbs/' + oxId(id) + '_250.jpg') : 'thumbs/pdb/' + id + '.jpg'; }
   function colThumb(db, acc) { if (DERIVED[db] || NOG[db + '|' + acc]) { var m = sample(db, acc); return m ? pdbThumb(m) : null; } return 'thumbs/' + db + '/' + enc(acc) + '.jpg'; }
   function sample(db, acc) { var c = colById[db + '|' + acc]; if (!c) return null; var m = members(c); for (var i = 0; i < m.length; i++) if (!NOT[m[i]] && byId[m[i]]) return m[i]; return null; }
   function remote(path) { return CFG.remoteImages === false ? null : STORE + path; }

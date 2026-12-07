@@ -1018,7 +1018,19 @@ def main(site, dry):
                 details.setdefault(db, {})[db + '|' + acc] = d
         cols[db] = rows
 
-    # thumbnails: new entries and groups without one yet
+    # thumbnails: new entries and groups without one yet. An entry's picture is fetched with its record, but Oxford
+    # can draw it after the simulation is listed, so one missing then was never fetched again (11ID had none in the
+    # lists while its own page, which loads Oxford's picture directly, had one): try again for every entry still
+    # without one, a few hundred a run.
+    retry = [pid for pid in sorted(ref_by) if not os.path.exists(os.path.join(site, 'thumbs', 'pdb', sid[pid] + '.jpg'))]
+    for pid in ([] if dry else retry[:400]):
+        img = get(DATA + 'databases/PDB/thumbs/%s_250.jpg' % pid)
+        if img:
+            os.makedirs(os.path.join(site, 'thumbs', 'pdb'), exist_ok=True)
+            with open(os.path.join(site, 'thumbs', 'pdb', sid[pid] + '.jpg'), 'wb') as f:
+                f.write(img)
+    if retry:
+        print('Thumbnails: %d entries had none; tried %d' % (len(retry), min(len(retry), 0 if dry else 400)))
     no_t = sorted(sid[pid] for pid in ref_by if not os.path.exists(os.path.join(site, 'thumbs', 'pdb', sid[pid] + '.jpg')))
     no_g = []
     for db, rows in cols.items():
