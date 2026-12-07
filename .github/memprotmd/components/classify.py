@@ -28,7 +28,7 @@ from Bio.PDB.Superimposer import Superimposer
 
 from helpers import as_list, detect_helpers
 
-VERSION = 5   # bump to rebuild every entry's file
+VERSION = 6   # bump to rebuild every entry's file
 WATER = {"HOH", "WAT", "DOD", "H2O", "SOL", "TIP3"}
 IONS = {"NA", "K", "CA", "MG", "ZN", "CL", "MN", "MN3", "FE", "FE2", "CU", "CU1",
         "CO", "NI", "CD", "RB", "CS", "BA", "SR", "LI", "BR", "IOD", "F", "TL", "HG"}
@@ -220,6 +220,42 @@ def superpose(dep_segs, entry_path):
             aln = aligner.align(sa, sb)[0]
             memo[(sa, sb)] = [ij for (s1, e1), (s2, e2) in zip(*aln.aligned) for ij in zip(range(s1, e1), range(s2, e2))]
         return [(a[i], b[j]) for i, j in memo[(sa, sb)]]
+
+    def idx(a, b):
+        pair(a, b)
+        return memo[("".join(x for _, x in a), "".join(x for _, x in b))]
+
+    def good(a, b, ij):
+        same = sum(a[i][1] == b[j][1] for i, j in ij)
+        return same if len(ij) >= 5 and same >= 0.8 * len(ij) and len(ij) >= 0.5 * min(len(a), len(b)) else 0
+
+    carved = []
+    # 0. carve: two chains' ends can lie within a bond length of each other in the snapshot (1BL8: one KcsA chain ends
+    #    3.5 A from where the next begins), so a piece may hold more than one chain. Each deposited chain takes the
+    #    stretch of a piece it aligns to, best first; what is left of the piece stays available to the others.
+    pieces, todo = [seg for _, seg in ent_pieces], set(range(len(dep_segs)))
+    while todo:
+        best = None
+        for i in todo:
+            for j, b in enumerate(pieces):
+                if b is None:
+                    continue
+                ij = idx(dep_segs[i][1], b)
+                sc = good(dep_segs[i][1], b, ij)
+                if sc and (best is None or sc > best[0]):
+                    best = (sc, i, j, ij)
+        if best is None:
+            break
+        _, i, j, ij = best
+        b, lo, hi = pieces[j], ij[0][1], ij[-1][1]
+        if lo < 5 and len(b) - hi - 1 < 5:
+            pieces[j] = None   # the whole piece is this chain
+        else:
+            pieces[j] = None
+            pieces += [x for x in (b[:lo], b[hi + 1:]) if len(x) >= 5]
+        carved.append(b[lo:hi + 1])
+        todo.discard(i)
+    ent_pieces = [("piece%d" % k, x) for k, x in enumerate(carved + [x for x in pieces if x])]
 
     # 1. sequence matching: score = identical pairs; accept if most of the shorter partner is paired and identity is high
     cand = {}
