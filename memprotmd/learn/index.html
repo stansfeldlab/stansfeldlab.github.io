@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<base href="../">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Learn to use MemProtMD · MemProtMD</title>
+<meta name="description" content="Sixteen illustrated exercises on MemProtMD: finding structures, reading topology, snake plots and helical wheels, alignments, consensus, the 3D view and downloading data.">
+<link rel="canonical" href="https://stansfeldlab.github.io/memprotmd/learn/">
+<!-- og -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MemProtMD">
+<meta property="og:title" content="Learn to use MemProtMD · MemProtMD">
+<meta property="og:description" content="Sixteen illustrated exercises on MemProtMD: finding structures, reading topology, snake plots and helical wheels, alignments, consensus, the 3D view and downloading data.">
+<meta property="og:url" content="https://stansfeldlab.github.io/memprotmd/learn/">
+<meta property="og:image" content="https://stansfeldlab.github.io/memprotmd/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mr Membrane Protein in a lipid bilayer, beside the MemProtMD name">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /og -->
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400..700;1,400&family=Roboto+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="mpm-app"><main class="wrap" style="padding-block:2rem"><article class="prose learn"><h1>Learn to use MemProtMD</h1>
+<p>Sixteen short exercises that take you through the site, from finding a structure to downloading figures and data. Each one takes a few minutes. They use well-known proteins, the β2-adrenergic receptor, the potassium channel KcsA, the iron transporter FepA and bacteriorhodopsin, so you can check what you see against what you know. Answers are hidden under each question. How the data are made is set out on the <a href="#/methods">Methods</a> page.</p>
+<nav class="learn-toc" aria-label="Exercises"><ol>
+<li><a href="#/learn" data-jump="ex1">Find a structure</a></li><li><a href="#/learn" data-jump="ex2">Read a chain's topology</a></li><li><a href="#/learn" data-jump="ex3">Which residues face the lipids?</a></li><li><a href="#/learn" data-jump="ex4">Look down on the membrane</a></li>
+<li><a href="#/learn" data-jump="ex5">Half helices: the KcsA pore</a></li><li><a href="#/learn" data-jump="ex6">β-barrels and membrane thinning</a></li><li><a href="#/learn" data-jump="ex7">All structures of one protein</a></li><li><a href="#/learn" data-jump="ex8">A protein family</a></li>
+<li><a href="#/learn" data-jump="ex9">Compare two entries</a></li><li><a href="#/learn" data-jump="ex10">Search with a sequence</a></li><li><a href="#/learn" data-jump="ex11">Make a figure</a></li><li><a href="#/learn" data-jump="ex12">Take the data away</a></li>
+<li><a href="#/learn" data-jump="ex13">Explore the 3D view</a></li><li><a href="#/learn" data-jump="ex14">Play a simulation from MDDB</a></li>
+<li><a href="#/learn" data-jump="ex15">The experimental structure in its membrane</a></li><li><a href="#/learn" data-jump="ex16">A family consensus</a></li></ol></nav>
+
+<section class="ex" id="ex1"><h2>1. Find a structure</h2>
+<p>Open <a href="#/search/text">Search</a> and type <b>KcsA</b>. Results come back as you type: groups first (a protein, mpstruc and TCDB families, Pfam families), then individual structures. The small images show each structure in its simulated bilayer.</p>
+<figure><img src="images/learn/search.jpg" alt="Search results for KcsA" loading="lazy" width="1300" height="992"><figcaption>Searching for KcsA.</figcaption></figure>
+<p class="q"><b>Question.</b> How many simulated structures are there of the pH-gated potassium channel KcsA (UniProt P0A334)?</p>
+<details><summary>Answer</summary><p>84 at the time of writing; the number is shown beside the group, and grows as new structures are simulated. Click the group to see them all.</p></details></section>
+
+<section class="ex" id="ex2"><h2>2. Read a chain's topology</h2>
+<p>Open the β2-adrenergic receptor, <a href="#/ref/PDB/pdb_00002rh1/chain/A">2RH1 chain A</a>. Below the structure, the chain view shows <b>Topology</b>: each helix and strand drawn along its path through the bilayer (shaded). Choose <b>Tails</b>: each helix and strand becomes a tube, wider where that stretch touches the lipid tails more, and shaded residue by residue.</p>
+<figure><img src="images/learn/chain-topology.jpg" alt="Topology of 2RH1 chain A" loading="lazy" width="1300" height="609"><figcaption>2RH1 chain A: topology coloured by contact with lipid tails.</figcaption></figure>
+<p class="q"><b>Question.</b> How many times does the chain cross the membrane, and where are its N and C termini?</p>
+<details><summary>Answer</summary><p>Seven times, as for any GPCR, with the N terminus on the upper side and the C terminus on the lower side: for this receptor, outside and inside the cell. The fusion protein that replaced the third intracellular loop in this crystal structure sits outside the membrane.</p></details></section>
+
+<section class="ex" id="ex3"><h2>3. Which residues face the lipids?</h2>
+<p>Still on 2RH1 chain A, choose <b>Snake plot</b>. Every residue is a circle. The transmembrane helices (TM1 to TM7) are unrolled as helical nets at their real depth in the bilayer, and the dashed lines mark the membrane, drawn at its thickness next to the protein. Hover over (or tap) a residue for its details.</p>
+<figure><img src="images/learn/snake-2rh1.jpg" alt="Snake plot of 2RH1 chain A coloured by tail contact" loading="lazy" width="1300" height="1207"><figcaption>Snake plot, coloured by contact with lipid tails: pale is rarely, strong is always.</figcaption></figure>
+<figure><img src="images/learn/residue-card.jpg" alt="Details of one residue" loading="lazy" width="1300" height="766"><figcaption>Each residue's card: its element, depth and every contact.</figcaption></figure>
+<p class="q"><b>Question.</b> Which helix has the fewest residues in contact with lipid tails, and why?</p>
+<details><summary>Answer</summary><p>TM3. It runs through the middle of the seven-helix bundle, packed against the other helices and lining the ligand-binding pocket, so few of its residues ever meet a lipid.</p></details></section>
+
+<section class="ex" id="ex4"><h2>4. Look down on the membrane</h2>
+<p>Choose <b>Top view</b>. Each transmembrane helix becomes a helical wheel, placed where the helix sits in the simulation and turned to the way its residues face. Every 10th residue is numbered.</p>
+<figure><img src="images/learn/topview-2rh1.jpg" alt="Top view of 2RH1 chain A" loading="lazy" width="1300" height="922"><figcaption>Looking down from the upper leaflet, coloured by tail contact.</figcaption></figure>
+<p class="q"><b>Question.</b> On TM1, are the strongly coloured residues on the side facing the other helices, or facing away?</p>
+<details><summary>Answer</summary><p>Facing away, towards the membrane. The residues facing into the bundle are pale. Wheels let you see which face of each helix is lipid-exposed, which is where you would look for lipid binding sites.</p></details></section>
+
+<section class="ex" id="ex5"><h2>5. Half helices: the KcsA pore</h2>
+<p>Open <a href="#/ref/PDB/pdb_00001k4c/chain/C">1K4C chain C</a>, a KcsA channel subunit, and choose <b>Snake plot</b> with <b>Secondary structure</b>. Between TM1 and TM2 is a short helix labelled <b>HH1</b>, in grey italics: a half helix, which enters the membrane from one side and stops in its core rather than crossing it.</p>
+<figure><img src="images/learn/snake-kcsa.jpg" alt="Snake plot of KcsA chain C" loading="lazy" width="1300" height="1084"><figcaption>KcsA: TM1, the pore helix (HH1) and TM2.</figcaption></figure>
+<p class="q"><b>Question.</b> After the pore helix, the chain climbs back up beside it before TM2. Which residues are these, and what do they form?</p>
+<details><summary>Answer</summary><p>Thr75, Val76, Gly77, Tyr78 and Gly79 (TVGYG): the potassium selectivity filter, the signature sequence of potassium channels.</p></details></section>
+
+<section class="ex" id="ex6"><h2>6. β-barrels and membrane thinning</h2>
+<p>Open <a href="#/ref/PDB/pdb_00001fep/chain/A">1FEP chain A</a>, the outer membrane transporter FepA. Choose <b>Top view</b>, then <b>Snake plot</b>, coloured by <b>Tails</b>. In the top view, a barrel is drawn as a slice through the middle of the membrane. In the snake plot, its strands are zig-zags, with residues facing the lipids on the right.</p>
+<figure><img src="images/learn/topview-fepa.jpg" alt="Top view of FepA" loading="lazy" width="1300" height="996"><figcaption>FepA from above: lipid-facing and interior residues alternate around the barrel.</figcaption></figure>
+<figure><img src="images/learn/snake-fepa.jpg" alt="Snake plot of FepA" loading="lazy" width="1300" height="890"><figcaption>FepA's strands, with the bilayer thickness in bulk (left) and next to the protein (right).</figcaption></figure>
+<p class="q"><b>Question.</b> How many strands does the barrel have, and how much thinner is the bilayer next to it than in bulk?</p>
+<details><summary>Answer</summary><p>22 strands (β1 to β22). The bilayer is about 40 Å thick in bulk and about 32 Å next to the protein, a thinning of nearly 8 Å, typical of outer membrane proteins, whose hydrophobic belt is narrower than a DPPC bilayer.</p></details></section>
+
+<section class="ex" id="ex7"><h2>7. All structures of one protein</h2>
+<p>Open the protein page for <a href="#/ref/UniProt/P02945">bacteriorhodopsin (P02945)</a> and scroll to <b>Structures aligned</b>. Every simulated structure is a row, aligned on the UniProt sequence. Above each row, a one-line diagram shows its helices, with its transmembrane helices labelled. The logo at the top stacks the residues at each position; its height is the average contact. Choose <b>Tails</b>.</p>
+<figure><img src="images/learn/align-br.jpg" alt="Alignment of bacteriorhodopsin structures" loading="lazy" width="1300" height="942"><figcaption>Bacteriorhodopsin structures aligned, coloured by tail contact.</figcaption></figure>
+<p class="q"><b>Question.</b> Some rows have outlined residues. What does that mean, and why would it matter when comparing simulations?</p>
+<details><summary>Answer</summary><p>The residue differs from the UniProt sequence: a mutation, often made to stabilise the protein or trap a state. Comparing contacts down a column shows whether a mutation changes how that position meets the membrane.</p></details></section>
+
+<section class="ex" id="ex8"><h2>8. A protein family</h2>
+<p>Pfam family pages line up different proteins that share a domain. Open the <a href="#/ref/Pfam/PF07885">ion channel family (PF07885)</a>. Here each structure is placed on the family's profile, so the same position lines up across different channels.</p>
+<figure><img src="images/learn/align-pfam.jpg" alt="Alignment of the ion channel family" loading="lazy" width="1300" height="966"><figcaption>Structures of the ion channel family on the family profile.</figcaption></figure>
+<p class="q"><b>Question.</b> Look at the structure diagrams. What sits between the two transmembrane helices of the pore domain in most rows? (In channels with more helices before the pore, they are numbered TM5 and TM6 rather than TM1 and TM2.)</p>
+<details><summary>Answer</summary><p>A half helix (HH1): the pore helix, which the channels in this family share, followed by the selectivity filter. Where it is missing, the pore helix was not resolved or not recognised as a helix in that structure.</p></details></section>
+
+<section class="ex" id="ex9"><h2>9. Compare two entries</h2>
+<p>Open <a href="#/compare/pdb_00001k4c/pdb_00001bl8">1K4C and 1BL8</a>, two KcsA structures, on the comparison page (any entry page has a Compare button). You get the two side by side: a table, contacts along the chain, a sequence alignment and their plots.</p>
+<figure><img src="images/learn/compare-chain.jpg" alt="Depth along the chain for two KcsA structures" loading="lazy" width="1300" height="672"><figcaption>Depth along the two chains, matched through the sequence alignment.</figcaption></figure>
+<figure><img src="images/learn/compare-align.jpg" alt="Sequence alignment of two KcsA chains" loading="lazy" width="1300" height="411"><figcaption>The two chains aligned, with their structure diagrams.</figcaption></figure>
+<p class="q"><b>Question.</b> How identical are the two chains, and do they sit at the same depth in the membrane?</p>
+<details><summary>Answer</summary><p>100% over the 97 residues they share; 1BL8 is a shorter construct. Their depth profiles lie almost on top of each other, as expected for the same protein in the same state.</p></details></section>
+
+<section class="ex" id="ex10"><h2>10. Search with a sequence</h2>
+<p>Open <a href="#/search/sequence">Search by sequence</a> (also linked from Search) and click <b>Try KcsA</b>, or paste any protein sequence. Every simulated chain is searched in your browser. Click <b>Align</b> on a result to see your sequence against that chain, coloured by its contacts.</p>
+<figure><img src="images/learn/seq-search.jpg" alt="Sequence search results" loading="lazy" width="1300" height="992"><figcaption>The closest simulated chains to the KcsA sequence.</figcaption></figure>
+<p class="q"><b>Question.</b> Paste the sequence of a membrane protein you work on. Is it, or a relative, in the database?</p>
+<details><summary>Answer</summary><p>Look at the identity and how much of your sequence the alignment spans. Above about 30% identity over most of your sequence, the match is likely to share its fold, and its contacts are a reasonable guide to how your protein sits in a membrane.</p></details></section>
+
+<section class="ex" id="ex11"><h2>11. Make a figure</h2>
+<p>Every plot and alignment has a <b>Download</b> menu. <b>SVG</b> opens in Illustrator or Inkscape for editing. <b>PDF</b> fits the plot to one A4 page, or spreads a large one over several pages at a readable size. Alignments wrap at 100 residues a line.</p>
+<figure class="small-fig"><img src="images/learn/download-menu.jpg" alt="The download menu" loading="lazy" width="780" height="345"><figcaption>The download menu on a snake plot.</figcaption></figure>
+<p class="q"><b>Task.</b> Download the snake plot of 2RH1 chain A, coloured by tails, as a PDF, and the bacteriorhodopsin alignment as SVG.</p></section>
+
+<section class="ex" id="ex12"><h2>12. Take the data away</h2>
+<p>Each group page ends with <b>Download this group</b>: a list of its entries, its chains' sequences as FASTA and, for smaller groups, every residue's contacts as CSV. For any group, the box below gives the code to take its rows from the Parquet file of every residue in the database. Each chain view can also download its own residue table.</p>
+<figure class="small-fig"><img src="images/learn/group-download.jpg" alt="Downloads for a group" loading="lazy" width="1176" height="344"><figcaption>Downloads for the ion channel family.</figcaption></figure>
+<p class="q"><b>Task.</b> Using the Parquet code on the ion channel family page, find the mean contact with lipid tails of tryptophan residues in the family. Where do you expect them to sit?</p>
+<details><summary>Answer</summary><p>Tryptophans are mostly found at the membrane interface, where they touch both head groups and tails: look at their depth (<code>z</code>) as well as their contacts. The <a href="#/data">Data files</a> and <a href="#/api">API</a> pages list every column.</p></details></section>
+<section class="ex" id="ex13"><h2>13. Explore the 3D view</h2>
+<p>Open <a href="#/ref/PDB/pdb_00002rh1">2RH1</a>, the β2-adrenergic receptor, and press <b>3D view</b> on its picture. The final snapshot of the simulation opens in Mol*, with the protein side on and the lipid phosphates of each leaflet in gold. Drag to turn it, scroll to zoom, and press the circular arrow to reset the view.</p>
+<figure><img src="images/learn/mol-panel.jpg" alt="The 3D view of 2RH1 as a cartoon coloured by structure, and as a surface coloured by lipid contacts" loading="lazy" width="1000" height="936"><figcaption>Left: coloured by structure. Right: a surface coloured by lipid contacts.</figcaption></figure>
+<p>The buttons below the viewer change what you see. <b>Colour by</b> paints each residue by its average contact with lipids, head groups, tails, solvent, or the upper or lower leaflet, pale to strong. <b>Protein</b> switches between cartoon and surface, <b>Bilayer</b> shows the phosphates, whole lipids or nothing, and <b>Camera</b> switches between orthographic and perspective.</p>
+<figure><img src="images/learn/mol-colours.jpg" alt="2RH1 coloured by lipids, tails, solvent and upper leaflet" loading="lazy" width="1300" height="319"><figcaption>Lipids, tails, solvent and upper leaflet.</figcaption></figure>
+<p class="q"><b>Task.</b> Colour 2RH1 by tails, then by solvent. Where does each sit? Then colour by upper leaflet: is the extracellular side at the top or the bottom?</p>
+<details><summary>Answer</summary><p>Tails colour the middle of the helix bundle, about 15 Å either side of the membrane centre. Solvent colours both ends, but reaches deeper into the upper half, where the ligand pocket opens. The N-terminus and extracellular loops touch the upper leaflet, so the outside of the cell is at the top.</p></details></section>
+<section class="ex" id="ex14"><h2>14. Play a simulation from MDDB</h2>
+<p>Each MemProtMD simulation is stored at the <a href="https://oxford.mddbr.eu/" target="_blank" rel="noopener">MDDB</a>. Lower on the <a href="#/ref/PDB/pdb_00002rh1">2RH1</a> page, under <b>Coarse-grained Molecular Dynamics Simulation</b>, press <b>Play the simulation</b>. MDDB prepares 26 frames, 40 ns apart, which can take a minute or two, and then they play as a loop. Use <b>Pause</b> and the arrows at the top left to step frame by frame.</p>
+<figure><img src="images/learn/dyn-play.jpg" alt="The coarse-grained simulation of 2RH1 playing in the page" loading="lazy" width="1300" height="1024"><figcaption>The coarse-grained simulation of 2RH1: protein beads in green, lipid phosphates in gold.</figcaption></figure>
+<p class="q"><b>Task.</b> Play the simulation. Does the protein tilt, does the bilayer thin, and does any lipid cross to the other leaflet?</p>
+<details><summary>Answer</summary><p>No to all three. The receptor stays within about 10° of upright, the two layers of phosphates stay about 40 Å apart, and no lipid flips across. The lipids only drift sideways within their own leaflet.</p></details></section>
+<section class="ex" id="ex15"><h2>15. The experimental structure in its membrane</h2>
+<p>Open the β2-adrenergic receptor bound to its G protein, <a href="#/ref/PDB/pdb_00003sn6">3SN6</a>, press <b>3D view</b> and set <b>Experimental</b> to <b>On</b>. The deposited structure (biological assembly 1) is laid over the simulation's final snapshot, in the snapshot's bilayer. The note below the controls gives how closely the two match (the RMSD of the protein's Cα atoms). Every part of the deposited structure is sorted into a class, and each class has its own button under <b>Show</b>, in its own colour: the experimental protein (translucent grey), antibody binders such as Fabs and nanobodies (lavender), fusion partners such as T4 lysozyme and BRIL (vermilion), stabilising G proteins (tan), lipids (charcoal), ligands (magenta), ions (cyan), glycans and modifications (lime), detergents and additives (hidden at first). Hover over any part to see its name.</p>
+<p>3SN6 sits upside down in its simulation box, with the G protein above the membrane. Press <b>Flip</b> to turn it the right way up, with the cytoplasm below; the overlay turns with it, and the site remembers the choice for this entry.</p>
+<figure><img src="images/learn/overlay-3sn6.jpg" alt="3SN6 with its deposited structure laid over the simulation snapshot, the right way up" loading="lazy" width="1300" height="1180"><figcaption>3SN6 turned the right way up: the snapshot (blue helices, gold phosphates) with the deposited structure over it; T4 lysozyme in vermilion on the extracellular side, the G protein in tan and the nanobody in lavender below.</figcaption></figure>
+<p class="q"><b>Question.</b> Which parts of 3SN6 are there to help determine the structure rather than as the receptor itself, and where do they sit?</p>
+<details><summary>Answer</summary><p>T4 lysozyme, fused to the receptor's N terminus, sits outside the membrane on the extracellular side (vermilion); the nanobody Nb35 (lavender) is wedged between the G protein's α and β subunits; and the Gs heterotrimer (tan) holds the receptor in its active state on the cytoplasmic side. Turn each off in turn to see what is left. Gs is the receptor's real partner, but it is grouped with the stabilising proteins because it was added to trap the active state.</p></details>
+<p class="q"><b>Task.</b> Open the potassium channel <a href="#/ref/PDB/pdb_00001k4c">1K4C</a> the same way. Where do the cyan ions sit?</p>
+<details><summary>Answer</summary><p>In a line down the channel's central axis, most of them in the selectivity filter near the top of the pore, where TVGYG holds them (exercise 5). The two Fab chains (lavender) bind the channel's extracellular turret.</p></details></section>
+
+<section class="ex" id="ex16"><h2>16. A family consensus</h2>
+<p>Open the rhodopsin-like GPCR family, <a href="#/ref/Pfam/PF00001">Pfam PF00001 (7tm_1)</a>. At the top of the alignment is a <b>Consensus</b> row: at each position, the most common residue, the mean contact over the structures with a residue there, the majority secondary structure and the transmembrane helices most structures agree on. Positions where fewer than half the structures have a residue are left out. Each protein counts once, so the many structures of a few well-studied receptors do not swamp the rest. Hover over the consensus row for how conserved each residue is, its mean depth and how much its contacts vary between structures.</p>
+<figure><img src="images/learn/consensus-align.jpg" alt="The 7tm_1 alignment with its consensus row" loading="lazy" width="1148" height="640"><figcaption>The 7tm_1 family: the consensus row above the structures, coloured by lipid contact.</figcaption></figure>
+<p>Below the alignment, the <b>Consensus</b> panel draws the consensus as a <b>Snake plot</b>, from each position's mean depth in the membrane, or as <b>Helical wheels</b>: one idealised wheel per consensus helix, turned so its most lipid-facing side points up. Both are coloured as the alignment. The panel also lists <b>Conserved lipid sites</b>: conserved basic, aromatic and polar residues in steady contact with lipid head groups, with how much that contact varies between structures. The same panel appears for every protein's structures, such as the β2-adrenergic receptor's (<a href="#/ref/UniProt/P07550">UniProt P07550</a>).</p>
+<figure><img src="images/learn/consensus-snake.jpg" alt="Consensus snake plot of the β2-adrenergic receptor" loading="lazy" width="1106" height="794"><figcaption>The β2-adrenergic receptor's consensus snake plot over its 69 structures, coloured by lipid contact.</figcaption></figure>
+<figure><img src="images/learn/consensus-wheels.jpg" alt="Consensus helical wheels of the β2-adrenergic receptor" loading="lazy" width="1106" height="365"><figcaption>Its consensus helical wheels, each turned lipid side up.</figcaption></figure>
+<p class="q"><b>Question.</b> Which residue does the 7tm_1 family list as a conserved lipid site, and which well-known motif is it part of?</p>
+<details><summary>Answer</summary><p>Tyrosine 84 of the profile, conserved in about three quarters of the family's proteins and in contact with head groups for about three quarters of the simulation. It is the Y of the DRY motif at the cytoplasmic end of TM3. Its large spread (about ±20%) means its surroundings differ between structures, as you might expect of a motif that changes as receptors switch between states.</p></details>
+<p class="q"><b>Task.</b> On the β2-adrenergic receptor's consensus wheels, which helix has the palest lipid-facing side? Is it the same answer as for the single structure in exercise 3?</p>
+<details><summary>Answer</summary><p>TM3, as in 2RH1 alone: it runs through the middle of the bundle in every structure, so few of its residues meet lipid, whichever structure you look at.</p></details></section>
+</article>
+</main></div>
+<noscript>MemProtMD needs JavaScript to display its pages.</noscript>
+<script>window.MPM_CFG = {"prettyHash": true, "remoteImages": true};</script>
+<script data-goatcounter="https://pstansfeld.goatcounter.com/count" data-goatcounter-settings='{"no_onload": true}' async src="https://gc.zgo.at/count.js"></script>
+<script>window.MPM_ROUTE = "learn";</script>
+<script src="app.js"></script>
+</body>
+</html>

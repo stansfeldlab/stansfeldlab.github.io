@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<base href="../">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Data files · MemProtMD</title>
+<meta name="description" content="MemProtMD data files: the entry table, per-entry records, group lists and simulation files, with their formats.">
+<link rel="canonical" href="https://stansfeldlab.github.io/memprotmd/data/">
+<!-- og -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MemProtMD">
+<meta property="og:title" content="Data files · MemProtMD">
+<meta property="og:description" content="MemProtMD data files: the entry table, per-entry records, group lists and simulation files, with their formats.">
+<meta property="og:url" content="https://stansfeldlab.github.io/memprotmd/data/">
+<meta property="og:image" content="https://stansfeldlab.github.io/memprotmd/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mr Membrane Protein in a lipid bilayer, beside the MemProtMD name">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /og -->
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400..700;1,400&family=Roboto+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="mpm-app"><main class="wrap" style="padding-block:2rem"><article class="prose" style="max-width:52rem">
+<h1>Data files and layout</h1>
+<p>Everything in MemProtMD is available as plain files over HTTPS. No account or API key is needed, and all files are licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">Creative Commons Attribution 4.0</a>. This page describes where each file lives and what it contains.</p>
+
+<h2>Base address</h2>
+<p>All paths below are relative to one base address. At present this is:</p>
+<pre><code>https://memprotmd.bioch.ox.ac.uk/data/memprotmd/</code></pre>
+<p>Entries are listed under the PDB's extended ID, for example <code>pdb_00001a0s</code> for 1A0S. Each simulation's folder on file storage is named from the PDB code the Oxford database gave the entry and the simulation set-up, for example <code>1a0s_default_dppc</code>: PDB entry 1A0S, default protocol, DPPC bilayer. Newer entries use the extended ID there too (<code>pdb_000010ac_default_dppc</code>). An entry's record gives its folder in <code>files</code>.</p>
+
+<h2>Folder layout</h2>
+<pre><code>simulations/
+  &lt;pdb&gt;_default_dppc/
+    images/                     rendered views (JPEG)
+    files/structures/           coordinate files (PDB)
+    files/contacts/             per-residue analysis (CSV)
+    files/run/                  ready-to-run simulation inputs (ZIP)
+    *.latest.yml                analysis results (YAML)
+databases/
+  &lt;collection&gt;/thumbs/          thumbnails for PDB entries and groups
+  mpm/stats.csv                 histograms for each MemProtMD group
+ensembles/
+  statistics/                   statistics across all simulations</code></pre>
+
+<h2>Files for one simulation</h2>
+<h3>Structures</h3>
+<div class="scroll"><table class="tbl"><thead><tr><th>File</th><th>Contents</th></tr></thead><tbody>
+<tr><td class="id">files/structures/ready.pdb</td><td>The protein structure as prepared for simulation.</td></tr>
+<tr><td class="id">files/structures/at.pdb</td><td>Final snapshot at atomistic resolution: protein, lipids, water and ions, converted from coarse-grained with CG2AT.</td></tr>
+<tr><td class="id">files/structures/cg.pdb</td><td>Final snapshot in coarse-grained (MARTINI) representation.</td></tr>
+<tr><td class="id">files/structures/web_vis.pdb</td><td>A reduced atomistic snapshot for viewing in a web browser.</td></tr>
+<tr><td class="id">files/structures/distortions.pdb</td><td>The average membrane surface, written as PDB so it can be opened alongside the protein.</td></tr>
+<tr><td class="id">files/structures/group_head.contacts.pdb<br>group_tail.contacts.pdb<br>group_solvent.contacts.pdb</td><td>The protein with lipid head-group, acyl-tail or solvent contacts written into the temperature-factor column, ready for colouring in a molecular viewer.</td></tr>
+</tbody></table></div>
+
+<h3>Simulation inputs</h3>
+<div class="scroll"><table class="tbl"><thead><tr><th>File</th><th>Contents</th></tr></thead><tbody>
+<tr><td class="id">files/run/at.zip</td><td>GROMACS input files to continue the simulation at atomistic resolution.</td></tr>
+<tr><td class="id">files/run/cg.zip</td><td>GROMACS input files for the coarse-grained simulation.</td></tr>
+</tbody></table></div>
+
+<h3>Analysis</h3>
+<div class="scroll"><table class="tbl"><thead><tr><th>File</th><th>Contents</th></tr></thead><tbody>
+<tr><td class="id">files/contacts/by_resid_postprocess.csv</td><td>One row per residue. See the column list below.</td></tr>
+<tr><td class="id">files/contacts/relative_z_histogram.csv</td><td>For each chain, the density of each amino acid type, and of helix, strand and other residues, in slices along the bilayer normal.</td></tr>
+<tr><td class="id">thinning.latest.yml</td><td>Bilayer thickness in the bulk and next to the protein, and the difference between them, in ångströms.</td></tr>
+<tr><td class="id">build_ss_topology.latest.yml</td><td>For each chain, the helices and strands with their start and end residues and their path relative to the bilayer. Not available for every simulation; the site's topology view is worked out from <code>by_resid_postprocess.csv</code> instead, by the same method.</td></tr>
+<tr><td class="id">align_sim_structure.latest.yml</td><td>The mapping between residues in the simulation and residues in the original PDB entry, with secondary structure.</td></tr>
+</tbody></table></div>
+
+<h3>Images</h3>
+<p>Rendered with VMD and Tachyon. All are in <code>images/</code>.</p>
+<div class="scroll"><table class="tbl"><thead><tr><th>File</th><th>Contents</th></tr></thead><tbody>
+<tr><td class="id">thumb_50.jpg, thumb_100.jpg, thumb_250.jpg</td><td>Thumbnails of the protein in its bilayer.</td></tr>
+<tr><td class="id">front-cartoon.jpg, top-cartoon.jpg, bottom-cartoon.jpg</td><td>The protein alone, from the side, from above and from below.</td></tr>
+<tr><td class="id">front-cg_lipids.jpg, front-at_lipids.jpg</td><td>The protein with coarse-grained or atomistic lipids.</td></tr>
+<tr><td class="id">front-distortions.jpg, top-distortions.jpg, bottom-distortions.jpg</td><td>The average membrane surface, coloured red where the bilayer is thinner than bulk and blue where it is thicker.</td></tr>
+<tr><td class="id">front-contacts-{head,tail,solvent}-{cartoon,surface}.jpg</td><td>The protein coloured by contact with lipid head groups, acyl tails or solvent, as cartoon or surface.</td></tr>
+</tbody></table></div>
+
+<h2>Columns in by_resid_postprocess.csv</h2>
+<p>Contact values are the fraction of frames, from 0 to 1, in which the group is within 6 Å of the residue over the final 800 ns of the simulation.</p>
+<div class="scroll"><table class="tbl"><thead><tr><th>Column</th><th>Meaning</th></tr></thead><tbody>
+<tr><td class="id">chainID, chainInstance, resSeq, iCode, resName</td><td>Residue identity, matching the PDB entry.</td></tr>
+<tr><td class="id">DSSP, ss</td><td>Secondary structure: the DSSP code, and a summary of alpha, beta or none.</td></tr>
+<tr><td class="id">aligned</td><td>Whether the residue could be matched to the original PDB entry.</td></tr>
+<tr><td class="id">tempFactor</td><td>Temperature factor from the original structure.</td></tr>
+<tr><td class="id">leaflet=a;resname=DPPC;bead=Phosphate<br>and similar</td><td>Contact with one lipid bead type in one leaflet. Leaflets are <code>a</code> and <code>b</code>; <code>flip</code> is lipid that changed leaflet. Beads are Choline, Phosphate, Glycerol and Tail_1 to Tail_4.</td></tr>
+<tr><td class="id">leaflet=sol;resname=W;bead=Water<br>leaflet=sol;resname=ION;bead=Sodium, Chloride</td><td>Contact with water and with each ion.</td></tr>
+<tr><td class="id">group=Head, group=Tail, group=Solvent</td><td>Contact summed over head-group beads, tail beads, or water and ions.</td></tr>
+<tr><td class="id">leaflet=a, leaflet=b, leaflet=flip, leaflet=sol</td><td>Contact summed by leaflet.</td></tr>
+<tr><td class="id">x, y, z</td><td>Average position of the residue, in ångströms.</td></tr>
+<tr><td class="id">rel_z_annular, rel_z_20</td><td>Position along the bilayer normal relative to the bilayer centre, measured against the lipids next to the protein.</td></tr>
+<tr><td class="id">leaflet_upper, leaflet_lower</td><td>Position relative to the upper and lower leaflet.</td></tr>
+<tr><td class="id">surface, pore_inner_surface</td><td>Solvent or lipid exposure of the residue, and whether it lines an internal pore.</td></tr>
+</tbody></table></div>
+
+<h2>Shared files</h2>
+<div class="scroll"><table class="tbl"><thead><tr><th>File</th><th>Contents</th></tr></thead><tbody>
+<tr><td class="id">databases/PDB/thumbs/&lt;pdb&gt;.jpg, &lt;pdb&gt;_250.jpg, &lt;pdb&gt;_100.jpg</td><td>Image of each entry at full size and as thumbnails.</td></tr>
+<tr><td class="id">databases/&lt;collection&gt;/thumbs/&lt;accession&gt;.jpg</td><td>Montage for each group, for the collections mpm, TCDB, mpstruc and Pfam.</td></tr>
+<tr><td class="id">databases/mpm/stats.csv</td><td>Histograms of publication date, method, resolution and membrane thickness for each MemProtMD group.</td></tr>
+<tr><td class="id">ensembles/statistics/contact_scales.latest.yml</td><td>Contact preference of each amino acid for solvent, head groups and tails, across all simulations.</td></tr>
+<tr><td class="id">ensembles/statistics/resname_hists.latest.yml</td><td>Abundance of each amino acid by depth in the membrane, across all simulations.</td></tr>
+</tbody></table></div>
+
+<h2>Files hosted with this site</h2>
+<p>The index, a record for every entry and the thumbnails are also served from this site, at</p>
+<pre><code>https://stansfeldlab.github.io/memprotmd/</code></pre>
+<div class="scroll"><table class="tbl"><thead><tr><th>File</th><th>Contents</th></tr></thead><tbody>
+<tr><td class="id">data/release.json</td><td>The current release: its date, the number of entries and groups, and the address patterns for every file.</td></tr>
+<tr><td class="id">data/entries.tsv</td><td>One row per entry with the most-used fields, for spreadsheets and scripts. See the <a href="#/api">API</a> page for the columns and examples.</td></tr>
+<tr><td class="id">data/index.json</td><td>Every entry and group. <code>pdb</code> holds one array per entry: PDB code, title, subtitle, experimental method, resolution in ångströms, release date, the entry's organisms as positions in <code>orgs</code> (each <code>[name, domain, NCBI taxonomy id]</code>), and five numbers from the simulation: bilayer thickness next to the protein, thickness change from bulk (both in ångströms), most transmembrane helices in one chain, β-strands in the barrel (0 if not a β-barrel, 1 if its strands were not all found), and the number of chains in the membrane. The two counts are empty when the chain analysis is missing or did not count helices and strands. <code>cols</code> holds, for each classification, one array per group: accession, title, number of simulations, parent group, subtitle, and the member PDB codes separated by spaces. <code>mddb</code> gives, for each entry with simulations in the <a href="https://mdposit.mddbr.eu/" target="_blank" rel="noopener">MDDB</a>, how many there are; it is checked once a day.</td></tr>
+<tr><td class="id">data/growth.json</td><td>Distinct proteins (UniProt accessions of the chains in the membrane) and Pfam families per year, by the release year and method of each one's first structure, with totals.</td></tr>
+<tr><td class="id">data/entries/&lt;pdb&gt;.json</td><td>The full record for one entry. <code>ref</code> is the PDB metadata: title, keywords, ligands, entities with their UniProt accessions, citation and authors, per-chain membrane placement, and mean bilayer thickness. <code>sim</code> is the simulation summary: chains with their membrane-spanning helices and strands, bilayer thinning, lipid composition, leaflet counts and simulation checks. <code>prof</code> is each chain's residue density along the bilayer normal. <code>files</code> is the simulation's folder on file storage.</td></tr>
+<tr><td class="id">data/groups/&lt;collection&gt;.json</td><td>Descriptions, keywords and source links for the groups in one classification: mpm, TCDB, mpstruc or Pfam.</td></tr>
+<tr><td class="id">data/residues/all.json, data/residues/&lt;collection&gt;/&lt;accession&gt;.json</td><td>Amino acid summaries for the whole database and for each group of at least five entries: how often each residue type sits at each depth and how much it touches lipid heads, tails and solvent. Every residue of every simulation is also published as one Parquet file, <code>memprotmd-residues.parquet</code>, on the repository's releases page.</td></tr>
+<tr><td class="id">data/align/&lt;UniProt accession&gt;.json</td><td>The structures of one protein aligned on its UniProt sequence (each entry's best-matching chain, local alignment with BLOSUM62). See Alignment files below.</td></tr>
+<tr><td class="id">data/pfam/&lt;Pfam accession&gt;.json</td><td>The structures of one Pfam family aligned on the family's profile HMM (each entry's best domain above the family's gathering threshold, placed with HMMER; insertions left out). See Alignment files below.</td></tr>
+<tr><td class="id">data/seqs.json</td><td>Every distinct sequence of a simulated chain, for searching by sequence: <code>s</code> lists the sequences and <code>w</code>, for each, where it occurs, as <code>entry chains</code> pairs separated by semicolons (for example <code>pdb_00001k4c C;pdb_00001k4d C</code>).</td></tr>
+<tr><td class="id">pdb/&lt;pdb&gt;/</td><td>A permanent web page for each entry, with a schema.org Dataset record for search engines and data catalogues.</td></tr>
+<tr><td class="id">thumbs/pdb/&lt;pdb&gt;.jpg</td><td>A 250-pixel image of each entry in its bilayer, named by extended PDB ID.</td></tr>
+<tr><td class="id">thumbs/&lt;collection&gt;/&lt;accession&gt;.jpg</td><td>A 100-pixel montage for each group. Characters other than letters and digits in the accession are written as a hyphen and two hex digits, so <code>1.A</code> becomes <code>1-2eA</code>.</td></tr>
+</tbody></table></div>
+<h3>Chain profiles</h3>
+<p>In <code>prof</code>, <code>lo</code> is the lower edge of the first bin and <code>w</code> the bin width, both in ångströms from the bilayer centre. For each chain, <code>c</code> holds three arrays of equal length: the density of all residues, of helix residues and of strand residues in each bin.</p>
+
+<h3 id="aln-files">Alignment files</h3>
+<p><code>start</code> is the first UniProt residue (or profile position) shown and <code>seq</code> the UniProt sequence (or profile consensus) from there. Each of <code>rows</code> is one structure: <code>id</code> and <code>ch</code> its entry and chain; <code>aa</code> its residues and <code>ss</code> its secondary structure (H, E or C), one character per column with <code>-</code> where it has none; <code>m</code> its contacts with lipids, tails, heads, solvent and the upper and lower leaflets, one character per column from <code>A</code> (0) to <code>U</code> (100% of the simulation) in steps of 5%; <code>num</code> its own residue number at the start of each run of consecutive numbering, as <code>[column, number]</code>; and <code>el</code> its transmembrane helices (<code>T</code>), half helices (<code>h</code>) and transmembrane strands (<code>B</code>) as <code>[first column, last column, label, kind]</code>. The files are rebuilt when simulations change.</p>
+
+<h2>Example</h2>
+<p>Download the record, the atomistic snapshot and the per-residue analysis for 1A0S:</p>
+<pre><code>curl -O https://stansfeldlab.github.io/memprotmd/data/entries/pdb_00001a0s.json
+BASE=https://memprotmd.bioch.ox.ac.uk/data/memprotmd
+curl -O $BASE/simulations/1a0s_default_dppc/files/structures/at.pdb
+curl -O $BASE/simulations/1a0s_default_dppc/files/contacts/by_resid_postprocess.csv</code></pre>
+
+<h2>Citing</h2>
+<p>Newport TD, Sansom MSP, Stansfeld PJ. The MemProtMD database: a resource for membrane-embedded protein structures and their lipid interactions. <i>Nucleic Acids Research</i> (2019). <a href="https://doi.org/10.1093/nar/gky1047" target="_blank" rel="noopener">doi:10.1093/nar/gky1047</a></p>
+</article>
+</main></div>
+<noscript>MemProtMD needs JavaScript to display its pages.</noscript>
+<script>window.MPM_CFG = {"prettyHash": true, "remoteImages": true};</script>
+<script data-goatcounter="https://pstansfeld.goatcounter.com/count" data-goatcounter-settings='{"no_onload": true}' async src="https://gc.zgo.at/count.js"></script>
+<script>window.MPM_ROUTE = "data";</script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<base href="../">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>About MemProtMD · MemProtMD</title>
+<meta name="description" content="MemProtMD: membrane protein structures from the Protein Data Bank simulated in lipid bilayers, by Newport, Sansom and Stansfeld.">
+<link rel="canonical" href="https://stansfeldlab.github.io/memprotmd/about/">
+<!-- og -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MemProtMD">
+<meta property="og:title" content="About MemProtMD · MemProtMD">
+<meta property="og:description" content="MemProtMD: membrane protein structures from the Protein Data Bank simulated in lipid bilayers, by Newport, Sansom and Stansfeld.">
+<meta property="og:url" content="https://stansfeldlab.github.io/memprotmd/about/">
+<meta property="og:image" content="https://stansfeldlab.github.io/memprotmd/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mr Membrane Protein in a lipid bilayer, beside the MemProtMD name">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /og -->
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400..700;1,400&family=Roboto+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="mpm-app"><main class="wrap" style="padding-block:2rem"><article class="prose"><h1>About MemProtMD</h1>
+<p><strong>Thomas D. Newport, Mark S.P. Sansom, and Phillip J. Stansfeld</strong></p>
+<p>Many biophysical studies indicate interactions with
+lipid/detergent molecules are critical to the
+folding/stability of membrane proteins, but only
+limited structural data are available on these
+interactions. In principle, atomistic molecular
+dynamics (MD) simulations may be used to follow the
+self-assembly of proteins with lipid/detergent.
+However, atomistic simulations of bilayer self-assembly
+remain costly for large membrane proteins and complexes.
+Coarse-grained (CG) models, in which small groups of
+atoms are treated collectively as large particles,
+provide a method for increasing timescales and system
+dimensions.</p>
+<h3>Setup</h3>
+<p>Membrane protein structures are automatically identified
+in the PDB and converted to Coarse Grained (CG)
+representation. Membrane lipids and solvent are then
+added and a 1000 ns Coarse-Grained Molecular Dynamics
+simulation is performed to allow a lipid bilayer to
+self-assemble. The final 800 ns simulation is analysed
+to study the dynamics of the assembled membrane. Simulations
+are then converted to atomistic resolution.</p>
+<p>How every simulation, contact, plot, alignment and consensus on this site is made, with the methods and data sources to cite, is set out on the <a href="#/methods">Methods</a> page. To learn to use the site, try the <a href="#/learn">exercises</a>.</p>
+<h2>Citing MemProtMD</h2>
+<p>Except where indicated otherwise, all data provided through the MemProtMD
+web server and database is licensed under a
+<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener" target="_blank">Creative Commons Attribution 4.0 International License</a>.
+You are free to use, share, adapt and redistribute data shown here,
+as long as it is properly attributed.</p>
+<h3>The MemProtMD Database and Server</h3>
+<p>The MemProtMD Database was published in Nucleic Acids Research. Please cite:</p>
+<p><strong>Newport TD, Sansom MSP, Stansfeld PJ</strong> (2019). The MemProtMD database: a resource for membrane-embedded protein structures and their lipid interactions. <strong>Nucleic Acids Research</strong> 47(D1):D390–D397.</p>
+<p><a href="https://doi.org/10.1093/nar/gky1047" rel="noopener" target="_blank">doi:10.1093/nar/gky1047</a></p>
+<h3>The MemProtMD Pipeline</h3>
+<p>The MemProtMD pipeline is a tool used to set up and run
+Coarse-Grained Self-Assembly simulations. The
+paper was published in Structure. Please cite:</p>
+<p><strong>Stansfeld PJ, Goose JE, Caffrey M, Carpenter EP, Parker JL, Newstead S, Sansom MSP</strong> (2015). MemProtMD: automated insertion of membrane protein structures into explicit lipid membranes. <strong>Structure</strong> 23(7):1350–1361.</p>
+<p><a href="https://doi.org/10.1016/j.str.2015.05.006" rel="noopener" target="_blank">doi:10.1016/j.str.2015.05.006</a></p>
+<h2>Contact the MemProtMD Team</h2>
+<h4>By email</h4>
+<p>We're always interested to hear from users. Send suggestions, bugs or requests to
+<a href="mailto:phillip.stansfeld@warwick.ac.uk">phillip.stansfeld@warwick.ac.uk</a>.</p>
+<h4>On Bluesky</h4>
+<p>Follow Phill Stansfeld for MemProtMD news:
+ <a href="https://bsky.app/profile/pstansfeld.bsky.social" rel="noopener" target="_blank">@pstansfeld.bsky.social</a>.</p>
+<h3>The team</h3>
+<div class="team">
+<article class="member"><img src="../images/2019/01/4035-118-e1651832451534.jpg" alt="Phill Stansfeld" loading="lazy"><div><h4>Phill Stansfeld</h4>
+<p>Phill's research focuses on using molecular dynamics simulations to study the properties of membrane proteins. After using coarse-grained simulations extensively to study membrane-bound proteins, as a PostDoc in Mark Sansom's group Phill built the MemProtMD pipeline to automate the process of assembling lipid bilayers around membrane-bound proteins, funded by the BBSRC. Phill is now a full Professor at the University of Warwick (see the <a href="../">Stansfeld Research Group</a> website).</p></div></article>
+<article class="member"><img src="../images/memprotmd/philip-biggin.jpg" alt="Philip Biggin" loading="lazy"><div><h4>Philip Biggin</h4>
+<p>Phil leads a group within the Structural Bioinformatics and Computational Biochemistry Unit (SBCB) specialising in using molecular dynamics simulations to study the structure and function of membrane proteins, specialising in receptor dynamics, conformational changes and ligand-binding (see: <a href="https://bigginlab.web.ox.ac.uk/" rel="noopener" target="_blank">bigginlab.web.ox.ac.uk</a>).</p></div></article>
+<article class="member"><img src="../images/memprotmd/linda-phan.jpg" alt="Linda Phan" loading="lazy"><div><h4>Linda Phan</h4>
+<p>Linda completed her undergraduate degree at the University of York, followed by a DPhil at Oxford with Mark Sansom and Stephen Tucker. She is now a postdoctoral research associate (PDRA) with Phil Biggin (see: <a href="https://bigginlab.web.ox.ac.uk/group-members" rel="noopener" target="_blank">bigginlab.web.ox.ac.uk/group-members</a>).</p></div></article>
+</div>
+<h3>Former team members</h3>
+<div class="team">
+<article class="member"><img src="../images/memprotmd/mark-sansom.jpg" alt="Mark Sansom" loading="lazy"><div><h4>Mark Sansom</h4>
+<p>Mark is now retired. Prior to retirement, Mark established and led a group within the Structural Bioinformatics and Computational Biochemistry Unit (SBCB) specialising in using molecular dynamics simulations to study the structure and function of membrane proteins. He was also Head of the Department of Biochemistry between 2011 and 2018.</p></div></article>
+<article class="member"><img src="../images/2020/02/dtxfuinxkaaleon-e1580906396578.jpg" alt="Tom Newport" loading="lazy"><div><h4>Tom Newport</h4>
+<p>With a background in biological sciences and experience using a broad range of web technologies, Tom developed the MemProtMD pipeline and web interface. Tom was a DPhil Student on the EPSRC's Systems Biology Doctoral Training Centre between 2014 and 2018. Tom currently works at Oxford Nanopore Technologies.</p></div></article>
+<article class="member"><img src="../images/memprotmd/charlotte-lynch.jpg" alt="Charlotte Lynch" loading="lazy"><div><h4>Charlotte Lynch</h4>
+<p>With a background in materials science, Charlotte applied her skills to biological problems, first as a PostDoc within Mark Sansom's group, in Biochemistry, Oxford, and then within Philip Fowler's group in Modernising Molecular Microbiology. Charlotte joined the MemProtMD team as part of an ERC proposal to develop a Molecular Dynamics Database (MDDB). Charlotte is now a Lecturer in the Department of Chemistry at the University of Bath (see: <a href="https://researchportal.bath.ac.uk/en/persons/charlotte-lynch/" rel="noopener" target="_blank">researchportal.bath.ac.uk</a>).</p></div></article>
+</div>
+<h2>External Collections in MemProtMD</h2>
+<h4><a href="https://blanco.biomol.uci.edu/mpstruc/" rel="noopener" target="_blank">MPStruc</a></h4>
+<p>Steve White's hand-curated collection of Membrane Proteins of Known 3D Structure, grouped by protein, structure, publication and function. Entries the original mapping does not place (it stops in 2020) are placed from mpstruc's own list.</p>
+<h4><a href="https://www.tcdb.org" rel="noopener" target="_blank">Transporter Classification Database (TCDB)</a></h4>
+<p>Milton Saier's collection of Transporters and Channels. Entries the original mapping does not place (it stops in 2020) are placed using TCDB's own lists of PDB codes and UniProt accessions. Systems are named after their proteins, as listed by TCDB.</p>
+<h4><a href="https://www.rcsb.org" rel="noopener" target="_blank">Protein Data Bank (PDB)</a></h4>
+<p>A Structural View of Biology containing 3D shapes of proteins, nucleic acids, and complex assemblies.</p>
+<h4><a href="https://www.uniprot.org" rel="noopener" target="_blank">UniProtKB</a></h4>
+<p>A comprehensive, high-quality and freely accessible resource of protein sequence and functional information.</p>
+<h4><a href="https://www.ebi.ac.uk/interpro/entry/pfam/" rel="noopener" target="_blank">Pfam</a></h4>
+<p>A large collection of protein families, each represented by multiple sequence alignments and hidden Markov models (HMMs), now part of InterPro. Families from the RCSB PDB's Pfam annotations are added to the original mapping, which stops in 2024.</p>
+<h4><a href="https://geneontology.org" rel="noopener" target="_blank">Gene Ontology</a></h4>
+<p>The GO defines concepts/classes used to describe gene function, and relationships. Split by molecular function, cellular component and biological process.</p>
+<h2>Mr Membrane Protein</h2>
+<p>Mr Membrane Protein is the MemProtMD mascot. His video is by Tom Newport.</p>
+<p><a class="video" href="https://www.youtube.com/watch?v=UTSXEMiA-9s" data-yt="UTSXEMiA-9s" data-yt-title="Mr Membrane Protein"><img src="https://i.ytimg.com/vi/UTSXEMiA-9s/hqdefault.jpg" alt="Mr Membrane Protein video" width="480" height="360" loading="lazy"><span>▶ Play the video</span></a></p>
+<h3 class="tagline">Don’t Get Solubilised</h3>
+<p><a class="game" href="../Dont-Get-Solubilised.html" target="_blank" rel="noopener"><img src="../images/games/dont-get-solubilised.jpg" alt="Don’t Get Solubilised game" width="480" loading="lazy"><span>Play the game ↗</span></a></p>
+</article>
+</main></div>
+<noscript>MemProtMD needs JavaScript to display its pages.</noscript>
+<script>window.MPM_CFG = {"prettyHash": true, "remoteImages": true};</script>
+<script data-goatcounter="https://pstansfeld.goatcounter.com/count" data-goatcounter-settings='{"no_onload": true}' async src="https://gc.zgo.at/count.js"></script>
+<script>window.MPM_ROUTE = "about";</script>
+<script src="app.js"></script>
+</body>
+</html>
