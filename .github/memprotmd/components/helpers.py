@@ -187,6 +187,17 @@ def detect_helpers(path, sifts_segments=None):
                 start, end = region
                 rec["whole_chain"] = False
                 end = min(end, len(numbering) - 1)
+                # the reference can run a residue or two into the target at a join (2RH1: T4L ...1161, then the
+                # receptor's K263): stop where the author numbering jumps back
+                def num(i):
+                    try:
+                        return int(numbering[i][0])
+                    except ValueError:
+                        return None
+                while end > start and num(end) is not None and num(end - 1) is not None and num(end) < num(end - 1):
+                    end -= 1
+                while start < end and num(start) is not None and num(start + 1) is not None and num(start + 1) < num(start):
+                    start += 1
                 rec["start"] = "".join(numbering[start])
                 rec["end"] = "".join(numbering[end])
                 # positions in the entity sequence (label_seq_id): always increasing, unlike author numbers, which
