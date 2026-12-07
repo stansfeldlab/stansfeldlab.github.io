@@ -30,6 +30,7 @@ import collections
 import csv
 import datetime
 import io
+import html
 import json
 import math
 import os
@@ -49,6 +50,45 @@ REF_FIELDS = ('title', 'subtitle', 'first_published', 'mean_thickness', 'keyword
               'resolution', 'sim_chains_meta', 'ligands', 'entities', 'primary_citation')
 SIM_FIELDS = ('thinning', 'sim_complete_time', 'leaflet_summary', 'sim_validate', 'chains', 'composition', 'n_chains')
 GROUP_DETAIL = ('description', 'description_copyright', 'keywords_string', 'auto_keywords', 'href', 'copyright', 'subtitle')
+# MemProtMD's own text for its curated groups, in place of the passages from Wikipedia stored in the Oxford database
+# (several of which credited the wrong article). Written for this site; edit freely.
+GROUP_TEXT = {
+    'membrane_proteins': 'Every structure in MemProtMD: proteins from the Protein Data Bank that cross or sit in a lipid membrane, '
+                         'each simulated in a DPPC bilayer that assembles around it.',
+    'alpha_helical': 'Membrane proteins whose membrane-spanning parts are α-helices. They are most membrane proteins: in the plasma '
+                     'membranes of all cells, in organelle membranes and in the inner membranes of bacteria, and they include '
+                     'receptors, channels, transporters and enzymes.',
+    'beta_barrel': 'Membrane proteins built from β-strands that close into a barrel, with the barrel’s outer face against the lipids. '
+                   'They are found in the outer membranes of Gram-negative bacteria, mitochondria and chloroplasts, where they act as '
+                   'pores, transporters, enzymes and assembly machines.',
+    'outer_membrane_proteins': 'Proteins of the outer membranes of Gram-negative bacteria, mitochondria and chloroplasts, most of them '
+                               'β-barrels. The bacterial outer membrane carries lipopolysaccharide in its outer leaflet, which these '
+                               'DPPC simulations do not include.',
+    'inner_membrane_proteins': 'Proteins of the inner (cytoplasmic) membrane of bacteria and of the inner membrane of mitochondria, '
+                               'almost all of them α-helical.',
+    'abc_transporter': 'ATP-binding cassette (ABC) transporters move substrates across membranes, powered by ATP binding and '
+                       'hydrolysis at two nucleotide-binding domains. Importers and exporters are found in all kingdoms of life, from '
+                       'bacterial nutrient uptake systems to human multidrug exporters such as P-glycoprotein.',
+    'aquaporins': 'Aquaporins are tetrameric channels that let water, and in the aquaglyceroporins glycerol and other small solutes, '
+                  'cross the membrane rapidly while keeping out protons. Each subunit has its own pore, formed by six transmembrane '
+                  'helices and two half helices carrying the NPA motifs.',
+    'gpcrs': 'G protein-coupled receptors are seven-transmembrane-helix receptors that detect hormones, neurotransmitters, light, '
+             'odours and drugs, and signal into the cell through heterotrimeric G proteins and arrestins. They are the largest family '
+             'of membrane receptors and the targets of about a third of approved drugs.',
+    'ion_channels': 'Ion channels are pore-forming membrane proteins that let ions cross the membrane down their electrochemical '
+                    'gradient, often selectively. Gated by voltage, ligands, mechanical force or temperature, they underlie the '
+                    'excitability of nerve and muscle and many other cellular signals.',
+    'ligand_gated_ion_channels': 'Ligand-gated ion channels open when a chemical messenger, such as a neurotransmitter, binds. They '
+                                 'include the pentameric Cys-loop receptors (nicotinic acetylcholine, GABA-A, glycine and 5-HT3 '
+                                 'receptors) and the tetrameric ionotropic glutamate receptors, and carry fast synaptic transmission.',
+}
+
+
+def clean_text(t):
+    """A description as plain text: mpstruc's come as HTML ('2.50&nbsp;&Aring;: 3GI9 <br />...')."""
+    t = re.sub(r'<br\s*/?>', '; ', str(t), flags=re.I)
+    t = html.unescape(re.sub(r'<[^>]+>', '', t)).replace('\xa0', ' ')
+    return re.sub(r'\s*;\s*(;\s*)*', '; ', re.sub(r'[ \t]+', ' ', t)).strip(' ;')
 RCSB_GQL = 'https://data.rcsb.org/graphql'
 ORG_QUERY = ('query($ids:[String!]!){entries(entry_ids:$ids){rcsb_id polymer_entities{'
              'rcsb_polymer_entity_container_identifiers{auth_asym_ids} '
@@ -967,6 +1007,11 @@ def main(site, dry):
             n = g.get('n_simulations') or len(mem)
             rows.append([acc, g.get('title') or acc, n, g.get('parent') or 0, g.get('subtitle') or 0, ' '.join(mem)])
             d = {k: g[k] for k in GROUP_DETAIL if g.get(k)}
+            if d.get('description'):
+                d['description'] = clean_text(d['description'])
+            if db == 'mpm' and acc in GROUP_TEXT:
+                d['description'] = GROUP_TEXT[acc]
+                d.pop('description_copyright', None)
             if isinstance(d.get('copyright'), dict):
                 d['copyright'] = {k: d['copyright'][k] for k in ('owner', 'origin', 'terms') if k in d['copyright']}
             if d:
