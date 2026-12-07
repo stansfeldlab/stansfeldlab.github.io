@@ -692,12 +692,29 @@
     var C = { id: 'consensus', ch: '', cons: true, avg: true, aa: '', ss: '', m: {}, mean: {}, sd: {}, num: [], el: [], k: [], cv: [], z: [], groups: w.groups || rows.length, n: rows.length };
     keys.forEach(function (k) { C.m[k] = ''; C.mean[k] = []; C.sd[k] = []; });
     var inEl = [], kinds = [], cover = [];
+    /* some simulations sit the other way up in the box (their z runs the other way): turn each structure to agree
+       with the family's mean depth profile before averaging, and swap its upper and lower leaflets with it */
+    var zs = rows.map(function (r) { var o = []; for (var c = 0; c < L; c++) { var q = r.z ? r.z.charCodeAt(c) : 0; o.push(q >= 48 && q <= 126 ? q - 87 : null); } return o; });
+    var sgn = rows.map(function () { return 1; });
+    for (var pass = 0; pass < 3; pass++) {
+      var mz = [], mk = [];
+      for (var c0 = 0; c0 < L; c0++) { mz.push(0); mk.push(0); }
+      zs.forEach(function (z, i) { z.forEach(function (v, c) { if (v != null) { mz[c] += sgn[i] * w[i] * v; mk[c] += w[i]; } }); });
+      var flipped = 0;
+      zs.forEach(function (z, i) {
+        var dot = 0; z.forEach(function (v, c) { if (v != null && mk[c]) dot += v * mz[c] / mk[c]; });
+        var want = dot < 0 ? -1 : 1; if (want !== sgn[i]) { sgn[i] = want; flipped++; }
+      });
+      if (!flipped) break;
+    }
+    C.turned = sgn.filter(function (x) { return x < 0; }).length;
+    function lev(r, i, k, c) { if (sgn[i] < 0 && (k === 'upper' || k === 'lower')) k = k === 'upper' ? 'lower' : 'upper'; return alnLevel(r.m[k][c]); }
     for (var c = 0; c < L; c++) {
-      var cnt = {}, tw = 0, ssw = {}, zs = 0, zw = 0, n = 0, ew = 0, ek = {};
+      var cnt = {}, tw = 0, ssw = {}, zsum = 0, zw = 0, n = 0, ew = 0, ek = {}, zs_ = zs;
       rows.forEach(function (r, i) {
         var a = r.aa[c]; if (a === '-') return;
         tw += w[i]; n++; cnt[a] = (cnt[a] || 0) + w[i]; ssw[r.ss[c]] = (ssw[r.ss[c]] || 0) + w[i];
-        if (r.z) { var zc = r.z.charCodeAt(c); if (zc >= 48 && zc <= 126) { zs += w[i] * (zc - 87); zw += w[i]; } }
+        if (zs_[i][c] != null) { zsum += w[i] * sgn[i] * zs_[i][c]; zw += w[i]; }
         (r.el || []).forEach(function (e) { if (c >= e[0] && c <= e[1]) { ew += w[i]; ek[e[3]] = (ek[e[3]] || 0) + w[i]; } });
       });
       var Wt = 0; w.forEach(function (x) { Wt += x; });
@@ -709,11 +726,11 @@
       }
       var best = null; Object.keys(cnt).forEach(function (a) { if (best == null || cnt[a] > cnt[best]) best = a; });
       var bs = null; Object.keys(ssw).forEach(function (x) { if (bs == null || ssw[x] > ssw[bs]) bs = x; });
-      C.aa += best; C.ss += bs || 'C'; C.cv.push(cnt[best] / tw); C.z.push(zw ? zs / zw : NaN);
+      C.aa += best; C.ss += bs || 'C'; C.cv.push(cnt[best] / tw); C.z.push(zw ? zsum / zw : NaN);
       inEl.push(ew / tw); var bk = ''; Object.keys(ek).forEach(function (x) { if (!bk || ek[x] > ek[bk]) bk = x; }); kinds.push(bk);
       keys.forEach(function (k) {
         var sw = 0, sv = 0, sv2 = 0;
-        rows.forEach(function (r, i) { var v = alnLevel(r.m[k][c]); if (v == null) return; sw += w[i]; sv += w[i] * v; sv2 += w[i] * v * v; });
+        rows.forEach(function (r, i) { var v = lev(r, i, k, c); if (v == null) return; sw += w[i]; sv += w[i] * v; sv2 += w[i] * v * v; });
         var mu = sw ? sv / sw : 0, sd = sw ? Math.sqrt(Math.max(0, sv2 / sw - mu * mu)) : 0;
         C.mean[k].push(mu); C.sd[k].push(sd); C.m[k] += String.fromCharCode(65 + Math.round(mu * 20));
       });
@@ -786,7 +803,7 @@
     var hasZ = rows.some(function (r) { return isFinite(r.z); }), sites = consSites(C, d), pf = alnPf(d);
     var svg = view === 'wheel' ? consWheels(rows, C, ov) : hasZ ? snakeSvg(rows, null, ov, null) : '';
     var pct = function (v) { return Math.round(100 * v) + '%'; };
-    return '<section class="panel stack cons-panel"><h2>Consensus</h2><p class="small muted" style="max-width:52rem">Worked out from the ' + C.n + ' aligned structures' + (pf ? ', each protein counted once (' + C.groups + ' proteins: chains at least 90% identical share one weight)' : '') + '. Each position: the most common residue, the mean contact over the structures with a residue there, the majority secondary structure and mean depth in the membrane. Positions where fewer than half the structures have a residue are left out. The consensus row sits at the top of the alignment above.</p>' +
+    return '<section class="panel stack cons-panel"><h2>Consensus</h2><p class="small muted" style="max-width:52rem">Worked out from the ' + C.n + ' aligned structures' + (pf ? ', each protein counted once (' + C.groups + ' proteins: chains at least 90% identical share one weight)' : '') + '. Each position: the most common residue, the mean contact over the structures with a residue there, the majority secondary structure and mean depth in the membrane. Positions where fewer than half the structures have a residue are left out.' + (C.turned ? ' ' + C.turned + ' structure' + (C.turned > 1 ? 's sit' : ' sits') + ' the other way up in its simulation box and ' + (C.turned > 1 ? 'were' : 'was') + ' turned over to match the rest (upper and lower leaflets swapped with it).' : '') + ' The consensus row sits at the top of the alignment above.</p>' +
       '<div class="aln-tools"><div class="seg" role="group" aria-label="Consensus view"><button type="button" data-cv="snake" aria-pressed="' + (view === 'snake') + '">Snake plot</button><button type="button" data-cv="wheel" aria-pressed="' + (view === 'wheel') + '">Helical wheels</button></div><span class="small muted">Coloured as the alignment: ' + esc(ALN_OV[st.alnOv || 1][0].toLowerCase()) + '</span></div>' +
       (svg ? '<div class="topo-box scroll" id="cons-box">' + svg + '</div>' + (view === 'wheel' ? '<p class="small muted">Idealised wheels, 100° a residue, the middle 18 residues of each consensus helix, turned so the side with the most lipid contact faces up.</p>' : '') :
         '<p class="small muted">' + (view === 'snake' && !hasZ ? 'The consensus snake plot needs each residue’s depth in the membrane, which the alignment files carry from their next rebuild.' : 'No transmembrane helices that most structures agree on.') + '</p>') +
