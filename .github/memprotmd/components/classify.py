@@ -21,14 +21,14 @@ import re
 
 import numpy as np
 from Bio import Align
-from Bio.PDB import MMCIFParser, PDBParser
+from Bio.PDB import MMCIFParser
 from Bio.PDB.Atom import Atom
 from Bio.PDB.MMCIF2Dict import MMCIF2Dict
 from Bio.PDB.Superimposer import Superimposer
 
 from helpers import as_list, detect_helpers
 
-VERSION = 2   # bump to rebuild every entry's file
+VERSION = 3   # bump to rebuild every entry's file
 WATER = {"HOH", "WAT", "DOD", "H2O", "SOL", "TIP3"}
 IONS = {"NA", "K", "CA", "MG", "ZN", "CL", "MN", "MN3", "FE", "FE2", "CU", "CU1",
         "CO", "NI", "CD", "RB", "CS", "BA", "SR", "LI", "BR", "IOD", "F", "TL", "HG"}
@@ -201,9 +201,14 @@ def superpose(dep_segs, entry_path):
        the snapshot piece it lies closest to after the fit, so the copies need not come in the same order in both
        files. Then refit; repeated until the matching settles.
     If matching finds too few pairs, the chains are joined in file order on both sides and aligned once."""
-    parser = PDBParser(QUIET=True) if entry_path.lower().endswith(".pdb") else MMCIFParser(QUIET=True)
-    ent_model = parser.get_structure("e", entry_path)[0]
-    ent_pieces = split_breaks(segments(ent_model))
+    if entry_path.lower().endswith(".pdb"):
+        ent_segs, p_z = read_snapshot(entry_path)
+    else:
+        ent_model = MMCIFParser(QUIET=True).get_structure("e", entry_path)[0]
+        ent_segs = segments(ent_model)
+        p_z = [a.coord[2] for a in ent_model.get_atoms()
+               if re.fullmatch(r"P(O4|\d*)", a.get_id()) and a.get_parent().get_resname() not in AA1]
+    ent_pieces = split_breaks(ent_segs)
     aligner = Align.PairwiseAligner(mode="global", open_gap_score=-5, extend_gap_score=-0.5,
                                     end_gap_score=0, match_score=1, mismatch_score=-1)
 
@@ -264,15 +269,34 @@ def superpose(dep_segs, entry_path):
     out = {"rotation": [round(float(x), 6) for x in rot.flatten()], "translation": [round(float(x), 4) for x in tran],
            "rmsd": round(rms, 3), "pairs": len(pairs), "identity": round(ident, 3), "route": route,
            "chains_matched": len(matched), "chains_unmatched": len(dep_segs) - len(matched) if matched else None}
-    out.update(bilayer(ent_model))
+    out.update(bilayer(p_z))
     return out
 
 
-def bilayer(model):
-    """The snapshot's bilayer from its lipid phosphorus atoms: centre and half thickness (phosphate to phosphate) along
-    z. The snapshot is in the simulation box, so the centre is not at z = 0."""
-    z = sorted(a.coord[2] for a in model.get_atoms()
-               if re.fullmatch(r"P(O4|\d*)", a.get_id()) and a.get_parent().get_resname() not in AA1)
+def read_snapshot(path):
+    """The two things the fit needs from a PDB snapshot, read line by line rather than parsing every atom (the
+    snapshot holds every lipid and often the water): protein CA atoms in file order, cut into chains where the
+    chain ID changes, and the z of lipid phosphorus atoms."""
+    segs, p_z, cur, chain = [], [], None, None
+    with open(path, errors="replace") as fh:
+        for line in fh:
+            if not line.startswith(("ATOM", "HETATM")):
+                continue
+            name, resn = line[12:16].strip(), line[17:21].strip()
+            if name == "CA" and resn in AA1:
+                if line[21] != chain or cur is None:
+                    chain, cur = line[21], []
+                    segs.append((chain.strip() or "_%d" % len(segs), cur))
+                cur.append((np.array([float(line[30:38]), float(line[38:46]), float(line[46:54])]), AA1[resn]))
+            elif resn not in AA1 and re.fullmatch(r"P(O4|\d*)", name):
+                p_z.append(float(line[46:54]))
+    return segs, p_z
+
+
+def bilayer(z):
+    """The snapshot's bilayer from its lipid phosphorus atoms' z: centre and half thickness (phosphate to phosphate).
+    The snapshot is in the simulation box, so the centre is not at z = 0."""
+    z = sorted(z)
     if len(z) < 20:
         return {}
     mid = float(np.mean(z))
