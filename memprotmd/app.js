@@ -3203,13 +3203,15 @@
       var top = 0; cols.forEach(function (aa) { BEADS.forEach(function (b, i) { top = Math.max(top, rawv(i, aa)); }); });
       var step = top > 40 ? 10 : top > 20 ? 5 : top > 8 ? 2 : 1, ymax = Math.max(step, Math.ceil(top / step) * step);
       var Y = function (v) { return T + (1 - v / ymax) * (H - T - B); };
-      var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Mean contact of each amino acid with each lipid bead">';
+      var s = '<svg class="bead-lines" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Mean contact of each amino acid with each lipid bead">';
       for (var g = 0; g <= ymax + 1e-9; g += step) s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(g).toFixed(1) + '" y2="' + Y(g).toFixed(1) + '" stroke="var(--line)" stroke-width="0.6"/><text x="' + (L - 8) + '" y="' + (Y(g) + 4).toFixed(1) + '" class="xtick" text-anchor="end">' + g + '%</text>';
       BEADS.forEach(function (b, i) { s += '<text x="' + X(i) + '" y="' + (H - 8) + '" class="bead-l" text-anchor="middle" fill="' + BEAD_COL[i] + '">' + b + '</text>'; });
       cols.filter(function (a) { return sel.indexOf(a) < 0; }).concat(sel).forEach(function (aa) {
-        var on = sel.indexOf(aa) >= 0, c = on ? col(aa) : 'var(--line)';
-        s += '<path d="' + BEADS.map(function (b, i) { return (i ? 'L' : 'M') + X(i).toFixed(1) + ',' + Y(rawv(i, aa)).toFixed(1); }).join('') + '" fill="none" stroke="' + c + '" stroke-width="' + (on ? 2.5 : 1) + '" stroke-linejoin="round"><title>' + aa + '</title></path>';
-        BEADS.forEach(function (b, i) { s += '<circle cx="' + X(i).toFixed(1) + '" cy="' + Y(rawv(i, aa)).toFixed(1) + '" r="' + (on ? 4.5 : 2.5) + '" fill="' + c + '"><title>' + aa + ', ' + b + ': ' + rawv(i, aa).toFixed(1) + '% of the simulation</title></circle>'; });
+        /* each amino acid's line is one group: hovering it lifts it above the rest, in its colour, with its name and values */
+        var on = sel.indexOf(aa) >= 0, c = on ? col(aa) : 'var(--line)', d = BEADS.map(function (b, i) { return (i ? 'L' : 'M') + X(i).toFixed(1) + ',' + Y(rawv(i, aa)).toFixed(1); }).join('');
+        s += '<g class="bl' + (on ? ' on' : '') + '" style="--c:' + col(aa) + '"><path class="bl-hit" d="' + d + '"/><path class="bl-line" d="' + d + '" stroke="' + c + '" stroke-width="' + (on ? 2.5 : 1) + '"/>';
+        BEADS.forEach(function (b, i) { s += '<circle class="bl-dot" cx="' + X(i).toFixed(1) + '" cy="' + Y(rawv(i, aa)).toFixed(1) + '" r="' + (on ? 4.5 : 2.5) + '" fill="' + c + '"><title>' + aa + ', ' + b + ': ' + rawv(i, aa).toFixed(1) + '% of the simulation</title></circle><text class="bl-v" x="' + X(i).toFixed(1) + '" y="' + (Y(rawv(i, aa)) - 9).toFixed(1) + '" text-anchor="middle">' + rawv(i, aa).toFixed(1) + '</text>'; });
+        s += '<text class="bl-name" x="' + (W - R + 10) + '" y="' + (Y(rawv(6, aa)) + 4).toFixed(1) + '">' + one(aa) + '</text></g>';
       });
       /* labels at the tail end, nudged apart where lines finish close together */
       var lab = sel.map(function (aa) { return { aa: aa, y: Y(rawv(6, aa)) }; }).sort(function (a, b) { return a.y - b.y; });
@@ -3235,6 +3237,7 @@
       else { var aa = b.getAttribute('data-aa'); if (view === 'lipid') pick = aa; else sel = sel.indexOf(aa) >= 0 ? sel.filter(function (x) { return x !== aa; }) : sel.concat(aa); }
       draw();
     });
+    box.addEventListener('mouseover', function (e) { var g = e.target.closest && e.target.closest('.bl'); if (g && g.nextElementSibling && g.nextElementSibling.classList.contains('bl')) { var last = g.parentNode.querySelectorAll('.bl'); last = last[last.length - 1]; last.after(g); } });
     box.addEventListener('keydown', function (e) { var g = e.target.closest('[data-b]'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); bead = +g.getAttribute('data-b'); draw(); } });
     draw();
   }

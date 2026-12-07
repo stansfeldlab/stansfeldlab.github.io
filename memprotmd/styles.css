@@ -683,3 +683,13 @@ details.dl[open] > summary { border-color: var(--muted); }
 /* credit for a group description taken from elsewhere (Wikipedia, CC BY-SA) */
 .src-credit { margin-top: -0.35rem; font-size: 0.78rem; }
 .src-credit a { color: inherit; }
+
+/* lipid beads, Contact view: hover a line to pick it out */
+.bead-lines .bl-line { fill: none; stroke-linejoin: round; }
+.bead-lines .bl-hit { fill: none; stroke: transparent; stroke-width: 12; pointer-events: stroke; }
+.bead-lines .bl-v, .bead-lines .bl-name { display: none; font-size: 11px; font-weight: 600; fill: var(--c); paint-order: stroke; stroke: var(--surface); stroke-width: 3px; }
+.bead-lines .bl-name { font-size: 13px; }
+.bead-lines:has(.bl:hover) .bl:not(:hover) { opacity: 0.3; }
+.bead-lines .bl:hover .bl-line { stroke: var(--c); stroke-width: 3; }
+.bead-lines .bl:hover .bl-dot { fill: var(--c); r: 4.5; }
+.bead-lines .bl:hover .bl-v, .bead-lines .bl:hover:not(.on) .bl-name { display: block; }
