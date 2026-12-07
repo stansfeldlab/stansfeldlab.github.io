@@ -671,3 +671,6 @@ details.dl[open] > summary { border-color: var(--muted); }
 .expseg button { display: inline-flex; align-items: center; gap: 0.35rem; }
 .expseg button[aria-pressed="false"] { opacity: 0.55; }
 .expdot { width: 0.6rem; height: 0.6rem; border-radius: 50%; display: inline-block; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15); }
+
+/* a group's comparison plots, full width under its structures */
+.cmp-wide .hists { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.25rem 2rem; }
