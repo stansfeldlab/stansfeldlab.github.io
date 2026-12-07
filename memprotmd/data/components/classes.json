@@ -1,63 +1,63 @@
 {
-  "_note": "Single source of class names, colours and default visibility for the experimental-structure overlay. Read by app.js and by .github/memprotmd/components/. Colours marked TBA are still to be agreed; the viewer falls back to its own.",
+  "_note": "Single source of class names, colours and default visibility for the experimental-structure overlay. Read by app.js and by .github/memprotmd/components/. Colours keep clear of the snapshot's own (helix blue, strand green, phosphate gold): pastels for the large protein helpers, strong colours for small molecules.",
   "experimental_protein": {
     "label": "Experimental protein",
-    "colour": "neutral",
+    "colour": "#9aa3b5",
     "visible": true
   },
   "antibody_binder": {
     "label": "Antibody binder (Fab, nanobody)",
-    "colour": "yellow",
+    "colour": "#b8a3e0",
     "visible": true
   },
   "fusion_partner": {
     "label": "Fusion partner (BRIL, T4 lysozyme)",
-    "colour": "red",
+    "colour": "#e4572e",
     "visible": true
   },
   "stabilising_g_protein": {
     "label": "Stabilising G protein",
-    "colour": "slate",
+    "colour": "#b08968",
     "visible": true
   },
   "lipid": {
     "label": "Lipid",
-    "colour": "TBA",
+    "colour": "#3d3d3d",
     "visible": true
   },
   "ligand": {
     "label": "Ligand (drug or cofactor)",
-    "colour": "TBA",
+    "colour": "#d1008f",
     "visible": true
   },
   "ion": {
     "label": "Ion",
-    "colour": "TBA",
+    "colour": "#00b8d4",
     "visible": true
   },
   "modification": {
     "label": "Modification or glycan",
-    "colour": "TBA",
+    "colour": "#a6c936",
     "visible": true
   },
   "detergent": {
     "label": "Detergent",
-    "colour": "TBA",
+    "colour": "#bcaaa4",
     "visible": false
   },
   "additive": {
     "label": "Additive",
-    "colour": "TBA",
+    "colour": "#c8c8c8",
     "visible": false
   },
   "water": {
     "label": "Water",
-    "colour": "TBA",
+    "colour": "#9ecae1",
     "visible": false
   },
   "unclassified": {
     "label": "Unclassified",
-    "colour": "grey",
+    "colour": "#e0e0e0",
     "visible": false
   }
 }

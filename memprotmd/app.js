@@ -1651,9 +1651,9 @@
      asymmetric unit), the transform that superposes it on the snapshot, and every component with its class and an MVS
      selector. Class names, colours and default visibility: data/components/classes.json, shared with the script. */
   var EXP_ORDER = ['experimental_protein', 'antibody_binder', 'fusion_partner', 'stabilising_g_protein', 'lipid', 'ligand', 'ion', 'modification', 'detergent', 'additive', 'unclassified'];
-  var EXP_NAMED = { neutral: '#9aa3b5', yellow: '#e3b505', red: '#d1495b', slate: '#5f7a99', grey: '#b9c0cc' };
-  /* used until colours are agreed in classes.json (marked TBA there) */
-  var EXP_FALL = { lipid: '#c7883a', ligand: '#1b9e77', ion: '#7b3fbf', modification: '#3a7bd5', detergent: '#9a9a9a', additive: '#c4c4c4', unclassified: '#b9c0cc' };
+  var EXP_NAMED = { neutral: '#9aa3b5', grey: '#e0e0e0' };
+  /* used only if classes.json cannot be read; the same values */
+  var EXP_FALL = { experimental_protein: '#9aa3b5', antibody_binder: '#b8a3e0', fusion_partner: '#e4572e', stabilising_g_protein: '#b08968', lipid: '#3d3d3d', ligand: '#d1008f', ion: '#00b8d4', modification: '#a6c936', detergent: '#bcaaa4', additive: '#c8c8c8', unclassified: '#e0e0e0' };
   var EXP_POLY = { experimental_protein: 1, antibody_binder: 1, fusion_partner: 1, stabilising_g_protein: 1 };
   var EXP_IDX = null, EXP_CLS = null;
   function expIndex() {
@@ -1688,19 +1688,27 @@
     /* a helper region inside a target chain (a fused BRIL or T4 lysozyme) is cut out of that chain's protein, so
        each can be shown or hidden on its own */
     var cut = {}; (by.fusion_partner || []).concat(by.antibody_binder || [], by.stabilising_g_protein || []).forEach(function (c) {
-      if (!c.whole_chain && c.selector.beg_auth_seq_id != null) (cut[c.chain] = cut[c.chain] || []).push([c.selector.beg_auth_seq_id, c.selector.end_auth_seq_id]);
+      var x = c.selector; if (c.whole_chain) return;
+      /* newer files give the region by position in the sequence (label_seq_id), which always increases; author
+         numbers jump at a fusion (2RH1: receptor ...231, T4L 1002-1161, receptor 263...) */
+      if (x.beg_label_seq_id != null) (cut[c.chain] = cut[c.chain] || []).push({ lab: x.label_asym_id, b: x.beg_label_seq_id, e: x.end_label_seq_id });
+      else if (x.beg_auth_seq_id != null) (cut[c.chain] = cut[c.chain] || []).push({ b: x.beg_auth_seq_id, e: x.end_auth_seq_id });
     });
     function polySel(list) {
       var out = [];
       list.forEach(function (c) {
         var holes = c.whole_chain && cut[c.chain];
         if (!holes) { out.push(c.selector); return; }
-        holes.sort(function (a, b) { return a[0] - b[0]; });
-        var from = null;
-        holes.forEach(function (h) {
-          var x = { auth_asym_id: c.chain }; if (from != null) x.beg_auth_seq_id = from; x.end_auth_seq_id = h[0] - 1; out.push(x); from = h[1] + 1;
-        });
-        out.push({ auth_asym_id: c.chain, beg_auth_seq_id: from });
+        holes.sort(function (a, b) { return a.b - b.b; });
+        var from = null, lab = holes[0].lab;
+        function piece(b, e) {
+          var x = lab ? { label_asym_id: lab } : { auth_asym_id: c.chain };
+          if (b != null) x[lab ? 'beg_label_seq_id' : 'beg_auth_seq_id'] = b;
+          if (e != null) x[lab ? 'end_label_seq_id' : 'end_auth_seq_id'] = e;
+          out.push(x);
+        }
+        holes.forEach(function (h) { if (h.b > 1 || !lab) piece(from, h.b - 1); from = h.e + 1; });
+        piece(from, null);
       });
       return out;
     }
