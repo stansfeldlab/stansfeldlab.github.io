@@ -28,7 +28,7 @@ from Bio.PDB.Superimposer import Superimposer
 
 from helpers import as_list, detect_helpers
 
-VERSION = 4   # bump to rebuild every entry's file
+VERSION = 5   # bump to rebuild every entry's file
 WATER = {"HOH", "WAT", "DOD", "H2O", "SOL", "TIP3"}
 IONS = {"NA", "K", "CA", "MG", "ZN", "CL", "MN", "MN3", "FE", "FE2", "CU", "CU1",
         "CO", "NI", "CD", "RB", "CS", "BA", "SR", "LI", "BR", "IOD", "F", "TL", "HG"}
@@ -438,7 +438,8 @@ def classify_structure(path, entry=None, half=17.0, assembly_id=None, sifts=None
         if first and any(keep is None or asym.get(first) in keep for _, _, keep in copies):
             components.append({"class": "experimental_protein", "confidence": "high", "reason": "polymer chain",
                                "chain": chain.id, "residue_range": "%s%s-%s%s" % (first[1], first[2], last[1], last[2]),
-                               "whole_chain": True, "selector": {"auth_asym_id": chain.id}})
+                               "whole_chain": True, "selector": {"auth_asym_id": chain.id},
+                               "label_asym_id": asym.get(first)})
 
     present = {c["chain"] for c in components if c["class"] == "experimental_protein"}
     for h in detect_helpers(path, sifts):
@@ -453,8 +454,10 @@ def classify_structure(path, entry=None, half=17.0, assembly_id=None, sifts=None
             components.append({"class": h["class"], "confidence": h["confidence"], "reason": "; ".join(h["reason"]),
                                "description": h["description"], "chain": h["chain"],
                                "residue_range": "%s-%s" % (h["start"], h["end"]), "whole_chain": False,
-                               "selector": {"auth_asym_id": h["chain"], "beg_auth_seq_id": seq_num(h["start"]),
-                                            "end_auth_seq_id": seq_num(h["end"])}})
+                               "selector": {"label_asym_id": h["label_asym_id"], "beg_label_seq_id": h["label_seq"][0],
+                                            "end_label_seq_id": h["label_seq"][1]}
+                               if h.get("label_asym_id") else {"auth_asym_id": h["chain"], "beg_auth_seq_id": seq_num(h["start"]),
+                                                               "end_auth_seq_id": seq_num(h["end"])}})
         else:
             flags.append("chain %s: %s" % (h["chain"], h.get("flag", "helper region unknown")))
 

@@ -155,20 +155,21 @@ def read_entities(cif):
 
 
 def residue_map(cif):
-    """entity_id -> {auth_chain: [(auth_seq_num, ins_code) per entity seq position]}."""
-    out = {}
+    """entity_id -> {auth_chain: [(auth_seq_num, ins_code) per entity seq position]}, and auth_chain -> label_asym_id."""
+    out, label = {}, {}
     cols = [as_list(cif.get("_pdbx_poly_seq_scheme." + k)) for k in
-            ("entity_id", "pdb_strand_id", "seq_id", "pdb_seq_num", "pdb_ins_code")]
-    for ent, chain, seq_id, num, ins in zip(*cols):
+            ("entity_id", "pdb_strand_id", "seq_id", "pdb_seq_num", "pdb_ins_code", "asym_id")]
+    for ent, chain, seq_id, num, ins, asym in zip(*cols):
         ins = "" if ins in ("?", ".") else ins
         out.setdefault(ent, {}).setdefault(chain, {})[int(seq_id)] = (num, ins)
-    return {e: {c: [m[k] for k in sorted(m)] for c, m in chains.items()} for e, chains in out.items()}
+        label.setdefault(chain, asym)
+    return {e: {c: [m[k] for k in sorted(m)] for c, m in chains.items()} for e, chains in out.items()}, label
 
 
 def detect_helpers(path, sifts_segments=None):
     cif = MMCIF2Dict(path)
     entities = read_entities(cif)
-    resmap = residue_map(cif)
+    resmap, label = residue_map(cif)
     records = []
     for ent, (text, desc, seq) in entities.items():
         cls, conf, reasons, region = classify_entity(text, seq)
@@ -185,8 +186,13 @@ def detect_helpers(path, sifts_segments=None):
             else:
                 start, end = region
                 rec["whole_chain"] = False
+                end = min(end, len(numbering) - 1)
                 rec["start"] = "".join(numbering[start])
-                rec["end"] = "".join(numbering[min(end, len(numbering) - 1)])
+                rec["end"] = "".join(numbering[end])
+                # positions in the entity sequence (label_seq_id): always increasing, unlike author numbers, which
+                # jump for a fusion (2RH1: receptor ...231, T4L 1002-1161, receptor 263...)
+                rec["label_asym_id"] = label.get(chain)
+                rec["label_seq"] = [start + 1, end + 1]
             records.append(rec)
 
     # Fusions inside a target chain from a SIFTS style segment table
