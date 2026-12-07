@@ -2,7 +2,9 @@
 
   pdb/<id>/index.html   one indexable page per entry, at its extended PDB ID (pdb_00001a0s)
   pdb/<code>/index.html a redirect from the old four-character address (pdb/1a0s/) to the entry's page
-  sitemap.xml           home page plus every entry page
+  <page>/index.html     indexable copies of the Learn, Methods, About, Data and API pages
+  group/<db>/<acc>/     one indexable page per group (protein, Pfam family, mpstruc, TCDB, organism, ligand...)
+  sitemap.xml           home page, those pages, every group page and every entry page
   data/entries.tsv      one row per entry, for spreadsheets and scripts
   data/release.json     the release label (date of data/index.json) and counts
 
@@ -18,6 +20,7 @@ import html
 import json
 import os
 import re
+import shutil
 import sys
 
 SITE = 'https://stansfeldlab.github.io/memprotmd/'
@@ -27,7 +30,15 @@ BIOSCHEMAS_DATASET = 'https://bioschemas.org/profiles/Dataset/1.0-RELEASE'
 TSV_COLS = ['pdb_id', 'pdb_code', 'title', 'method', 'resolution_A', 'released', 'uniprot', 'organism', 'ncbi_taxid', 'domain', 'n_chains', 'n_lipids', 'n_protein_residues',
             'bulk_thickness_A', 'annular_thickness_A', 'thickness_change_A', 'memprotmd_groups', 'mpstruc', 'tcdb', 'pfam',
             'entry_url', 'record_url', 'files_url']
-STATIC = ['']  # fragment routes are not indexable, so only the home page and entry pages are listed
+STATIC = ['']  # the home page; fragment routes (#/learn) are not indexable, so the pages below get real addresses too
+TEXT_PAGES = [('learn', 'Learn to use MemProtMD', 'Sixteen illustrated exercises on MemProtMD: finding structures, reading topology, snake plots and helical wheels, alignments, consensus, the 3D view and downloading data.'),
+              ('methods', 'Methods', 'How MemProtMD data are made: coarse-grained simulations, contacts, bilayer thickness, membrane elements, plots, alignments, consensus and the experimental-structure overlay, with references.'),
+              ('about', 'About MemProtMD', 'MemProtMD: membrane protein structures from the Protein Data Bank simulated in lipid bilayers, by Newport, Sansom and Stansfeld.'),
+              ('data', 'Data files', 'MemProtMD data files: the entry table, per-entry records, group lists and simulation files, with their formats.'),
+              ('api', 'API', 'Reading MemProtMD programmatically: the JSON and TSV files behind the site and how to fetch them.')]
+GROUP_LABEL = {'UniProt': 'Protein', 'Pfam': 'Pfam family', 'mpstruc': 'mpstruc group', 'TCDB': 'TCDB family', 'mpm': 'MemProtMD group',
+               'organism': 'Organism', 'ligand': 'Ligand', 'topology': 'Membrane topology'}
+GROUP_LINKS = 200  # entries linked from a group page's static summary (the full list is on the page itself)
 
 
 def esc(s):
@@ -76,6 +87,26 @@ def redirect(target, label, rel):
             '<link rel="canonical" href="%s"><meta name="robots" content="noindex">'
             '<meta http-equiv="refresh" content="0; url=%s"></head>'
             '<body><p>This MemProtMD entry has moved to <a href="%s">%s</a>.</p></body></html>\n') % (esc(label), esc(target), esc(rel), esc(rel), esc(target))
+
+
+def page_for(shell, depth, route, title, desc, url, body):
+    """The app shell as an indexable page at url: its own title, description, canonical link and summary, opening
+    the app at route. depth is how many folders below the site root it sits."""
+    page = shell.replace('<base href="../../">', '<base href="%s">' % ('../' * depth), 1)
+    page = page.replace('<title>MemProtMD</title>', '<title>%s · MemProtMD</title>' % esc(title), 1)
+    page = re.sub(r'<meta name="description" content="[^"]*">',
+                  lambda _: '<meta name="description" content="%s">\n<link rel="canonical" href="%s">' % (esc(desc), url), page, count=1)
+    page = re.sub(r'(<meta property="og:title" content=")[^"]*(">)', lambda m: m.group(1) + esc(title) + ' · MemProtMD' + m.group(2), page, count=1)
+    page = re.sub(r'(<meta property="og:description" content=")[^"]*(">)', lambda m: m.group(1) + esc(desc) + m.group(2), page, count=1)
+    page = re.sub(r'(<meta property="og:url" content=")[^"]*(">)', lambda m: m.group(1) + url + m.group(2), page, count=1)
+    page = page.replace('<div id="mpm-app"></div>', '<div id="mpm-app">%s</div>' % body, 1)
+    return page.replace('<script src="app.js">', '<script>window.MPM_ROUTE = %s;</script>\n<script src="app.js">' % json.dumps(route), 1)
+
+
+def write(path, text):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, 'w') as f:
+        f.write(text)
 
 
 def tsv_cell(v):
@@ -185,10 +216,46 @@ def main(site):
                      '; '.join(mg.get('mpm', [])), '; '.join(mg.get('mpstruc', [])), '; '.join(mg.get('TCDB', [])), '; '.join(mg.get('Pfam', [])),
                      url, rec, STORE + folder])
     built = str(idx.get('built') or '')[:10]
+
+    # the Learn, Methods, About, Data and API pages at their own addresses, with their text for search engines
+    extra = []
+    for name, title, desc in TEXT_PAGES:
+        try:
+            text = open(os.path.join(site, 'pages', name + '.html')).read()
+        except OSError:
+            continue
+        url = SITE + name + '/'
+        write(os.path.join(site, name, 'index.html'), page_for(shell, 1, name, title, desc, url, '<main class="wrap" style="padding-block:2rem">%s</main>' % text))
+        extra.append((url, ''))
+
+    # one page per group, listing its entries
+    shutil.rmtree(os.path.join(site, 'group'), ignore_errors=True)   # groups that are gone lose their pages
+    dates = {r[0]: str(r[5])[:10] for r in idx['pdb'] if len(r) > 5 and r[5]}
+    titles = {r[0]: plain(r[1]) for r in idx['pdb']}
+    n_groups = 0
+    for db, cols in idx['cols'].items():
+        label = GROUP_LABEL.get(db, db)
+        for c in cols:
+            acc, gtitle, n, members = str(c[0]), plain(c[1]) or str(c[0]), c[2], (c[-1] or '').split()
+            if not re.match(r'[A-Za-z0-9._-]+$', acc) or not members:
+                continue
+            name = gtitle if gtitle == acc else '%s (%s)' % (gtitle, acc)
+            desc = '%s %s in MemProtMD: %d membrane protein structure%s simulated in a lipid bilayer, with their lipid contacts, bilayer thickness%s.' % (
+                label, name, n, '' if n == 1 else 's', ', a structure alignment and consensus' if db in ('UniProt', 'Pfam') else '')
+            url = SITE + 'group/%s/%s/' % (db, acc)
+            items = ''.join('<li><a href="pdb/%s/">%s</a> %s</li>' % (m, code(m), esc(sentence(titles.get(m, '')))) for m in members[:GROUP_LINKS])
+            more = '<p>And %d more, listed on the full page.</p>' % (len(members) - GROUP_LINKS) if len(members) > GROUP_LINKS else ''
+            body = ('<main class="wrap" style="padding-block:2rem"><p><a href="#/home">MemProtMD</a> · %s</p><h1>%s</h1><p>%s</p>'
+                    '<p><a href="#/ref/%s/%s">Open the full MemProtMD page for %s</a></p><ul>%s</ul>%s</main>') % (
+                esc(label), esc(gtitle), esc(desc), db, acc, esc(gtitle), items, more)
+            write(os.path.join(site, 'group', db, acc, 'index.html'), page_for(shell, 3, 'ref/%s/%s' % (db, acc), '%s · %s' % (gtitle, label), desc, url, body))
+            extra.append((url, max((dates.get(m, '') for m in members), default='')))
+            n_groups += 1
+
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for s in STATIC:
         sm.append('  <url><loc>%s</loc>%s</url>' % (esc(SITE + s), '<lastmod>%s</lastmod>' % built if built and not s else ''))
-    for u, d in urls:
+    for u, d in extra + urls:
         sm.append('  <url><loc>%s</loc>%s</url>' % (u, '<lastmod>%s</lastmod>' % d if re.match(r'\d{4}-\d\d-\d\d$', d) else ''))
     sm.append('</urlset>')
     with open(os.path.join(site, 'sitemap.xml'), 'w') as f:
@@ -207,7 +274,7 @@ def main(site):
     with open(os.path.join(site, 'data', 'release.json'), 'w') as f:
         json.dump(rel, f, indent=2)
         f.write('\n')
-    print(len(urls), 'entry pages, release', release)
+    print(len(urls), 'entry pages,', n_groups, 'group pages, release', release)
 
 
 if __name__ == '__main__':

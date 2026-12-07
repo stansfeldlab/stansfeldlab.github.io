@@ -29,9 +29,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0   # full history, so the sitemap keeps each page's last-changed date
 
       - name: Fetch papers from PubMed
         run: python3 .github/scripts/update_publications.py
+
+      # A push made with the workflow token does not start the sitemap workflow, so the sitemap
+      # kept the page's old date; refresh it here, in the same commit, when the papers changed.
+      - name: Refresh the sitemap's dates
+        run: git diff --quiet || python3 .github/scripts/build_sitemap.py
 
       - name: Commit the refreshed page
         id: commit
@@ -43,7 +50,7 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -am "Update publications from PubMed"
+          git commit -am "Update publications from PubMed (and the sitemap's dates)"
           git pull --rebase
           git push
           echo "changed=true" >> "$GITHUB_OUTPUT"
