@@ -33,7 +33,7 @@ AA1 = {'ALA': 'A', 'ARG': 'R', 'ASN': 'N', 'ASP': 'D', 'CYS': 'C', 'GLN': 'Q', '
        'HSD': 'H', 'HSE': 'H', 'HSP': 'H', 'HID': 'H', 'HIE': 'H', 'HIP': 'H', 'CYX': 'C', 'MSE': 'M'}
 MEAS = ['lipids', 'tail', 'head', 'solvent', 'upper', 'lower']
 UNIPROT = 'https://rest.uniprot.org/uniprotkb/accessions?accessions=%s&format=fasta'
-VERSION = 5   # 5: per-residue depth ("z") for consensus snake plots
+VERSION = 6   # 6: a chain's first copy, whatever its number; 5: per-residue depth ("z") for consensus snake plots
 PFAM_HMM = 'https://www.ebi.ac.uk/interpro/api/entry/pfam/%s?annotation=hmm'
 
 
@@ -211,10 +211,16 @@ def write(path, acc, title, ref, found, kind, thick=None):
 
 
 def chains_of(res):
+    """Each chain's residues, from its first copy in the simulation (not always numbered 1: 3M9I's chain A is copy 5)"""
+    first = {}
+    for r in res:
+        c, i = r.get('chain') or '', int(r.get('instance') or 1)
+        first[c] = min(i, first.get(c, i))
     chains = {}
     for r in res:
-        if int(r.get('instance') or 1) == 1:
-            chains.setdefault(r.get('chain') or '', []).append(r)
+        c = r.get('chain') or ''
+        if int(r.get('instance') or 1) == first[c]:
+            chains.setdefault(c, []).append(r)
     return chains
 
 
