@@ -11,7 +11,9 @@ memprotmd/data/align/<UniProt accession>.json and memprotmd/data/pfam/<Pfam acce
   {"acc", "title", "kind": "uniprot" or "pfam", "start": first UniProt (or profile) position shown,
    "seq": UniProt sequence (or profile consensus) from there,
    "rows": [{"id": entry, "ch": chain, "aa": residues, "ss": H/E/C, "m": {measure: levels}, "num": [[column, resSeq], ...],
-             "el": [[first column, last column, label, kind], ...]}]}
+             "z": depths, "el": [[first column, last column, label, kind], ...]}]}
+
+"z" gives each residue's depth from the bilayer centre next to the protein, one character a column (see depth()).
 
 "el" lists the chain's membrane elements, found as on the chain's page (app.js tmSpans): TM helices (kind "T", labelled
 TM1, TM2, ...), half helices ("h", HH1, ...) and TM strands ("B", β1, ...).
@@ -31,13 +33,25 @@ AA1 = {'ALA': 'A', 'ARG': 'R', 'ASN': 'N', 'ASP': 'D', 'CYS': 'C', 'GLN': 'Q', '
        'HSD': 'H', 'HSE': 'H', 'HSP': 'H', 'HID': 'H', 'HIE': 'H', 'HIP': 'H', 'CYX': 'C', 'MSE': 'M'}
 MEAS = ['lipids', 'tail', 'head', 'solvent', 'upper', 'lower']
 UNIPROT = 'https://rest.uniprot.org/uniprotkb/accessions?accessions=%s&format=fasta'
-VERSION = 4
+VERSION = 5   # 5: per-residue depth ("z") for consensus snake plots
 PFAM_HMM = 'https://www.ebi.ac.uk/interpro/api/entry/pfam/%s?annotation=hmm'
 
 
 def level(v):
     v = 0.0 if v is None or v != v else max(0.0, min(1.0, float(v)))
     return chr(65 + int(round(v * 20)))
+
+
+def depth(z, am=0.0):
+    """Depth from the bilayer centre next to the protein, to the nearest Å, as one character: '0' is -39 Å, 'W' (87)
+    is 0 and '~' is +39 (clipped); '?' where unknown. Lets the site draw a consensus snake plot from a family."""
+    try:
+        v = float(z) - am
+    except (TypeError, ValueError):
+        return '?'
+    if v != v:
+        return '?'
+    return chr(48 + 39 + max(-39, min(39, int(round(v)))))
 
 
 def measures(r):
@@ -157,18 +171,21 @@ def write(path, acc, title, ref, found, kind, thick=None):
     c1 = max(max(f[2]) for f in found)
     rows = []
     for pid, ch, pos, chain_rows in found:
-        aa, ss, m, num, prev = [], [], {k: [] for k in MEAS}, [], None
+        aa, ss, m, num, prev, zz = [], [], {k: [] for k in MEAS}, [], None, []
         at = {id(r): i for i, r in enumerate(chain_rows)}
-        spans = tm_spans(chain_rows, thick(pid) if thick else None)
+        th = (thick(pid) if thick else None) or {}
+        spans = tm_spans(chain_rows, th)
+        am = float(th['annular_mid']) - float(th['bulk_mid']) if th.get('annular_mid') is not None and th.get('bulk_mid') is not None else 0.0
         for c in range(c0, c1 + 1):
             r = pos.get(c)
             if not r:
-                aa.append('-'); ss.append('-')
+                aa.append('-'); ss.append('-'); zz.append('-')
                 for k in MEAS:
                     m[k].append('-')
                 prev = None
                 continue
             aa.append(AA1.get(r['resName'], 'X'))
+            zz.append(depth(r.get('z'), am))
             d = r.get('dssp') or ''
             ss.append('H' if d in ('H', 'G', 'I') else 'E' if d in ('E', 'B') else 'C')
             v = measures(r)
@@ -183,7 +200,8 @@ def write(path, acc, title, ref, found, kind, thick=None):
             cols = [c - c0 for c, r in pos.items() if a <= at.get(id(r), -1) <= b]
             if cols:
                 el.append([min(cols), max(cols), lab, kd])
-        rows.append({'id': pid, 'ch': ch, 'aa': ''.join(aa), 'ss': ''.join(ss), 'm': {k: ''.join(v) for k, v in m.items()}, 'num': num, 'el': el})
+        rows.append({'id': pid, 'ch': ch, 'aa': ''.join(aa), 'ss': ''.join(ss), 'm': {k: ''.join(v) for k, v in m.items()}, 'num': num, 'el': el,
+                     'z': ''.join(zz)})
     if kind == 'pfam':
         rows.sort(key=lambda r: (r['aa'].strip('-'), r['id']))
     else:
