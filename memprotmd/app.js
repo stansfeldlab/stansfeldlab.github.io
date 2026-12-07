@@ -1651,9 +1651,9 @@
      asymmetric unit), the transform that superposes it on the snapshot, and every component with its class and an MVS
      selector. Class names, colours and default visibility: data/components/classes.json, shared with the script. */
   var EXP_ORDER = ['experimental_protein', 'antibody_binder', 'fusion_partner', 'stabilising_g_protein', 'lipid', 'ligand', 'ion', 'modification', 'detergent', 'additive', 'unclassified'];
-  var EXP_NAMED = { neutral: '#9aa3b5', yellow: '#e3b505', red: '#d1495b', slate: '#5f7a99', grey: '#b9c0cc' };
-  /* used until colours are agreed in classes.json (marked TBA there) */
-  var EXP_FALL = { lipid: '#c7883a', ligand: '#1b9e77', ion: '#7b3fbf', modification: '#3a7bd5', detergent: '#9a9a9a', additive: '#c4c4c4', unclassified: '#b9c0cc' };
+  var EXP_NAMED = { neutral: '#9aa3b5', grey: '#e0e0e0' };
+  /* used only if classes.json cannot be read; the same values */
+  var EXP_FALL = { experimental_protein: '#9aa3b5', antibody_binder: '#b8a3e0', fusion_partner: '#e4572e', stabilising_g_protein: '#b08968', lipid: '#3d3d3d', ligand: '#d1008f', ion: '#00b8d4', modification: '#a6c936', detergent: '#bcaaa4', additive: '#c8c8c8', unclassified: '#e0e0e0' };
   var EXP_POLY = { experimental_protein: 1, antibody_binder: 1, fusion_partner: 1, stabilising_g_protein: 1 };
   var EXP_IDX = null, EXP_CLS = null;
   function expIndex() {
