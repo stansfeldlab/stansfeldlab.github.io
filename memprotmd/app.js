@@ -1894,6 +1894,23 @@
     if (MOL.exp && MOL.expData && MOL.expData.transform && !s.rcsb) top.push(expTree());
     return { metadata: { version: '1' }, root: { kind: 'root', children: top } };
   }
+  /* Mol*'s hover label opens with the molecule's full chemical name (its entity description), which for a lipid such as
+     KDL fills the viewer. When that first line is long, show only the rest, which names the residue by its CCD code
+     (e.g. "KDL 501") with its chain. */
+  function molShortLabels(vw) {
+    try {
+      var b = vw.plugin.behaviors.labels.highlight;
+      b.subscribe(function (v) {
+        if (!v || !v.labels) return;
+        var changed = false, out = v.labels.map(function (s) {
+          var i = typeof s === 'string' ? s.search(/<\/?br\s*\/?>/i) : -1;
+          if (i > 48) { changed = true; return s.slice(s.indexOf('>', i) + 1); }
+          return s;
+        });
+        if (changed) b.next({ labels: out });
+      });
+    } catch (e) { /* labels stay as Mol* makes them */ }
+  }
   function molXr(ms) { try { return [[ms.lib.plugin.PluginConfig.Viewport.ShowXR, 'auto']]; } catch (e) { return []; } }
   function molStatus(t) { var e = MOL.el && MOL.el.querySelector('.mol-status'); if (e) { e.textContent = t || ''; e.hidden = !t; } }
   function molNote() {
@@ -2044,7 +2061,7 @@
         viewportShowControls: false, viewportBackgroundColor: '#ffffff', collapseLeftPanel: true
       }).then(function (vw) {
         if (v.dead) { vw.dispose(); return; }
-        v.viewer = vw;
+        molShortLabels(vw); v.viewer = vw;
         return vw.loadTrajectory({ model: { kind: 'model-url', url: v.model, format: 'pdb' }, coordinates: { kind: 'coordinates-url', url: v.blob, format: 'xtc', isBinary: true }, preset: 'default' }).then(function () { return dynStyle(vw.plugin, isFlip(pdb), v.stray); });
       });
     }).then(function () {
@@ -2093,7 +2110,7 @@
         layoutIsExpanded: false, layoutShowControls: false, layoutShowRemoteState: false, layoutShowSequence: false, layoutShowLog: false, layoutShowLeftPanel: false,
         viewportShowExpand: true, viewportShowSelectionMode: false, viewportShowAnimation: false, viewportShowTrajectoryControls: false, viewportShowSettings: false,
         viewportShowControls: false, viewportBackgroundColor: '#ffffff', pdbProvider: 'rcsb', collapseLeftPanel: true, config: molXr(r[0])
-      }).then(function (v) { if (m !== MOL) { v.dispose(); return; } m.viewer = v; molCam(); molPaint(base); });
+      }).then(function (v) { if (m !== MOL) { v.dispose(); return; } molShortLabels(v); m.viewer = v; molCam(); molPaint(base); });
     }).catch(function (err) { if (m === MOL) molStatus('The 3D viewer could not be loaded. ' + (err && err.message ? err.message + '.' : '')); });
   }
 
@@ -3482,7 +3499,7 @@
         viewportShowControls: false, viewportBackgroundColor: '#ffffff', pdbProvider: 'rcsb', collapseLeftPanel: true
       }).then(function (vw) {
         if (v.dead) { vw.dispose(); return; }
-        v.viewer = vw; cmpCam(v);
+        molShortLabels(vw); v.viewer = vw; cmpCam(v);
         return vw.loadMvsData(JSON.stringify(cmpTree(v.src, flip())), 'mvsj', { doNotReportErrors: true }).then(function () { cmpCam(v); stat.hidden = true; cmpLink(i, link); });
       });
     }).catch(function () { if (!v.dead) stat.textContent = 'The 3D view could not be loaded.'; });
