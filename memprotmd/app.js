@@ -3158,7 +3158,7 @@
     var view = 'lipid', pick = 'TRP', sel = ['TRP', 'PHE', 'TYR', 'LYS', 'LEU'], bead = 1;
     var notes = { lipid: 'Pick an amino acid to shade the beads of a coarse-grained lipid by how often it touches each one; click a bead to rank every amino acid there. Scores per bead: glycine 0, the amino acid with most contact 100. The two tails are pooled.',
       raw: 'The measured contact behind the scores: for each amino acid, the mean share of the simulation that its residues spend within 6 Å of each bead, from choline down to the end of the tails. Averaged over every residue of that amino acid in every simulation, so it also reflects how often that amino acid sits in the membrane at all. Pick amino acids to follow.',
-      comp: 'Who makes the contacts at each bead: all residues\' contact with that bead added up, and the share of it from each amino acid. Common amino acids take large shares everywhere; Enrichment corrects for that. Hover over a block to follow one amino acid across the beads.',
+      comp: 'Who makes the contacts at each bead: all residues\' contact with that bead added up, and the share of it from each amino acid. Common amino acids take large shares everywhere; Enrichment corrects for that. Each column is all the contacts at one bead; hover over a block to see that amino acid\'s share at every bead.',
       enr: 'Each amino acid\'s share of the contacts at a bead, divided by its share of all residues: above 1 (red) it touches that bead more than its numbers alone would give, below 1 (blue) less. Equal to its mean contact with the bead over the mean of all residues.',
       rank: 'Each amino acid\'s rank at each bead, from choline down to the end of the tails, so you can see who overtakes whom. Pick amino acids to follow; small differences near the bottom move ranks a long way.' };
     function lipid() {
@@ -3232,16 +3232,17 @@
     /* amino acids of one colour group take lighter steps of its colour, so neighbouring blocks stay apart */
     var shade = function (aa) { var g = AA_GROUPS.filter(function (x) { return x[0].indexOf(one(aa)) >= 0; })[0], k = g ? g[0].indexOf(one(aa)) : 0; return k ? 'color-mix(in oklab, ' + col(aa) + ' ' + (100 - 17 * k) + '%, var(--surface))' : col(aa); };
     function compPlot() {
-      var W = 620, H = 440, L = 40, T = 10, B = 28, cw = 58, gap = (W - L - 7 * cw) / 7, Y = function (v) { return H - B - v / 100 * (H - T - B); };
+      var W = 620, H = 440, L = 4, T = 10, B = 28, cw = 58, gap = (W - L - 34 - 7 * cw) / 7, Y = function (v) { return H - B - v / 100 * (H - T - B); };
       var s = '<svg class="bead-comp" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Share of each bead\'s contacts from each amino acid">';
-      [0, 25, 50, 75, 100].forEach(function (g) { s += '<text x="' + (L - 8) + '" y="' + (Y(g) + 4).toFixed(1) + '" class="xtick" text-anchor="end">' + g + '%</text>'; });
       BEADS.forEach(function (b, i) {
         var x = L + gap / 2 + i * (cw + gap), acc = 0;
         byKey.forEach(function (aa) {
           var v = share(i, aa), y0 = Y(acc + v), hgt = Y(acc) - y0; acc += v;   /* stacked from the bottom, in the key's order */
           if (hgt <= 0) return;
           s += '<g class="cb" data-aa="' + aa + '"><rect x="' + x.toFixed(1) + '" y="' + y0.toFixed(1) + '" width="' + cw + '" height="' + hgt.toFixed(1) + '" fill="' + shade(aa) + '" stroke="var(--surface)" stroke-width="1"><title>' + aa + ' at ' + b.toLowerCase() + ': ' + v.toFixed(1) + '% of the contacts</title></rect>' +
-            (hgt >= 13 ? '<text x="' + (x + cw / 2).toFixed(1) + '" y="' + (y0 + hgt / 2 + 4).toFixed(1) + '" class="cb-l" text-anchor="middle">' + one(aa) + '</text>' : '') + '</g>';
+            (hgt >= 13 ? '<text x="' + (x + cw / 2).toFixed(1) + '" y="' + (y0 + hgt / 2 + 4).toFixed(1) + '" class="cb-l" text-anchor="middle">' + one(aa) + '</text>' : '') +
+            /* no axis: the share is written beside the block when that amino acid is picked out */
+            '<text x="' + (x + cw + 4).toFixed(1) + '" y="' + (y0 + hgt / 2 + 4).toFixed(1) + '" class="cb-v">' + (v < 1 ? v.toFixed(1) : Math.round(v)) + '%</text></g>';
         });
         s += '<text x="' + (x + cw / 2).toFixed(1) + '" y="' + (H - 8) + '" class="bead-l" text-anchor="middle" fill="' + BEAD_COL[i] + '">' + b + '</text>';
       });
