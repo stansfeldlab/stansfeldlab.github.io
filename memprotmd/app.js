@@ -2574,6 +2574,16 @@
       (ten ? '<text class="sn-num" x="' + (x + R + 1.5).toFixed(1) + '" y="' + (y - R + 1).toFixed(1) + '">' + n + '</text>' : '') + '</g>';
   }
   /* the detail card for one residue: what it is, where it sits, and every contact share */
+  /* the sequence view's rows for one residue: each lipid bead in the upper and lower leaflet side by side, then water, ions and flip-flops */
+  function seqCard(r, tracks) {
+    var by = {}; tracks.forEach(function (t) { by[t[0]] = Math.round(100 * trackVal(r, t[1])); });
+    var h = '<table class="rc-beads"><tr><th></th><th>Upper</th><th>Lower</th></tr>';
+    SEQ_BEADS.forEach(function (b) { var n = b.replace('_', ' ').toLowerCase(), u = by['Upper ' + n], l = by['Lower ' + n]; if (u == null && l == null) return; h += '<tr><td>' + n.charAt(0).toUpperCase() + n.slice(1) + '</td><td>' + (u == null ? '–' : u + '%') + '</td><td>' + (l == null ? '–' : l + '%') + '</td></tr>'; });
+    h += '</table>';
+    var other = ['Water', 'Ions', 'Flip-flops'].filter(function (k) { return by[k] != null; });
+    if (other.length) h += '<p class="rc-other">' + other.map(function (k) { return k + ' ' + by[k] + '%'; }).join(' · ') + '</p>';
+    return h;
+  }
   function resCard(r, tm) {
     var i = r._i, t = null; tm.forEach(function (s) { if (i >= s.a && i <= s.b) t = s.half ? 'half helix ' + s.lbl.slice(2) : s.lbl; });
     var ss = isHelix(r.DSSP) ? 'Helix' : isStrand(r.DSSP) ? 'Strand' : 'Loop', z = snZ(r);
@@ -2910,8 +2920,8 @@
         pop.hidden = true;
         var spans = tmSpans(rows, th);
         function show(e) {
-          var i = +e.getAttribute('data-res').split('-')[0], c = e.querySelector('circle').getBoundingClientRect();
-          rows[i]._i = i; pop.innerHTML = resCard(rows[i], spans); pop.hidden = false;
+          var seq = e.classList.contains('seq-hit'), i = seq ? +e.getAttribute('data-i') : +e.getAttribute('data-res').split('-')[0], c = (seq ? e : e.querySelector('circle')).getBoundingClientRect();
+          rows[i]._i = i; pop.innerHTML = resCard(rows[i], spans) + (seq ? seqCard(rows[i], tracks) : ''); pop.hidden = false;
           var w = pop.offsetWidth, hh = pop.offsetHeight, x = c.left + c.width / 2 - w / 2, y = c.top - hh - 8;
           if (y < 8) y = c.bottom + 8;
           pop.style.left = Math.max(8, Math.min(x, innerWidth - w - 8)) + 'px'; pop.style.top = y + 'px';
@@ -2933,7 +2943,7 @@
         Array.prototype.forEach.call(host.querySelectorAll('.seq-hit'), function (e) { e.addEventListener('click', function (ev) {
           var i = +e.getAttribute('data-i');
           if (ev.shiftKey && cv.anchor != null) setSel(cv.anchor, i); else { cv.anchor = i; setSel(i, i); }
-        }); });
+        }); e.addEventListener('mouseenter', function () { show(e); }); e.addEventListener('mouseleave', function () { pop.hidden = true; }); });
         var c = document.getElementById('cv-clear'); if (c) c.addEventListener('click', function () { cv.anchor = null; setSel(null); });
       }
       paint();
