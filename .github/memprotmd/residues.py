@@ -142,7 +142,7 @@ def summary(sums, hist):
             # v: the score (glycine 0, most contact 100); raw: the mean share of the simulation in contact, per residue of that amino acid
             rows.append({'label': lab, 'v': [0 if top == g else math.floor(100 * (mean[a][j] - g) / (top - g) + 0.5) for a in cols],
                          'raw': [round(mean[a][j], 4) for a in cols]})
-        return {'cols': cols, 'rows': rows}
+        return {'cols': cols, 'rows': rows, 'n': [int(n[AAI[a]]) for a in cols]}   # n: residues of each amino acid, for shares of contact
     groups = []
     for desc, aas in HGROUPS:
         aas = [a for a in aas if a in have]

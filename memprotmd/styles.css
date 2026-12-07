@@ -693,3 +693,9 @@ details.dl[open] > summary { border-color: var(--muted); }
 .bead-lines .bl:hover .bl-line { stroke: var(--c); stroke-width: 3; }
 .bead-lines .bl:hover .bl-dot { fill: var(--c); r: 4.5; }
 .bead-lines .bl:hover .bl-v, .bead-lines .bl:hover:not(.on) .bl-name { display: block; }
+
+/* lipid beads, Composition and Enrichment views */
+.bead-comp .cb-l { font-size: 10.5px; font-weight: 700; fill: var(--surface); pointer-events: none; }
+.bead-comp .cb.dim { opacity: 0.18; }
+.bead-enr .enr-v { font-size: 10.5px; fill: var(--ink); font-variant-numeric: tabular-nums; pointer-events: none; }
+.bead-enr .enr-v.on { fill: var(--heat-on); }
