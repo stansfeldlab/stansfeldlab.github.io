@@ -165,7 +165,7 @@
   }
 
   /* ---------- chrome ---------- */
-  var NAV = [['search/text', 'Search'], ['about', 'About'], ['learn', 'Learn'], ['stats', 'Statistics'], ['status', 'Status'], ['data', 'Data'], ['api', 'API']];
+  var NAV = [['search/text', 'Search'], ['about', 'About'], ['learn', 'Learn'], ['methods', 'Methods'], ['stats', 'Statistics'], ['status', 'Status'], ['data', 'Data'], ['api', 'API']];
   function chrome(active, main) {
     return '<header class="bar"><div class="wrap"><a class="logo" href="' + href('home') + '" aria-label="MemProtMD home"><img src="logo.svg" alt="MemProtMD"></a>' +
       '<nav class="nav" aria-label="Main">' + NAV.map(function (n) { return '<a href="' + href(n[0]) + '"' + (active === n[0] ? ' aria-current="page"' : '') + '>' + n[1] + '</a>'; }).join('') + '</nav>' +
