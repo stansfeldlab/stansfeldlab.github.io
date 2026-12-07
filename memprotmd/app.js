@@ -3159,7 +3159,7 @@
     var notes = { lipid: 'Pick an amino acid to shade the beads of a coarse-grained lipid by how often it touches each one; click a bead to rank every amino acid there. Scores per bead: glycine 0, the amino acid with most contact 100. The two tails are pooled.',
       raw: 'The measured contact behind the scores: for each amino acid, the mean share of the simulation that its residues spend within 6 Å of each bead, from choline down to the end of the tails. Averaged over every residue of that amino acid in every simulation, so it also reflects how often that amino acid sits in the membrane at all. Pick amino acids to follow.',
       comp: 'Who makes the contacts at each bead: all residues\' contact with that bead added up, and the share of it from each amino acid. Common amino acids take large shares everywhere; Enrichment corrects for that. Each column is all the contacts at one bead; hover over a block to see that amino acid\'s share at every bead.',
-      enr: 'How much more or less often each amino acid touches each bead than its numbers alone would give: its share of the contacts at that bead over its share of all residues, on a log2 scale. 0 is as expected; +1 is twice as often (teal), −1 half as often (brown), +2 four times.',
+      enr: 'How much more or less often each amino acid touches each bead than its numbers alone would give: its share of the contacts at that bead over its share of all residues, on a log2 scale. 0 is as expected; +1 is twice as often (teal), −1 half as often (purple), +2 four times.',
       rank: 'Each amino acid\'s rank at each bead, from choline down to the end of the tails, so you can see who overtakes whom. Pick amino acids to follow; small differences near the bottom move ranks a long way.' };
     function lipid() {
       var aa = pick, W = 620, H = 340, cx = 150, c = col(aa);
@@ -3259,7 +3259,7 @@
         s += '<text x="' + (L - 8) + '" y="' + (y + 13) + '" class="bead-aa" text-anchor="end" fill="' + col(aa) + '">' + aa.charAt(0) + aa.slice(1).toLowerCase() + '</text>';
         BEADS.forEach(function (b, i) {
           var e = enrich(i, aa), lg = e > 0 ? Math.log(e) / Math.log(2) : -99, k = Math.min(1, Math.abs(lg) / 2.5), pc = Math.round(k * 100);   /* linear, so values near 0 stay close to white */
-          var fill = 'color-mix(in oklab, var(--enr-' + (lg >= 0 ? 'pos' : 'neg') + ') ' + pc + '%, var(--surface))';   /* teal more often, brown less, white as expected */
+          var fill = 'color-mix(in oklab, var(--enr-' + (lg >= 0 ? 'pos' : 'neg') + ') ' + pc + '%, var(--surface))';   /* teal more often, purple less, white as expected */
           s += '<rect x="' + (L + i * cw + 1).toFixed(1) + '" y="' + (y + 1) + '" width="' + (cw - 2).toFixed(1) + '" height="' + (ch - 2) + '" rx="2" style="fill:' + fill + '"><title>' + aa + ' at ' + b.toLowerCase() + ': ' + enrTxt(lg) + ', ' + e.toFixed(2) + '× as often as expected (' + share(i, aa).toFixed(1) + '% of the contacts from ' + (100 * nOf(aa) / ntot).toFixed(1) + '% of the residues)</title></rect>' +
             '<text x="' + (L + i * cw + cw / 2).toFixed(1) + '" y="' + (y + 13) + '" class="enr-v' + (pc > 55 ? ' on' : '') + '" text-anchor="middle">' + enrTxt(lg) + '</text>';
         });
