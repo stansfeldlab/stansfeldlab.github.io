@@ -54,6 +54,8 @@ def build(pid, folder):
             out = C.classify_structure(s, e, 17.0, asm)
         except Exception as ex:   # one bad file must not stop the run
             return None, 'classifier failed: %s' % ex
+    if not out.get('transform'):
+        return None, 'no usable fit to the snapshot'   # nothing to lay over it, so no button
     out['entry'] = pid
     return out, None
 
@@ -91,7 +93,8 @@ def main(site, out, force=False, limit=None, minutes=None, only=None):
         return False
     deadline = time.time() + minutes * 60 if minutes else None
     late, made, skipped = 0, 0, {}
-    with ProcessPoolExecutor(4) as ex:
+    t0 = time.time()
+    with ProcessPoolExecutor(12) as ex:   # mostly waiting on downloads, so more than the runner's cores
         for i, (p, res, why) in enumerate(ex.map(work, [(p, FOLDER.get(p, p), deadline) for p in todo], chunksize=4)):
             if res == 'late':
                 late += 1
@@ -116,7 +119,9 @@ def main(site, out, force=False, limit=None, minutes=None, only=None):
     U.dump(os.path.join(base, 'index.json'), {'version': C.VERSION, 'entries': have})
     with open(state_path, 'w') as f:
         json.dump(state, f, sort_keys=True, separators=(',', ':'))
-    print('Components: %d built, skipped %s' % (made, skipped or 'none'))
+    took = time.time() - t0
+    print('Components: %d built, skipped %s; %.0f s for %d entries (%.1f s each)' % (
+        made, skipped or 'none', took, len(todo) - late, took / max(1, len(todo) - late)))
     open(os.path.join(out, 'changed'), 'w').write(str(made))
     if late:
         open(os.path.join(out, 'partial'), 'w').write(str(late))

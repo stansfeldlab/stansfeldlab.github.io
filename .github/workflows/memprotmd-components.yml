@@ -25,8 +25,10 @@ permissions:
   pages: write
   actions: write
 
+# its own queue: it only writes memprotmd/data/components/ and its state file, and rebases before pushing, so it can
+# run beside the four-times-a-day update instead of holding it up during the long first build
 concurrency:
-  group: memprotmd-update
+  group: memprotmd-components
   cancel-in-progress: false
 
 jobs:
