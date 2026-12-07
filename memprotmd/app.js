@@ -1533,7 +1533,7 @@
   var MOL_MEM = ['Phosphates', 'Lipids', 'Hidden'];
   var CON_PAL = { head: ['#eef1f6', '#f2b552', '#c8003f'], tail: ['#eef1f6', '#7fcfc0', '#0b6e60'], solvent: ['#eef1f6', '#8fb0f2', '#17397b'], lipids: ['#eef1f6', '#e58a8f', '#b2182b'], upper: ['#eef1f6', '#e0a3d8', '#7b2a8c'], lower: ['#eef1f6', '#a3c9e0', '#1c5a7d'] };
   var AA = ' ALA ARG ASN ASP CYS GLN GLU GLY HIS HSD HSE HSP ILE LEU LYS MET PHE PRO SER THR TRP TYR VAL ';
-  function molFresh() { return { pdb: null, open: false, viewer: null, el: null, src: null, con: {}, color: 0, style: 0, mem: 0, cam: +(sessGet('mol-cam') || 0), busy: false, again: false, first: true, note: '', sel: null }; }
+  function molFresh() { return { pdb: null, open: false, viewer: null, el: null, src: null, con: {}, color: 0, style: 0, mem: 0, cam: +(sessGet('mol-cam') || 0), busy: false, again: false, first: true, note: '', sel: null, exp: 0, expData: null, expHide: null, expOK: false }; }
   /* orthographic by default, as molecular graphics usually are; perspective on request */
   function molCam() { try { MOL.viewer.plugin.canvas3d.setProps({ camera: { mode: MOL.cam ? 'perspective' : 'orthographic' } }); } catch (e) {} }
   var MOL = molFresh();
@@ -1646,6 +1646,75 @@
       return URL.createObjectURL(new Blob([JSON.stringify(rows)], { type: 'application/json' }));
     }).catch(function () { return null; }).then(function (u) { if (m === MOL) m.con[g] = u; else if (u) URL.revokeObjectURL(u); return u; });
   }
+  /* ---------- the deposited structure laid over the snapshot ----------
+     data/components/<entry>.json, built weekly by .github/memprotmd/components.py: biological assembly 1 (or the
+     asymmetric unit), the transform that superposes it on the snapshot, and every component with its class and an MVS
+     selector. Class names, colours and default visibility: data/components/classes.json, shared with the script. */
+  var EXP_ORDER = ['experimental_protein', 'antibody_binder', 'fusion_partner', 'stabilising_g_protein', 'lipid', 'ligand', 'ion', 'modification', 'detergent', 'additive', 'unclassified'];
+  var EXP_NAMED = { neutral: '#9aa3b5', yellow: '#e3b505', red: '#d1495b', slate: '#5f7a99', grey: '#b9c0cc' };
+  /* used until colours are agreed in classes.json (marked TBA there) */
+  var EXP_FALL = { lipid: '#c7883a', ligand: '#1b9e77', ion: '#7b3fbf', modification: '#3a7bd5', detergent: '#9a9a9a', additive: '#c4c4c4', unclassified: '#b9c0cc' };
+  var EXP_POLY = { experimental_protein: 1, antibody_binder: 1, fusion_partner: 1, stabilising_g_protein: 1 };
+  var EXP_IDX = null, EXP_CLS = null;
+  function expIndex() {
+    if (!EXP_IDX) EXP_IDX = Promise.all([getJSON('data/components/index.json'), getJSON('data/components/classes.json')]).then(function (r) {
+      var have = {}; (r[0].entries || []).forEach(function (p) { have[p] = 1; }); EXP_CLS = r[1]; return have;
+    }).catch(function () { return {}; });
+    return EXP_IDX;
+  }
+  function expColour(c) {
+    var k = EXP_CLS && EXP_CLS[c] && EXP_CLS[c].colour;
+    return (k && k.charAt(0) === '#') ? k : (k && EXP_NAMED[k]) || EXP_FALL[c] || '#9aa3b5';
+  }
+  function expLabel(c) { return (EXP_CLS && EXP_CLS[c] && EXP_CLS[c].label) || c.replace(/_/g, ' '); }
+  function expLoad(pdb) {
+    var m = MOL; if (m.expData) return Promise.resolve(m.expData);
+    return getJSON('data/components/' + pdb + '.json').then(function (d) {
+      if (m !== MOL) return null;
+      m.expData = d; m.expHide = {};
+      EXP_ORDER.forEach(function (c) { if (EXP_CLS && EXP_CLS[c] && EXP_CLS[c].visible === false) m.expHide[c] = 1; });
+      return d;
+    });
+  }
+  /* the transform from the file, then the entry's turn-over when it is shown flipped (as the snapshot is) */
+  function expXf(t) {
+    var r = t.rotation.slice(), v = t.translation.slice();
+    if (isFlip(MOL.pdb)) [0, 2].forEach(function (i) { for (var j = 0; j < 3; j++) r[j * 3 + i] = -r[j * 3 + i]; v[i] = -v[i]; });
+    return { kind: 'transform', params: { rotation: r, translation: v } };
+  }
+  function expTree() {
+    var d = MOL.expData, hide = MOL.expHide || {}, by = {}, kids = [expXf(d.transform)];
+    d.components.forEach(function (c) { (by[c['class']] = by[c['class']] || []).push(c); });
+    /* a helper region inside a target chain (a fused BRIL or T4 lysozyme) is cut out of that chain's protein, so
+       each can be shown or hidden on its own */
+    var cut = {}; (by.fusion_partner || []).concat(by.antibody_binder || [], by.stabilising_g_protein || []).forEach(function (c) {
+      if (!c.whole_chain && c.selector.beg_auth_seq_id != null) (cut[c.chain] = cut[c.chain] || []).push([c.selector.beg_auth_seq_id, c.selector.end_auth_seq_id]);
+    });
+    function polySel(list) {
+      var out = [];
+      list.forEach(function (c) {
+        var holes = c.whole_chain && cut[c.chain];
+        if (!holes) { out.push(c.selector); return; }
+        holes.sort(function (a, b) { return a[0] - b[0]; });
+        var from = null;
+        holes.forEach(function (h) {
+          var x = { auth_asym_id: c.chain }; if (from != null) x.beg_auth_seq_id = from; x.end_auth_seq_id = h[0] - 1; out.push(x); from = h[1] + 1;
+        });
+        out.push({ auth_asym_id: c.chain, beg_auth_seq_id: from });
+      });
+      return out;
+    }
+    EXP_ORDER.forEach(function (k) {
+      var list = by[k]; if (!list || !list.length || hide[k]) return;
+      var col = { kind: 'color', params: { color: expColour(k) } }, rep;
+      if (EXP_POLY[k]) rep = { kind: 'representation', params: { type: 'cartoon' }, children: k === 'experimental_protein' ? [col, { kind: 'opacity', params: { opacity: 0.6 } }] : [col] };
+      else if (k === 'ion') rep = { kind: 'representation', params: { type: 'spacefill', size_factor: 0.9 }, children: [col] };
+      else rep = { kind: 'representation', params: { type: 'ball_and_stick' }, children: [col] };
+      kids.push({ kind: 'component', params: { selector: EXP_POLY[k] ? polySel(list) : list.map(function (c) { return c.selector; }) }, children: [rep] });
+    });
+    return { kind: 'download', params: { url: 'https://models.rcsb.org/' + pdbCode(MOL.pdb) + '.bcif' }, children: [{ kind: 'parse', params: { format: 'bcif' }, children: [
+      { kind: 'structure', params: d.assembly_id ? { type: 'assembly', assembly_id: String(d.assembly_id) } : { type: 'model' }, children: kids }] }] };
+  }
   function molTree() {
     var s = MOL.src, g = MOL_COLOR[MOL.color][1], cu = g && MOL.con[g], kids = [];
     var rep = { kind: 'representation', params: MOL.style ? { type: 'surface', surface_type: 'gaussian' } : { type: 'cartoon' }, children: [] };
@@ -1671,8 +1740,10 @@
       if (MOL.mem === 1) kids.push({ kind: 'component', params: { selector: names.map(function (n) { return { label_comp_id: n }; }) }, children: [{ kind: 'representation', params: { type: 'line' }, children: [{ kind: 'color', params: { color: '#a7afbf' } }] }] });
       kids.push({ kind: 'component', params: { selector: names.map(function (n) { return { label_comp_id: n, type_symbol: 'P' }; }) }, children: [{ kind: 'representation', params: { type: 'spacefill', size_factor: 0.85 }, children: [{ kind: 'color', params: { color: '#e0a526' } }] }] });
     }
-    return { metadata: { version: '1' }, root: { kind: 'root', children: [{ kind: 'canvas', params: { background_color: '#ffffff' } },
-      { kind: 'download', params: { url: s.url }, children: [{ kind: 'parse', params: { format: s.format }, children: [{ kind: 'structure', params: { type: 'model' }, children: kids }] }] }] } };
+    var top = [{ kind: 'canvas', params: { background_color: '#ffffff' } },
+      { kind: 'download', params: { url: s.url }, children: [{ kind: 'parse', params: { format: s.format }, children: [{ kind: 'structure', params: { type: 'model' }, children: kids }] }] }];
+    if (MOL.exp && MOL.expData && MOL.expData.transform && !s.rcsb) top.push(expTree());
+    return { metadata: { version: '1' }, root: { kind: 'root', children: top } };
   }
   function molXr(ms) { try { return [[ms.lib.plugin.PluginConfig.Viewport.ShowXR, 'auto']]; } catch (e) { return []; } }
   function molStatus(t) { var e = MOL.el && MOL.el.querySelector('.mol-status'); if (e) { e.textContent = t || ''; e.hidden = !t; } }
@@ -1683,6 +1754,12 @@
     if (g && MOL.src && MOL.con[g] === null) t.push('Contact data for this entry could not be loaded.');
     else if (g) t.push('Coloured by average occupancy within 6 Å over the final 800 ns, pale to strong.');
     else if (MOL.src && !MOL.src.rcsb) t.push('Final atomistic snapshot: helices in blue, strands in green, and lipid phosphorus atoms in gold.');
+    var d = MOL.exp && MOL.expData;
+    if (MOL.exp && MOL.expData === false) t.push('The experimental structure could not be loaded.');
+    else if (d && d.transform) {
+      t.push('Deposited structure (' + (d.assembly_id ? 'biological assembly ' + d.assembly_id : 'asymmetric unit') + ') superposed on the snapshot: RMSD ' + d.transform.rmsd.toFixed(1) + ' Å over ' + d.transform.pairs + ' Cα atoms.');
+      if (d.flags && d.flags.length) t.push('Check: ' + d.flags.join('; ') + '.');
+    }
     n.textContent = t.join(' ');
   }
   function molPaint(base, done) {
@@ -1696,6 +1773,15 @@
       return m.viewer.loadMvsData(JSON.stringify(molTree()), 'mvsj', { keepCamera: !m.first, doNotReportErrors: true });
     }).then(function () { m.first = false; molCam(); }).catch(function () { molStatus('The structure could not be displayed.'); })
       .then(function () { if (m !== MOL) return; m.busy = false; molStatus(''); molNote(); if (m.again) molPaint(base); else if (m.done) { var d = m.done; m.done = null; d(); } });
+  }
+  /* one toggle per class present in the entry, coloured as drawn */
+  function expChips() {
+    var d = MOL.exp && MOL.expData; if (!d || !d.components) return '';
+    var n = {}; d.components.forEach(function (c) { n[c['class']] = (n[c['class']] || 0) + 1; });
+    var b = EXP_ORDER.filter(function (k) { return n[k]; }).map(function (k) {
+      return '<button type="button" data-expc="' + k + '" aria-pressed="' + !(MOL.expHide || {})[k] + '"><span class="expdot" style="background:' + expColour(k) + '"></span>' + esc(expLabel(k)) + (EXP_POLY[k] ? '' : ' (' + n[k] + ')') + '</button>';
+    });
+    return b.length ? '<div class="molrow"><span class="eyebrow">Show</span><div class="seg expseg" role="group" aria-label="Experimental components">' + b.join('') + '</div></div>' : '';
   }
   function molControls(base) {
     var c = document.getElementById('mol-ctrl'); if (!c) return;
@@ -1712,6 +1798,7 @@
       '<div class="molrow"><span class="eyebrow">Protein</span>' + seg3('style', MOL_STYLE, 'Protein style') + '</div>' +
       (rc ? '' : '<div class="molrow"><span class="eyebrow">Bilayer</span>' + seg3('mem', MOL_MEM, 'Bilayer') + '</div>') +
       '<div class="molrow"><span class="eyebrow">Camera</span>' + seg3('cam', ['Orthographic', 'Perspective'], 'Camera') + '</div>' +
+      (MOL.expOK && !rc ? '<div class="molrow"><span class="eyebrow">Experimental</span>' + seg3('exp', ['Off', 'On'], 'Experimental structure') + '</div>' + expChips() : '') +
       '<p class="small muted" id="mol-note"></p><div class="btns"><button type="button" class="btn ghost" id="mol-close">Back to image</button></div></div>';
     molNote();
     Array.prototype.forEach.call(c.querySelectorAll('[data-mol]'), function (b) {
@@ -1719,7 +1806,20 @@
         var k = b.getAttribute('data-mol'), i = +b.getAttribute('data-i'); if (MOL[k] === i) return;
         MOL[k] = i;
         Array.prototype.forEach.call(c.querySelectorAll('[data-mol="' + k + '"]'), function (x) { x.setAttribute('aria-pressed', String(+x.getAttribute('data-i') === i)); });
-        if (k === 'cam') { sessSet('mol-cam', i); molCam(); } else if (MOL.viewer) molPaint(base);
+        if (k === 'cam') { sessSet('mol-cam', i); molCam(); }
+        else if (k === 'exp') {
+          var m = MOL;
+          (i ? expLoad(m.pdb) : Promise.resolve()).catch(function () { if (m === MOL) m.expData = false; })
+            .then(function () { if (m !== MOL) return; molControls(base); if (m.viewer) molPaint(base); });
+        } else if (MOL.viewer) molPaint(base);
+      });
+    });
+    Array.prototype.forEach.call(c.querySelectorAll('[data-expc]'), function (b) {
+      b.addEventListener('click', function () {
+        var k = b.getAttribute('data-expc'), h = MOL.expHide || (MOL.expHide = {});
+        if (h[k]) delete h[k]; else h[k] = 1;
+        b.setAttribute('aria-pressed', String(!h[k]));
+        if (MOL.viewer) molPaint(base);
       });
     });
     document.getElementById('mol-close').addEventListener('click', function () { molClose(MOL.pdb, base); });
@@ -1834,6 +1934,7 @@
     m.el = document.createElement('div'); m.el.className = 'molview';
     m.el.innerHTML = '<div class="mol-canvas" role="img" aria-label="Interactive 3D view of ' + esc(PID(pdb)) + ' in its simulated bilayer"></div><div class="mol-status">Loading the 3D viewer…</div>';
     molMount(pdb, base);
+    expIndex().then(function (have) { if (m === MOL && have[pdb]) { m.expOK = true; if (m.src) molControls(base); } });
     Promise.all([loadMolstar(), molSource(pdb, base)]).then(function (r) {
       if (m !== MOL) { if (r[1].blob) URL.revokeObjectURL(r[1].url); return; }
       m.src = r[1]; if (m.src.rcsb && chains && chains.length) m.src.chains = chains;
