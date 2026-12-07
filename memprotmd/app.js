@@ -165,7 +165,7 @@
   }
 
   /* ---------- chrome ---------- */
-  var NAV = [['search/text', 'Search'], ['about', 'About'], ['learn', 'Learn'], ['stats', 'Statistics'], ['status', 'Status'], ['data', 'Data'], ['api', 'API']];
+  var NAV = [['search/text', 'Search'], ['about', 'About'], ['learn', 'Learn'], ['methods', 'Methods'], ['stats', 'Statistics'], ['status', 'Status'], ['data', 'Data'], ['api', 'API']];
   function chrome(active, main) {
     return '<header class="bar"><div class="wrap"><a class="logo" href="' + href('home') + '" aria-label="MemProtMD home"><img src="logo.svg" alt="MemProtMD"></a>' +
       '<nav class="nav" aria-label="Main">' + NAV.map(function (n) { return '<a href="' + href(n[0]) + '"' + (active === n[0] ? ' aria-current="page"' : '') + '>' + n[1] + '</a>'; }).join('') + '</nav>' +
@@ -2493,7 +2493,7 @@
     return out.join('');
   }
 
-  /* ---------- snake plot and top view, in the manner of GPCRdb ----------
+  /* ---------- snake plot and top view, MemProtMD's own, their look inspired by GPCRdb's snake plots ----------
      Both are drawn from the per-residue table: DSSP code, average position (x, y, and z from the bilayer
      centre) and contacts. Transmembrane helices and strands are runs of one kind of secondary structure that
      cross the hydrophobic core. */
