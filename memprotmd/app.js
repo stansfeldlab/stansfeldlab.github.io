@@ -2493,7 +2493,7 @@
     return out.join('');
   }
 
-  /* ---------- snake plot and top view, in the manner of GPCRdb ----------
+  /* ---------- snake plot and top view, MemProtMD's own, their look inspired by GPCRdb's snake plots ----------
      Both are drawn from the per-residue table: DSSP code, average position (x, y, and z from the bilayer
      centre) and contacts. Transmembrane helices and strands are runs of one kind of secondary structure that
      cross the hydrophobic core. */
