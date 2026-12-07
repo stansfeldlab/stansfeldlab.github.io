@@ -139,7 +139,9 @@ def summary(sums, hist):
         rows = []
         for j, lab in enumerate(labels):
             g, top = mean['GLY'][j], max(mean[a][j] for a in have)
-            rows.append({'label': lab, 'v': [0 if top == g else math.floor(100 * (mean[a][j] - g) / (top - g) + 0.5) for a in cols]})
+            # v: the score (glycine 0, most contact 100); raw: the mean share of the simulation in contact, per residue of that amino acid
+            rows.append({'label': lab, 'v': [0 if top == g else math.floor(100 * (mean[a][j] - g) / (top - g) + 0.5) for a in cols],
+                         'raw': [round(mean[a][j], 4) for a in cols]})
         return {'cols': cols, 'rows': rows}
     groups = []
     for desc, aas in HGROUPS:
