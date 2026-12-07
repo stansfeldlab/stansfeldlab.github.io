@@ -28,7 +28,7 @@ from Bio.PDB.Superimposer import Superimposer
 
 from helpers import as_list, detect_helpers
 
-VERSION = 6   # bump to rebuild every entry's file
+VERSION = 7   # bump to rebuild every entry's file
 WATER = {"HOH", "WAT", "DOD", "H2O", "SOL", "TIP3"}
 IONS = {"NA", "K", "CA", "MG", "ZN", "CL", "MN", "MN3", "FE", "FE2", "CU", "CU1",
         "CO", "NI", "CD", "RB", "CS", "BA", "SR", "LI", "BR", "IOD", "F", "TL", "HG"}
@@ -39,7 +39,10 @@ LIPIDS = {"POPC", "POPE", "POPG", "POPS", "DPPC", "DOPC", "DMPC", "PC1", "PEE", 
 DETERGENTS = {"LMT", "LMU", "DDM", "BOG", "LDA", "C8E", "C10", "HTO", "DMU", "LMN",
               "UDM", "NG3", "DXC", "CPS", "CHD", "BNG", "OTG", "GDN", "SDS", "TWT"}
 ADDITIVES = {"GOL", "PEG", "PGE", "PG4", "P6G", "1PE", "EDO", "SO4", "PO4", "ACT",
-             "ACY", "TRS", "MES", "EPE", "CIT", "FMT", "DMS", "MPD", "BME", "IPA", "IMD"}
+             "ACY", "TRS", "MES", "EPE", "CIT", "FMT", "DMS", "MPD", "BME", "IPA", "IMD",
+             # more polyethylene glycols and small diols, alcohols and buffers
+             "12P", "15P", "2PE", "7PE", "P33", "PE4", "PE5", "PE8", "PG0", "PG5", "PGO", "XPE", "BU1", "BU3",
+             "PDO", "MRD", "EOH", "MOH", "NO3", "NH4", "SCN", "AZI", "TLA", "MLI", "HEZ", "1BO"}
 MODIFICATIONS = {"NAG", "MAN", "BMA", "FUC", "GAL", "SEP", "TPO", "PTR", "MLY",
                  "CSO", "PCA", "MSE"}
 AA1 = {'ALA': 'A', 'ARG': 'R', 'ASN': 'N', 'ASP': 'D', 'CYS': 'C', 'GLN': 'Q', 'GLU': 'E', 'GLY': 'G', 'HIS': 'H', 'ILE': 'I',
@@ -379,7 +382,14 @@ def apply(transform, xyz):
 
 # ------------------------------------------------------------ classification
 
-def classify_residue(name, natoms, charge, ctype, attached, z, half):
+def chain_like(elements):
+    """An alkane, fatty acid or other lipid tail: carbon and oxygen only, mostly carbon. A drug in the membrane
+    (carazolol in 2RH1, say) has nitrogen or rings of other atoms and is not counted, so it stays a ligand."""
+    els = [e.upper() for e in elements if e.upper() not in ("H", "D")]
+    return bool(els) and set(els) <= {"C", "O"} and els.count("C") >= 0.75 * len(els)
+
+
+def classify_residue(name, natoms, charge, ctype, attached, z, half, elements=()):
     """Steps 3 to 8 for one non-polymer, non-water residue."""
     if natoms == 1 and (name in IONS or charge != 0):
         return "ion", "high", "single atom with formal charge" if charge else "single atom, ion list"
@@ -394,8 +404,8 @@ def classify_residue(name, natoms, charge, ctype, attached, z, half):
     if name in MODIFICATIONS or "saccharide" in ctype:
         return "modification", "medium", "glycan or modification by component type or list"
     in_slab = z is not None and abs(z) <= half
-    if natoms >= LARGE_MOLECULE and in_slab:
-        return "lipid", "low", "large unmatched molecule inside the membrane slab (lipid or detergent)"
+    if natoms >= LARGE_MOLECULE and in_slab and chain_like(elements):
+        return "lipid", "low", "unmatched chain of carbon atoms inside the membrane slab (lipid or detergent)"
     if natoms < LARGE_MOLECULE and z is not None and not in_slab:
         return "additive", "low", "small unmatched molecule in the soluble region"
     if natoms == 1:
@@ -466,7 +476,8 @@ def classify_structure(path, entry=None, half=17.0, assembly_id=None, sifts=None
                 continue   # not part of the assembly
             best = min(pts, key=lambda p: abs(p[2]))   # the copy nearest the bilayer centre
             cls, conf, why = classify_residue(name, len(res), charges.get(key, 0), ctypes.get(name, ""),
-                                              key in attached, best[2] if use_slab else None, half)
+                                              key in attached, best[2] if use_slab else None, half,
+                                              [a.element or a.get_id()[:1] for a in res])
             components.append({"class": cls, "confidence": conf, "reason": why, "chain": chain.id,
                                "resname": name, "resseq": key[1] + key[2], "copies": len(pts),
                                "centre_membrane_frame": [round(float(v), 2) for v in best],
