@@ -28,7 +28,7 @@ from Bio.PDB.Superimposer import Superimposer
 
 from helpers import as_list, detect_helpers
 
-VERSION = 1   # bump to rebuild every entry's file
+VERSION = 2   # bump to rebuild every entry's file
 WATER = {"HOH", "WAT", "DOD", "H2O", "SOL", "TIP3"}
 IONS = {"NA", "K", "CA", "MG", "ZN", "CL", "MN", "MN3", "FE", "FE2", "CU", "CU1",
         "CO", "NI", "CD", "RB", "CS", "BA", "SR", "LI", "BR", "IOD", "F", "TL", "HG"}
@@ -163,41 +163,107 @@ def segments(model, ops=None, asym=None, polymer=None):
     return out
 
 
-def superpose(dep_segs, entry_path):
-    """Transform taking the (assembly) coordinates onto the entry's frame, from CA atoms paired by sequence
-    alignment. Chains are aligned one to one where both have the same chain IDs; otherwise (the snapshot often has
-    blank or renamed chains, one run of residue numbers, and no Fabs or nanobodies) the chains are joined in file
-    order on both sides and aligned once, end gaps free. Pairing by residue number is not used: a numbering offset
-    on a helix gives a near-perfect but wrong fit."""
-    parser = PDBParser(QUIET=True) if entry_path.lower().endswith(".pdb") else MMCIFParser(QUIET=True)
-    ent_model = parser.get_structure("e", entry_path)[0]
-    ent_segs = segments(ent_model)
-    aligner = Align.PairwiseAligner(mode="global", open_gap_score=-5, extend_gap_score=-0.5,
-                                    end_gap_score=0, match_score=1, mismatch_score=-1)
+def split_breaks(segs, gap=4.5):
+    """Cut segments where consecutive CA atoms are more than `gap` apart: the snapshot often runs every chain into
+    one blank-ID chain, and the breaks recover the chains (and any missing loops) from the geometry."""
+    out = []
+    for name, seg in segs:
+        cur, k = [seg[0]], 0
+        for prev, x in zip(seg, seg[1:]):
+            if np.linalg.norm(x[0] - prev[0]) > gap:
+                out.append(("%s#%d" % (name, k), cur))
+                cur, k = [], k + 1
+            cur.append(x)
+        out.append(("%s#%d" % (name, k), cur))
+    return [o for o in out if len(o[1]) >= 5]
 
-    def pair(a, b):
-        aln = aligner.align("".join(x for _, x in a), "".join(x for _, x in b))[0]
-        got = []
-        for (s1, e1), (s2, e2) in zip(*aln.aligned):
-            got += [(a[i], b[j]) for i, j in zip(range(s1, e1), range(s2, e2))]
-        return got
-    dn, en = dict(dep_segs), dict(ent_segs)
-    if set(dn) == set(en):
-        route, pairs = "aligned chain by chain", [p for c in dn for p in pair(dn[c], en[c])]
-    else:
-        route = "chains joined in file order and aligned"
-        pairs = pair([x for _, s in dep_segs for x in s], [x for _, s in ent_segs for x in s])
-    if len(pairs) < 20:
-        return None
+
+def fit(pairs):
     fixed = [Atom("CA", e[0], 0, 1, " ", " CA ", i, "C") for i, (_, e) in enumerate(pairs)]
     moving = [Atom("CA", d[0], 0, 1, " ", " CA ", i, "C") for i, (d, _) in enumerate(pairs)]
     sup = Superimposer()
     sup.set_atoms(fixed, moving)
     rot, tran = sup.rotran
+    return rot, tran, float(sup.rms)
+
+
+def superpose(dep_segs, entry_path):
+    """Transform taking the (assembly) coordinates onto the entry's frame, from CA atoms paired by sequence
+    alignment. Pairing by residue number is not used: a numbering offset on a helix gives a near-perfect but wrong
+    fit.
+
+    1. Each deposited chain (each copy, in an assembly) is aligned to every chain piece of the snapshot (pieces cut at
+       chain breaks, since the snapshot's chain IDs and numbering cannot be trusted), and the pairs are matched
+       one to one, best alignment first. Chains with no partner (Fabs and nanobodies removed before simulation) drop
+       out.
+    2. A first fit is made from those pairs.
+    3. Copies with the same sequence (homo-oligomers) are then re-matched by position: each deposited copy goes to
+       the snapshot piece it lies closest to after the fit, so the copies need not come in the same order in both
+       files. Then refit; repeated until the matching settles.
+    If matching finds too few pairs, the chains are joined in file order on both sides and aligned once."""
+    parser = PDBParser(QUIET=True) if entry_path.lower().endswith(".pdb") else MMCIFParser(QUIET=True)
+    ent_model = parser.get_structure("e", entry_path)[0]
+    ent_pieces = split_breaks(segments(ent_model))
+    aligner = Align.PairwiseAligner(mode="global", open_gap_score=-5, extend_gap_score=-0.5,
+                                    end_gap_score=0, match_score=1, mismatch_score=-1)
+
+    memo = {}
+
+    def pair(a, b):
+        sa, sb = "".join(x for _, x in a), "".join(x for _, x in b)
+        if (sa, sb) not in memo:   # copies share sequences, so each distinct pair is aligned once
+            aln = aligner.align(sa, sb)[0]
+            memo[(sa, sb)] = [ij for (s1, e1), (s2, e2) in zip(*aln.aligned) for ij in zip(range(s1, e1), range(s2, e2))]
+        return [(a[i], b[j]) for i, j in memo[(sa, sb)]]
+
+    # 1. sequence matching: score = identical pairs; accept if most of the shorter partner is paired and identity is high
+    cand = {}
+    for i, (_, a) in enumerate(dep_segs):
+        for j, (_, b) in enumerate(ent_pieces):
+            pr = pair(a, b)
+            same = sum(x[1] == y[1] for x, y in pr)
+            if len(pr) >= 5 and same >= 0.8 * len(pr) and len(pr) >= 0.5 * min(len(a), len(b)):
+                cand[(i, j)] = (same, pr)
+
+    def assign(order):
+        used_i, used_j, got = set(), set(), {}
+        for i, j in order:
+            if i in used_i or j in used_j:
+                continue
+            used_i.add(i)
+            used_j.add(j)
+            got[i] = j
+        return got
+    match = assign(sorted(cand, key=lambda k: -cand[k][0]))
+    route = "chains matched by sequence"
+    pairs = [p for i, j in match.items() for p in cand[(i, j)][1]]
+
+    if len(pairs) >= 20:
+        # 2-3. fit, then re-match copies by position until stable
+        for it in range(5):
+            rot, tran, _ = fit(pairs)
+            dist = {}
+            for (i, j), (_, pr) in cand.items():
+                d = np.array([x[0] for x, _ in pr]) @ rot + tran - np.array([y[0] for _, y in pr])
+                dist[(i, j)] = float(np.sqrt((d ** 2).sum(axis=1).mean()))
+            new = assign(sorted(cand, key=lambda k: (dist[k], -cand[k][0])))
+            if new == match:
+                break
+            match = new
+            route = "chains matched by sequence, copies by position"
+            pairs = [p for i, j in match.items() for p in cand[(i, j)][1]]
+    if len(pairs) < 20:
+        route = "chains joined in file order and aligned"
+        pairs = pair([x for _, s in dep_segs for x in s], [x for _, s in ent_pieces for x in s])
+    if len(pairs) < 20:
+        return None
+    rot, tran, rms = fit(pairs)
     ident = sum(d[1] == e[1] for d, e in pairs) / len(pairs)
+    matched = sorted("%s>%s" % (dep_segs[i][0], ent_pieces[j][0]) for i, j in match.items()) if "matched" in route else []
     # rotation as Mol*/MVS takes it: column-major 3x3 of R in x' = R x + t, which is Biopython's rot read row by row
     out = {"rotation": [round(float(x), 6) for x in rot.flatten()], "translation": [round(float(x), 4) for x in tran],
-           "rmsd": round(float(sup.rms), 3), "pairs": len(pairs), "identity": round(ident, 3), "route": route}
+           "rmsd": round(rms, 3), "pairs": len(pairs), "identity": round(ident, 3), "route": route,
+           "chains_matched": len(matched), "chains_unmatched": len(dep_segs) - len(matched) if matched else None}
     out.update(bilayer(ent_model))
     return out
 
