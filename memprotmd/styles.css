@@ -595,6 +595,11 @@ details.lig-full summary { cursor: pointer; color: var(--muted); }
 .rc-row { display: grid; grid-template-columns: 6.2rem 1fr 2.4rem; align-items: center; gap: 0.4rem; margin-top: 0.25rem; }
 .rc-row i { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
 .rc-row i b { display: block; height: 100%; background: var(--heat-pos); }
+.rc-beads { margin-top: 0.45rem; border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.rc-beads th { font-weight: 600; color: var(--muted); text-align: right; padding: 0 0 0.1rem 0.6rem; }
+.rc-beads td { padding: 0.05rem 0 0.05rem 0.6rem; text-align: right; }
+.rc-beads td:first-child, .rc-beads th:first-child { text-align: left; padding-left: 0; }
+.rc-other { margin: 0.35rem 0 0; color: var(--muted); }
 .rc-row span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
 .snake .sn-r.on circle, .snake .sn-r.ten.on circle { stroke: var(--sel); stroke-width: 2.8; }
 .zoom-ctl { display: flex; justify-content: flex-end; gap: 0.25rem; margin: 0 0 0.3rem; }
