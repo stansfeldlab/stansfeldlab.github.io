@@ -2289,7 +2289,8 @@
   function seqTracks(head) {
     function cols(re) { return head.filter(function (h) { return re.test(h); }); }
     var t = [['Flip-flops', cols(/^leaflet=flip$/)], ['Water', cols(/^resname=W$/)], ['Ions', cols(/^resname=ION$/)]];
-    ['a', 'b'].forEach(function (l) { SEQ_BEADS.forEach(function (b) { t.push([(l === 'a' ? 'Upper' : 'Lower') + ' ' + b.replace('_', ' ').toLowerCase(), cols(new RegExp('^leaflet=' + l + ';resname=[^;]+;bead=' + b + '$'))]); }); });
+    /* drawn as the bilayer reads from top to bottom: upper choline down to its tail ends, then the lower leaflet from its tail ends down to choline */
+    ['a', 'b'].forEach(function (l) { (l === 'a' ? SEQ_BEADS : SEQ_BEADS.slice().reverse()).forEach(function (b) { t.push([(l === 'a' ? 'Upper' : 'Lower') + ' ' + b.replace('_', ' ').toLowerCase(), cols(new RegExp('^leaflet=' + l + ';resname=[^;]+;bead=' + b + '$'))]); }); });
     return t.filter(function (x) { return x[1].length; });
   }
   function trackVal(row, cols) { var v = 0; cols.forEach(function (c) { v += parseFloat(row[c]) || 0; }); return Math.min(1, v); }
