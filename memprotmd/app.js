@@ -638,10 +638,10 @@
         (mine.median != null && ALL.median != null ? '<p class="small">Median bilayer thickness next to the protein: <b>' + mine.median.toFixed(1) + ' Å</b> <span class="muted">(all entries ' + ALL.median.toFixed(1) + ' Å)</span></p>' : '') +
         hist('Bilayer thickness next to the protein (Å)', ALL.thick, mine.thick) + hist('Thickness change from bulk (Å)', ALL.thin, mine.thin) + hist('Most TM helices in one chain', ALL.tm, mine.tm) +
         hist('Domain of life', ALL.dom, mine.dom) + hist('Publication year', ALL.year, mine.year) + hist('Experimental method', ALL.method, mine.method) + hist('Resolution (Å)', ALL.res, mine.res) +
-        '</div><p class="small muted">Each set is normalised separately. Thickness is measured from the simulations; values beyond the ends of each scale are counted in the end bars.</p></section></aside></div>' + (st.aln ? alignPanel(st.aln, st) : '') + (st.aa ? aaPanel(st.aa, st.aaAll, 'grp', 'in this group') : '') + '</div>';
+        '</div><p class="small muted">Each set is normalised separately. Thickness is measured from the simulations; values beyond the ends of each scale are counted in the end bars.</p></section></aside></div>' + (st.aln ? alignPanel(st.aln, st) + consPanel(st.aln, st) : '') + (st.aa ? aaPanel(st.aa, st.aaAll, 'grp', 'in this group') : '') + '</div>';
       show(null, h, plain(c.title));
       if (st.aa) aaWire(st.aa, 'grp', st.aaAll);
-      if (st.aln) alignWire(st.aln, st, keep);
+      if (st.aln) { alignWire(st.aln, st, keep); consWire(st.aln, st, keep); }
       groupDlWire(db, acc, mem);
       each('[data-act]', function (b) { b.addEventListener('click', function () { var a = b.getAttribute('data-act'); if (a === 'more') st.n += 25; else st.kidsAll = !st.kidsAll; keep(); }); });
       each('[data-sort]', function (b) { b.addEventListener('click', function () { var k = b.getAttribute('data-sort'); if (st.sort === k) st.dir = -st.dir; else { st.sort = k; st.dir = k === 'date' ? -1 : 1; } keep(); }); });
@@ -649,7 +649,7 @@
     function keep() { var y = window.scrollY; render(); window.scrollTo(0, y); }
     render();
     groupInfo(db).then(function (g) { if (g[id]) { st.full = g[id]; if (route.current === 'ref/' + db + '/' + acc) keep(); } });
-    if ((db === 'UniProt' || db === 'Pfam') && acc !== db) getJSON('data/' + (db === 'Pfam' ? 'pfam/' : 'align/') + enc(acc) + '.json').then(function (d) { if (d && d.rows && d.rows.length && route.current === 'ref/' + db + '/' + acc) { st.aln = d; if (st.alnOv == null) st.alnOv = 1; if (st.alnTrack == null) st.alnTrack = true; keep(); } }).catch(function () {});
+    if ((db === 'UniProt' || db === 'Pfam') && acc !== db) getJSON('data/' + (db === 'Pfam' ? 'pfam/' : 'align/') + enc(acc) + '.json').then(function (d) { if (d && d.rows && d.rows.length && route.current === 'ref/' + db + '/' + acc) { if (d.rows.length >= 2) d.rows.unshift(alnConsensus(d)); st.aln = d; if (st.alnOv == null) st.alnOv = 1; if (st.alnTrack == null) st.alnTrack = true; keep(); } }).catch(function () {});
     if (mem.length >= 5) Promise.all([aaData(db, acc), aaData(null)]).then(function (r) { if (r[0] && route.current === 'ref/' + db + '/' + acc) { st.aa = r[0]; st.aaAll = r[1]; keep(); } });
   }
 
@@ -664,6 +664,140 @@
   function alnRefName(d) { return alnPair(d) ? 'Match' : alnPf(d) ? 'Profile' : alnQuery(d) ? 'Query' : 'UniProt'; }
   function alnDiffers(d, aa, c) { return alnPair(d) ? d.seq[c] !== '|' && d.seq[c] !== ' ' : !alnPf(d) && aa !== d.seq[c]; }
   function alnLevel(ch) { return ch && ch !== '-' ? (ch.charCodeAt(0) - 65) / 20 : null; }
+  /* ---------- a group's consensus: one row worked out from its aligned structures ----------
+     Each column: the most common residue and how conserved it is (share of the structures with a residue there), the
+     mean and spread of every contact measure, the majority secondary structure, the mean depth in the membrane (files
+     from align.py version 5 on) and the membrane elements most structures agree on. Columns where fewer than half the
+     structures have a residue are left out. In a Pfam family each protein counts once: chains at least 90% identical
+     share one weight, so a protein with many structures does not swamp the rest. */
+  function alnWeights(rows, byProtein) {
+    var w = rows.map(function () { return 1; }); if (!byProtein) return w;
+    var reps = [], grp = [];
+    rows.forEach(function (r, i) {
+      var g = -1;
+      for (var k = 0; k < reps.length && g < 0; k++) {
+        var a = rows[reps[k]].aa, b = r.aa, both = 0, same = 0;
+        for (var c = 0; c < a.length; c++) if (a[c] !== '-' && b[c] !== '-') { both++; if (a[c] === b[c]) same++; }
+        if (both >= 30 && same >= 0.9 * both) g = k;
+      }
+      if (g < 0) { reps.push(i); grp.push([i]); } else grp[g].push(i);
+    });
+    grp.forEach(function (m) { m.forEach(function (i) { w[i] = 1 / m.length; }); });
+    w.groups = grp.length;
+    return w;
+  }
+  function alnConsensus(d) {
+    var rows = d.rows.filter(function (r) { return !r.cons && !r.q && !r.avg; }), L = d.seq.length;
+    var w = alnWeights(rows, alnPf(d)), keys = ALN_OV.slice(1).map(function (o) { return o[1]; });
+    var C = { id: 'consensus', ch: '', cons: true, avg: true, aa: '', ss: '', m: {}, mean: {}, sd: {}, num: [], el: [], k: [], cv: [], z: [], groups: w.groups || rows.length, n: rows.length };
+    keys.forEach(function (k) { C.m[k] = ''; C.mean[k] = []; C.sd[k] = []; });
+    var inEl = [], kinds = [], cover = [];
+    for (var c = 0; c < L; c++) {
+      var cnt = {}, tw = 0, ssw = {}, zs = 0, zw = 0, n = 0, ew = 0, ek = {};
+      rows.forEach(function (r, i) {
+        var a = r.aa[c]; if (a === '-') return;
+        tw += w[i]; n++; cnt[a] = (cnt[a] || 0) + w[i]; ssw[r.ss[c]] = (ssw[r.ss[c]] || 0) + w[i];
+        if (r.z) { var zc = r.z.charCodeAt(c); if (zc >= 48 && zc <= 126) { zs += w[i] * (zc - 87); zw += w[i]; } }
+        (r.el || []).forEach(function (e) { if (c >= e[0] && c <= e[1]) { ew += w[i]; ek[e[3]] = (ek[e[3]] || 0) + w[i]; } });
+      });
+      var Wt = 0; w.forEach(function (x) { Wt += x; });
+      C.k.push(n); cover.push(Wt ? tw / Wt : 0);
+      if (!tw || tw < 0.5 * Wt) {
+        C.aa += '-'; C.ss += '-'; C.cv.push(0); C.z.push(NaN); inEl.push(0); kinds.push('');
+        keys.forEach(function (k) { C.m[k] += '-'; C.mean[k].push(null); C.sd[k].push(null); });
+        continue;
+      }
+      var best = null; Object.keys(cnt).forEach(function (a) { if (best == null || cnt[a] > cnt[best]) best = a; });
+      var bs = null; Object.keys(ssw).forEach(function (x) { if (bs == null || ssw[x] > ssw[bs]) bs = x; });
+      C.aa += best; C.ss += bs || 'C'; C.cv.push(cnt[best] / tw); C.z.push(zw ? zs / zw : NaN);
+      inEl.push(ew / tw); var bk = ''; Object.keys(ek).forEach(function (x) { if (!bk || ek[x] > ek[bk]) bk = x; }); kinds.push(bk);
+      keys.forEach(function (k) {
+        var sw = 0, sv = 0, sv2 = 0;
+        rows.forEach(function (r, i) { var v = alnLevel(r.m[k][c]); if (v == null) return; sw += w[i]; sv += w[i] * v; sv2 += w[i] * v * v; });
+        var mu = sw ? sv / sw : 0, sd = sw ? Math.sqrt(Math.max(0, sv2 / sw - mu * mu)) : 0;
+        C.mean[k].push(mu); C.sd[k].push(sd); C.m[k] += String.fromCharCode(65 + Math.round(mu * 20));
+      });
+    }
+    /* numbering: UniProt or profile positions */
+    C.num = [[0, d.start]];
+    /* membrane elements most structures agree on */
+    var nT = 0, nH = 0;
+    for (c = 0; c < L; c++) {
+      if (!(inEl[c] >= 0.5)) continue;
+      var a0 = c, kd = kinds[c];
+      while (c + 1 < L && (inEl[c + 1] >= 0.5 || C.aa[c + 1] === '-') && kinds[c + 1] !== (kd === 'B' ? 'T' : 'B')) c++;
+      while (c > a0 && !(inEl[c] >= 0.5)) c--;
+      var len = 0; for (var j = a0; j <= c; j++) if (C.aa[j] !== '-') len++;
+      if (len < (kd === 'B' ? 5 : 7)) continue;
+      C.el.push([a0, c, kd === 'h' ? 'HH' + (++nH) : (kd === 'B' ? 'β' : 'TM') + (++nT), kd]);
+    }
+    C.cover = cover;
+    return C;
+  }
+  /* the consensus as residue rows, in the shape the snake plot and wheels draw */
+  function consRows(C, d) {
+    var A3 = {}; Object.keys(AA1).forEach(function (k) { if (!A3[AA1[k]]) A3[AA1[k]] = k; });
+    var out = [], at = {};
+    for (var c = 0; c < C.aa.length; c++) {
+      if (C.aa[c] === '-') continue;
+      var r = { resName: A3[C.aa[c]] || 'UNK', resSeq: String(d.start + c), DSSP: C.ss[c] === 'H' ? 'H' : C.ss[c] === 'E' ? 'E' : '-', z: C.z[c], x: NaN, y: NaN, _c: c, cv: C.cv[c] };
+      Object.keys(PAIR_KEYS).forEach(function (k) { r[PAIR_KEYS[k]] = C.mean[k][c]; });
+      at[c] = out.length; out.push(r);
+    }
+    out.at = at;
+    return out;
+  }
+  /* idealised helical wheels, one per consensus TM helix (100 degrees a residue, the middle 18), each turned so the
+     side with the most lipid contact faces up */
+  function consWheels(rows, C, ov) {
+    var hel = C.el.filter(function (e) { return e[3] === 'T' || e[3] === 'h'; });
+    if (!hel.length) return '';
+    var R = 50, cell = 150, per = 4, h = '', n = 0;
+    hel.forEach(function (e) {
+      var idx = []; for (var c = e[0]; c <= e[1]; c++) if (rows.at[c] != null) idx.push(rows.at[c]);
+      if (idx.length > 18) { var cut = Math.floor((idx.length - 18) / 2); idx = idx.slice(cut, cut + 18); }
+      if (idx.length < 3) return;
+      var vx = 0, vy = 0; idx.forEach(function (i, k) { var t = k * 100 * Math.PI / 180, v = +rows[i].lipids || 0; vx += v * Math.cos(t); vy += v * Math.sin(t); });
+      var rot = -Math.PI / 2 - Math.atan2(vy, vx), cx = (n % per) * cell + cell / 2, cy = Math.floor(n / per) * (cell + 18) + cell / 2 + 14;
+      var pts = idx.map(function (i, k) { var t = k * 100 * Math.PI / 180 + rot; return [cx + R * Math.cos(t), cy + R * Math.sin(t)]; });
+      h += '<polyline class="wh-path" points="' + pts.map(function (q) { return q[0].toFixed(1) + ',' + q[1].toFixed(1); }).join(' ') + '" fill="none" stroke="var(--line)" stroke-width="0.8"/>';
+      h += '<text class="wh-lbl" x="' + cx + '" y="' + (cy - R - 14) + '" text-anchor="middle">' + esc(e[2]) + '</text><text class="sn-num" x="' + cx + '" y="' + (cy + R + 18) + '" text-anchor="middle">' + rows[idx[0]].resSeq + '–' + rows[idx[idx.length - 1]].resSeq + '</text>';
+      for (var k = idx.length - 1; k >= 0; k--) h += resDot(rows[idx[k]], idx[k], pts[k][0], pts[k][1], ov, null, '', SN_R);
+      n++;
+    });
+    if (!n) return '';
+    var W = Math.min(n, per) * cell, H = Math.ceil(n / per) * (cell + 18) + 10;
+    return '<svg class="snake" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="Helical wheels of the consensus TM helices">' + h + '</svg>';
+  }
+  /* columns with a conserved basic, aromatic or polar residue (the kinds that hold lipid head groups) in steady contact
+     with head groups: candidate family-wide lipid sites */
+  function consSites(C, d) {
+    var out = [];
+    for (var c = 0; c < C.aa.length; c++) {
+      if (C.aa[c] === '-' || C.cv[c] < 0.7 || 'KRHWYSTNQ'.indexOf(C.aa[c]) < 0) continue;
+      var hd = C.mean.head[c], lp = C.mean.lipids[c];
+      if (hd >= 0.6) out.push({ c: c, aa: C.aa[c], pos: d.start + c, cv: C.cv[c], head: hd, lip: lp, sd: C.sd.head[c] });
+    }
+    return out.sort(function (a, b) { return b.head - a.head || b.cv - a.cv; });
+  }
+  function consPanel(d, st) {
+    var C = d.rows[0]; if (!C || !C.cons) return '';
+    var rows = consRows(C, d), key = ALN_OV[st.alnOv || 1][1], ov = key === 'ss' ? null : PAIR_KEYS[key], view = st.consView || 'snake';
+    var hasZ = rows.some(function (r) { return isFinite(r.z); }), sites = consSites(C, d), pf = alnPf(d);
+    var svg = view === 'wheel' ? consWheels(rows, C, ov) : hasZ ? snakeSvg(rows, null, ov, null) : '';
+    var pct = function (v) { return Math.round(100 * v) + '%'; };
+    return '<section class="panel stack cons-panel"><h2>Consensus</h2><p class="small muted" style="max-width:52rem">Worked out from the ' + C.n + ' aligned structures' + (pf ? ', each protein counted once (' + C.groups + ' proteins: chains at least 90% identical share one weight)' : '') + '. Each position: the most common residue, the mean contact over the structures with a residue there, the majority secondary structure and mean depth in the membrane. Positions where fewer than half the structures have a residue are left out. The consensus row sits at the top of the alignment above.</p>' +
+      '<div class="aln-tools"><div class="seg" role="group" aria-label="Consensus view"><button type="button" data-cv="snake" aria-pressed="' + (view === 'snake') + '">Snake plot</button><button type="button" data-cv="wheel" aria-pressed="' + (view === 'wheel') + '">Helical wheels</button></div><span class="small muted">Coloured as the alignment: ' + esc(ALN_OV[st.alnOv || 1][0].toLowerCase()) + '</span></div>' +
+      (svg ? '<div class="topo-box scroll" id="cons-box">' + svg + '</div>' + (view === 'wheel' ? '<p class="small muted">Idealised wheels, 100° a residue, the middle 18 residues of each consensus helix, turned so the side with the most lipid contact faces up.</p>' : '') :
+        '<p class="small muted">' + (view === 'snake' && !hasZ ? 'The consensus snake plot needs each residue’s depth in the membrane, which the alignment files carry from their next rebuild.' : 'No transmembrane helices that most structures agree on.') + '</p>') +
+      '<h3>Conserved lipid sites</h3>' + (sites.length ? '<p class="small muted">Basic, aromatic and polar residues (K, R, H, W, Y, S, T, N, Q) that are the same in at least 70% of the structures and, on average, in contact with lipid head groups for 60% of the simulation or more. Spread: the standard deviation of head-group contact across the structures; a large spread can mark a site that changes with the protein\u2019s state.</p><div class="scroll"><table class="tbl"><thead><tr><th>Position</th><th>Conserved</th><th>Heads</th><th>Lipids</th><th>Spread</th></tr></thead><tbody>' +
+        sites.slice(0, 25).map(function (x) { return '<tr><td><b>' + esc(x.aa) + x.pos + '</b>' + (pf ? ' <span class="muted small">profile</span>' : '') + '</td><td>' + pct(x.cv) + '</td><td>' + pct(x.head) + '</td><td>' + pct(x.lip) + '</td><td>±' + pct(x.sd) + '</td></tr>'; }).join('') + '</tbody></table></div>' + (sites.length > 25 ? '<p class="small muted">The 25 strongest of ' + sites.length + '.</p>' : '') :
+        '<p class="small muted">No conserved basic, aromatic or polar residue is in steady contact with lipid head groups.</p>') + '</section>';
+  }
+  function consWire(d, st, redo) {
+    each('[data-cv]', function (b) { b.addEventListener('click', function () { st.consView = b.getAttribute('data-cv'); redo(); }); });
+    var box = document.getElementById('cons-box'); if (box) zoomBox(box, st.consZoom || (st.consZoom = { z: 1 }));
+  }
   function alnResNum(row, c) { var n = null; (row.num || []).forEach(function (x) { if (x[0] <= c) n = x[1] + (c - x[0]); }); return n; }
   /* ---------- two chains aligned in the browser: global alignment with free end gaps, BLOSUM62, affine gaps ---------- */
   var B62 = (function () {
@@ -916,12 +1050,12 @@
     });
   }
   function alignPanel(d, st) {
-    var n = d.rows.length, a = d.start, b = d.start + d.seq.length - 1;
+    var n = d.rows.filter(function (r) { return !r.cons; }).length, a = d.start, b = d.start + d.seq.length - 1;
     return '<section class="panel stack aln-panel"><h2>' + (alnPair(d) ? 'Sequence alignment' : alnQuery(d) ? 'Contacts mapped onto your sequence' : 'Structures aligned') + '</h2><p class="small muted" style="max-width:52rem">' + (alnPair(d) ? 'The two chains aligned by sequence in your browser: ' + Math.round(100 * d.same / Math.max(1, d.both)) + '% identical over ' + num(d.both) + ' aligned residues.' + (d.weak ? ' <b>These sequences share too little for the alignment to mean much</b>; the plots below compare them by position along each chain instead.' : '') + ' Residues that differ are outlined; the Match row marks identical (|) and similar (:) pairs. Each chain has its structure diagram above it.' : alnQuery(d) ? 'Your sequence with the ' + num(n - 1) + ' closest simulated chains (at least 30% identical over half your sequence) placed on it; residues they have beyond yours are left out. The top row gives each of your residues the average contact of the residues aligned to it, its structure the most common among them: a prediction of how your protein sits in a membrane, as good as the matches are close.' : alnPf(d) ? 'The simulated chains of ' + num(n) + ' structures in this family, aligned on the Pfam profile (positions ' + a + '–' + b + '; residues the profile has no position for are left out, and each structure contributes its best-matching domain). Rows of the same protein sit together.' : 'The simulated chain of ' + num(n) + ' structures of ' + esc(d.title || d.acc) + ', aligned on its UniProt sequence (residues ' + a + '–' + b + ').') + (alnPair(d) ? '' : ' Each row is one structure; the logo shows the residues at each position, stacked by how often they occur, with the height of each column the average contact across the structures (for secondary structure, how conserved the residue is).' + (alnPf(d) ? '' : (alnQuery(d) ? ' Residues that differ from yours are outlined.' : ' Residues that differ from UniProt are outlined.'))) + ' Hover for detail; click a row to open that chain.</p>' +
       '<div class="aln-tools"><div class="seg" role="group" aria-label="Colour by">' + ALN_OV.map(function (o, i) { return '<button type="button" data-aov="' + i + '" aria-pressed="' + (i === st.alnOv) + '">' + o[0] + '</button>'; }).join('') + '</div><label class="small aln-trk"><input type="checkbox" id="aln-track"' + (st.alnTrack ? ' checked' : '') + '> Structure diagrams</label><span id="aln-dl"></span></div>' +
       (st.alnOv ? '<div class="ct-key" aria-hidden="true"><span>0%</span><i class="seq-key"></i><span>100%</span></div>' : '<div class="ct-key aln-sskey" aria-hidden="true"><span><i class="h"></i>Helix</span><span><i class="e"></i>Strand</span><span><i class="c"></i>Other</span></div>') +
       '<div class="aln-scroll" id="aln-scroll"><div class="aln-head"><div class="aln-corner small muted">' + alnRefName(d) + '</div><canvas id="aln-logo"></canvas></div>' +
-      '<div class="aln-body"><div class="aln-labs">' + d.rows.map(function (r) { return r.q || r.avg ? '<a style="height:' + (st.alnTrack ? 2 : 1) * ALN_RH + 'px"><b>Your sequence</b>' + (r.avg ? ' <span class="muted">mean</span>' : '') + '</a>' : '<a href="' + refHref('PDB', r.id) + '/chain/' + enc(r.ch) + '" style="height:' + (st.alnTrack ? 2 : 1) * ALN_RH + 'px">' + PID(r.id) + ' <span class="muted">' + esc(r.ch) + '</span></a>'; }).join('') + '</div><div id="aln-grid" class="aln-grid"></div></div></div></section>';
+      '<div class="aln-body"><div class="aln-labs">' + d.rows.map(function (r) { return r.cons ? '<a class="aln-cons" style="height:' + (st.alnTrack ? 2 : 1) * ALN_RH + 'px"><b>Consensus</b> <span class="muted">' + (alnPf(d) ? 'by protein' : 'mean') + '</span></a>' : r.q || r.avg ? '<a style="height:' + (st.alnTrack ? 2 : 1) * ALN_RH + 'px"><b>Your sequence</b>' + (r.avg ? ' <span class="muted">mean</span>' : '') + '</a>' : '<a href="' + refHref('PDB', r.id) + '/chain/' + enc(r.ch) + '" style="height:' + (st.alnTrack ? 2 : 1) * ALN_RH + 'px">' + PID(r.id) + ' <span class="muted">' + esc(r.ch) + '</span></a>'; }).join('') + '</div><div id="aln-grid" class="aln-grid"></div></div></div></section>';
   }
   /* after the panel is on the page: draw it, keep its scroll place, and wire its buttons; redo() repaints the page */
   function alignWire(d, st, redo) {
@@ -979,7 +1113,7 @@
     var capH = big * 0.72;
     for (var c = 0; c < (alnPair(d) ? 0 : L); c++) {
       var cnt = {}, tot = 0, sum = 0, nv = 0;
-      d.rows.forEach(function (r) { var aa = r.aa[c]; if (aa === '-') return; cnt[aa] = (cnt[aa] || 0) + 1; tot++; if (key !== 'ss') { var v = alnLevel(r.m[key][c]); if (v != null) { sum += v; nv++; } } });
+      d.rows.forEach(function (r) { var aa = r.aa[c]; if (aa === '-' || r.cons) return; cnt[aa] = (cnt[aa] || 0) + 1; tot++; if (key !== 'ss') { var v = alnLevel(r.m[key][c]); if (v != null) { sum += v; nv++; } } });
       if (!tot) continue;
       var order = Object.keys(cnt).sort(function (p, q) { return cnt[p] - cnt[q]; });
       var H = (key === 'ss' ? cnt[order[order.length - 1]] / tot : (nv ? sum / nv : 0)) * LH, y = LH;
@@ -1004,6 +1138,13 @@
     grid.onmousemove = function (e) {
       var p = at(e, grid), c = p[0], r = d.rows[p[1]]; if (!r || c < 0 || c >= L || r.aa[c] === '-') { pop.hidden = true; grid.style.cursor = ''; return; }
       if (r.q) { if (p[2]) { pop.hidden = true; return; } pop.innerHTML = '<b>Your sequence \u00b7 ' + esc(r.aa[c]) + alnResNum(r, c) + '</b>'; grid.style.cursor = ''; place(e); return; }
+      if (r.cons) {
+        if (p[2]) { var ce = r.el.filter(function (x) { return c >= x[0] && c <= x[1]; })[0]; if (!ce) { pop.hidden = true; return; } pop.innerHTML = '<b>Consensus \u00b7 ' + esc(ce[2]) + '</b> <span class="muted">positions ' + (d.start + ce[0]) + '\u2013' + (d.start + ce[1]) + ', where most structures have it</span>'; grid.style.cursor = ''; place(e); return; }
+        var cvv = {}; ALN_OV.slice(1).forEach(function (o) { cvv[o[1]] = r.mean[o[1]][c]; });
+        pop.innerHTML = '<b>Consensus \u00b7 ' + esc(r.aa[c]) + (d.start + c) + '</b> <span class="muted">' + Math.round(100 * r.cv[c]) + '% conserved' + (alnPf(d) ? ' (by protein)' : '') + ' \u00b7 ' + r.k[c] + ' of ' + r.n + ' structures' + (isFinite(r.z[c]) ? ' \u00b7 ' + (r.z[c] > 0 ? '+' : '') + r.z[c].toFixed(0) + ' \u00c5' : '') + '</span>' + bars(cvv) +
+          '<div class="small muted">Spread (SD) of lipid contact: \u00b1' + Math.round(100 * r.sd.lipids[c]) + '%</div>';
+        grid.style.cursor = ''; place(e); return;
+      }
       if (r.avg) { if (p[2]) { pop.hidden = true; return; } var va = {}; ALN_OV.slice(1).forEach(function (o) { va[o[1]] = alnLevel(r.m[o[1]][c]); }); pop.innerHTML = '<b>Your sequence \u00b7 ' + esc(r.aa[c]) + (c + 1) + '</b> <span class="muted">mean of the ' + (r.k[c] || 0) + ' residues aligned to it</span>' + bars(va); grid.style.cursor = ''; place(e); return; }
       if (p[2]) {
         var el = (r.el || []).filter(function (x) { return c >= x[0] && c <= x[1]; })[0], k0 = c, k1 = c, s0 = r.ss[c];
@@ -1023,8 +1164,8 @@
     logo.onmousemove = function (e) {
       var b = logo.getBoundingClientRect(), c = Math.floor((e.clientX - b.left) / ALN_CW); if (c < 0 || c >= L) { pop.hidden = true; return; }
       var vals = {}, nr = 0, cnt = {};
-      ALN_OV.slice(1).forEach(function (o) { var s3 = 0, k3 = 0; d.rows.forEach(function (r) { var v = alnLevel(r.m[o[1]][c]); if (v != null) { s3 += v; k3++; } }); vals[o[1]] = k3 ? s3 / k3 : null; });
-      d.rows.forEach(function (r) { if (r.aa[c] !== '-') { nr++; cnt[r.aa[c]] = (cnt[r.aa[c]] || 0) + 1; } });
+      ALN_OV.slice(1).forEach(function (o) { var s3 = 0, k3 = 0; d.rows.forEach(function (r) { if (r.cons) return; var v = alnLevel(r.m[o[1]][c]); if (v != null) { s3 += v; k3++; } }); vals[o[1]] = k3 ? s3 / k3 : null; });
+      d.rows.forEach(function (r) { if (!r.cons && r.aa[c] !== '-') { nr++; cnt[r.aa[c]] = (cnt[r.aa[c]] || 0) + 1; } });
       if (!nr) { pop.hidden = true; return; }
       pop.innerHTML = '<b>' + (alnPf(d) ? 'Profile position ' + (d.start + c) + ', consensus ' + esc(d.seq[c]) : 'UniProt ' + esc(d.seq[c]) + (d.start + c)) + '</b> <span class="muted">' + nr + ' of ' + N + ' structures · ' + Object.keys(cnt).sort(function (p, q) { return cnt[q] - cnt[p]; }).map(function (k) { return k + ' ' + cnt[k]; }).join(', ') + '</span>' + bars(vals) + '<div class="small muted" style="margin-top:.3rem">Average across the structures</div>';
       place(e);
@@ -1251,7 +1392,7 @@
       url: 'stansfeldlab.github.io/memprotmd/#/search/sequence', file: 'memprotmd_sequence_contacts_' + slug(o[0]), key: key, keyLabel: key === 'ss' ? '' : o[0] + ' contact' };
     if (alnPair(d)) return { title: d.title, sub: 'Aligned by sequence: ' + Math.round(100 * d.same / Math.max(1, d.both)) + '% identical over ' + d.both + ' aligned residues; coloured by ' + o[0].toLowerCase() + (key === 'ss' ? '' : ' contact') + '. Outlined: the two differ.',
       url: 'stansfeldlab.github.io/memprotmd/#/compare/' + d.P[0] + '/' + d.P[1], file: 'memprotmd_' + d.P[0] + '_' + d.rows[0].ch + '_vs_' + d.P[1] + '_' + d.rows[1].ch + '_' + slug(o[0]), key: key, keyLabel: key === 'ss' ? '' : o[0] + ' contact' };
-    return { title: (d.title || d.acc) + (pf ? ' (Pfam ' : ' (UniProt ') + d.acc + ')', sub: d.rows.length + (pf ? ' structures aligned on the Pfam profile, positions ' + d.start + '–' + end + ', coloured by ' + o[0].toLowerCase() + (key === 'ss' ? '' : ' contact') + '. Consensus above each block.' : ' structures aligned on the UniProt sequence, residues ' + d.start + '–' + end + ', coloured by ' + o[0].toLowerCase() + (key === 'ss' ? '' : ' contact') + '. Outlined: differs from UniProt.'),
+    return { title: (d.title || d.acc) + (pf ? ' (Pfam ' : ' (UniProt ') + d.acc + ')', sub: d.rows.filter(function (r) { return !r.cons; }).length + (pf ? ' structures aligned on the Pfam profile, positions ' + d.start + '–' + end + ', coloured by ' + o[0].toLowerCase() + (key === 'ss' ? '' : ' contact') + '. Consensus above each block.' : ' structures aligned on the UniProt sequence, residues ' + d.start + '–' + end + ', coloured by ' + o[0].toLowerCase() + (key === 'ss' ? '' : ' contact') + '. Outlined: differs from UniProt.'),
       url: 'stansfeldlab.github.io/memprotmd/#/ref/' + (pf ? 'Pfam/' : 'UniProt/') + d.acc, file: 'memprotmd_' + d.acc + '_alignment_' + slug(o[0]), key: key, keyLabel: key === 'ss' ? '' : o[0] + ' contact' };
   }
   function alnPdfFile(d, key, track) {
@@ -1280,7 +1421,7 @@
           doc.setFontSize(4.6); for (var c2 = a.c0; c2 <= a.c1; c2++) doc.text(d.seq[c2], a.X0 + (c2 - a.c0 + 0.5) * a.cw, a.y + a.rh * 0.75, { align: 'center' });
           doc.setFont('Roboto', 'normal'); return;
         }
-        var r = a.r; doc.setFontSize(5); doc.setTextColor(ink[0], ink[1], ink[2]); doc.text(r.q || r.avg ? 'Your sequence' : PID(r.id) + ' ' + r.ch, 12, a.y + a.rh * 0.75);
+        var r = a.r; doc.setFontSize(5); doc.setTextColor(ink[0], ink[1], ink[2]); doc.text(r.cons ? 'Consensus' : r.q || r.avg ? 'Your sequence' : PID(r.id) + ' ' + r.ch, 12, a.y + a.rh * 0.75);
         doc.setFontSize(4.4);
         for (var c3 = a.c0; c3 <= a.c1; c3++) {
           var aa = r.aa[c3]; if (aa === '-') continue;
@@ -1315,7 +1456,7 @@
         parts.push('<text x="12" y="' + f1(a.y + a.rh * 0.75) + '" font-size="1.75" font-weight="700" fill="' + ink + '">' + (alnRefName(d) === 'Profile' ? 'Consensus' : alnRefName(d)) + '</text><text x="' + xs.join(' ') + '" y="' + f1(a.y + a.rh * 0.75) + '" font-size="1.6" font-weight="700" text-anchor="middle" fill="' + ink + '">' + s + '</text>');
         return;
       }
-      var r = a.r, g = '<text x="12" y="' + f1(a.y + a.rh * 0.75) + '" font-size="1.75" fill="' + ink + '">' + esc(r.q || r.avg ? 'Your sequence' : PID(r.id) + ' ' + r.ch) + '</text>', run = null, dk = [[], ''], lt = [[], ''], ol = '';
+      var r = a.r, g = '<text x="12" y="' + f1(a.y + a.rh * 0.75) + '" font-size="1.75" fill="' + ink + '">' + esc(r.cons ? 'Consensus' : r.q || r.avg ? 'Your sequence' : PID(r.id) + ' ' + r.ch) + '</text>', run = null, dk = [[], ''], lt = [[], ''], ol = '';
       function flush() { if (run) g += '<rect x="' + f1(run.x) + '" y="' + f1(a.y + 0.05) + '" width="' + f1(run.w) + '" height="' + f1(a.rh - 0.1) + '" fill="' + run.f + '"/>'; run = null; }
       for (var c3 = a.c0; c3 <= a.c1; c3++) {
         var aa = r.aa[c3], x = a.X0 + (c3 - a.c0) * a.cw;
@@ -1335,7 +1476,7 @@
     saveBlob(meta.file + '.svg', new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n' + s], { type: 'image/svg+xml' }));
   }
   function alnFastaFile(d) {
-    var out = d.rows.map(function (r) { var s = r.aa, w = []; for (var i = 0; i < s.length; i += ALN_PER) w.push(s.slice(i, i + ALN_PER)); return '>' + r.id + '_' + r.ch + ' ' + PID(r.id) + ' chain ' + r.ch + (alnPf(d) ? ', aligned on the Pfam ' + d.acc + ' profile ' : ', aligned on UniProt ' + d.acc + ' ') + d.start + '-' + (d.start + d.seq.length - 1) + '\n' + w.join('\n'); });
+    var out = d.rows.map(function (r) { var s = r.aa, w = []; for (var i = 0; i < s.length; i += ALN_PER) w.push(s.slice(i, i + ALN_PER)); if (r.cons) return '>consensus Consensus of the ' + r.n + ' structures (positions where fewer than half have a residue: -)\n' + w.join('\n'); return '>' + r.id + '_' + r.ch + ' ' + PID(r.id) + ' chain ' + r.ch + (alnPf(d) ? ', aligned on the Pfam ' + d.acc + ' profile ' : ', aligned on UniProt ' + d.acc + ' ') + d.start + '-' + (d.start + d.seq.length - 1) + '\n' + w.join('\n'); });
     var ref = []; for (var i = 0; i < d.seq.length; i += ALN_PER) ref.push(d.seq.slice(i, i + ALN_PER));
     if (alnQuery(d)) { out = d.rows.map(function (r) { var w = []; for (var i = 0; i < r.aa.length; i += ALN_PER) w.push(r.aa.slice(i, i + ALN_PER)); return (r.avg ? '>query Your sequence' : '>' + r.id + '_' + r.ch + ' ' + PID(r.id) + ' chain ' + r.ch + ', placed on your sequence') + '\n' + w.join('\n'); }); saveBlob('memprotmd_sequence_search.fasta', new Blob([out.join('\n') + '\n'], { type: 'text/plain' })); return; }
     if (alnPair(d)) { out = d.rows.map(function (r) { var w = []; for (var i = 0; i < r.aa.length; i += ALN_PER) w.push(r.aa.slice(i, i + ALN_PER)); return r.q ? '>query Your sequence\n' + w.join('\n') : '>' + r.id + '_' + r.ch + ' ' + PID(r.id) + ' chain ' + r.ch + '\n' + w.join('\n'); }); saveBlob('memprotmd_' + d.acc + '_alignment.fasta', new Blob([out.join('\n') + '\n'], { type: 'text/plain' })); return; }
