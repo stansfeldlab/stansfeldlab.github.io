@@ -54,6 +54,8 @@ def build(pid, folder):
             out = C.classify_structure(s, e, 17.0, asm)
         except Exception as ex:   # one bad file must not stop the run
             return None, 'classifier failed: %s' % ex
+    if not out.get('transform'):
+        return None, 'no usable fit to the snapshot'   # nothing to lay over it, so no button
     out['entry'] = pid
     return out, None
 
