@@ -89,7 +89,7 @@ def redirect(target, label, rel):
             '<body><p>This MemProtMD entry has moved to <a href="%s">%s</a>.</p></body></html>\n') % (esc(label), esc(target), esc(rel), esc(rel), esc(target))
 
 
-def page_for(shell, depth, route, title, desc, url, body):
+def page_for(shell, depth, route, title, desc, url, body, image='', image_alt=''):
     """The app shell as an indexable page at url: its own title, description, canonical link and summary, opening
     the app at route. depth is how many folders below the site root it sits."""
     page = shell.replace('<base href="../../">', '<base href="%s">' % ('../' * depth), 1)
@@ -99,6 +99,10 @@ def page_for(shell, depth, route, title, desc, url, body):
     page = re.sub(r'(<meta property="og:title" content=")[^"]*(">)', lambda m: m.group(1) + esc(title) + ' · MemProtMD' + m.group(2), page, count=1)
     page = re.sub(r'(<meta property="og:description" content=")[^"]*(">)', lambda m: m.group(1) + esc(desc) + m.group(2), page, count=1)
     page = re.sub(r'(<meta property="og:url" content=")[^"]*(">)', lambda m: m.group(1) + url + m.group(2), page, count=1)
+    if image:   # link previews: the page's own picture in place of the home page's
+        page = re.sub(r'(<meta property="og:image" content=")[^"]*(">)', lambda m: m.group(1) + esc(image) + m.group(2), page, count=1)
+        page = re.sub(r'(<meta property="og:image:alt" content=")[^"]*(">)', lambda m: m.group(1) + esc(image_alt) + m.group(2), page, count=1)
+        page = re.sub(r'<meta property="og:image:(width|height)" content="[^"]*">\n', '', page)   # the home picture's size
     page = page.replace('<div id="mpm-app"></div>', '<div id="mpm-app">%s</div>' % body, 1)
     return page.replace('<script src="app.js">', '<script>window.MPM_ROUTE = %s;</script>\n<script src="app.js">' % json.dumps(route), 1)
 
@@ -131,6 +135,19 @@ def main(site):
     urls = []
     # entries whose folder on file storage still uses the four-character code
     short_files = set((idx.get('shortFiles') or '').split())
+    # groups by database and accession, for links between entry and group pages
+    gtitle = {(db, str(c[0])): plain(c[1]) or str(c[0]) for db, cols in idx['cols'].items() for c in cols}
+    linkable = {(db, str(c[0])) for db, cols in idx['cols'].items() for c in cols
+                if re.match(r'[A-Za-z0-9._-]+$', str(c[0])) and (c[-1] or '').split()}
+
+    def group_links(pid):
+        """The groups an entry belongs to, as links to their own pages (real addresses that crawlers follow)."""
+        out = []
+        for db, accs in sorted((member.get(pid) or {}).items()):
+            for a in accs:
+                if (db, a) in linkable:
+                    out.append('<li><a href="group/%s/%s/">%s</a> <span>%s</span></li>' % (db, a, esc(gtitle[(db, a)]), esc(GROUP_LABEL.get(db, db))))
+        return '<h2>Groups</h2><ul>%s</ul>' % ''.join(out) if out else ''
     for row in idx['pdb']:
         pid, title, sub, meth, res, date = (row + [None] * 6)[:6]
         org = [idx['orgs'][i] for i in (row[6] if len(row) > 6 and isinstance(row[6], list) else []) if i < len(idx.get('orgs') or [])]
@@ -180,9 +197,9 @@ def main(site):
                if thick.get('annular_thickness') and thick.get('bulk_thickness') else ''),
               ('Organism', '; '.join(o[0] for o in org)), ('UniProt', ', '.join(accs[:6]))]
         body = ('<main class="wrap" style="padding-block:2rem"><p><a href="#/home">MemProtMD</a></p><h1>%s</h1><p>PDB %s%s</p><p>%s</p><dl class="facts">%s</dl>'
-                '<p><a href="#/ref/PDB/%s">Open the full MemProtMD entry for %s</a></p></main>') % (
+                '<p><a href="#/ref/PDB/%s">Open the full MemProtMD entry for %s</a></p>%s</main>') % (
             esc(t), P + ('' if P == pid else ' (%s)' % pid), (' · ' + esc(sentence(plain(sub)))) if sub else '', esc(desc),
-            ''.join('<dt>%s</dt><dd>%s</dd>' % (k, esc(v)) for k, v in dl if v), pid, P)
+            ''.join('<dt>%s</dt><dd>%s</dd>' % (k, esc(v)) for k, v in dl if v), pid, P, group_links(pid))
         page = shell.replace('<title>MemProtMD</title>', '<title>%s (%s) · MemProtMD</title>' % (esc(t), P), 1)
         rec = SITE + 'data/entries/' + pid + '.json'
         page = re.sub(r'<meta name="description" content="[^"]*">',
@@ -231,24 +248,53 @@ def main(site):
     # one page per group, listing its entries
     shutil.rmtree(os.path.join(site, 'group'), ignore_errors=True)   # groups that are gone lose their pages
     dates = {r[0]: str(r[5])[:10] for r in idx['pdb'] if len(r) > 5 and r[5]}
+    no_thumb, no_group_thumb = set(idx.get('noThumb') or []), set(idx.get('noGroupThumb') or [])
+    thumbs = STORE.replace('simulations/', 'databases/')
+
+    def entry_thumb(pid):
+        return thumbs + 'PDB/thumbs/%s.jpg' % (pid[-4:] if pid.startswith('pdb_0000') and pid[-4:] in short_files else pid)
+
+    def group_image(db, acc, members):
+        """The picture the app shows for a group: its own, or (for protein, organism, topology and ligand groups, and
+        groups without one) its first entry that has a picture, in its bilayer."""
+        if db not in ('UniProt', 'organism', 'topology', 'ligand') and db + '|' + acc not in no_group_thumb:
+            return thumbs + '%s/thumbs/%s.jpg' % (db, acc)
+        for m in members:
+            if m not in no_thumb:
+                return entry_thumb(m)
+        return ''
+    children = {}
+    for db, cols in idx['cols'].items():
+        for c in cols:
+            par = str(c[3] or '')
+            if '|' in par and (par.split('|', 1)[0], par.split('|', 1)[1]) in linkable and (db, str(c[0])) in linkable:
+                children.setdefault(tuple(par.split('|', 1)), []).append((db, str(c[0])))
     titles = {r[0]: plain(r[1]) for r in idx['pdb']}
     n_groups = 0
     for db, cols in idx['cols'].items():
         label = GROUP_LABEL.get(db, db)
         for c in cols:
-            acc, gtitle, n, members = str(c[0]), plain(c[1]) or str(c[0]), c[2], (c[-1] or '').split()
+            acc, name_, n, members = str(c[0]), plain(c[1]) or str(c[0]), c[2], (c[-1] or '').split()
             if not re.match(r'[A-Za-z0-9._-]+$', acc) or not members:
                 continue
-            name = gtitle if gtitle == acc else '%s (%s)' % (gtitle, acc)
+            name = name_ if name_ == acc else '%s (%s)' % (name_, acc)
             desc = '%s %s in MemProtMD: %d membrane protein structure%s simulated in a lipid bilayer, with their lipid contacts, bilayer thickness%s.' % (
                 label, name, n, '' if n == 1 else 's', ', a structure alignment and consensus' if db in ('UniProt', 'Pfam') else '')
             url = SITE + 'group/%s/%s/' % (db, acc)
             items = ''.join('<li><a href="pdb/%s/">%s</a> %s</li>' % (m, code(m), esc(sentence(titles.get(m, '')))) for m in members[:GROUP_LINKS])
+            par = str(c[3] or '').split('|', 1)
+            up = ('<p>Part of <a href="group/%s/%s/">%s</a></p>' % (par[0], par[1], esc(gtitle[(par[0], par[1])]))
+                  if len(par) == 2 and (par[0], par[1]) in linkable else '')
+            subs = children.get((db, acc)) or []
+            down = ('<h2>Subgroups</h2><ul>%s</ul>' % ''.join('<li><a href="group/%s/%s/">%s</a></li>' % (d2, a2, esc(gtitle[(d2, a2)])) for d2, a2 in subs[:GROUP_LINKS])
+                    if subs else '')
             more = '<p>And %d more, listed on the full page.</p>' % (len(members) - GROUP_LINKS) if len(members) > GROUP_LINKS else ''
             body = ('<main class="wrap" style="padding-block:2rem"><p><a href="#/home">MemProtMD</a> · %s</p><h1>%s</h1><p>%s</p>'
-                    '<p><a href="#/ref/%s/%s">Open the full MemProtMD page for %s</a></p><ul>%s</ul>%s</main>') % (
-                esc(label), esc(gtitle), esc(desc), db, acc, esc(gtitle), items, more)
-            write(os.path.join(site, 'group', db, acc, 'index.html'), page_for(shell, 3, 'ref/%s/%s' % (db, acc), '%s · %s' % (gtitle, label), desc, url, body))
+                    '%s<p><a href="#/ref/%s/%s">Open the full MemProtMD page for %s</a></p>%s<h2>Structures</h2><ul>%s</ul>%s</main>') % (
+                esc(label), esc(name_), esc(desc), up, db, acc, esc(name_), down, items, more)
+            img = group_image(db, acc, members)
+            write(os.path.join(site, 'group', db, acc, 'index.html'), page_for(shell, 3, 'ref/%s/%s' % (db, acc), '%s · %s' % (name_, label), desc, url, body,
+                                                                              img, '%s in its simulated lipid bilayer' % name_ if img else ''))
             extra.append((url, max((dates.get(m, '') for m in members), default='')))
             n_groups += 1
 
