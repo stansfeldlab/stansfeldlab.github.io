@@ -3220,7 +3220,9 @@
     function draw() {
       document.getElementById('bead-fig').innerHTML = view === 'lipid' ? lipid() : view === 'raw' ? rawPlot() : rank();
       document.getElementById('bead-note').textContent = notes[view];
-      document.getElementById('bead-aas').innerHTML = cols.map(function (aa) {
+      /* the buttons follow the colour key below them (KR, H, DE, AILVM, FWY, C, STNQ, GP), not the table's order */
+      var keyOrder = AA_GROUPS.map(function (g) { return g[0]; }).join('');
+      document.getElementById('bead-aas').innerHTML = cols.slice().sort(function (a, b) { return keyOrder.indexOf(one(a)) - keyOrder.indexOf(one(b)); }).map(function (aa) {
         var on = view === 'lipid' ? pick === aa : sel.indexOf(aa) >= 0;
         return '<button type="button" class="bead-chip" data-aa="' + aa + '" aria-pressed="' + on + '" title="' + aa + '" style="--sc:' + col(aa) + '">' + one(aa) + '</button>';
       }).join('');
