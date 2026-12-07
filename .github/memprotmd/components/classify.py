@@ -28,7 +28,7 @@ from Bio.PDB.Superimposer import Superimposer
 
 from helpers import as_list, detect_helpers
 
-VERSION = 3   # bump to rebuild every entry's file
+VERSION = 4   # bump to rebuild every entry's file
 WATER = {"HOH", "WAT", "DOD", "H2O", "SOL", "TIP3"}
 IONS = {"NA", "K", "CA", "MG", "ZN", "CL", "MN", "MN3", "FE", "FE2", "CU", "CU1",
         "CO", "NI", "CD", "RB", "CS", "BA", "SR", "LI", "BR", "IOD", "F", "TL", "HG"}
@@ -243,20 +243,44 @@ def superpose(dep_segs, entry_path):
     route = "chains matched by sequence"
     pairs = [p for i, j in match.items() for p in cand[(i, j)][1]]
 
-    if len(pairs) >= 20:
-        # 2-3. fit, then re-match copies by position until stable
-        for it in range(5):
-            rot, tran, _ = fit(pairs)
+    def refine(match):
+        """Fit, re-match copies by position, refit, until the matching settles. Returns (rms, match)."""
+        for _ in range(6):
+            prs = [p for i, j in match.items() for p in cand[(i, j)][1]]
+            if len(prs) < 3:
+                return float("inf"), match
+            rot, tran, rms = fit(prs)
             dist = {}
             for (i, j), (_, pr) in cand.items():
                 d = np.array([x[0] for x, _ in pr]) @ rot + tran - np.array([y[0] for _, y in pr])
                 dist[(i, j)] = float(np.sqrt((d ** 2).sum(axis=1).mean()))
             new = assign(sorted(cand, key=lambda k: (dist[k], -cand[k][0])))
             if new == match:
-                break
+                return rms, match
             match = new
+        return fit([p for i, j in match.items() for p in cand[(i, j)][1]])[2], match
+
+    if len(pairs) >= 20:
+        # 2-3. Identical copies can be matched in the wrong order and the refinement can stay stuck there (a C4
+        # channel matched as A-B-D-C), so start again from each possible partner of one copy, placed by that one
+        # pair alone, and keep the best end point.
+        best_rms, best = refine(match)
+        multi = [i for i in range(len(dep_segs)) if sum(1 for (a, _) in cand if a == i) > 1]
+        if multi:
+            i0 = max(multi, key=lambda i: len(dep_segs[i][1]))
+            for (i, j) in [k for k in cand if k[0] == i0]:
+                rot, tran, _ = fit(cand[(i, j)][1])
+                dist = {}
+                for (a, b), (_, pr) in cand.items():
+                    d = np.array([x[0] for x, _ in pr]) @ rot + tran - np.array([y[0] for _, y in pr])
+                    dist[(a, b)] = float(np.sqrt((d ** 2).sum(axis=1).mean()))
+                rms, m = refine(assign(sorted(cand, key=lambda k: (dist[k], -cand[k][0]))))
+                if rms < best_rms - 1e-6:
+                    best_rms, best = rms, m
+        if best != match:
             route = "chains matched by sequence, copies by position"
-            pairs = [p for i, j in match.items() for p in cand[(i, j)][1]]
+        match = best
+        pairs = [p for i, j in match.items() for p in cand[(i, j)][1]]
     if len(pairs) < 20:
         route = "chains joined in file order and aligned"
         pairs = pair([x for _, s in dep_segs for x in s], [x for _, s in ent_pieces for x in s])
