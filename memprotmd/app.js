@@ -3412,8 +3412,11 @@
   }
   function pageStats() {
     show('stats', '<p class="muted">Loading…</p>', 'Statistics');
-    Promise.all([getJSON('data/stats.json'), getJSON('data/growth.json').catch(function () { return null; })]).then(function (res) {
+    Promise.all([getJSON('data/stats.json'), getJSON('data/growth.json').catch(function () { return null; }), getJSON('data/residues/all.json').catch(function () { return null; })]).then(function (res) {
       var d = res[0], gj = res[1];
+      /* the lipid-beads panel takes the site's own residue build where it has the measured means and residue counts
+         (Contact, Composition, Enrichment); data/stats.json, from Oxford, has only the scores */
+      var bd = res[2] && res[2].detail && res[2].detail.n ? res[2].detail : d.detail;
       if (route.current !== 'stats') return;
       var GC = growthChart(growth()), counts = gj ? COUNTS : COUNTS.slice(0, 1);
       var W = 300, H = 170, L = 34, R = 8, T = 8, B = 26, x0 = d.bins[0][0], x1 = d.bins[d.bins.length - 1][1];
@@ -3450,7 +3453,7 @@
         '<div id="growth-box">' + GC.html + '</div></section>' +
         '<section class="panel stack"><h2>Amino acid interactions</h2><p class="small muted" style="max-width:46rem">How often each amino acid touches solvent, lipid head groups and lipid tails, relative to glycine (0) and scaled so the amino acid with most contact in each row is 100. Teal cells mean more contact than glycine, purple cells less. Select a row to sort the amino acids by it; select it again to reverse. Point at an amino acid in a table or chart to highlight it everywhere on the page.</p>' +
         '<div class="ct-key" aria-hidden="true"><span>Less contact than glycine</span><i></i><span>More</span></div>' +
-        '<h3>Overview</h3>' + ctable('ct-over', d.overview) + '<details class="aa-more"><summary>By lipid bead and solvent species, as a table</summary>' + ctable('ct-detail', d.detail) + '</details></section>' + beadPanel(d.detail) +
+        '<h3>Overview</h3>' + ctable('ct-over', d.overview) + '<details class="aa-more"><summary>By lipid bead and solvent species, as a table</summary>' + ctable('ct-detail', d.detail) + '</details></section>' + beadPanel(bd) +
         '<section class="panel stack"><div class="head-row" style="margin:0"><h2>Where amino acids sit within membranes</h2>' + '<div class="seg" role="group" aria-label="Scale"><button type="button" data-mode="norm" aria-pressed="true">Normalised</button><button type="button" data-mode="abs" aria-pressed="false">Absolute</button></div></div>' +
         '<p class="small muted" style="max-width:46rem" id="h-note"></p><div class="hgrid">' + cards + '</div></section></div>', 'Statistics');
       GC.wire(app.querySelector('.growth'));
@@ -3460,7 +3463,7 @@
         var C = growthChart(growthOf(k, gj), { noun: COUNTS.filter(function (c) { return c[0] === k; })[0][1], note: COUNT_NOTE[k] });
         box.innerHTML = C.html; C.wire(box.querySelector('.growth'));
       }); });
-      wireTable('ct-over', d.overview, [2, 1]); wireTable('ct-detail', d.detail, [null, 1]); beadWire(d.detail);
+      wireTable('ct-over', d.overview, [2, 1]); wireTable('ct-detail', d.detail, [null, 1]); beadWire(bd);
       var note = { norm: 'Abundance of each amino acid at each depth, normalised so the area under each line is one. Dotted lines mark the phosphate groups of the lipids next to the protein; the shaded band is the membrane core.', abs: 'Abundance scaled by how common each amino acid is, so commoner residues have larger areas. Dotted lines mark the phosphate groups of the lipids next to the protein; the shaded band is the membrane core.' };
       document.getElementById('h-note').textContent = note.norm;
       var anim = null;
