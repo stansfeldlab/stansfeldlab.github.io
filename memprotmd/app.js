@@ -2253,8 +2253,8 @@
 
   /* amino-acid colours, one scheme across the site (alignment logo, lipid-bead panel): positive blue, His pale blue,
      negative red, hydrophobic black, aromatic purple, Cys gold, polar green, Gly and Pro orange */
-  var AA_GROUPS = [['KR', '#2f6fd0', 'Positive'], ['H', '#5b9ae0', 'His'], ['DE', '#c43c4b', 'Negative'], ['AILVM', null, 'Hydrophobic'],
-    ['FWY', '#7a4fc4', 'Aromatic'], ['C', '#c09000', 'Cys'], ['STNQ', '#17946b', 'Polar'], ['GP', '#e07b1a', 'Gly, Pro']];
+  var AA_GROUPS = [['KR', '#2f6fd0', 'Positive'], ['H', '#5b9ae0', 'His'], ['DE', '#c43c4b', 'Negative'], ['AILV', null, 'Hydrophobic'],
+    ['FWY', '#7a4fc4', 'Aromatic'], ['CM', '#c09000', 'Sulphur'], ['STNQ', '#17946b', 'Polar'], ['GP', '#e07b1a', 'Gly, Pro']];
   function aaCol(a, ink) { for (var k = 0; k < AA_GROUPS.length; k++) if (AA_GROUPS[k][0].indexOf(a) >= 0) return AA_GROUPS[k][1] || ink || 'var(--ink)'; return ink || 'var(--ink)'; }  var OVERLAYS = [['Secondary structure', null], ['Lipids', 'lipids'], ['Tails', 'group=Tail'], ['Heads', 'group=Head'], ['Solvent', 'group=Solvent'], ['Upper leaflet', 'leaflet=a'], ['Lower leaflet', 'leaflet=b']];
   /* named apart from the lipid-contacts panel's BEADS further down, which would otherwise replace this list (var hoisting) */
   var SEQ_BEADS = ['Choline', 'Phosphate', 'Glycerol', 'Tail_1', 'Tail_2', 'Tail_3', 'Tail_4'];
@@ -3277,7 +3277,7 @@
       document.getElementById('bead-fig').innerHTML = view === 'lipid' ? lipid() : view === 'raw' ? rawPlot() : view === 'comp' ? compPlot() : view === 'enr' ? enrPlot() : rank();
       document.getElementById('bead-aas').hidden = view === 'comp' || view === 'enr';
       document.getElementById('bead-note').textContent = notes[view];
-      /* the buttons follow the colour key below them (KR, H, DE, AILVM, FWY, C, STNQ, GP), not the table's order */
+      /* the buttons follow the colour key below them (KR, H, DE, AILV, FWY, CM, STNQ, GP), not the table's order */
       document.getElementById('bead-aas').innerHTML = byKey.map(function (aa) {
         var on = view === 'lipid' ? pick === aa : sel.indexOf(aa) >= 0;
         return '<button type="button" class="bead-chip" data-aa="' + aa + '" aria-pressed="' + on + '" title="' + aa + '" style="--sc:' + col(aa) + '">' + one(aa) + '</button>';
