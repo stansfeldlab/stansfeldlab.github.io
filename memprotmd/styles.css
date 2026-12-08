@@ -697,7 +697,7 @@ details.dl[open] > summary { border-color: var(--muted); }
 /* lipid beads, Composition and Enrichment views */
 .bead-comp .cb-l { font-size: 10.5px; font-weight: 700; fill: var(--surface); pointer-events: none; }
 .bead-comp .cb.dim { opacity: 0.18; }
-.bead-comp .cb-v { display: none; font-size: 11px; font-weight: 700; fill: var(--ink); font-variant-numeric: tabular-nums; pointer-events: none; }
+.bead-comp .cb-v { display: none; font-size: 11px; font-weight: 700; fill: var(--ink); font-variant-numeric: tabular-nums; pointer-events: none; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; }
 .bead-comp:has(.cb.dim) .cb:not(.dim) .cb-v { display: block; }
 .bead-enr .enr-v { font-size: 10.5px; fill: var(--ink); font-variant-numeric: tabular-nums; pointer-events: none; }
 .bead-enr .enr-v.on { fill: var(--heat-on); }
@@ -706,3 +706,10 @@ details.dl[open] > summary { border-color: var(--muted); }
 :root { --enr-pos: #01665e; --enr-neg: #762a83; }
 @media (prefers-color-scheme: dark) { :root { --enr-pos: #35978f; --enr-neg: #9970ab; } }
 :root[data-theme="dark"] { --enr-pos: #35978f; --enr-neg: #9970ab; }
+
+/* rank view: hovering an amino acid joins its places; enrichment headers sort */
+.bead-rank .rk-path { fill: none; stroke-width: 2.5; opacity: 0; pointer-events: none; }
+.bead-rank .rk-path.show { opacity: 0.9; }
+.bead-rank .cb-l { font-size: 10px; }
+.bead-enr .enr-h { cursor: pointer; }
+.bead-enr .enr-h:hover, .bead-enr .enr-h:focus-visible { text-decoration: underline; outline: none; }
