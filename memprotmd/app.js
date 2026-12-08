@@ -3160,7 +3160,7 @@
       raw: 'The measured contact behind the scores: for each amino acid, the mean share of the simulation that its residues spend within 6 Å of each bead, from choline down to the end of the tails. Averaged over every residue of that amino acid in every simulation, so it also reflects how often that amino acid sits in the membrane at all. Pick amino acids to follow.',
       comp: 'Who makes the contacts at each bead: all residues\' contact with that bead added up, and the share of it from each amino acid. Common amino acids take large shares everywhere; Enrichment corrects for that. Each column is all the contacts at one bead; hover over a block to see that amino acid\'s share at every bead.',
       enr: 'How much more or less often each amino acid touches each bead than its numbers alone would give: its share of the contacts at that bead over its share of all residues, on a log2 scale. 0 is as expected; +1 is twice as often (teal), −1 half as often (purple), +2 four times. Click a bead\'s name to sort by it, again to reverse, a third time for the usual order.',
-      rank: 'Each amino acid\'s rank at each bead, from choline down to the end of the tails, by its score (most contact at the top). Hover over a block to follow one amino acid down the bilayer and see its rank at each bead; small differences near the bottom move ranks a long way.' };
+      rank: 'Each amino acid\'s rank at each bead, from choline down to the end of the tails, by its score (most contact at the top). Pick amino acids to follow, or hover over any line to see its rank at each bead; small differences near the bottom move ranks a long way.' };
     function lipid() {
       var aa = pick, W = 620, H = 340, cx = 150, c = col(aa);
       var p1 = [[cx, 30], [cx, 72], [cx - 24, 112], [cx + 24, 112], [cx - 24, 156], [cx - 24, 198], [cx - 24, 240], [cx - 24, 282]], p2 = [[cx + 24, 156], [cx + 24, 198], [cx + 24, 240], [cx + 24, 282]];
@@ -3186,23 +3186,19 @@
       });
       return s + '</svg>';
     }
-    /* each bead a column of the twenty amino acids in rank order, as in Composition; hovering one picks it out in every
-       column, joins its places and writes its rank beside each */
+    /* each amino acid's rank at each bead as a line, drawn and hovered like the Contact view: hovering a line lifts it out
+       with its rank written at every bead */
     function rank() {
-      var W = 620, H = 470, L = 4, T = 6, B = 28, cw = 58, gap = (W - L - 34 - 7 * cw) / 7, n = cols.length, ch = (H - T - B) / n;
+      var W = 620, H = 430, L = 36, R = 36, T = 14, B = 28, X = function (i) { return L + i * (W - L - R) / 6; }, Y = function (k) { return T + k * (H - T - B) / (cols.length - 1); };
       var rk = BEADS.map(function (b, i) { var m = {}; cols.slice().sort(function (p, q) { return val(i, q) - val(i, p); }).forEach(function (a, k) { m[a] = k; }); return m; });
-      var X = function (i) { return L + gap / 2 + i * (cw + gap); };
-      var s = '<svg class="bead-comp bead-rank" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Rank of each amino acid at each lipid bead">';
-      cols.forEach(function (aa) { s += '<path class="rk-path" data-aa="' + aa + '" d="' + BEADS.map(function (b, i) { var y = (T + (rk[i][aa] + 0.5) * ch).toFixed(1); return (i ? 'L' + X(i).toFixed(1) + ',' + y : 'M' + (X(i) + cw).toFixed(1) + ',' + y) + (i ? 'H' + (X(i) + cw).toFixed(1) : ''); }).join('') + '" stroke="' + col(aa) + '"/>'; });
-      BEADS.forEach(function (b, i) {
-        var x = X(i);
-        cols.forEach(function (aa) {
-          var k = rk[i][aa], y = T + k * ch;
-          s += '<g class="cb" data-aa="' + aa + '"><rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + cw + '" height="' + ch.toFixed(1) + '" fill="' + shade(aa) + '" stroke="var(--surface)" stroke-width="1"><title>' + aa + ' at ' + b.toLowerCase() + ': rank ' + (k + 1) + ' (score ' + val(i, aa) + ')</title></rect>' +
-            '<text x="' + (x + cw / 2).toFixed(1) + '" y="' + (y + ch / 2 + 4).toFixed(1) + '" class="cb-l" text-anchor="middle">' + one(aa) + '</text>' +
-            '<text x="' + (x + cw + 4).toFixed(1) + '" y="' + (y + ch / 2 + 4).toFixed(1) + '" class="cb-v">' + (k + 1) + '</text></g>';
-        });
-        s += '<text x="' + (x + cw / 2).toFixed(1) + '" y="' + (H - 8) + '" class="bead-l" text-anchor="middle" fill="' + BEAD_COL[i] + '">' + b + '</text>';
+      var s = '<svg class="bead-lines" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Rank of each amino acid at each lipid bead">';
+      BEADS.forEach(function (b, i) { s += '<text x="' + X(i) + '" y="' + (H - 8) + '" class="bead-l" text-anchor="middle" fill="' + BEAD_COL[i] + '">' + b + '</text>'; });
+      cols.filter(function (a) { return sel.indexOf(a) < 0; }).concat(sel).forEach(function (aa) {
+        var on = sel.indexOf(aa) >= 0, c = on ? col(aa) : 'var(--line)', d = BEADS.map(function (b, i) { return (i ? 'L' : 'M') + X(i).toFixed(1) + ',' + Y(rk[i][aa]).toFixed(1); }).join('');
+        s += '<g class="bl' + (on ? ' on' : '') + '" style="--c:' + col(aa) + '"><path class="bl-hit" d="' + d + '"/><path class="bl-line" d="' + d + '" stroke="' + c + '" stroke-width="' + (on ? 2.5 : 1) + '"/>';
+        BEADS.forEach(function (b, i) { s += '<circle class="bl-dot" cx="' + X(i).toFixed(1) + '" cy="' + Y(rk[i][aa]).toFixed(1) + '" r="' + (on ? 4.5 : 2.5) + '" fill="' + c + '"><title>' + aa + ', ' + b + ': rank ' + (rk[i][aa] + 1) + ' (score ' + val(i, aa) + ')</title></circle><text class="bl-v" x="' + X(i).toFixed(1) + '" y="' + (Y(rk[i][aa]) - 9).toFixed(1) + '" text-anchor="middle">' + (rk[i][aa] + 1) + '</text>'; });
+        var tc = on ? col(aa) : 'var(--muted)';
+        s += '<text x="' + (L - 10) + '" y="' + (Y(rk[0][aa]) + 4) + '" class="bead-aa' + (on ? '' : ' off') + '" text-anchor="end" fill="' + tc + '">' + one(aa) + '</text><text x="' + (W - R + 10) + '" y="' + (Y(rk[6][aa]) + 4) + '" class="bead-aa' + (on ? '' : ' off') + '" fill="' + tc + '">' + one(aa) + '</text></g>';
       });
       return s + '</svg>';
     }
@@ -3240,6 +3236,9 @@
     function compPlot() {
       var W = 620, H = 440, L = 4, T = 10, B = 28, cw = 58, gap = (W - L - 34 - 7 * cw) / 7, Y = function (v) { return H - B - v / 100 * (H - T - B); };
       var s = '<svg class="bead-comp" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Share of each bead\'s contacts from each amino acid">';
+      /* where each amino acid's block sits in each column, to join them when it is picked out */
+      var mid = {}; BEADS.forEach(function (b, i) { var acc = 0, x = L + gap / 2 + i * (cw + gap); byKey.forEach(function (aa) { var v = share(i, aa); (mid[aa] = mid[aa] || []).push([x, (Y(acc) + Y(acc + v)) / 2]); acc += v; }); });
+      byKey.forEach(function (aa) { s += '<path class="rk-path" data-aa="' + aa + '" d="' + mid[aa].map(function (p, i) { return (i ? 'L' + p[0].toFixed(1) + ',' + p[1].toFixed(1) : 'M' + p[0].toFixed(1) + ',' + p[1].toFixed(1)) + 'H' + (p[0] + cw).toFixed(1); }).join('') + '" stroke="' + col(aa) + '"/>'; });
       BEADS.forEach(function (b, i) {
         var x = L + gap / 2 + i * (cw + gap), acc = 0;
         byKey.forEach(function (aa) {
@@ -3272,11 +3271,11 @@
             '<text x="' + (L + i * cw + cw / 2).toFixed(1) + '" y="' + (y + 13) + '" class="enr-v' + (pc > 55 ? ' on' : '') + '" text-anchor="middle">' + enrTxt(lg) + '</text>';
         });
       });
-      return s + '</svg>';
+      return s + '</svg>' + (esort ? '<p class="enr-reset"><button type="button" class="btn ghost" data-es-reset>Reset order</button></p>' : '');
     }
     function draw() {
       document.getElementById('bead-fig').innerHTML = view === 'lipid' ? lipid() : view === 'raw' ? rawPlot() : view === 'comp' ? compPlot() : view === 'enr' ? enrPlot() : rank();
-      document.getElementById('bead-aas').hidden = view === 'comp' || view === 'enr' || view === 'rank';
+      document.getElementById('bead-aas').hidden = view === 'comp' || view === 'enr';
       document.getElementById('bead-note').textContent = notes[view];
       /* the buttons follow the colour key below them (KR, H, DE, AILVM, FWY, C, STNQ, GP), not the table's order */
       document.getElementById('bead-aas').innerHTML = byKey.map(function (aa) {
@@ -3286,6 +3285,7 @@
       each('#bead-panel [data-bv]', function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-bv') === view)); });
     }
     box.addEventListener('click', function (e) {
+      if (e.target.closest('[data-es-reset]')) { esort = null; draw(); return; }
       var es = e.target.closest('[data-es]');
       if (es) { var ei = +es.getAttribute('data-es'); esort = !esort || esort.i !== ei ? { i: ei, dir: 1 } : esort.dir > 0 ? { i: ei, dir: -1 } : null; draw(); return; }
       if (e.target.closest('.cb')) return;

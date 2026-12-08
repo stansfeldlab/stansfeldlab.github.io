@@ -708,8 +708,10 @@ details.dl[open] > summary { border-color: var(--muted); }
 :root[data-theme="dark"] { --enr-pos: #35978f; --enr-neg: #9970ab; }
 
 /* rank view: hovering an amino acid joins its places; enrichment headers sort */
-.bead-rank .rk-path { fill: none; stroke-width: 2.5; opacity: 0; pointer-events: none; }
-.bead-rank .rk-path.show { opacity: 0.9; }
+.bead-comp .rk-path { fill: none; stroke-width: 2.5; opacity: 0; pointer-events: none; }
+.bead-comp .rk-path.show { opacity: 0.9; }
 .bead-rank .cb-l { font-size: 10px; }
 .bead-enr .enr-h { cursor: pointer; }
 .bead-enr .enr-h:hover, .bead-enr .enr-h:focus-visible { text-decoration: underline; outline: none; }
+
+.enr-reset { margin: 0.4rem 0 0; }
