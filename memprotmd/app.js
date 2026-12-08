@@ -3131,7 +3131,7 @@
   function heat(v) {
     if (!v) return '';
     var t = Math.sqrt(Math.min(1, Math.abs(v) / 100)), pc = Math.round(t * 100);
-    return 'background:color-mix(in oklab, var(--heat-' + (v > 0 ? 'pos' : 'neg') + ') ' + pc + '%, var(--surface))' + (t > 0.62 ? ';color:var(--heat-on)' : '');
+    return 'background:color-mix(in oklab, var(--enr-' + (v > 0 ? 'pos' : 'neg') + ') ' + pc + '%, var(--surface))' + (t > 0.62 ? ';color:var(--heat-on)' : '');   /* teal more than glycine, purple less: the enrichment heatmap's scale */
   }
   /* which lipid beads each amino acid touches: a coarse-grained lipid whose beads shade by contact with the chosen
      amino acid (with a ranking for the chosen bead), and each amino acid's rank from choline down to the tail end.
@@ -3448,7 +3448,7 @@
         '<section class="panel stack"><div class="head-row" style="margin:0"><h2>Growth of the database</h2>' + (counts.length > 1 ? '<div class="seg" role="group" aria-label="What to count">' + counts.map(function (c, i) { return '<button type="button" data-count="' + c[0] + '" aria-pressed="' + (i === 0) + '">' + c[1] + '</button>'; }).join('') + '</div>' : '') + '</div>' +
         '<div class="figures"><div><b>' + num(DB.pdb.length) + '</b><span>structures</span></div>' + (gj ? '<div><b>' + num(gj.uniprot.total) + '</b><span>distinct proteins</span></div><div><b>' + num(gj.pfam.total) + '</b><span>Pfam families</span></div>' : '') + '</div>' +
         '<div id="growth-box">' + GC.html + '</div></section>' +
-        '<section class="panel stack"><h2>Amino acid interactions</h2><p class="small muted" style="max-width:46rem">How often each amino acid touches solvent, lipid head groups and lipid tails, relative to glycine (0) and scaled so the amino acid with most contact in each row is 100. Red cells mean more contact than glycine, blue cells less. Select a row to sort the amino acids by it; select it again to reverse. Point at an amino acid in a table or chart to highlight it everywhere on the page.</p>' +
+        '<section class="panel stack"><h2>Amino acid interactions</h2><p class="small muted" style="max-width:46rem">How often each amino acid touches solvent, lipid head groups and lipid tails, relative to glycine (0) and scaled so the amino acid with most contact in each row is 100. Teal cells mean more contact than glycine, purple cells less. Select a row to sort the amino acids by it; select it again to reverse. Point at an amino acid in a table or chart to highlight it everywhere on the page.</p>' +
         '<div class="ct-key" aria-hidden="true"><span>Less contact than glycine</span><i></i><span>More</span></div>' +
         '<h3>Overview</h3>' + ctable('ct-over', d.overview) + '<details class="aa-more"><summary>By lipid bead and solvent species, as a table</summary>' + ctable('ct-detail', d.detail) + '</details></section>' + beadPanel(d.detail) +
         '<section class="panel stack"><div class="head-row" style="margin:0"><h2>Where amino acids sit within membranes</h2>' + '<div class="seg" role="group" aria-label="Scale"><button type="button" data-mode="norm" aria-pressed="true">Normalised</button><button type="button" data-mode="abs" aria-pressed="false">Absolute</button></div></div>' +
@@ -3514,7 +3514,7 @@
     }).join('');
   }
   function aaPanel(d, all, pfx, what) {
-    return '<section class="panel stack aa-panel"><h2>Amino acids ' + what + '</h2><p class="small muted" style="max-width:46rem">From the per-residue contacts of ' + num(d.entries) + ' simulation' + (d.entries === 1 ? '' : 's') + ' (' + num(d.residues) + ' residues). Contacts are relative to glycine (0), scaled so the amino acid with most contact in each row is 100: red means more contact than glycine, blue less. Select a row to sort by it.</p>' +
+    return '<section class="panel stack aa-panel"><h2>Amino acids ' + what + '</h2><p class="small muted" style="max-width:46rem">From the per-residue contacts of ' + num(d.entries) + ' simulation' + (d.entries === 1 ? '' : 's') + ' (' + num(d.residues) + ' residues). Contacts are relative to glycine (0), scaled so the amino acid with most contact in each row is 100: teal means more contact than glycine, purple less. Select a row to sort by it.</p>' +
       '<div class="ct-key" aria-hidden="true"><span>Less contact than glycine</span><i></i><span>More</span></div>' + ctable(pfx + '-over', d.overview) +
       '<details class="aa-more"><summary>By lipid bead and solvent species</summary>' + ctable(pfx + '-detail', d.detail) + '</details>' +
       '<h3>Where the amino acids sit</h3><p class="small muted" style="max-width:46rem">Share of each amino acid at each depth' + (all ? '; dashed lines are all of MemProtMD, for comparison. Select an amino acid, here or in the tables above, to set it against all of MemProtMD' : '') + '. Dotted lines mark the lipid phosphates; the shaded band is the membrane core.</p>' +
