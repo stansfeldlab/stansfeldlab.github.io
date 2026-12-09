@@ -216,6 +216,7 @@ figure a { display: block; }
 .card {
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px;
 }
+.card .tool-logo { display: block; width: min(100%, 260px); height: 62px; object-fit: contain; object-position: left center; margin-bottom: 12px; }
 .card h3 { color: var(--accent); }
 .card p { margin: 0 0 .7em; color: var(--muted); font-size: .97rem; }
 .card a.go { font-weight: 600; word-break: break-word; font-size: .93rem; }
