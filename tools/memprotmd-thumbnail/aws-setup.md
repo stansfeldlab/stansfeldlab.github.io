@@ -38,4 +38,6 @@ In the GitHub repository, open **Settings → Secrets and variables → Actions 
 
 Once merged, choose **Actions → Render MemProtMD thumbnail → Run workflow**, select **main** and enter **7aky**. The job summary links to the JPEG after comparing its downloaded bytes with the render. The scheduled MemProtMD update queues new entry files after a successful push when the role variable is configured. For an existing or failed entry, run the same workflow with its Oxford simulation folder ID. The generated filename ends in `-molstar.jpg` to keep the current preview available for comparison.
 
+To render every existing entry, choose **Actions → Backfill MemProtMD thumbnails → Run workflow** and set **confirm_all** to true. The workflow plans from the current MemProtMD index, processes up to 40 entries per job, and limits concurrency to 10 jobs. New entries continue to be queued by the scheduled update workflow.
+
 [GitHub's AWS OIDC instructions](https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws)

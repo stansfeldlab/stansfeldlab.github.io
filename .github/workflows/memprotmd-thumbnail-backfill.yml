@@ -1,0 +1,128 @@
+name: Backfill MemProtMD thumbnails
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_all:
+        description: Confirm rendering and publishing thumbnails for all current MemProtMD entries
+        required: true
+        type: boolean
+        default: false
+
+permissions: {}
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      entry_count: ${{ steps.plan.outputs.entry_count }}
+      batch_count: ${{ steps.plan.outputs.batch_count }}
+    steps:
+      - name: Require explicit confirmation
+        env:
+          CONFIRM_ALL: ${{ inputs.confirm_all }}
+        run: |
+          if [ "$CONFIRM_ALL" != "true" ]; then
+            echo "Set confirm_all to true to start the full MemProtMD thumbnail backfill."
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /memprotmd/data/index.json
+            /tools/memprotmd-thumbnail/plan_backfill.py
+          sparse-checkout-cone-mode: false
+      - name: Build the entry matrix
+        id: plan
+        run: python tools/memprotmd-thumbnail/plan_backfill.py memprotmd/data/index.json
+      - name: Report backfill size
+        env:
+          ENTRY_COUNT: ${{ steps.plan.outputs.entry_count }}
+          BATCH_COUNT: ${{ steps.plan.outputs.batch_count }}
+        run: |
+          echo "Planned $ENTRY_COUNT entries in $BATCH_COUNT batches of up to 40."
+          echo "## MemProtMD thumbnail backfill" >> "$GITHUB_STEP_SUMMARY"
+          echo "Planned **$ENTRY_COUNT entries** in **$BATCH_COUNT batches** (up to 40 entries per job)." >> "$GITHUB_STEP_SUMMARY"
+
+  render:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      STORAGE_IDS: ${{ matrix.storage_ids }}
+      BATCH_NUMBER: ${{ matrix.batch }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: tools/memprotmd-thumbnail
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare Molstar renderer
+        working-directory: tools/memprotmd-thumbnail
+        run: |
+          npm install --no-save --ignore-scripts playwright-core@1.57.0
+          curl -fsSL --retry 3 https://cdn.jsdelivr.net/npm/molstar@5.13.1/build/viewer/molstar.js -o molstar.js
+          echo '4fc6493c2471db8834dcc391151b344d7017e4eb8a4eb76c152be5f9dbd23874  molstar.js' | sha256sum -c -
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.MEMPROTMD_THUMBNAIL_ROLE_ARN }}
+          aws-region: eu-north-1
+      - name: Render, publish, and verify batch
+        working-directory: tools/memprotmd-thumbnail
+        run: |
+          python - <<'PYTHON'
+          import os
+          import re
+          import subprocess
+          import sys
+          from pathlib import Path
+
+          storage_ids = os.environ["STORAGE_IDS"].split()
+          if not storage_ids or any(not re.fullmatch(r"(?:[a-z0-9]{4}|pdb_[a-z0-9]{8})", value) for value in storage_ids):
+              raise SystemExit("Invalid storage IDs in planned batch")
+
+          succeeded = []
+          failed = []
+          for storage_id in storage_ids:
+              image = Path(f"{storage_id}-molstar.jpg")
+              published = Path(os.environ["RUNNER_TEMP"]) / f"{storage_id}-published.jpg"
+              try:
+                  subprocess.run(["node", "render.mjs", storage_id], check=True)
+                  subprocess.run(
+                      ["aws", "s3api", "put-object", "--bucket", "memprotmd-data",
+                       "--key", f"databases/PDB/thumbs/{image.name}", "--body", str(image),
+                       "--content-type", "image/jpeg"],
+                      check=True, stdout=subprocess.DEVNULL,
+                  )
+                  url = f"https://memprotmd-data.s3.eu-north-1.amazonaws.com/databases/PDB/thumbs/{image.name}"
+                  subprocess.run(["curl", "-fsS", "--retry", "3", url, "-o", str(published)], check=True)
+                  subprocess.run(["cmp", str(image), str(published)], check=True)
+                  succeeded.append(storage_id)
+              except subprocess.CalledProcessError as error:
+                  failed.append(storage_id)
+                  print(f"Failed {storage_id} (exit code {error.returncode}); continuing with this batch.", flush=True)
+              finally:
+                  image.unlink(missing_ok=True)
+                  published.unlink(missing_ok=True)
+
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+              summary.write(f"## Thumbnail batch {os.environ['BATCH_NUMBER']}\n\n")
+              summary.write(f"- Published and verified: {len(succeeded)} / {len(storage_ids)}\n")
+              if failed:
+                  summary.write(f"- Failed ({len(failed)}): {', '.join(failed)}\n")
+
+          print(f"Batch {os.environ['BATCH_NUMBER']}: {len(succeeded)} succeeded, {len(failed)} failed.")
+          if failed:
+              sys.exit(1)
+          PYTHON
