@@ -16,18 +16,21 @@ def plan(index, batch_size=BATCH_SIZE):
     if batch_size < 1:
         raise ValueError("Batch size must be positive")
 
-    entries = index.get("mddb")
+    entries = index.get("pdb")
     short_files = index.get("shortFiles")
-    if not isinstance(entries, dict) or not entries:
-        raise ValueError("Index must contain non-empty mddb entries")
+    if not isinstance(entries, list) or not entries:
+        raise ValueError("Index must contain non-empty pdb entries")
     if not isinstance(short_files, str):
         raise ValueError("Index must contain shortFiles as a string")
 
     short_ids = set(short_files.split())
     storage_ids = []
-    for entry in sorted(entries):
-        if not ENTRY_ID.fullmatch(entry):
-            raise ValueError(f"Unexpected MemProtMD entry ID: {entry}")
+    entry_ids = []
+    for row in entries:
+        if not isinstance(row, list) or not row or not isinstance(row[0], str) or not ENTRY_ID.fullmatch(row[0]):
+            raise ValueError(f"Unexpected MemProtMD entry row: {row!r}")
+        entry_ids.append(row[0])
+    for entry in sorted(entry_ids):
         storage_id = entry[-4:] if entry.startswith("pdb_0000") and entry[-4:] in short_ids else entry
         if not STORAGE_ID.fullmatch(storage_id):
             raise ValueError(f"Unexpected storage ID for {entry}: {storage_id}")
