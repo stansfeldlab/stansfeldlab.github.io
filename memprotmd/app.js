@@ -39,7 +39,7 @@
     var who = wiki ? 'Wikipedia' + (page ? ': ' + page : '') : String(cr.owner || 'source').replace(/\s+and contributors$/i, '');
     return '<p class="small muted src-credit">From ' + extA(cr.origin, esc(who) + ' ↗') + (cr.terms ? ' · ' + extA(cr.terms, wiki ? 'CC BY-SA' : 'reuse terms') : '') + '</p>';
   }
-  function imgUrl(kind, a) {
+  function legacyImgUrl(kind, a) {
     var p = a.split('/');
     if (kind === 'pdb100') return pdbThumb(a);
     if (kind === 'pdbhero' || kind === 'pdbtile') return remote('databases/PDB/thumbs/' + oxId(a) + '.jpg') || pdbThumb(a);
@@ -48,9 +48,27 @@
     if (kind === 'sim') return remote('simulations/' + oxId(p[0]) + '_default_dppc/images/' + p[1] + '.jpg');
     return null;
   }
+  function molstarThumb(kind, a) {
+    if (CFG.remoteImages === false) return null;
+    var id;
+    if (kind === 'pdb100' || kind === 'pdbhero' || kind === 'pdbtile') id = a;
+    else if (kind === 'col100' || kind === 'colhero') {
+      var slash = a.indexOf('/'), db = a.slice(0, slash), acc = a.slice(slash + 1);
+      if (DERIVED[db] || (kind === 'col100' && NOG[db + '|' + acc])) id = sample(db, acc);
+    }
+    return id ? 'https://memprotmd-data.s3.eu-north-1.amazonaws.com/databases/PDB/thumbs/' + oxId(id) + '-molstar.jpg' : null;
+  }
+  function imgUrl(kind, a) { return molstarThumb(kind, a) || legacyImgUrl(kind, a); }
+  function legacyAttr(kind, a) {
+    var url = molstarThumb(kind, a) && legacyImgUrl(kind, a);
+    return url ? ' data-legacy-src="' + esc(url) + '"' : '';
+  }
   function fallback(kind, a) { return kind === 'pdbhero' || kind === 'pdbtile' ? pdbThumb(a) : null; }
-  window.mpmFb = function (el) { var f = el.getAttribute('data-fb'); el.removeAttribute('data-fb'); if (f === 'hide') { el.closest('.well').hidden = true; return; } if (f) { el.src = f; return; } el.onerror = null; el.src = PH; };
-  function fbAttr(kind, a) { var f = fallback(kind, a); return f ? ' data-fb="' + esc(f) + '"' : ''; }
+  window.mpmFb = function (el) {
+    var legacy = el.getAttribute('data-legacy-src');
+    if (legacy) { el.removeAttribute('data-legacy-src'); el.src = legacy; return; }
+    var f = el.getAttribute('data-fb'); el.removeAttribute('data-fb'); if (f === 'hide') { el.closest('.well').hidden = true; return; } if (f) { el.src = f; return; } el.onerror = null; el.src = PH; };
+  function fbAttr(kind, a) { var f = fallback(kind, a); return legacyAttr(kind, a) + (f ? ' data-fb="' + esc(f) + '"' : ''); }
   function imgTag(kind, a, cls, alt) { return '<img' + (cls ? ' class="' + cls + '"' : '') + ' src="' + (imgUrl(kind, a) || PH) + '"' + fbAttr(kind, a) + ' alt="' + esc(alt || '') + '" loading="lazy" onerror="mpmFb(this)">'; }
   function ago(d) {
     if (!d) return '';
@@ -642,7 +660,7 @@
           list.slice(0, st.n).map(function (m) { var e = byId[m]; return '<tr><td class="id"><a href="' + refHref('PDB', m) + '">' + m + '</a></td><td>' + ttl(pdbTitle(e[1], m)) + '</td><td class="nw opt">' + esc(e[5] || '') + '</td><td class="opt small muted method">' + esc(sentence(e[3] || '')) + '</td><td class="num">' + (e[4] ? Number(e[4]).toFixed(1) : '') + '</td></tr>'; }).join('') +
           '</tbody></table></div>' + (mem.length > st.n ? '<p style="margin-top:1rem"><button class="btn ghost" type="button" data-act="more">Show 25 more of ' + num(mem.length) + '</button></p>' : '') + '</section>' : '') +
         (mem.length ? groupDlPanel(db, acc, mem) : '') +
-        '</div>' + (hero ? '<aside class="stack"><div class="well"><img class="heroimg" src="' + hero + '" data-fb="hide" alt="Example structures from this group in their bilayers" onerror="mpmFb(this)"></div></aside>' : '') + '</div>' +
+        '</div>' + (hero ? '<aside class="stack"><div class="well"><img class="heroimg" src="' + hero + '"' + legacyAttr('colhero', db + '/' + acc) + ' data-fb="hide" alt="Example structures from this group in their bilayers" onerror="mpmFb(this)"></div></aside>' : '') + '</div>' +
         /* full width, its plots side by side: in the side column they ran far below everything else and left a gap */
         '<section class="panel stack cmp-wide"><h2>How this group compares</h2><div class="legend"><span><i class="s"></i>This group</span><span><i></i>All entries</span></div><div class="hists">' +
         (mine.median != null && ALL.median != null ? '<p class="small">Median bilayer thickness next to the protein: <b>' + mine.median.toFixed(1) + ' Å</b> <span class="muted">(all entries ' + ALL.median.toFixed(1) + ' Å)</span></p>' : '') +
