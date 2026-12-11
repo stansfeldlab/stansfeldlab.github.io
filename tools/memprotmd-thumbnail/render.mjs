@@ -32,7 +32,7 @@ try {
   await page.goto('http://render.test/');
   await page.addScriptTag({path:new URL('./molstar.js', import.meta.url).pathname});
   await page.addScriptTag({content: hidePolymerGaps.toString()});
-  const image = await page.evaluate(async (scene, imageSize) => {
+  const image = await page.evaluate(async ({ scene, imageSize }) => {
     const v = await molstar.Viewer.create(document.querySelector('#viewer'),{layoutIsExpanded:false,layoutShowControls:false,viewportBackgroundColor:'#ffffff'});
     v.plugin.canvas3d.setProps({camera:{mode:'orthographic'}});
     await v.loadMvsData(JSON.stringify(scene),'mvsj');
@@ -53,7 +53,7 @@ try {
       throw Error(`Expected ${imageSize}x${imageSize} JPEG, got ${dimensions[0]}x${dimensions[1]}`);
     }
     return image;
-  },scene,imageSize);
+  },{scene,imageSize});
   if (!image.startsWith('data:image/jpeg;base64,')) throw Error('Expected JPEG output');
   await fs.writeFile(`${storageId}-molstar.jpg`, Buffer.from(image.split(',')[1], 'base64'));
 } finally { await browser.close(); }
