@@ -27,7 +27,10 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-          sparse-checkout: tools/memprotmd-thumbnail
+          sparse-checkout: |
+            tools/memprotmd-thumbnail
+            memprotmd/molstar-gaps.mjs
+          sparse-checkout-cone-mode: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'

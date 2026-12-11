@@ -1724,6 +1724,9 @@
     });
     return molLib;
   }
+  function molHideGaps(viewer) {
+    return import('./molstar-gaps.mjs?v=20261211').then(function (m) { return m.hidePolymerGaps(viewer); });
+  }
   function fetchText(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }); }
   function pdbLines(t, f) { t.split('\n').forEach(function (l) { var k = l.slice(0, 6); if (k === 'ATOM  ' || k === 'HETATM') f(l); }); }
   /* lipids left outside the bilayer (stuck to a large soluble domain, or adrift in the water): drop any whose
@@ -1964,8 +1967,10 @@
     (g ? molContacts(base, g) : Promise.resolve()).then(function () {
       if (m !== MOL) return;
       return m.viewer.loadMvsData(JSON.stringify(molTree()), 'mvsj', { keepCamera: !m.first, doNotReportErrors: true });
-    }).then(function () { m.first = false; molCam(); }).catch(function () { molStatus('The structure could not be displayed.'); })
-      .then(function () { if (m !== MOL) return; m.busy = false; molStatus(''); molNote(); if (m.again) molPaint(base); else if (m.done) { var d = m.done; m.done = null; d(); } });
+    }).then(function () { if (m === MOL) return molHideGaps(m.viewer); })
+      .then(function () { if (m !== MOL) return; m.first = false; molCam(); molStatus(''); })
+      .catch(function () { if (m === MOL) molStatus('The structure could not be displayed.'); })
+      .then(function () { if (m !== MOL) return; m.busy = false; molNote(); if (m.again) molPaint(base); else if (m.done) { var d = m.done; m.done = null; d(); } });
   }
   /* one toggle per class present in the entry, coloured as drawn */
   function expChips() {
@@ -3602,7 +3607,10 @@
   function cmpCam(v) { try { v.viewer.plugin.canvas3d.setProps({ camera: { mode: MOL.cam ? 'perspective' : 'orthographic' } }); } catch (e) {} }
   function cmpPaint(v, flip) {
     if (!v.viewer) return Promise.resolve();
-    return v.viewer.loadMvsData(JSON.stringify(cmpTree(v.src, flip)), 'mvsj', { doNotReportErrors: true }).then(function () { cmpCam(v); }).catch(function () {});
+    return v.viewer.loadMvsData(JSON.stringify(cmpTree(v.src, flip)), 'mvsj', { doNotReportErrors: true })
+      .then(function () { if (!v.dead) return molHideGaps(v.viewer); })
+      .then(function () { if (!v.dead) { cmpCam(v); v.status.hidden = true; } })
+      .catch(function () { if (!v.dead) { v.status.textContent = 'The 3D view could not be loaded.'; v.status.hidden = false; } });
   }
   /* rotating one view turns the other the same way, each about its own centre */
   function cmpLink(i, link) {
@@ -3627,6 +3635,7 @@
     el.classList.add('is-3d');
     el.innerHTML = '<div class="molview"><div class="mol-canvas" role="img" aria-label="Interactive 3D view of ' + esc(PID(p)) + ' in its simulated bilayer"></div><div class="mol-status">Loading the 3D viewer…</div></div>';
     var stat = el.querySelector('.mol-status');
+    v.status = stat;
     Promise.all([loadMolstar(), molSource(p, STORE + 'simulations/' + oxId(p) + '_default_dppc/')]).then(function (r) {
       if (v.dead) { if (r[1].blob) URL.revokeObjectURL(r[1].url); return; }
       v.src = r[1];
@@ -3637,7 +3646,9 @@
       }).then(function (vw) {
         if (v.dead) { vw.dispose(); return; }
         molShortLabels(vw); v.viewer = vw; cmpCam(v);
-        return vw.loadMvsData(JSON.stringify(cmpTree(v.src, flip())), 'mvsj', { doNotReportErrors: true }).then(function () { cmpCam(v); stat.hidden = true; cmpLink(i, link); });
+        return vw.loadMvsData(JSON.stringify(cmpTree(v.src, flip())), 'mvsj', { doNotReportErrors: true })
+          .then(function () { if (!v.dead) return molHideGaps(vw); })
+          .then(function () { if (!v.dead) { cmpCam(v); stat.hidden = true; cmpLink(i, link); } });
       });
     }).catch(function () { if (!v.dead) stat.textContent = 'The 3D view could not be loaded.'; });
   }

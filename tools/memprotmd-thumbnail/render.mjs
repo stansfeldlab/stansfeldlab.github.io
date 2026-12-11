@@ -1,5 +1,6 @@
 import { chromium } from 'playwright-core';
 import { prepare, sceneFor } from './scene.mjs';
+import { hidePolymerGaps } from '../../memprotmd/molstar-gaps.mjs';
 import fs from 'node:fs/promises';
 
 // Use the simulation folder's exact basename before "_default_dppc".
@@ -29,10 +30,12 @@ try {
   });
   await page.goto('http://render.test/');
   await page.addScriptTag({path:new URL('./molstar.js', import.meta.url).pathname});
+  await page.addScriptTag({content: hidePolymerGaps.toString()});
   const image = await page.evaluate(async scene => {
     const v = await molstar.Viewer.create(document.querySelector('#viewer'),{layoutIsExpanded:false,layoutShowControls:false,viewportBackgroundColor:'#ffffff'});
     v.plugin.canvas3d.setProps({camera:{mode:'orthographic'}});
     await v.loadMvsData(JSON.stringify(scene),'mvsj');
+    await hidePolymerGaps(v);
     const counts = v.plugin.managers.structure.hierarchy.current.structures[0]?.components.map(c=>c.cell.obj?.data.elementCount);
     if (!counts || counts.length !== 2 || counts.some(x=>!x)) throw Error('Missing protein or phosphates: '+counts);
     const shot = v.plugin.helpers.viewportScreenshot;
