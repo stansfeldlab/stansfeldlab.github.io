@@ -20,38 +20,15 @@ jobs:
     timeout-minutes: 15
     permissions:
       contents: read
-      id-token: write
-    env:
-      STORAGE_ID: ${{ inputs.storage_id }}
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-          sparse-checkout: |
-            tools/memprotmd-thumbnail
-            memprotmd/molstar-gaps.mjs
-          sparse-checkout-cone-mode: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Render JPG with Molstar
+      - name: Test live 1brx 3D viewer
         working-directory: tools/memprotmd-thumbnail
         run: |
           npm install --no-save --ignore-scripts playwright-core@1.57.0
-          curl -fsSL --retry 3 https://cdn.jsdelivr.net/npm/molstar@5.13.1/build/viewer/molstar.js -o molstar.js
-          echo '4fc6493c2471db8834dcc391151b344d7017e4eb8a4eb76c152be5f9dbd23874  molstar.js' | sha256sum -c -
-          node render.mjs "$STORAGE_ID"
-      - uses: aws-actions/configure-aws-credentials@v4
-        with:
-          role-to-assume: ${{ vars.MEMPROTMD_THUMBNAIL_ROLE_ARN }}
-          aws-region: eu-north-1
-      - name: Publish and verify the public JPG
-        working-directory: tools/memprotmd-thumbnail
-        run: |
-          file="${STORAGE_ID}-molstar.jpg"
-          key="databases/PDB/thumbs/$file"
-          aws s3api put-object --bucket memprotmd-data --key "$key" --body "$file" --content-type image/jpeg
-          url="https://memprotmd-data.s3.eu-north-1.amazonaws.com/$key"
-          curl -fsS --retry 3 "$url" -o "$RUNNER_TEMP/published.jpg"
-          cmp "$file" "$RUNNER_TEMP/published.jpg"
-          echo "Published [$file]($url)" >> "$GITHUB_STEP_SUMMARY"
+          node test-live-1brx.mjs
