@@ -1,0 +1,59 @@
+# Copies MemProtMD's published files from Oxford's website to the AWS Open Data bucket (memprotmd-data).
+# The first full copy can come from Oxford's disk (memprotmd_to_s3.sh) or from here ("copy", run by hand).
+# After that the Monday run ("weekly") adds new simulations, re-copies any Oxford has rerun, and refreshes
+# the shared files, the catalogue and the manifest. "estimate" reports the size of a full copy.
+# A copy stops before GitHub's 6-hour limit and starts the next run itself; files already in the bucket
+# are skipped, so each run carries on where the last stopped. The last run adds the catalogue, README,
+# licence and manifest.tsv. Needs the secrets AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY.
+# The script is .github/memprotmd/mirror.py.
+name: MemProtMD bucket copy
+on:
+  schedule:
+    - cron: '23 6 * * 1'   # Mondays 06:23 UTC, after the residues build
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: estimate (sizes only), copy (everything missing) or weekly
+        type: choice
+        options: [estimate, copy, weekly]
+        default: estimate
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: memprotmd-mirror
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+      AWS_REGION: eu-north-1
+      MEMPROTMD_BUCKET: memprotmd-data
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install pyyaml==6.0.2 boto3==1.35.99
+      - name: Choose the mode
+        id: m
+        run: echo "mode=${{ inputs.mode || 'weekly' }}" >> "$GITHUB_OUTPUT"
+      - name: Estimate the size
+        if: steps.m.outputs.mode == 'estimate'
+        run: python .github/memprotmd/mirror.py memprotmd estimate --sample=200
+      - name: Copy
+        if: steps.m.outputs.mode != 'estimate'
+        run: python .github/memprotmd/mirror.py memprotmd ${{ steps.m.outputs.mode }} --minutes=320
+      - name: Carry on if stopped at the time limit
+        if: steps.m.outputs.mode != 'estimate' && hashFiles('build/partial') != ''
+        run: gh workflow run memprotmd-mirror.yml --ref ${{ github.ref_name }} -f mode=${{ steps.m.outputs.mode }}
+      - name: Add the catalogue, README, licence and manifest
+        if: steps.m.outputs.mode != 'estimate' && hashFiles('build/partial') == ''
+        run: |
+          gh release download memprotmd-residues --pattern memprotmd-residues.parquet --dir build --clobber
+          python .github/memprotmd/mirror.py memprotmd catalog --residues=build/memprotmd-residues.parquet
+      - uses: actions/upload-artifact@v4
+        if: steps.m.outputs.mode != 'estimate'
+        with: { name: missing-files, path: build/missing.txt, if-no-files-found: ignore }
