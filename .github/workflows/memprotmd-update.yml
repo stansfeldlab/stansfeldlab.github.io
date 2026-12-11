@@ -45,6 +45,7 @@ jobs:
         run: python .github/memprotmd/update.py memprotmd ${{ inputs.dry_run && '--dry-run' || '' }}
 
       - name: Publish
+        id: publish
         if: ${{ !inputs.dry_run && steps.update.outputs.publish == 'true' }}
         env:
           RELEASE: ${{ steps.update.outputs.release }}
@@ -62,8 +63,35 @@ jobs:
           git commit -q -m "MemProtMD data release $RELEASE"
           ok=; for i in 1 2 3; do git pull -q --rebase && git push -q && ok=1 && break; sleep 10; done
           [ -n "$ok" ] || { echo "Could not push after three tries."; exit 1; }
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
           # pushes made with the workflow token do not always start a Pages build, so ask for one
           gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" >/dev/null || echo "Pages will rebuild on its next run."
+
+      - name: Queue thumbnails for newly published entries
+        if: ${{ steps.publish.outputs.pushed == 'true' && vars.MEMPROTMD_THUMBNAIL_ROLE_ARN != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PYTHON'
+          import json
+          import re
+          import subprocess
+          from pathlib import Path
+
+          added = subprocess.check_output([
+              'git', 'diff', '--diff-filter=A', '--name-only', 'HEAD^', 'HEAD',
+              '--', 'memprotmd/data/entries/'
+          ], text=True).splitlines()
+          index = json.loads(Path('memprotmd/data/index.json').read_text())
+          short_ids = set(index.get('shortFiles', '').split())
+          for path in added:
+              entry = Path(path).stem
+              if not re.fullmatch(r'pdb_[0-9a-z]{8}', entry):
+                  continue
+              storage = entry[-4:] if entry.startswith('pdb_0000') and entry[-4:] in short_ids else entry
+              subprocess.run(['gh', 'workflow', 'run', 'memprotmd-thumbnail.yml',
+                              '--ref', 'main', '-f', f'storage_id={storage}'], check=True)
+          PYTHON
 
       - name: Weekly release snapshot
         if: ${{ steps.update.outputs.cut_release == 'true' }}
