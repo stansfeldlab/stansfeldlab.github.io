@@ -515,6 +515,17 @@ details.stalled li { display: grid; grid-template-columns: 4.5rem minmax(0, 12re
 .find-t { font-size: 1rem; margin: 0; }
 .tools-wrap { display: grid; grid-template-columns: minmax(0, 220px) 1fr; gap: 1.5rem; align-items: start; }
 .tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 1rem; }
+.hero-mark, .tool-mark {
+  display: block;
+  flex: none;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: left center;
+  background: light-dark(transparent, #fff);
+  border-radius: 0.35rem;
+}
+.hero-mark { width: 15rem; height: 2.65rem; padding: 0.2rem 0.35rem; }
+.tool-mark { width: 11rem; height: 3rem; margin-bottom: 0.55rem; padding: 0.2rem 0.35rem; }
 .tool h3 { font-size: 1rem; margin-bottom: 0.25rem; }
 .tool .links { margin-top: 0.5rem; }
 .mascot { margin: 0; background: #efefef; border-radius: var(--r); padding: 0.75rem; }

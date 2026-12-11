@@ -204,14 +204,14 @@
   var pending = '';
 
   /* ---------- home ---------- */
-  /* [name, what it does, GitHub, paper: [authors as cited (two: 'X & Y', more: 'X et al.'), year, journal, DOI or '' when in preparation, title]] */
+  /* [name, what it does, GitHub, paper: [authors as cited (two: 'X & Y', more: 'X et al.'), year, journal, DOI or '' when in preparation, title], logo file] */
   var TOOLS = [
-    ['MemProtMD notebooks', 'Run the MemProtMD pipeline on your own structure in Google Colab.', 'https://github.com/pstansfeld/memprotmd', ['Stansfeld et al.', '2015', 'Structure', '10.1016/j.str.2015.05.006', 'MemProtMD: automated insertion of membrane protein structures into explicit lipid membranes']],
-    ['MemPrO', 'Orient a membrane protein in the bilayer, and build a coarse-grained system around it with Insane4MemPrO.', 'https://github.com/pstansfeld/MemPrO', ['Parrag & Stansfeld', '2026', 'J Chem Theory Comput', '10.1021/acs.jctc.5c01433', 'MemPrO: a predictive tool for membrane protein orientation']],
-    ['MemPrOD', 'Predict how the bilayer deforms around a membrane protein.', 'https://github.com/pstansfeld/MemPrOD', ['Parrag et al.', '', 'in preparation', '', '']],
-    ['CCD2MD', 'Set up molecular dynamics simulations from co-folded complexes.', 'https://github.com/pstansfeld/CCD2MD', ['Blow et al.', '2025', 'J Chem Inf Model', '10.1021/acs.jcim.5c02066', 'CCD2MD: a suite of packages for preparing co-folded outputs for molecular dynamics simulations']],
-    ['CG2AT', 'Convert coarse-grained systems back to atomistic detail.', 'https://github.com/pstansfeld/cg2at-lite', ['Vickery & Stansfeld', '2021', 'J Chem Theory Comput', '10.1021/acs.jctc.1c00295', 'CG2AT2: an enhanced fragment-based approach for serial multi-scale molecular dynamics simulations']],
-    ['PyLipID', 'Analyse protein–lipid interactions in membrane protein simulations.', 'https://github.com/pstansfeld/PyLipID', ['Song et al.', '2022', 'J Chem Theory Comput', '10.1021/acs.jctc.1c00708', 'PyLipID: a Python package for analysis of protein–lipid interactions from molecular dynamics simulations']]
+    ['MemProtMD notebooks', 'Run the MemProtMD pipeline on your own structure in Google Colab.', 'https://github.com/pstansfeld/memprotmd', ['Stansfeld et al.', '2015', 'Structure', '10.1016/j.str.2015.05.006', 'MemProtMD: automated insertion of membrane protein structures into explicit lipid membranes'], 'memprotmd-notebooks.svg'],
+    ['MemPrO', 'Orient a membrane protein in the bilayer, and build a coarse-grained system around it with Insane4MemPrO.', 'https://github.com/pstansfeld/MemPrO', ['Parrag & Stansfeld', '2026', 'J Chem Theory Comput', '10.1021/acs.jctc.5c01433', 'MemPrO: a predictive tool for membrane protein orientation'], 'mempro.svg'],
+    ['MemPrOD', 'Predict how the bilayer deforms around a membrane protein.', 'https://github.com/pstansfeld/MemPrOD', ['Parrag et al.', '', 'in preparation', '', ''], 'memprod.svg'],
+    ['CCD2MD', 'Set up molecular dynamics simulations from co-folded complexes.', 'https://github.com/pstansfeld/CCD2MD', ['Blow et al.', '2025', 'J Chem Inf Model', '10.1021/acs.jcim.5c02066', 'CCD2MD: a suite of packages for preparing co-folded outputs for molecular dynamics simulations'], 'ccd2md.svg'],
+    ['CG2AT-lite', 'Convert coarse-grained systems back to atomistic detail.', 'https://github.com/pstansfeld/cg2at-lite', ['Vickery & Stansfeld', '2021', 'J Chem Theory Comput', '10.1021/acs.jctc.1c00295', 'CG2AT2: an enhanced fragment-based approach for serial multi-scale molecular dynamics simulations'], 'cg2at-lite.svg'],
+    ['PyLipID', 'Analyse protein–lipid interactions in membrane protein simulations.', 'https://github.com/pstansfeld/PyLipID', ['Song et al.', '2022', 'J Chem Theory Comput', '10.1021/acs.jctc.1c00708', 'PyLipID: a Python package for analysis of protein–lipid interactions from molecular dynamics simulations'], 'pylipid.svg']
   ];
   var PAPERS = [
     ['The MemProtMD database: a resource for membrane-embedded protein structures and their lipid interactions', 'Newport TD, Sansom MSP, Stansfeld PJ', 'Nucleic Acids Res', '2019', '10.1093/nar/gky1047'],
@@ -226,7 +226,7 @@
   function homeTools() {
     return '<section><div class="head-row"><h2>Run your own simulations</h2><a href="../research-tools.html">All the group\'s tools</a></div><div class="grid3 tools">' +
       TOOLS.map(function (t) {
-        return '<div class="panel tool"><h3>' + extA(t[2], esc(t[0])) + '</h3><p class="small muted">' + esc(t[1]) + '</p><p class="small links">' + toolCite(t[3]) + '</p></div>';
+        return '<div class="panel tool"><img class="tool-mark" src="../images/research-tools/' + t[4] + '" alt="" loading="lazy"><h3>' + extA(t[2], esc(t[0])) + '</h3><p class="small muted">' + esc(t[1]) + '</p><p class="small links">' + toolCite(t[3]) + '</p></div>';
       }).join('') + '</div></section>';
   }
   function homePapers() {
@@ -370,7 +370,7 @@
     var pool = DB.pdb.filter(function (r) { return !NOT[r[0]]; }), nw = pool.length ? pool[Math.floor(Math.random() * pool.length)] : null;
     var card = nw ? '<aside class="hero-new" aria-label="Random entry"><span class="eyebrow">Random entry</span><div class="well herowell" id="mol-host" data-compact="1"><a class="hero-img" href="' + refHref('PDB', nw[0]) + '">' + imgTag('pdbhero', nw[0], '', 'PDB ' + nw[0] + ' in its simulated bilayer') + '</a>' +
       '<button type="button" class="btn mol-open" id="mol-open"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 17 6v8l-7 4-7-4V6z M10 2v8m0 0 7-4m-7 4-7-4m7 4v8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>3D view</button></div><a class="t" href="' + refHref('PDB', nw[0]) + '">' + ttl(pdbTitle(nw[1], nw[0])) + '</a><span class="k">PDB ' + esc(PID(nw[0])) + (nw[5] ? ' · released ' + esc(fmtDate(nw[5])) : '') + '</span><div id="mol-ctrl"></div></aside>' : '';
-    var h = '<div class="stack-lg"><section class="hero"><div class="hero-main stack"><p class="eyebrow">MemProtMD</p><h1>Membrane proteins, simulated in their lipid bilayer</h1>' +
+    var h = '<div class="stack-lg"><section class="hero"><div class="hero-main stack"><img class="hero-mark" src="../images/research-tools/memprotmd-wordmark.svg" alt="MemProtMD"><h1>Membrane proteins, simulated in their lipid bilayer</h1>' +
       '<p class="lede">Every intrinsic membrane protein structure in the Protein Data Bank, inserted into a lipid bilayer by coarse-grained self-assembly molecular dynamics. Browse the analysis, or download the files to run your own coarse-grained and atomistic simulations.</p>' +
       '<div class="find"><input class="field big" id="home-q" type="search" placeholder="Search by protein, family or PDB code, for example LeuT or 1a0s" aria-label="Search MemProtMD" autocomplete="off"><div class="rowlist" id="home-res" style="margin-top:.5rem"></div></div>' +
       '<div class="figures"><a class="fig-link" href="' + href('search/text') + '?all=1"><b>' + num(DB.pdb.length) + '</b><span>simulated structures</span></a><a class="fig-link" id="home-prot" href="' + refHref('UniProt', 'UniProt') + '" hidden><b></b><span>distinct proteins</span></a><a class="fig-link" href="' + refHref('PDB', latest[0][0]) + '" title="' + esc(pdbTitle(latest[0][1], latest[0][0]) + ' (PDB ' + PID(latest[0][0]) + ')') + '"><b>' + esc(fmtDate(latest[0][5])) + '</b><span>most recent structure</span></a><a id="home-pipe" class="fig-link" href="' + href('status') + '" hidden><b></b><span>in the pipeline now</span></a></div>' +
