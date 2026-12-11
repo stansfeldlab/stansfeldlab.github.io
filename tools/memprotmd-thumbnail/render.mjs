@@ -19,19 +19,20 @@ if (!entry.ok && entry.status !== 404) throw Error(`Entry metadata failed: ${ent
 const composition = entry.ok ? (await entry.json()).sim?.composition : {};
 const names = Object.keys(composition ?? {});
 const scene = sceneFor('http://render.test/clean.pdb', ss, names.length ? names : ['DPPC'], false);
+const imageSize = 1000;
 const browser = await chromium.launch({channel:'chrome',args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 try {
-  const page = await browser.newPage({ viewport:{width:1000,height:750} });
+  const page = await browser.newPage({ viewport:{width:imageSize,height:imageSize} });
   await page.route('**/*', async route => {
     const u = route.request().url();
-    if (u === 'http://render.test/') return route.fulfill({contentType:'text/html',body:'<style>*{margin:0} #viewer,canvas{width:1000px;height:750px} #viewer{position:relative} </style><div id="viewer"></div>'});
+    if (u === 'http://render.test/') return route.fulfill({contentType:'text/html',body:`<style>*{margin:0} #viewer,canvas{width:${imageSize}px;height:${imageSize}px} #viewer{position:relative} </style><div id="viewer"></div>`});
     if (u.endsWith('/clean.pdb')) return route.fulfill({contentType:'text/plain',body:pdb});
     return route.abort();
   });
   await page.goto('http://render.test/');
   await page.addScriptTag({path:new URL('./molstar.js', import.meta.url).pathname});
   await page.addScriptTag({content: hidePolymerGaps.toString()});
-  const image = await page.evaluate(async scene => {
+  const image = await page.evaluate(async (scene, imageSize) => {
     const v = await molstar.Viewer.create(document.querySelector('#viewer'),{layoutIsExpanded:false,layoutShowControls:false,viewportBackgroundColor:'#ffffff'});
     v.plugin.canvas3d.setProps({camera:{mode:'orthographic'}});
     await v.loadMvsData(JSON.stringify(scene),'mvsj');
@@ -39,10 +40,20 @@ try {
     const counts = v.plugin.managers.structure.hierarchy.current.structures[0]?.components.map(c=>c.cell.obj?.data.elementCount);
     if (!counts || counts.length !== 2 || counts.some(x=>!x)) throw Error('Missing protein or phosphates: '+counts);
     const shot = v.plugin.helpers.viewportScreenshot;
-    shot.behaviors.values.next({...shot.values,format:{name:'jpeg',params:{quality:0.94}},resolution:{name:'custom',params:{width:1000,height:750}},transparent:false,axes:{name:'off',params:{}}});
+    shot.behaviors.values.next({...shot.values,format:{name:'jpeg',params:{quality:0.94}},resolution:{name:'custom',params:{width:imageSize,height:imageSize}},transparent:false,axes:{name:'off',params:{}}});
     await new Promise(r=>setTimeout(r,1000));
-    return await shot.getImageDataUri();
-  },scene);
+    const image = await shot.getImageDataUri();
+    const dimensions = await new Promise((resolve, reject) => {
+      const decoded = new Image();
+      decoded.onload = () => resolve([decoded.naturalWidth, decoded.naturalHeight]);
+      decoded.onerror = () => reject(new Error('Could not decode rendered JPEG'));
+      decoded.src = image;
+    });
+    if (dimensions[0] !== imageSize || dimensions[1] !== imageSize) {
+      throw Error(`Expected ${imageSize}x${imageSize} JPEG, got ${dimensions[0]}x${dimensions[1]}`);
+    }
+    return image;
+  },scene,imageSize);
   if (!image.startsWith('data:image/jpeg;base64,')) throw Error('Expected JPEG output');
   await fs.writeFile(`${storageId}-molstar.jpg`, Buffer.from(image.split(',')[1], 'base64'));
 } finally { await browser.close(); }
