@@ -1,0 +1,196 @@
+// Site coordinates come from the same RCSB model and assembly as the experimental overlay.
+// Keep deposited, assembly and simulation frames separate. PDBe map boxes use deposited Å.
+const axes = [0,1,2];
+const identity = { rotation:[1,0,0,0,1,0,0,0,1], translation:[0,0,0] };
+function apply(t,p) {
+  return axes.map(i=>t.translation[i]+p[0]*t.rotation[i]+p[1]*t.rotation[i+3]+p[2]*t.rotation[i+6]);
+}
+function compose(t,m) {
+  const rotation=[];
+  for(const j of axes) for(const i of axes) rotation.push(axes.reduce((a,k)=>a+t.rotation[3*k+i]*m[4*j+k],0));
+  return {rotation,translation:apply(t,[m[12],m[13],m[14]]),membrane_centre_z:t.membrane_centre_z};
+}
+function gridKey(p) {return p.map(v=>Math.floor(v/4)).join(',');}
+async function lipidGrid(url) {
+  const text=await (await fetch(url)).text(), grid=new Map();
+  for(const l of text.split('\n')) {
+    if(l.slice(17,20)!=='DPP'||! /^(ATOM  |HETATM)/.test(l)||/^[HDT]$/.test(l.slice(76,78).trim()))continue;
+    const p=[30,38,46].map(i=>parseFloat(l.slice(i,i+8)));
+    if(!p.every(Number.isFinite))continue;
+    const id=parseInt(l.slice(22,26),10),chain=l[21].trim();
+    if(!Number.isInteger(id))continue;
+    const key=gridKey(p);
+    if(!grid.has(key))grid.set(key,[]);
+    grid.get(key).push({p,id,chain});
+  }
+  return grid;
+}
+function overlaps(points,grid) {
+  const hits={},scores={};
+  if(grid?.size)for(const p of points) {
+    const seen=new Set();
+    const [a,b,c]=p.map(x=>Math.floor(x/4));
+    for(let x=a-1;x<=a+1;x++)for(let y=b-1;y<=b+1;y++)for(let z=c-1;z<=c+1;z++){
+      const atoms=grid.get([x,y,z].join(','));
+      if(!atoms)continue;
+      for(const {p:q,id,chain} of atoms){
+        const key=chain+id;
+        if(seen.has(key)||(q[0]-p[0])**2+(q[1]-p[1])**2+(q[2]-p[2])**2>4)continue;
+        seen.add(key);
+        hits[key]={label_comp_id:'DPP',auth_seq_id:id};
+        if(chain)hits[key].auth_asym_id=chain;
+        scores[key]=(scores[key]||0)+1;
+      }
+    }
+  }
+  return {hits,scores};
+}
+async function mapSource(id,method) {
+  if(/X-RAY/i.test(method))return 'x-ray/'+id;
+  if(!/ELECTRON MICROSCOPY/i.test(method))return null;
+  const res=await fetch('https://www.ebi.ac.uk/pdbe/api/pdb/entry/summary/'+id,{signal:AbortSignal.timeout(12000)});
+  const info=(await res.json())[id][0];
+  const refs=(info.related_structures||[]).filter(s=>s.resource==='EMDB'&&/^EMD-\d+$/i.test(s.accession));
+  const em=refs.find(s=>/associated EM volume/i.test(s.relationship))||(refs.length===1?refs[0]:null);
+  return em?'em/'+em.accession.toLowerCase():null;
+}
+export async function loadSites(m,id,meta,method) {
+  const pl=m.viewer.plugin,lib=window.molstar.lib.structure;
+  const t=!m.src.rcsb&&meta?.transform||null;
+  const grid=t?await lipidGrid(m.src.url):null;
+  let url='https://models.rcsb.org/'+id+'.bcif';
+  const res=await fetch(url,{signal:AbortSignal.timeout(45000)});
+  if(!res.ok)throw Error('RCSB model unavailable');
+  const bytes=await res.arrayBuffer();
+  if(pl.isDisposed)throw Error('Closed viewer');
+  const data=await pl.builders.data.rawData({data:new Uint8Array(bytes)},{state:{isGhost:true}});
+  const sites=[];
+  try {
+    const traj=await pl.builders.structure.parseTrajectory(data,'mmcif');
+    const model=traj.obj.data.representative;
+    const base=lib.Structure.ofModel(model);
+    const str=t&&meta.assembly_id?await lib.StructureSymmetry.buildAssembly(base,String(meta.assembly_id)).run():base;
+    const h=model.atomicHierarchy,xyz=model.atomicConformation;
+    const seen=new Set(), labels=new Map();
+    for(const u of str.units){
+      if(u.kind!==0)continue;
+      const op=u.conformation.operator, transform=compose(t||identity,op.matrix);
+      const grouped=new Map();
+      for(const i of u.elements){
+        const ci=h.chainAtomSegments.index[i],entity=model.entities.data.type.value(h.index.getEntityFromChain(ci));
+        if(entity!=='non-polymer'&&entity!=='branched')continue;
+        const ri=h.residueAtomSegments.index[i];
+        if(!grouped.has(ri))grouped.set(ri,[]);
+        grouped.get(ri).push(i);
+      }
+      for(const [ri,indices] of grouped){
+        const first=indices[0],ci=h.chainAtomSegments.index[first];
+        const code=h.atoms.label_comp_id.value(first);
+        const key=ri+'|'+op.name;
+        if(seen.has(key))continue;
+        seen.add(key);
+        const chain=h.chains.auth_asym_id.value(ci),seq=h.residues.auth_seq_id.value(ri);
+        const ins=h.residues.pdbx_PDB_ins_code.value(ri)||'';
+        const label=code+' '+chain+' '+seq+ins;
+        const copy=(labels.get(label)||0)+1;labels.set(label,copy);
+        const atoms=[],ids=new Set();
+        for(const i of indices){
+          const name=h.atoms.label_atom_id.value(i);
+          if(ids.has(name)||/^[HDT]$/.test(h.atoms.type_symbol.value(i)))continue;
+          ids.add(name);atoms.push([xyz.x[i],xyz.y[i],xyz.z[i]]);
+        }
+        if(!atoms.length)continue;
+        const placed=atoms.map(p=>apply(transform,p));
+        const centre=axes.map(i=>placed.reduce((s,p)=>s+p[i],0)/placed.length);
+        const selector={label_asym_id:h.chains.label_asym_id.value(ci),auth_seq_id:seq,label_comp_id:code};
+        if(ins)selector.pdbx_PDB_ins_code=ins;
+        const site={label:label+(copy>1?' · '+copy:''),code,selector,atoms,centre,t:transform,meshes:{},url,aligned:!!t,hasLipids:!!grid?.size,
+          ...overlaps(placed,grid)};
+        sites.push(site);
+      }
+    }
+  } finally {await pl.build().delete(data.ref).commit();}
+  sites.sort((a,b)=>Number(!!Object.keys(b.hits).length)-Number(!!Object.keys(a.hits).length)||Number(b.atoms.length>=6)-Number(a.atoms.length>=6));
+  if(sites.length && !pl.isDisposed){
+    if (m.modelBlob) URL.revokeObjectURL(m.modelBlob);
+    m.modelBlob=URL.createObjectURL(new Blob([bytes],{type:'application/octet-stream'}));
+    for(const site of sites)site.url=m.modelBlob;
+  }
+  m.mapSource=mapSource(id,String(method)).catch(()=>null);
+  return sites;
+}
+
+// Convert PDBe density-server CIF storage axes and fractional coordinates to Cartesian Å.
+// Use the full map statistics, never the local box standard deviation.
+function contours(block,atoms,levels) {
+  const split=block.split('_volume_data_3d.values');
+  if(!split[1])throw Error('Missing density values');
+  const info={};
+  for(const line of split[0].split('\n'))if(line.startsWith('_volume_data_3d_info.')){
+    const [name,value]=line.trim().split(/\s+/);info[name.split('.')[1]]=Number(value);
+  }
+  const triple=name=>axes.map(i=>info[name+'['+i+']']);
+  const order=triple('axis_order'),size=triple('sample_count'),start=triple('origin'),dim=triple('dimensions');
+  const [a,b,c]=triple('spacegroup_cell_size');
+  const [al,be,ga]=triple('spacegroup_cell_angles').map(x=>x*Math.PI/180);
+  const cy=(Math.cos(al)-Math.cos(be)*Math.cos(ga))/Math.sin(ga);
+  const cz=Math.sqrt(1-Math.cos(be)**2-cy**2);
+  const [nx,ny,nz]=size, count=nx*ny*nz;
+  const vals=split[1].trim().split(/\s+/);
+  if(!count||count>1000000||vals.length<count||!(info.sigma_source>0))throw Error('Invalid map box');
+  const points=[],sigma=new Float32Array(count),stride=[1,nx,nx*ny];
+  const around=new Set();
+  for(const atom of atoms){
+    const [x,y,z]=atom.map(v=>Math.floor(v/4));
+    for(let i=x-1;i<=x+1;i++)for(let j=y-1;j<=y+1;j++)for(let k=z-1;k<=z+1;k++)around.add([i,j,k].join(','));
+  }
+  const squares=[];
+  for(let n=0;n<count;n++){
+    const ix=[n%nx,Math.floor(n/nx)%ny,Math.floor(n/(nx*ny))],f=[];
+    for(const i of axes)f[order[i]]=start[i]+dim[i]*ix[i]/size[i];
+    const [x,y,z]=f;
+    const p=[x*a+y*b*Math.cos(ga)+z*c*Math.cos(be),y*b*Math.sin(ga)+z*c*cy,z*c*cz];
+    points.push(p);sigma[n]=(Number(vals[n])-info.mean_source)/info.sigma_source;
+    if(!around.has(gridKey(p))||!atoms.some(q=>(q[0]-p[0])**2+(q[1]-p[1])**2+(q[2]-p[2])**2<=3.2**2))continue;
+
+    for(const [i,j] of [[0,1],[0,2],[1,2]])if(ix[i]+1<size[i]&&ix[j]+1<size[j])squares.push([n,n+stride[i],n+stride[i]+stride[j],n+stride[j]]);
+  }
+  const meshes={};
+  for(const level of levels){
+    const vertices=[],indices=[],cache=new Map();
+    for(const face of squares){
+      const cuts=[];
+      for(let k=0;k<4;k++){
+        const i=face[k],j=face[(k+1)%4];
+        if((sigma[i]>=level)===(sigma[j]>=level))continue;
+        const key=Math.min(i,j)*count+Math.max(i,j);
+        if(!cache.has(key)){
+          const u=(level-sigma[i])/(sigma[j]-sigma[i]);
+          cache.set(key,vertices.length/3);
+          for(const t of axes)vertices.push(points[i][t]+u*(points[j][t]-points[i][t]));
+        }
+        cuts.push(cache.get(key));
+      }
+      if(cuts.length===4&&(face.reduce((s,i)=>s+sigma[i],0)/4>=level)!==(sigma[face[0]]>=level))cuts.push(cuts.shift());
+      indices.push(...cuts);
+    }
+    meshes[level]={vertices,indices};
+  }
+  return meshes;
+}
+export async function loadMap(m,d,signal){
+  const source=await m.mapSource;
+  if(!source)return 'No linked density map';
+  const low=axes.map(i=>Math.floor(Math.min(...d.atoms.map(p=>p[i]))-5));
+  const high=axes.map(i=>Math.ceil(Math.max(...d.atoms.map(p=>p[i]))+5));
+  if(high.some((v,i)=>v-low[i]>90))return 'Site too large for a local map';
+  const res=await fetch('https://www.ebi.ac.uk/pdbe/densities/'+source+'/box/'+low.join(',')+'/'+high.join(',')+'?detail=1&encoding=cif',{signal});
+  if(!res.ok)throw Error('Density unavailable');
+  const blocks=(await res.text()).split(/^data_/m).filter(b=>b.includes('_volume_data_3d.values'));
+  if(!blocks.length)throw Error('Empty density');
+  const em=source.startsWith('em/');
+  d.mapName=em?source.slice(3).toUpperCase():'X-ray';
+  d.meshes=contours(blocks[0],d.atoms,em?[1,2,3,4,5]:[.8,1,1.5,2]);
+  if(!em&&blocks[1])Object.assign(d.meshes,contours(blocks[1],d.atoms,[3,-3]));
+  return '';
+}
