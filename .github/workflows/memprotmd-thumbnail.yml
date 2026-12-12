@@ -15,7 +15,7 @@ on:
 permissions: {}
 
 jobs:
-  thumbnail:
+  viewer-test:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
@@ -32,3 +32,39 @@ jobs:
         run: |
           npm install --no-save --ignore-scripts playwright-core@1.57.0
           node test-live-1brx.mjs
+
+  thumbnail:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      STORAGE_IDS: ${{ inputs.storage_id }}
+      BATCH_NUMBER: 1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            tools/memprotmd-thumbnail
+            memprotmd/molstar-gaps.mjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare Molstar renderer
+        working-directory: tools/memprotmd-thumbnail
+        run: |
+          npm install --no-save --ignore-scripts playwright-core@1.57.0
+          curl -fsSL --retry 3 https://cdn.jsdelivr.net/npm/molstar@5.13.1/build/viewer/molstar.js -o molstar.js
+          echo '4fc6493c2471db8834dcc391151b344d7017e4eb8a4eb76c152be5f9dbd23874  molstar.js' | sha256sum -c -
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.MEMPROTMD_THUMBNAIL_ROLE_ARN }}
+          aws-region: eu-north-1
+      - name: Render, publish, and verify batch
+        working-directory: tools/memprotmd-thumbnail
+        run: |
+          if [[ ! "$STORAGE_IDS" =~ ^([a-z0-9]{4}|pdb_[a-z0-9]{8})$ ]]; then exit 2; fi
+          python backfill.py

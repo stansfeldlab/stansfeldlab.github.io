@@ -9,9 +9,21 @@ if (!/^(?:[a-z0-9]{4}|pdb_[a-z0-9]{8})$/.test(storageId ?? '')) {
   throw Error('Expected a lowercase Oxford storage ID, e.g. 7aky or pdb_00007aky');
 }
 const base = 'https://memprotmd.bioch.ox.ac.uk/data/memprotmd/simulations/';
-const structure = await fetch(`${base}${storageId}_default_dppc/files/structures/web_vis.pdb`);
-if (!structure.ok) throw Error(`Oxford structure download failed: ${structure.status}`);
-const { pdb, ss } = prepare(await structure.text());
+async function fetchSnapshot(url) {
+  for (let attempt = 1; ; attempt++) {
+    let response;
+    try {
+      response = await fetch(url, { signal: AbortSignal.timeout(120000) });
+      if (response.ok) return await response.text();
+      throw Error(`Oxford structure download failed: ${response.status}`);
+    } catch (error) {
+      if (attempt >= 3 || (response && !response.ok && response.status < 500 && response.status !== 429)) throw error;
+      console.warn(`Retrying Oxford snapshot after attempt ${attempt}: ${error.message}`);
+      await new Promise(resolve => setTimeout(resolve, 2000 * attempt));
+    }
+  }
+}
+const { pdb, ss } = prepare(await fetchSnapshot(`${base}${storageId}_default_dppc/files/structures/web_vis.pdb`));
 if (!/^ATOM  /m.test(pdb)) throw Error('Snapshot has no protein atom records');
 const entryId = storageId.length === 4 ? 'pdb_0000' + storageId : storageId;
 const entry = await fetch(`https://raw.githubusercontent.com/stansfeldlab/stansfeldlab.github.io/main/memprotmd/data/entries/${entryId}.json`);
