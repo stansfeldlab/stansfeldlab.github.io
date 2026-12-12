@@ -12,7 +12,7 @@ ENTRY_ID = re.compile(r"^pdb_[0-9a-z]{8}$")
 STORAGE_ID = re.compile(r"^(?:[a-z0-9]{4}|pdb_[a-z0-9]{8})$")
 
 
-def plan(index, batch_size=BATCH_SIZE):
+def plan(index, batch_size=BATCH_SIZE, published=()):
     if batch_size < 1:
         raise ValueError("Batch size must be positive")
 
@@ -39,6 +39,7 @@ def plan(index, batch_size=BATCH_SIZE):
     if len(set(storage_ids)) != len(storage_ids):
         raise ValueError("MemProtMD entries map to duplicate storage IDs")
 
+    storage_ids = [s for s in storage_ids if f"databases/PDB/thumbs/{s}-molstar.jpg" not in published]
     batches = [
         {
             "batch": start // batch_size + 1,
@@ -54,10 +55,11 @@ def plan(index, batch_size=BATCH_SIZE):
 
 
 def main():
-    if len(sys.argv) != 2:
-        raise SystemExit("Usage: plan_backfill.py <memprotmd-index.json>")
+    if len(sys.argv) != 3:
+        raise SystemExit("Usage: plan_backfill.py <memprotmd-index.json> <listed-keys.json>")
 
-    result = plan(json.loads(Path(sys.argv[1]).read_text()))
+    published = set(json.loads(Path(sys.argv[2]).read_text()))
+    result = plan(json.loads(Path(sys.argv[1]).read_text()), published=published)
     outputs = {
         "entry_count": result["entry_count"],
         "batch_count": result["batch_count"],

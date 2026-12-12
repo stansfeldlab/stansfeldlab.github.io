@@ -9,11 +9,9 @@ from backfill import PREFIX, existing_names, names_for, publish_missing
 
 
 class BackfillTest(unittest.TestCase):
-    def test_names_include_both_short_and_prefixed_variants(self):
-        expected = ["10nl.jpg", "10nl-molstar.jpg", "pdb_000010nl.jpg", "pdb_000010nl-molstar.jpg"]
-        self.assertEqual(names_for("10nl"), expected)
-        self.assertEqual(names_for("pdb_000010nl"), expected)
-        self.assertEqual(names_for("pdb_12345678"), ["pdb_12345678.jpg", "pdb_12345678-molstar.jpg"])
+    def test_names_use_the_site_storage_id(self):
+        for storage_id in ("10nl", "pdb_000010nl", "pdb_12345678"):
+            self.assertEqual(names_for(storage_id), [storage_id + "-molstar.jpg"])
         with self.assertRaises(ValueError):
             names_for("../10nl")
 
@@ -38,19 +36,19 @@ class BackfillTest(unittest.TestCase):
         def command(args, **kwargs):
             if args[:3] == ["aws", "s3api", "list-objects-v2"]:
                 return subprocess.CompletedProcess(args, 0, json.dumps({"Contents": [
-                    {"Key": PREFIX + names[0]}, {"Key": PREFIX + names[3]},
+                    {"Key": PREFIX + "10nl.jpg"},
                 ]}), "")
             return subprocess.CompletedProcess(args, 0, "", "")
 
         run.side_effect = command
         with tempfile.TemporaryDirectory() as temp_dir:
-            self.assertEqual(publish_missing("10nl", Path(temp_dir)), 2)
+            self.assertEqual(publish_missing("10nl", Path(temp_dir)), 1)
         calls = [call.args[0] for call in run.call_args_list]
         self.assertEqual(sum(call[:2] == ["node", "render.mjs"] for call in calls), 1)
         puts = [call for call in calls if call[:3] == ["aws", "s3api", "put-object"]]
-        self.assertEqual([call[call.index("--key") + 1] for call in puts], [PREFIX + names[1], PREFIX + names[2]])
+        self.assertEqual([call[call.index("--key") + 1] for call in puts], [PREFIX + names[0]])
         self.assertTrue(all(call[call.index("--if-none-match") + 1] == "*" for call in puts))
-        self.assertEqual(sum(call[0] == "cmp" for call in calls), 2)
+        self.assertEqual(sum(call[0] == "cmp" for call in calls), 1)
 
     @patch("backfill.subprocess.run")
     def test_list_failure_does_not_render(self, run):
@@ -61,7 +59,7 @@ class BackfillTest(unittest.TestCase):
 
     @patch("backfill.subprocess.run")
     def test_precondition_failure_skips_concurrently_created_object(self, run):
-        name = "pdb_12345678.jpg"
+        name = "pdb_12345678-molstar.jpg"
         listings = iter([[], [name]])
 
         def command(args, **kwargs):
@@ -75,7 +73,7 @@ class BackfillTest(unittest.TestCase):
 
         run.side_effect = command
         with tempfile.TemporaryDirectory() as temp_dir:
-            self.assertEqual(publish_missing("pdb_12345678", Path(temp_dir)), 1)
+            self.assertEqual(publish_missing("pdb_12345678", Path(temp_dir)), 0)
 
 
 if __name__ == "__main__":

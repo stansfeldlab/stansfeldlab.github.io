@@ -36,7 +36,9 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Build the entry matrix
         id: plan
-        run: python tools/memprotmd-thumbnail/plan_backfill.py memprotmd/data/index.json
+        run: |
+          aws s3api list-objects-v2 --no-sign-request --region eu-north-1 --bucket memprotmd-data --prefix databases/PDB/thumbs/ --query 'Contents[].Key' --output json > "$RUNNER_TEMP/keys.json"
+          python tools/memprotmd-thumbnail/plan_backfill.py memprotmd/data/index.json "$RUNNER_TEMP/keys.json"
       - name: Report backfill size
         env:
           ENTRY_COUNT: ${{ steps.plan.outputs.entry_count }}
@@ -48,6 +50,7 @@ jobs:
 
   render:
     needs: plan
+    if: needs.plan.outputs.entry_count != '0'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     strategy:

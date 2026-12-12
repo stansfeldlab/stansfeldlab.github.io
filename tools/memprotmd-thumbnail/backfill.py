@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Publish missing thumbnail filename variants for a planned batch."""
+"""Publish missing site thumbnails for a planned batch."""
 
 import json
 import os
@@ -17,11 +17,7 @@ STORAGE_ID = re.compile(r"(?:[a-z0-9]{4}|pdb_[a-z0-9]{8})")
 def names_for(storage_id):
     if not STORAGE_ID.fullmatch(storage_id):
         raise ValueError(f"Invalid storage ID: {storage_id}")
-    entry_id = f"pdb_0000{storage_id}" if len(storage_id) == 4 else storage_id
-    aliases = [entry_id]
-    if entry_id.startswith("pdb_0000"):
-        aliases.insert(0, entry_id[-4:])
-    return [f"{alias}{suffix}.jpg" for alias in aliases for suffix in ("", "-molstar")]
+    return [f"{storage_id}-molstar.jpg"]
 
 
 def existing_names(names):
