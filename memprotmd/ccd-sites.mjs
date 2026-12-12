@@ -122,7 +122,7 @@ export async function loadSites(m,id,meta,method) {
 
 // Convert PDBe density-server CIF storage axes and fractional coordinates to Cartesian Å.
 // Use the full map statistics, never the local box standard deviation.
-function contours(block,atoms,levels) {
+function contours(block,atoms,levels,overview=false) {
   const split=block.split('_volume_data_3d.values');
   if(!split[1])throw Error('Missing density values');
   const info={};
@@ -139,19 +139,27 @@ function contours(block,atoms,levels) {
   const vals=split[1].trim().split(/\s+/);
   if(!count||count>1000000||vals.length<count||!(info.sigma_source>0))throw Error('Invalid map box');
   const points=[],sigma=new Float32Array(count),stride=[1,nx,nx*ny];
-  const around=new Set();
+  const around=new Map();
   for(const atom of atoms){
     const [x,y,z]=atom.map(v=>Math.floor(v/4));
-    for(let i=x-1;i<=x+1;i++)for(let j=y-1;j<=y+1;j++)for(let k=z-1;k<=z+1;k++)around.add([i,j,k].join(','));
+    for(let i=x-1;i<=x+1;i++)for(let j=y-1;j<=y+1;j++)for(let k=z-1;k<=z+1;k++){
+      const key=[i,j,k].join(',');
+      if(!around.has(key))around.set(key,[]);
+      around.get(key).push(atom);
+    }
   }
   const squares=[];
+  const mean=overview?info.mean_sampled:info.mean_source;
+  const stdev=overview?info.sigma_sampled:info.sigma_source;
+  if(!(stdev>0))throw Error('Missing map statistics');
   for(let n=0;n<count;n++){
     const ix=[n%nx,Math.floor(n/nx)%ny,Math.floor(n/(nx*ny))],f=[];
     for(const i of axes)f[order[i]]=start[i]+dim[i]*ix[i]/size[i];
     const [x,y,z]=f;
     const p=[x*a+y*b*Math.cos(ga)+z*c*Math.cos(be),y*b*Math.sin(ga)+z*c*cy,z*c*cz];
-    points.push(p);sigma[n]=(Number(vals[n])-info.mean_source)/info.sigma_source;
-    if(!around.has(gridKey(p))||!atoms.some(q=>(q[0]-p[0])**2+(q[1]-p[1])**2+(q[2]-p[2])**2<=3.2**2))continue;
+    points.push(p);sigma[n]=(Number(vals[n])-mean)/stdev;
+    const nearby=around.get(gridKey(p));
+    if(!nearby||!nearby.some(q=>(q[0]-p[0])**2+(q[1]-p[1])**2+(q[2]-p[2])**2<=(overview?4:3.2)**2))continue;
 
     for(const [i,j] of [[0,1],[0,2],[1,2]])if(ix[i]+1<size[i]&&ix[j]+1<size[j])squares.push([n,n+stride[i],n+stride[i]+stride[j],n+stride[j]]);
   }
@@ -193,4 +201,61 @@ export async function loadMap(m,d,signal){
   d.meshes=contours(blocks[0],d.atoms,em?[1,2,3,4,5]:[.8,1,1.5,2]);
   if(!em&&blocks[1])Object.assign(d.meshes,contours(blocks[1],d.atoms,[3,-3]));
   return '';
+}
+
+// Overview maps use PDBe's low-detail grid. Sample coordinates in the deposited
+// frame, then apply the same assembly operators and membrane fit as the model.
+export async function overview(m,id,method,signal) {
+  const source=await mapSource(id,method);
+  if(!source)throw Error('No linked density map');
+  signal.throwIfAborted();
+  const lib=window.molstar.lib.structure;
+  const structs=m.viewer.plugin.managers.structure.hierarchy.current.structures;
+  const model=structs.map(s=>s.cell.obj?.data?.model).find(x=>x?.entryId.toLowerCase().endsWith(id)&&x.sourceData.kind==='mmCIF');
+  if(!model)throw Error('Experimental model not ready');
+  const base=lib.Structure.ofModel(model);
+  const meta=m.expData;
+  const assembly=meta.assembly_id?await lib.StructureSymmetry.buildAssembly(base,String(meta.assembly_id)).run():base;
+  const groups=new Map(),xyz=model.atomicConformation;
+  for(const unit of assembly.units){
+    if(unit.kind!==0)continue;
+    const matrix=unit.conformation.operator.matrix;
+    // Operators that copy exactly the same atoms can reuse a single map crop.
+    const key=matrix.join(',');
+    if(!groups.has(key))groups.set(key,{t:compose(meta.transform,matrix),ids:[]});
+    const ids=groups.get(key).ids;
+    for(const i of unit.elements){
+      if(model.atomicHierarchy.derived.residue.moleculeType[model.atomicHierarchy.residueAtomSegments.index[i]]===2)continue;
+      ids.push(i);
+    }
+  }
+  const crops=new Map();
+  for(const g of groups.values()){
+    if(!g.ids.length)continue;
+    const key=g.ids.join(',');
+    if(!crops.has(key))crops.set(key,{atoms:g.ids.map(i=>[xyz.x[i],xyz.y[i],xyz.z[i]]),transforms:[]});
+    crops.get(key).transforms.push(g.t);
+  }
+  if(crops.size>8||groups.size>64)throw Error('Assembly too large for overview');
+  const em=source.startsWith('em/'),level=em?3:1.5;
+  const layers=[];
+  let segments=0;
+  for(const {atoms,transforms} of crops.values()){
+    if(atoms.length>200000)throw Error("Map too large for overview");
+    const low=[Infinity,Infinity,Infinity],high=[-Infinity,-Infinity,-Infinity];
+    for(const p of atoms)for(const k of axes){
+      low[k]=Math.min(low[k],Math.floor(p[k]-6));high[k]=Math.max(high[k],Math.ceil(p[k]+6));
+    }
+    if(high.some((x,i)=>x-low[i]>550))throw Error('Map too large for overview');
+    const res=await fetch('https://www.ebi.ac.uk/pdbe/densities/'+source+'/box/'+low.join(',')+'/'+high.join(',')+'?detail=0&encoding=cif',{signal});
+    if(!res.ok)throw Error('PDBe map unavailable');
+    const block=(await res.text()).split(/^data_/m).find(b=>b.includes('_volume_data_3d.values'));
+    if(!block)throw Error('No density returned');
+    const meshes=contours(block,atoms,[level],true);
+    segments+=transforms.length*meshes[level].indices.length/2;
+    if(segments>220000)throw Error('Map too large for overview');
+    for(const t of transforms)layers.push({t,meshes,em});
+  }
+  if(!segments)throw Error('No overview contour');
+  return {layers,level:String(level),name:em?source.slice(3).toUpperCase():'X-ray'};
 }

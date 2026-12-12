@@ -1972,6 +1972,51 @@
     var panel = document.createElement('div');
     panel.className = 'molbar';
     bar.insertBefore(panel, note);
+    function overviewControls() {
+      if (!m.exp || !m.expData?.transform || m.src.rcsb || !/X-RAY|ELECTRON MICROSCOPY/i.test(method)) return;
+      var group = row('Density', 'Experimental density');
+      function toggle(on) {
+        if (m !== MOL || !m.exp || m.overviewOn === on) return;
+        m.overviewOn = on;
+        m.overviewError = '';
+        if (m.overviewAbort) m.overviewAbort.abort();
+        m.overviewAbort = null;
+        if (!on || m.overview) { refresh(false); return; }
+        var abort = m.overviewAbort = new AbortController();
+        var timer = setTimeout(function () { abort.abort(); }, 40000);
+        render();
+        async function load() {
+          var tools = await import('./ccd-sites.mjs?v=overview1');
+          // Wait for the RCSB model to be present in the Mol* hierarchy.
+          while (m.busy || !m.viewer) {
+            abort.signal.throwIfAborted();
+            await new Promise(function (resolve) { setTimeout(resolve, 100); });
+          }
+          return tools.overview(m,id,String(method),abort.signal);
+        }
+        load().then(function (result) {
+          if (m.overviewAbort === abort) m.overview = result;
+        }).catch(function (err) {
+          if (m.overviewAbort !== abort) return;
+          console.warn('Experimental density',err);
+          m.overviewOn = false;
+          m.overviewError = /too large/.test(err.message) ? 'Overview too large. Try Binding sites.' : 'Density unavailable';
+        }).finally(function () {
+          clearTimeout(timer);
+          if (m !== MOL || m.overviewAbort !== abort) return;
+          m.overviewAbort = null;
+          if (!m.site) molControls(base);
+          if (!m.site && m.overview) molPaint(base);
+        });
+      }
+      button(group,'Off',!m.overviewOn,function () { toggle(false); });
+      button(group,'On',!!m.overviewOn,function () { toggle(true); });
+      var status = document.createElement('span');
+      status.className = 'small muted'; status.setAttribute('aria-live','polite');
+      status.textContent = m.overviewError || (m.overviewAbort ? 'Loading map…' :
+        m.overviewOn && m.overview ? m.overview.name + ' overview · ' + m.overview.level + ' σ (sampled)' : '');
+      group.parentNode.appendChild(status);
+    }
     var state = m.density || (m.density = { index: 0, level: em ? '3' : '1', hit: 'both', wide: true, membrane: true, ligand: true, protein: true, diff: false });
 
     function row(title, name) {
@@ -2042,7 +2087,8 @@
       Array.from(bar.children).forEach(function (item) {
         if (item.classList.contains('molrow')) item.style.display = m.site ? 'none' : '';
       });
-      var view = row(pilot ? 'Density' : 'CCD sites', 'Experimental site view');
+      if (!m.site) overviewControls();
+      var view = row('CCD sites', 'Experimental site view');
       if (!m.site) {
         var open = button(view, pilot ? 'Binding sites (11)' : 'Binding sites', null, async function () {
           open.disabled = true; open.textContent = 'Loading sites…';
@@ -2158,7 +2204,14 @@
         kids.splice(0,kids.length,prot);
       }
       densityScene(top, site, aligned && isFlip(MOL.pdb), ds.level, ds.diff && !site.em, true, !ds.ligand, aligned && ds.wide, aligned && ds.membrane, ds.hit);
-    } else if (MOL.exp && MOL.expData && MOL.expData.transform && !s.rcsb) top.push(expTree());
+    } else if (MOL.exp && MOL.expData && MOL.expData.transform && !s.rcsb) {
+      top.push(expTree());
+      if (MOL.overviewOn && MOL.overview) {
+        MOL.overview.layers.forEach(function (layer) {
+          densityScene(top,layer,isFlip(MOL.pdb),MOL.overview.level,false,false,true,false,false,'none');
+        });
+      }
+    }
     return { metadata: { version: '1' }, root: { kind: 'root', children: top } };
   }
   /* Mol*'s hover label opens with the molecule's full chemical name (its entity description), which for a lipid such as
@@ -2254,6 +2307,10 @@
         if (k === 'cam') { sessSet('mol-cam', i); molCam(); }
         else if (k === 'exp') {
           var m = MOL;
+          if (!i) {
+            if (m.overviewAbort) m.overviewAbort.abort();
+            m.overviewAbort = null; m.overviewOn = false; m.overviewError = '';
+          }
           (i ? expLoad(m.pdb) : Promise.resolve()).catch(function () { if (m === MOL) m.expData = false; })
             .then(function () { if (m !== MOL) return; molControls(base); if (m.viewer) molPaint(base); });
         } else if (MOL.viewer) molPaint(base);
