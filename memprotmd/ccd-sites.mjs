@@ -13,12 +13,15 @@ function compose(t,m) {
 function gridKey(p) {return p.map(v=>Math.floor(v/4)).join(',');}
 async function lipidGrid(url) {
   const text=await (await fetch(url)).text(), grid=new Map();
+  grid.lipids=new Map();
   for(const l of text.split('\n')) {
     if(l.slice(17,20)!=='DPP'||! /^(ATOM  |HETATM)/.test(l)||/^[HDT]$/.test(l.slice(76,78).trim()))continue;
     const p=[30,38,46].map(i=>parseFloat(l.slice(i,i+8)));
     if(!p.every(Number.isFinite))continue;
     const id=parseInt(l.slice(22,26),10),chain=l[21].trim();
     if(!Number.isInteger(id))continue;
+    if(!grid.lipids.has(chain+id))grid.lipids.set(chain+id,[]);
+    grid.lipids.get(chain+id).push(p);
     const key=gridKey(p);
     if(!grid.has(key))grid.set(key,[]);
     grid.get(key).push({p,id,chain});
@@ -43,7 +46,7 @@ function overlaps(points,grid) {
       }
     }
   }
-  return {hits,scores};
+  return {hits,scores,lipidAtoms:Object.fromEntries(Object.keys(hits).map(k=>[k,grid.lipids.get(k)]))};
 }
 async function mapSource(id,method) {
   if(/X-RAY/i.test(method))return 'x-ray/'+id;
@@ -122,7 +125,7 @@ export async function loadSites(m,id,meta,method) {
 
 // Convert PDBe density-server CIF storage axes and fractional coordinates to Cartesian Å.
 // Use the full map statistics, never the local box standard deviation.
-function contours(block,atoms,levels,overview=false) {
+function contours(block,atoms,levels,overview=false,radius=3.2) {
   const split=block.split('_volume_data_3d.values');
   if(!split[1])throw Error('Missing density values');
   const info={};
@@ -140,8 +143,10 @@ function contours(block,atoms,levels,overview=false) {
   if(!count||count>1000000||vals.length<count||!(info.sigma_source>0))throw Error('Invalid map box');
   const points=[],sigma=new Float32Array(count),stride=[1,nx,nx*ny];
   const around=new Map();
+  const width=overview?4:radius+5;
+  const bucket=p=>p.map(v=>Math.floor(v/width));
   for(const atom of atoms){
-    const [x,y,z]=atom.map(v=>Math.floor(v/4));
+    const [x,y,z]=bucket(atom);
     for(let i=x-1;i<=x+1;i++)for(let j=y-1;j<=y+1;j++)for(let k=z-1;k<=z+1;k++){
       const key=[i,j,k].join(',');
       if(!around.has(key))around.set(key,[]);
@@ -158,8 +163,8 @@ function contours(block,atoms,levels,overview=false) {
     const [x,y,z]=f;
     const p=[x*a+y*b*Math.cos(ga)+z*c*Math.cos(be),y*b*Math.sin(ga)+z*c*cy,z*c*cz];
     points.push(p);sigma[n]=(Number(vals[n])-mean)/stdev;
-    const nearby=around.get(gridKey(p));
-    if(!nearby||!nearby.some(q=>(q[0]-p[0])**2+(q[1]-p[1])**2+(q[2]-p[2])**2<=(overview?4:3.2)**2))continue;
+    const nearby=around.get(bucket(p).join(','));
+    if(!nearby||!nearby.some(q=>(q[0]-p[0])**2+(q[1]-p[1])**2+(q[2]-p[2])**2<=width**2))continue;
 
     for(const [i,j] of [[0,1],[0,2],[1,2]])if(ix[i]+1<size[i]&&ix[j]+1<size[j])squares.push([n,n+stride[i],n+stride[i]+stride[j],n+stride[j]]);
   }
@@ -182,30 +187,86 @@ function contours(block,atoms,levels,overview=false) {
       if(cuts.length===4&&(face.reduce((s,i)=>s+sigma[i],0)/4>=level)!==(sigma[face[0]]>=level))cuts.push(cuts.shift());
       indices.push(...cuts);
     }
-    meshes[level]={vertices,indices};
+    meshes[level]=overview?{vertices,indices}:clipLines(vertices,indices,around,bucket,radius);
   }
   return meshes;
 }
-export async function loadMap(m,d,signal){
+
+// Intersect each contour segment with the union of the atom-centred spheres.
+// Merge overlapping intervals so that overlapping atoms do not darken the mesh.
+function clipLines(v,ix,grid,bucket,radius) {
+  const vertices=[],indices=[];
+  for(let k=0;k<ix.length;k+=2){
+    const i=ix[k]*3,j=ix[k+1]*3;
+    const p=[v[i],v[i+1],v[i+2]], delta=axes.map(a=>v[j+a]-p[a]);
+    const len2=delta[0]**2+delta[1]**2+delta[2]**2;
+    if(len2<1e-12)continue;
+    const atoms=grid.get(bucket(p).join(','));
+    if(!atoms)continue;
+    const ranges=[];
+    for(const q of atoms){
+      const x=q[0]-p[0],y=q[1]-p[1],z=q[2]-p[2];
+      const mid=(x*delta[0]+y*delta[1]+z*delta[2])/len2;
+      const h2=mid*mid+(radius*radius-x*x-y*y-z*z)/len2;
+      if(h2<=0)continue;
+      const h=Math.sqrt(h2),lo=Math.max(0,mid-h),hi=Math.min(1,mid+h);
+      if(lo>=hi)continue;
+      if(lo===0&&hi===1){ranges.length=0;ranges.push([0,1]);break;}
+      ranges.push([lo,hi]);
+    }
+    ranges.sort((a,b)=>a[0]-b[0]);
+    for(let n=0;n<ranges.length;n++){
+      let [lo,hi]=ranges[n];
+      while(n+1<ranges.length&&ranges[n+1][0]<=hi)hi=Math.max(hi,ranges[++n][1]);
+      const start=vertices.length/3;
+      for(const t of [lo,hi])for(const a of axes)vertices.push(p[a]+t*delta[a]);
+      indices.push(start,start+1);
+    }
+  }
+  return {vertices,indices};
+}
+function pdbPositions(pdb) {
+  return pdb.split('\n').filter(l=>/^(HETATM|ATOM  )/.test(l)&&!['H','D','T'].includes(l.slice(76,78).trim()))
+    .map(l=>[30,38,46].map(i=>Number(l.slice(i,i+8))));
+}
+function cropAtoms(d,hit){
+  if(!hit)return d.atoms||pdbPositions(d.pdb);
+  const coords=Object.keys(d.hits).filter(k=>hit==='both'||k===hit)
+    .flatMap(k=>d.lipidAtoms?d.lipidAtoms[k]:pdbPositions(d.hits[k]));
+  // Invert the rigid assembly-to-membrane fit before querying the deposited map.
+  return coords.map(p=>axes.map(i=>axes.reduce((sum,j)=>sum+(p[j]-d.t.translation[j])*d.t.rotation[3*i+j],0)));
+}
+export async function loadMap(m,d,signal,radius=3.2,hit=null){
   const source=await m.mapSource;
   if(!source)return 'No linked density map';
-  const low=axes.map(i=>Math.floor(Math.min(...d.atoms.map(p=>p[i]))-5));
-  const high=axes.map(i=>Math.ceil(Math.max(...d.atoms.map(p=>p[i]))+5));
-  if(high.some((v,i)=>v-low[i]>90))return 'Site too large for a local map';
-  const res=await fetch('https://www.ebi.ac.uk/pdbe/densities/'+source+'/box/'+low.join(',')+'/'+high.join(',')+'?detail=1&encoding=cif',{signal});
-  if(!res.ok)throw Error('Density unavailable');
-  const blocks=(await res.text()).split(/^data_/m).filter(b=>b.includes('_volume_data_3d.values'));
-  if(!blocks.length)throw Error('Empty density');
+  const atoms=cropAtoms(d,hit);
+  if(!atoms.length)return 'No atoms selected';
+  const pad=10;
+  const low=axes.map(i=>Math.floor(Math.min(...atoms.map(p=>p[i]))-pad));
+  const high=axes.map(i=>Math.ceil(Math.max(...atoms.map(p=>p[i]))+pad));
+  if(high.some((v,i)=>v-low[i]>105))return 'Site too large for a local map';
+  const url='https://www.ebi.ac.uk/pdbe/densities/'+source+'/box/'+low.join(',')+'/'+high.join(',')+'?detail=1&encoding=cif';
+  if(d.box?.url!==url){
+    const res=await fetch(url,{signal});
+    if(!res.ok)throw Error('Density unavailable');
+    const blocks=(await res.text()).split(/^data_/m).filter(b=>b.includes('_volume_data_3d.values'));
+    signal.throwIfAborted();
+    if(!blocks.length)throw Error('Empty density');
+    d.box={url,blocks};
+  }
+  signal.throwIfAborted();
+  const blocks=d.box.blocks;
   const em=source.startsWith('em/');
   d.mapName=em?source.slice(3).toUpperCase():'X-ray';
-  d.meshes=contours(blocks[0],d.atoms,em?[1,2,3,4,5]:[.8,1,1.5,2]);
-  if(!em&&blocks[1])Object.assign(d.meshes,contours(blocks[1],d.atoms,[3,-3]));
+  const meshes=contours(blocks[0],atoms,em?[1,2,3,4,5]:[.8,1,1.5,2],false,radius);
+  if(!em&&blocks[1])Object.assign(meshes,contours(blocks[1],atoms,[3,-3],false,radius));
+  d.meshes=meshes;
   return '';
 }
 
 // Overview maps use PDBe's low-detail grid. Sample coordinates in the deposited
 // frame, then apply the same assembly operators and membrane fit as the model.
-export async function overview(m,id,method,signal) {
+export async function overview(m,id,method,signal,requestedLevel) {
   const source=await mapSource(id,method);
   if(!source)throw Error('No linked density map');
   signal.throwIfAborted();
@@ -237,7 +298,7 @@ export async function overview(m,id,method,signal) {
     crops.get(key).transforms.push(g.t);
   }
   if(crops.size>8||groups.size>64)throw Error('Assembly too large for overview');
-  const em=source.startsWith('em/'),level=em?3:1.5;
+  const em=source.startsWith('em/'),level=requestedLevel||(em?3:1.5);
   const layers=[];
   let segments=0;
   for(const {atoms,transforms} of crops.values()){
