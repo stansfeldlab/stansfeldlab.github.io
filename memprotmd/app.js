@@ -241,10 +241,32 @@
     var t = esc(c[0]) + ' ' + (c[1] ? c[1] + ' ' : '') + (c[3] ? '<i>' + esc(c[2]) + '</i>' : esc(c[2]));
     return c[3] ? '<a href="https://doi.org/' + c[3] + '" target="_blank" rel="noopener" title="' + esc(c[4]) + '">' + t + '</a>' : '<span class="muted">' + t + '</span>';
   }
+  /* Homepage classification marks. Each card's heading supplies the accessible name. */
+  function classificationMark(key) {
+    var art = {
+      organism: '<g transform="rotate(-38 21 24)"><rect x="6" y="15" width="30" height="18" rx="9" fill="#cceee4" stroke="#137f69"/><path d="M36 24c10 1 4 12 12 13M9 17l-2-3m13 1v-4m9 5 2-4M13 33l-1 4m12-4v4" stroke="#137f69"/><path d="M13 25q3-8 7-2t8-1" stroke="#137f69"/></g>' +
+        '<circle cx="39" cy="39" r="12" fill="#c9dafa" stroke="#2452a2"/><circle cx="41" cy="37" r="5" fill="#3973cd"/><path d="M32 39q1 5 6 7" stroke="#2452a2"/>',
+      topology: '<path d="M4 18h48M4 38h48" stroke="#daa126" stroke-width="4" stroke-dasharray=".3 5"/><path d="M4 23h48v10H4z" fill="#f8d888" opacity=".5"/>' +
+        '<path d="M5 9q7 0 7 7v22a8 8 0 0 0 16 0V17a8 8 0 0 1 16 0v21q0 8 7 8" stroke="#254f97" stroke-width="3"/>' +
+        '<path d="M12 18v20m16-20v20m16-20v20" stroke="#306ac6" stroke-width="9"/><path d="M9 22l6-3m-6 11 6-3m-6 10 6-3m10-12 6-3m-6 11 6-3m-6 10 6-3m10-12 6-3m-6 11 6-3m-6 10 6-3" stroke="#a2c4fa"/>',
+      ligand: '<path d="M5 25c4-6 10-3 14 4s11 10 17 6 10-5 14 0c0 9-12 16-23 16S6 42 5 25Z" fill="#bdd6fa" stroke="#2452a2"/>' +
+        '<path d="M16 12l10-6 10 6v12l-10 6-10-6zm20 0 10-6m-10 18 8 4M16 12 8 8" stroke="#194381" stroke-width="3"/><circle cx="46" cy="6" r="4" fill="#c8003f"/><circle cx="8" cy="8" r="4" fill="#137f69"/><circle cx="26" cy="18" r="6" fill="#edb340"/>',
+      mpm: '<path d="M28 22v8M10 36v-6h36v6M28 30v6" stroke="#3566af" stroke-width="3"/>' +
+        '<circle cx="28" cy="14" r="11" fill="#2452a2"/><path d="M23 18v-8l5 5 5-5v8" stroke="#fff"/>' +
+        '<rect x="3" y="36" width="14" height="15" rx="4" fill="#3c79c9"/><rect x="21" y="36" width="14" height="15" rx="4" fill="#16846c"/><rect x="39" y="36" width="14" height="15" rx="4" fill="#daa126"/><path d="M8 40v7m4-7v7m14-7v7m4-7v7m14-7v7m4-7v7" stroke="#fff"/>',
+      TCDB: '<path d="M4 18h48M4 38h48" stroke="#daa126" stroke-width="4" stroke-dasharray=".3 5"/><path d="M3 23h50v10H3z" fill="#f8d888" opacity=".5"/>' +
+        '<path d="M9 11q20 17 0 34h10q13-17 0-34z" fill="#3671c8" stroke="#2452a2"/><path d="M47 11Q27 28 47 45H37q-13-17 0-34z" fill="#219478" stroke="#13735e"/>' +
+        '<path d="M28 40V6m-5 6 5-6 5 6" stroke="#c8003f" stroke-width="3"/><circle cx="28" cy="48" r="4" fill="#c8003f"/>',
+      mpstruc: '<path d="M8 17c0-13 39-16 40 0l-4 22c-1 12-29 12-31 0Z" fill="#bedadf" stroke="#2452a2"/><ellipse cx="28" cy="16" rx="19" ry="10" fill="#5b98c9" stroke="#2452a2"/><ellipse cx="28" cy="16" rx="11" ry="5" fill="#edf5ff" stroke="#2452a2"/>' +
+        '<path d="M9 18l4 20 6 5-2-7-2-13zm16 8 1 17 4 7 4-7-2-17z" fill="#2265b3"/><path d="M18 42l-2-14 2-6 5 7 2 17zm17 4 1-16 5-8 2 6-2 14z" fill="#13836b"/><path d="M44 23l-2 14 1 6 4-7 2-19z" fill="#2265b3"/>'
+    };
+    return '<svg aria-hidden="true" focusable="false" width="48" height="48" viewBox="0 0 56 56" fill="none" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" style="flex:none;background:#f2f6fc;border-radius:10px;padding:4px">' + art[key] + '</svg>';
+  }
   function homeTools() {
     return '<section><div class="head-row"><h2>Run your own simulations</h2><a href="../research-tools.html">All the group\'s tools</a></div><div class="grid3 tools">' +
       TOOLS.map(function (t) {
-        return '<div class="panel tool"><img class="tool-mark" src="../images/research-tools/' + t[4] + '" alt="" loading="lazy"><h3>' + extA(t[2], esc(t[0])) + '</h3><p class="small muted">' + esc(t[1]) + '</p><p class="small links">' + toolCite(t[3]) + '</p></div>';
+        var mark = '<img class="tool-mark" src="../images/research-tools/' + t[4] + '" alt="" loading="lazy">';
+        return '<div class="panel tool"><h3>' + extA(t[2], mark + esc(t[0])) + '</h3><p class="small muted">' + esc(t[1]) + '</p><p class="small links">' + toolCite(t[3]) + '</p></div>';
       }).join('') + '</div></section>';
   }
   function homePapers() {
@@ -401,7 +423,7 @@
       '<section><div class="head-row"><h2>Latest simulations</h2><a id="home-pipe2" href="' + href('status') + '" hidden></a></div><div class="panel"><div class="grid2">' + [latest.slice(0, 4), latest.slice(4)].map(function (g) { return '<div class="rowlist">' + g.map(function (r) { return rowLink({ db: 'PDB', acc: r[0], title: r[1], date: r[5] }); }).join('') + '</div>'; }).join('') + '</div></div></section>' +
       '<section><div class="head-row"><h2>Browse by classification</h2></div><div class="grid3">' + roots.map(function (r) {
         var c = colById[r[0] + '|' + r[1]];
-        return c ? '<a class="panel" style="text-decoration:none;color:inherit" href="' + refHref(r[0], r[1]) + '"><h3>' + r[2] + '</h3><p class="small muted">' + r[3] + '</p><p class="small" style="margin-top:.5rem"><span class="tag">' + num(c.n) + ' structures</span></p></a>' : '';
+        return c ? '<a class="panel" style="display:flex;flex-direction:column;text-decoration:none;color:inherit" href="' + refHref(r[0], r[1]) + '"><h3 style="display:flex;align-items:center;gap:.8rem">' + classificationMark(r[0]) + '<span>' + r[2] + '</span></h3><p class="small muted">' + r[3] + '</p><p class="small" style="margin-top:auto;padding-top:.5rem"><span class="tag">' + num(c.n) + ' structures</span></p></a>' : '';
       }).join('') + '</div></section>' + homeTools() + homePapers() + '</div>';
     show('home', h);
     homeExtras();
