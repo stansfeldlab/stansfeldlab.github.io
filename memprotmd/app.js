@@ -1724,7 +1724,7 @@
   function molCam() { try { MOL.viewer.plugin.canvas3d.setProps({ camera: { mode: MOL.cam ? 'perspective' : 'orthographic' } }); } catch (e) {} }
   var MOL = molFresh();
   function molReset() {
-    var m = MOL; MOL = molFresh();
+    var m = MOL; MOL = molFresh(); for(const site of m.sites||[]){Object.values(site.hitUrls||{}).forEach(u=>URL.revokeObjectURL(u));if(site.blob)URL.revokeObjectURL(site.blob);}
     if (m.viewer) { try { m.viewer.dispose(); } catch (e) {} }
     Object.keys(m.con).forEach(function (k) { if (m.con[k]) URL.revokeObjectURL(m.con[k]); });
     if (m.src && m.src.blob) URL.revokeObjectURL(m.src.url);
@@ -1912,6 +1912,153 @@
     return { kind: 'download', params: { url: 'https://models.rcsb.org/' + pdbCode(MOL.pdb) + '.bcif' }, children: [{ kind: 'parse', params: { format: 'bcif' }, children: [
       { kind: 'structure', params: d.assembly_id ? { type: 'assembly', assembly_id: String(d.assembly_id) } : { type: 'model' }, children: kids }] }] };
   }
+  function densityScene(top,d,flip,level,diff,local,hide,wide=false,membrane=true,hit='both') {
+   const t=d.t, r=t.rotation.slice(),v=t.translation.slice();
+   if(flip) for(const i of [0,2]) { v[i]*=-1; for(let j=0;j<3;j++)r[3*j+i]*=-1; }
+   const kids=top[1].children[0].children[0].children;
+   if(local){
+     for(const k of kids) if(k.kind==='component') k.children=k.children.filter(n=>n.kind!=='focus');
+     const c=d.centre.map((x,i)=>flip&&i!==1?-x:x);
+     if(membrane)kids.push({kind:'component',params:{selector:{label_comp_id:'DPP',type_symbol:'P'}},children:[
+      {kind:'representation',params:{type:'spacefill',size_factor:.85},children:[{kind:'color',params:{color:'#e0a526'}},{kind:'opacity',params:{opacity:.42}}]}]});
+     if(wide)c[2]=d.t.membrane_centre_z*(flip?-1:1);
+     top.push({kind:'camera',params:{target:c,position:[c[0]+(flip?-1:1)*(wide?30:12),c[1]+(wide?68:29),c[2]],up:[0,0,flip?-1:1]}});
+   }
+   const node=(kind,params,children)=>({kind,params,children});
+   if(d.hits && hit!=='none'){
+    d.hitUrls=d.hitUrls||{};
+    for(const key of Object.keys(d.hits)){
+     if(hit!=='both'&&hit!==key)continue;
+     if(!d.hitUrls[key])d.hitUrls[key]=URL.createObjectURL(new Blob([d.hits[key]],{type:'text/plain'}));
+     const draw=[node('component',{selector:'all'},[node('representation',{type:'ball_and_stick',size_factor:.65},[
+      node('color',{color:hitColour(d,key)})])])];
+     if(flip)draw.unshift(node('transform',{rotation:[-1,0,0,0,1,0,0,0,-1]}));
+     top.push(node('download',{url:d.hitUrls[key]},[node('parse',{format:'pdb'},[node('structure',{type:'model'},draw)])]));
+    }
+   }
+   if(!hide){
+    if(!d.blob)d.blob=URL.createObjectURL(new Blob([d.pdb],{type:'text/plain'}));
+    top.push(node('download',{url:d.blob},[node('parse',{format:'pdb'},[node('structure',{type:'model'},[
+      node('transform',{rotation:r,translation:v}),
+      node('component',{selector:'all'},[node('representation',{type:'ball_and_stick',size_factor:.8},[
+       node('color',{color:'#e68a16'}),node('color',{selector:{type_symbol:'O'},color:'#ca3249'})])])])])]));
+   }
+   for(const k of [level,...(diff?['3','-3']:[])]){
+    const mesh=d.meshes[k];if(!mesh||!mesh.indices.length)continue;
+    const vertices=mesh.vertices.map((_,i)=>{let j=i%3,a=i-j;return v[j]+r[j]*mesh.vertices[a]+r[j+3]*mesh.vertices[a+1]+r[j+6]*mesh.vertices[a+2]});
+    const color=k==='3'?'#039355':k==='-3'?'#d71c52':'#2557c5';
+    top.push(node('primitives',{color},[node('primitive',{kind:'lines',vertices,indices:mesh.indices,color,width:0.48,tooltip:'2J8S · '+k+' σ'})]));
+   }
+  }
+  function hitKeys(d){return Object.keys(d.hits).sort((a,b)=>d.scores[b]-d.scores[a])}
+  function hitColour(d,key){return ['#008b76','#a337be','#c45118'][hitKeys(d).indexOf(key)]||'#39516b'}
+  /* 2J8S density pilot. Keep the normal viewer state intact while inspecting sites. */
+  function densityControls(c, base) {
+    var m = MOL;
+    if (pdbCode(m.pdb) !== '2j8s' || !m.src || m.src.rcsb) return;
+    var bar = c.querySelector('.molbar'), note = c.querySelector('#mol-note');
+    var panel = document.createElement('div');
+    panel.className = 'molbar';
+    bar.insertBefore(panel, note);
+    var state = m.density || (m.density = { index: 0, level: '1', hit: 'both', wide: true, membrane: true, ligand: true, protein: true, diff: false });
+
+    function row(title, name) {
+      var line = document.createElement('div');
+      line.className = 'molrow';
+      line.innerHTML = '<span class="eyebrow">' + title + '</span><div class="seg" role="group" aria-label="' + name + '"></div>';
+      panel.appendChild(line);
+      return line.lastChild;
+    }
+    function button(group, label, pressed, fn, color) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      if (pressed !== null) b.setAttribute('aria-pressed', String(pressed));
+      if (color) {
+        if (group.getAttribute('aria-label') === 'Site layers') group.classList.add('expseg');
+        b.style.display = 'inline-flex'; b.style.alignItems = 'center'; b.style.gap = '0.35rem';
+        var dot = document.createElement('span');
+        dot.className = 'expdot'; dot.style.background = color; b.appendChild(dot);
+      }
+      b.appendChild(document.createTextNode(label));
+      b.onclick = fn; group.appendChild(b);
+      return b;
+    }
+    function refresh(reset) {
+      if (m !== MOL) return;
+      if (reset) m.resetSite = true;
+      var controls = Array.from(panel.querySelectorAll('button,select'));
+      var focus = controls.indexOf(document.activeElement);
+      render();
+      var target = panel.querySelectorAll('button,select')[focus];
+      if (target) target.focus({ preventScroll: true });
+      if (m.viewer) molPaint(base);
+    }
+    function changeSite(index) {
+      state.index = (index + m.sites.length) % m.sites.length;
+      if (state.hit !== 'none') state.hit = 'both';
+      refresh(true);
+    }
+    function render() {
+      panel.replaceChildren();
+      Array.from(bar.children).forEach(function (item) {
+        if (item.classList.contains('molrow')) item.style.display = m.site ? 'none' : '';
+      });
+      var view = row('Density', 'X-ray density view');
+      if (!m.site) {
+        var open = button(view, 'Binding sites (11)', null, async function () {
+          open.disabled = true; open.textContent = 'Loading sites…';
+          try {
+            if (!m.sites) m.sites = await getJSON('data/density/2j8s-sites.json');
+            if (m !== MOL) return;
+            m.site = true; refresh(true);
+          } catch (err) {
+            m.site = false; open.disabled = false; open.textContent = 'Retry binding sites';
+          }
+        });
+        return;
+      }
+      var d = m.sites[state.index];
+      button(view, 'Full view', false, function () { m.site = false; refresh(true); });
+      button(view, 'Site + bilayer', state.wide, function () { state.wide = state.membrane = true; refresh(true); });
+      button(view, 'Close-up', !state.wide, function () { state.wide = false; refresh(true); });
+      var nav = row('CCD site', 'CCD site navigation');
+      button(nav, '‹ Previous', null, function () { changeSite(state.index - 1); });
+      var select = document.createElement('select');
+      select.setAttribute('aria-label', 'CCD site');
+      select.className = 'small';
+      select.style.cssText = 'background:var(--surface);color:inherit;font-family:inherit;border:0;border-radius:7px;cursor:pointer';
+      m.sites.forEach(function (s,i) { select.add(new Option(s.label, i)); });
+      select.selectedIndex = state.index;
+      select.onchange = function () { changeSite(select.selectedIndex); };
+      nav.appendChild(select);
+      button(nav, 'Next ›', null, function () { changeSite(state.index + 1); });
+      var count = document.createElement('span');
+      count.className = 'small muted'; count.setAttribute('aria-live', 'polite');
+      count.textContent = (state.index + 1) + ' / ' + m.sites.length;
+      nav.parentNode.firstChild.appendChild(document.createElement('br'));
+      nav.parentNode.firstChild.appendChild(count);
+      var levels = row('X-ray map', 'Main map contour');
+      ['off','0.8','1','1.5','2'].forEach(function (k) {
+        button(levels, k === 'off' ? 'Off' : k + ' σ', state.level === k, function () { state.level = k; refresh(false); });
+      });
+      var layers = row('Show', 'Site layers');
+      [['membrane','Bilayer','#e0a526'],['ligand','Ligand','#e68a16'],['protein','Protein','#94acc0'],['diff','Difference ±3 σ','#039355']].forEach(function (item) {
+        var k = item[0];
+        button(layers, item[1], state[k], function () { state[k] = !state[k]; refresh(false); }, item[2]);
+      });
+      var lipids = row('DPPC', 'Overlapping lipids'), keys = hitKeys(d);
+      if (!keys.length) {
+        lipids.className = 'small muted'; lipids.textContent = 'No DPPC within 2 Å';
+      } else {
+        if (keys.length > 1) button(lipids, 'All', state.hit === 'both', function () { state.hit = 'both'; refresh(false); });
+        keys.forEach(function (key) {
+          button(lipids, key + ' (' + d.scores[key] + '/35)', state.hit === key || (keys.length === 1 && state.hit === 'both'), function () { state.hit = key; refresh(false); }, hitColour(d,key));
+        });
+        button(lipids, 'Off', state.hit === 'none', function () { state.hit = 'none'; refresh(false); });
+      }
+    }
+    render();
+  }
   function molTree() {
     var s = MOL.src, g = MOL_COLOR[MOL.color][1], cu = g && MOL.con[g], kids = [];
     var rep = { kind: 'representation', params: MOL.style ? { type: 'surface', surface_type: 'gaussian' } : { type: 'cartoon' }, children: [] };
@@ -1939,7 +2086,14 @@
     }
     var top = [{ kind: 'canvas', params: { background_color: '#ffffff' } },
       { kind: 'download', params: { url: s.url }, children: [{ kind: 'parse', params: { format: s.format }, children: [{ kind: 'structure', params: { type: 'model' }, children: kids }] }] }];
-    if (MOL.exp && MOL.expData && MOL.expData.transform && !s.rcsb) top.push(expTree());
+    if(MOL.site && MOL.sites && !s.rcsb){
+      kids.splice(kids.indexOf(prot)+1);
+      rep.params={type:'cartoon'};
+      rep.children=[{kind:'color',params:{color:'#94acc0'}},{kind:'opacity',params:{opacity:.23}}];
+      var ds = MOL.density;
+      if (!ds.protein) prot.children = [];
+      densityScene(top, MOL.sites[ds.index], isFlip(MOL.pdb), ds.level, ds.diff, true, !ds.ligand, ds.wide, ds.membrane, ds.hit);
+    } else if (MOL.exp && MOL.expData && MOL.expData.transform && !s.rcsb) top.push(expTree());
     return { metadata: { version: '1' }, root: { kind: 'root', children: top } };
   }
   /* Mol*'s hover label opens with the molecule's full chemical name (its entity description), which for a lipid such as
@@ -1963,6 +2117,7 @@
   function molStatus(t) { var e = MOL.el && MOL.el.querySelector('.mol-status'); if (e) { e.textContent = t || ''; e.hidden = !t; } }
   function molNote() {
     var n = document.getElementById('mol-note'); if (!n) return;
+    if(MOL.site){n.textContent='DPPC counts show ligand heavy atoms within 2 Å of each lipid in the final snapshot. Blue shows PDBe density within 3.2 Å of the ligand. Green and red show positive and negative differences.';return;}
     var g = MOL_COLOR[MOL.color][1], t = [];
     if (MOL.src && MOL.src.rcsb) t.push('The simulation snapshot could not be loaded, so this is the deposited PDB structure without the bilayer.');
     if (g && MOL.src && MOL.con[g] === null) t.push('Contact data for this entry could not be loaded.');
@@ -1984,7 +2139,8 @@
     var g = MOL_COLOR[m.color][1];
     (g ? molContacts(base, g) : Promise.resolve()).then(function () {
       if (m !== MOL) return;
-      return m.viewer.loadMvsData(JSON.stringify(molTree()), 'mvsj', { keepCamera: !m.first, doNotReportErrors: true });
+      const keepCamera=!m.first&&!m.resetSite; m.resetSite=false;
+      return m.viewer.loadMvsData(JSON.stringify(molTree()), 'mvsj', { keepCamera, doNotReportErrors: true });
     }).then(function () { if (m === MOL) return molHideGaps(m.viewer); })
       .then(function () { if (m !== MOL) return; m.first = false; molCam(); molStatus(''); })
       .catch(function () { if (m === MOL) molStatus('The structure could not be displayed.'); })
@@ -2017,6 +2173,7 @@
       (MOL.expOK && !rc ? '<div class="molrow"><span class="eyebrow">Experimental</span>' + seg3('exp', ['Off', 'On'], 'Experimental structure') + '</div>' + expChips() : '') +
       '<p class="small muted" id="mol-note"></p><div class="btns"><button type="button" class="btn ghost" id="mol-close">Back to image</button></div></div>';
     molNote();
+    densityControls(c,base);
     Array.prototype.forEach.call(c.querySelectorAll('[data-mol]'), function (b) {
       b.addEventListener('click', function () {
         var k = b.getAttribute('data-mol'), i = +b.getAttribute('data-i'); if (MOL[k] === i) return;
