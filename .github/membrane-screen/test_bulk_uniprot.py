@@ -29,3 +29,15 @@ class BulkTest(unittest.TestCase):
                 self.assertFalse(errors)
                 self.assertEqual(hits, {"P1": [], "P2": [feature], "P3": []})
             self.assertEqual(calls, ["P3"])
+
+    def test_ebi_unreachable(self):
+        import subprocess
+        from archive import IDS
+        from bulk_uniprot import mapped_keys
+        with patch("bulk_uniprot.fetch", side_effect=subprocess.CalledProcessError(7, "curl")):
+            keys, source = mapped_keys(IDS)
+            self.assertTrue(source.startswith("bundled"))
+            self.assertEqual(keys, sorted(set(keys)))
+            self.assertGreater(len(keys), 36948)
+            with self.assertRaises(ValueError):
+                mapped_keys(IDS[:-1])

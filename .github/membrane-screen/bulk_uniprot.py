@@ -1,5 +1,7 @@
 """Build one shared feature index and look up only worker cache misses."""
 import gzip
+import hashlib
+from pathlib import Path
 import json
 import subprocess
 import time
@@ -12,7 +14,7 @@ INDEX = "uniprot-features.json.gz"
 def fetch(url):
     # curl respects Retry-After on 429 and backs off on transient failures.
     return subprocess.check_output(["curl", "-fsSL", "--retry", "5",
-                                    "--max-time", "120", url])
+                                    "--retry-connrefused", "--connect-timeout", "15", "--max-time", "120", url])
 
 
 def accessions(ids, mapping):
@@ -21,9 +23,25 @@ def accessions(ids, mapping):
                    for p, _, a, *_ in [line.split("\t")] if p.upper() in wanted})
 
 
+def mapped_keys(ids):
+    try:
+        mapping = gzip.decompress(fetch(SIFTS)).decode()
+        keys = accessions(ids, mapping)
+        if keys:
+            return keys, mapping.splitlines()[0]
+    except (subprocess.CalledProcessError, gzip.BadGzipFile, EOFError, ValueError) as exc:
+        print("SIFTS download failed", exc, flush=True)
+    # Derived from the SIFTS pdb_chain_uniprot table at the URL above.
+    snapshot = Path(__file__).with_name("sifts-accessions.txt")
+    release, digest, *keys = snapshot.read_text().splitlines()
+    if hashlib.sha256("\n".join(ids).encode()).hexdigest() != digest:
+        raise ValueError("SIFTS fallback does not match the PDB manifest")
+    print("::warning::Using bundled SIFTS accessions", release, len(keys), flush=True)
+    return keys, "bundled " + release
+
+
 def build(ids, base):
-    mapping = gzip.decompress(fetch(SIFTS)).decode()
-    keys = accessions(ids, mapping)
+    keys, source = mapped_keys(ids)
     if not keys:
         raise ValueError("No SIFTS matches")
     index = {}
@@ -42,7 +60,7 @@ def build(ids, base):
             print("UniProt cached", len(index), "of", len(keys), flush=True)
         time.sleep(0.3)
     missing = sorted(set(keys) - index.keys())
-    report = dict(sifts=mapping.splitlines()[0], requested=len(keys),
+    report = dict(sifts=source, requested=len(keys),
                   cached=len(index), missing=missing)
     (base / "uniprot-coverage.json").write_text(json.dumps(report, indent=2))
     print("UniProt cached", len(index), "missing", len(missing))
