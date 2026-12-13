@@ -166,6 +166,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("ids", type=Path)
     ap.add_argument("--release", type=date.fromisoformat, help="Discover entries first released on this date")
+    ap.add_argument("--require-bulk", action="store_true")
     ap.add_argument("--cache", required=True, type=Path)
     ap.add_argument("--predictions", type=Path, nargs="+", default=[], help="DeepTMHMM2 predictions.json for pending.fasta")
     args = ap.parse_args()
@@ -176,7 +177,8 @@ def main():
     ids = args.ids.read_text().split()
     structures, errors = cached_many(ids, structure, args.cache / "structures", 3)
     accs = {acc for r in structures.values() for c in r["chains"].values() for acc in c["mapping"]}
-    features, failures = cached_many(accs, uniprot, args.cache / "uniprot", 5)
+    from bulk_uniprot import resolve
+    features, failures = resolve(accs, args.cache, cached_many, uniprot, args.require_bulk)
     print("Structures", len(structures), "errors",errors,"accessions",len(accs),"lookup errors",failures,flush=True)
     refs = {}
     for name in ("index", "status"):

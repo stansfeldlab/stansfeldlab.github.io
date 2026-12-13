@@ -1,0 +1,65 @@
+"""Build one shared feature index and look up only worker cache misses."""
+import gzip
+import json
+import subprocess
+import time
+from urllib.parse import urlencode
+
+SIFTS = "https://ftp.ebi.ac.uk/pub/databases/msd/sifts/flatfiles/tsv/pdb_chain_uniprot.tsv.gz"
+INDEX = "uniprot-features.json.gz"
+
+
+def fetch(url):
+    # curl respects Retry-After on 429 and backs off on transient failures.
+    return subprocess.check_output(["curl", "-fsSL", "--retry", "5",
+                                    "--max-time", "120", url])
+
+
+def accessions(ids, mapping):
+    wanted = set(ids)
+    return sorted({a for line in mapping.splitlines() if not line.startswith("#")
+                   for p, _, a, *_ in [line.split("\t")] if p.upper() in wanted})
+
+
+def build(ids, base):
+    mapping = gzip.decompress(fetch(SIFTS)).decode()
+    keys = accessions(ids, mapping)
+    if not keys:
+        raise ValueError("No SIFTS matches")
+    index = {}
+    for start in range(0, len(keys), 100):
+        group = keys[start:start+100]
+        params = urlencode(dict(query="accession:(" + " OR ".join(group) + ")",
+                                size=500, format="json",
+                                fields="accession,ft_transmem,ft_intramem,sequence"))
+        rows = json.loads(fetch("https://rest.uniprot.org/uniprotkb/search?" + params))
+        for row in rows["results"]:
+            key = row["primaryAccession"]
+            if key in group and row.get("sequence"):
+                index[key] = [f for f in row.get("features", [])
+                              if f["type"] in ("Transmembrane", "Intramembrane")]
+        if start % 2000 == 0:
+            print("UniProt cached", len(index), "of", len(keys), flush=True)
+        time.sleep(0.3)
+    missing = sorted(set(keys) - index.keys())
+    report = dict(sifts=mapping.splitlines()[0], requested=len(keys),
+                  cached=len(index), missing=missing)
+    (base / "uniprot-coverage.json").write_text(json.dumps(report, indent=2))
+    print("UniProt cached", len(index), "missing", len(missing))
+    if len(index) < 0.95 * len(keys):
+        raise ValueError("Low coverage would flood the per-worker fallback")
+    with gzip.open(base / INDEX, "wt") as out:
+        json.dump(index, out, separators=(",", ":"))
+
+
+def resolve(keys, cache, cached_many, lookup, required=False):
+    path = cache / INDEX
+    hits = {}
+    if required or path.exists():
+        with gzip.open(path, "rt") as source:
+            index = json.load(source)
+        hits = {k: index[k] for k in keys if k in index}
+        print("Shared UniProt hits", len(hits), "of", len(keys), flush=True)
+    extra, failures = cached_many(set(keys) - hits.keys(), lookup, cache / "uniprot", 1)
+    hits.update(extra)
+    return hits, failures
