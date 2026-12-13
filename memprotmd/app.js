@@ -257,8 +257,7 @@
       TCDB: '<path d="M4 18h48M4 38h48" stroke="#daa126" stroke-width="4" stroke-dasharray=".3 5"/><path d="M3 23h50v10H3z" fill="#f8d888" opacity=".5"/>' +
         '<path d="M9 11q20 17 0 34h10q13-17 0-34z" fill="#3671c8" stroke="#2452a2"/><path d="M47 11Q27 28 47 45H37q-13-17 0-34z" fill="#219478" stroke="#13735e"/>' +
         '<path d="M28 40V6m-5 6 5-6 5 6" stroke="#c8003f" stroke-width="3"/><circle cx="28" cy="48" r="4" fill="#c8003f"/>',
-      mpstruc: '<path d="M8 17c0-13 39-16 40 0l-4 22c-1 12-29 12-31 0Z" fill="#bedadf" stroke="#2452a2"/><ellipse cx="28" cy="16" rx="19" ry="10" fill="#5b98c9" stroke="#2452a2"/><ellipse cx="28" cy="16" rx="11" ry="5" fill="#edf5ff" stroke="#2452a2"/>' +
-        '<path d="M9 18l4 20 6 5-2-7-2-13zm16 8 1 17 4 7 4-7-2-17z" fill="#2265b3"/><path d="M18 42l-2-14 2-6 5 7 2 17zm17 4 1-16 5-8 2 6-2 14z" fill="#13836b"/><path d="M44 23l-2 14 1 6 4-7 2-19z" fill="#2265b3"/>'
+      mpstruc: '<image x="5.6" y="5.6" width="44.8" height="44.8" style="image-rendering:pixelated" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAERlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAEKADAAQAAAABAAAAEAAAAAA0VXHyAAAAd0lEQVQ4Ee1TQQqAQAgce1X9/1Cf6C3mbEhTxIYQdElYdnR0FnE1wMMmw42Zzc5wjx9IZqJqMEbuiY+EUevKeGgVtjh40gp+9L4ehSlQudlCKHg7xEV/b6Hy4iX3FwC+H+NLXzlmqwulOMeusRPWZUqit74UVH4DLZyFDwm9MPoAAAAASUVORK5CYII="/>'
     };
     return '<svg aria-hidden="true" focusable="false" width="48" height="48" viewBox="0 0 56 56" fill="none" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" style="flex:none;background:#f2f6fc;border-radius:10px;padding:4px">' + art[key] + '</svg>';
   }
