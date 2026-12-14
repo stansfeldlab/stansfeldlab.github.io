@@ -100,9 +100,13 @@ def structure(pid):
 
 def uniprot(acc):
     data = json.loads(download(f"https://rest.uniprot.org/uniprotkb/{acc}.json"))
+    from bulk_uniprot import obsolete, tm_features
     if "sequence" not in data:
+        retired = obsolete(acc, data, download)
+        if retired:
+            return retired
         raise ValueError(f"Missing sequence for {acc}")
-    return [f for f in data.get("features", []) if f["type"] in ("Transmembrane", "Intramembrane")]
+    return tm_features(data)
 
 
 def cached_many(keys, fetch, directory, workers):
@@ -178,8 +182,9 @@ def main():
     structures, errors = cached_many(ids, structure, args.cache / "structures", 3)
     accs = {acc for r in structures.values() for c in r["chains"].values() for acc in c["mapping"]}
     from bulk_uniprot import resolve
-    features, failures = resolve(accs, args.cache, cached_many, uniprot, args.require_bulk)
-    print("Structures", len(structures), "errors",errors,"accessions",len(accs),"lookup errors",failures,flush=True)
+    features, failures, retired = resolve(accs, args.cache, cached_many, uniprot, args.require_bulk)
+    print("Structures", len(structures), "errors",errors,"accessions",len(accs),"lookup errors",failures,
+          "obsolete",len(retired),flush=True)
     refs = {}
     for name in ("index", "status"):
         p = args.cache / (name + ".json")
@@ -266,7 +271,8 @@ def main():
                 call = "no qualifying span"
             chains[cid] = dict(author=chain.get("author"), call=call, accessions=list(chain["mapping"]),
                                sequence_id=uid, observed_residues=len(observed),
-                               prediction=prediction, evidence=evidence, notes=notes)
+                               prediction=prediction, evidence=evidence, notes=notes,
+                               obsolete_accessions={a: retired[a] for a in chain["mapping"] if a in retired})
         calls = {c["call"] for c in chains.values()}
         verdict = next((x for x in ["integral candidate","needs review","awaiting prediction",
                                     "no qualifying span","no observed CA"] if x in calls),"no protein chains")
@@ -327,7 +333,11 @@ def main():
             e["structural_check"]["status"] for r in chains_out for c in r["chains"].values()
             for e in c["evidence"] if "structural_check" in e)),
         "remaining_unique_sequences": len(pending), "structure_errors": errors,
-        "uniprot_errors": failures, "decisions": dict(Counter(r["call"] for r in output)),
+        "uniprot_errors": failures,
+        "uniprot_obsolete": {"accessions": len(retired),
+                             "replaced": sum(bool(v["replacement"]) for v in retired.values()),
+                             "by_reason": dict(Counter(v["detail"] or v["reason"] for v in retired.values()))},
+        "decisions": dict(Counter(r["call"] for r in output)),
     }, indent=2) + "\n")
     print(Counter(r["call"] for r in output),"pending unique sequences",len(pending),
           "index",refs["index"]["updated"],"status",refs["status"]["written"],flush=True)
