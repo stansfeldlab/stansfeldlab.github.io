@@ -1,0 +1,171 @@
+name: CCD2MD MemProtMD test
+# Runs CCD2MD on published MemProtMD ready.pdb files and checks the actual outputs.
+# Input preparation (terminal O1/O2) is done here by tools/ccd2md-test, not in CCD2MD.
+# Results stay in the run summary and artifacts; nothing is written to S3.
+on:
+  workflow_dispatch:
+    inputs:
+      pdb_ids:
+        description: PDB IDs with a MemProtMD default_dppc simulation, space or comma separated
+        required: true
+        default: 1qd6 1py6 2x9k 7aky
+      ccd2md_ref:
+        description: CCD2AT tag or commit to install
+        required: true
+        default: v1.6.0
+permissions:
+  contents: read
+concurrency:
+  group: ccd2md-memprotmd-test
+  cancel-in-progress: false
+env:
+  CCD2MD_COMMAND: -mem -l DPPC:1 -u DPPC:1 -St -mdef -rCGeq
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      ids: ${{ steps.ids.outputs.ids }}
+    steps:
+      - id: ids
+        env:
+          RAW: ${{ inputs.pdb_ids }}
+          REF: ${{ inputs.ccd2md_ref }}
+        run: |
+          set -euo pipefail
+          [[ "$REF" =~ ^[A-Za-z0-9._/-]{1,64}$ ]] || { echo "::error::invalid ccd2md_ref"; exit 1; }
+          ids=$(printf '%s' "$RAW" | tr ',[:upper:]' ' [:lower:]' | xargs -n1 | sort -u)
+          [ -n "$ids" ] || { echo "::error::no IDs"; exit 1; }
+          for id in $ids; do [[ "$id" =~ ^[0-9][0-9a-z]{3}$ ]] || { echo "::error::invalid PDB ID $id"; exit 1; }; done
+          [ "$(echo "$ids" | wc -l)" -le 20 ] || { echo "::error::at most 20 IDs per run"; exit 1; }
+          echo "ids=$(echo "$ids" | jq -R . | jq -sc .)" >> "$GITHUB_OUTPUT"
+
+  run:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        id: ${{ fromJSON(needs.plan.outputs.ids) }}
+    defaults:
+      run:
+        shell: bash -el {0}
+    env:
+      ID: ${{ matrix.id }}
+      REF: ${{ inputs.ccd2md_ref }}
+      OMP_NUM_THREADS: 4
+      PYTHONUNBUFFERED: 1
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: tools/ccd2md-test
+
+      - name: Set up GROMACS and Python
+        uses: mamba-org/setup-micromamba@f457c30a868e4760d3a6fcea5f25dc655b8edf39 # v3.2.1
+        with:
+          environment-name: ccd2md
+          create-args: python=3.12 gromacs=2025.4 rdkit pip
+          init-shell: bash
+          cache-environment: true
+
+      - name: Install CCD2MD (read-only deploy key) and pinned dependencies
+        env:
+          DEPLOY_KEY: ${{ secrets.CCD2AT_DEPLOY_KEY }}
+        run: |
+          set -euo pipefail
+          [ -n "$DEPLOY_KEY" ] || { echo "::error::CCD2AT_DEPLOY_KEY secret is not set"; exit 1; }
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/ccd2at && chmod 600 ~/.ssh/ccd2at
+          ssh-keyscan -t ed25519 github.com 2>/dev/null > ~/.ssh/github_host
+          fp=$(ssh-keygen -lf ~/.ssh/github_host | awk '{print $2}')
+          [ "$fp" = "SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU" ] || { echo "::error::unexpected github.com host key $fp"; exit 1; }
+          export GIT_SSH_COMMAND="ssh -i ~/.ssh/ccd2at -o IdentitiesOnly=yes -o UserKnownHostsFile=$HOME/.ssh/github_host"
+          pip install --quiet "ccd2md[membrane] @ git+ssh://git@github.com/pstansfeld/CCD2AT.git@${REF}" \
+            vermouth==0.15.0 mempro==0.9.4 memprod==0.5.1 cg2at-lite==0.9.4
+          rm -f ~/.ssh/ccd2at
+          { echo "### Software"; echo '```'; gmx --version 2>/dev/null | grep -m1 'GROMACS version';
+            pip list 2>/dev/null | grep -iE '^(ccd2md|vermouth|mempro|memprod|cg2at-lite|mdtraj|numpy) '; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Fetch MemProtMD ready.pdb and prepare it
+        run: |
+          set -euo pipefail
+          mkdir -p "work/$ID" && cd "work/$ID"
+          url="https://memprotmd.bioch.ox.ac.uk/data/memprotmd/simulations/${ID}_default_dppc/files/structures/ready.pdb"
+          curl -fsSL --retry 3 -o "$ID-ready.pdb" "$url"
+          grep -q '^ATOM  ' "$ID-ready.pdb" || { echo "::error::$url is not a PDB file"; exit 1; }
+          printf '%s\t%s\t%s\n' "$url" "$(stat -c %s "$ID-ready.pdb")" "$(sha256sum "$ID-ready.pdb" | cut -d' ' -f1)" > source.tsv
+          python -I "$GITHUB_WORKSPACE/tools/ccd2md-test/prepare_ready.py" "$ID-ready.pdb" "$ID-prepared.pdb" prepare.json
+
+      - name: Run CCD2MD
+        run: |
+          set -uo pipefail
+          cd "work/$ID"
+          echo "ccd2at_hdf5 $ID-prepared.pdb $ID.pdb $CCD2MD_COMMAND" > command.txt
+          code=0
+          timeout 220m ccd2at_hdf5 "$ID-prepared.pdb" "$ID.pdb" $CCD2MD_COMMAND > trial.log 2>&1 || code=$?
+          echo "$code" > exit.status
+          tail -n 20 trial.log
+
+      - name: Verify outputs
+        if: always()
+        run: |
+          set -euo pipefail
+          cd "work/$ID"
+          python -I "$GITHUB_WORKSPACE/tools/ccd2md-test/verify_output.py" "$ID" . result.json
+          [ -s "$ID.pdb" ] && sha256sum "$ID.pdb" topol.top > SHA256SUMS || true
+
+      - name: Keep results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ccd2md-${{ matrix.id }}
+          retention-days: 14
+          if-no-files-found: warn
+          path: |
+            work/${{ matrix.id }}/*.json
+            work/${{ matrix.id }}/source.tsv
+            work/${{ matrix.id }}/command.txt
+            work/${{ matrix.id }}/exit.status
+            work/${{ matrix.id }}/trial.log
+            work/${{ matrix.id }}/SHA256SUMS
+            work/${{ matrix.id }}/${{ matrix.id }}-prepared.pdb
+            work/${{ matrix.id }}/${{ matrix.id }}.pdb
+            work/${{ matrix.id }}/topol.top
+            work/${{ matrix.id }}/*.itp
+            work/${{ matrix.id }}/${{ matrix.id }}_CG2AT/FINAL/structure_quality.dat
+
+      - name: Fail the job on an unexpected failure
+        run: |
+          outcome=$(python -I -c 'import json;print(json.load(open("work/'"$ID"'/result.json"))["outcome"])')
+          echo "$ID: $outcome"
+          [ "$outcome" != fail ]
+
+  summary:
+    needs: run
+    if: always() && needs.run.result != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ccd2md-*
+          path: results
+      - name: Per-entry outcomes
+        run: |
+          set -euo pipefail
+          python3 -I - <<'EOF' >> "$GITHUB_STEP_SUMMARY"
+          import glob, json
+          print('### CCD2MD on MemProtMD ready.pdb\n')
+          print('| ID | Outcome | Residues in/out | BB RMSD aligned (Å) | Terminal O fixed | Gaps (Å) | Problems |')
+          print('|---|---|---|---|---|---|---|')
+          for f in sorted(glob.glob('results/ccd2md-*/result.json')):
+              r = json.load(open(f)); p = r['prepare']
+              rmsd = ', '.join(str(x['aligned']) for x in r.get('bb_rmsd', [])) or '–'
+              gaps = ', '.join(f"{g['distance']}{' ⚠' if g['known_cg2at_mismatch'] else ''}" for g in p['gaps']) or '–'
+              io = f"{r.get('residues_in', p['residues'])}/{r.get('residues_out', '–')}"
+              probs = '; '.join(r['problems'] + r['errors'][-1:])[:160] or '–'
+              print(f"| {r['id'].upper()} | {r['outcome']} | {io} | {rmsd} | {', '.join(p['terminal_o_renamed']) or '–'} | {gaps} | {probs} |")
+          print('\n⚠ C–N gap of 3.5–5 Å: CG2AT splits the atomistic chain but not the coarse-grained one.')
+          EOF
