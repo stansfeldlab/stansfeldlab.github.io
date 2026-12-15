@@ -8,6 +8,7 @@ prepare.json and <id>_CG2AT/FINAL/structure_quality.dat.
 import collections
 import importlib.util
 import json
+import math
 import os
 import re
 import sys
@@ -20,14 +21,14 @@ WATER = {'SOL', 'TIP3', 'HOH', 'WAT'}
 
 
 def cg2at_has_gap_fix():
-    """True when the installed cg2at-lite merges gapped chains back for its RMSD check
+    """True when the installed cg2at-lite keeps chain breaks at missing residues
     (pstansfeld/cg2at-lite#41). Reads the source rather than importing it: importing
     cg2at_lite.bin parses the command line."""
     spec = importlib.util.find_spec('cg2at_lite')
     if spec is None or not spec.submodule_search_locations:
         return False
-    src = os.path.join(list(spec.submodule_search_locations)[0], 'bin', 'at_mod_p.py')
-    return os.path.exists(src) and 'def regroup_by_cg_chains' in open(src).read()
+    src = os.path.join(list(spec.submodule_search_locations)[0], 'bin', 'at_mod.py')
+    return os.path.exists(src) and 'def cg_chain_break' in open(src).read()
 
 
 def sequence(path):
@@ -39,6 +40,21 @@ def sequence(path):
                 seq.append('HIS' if l[17:20] in HIS else l[17:20])
                 prev = k
     return seq
+
+
+def chain_breaks(path, cutoff=2.0):
+    """Number of consecutive protein residues whose C-N distance shows no peptide bond."""
+    n, prev_c, prev_k = 0, None, None
+    for l in open(path):
+        if not (l.startswith('ATOM  ') and l[17:20] in AMINO):
+            continue
+        k, name = (l[21], l[22:27]), l[12:16].strip()
+        xyz = tuple(float(l[i:i + 8]) for i in (30, 38, 46))
+        if name == 'N' and prev_c is not None and k != prev_k and math.dist(prev_c, xyz) > cutoff:
+            n += 1
+        if name == 'C':
+            prev_c, prev_k = xyz, k
+    return n
 
 
 def main(pid, wd, out):
@@ -63,6 +79,11 @@ def main(pid, wd, out):
         r['water_atoms'] = sum(v for k, v in names.items() if k in WATER)
         if not r['sequence_identical']:
             problems.append('protein sequence differs from input')
+        # residues missing from the input must stay a chain break, never be bonded across
+        r['chain_breaks_out'] = chain_breaks(final)
+        if r['chain_breaks_out'] < len(r['prepare']['gaps']):
+            problems.append(f"gap bonded across missing residues ({len(r['prepare']['gaps'])} gaps in, "
+                            f"{r['chain_breaks_out']} breaks out)")
         if not r['lipid_atoms']:
             problems.append('no lipids')
         if not r['water_atoms']:

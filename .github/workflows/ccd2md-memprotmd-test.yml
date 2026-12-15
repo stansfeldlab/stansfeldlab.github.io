@@ -179,5 +179,5 @@ jobs:
               io = f"{r.get('residues_in', p['residues'])}/{r.get('residues_out', '–')}"
               probs = '; '.join(r['problems'] + r['errors'][-1:])[:160] or '–'
               print(f"| {r['id'].upper()} | {r['outcome']} | {io} | {rmsd} | {', '.join(p['terminal_o_renamed']) or '–'} | {gaps} | {probs} |")
-          print('\n⚠ C–N gap over 3.5 Å: CG2AT splits the atomistic chain but not the coarse-grained one; cg2at-lite without pstansfeld/cg2at-lite#41 stops in its RMSD check.')
+          print('\n⚠ C–N gap over 3.5 Å: residues missing from the structure. They must stay a chain break; cg2at-lite without pstansfeld/cg2at-lite#41 joins the coarse-grained chain across them and stops.')
           EOF

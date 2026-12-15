@@ -5,10 +5,11 @@ MemProtMD names the two C-terminal oxygens O1/O2 (GROMOS). martinize2 0.15 rejec
 second terminal oxygen supplied in the input (O2 or OXT) because it rebuilds OXT itself,
 so O1 is renamed O and O2 is dropped. CG2AT reads O1/O2 as O, so nothing downstream needs O2.
 
-Also reports backbone gaps. CG2AT starts a new atomistic chain when a C-N distance exceeds
-3.5 A, while the coarse-grained chain stays joined. cg2at-lite up to 0.9.4 then stops in its RMSD
-check (e.g. 7AKY, 1QD6), so every such gap is flagged; verify_output.py decides whether the
-installed cg2at-lite has the fix (pstansfeld/cg2at-lite#41).
+Also reports backbone gaps (C-N over 3.5 A), which mark residues missing from the experimental
+structure (7AKY: retinal lysine 204; 1QD6: PHE D30). They are kept and must stay chain breaks.
+cg2at-lite up to 0.9.4 joins the coarse-grained chain across them and stops in its RMSD check;
+verify_output.py decides whether the installed cg2at-lite has the fix (pstansfeld/cg2at-lite#41)
+and checks the final structure is not bonded across a gap.
 
 Usage: prepare_ready.py input.pdb output.pdb report.json
 """
