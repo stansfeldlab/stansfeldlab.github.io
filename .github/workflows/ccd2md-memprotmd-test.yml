@@ -109,7 +109,7 @@ jobs:
             pip list 2>/dev/null | grep -iE '^(ccd2md|vermouth|mempro|memprod|cg2at-lite|mdtraj|numpy) ';
             echo "cg2at-lite requested: $CG2AT_REF"; echo "mempro requested: $MEMPRO_REF"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Fetch MemProtMD ready.pdb and prepare it
+      - name: Fetch MemProtMD ready.pdb and the deposited entry, and prepare
         run: |
           set -euo pipefail
           mkdir -p "work/$ID" && cd "work/$ID"
@@ -117,6 +117,11 @@ jobs:
           curl -fsSL --retry 3 -o "$ID-ready.pdb" "$url"
           grep -q '^ATOM  ' "$ID-ready.pdb" || { echo "::error::$url is not a PDB file"; exit 1; }
           printf '%s\t%s\t%s\n' "$url" "$(stat -c %s "$ID-ready.pdb")" "$(sha256sum "$ID-ready.pdb" | cut -d' ' -f1)" > source.tsv
+          # the deposited mmCIF carries the author numbering that ready.pdb and the outputs lose
+          cif="https://files.rcsb.org/download/${ID^^}.cif"
+          curl -fsSL --retry 3 -o "$ID-deposited.cif" "$cif"
+          grep -qi "^_entry.id *${ID}\b" "$ID-deposited.cif" || { echo "::error::$cif is not entry $ID"; exit 1; }
+          printf '%s\t%s\t%s\n' "$cif" "$(stat -c %s "$ID-deposited.cif")" "$(sha256sum "$ID-deposited.cif" | cut -d' ' -f1)" >> source.tsv
           python -I "$GITHUB_WORKSPACE/tools/ccd2md-test/prepare_ready.py" "$ID-ready.pdb" "$ID-prepared.pdb" prepare.json
 
       - name: Run CCD2MD
@@ -128,6 +133,16 @@ jobs:
           timeout 220m ccd2at_hdf5 "$ID-prepared.pdb" "$ID.pdb" $CCD2MD_COMMAND > trial.log 2>&1 || code=$?
           echo "$code" > exit.status
           tail -n 20 trial.log
+
+      - name: Map the deposited (author) residue numbering onto the outputs
+        if: always()
+        run: |
+          set -uo pipefail
+          cd "work/$ID"
+          if [ -s "$ID.pdb" ] && [ -s "$ID-deposited.cif" ]; then
+            python -I "$GITHUB_WORKSPACE/tools/ccd2md-test/map_author_numbering.py" "$ID.pdb" "$ID-deposited.cif" \
+              "$ID-author-map.tsv" "$ID-author.pdb" author-map.json > /dev/null || echo "::warning::author numbering map failed for $ID"
+          fi
 
       - name: Verify outputs
         if: always()
@@ -156,6 +171,8 @@ jobs:
             work/${{ matrix.id }}/topol.top
             work/${{ matrix.id }}/*.itp
             work/${{ matrix.id }}/${{ matrix.id }}_CG2AT/FINAL/structure_quality.dat
+            work/${{ matrix.id }}/${{ matrix.id }}-author-map.tsv
+            work/${{ matrix.id }}/${{ matrix.id }}-author.pdb
 
       - name: Collect the CG system for diagnosis
         id: debug
@@ -211,14 +228,20 @@ jobs:
           python3 -I - <<'EOF' >> "$GITHUB_STEP_SUMMARY"
           import glob, json
           print('### CCD2MD on MemProtMD ready.pdb\n')
-          print('| ID | Outcome | Residues in/out | BB RMSD aligned (Å) | Terminal O fixed | Gaps (Å) | Problems |')
-          print('|---|---|---|---|---|---|---|')
+          print('| ID | Outcome | Residues in/out | BB RMSD aligned (Å) | Terminal O fixed | Gaps (Å) | Author numbering | Problems |')
+          print('|---|---|---|---|---|---|---|---|')
           for f in sorted(glob.glob('results/ccd2md-*/result.json')):
               r = json.load(open(f)); p = r['prepare']
               rmsd = ', '.join(str(x['aligned']) for x in r.get('bb_rmsd', [])) or '–'
               gaps = ', '.join(f"{g['distance']}{' ⚠' if g['known_cg2at_mismatch'] else ''}" for g in p['gaps']) or '–'
               io = f"{r.get('residues_in', p['residues'])}/{r.get('residues_out', '–')}"
               probs = '; '.join(r['problems'] + r['errors'][-1:])[:160] or '–'
-              print(f"| {r['id'].upper()} | {r['outcome']} | {io} | {rmsd} | {', '.join(p['terminal_o_renamed']) or '–'} | {gaps} | {probs} |")
+              m = r.get('author_map') or {}
+              auth = ', '.join(f"{c['auth_asym_id']}{'/' + '/'.join(c['equivalent_copies']) if c.get('equivalent_copies') else ''} {c['from']}–{c['to']}"
+                               for c in m.get('chains', []) if 'auth_asym_id' in c) or '–'
+              auth += ''.join(f"; gap {g['after']}–{g['before']}: {', '.join(g['modelled_but_not_simulated']) or ''}"
+                              f"{' + ' if g['modelled_but_not_simulated'] and g['not_modelled_in_entry'] else ''}"
+                              f"{str(g['not_modelled_in_entry']) + ' not modelled' if g['not_modelled_in_entry'] else ''}" for g in m.get('gaps', []))
+              print(f"| {r['id'].upper()} | {r['outcome']} | {io} | {rmsd} | {', '.join(p['terminal_o_renamed']) or '–'} | {gaps} | {auth} | {probs} |")
           print('\n⚠ C–N gap over 3.5 Å: residues missing from the structure. They must stay a chain break; cg2at-lite without pstansfeld/cg2at-lite#41 joins the coarse-grained chain across them and stops.')
           EOF

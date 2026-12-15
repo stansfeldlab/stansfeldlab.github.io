@@ -88,6 +88,14 @@ def main(pid, wd, out):
             problems.append('no lipids')
         if not r['water_atoms']:
             problems.append('no water')
+        # the deposited (author) numbering must map onto every output residue
+        amap = os.path.join(wd, 'author-map.json')
+        if os.path.exists(amap):
+            r['author_map'] = json.load(open(amap))
+            if not r['author_map']['all_mapped']:
+                problems.append('author numbering not mapped')
+        else:
+            problems.append('no author numbering map')
     else:
         problems.append('no final system')
     if not os.path.exists(os.path.join(wd, 'topol.top')):

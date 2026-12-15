@@ -1,0 +1,277 @@
+#!/usr/bin/env python3
+"""Map the protein residues of a CCD2MD output back to the deposited (author) numbering.
+
+MemProtMD ready.pdb renumbers residues straight through gaps with blank chain IDs, and CG2AT
+numbers each output chain from 0, so the experimental numbering is not in the outputs. Every
+output residue comes from one modelled residue of the deposited entry, so each output chain is
+matched, by sequence, to a contiguous run of modelled residues of one deposited chain. Identical
+chains (homo-oligomers) are told apart by superposing CA atoms; residues are never guessed: an
+output chain without an exact match is reported unmapped.
+
+Writes (nothing in the simulation files is changed):
+  MAP.tsv     one row per output residue: output chain/residue, author chain/number/insertion
+              code, label_asym_id/label_seq_id and residue names
+  AUTHOR.pdb  the final PDB with author chain IDs, numbers and insertion codes on protein residues
+  MAP.json    summary: chains, CA RMSD after superposition, and what lies in each gap
+
+Usage: map_author_numbering.py FINAL.pdb DEPOSITED.cif MAP.tsv AUTHOR.pdb MAP.json
+"""
+import itertools
+import json
+import math
+import sys
+
+import numpy as np
+
+STANDARD = {'ALA', 'ARG', 'ASN', 'ASP', 'CYS', 'GLN', 'GLU', 'GLY', 'HIS', 'ILE', 'LEU', 'LYS',
+            'MET', 'PHE', 'PRO', 'SER', 'THR', 'TRP', 'TYR', 'VAL'}
+# force-field names used in outputs, and common modified residues, to their standard residue
+ALIASES = {'HSD': 'HIS', 'HSE': 'HIS', 'HSP': 'HIS', 'HID': 'HIS', 'HIE': 'HIS', 'HIP': 'HIS',
+           'CYX': 'CYS', 'CYM': 'CYS', 'ASH': 'ASP', 'GLH': 'GLU', 'LYN': 'LYS', 'MSE': 'MET'}
+MAX_ASSIGNMENTS = 20000
+TIE = 0.05  # A; assignments this close to the best fit are equally good (identical copies)
+
+
+def tokens(text):
+    """mmCIF tokens: quoted strings end at a quote followed by whitespace; ;-delimited text fields."""
+    lines, i = text.splitlines(), 0
+    while i < len(lines):
+        line = lines[i]
+        if line.startswith(';'):
+            buf = [line[1:]]
+            i += 1
+            while i < len(lines) and not lines[i].startswith(';'):
+                buf.append(lines[i])
+                i += 1
+            yield '\n'.join(buf)
+            i += 1
+            continue
+        j, n = 0, len(line)
+        while j < n:
+            c = line[j]
+            if c.isspace():
+                j += 1
+            elif c == '#':
+                break
+            elif c in '\'"':
+                k = j + 1
+                while k < n and not (line[k] == c and (k + 1 == n or line[k + 1].isspace())):
+                    k += 1
+                yield line[j + 1:k]
+                j = k + 1
+            else:
+                k = j
+                while k < n and not line[k].isspace():
+                    k += 1
+                yield line[j:k]
+                j = k
+        i += 1
+
+
+def categories(path, wanted):
+    """{category: list of row dicts} for the wanted categories (loops and single-row items)."""
+    out, toks = {w: [] for w in wanted}, list(tokens(open(path).read()))
+    i = 0
+    while i < len(toks):
+        t = toks[i]
+        if t == 'loop_':
+            names, i = [], i + 1
+            while i < len(toks) and toks[i].startswith('_'):
+                names.append(toks[i])
+                i += 1
+            values = []
+            while i < len(toks) and not toks[i].startswith('_') and toks[i] != 'loop_' and not toks[i].startswith('data_'):
+                values.append(toks[i])
+                i += 1
+            cat = names[0].split('.')[0][1:] if names else ''
+            if cat in out:
+                keys = [n.split('.', 1)[1] for n in names]
+                out[cat] += [dict(zip(keys, values[k:k + len(keys)])) for k in range(0, len(values), len(keys))]
+        elif t.startswith('_') and '.' in t:
+            cat, key = t[1:].split('.', 1)
+            if cat in out and i + 1 < len(toks):
+                if not out[cat]:
+                    out[cat].append({})
+                out[cat][0][key] = toks[i + 1]
+            i += 2
+        else:
+            i += 1
+    return out
+
+
+def standard(name, parents):
+    name = ALIASES.get(name, name)
+    return parents.get(name, name)
+
+
+def deposited_chains(cif):
+    """{auth_asym_id: [residue dict, ...]} of modelled polymer residues, first model and altloc."""
+    cats = categories(cif, ['atom_site', 'pdbx_struct_mod_residue'])
+    parents = {r['label_comp_id']: r['parent_comp_id'] for r in cats['pdbx_struct_mod_residue']
+               if r.get('parent_comp_id', '?') not in '?.'}
+    chains, seen, model = {}, set(), None
+    for a in cats['atom_site']:
+        model = model or a.get('pdbx_PDB_model_num', '1')
+        if a.get('pdbx_PDB_model_num', '1') != model or a.get('label_seq_id', '.') in '.?':
+            continue
+        name = standard(a['label_comp_id'], parents)
+        if name not in STANDARD:
+            continue
+        key = (a['auth_asym_id'], a['label_seq_id'])
+        if key not in seen:
+            if any(r['label_seq_id'] == a['label_seq_id'] for r in chains.get(a['auth_asym_id'], [])[-1:]):
+                continue  # microheterogeneity: keep the first residue at this position
+            seen.add(key)
+            icode = a.get('pdbx_PDB_ins_code', '?')
+            chains.setdefault(a['auth_asym_id'], []).append({
+                'auth_asym_id': a['auth_asym_id'], 'auth_seq_id': a['auth_seq_id'],
+                'ins_code': '' if icode in '?.' else icode, 'label_asym_id': a['label_asym_id'],
+                'label_seq_id': a['label_seq_id'], 'resname': a['label_comp_id'], 'std': name, 'ca': None})
+        res = chains[a['auth_asym_id']][-1]
+        if a['label_atom_id'] == 'CA' and res['ca'] is None and res['label_seq_id'] == a['label_seq_id']:
+            res['ca'] = (float(a['Cartn_x']), float(a['Cartn_y']), float(a['Cartn_z']))
+    return chains
+
+
+def output_chains(pdb):
+    """Protein chains of the final PDB, split where the chain ID changes or a C-N distance shows no bond."""
+    chains, prev_c, prev_key = [], None, None
+    for idx, l in enumerate(open(pdb)):
+        if not l.startswith(('ATOM  ', 'HETATM')):
+            continue
+        name = standard(l[17:21].strip(), {})
+        if name not in STANDARD:
+            continue
+        key = (l[21], l[22:27])
+        atom, xyz = l[12:16].strip(), (float(l[30:38]), float(l[38:46]), float(l[46:54]))
+        if key != prev_key:
+            new = not chains or l[21] != chains[-1][-1]['chain']
+            if atom == 'N' and prev_c is not None and math.dist(prev_c, xyz) > 2.0:
+                new = True
+            if new:
+                chains.append([])
+            chains[-1].append({'chain': l[21], 'resid': l[22:26].strip(), 'icode': l[26].strip(),
+                               'resname': l[17:21].strip(), 'std': name, 'ca': None, 'lines': []})
+            prev_key = key
+        res = chains[-1][-1]
+        res['lines'].append(idx)
+        if atom == 'CA' and res['ca'] is None:
+            res['ca'] = xyz
+        if atom == 'C':
+            prev_c = xyz
+    return chains
+
+
+def kabsch_rmsd(p, q):
+    p, q = np.asarray(p) - np.mean(p, axis=0), np.asarray(q) - np.mean(q, axis=0)
+    u, _, vt = np.linalg.svd(p.T @ q)
+    d = np.sign(np.linalg.det(u @ vt))
+    rot = u @ np.diag([1, 1, d]) @ vt
+    return float(np.sqrt(np.mean(np.sum((p @ rot - q) ** 2, axis=1))))
+
+
+def main(final, cif, tsv, author_pdb, summary):
+    dep = deposited_chains(cif)
+    out = output_chains(final)
+    candidates = []
+    for ch in out:
+        seq, found = [r['std'] for r in ch], []
+        for cid, residues in dep.items():
+            dseq = [r['std'] for r in residues]
+            for s in range(len(dseq) - len(seq) + 1):
+                if dseq[s:s + len(seq)] == seq:
+                    found.append((cid, s))
+        candidates.append(found)
+
+    best, tried, scores = None, 0, []
+    options = [c or [None] for c in candidates]
+    for combo in itertools.product(*options):
+        tried += 1
+        if tried > MAX_ASSIGNMENTS:
+            break
+        used, ok = set(), True
+        for ch, pick in zip(out, combo):
+            if pick is None:
+                continue
+            span = {(pick[0], pick[1] + k) for k in range(len(ch))}
+            if used & span:
+                ok = False
+                break
+            used |= span
+        if not ok:
+            continue
+        p, q = [], []
+        for ch, pick in zip(out, combo):
+            if pick is None:
+                continue
+            for k, r in enumerate(ch):
+                d = dep[pick[0]][pick[1] + k]
+                if r['ca'] is not None and d['ca'] is not None:
+                    p.append(r['ca'])
+                    q.append(d['ca'])
+        rmsd = kabsch_rmsd(p, q) if len(p) >= 3 else float('inf')
+        scores.append((rmsd, combo))
+        if best is None or rmsd < best[0]:
+            best = (rmsd, combo)
+
+    combo = best[1] if best else [None] * len(out)
+    ties = [c for r, c in scores if best and r - best[0] <= TIE]
+    rows, report, lines = [], [], open(final).read().splitlines()
+    for n, (ch, pick) in enumerate(zip(out, combo)):
+        entry = {'output_chain': n, 'residues': len(ch), 'candidates': len(candidates[n])}
+        if pick is None:
+            entry['mapped'] = False
+            report.append(entry)
+            continue
+        residues = dep[pick[0]][pick[1]:pick[1] + len(ch)]
+        for r, d in zip(ch, residues):
+            rows.append([n, r['chain'].strip(), r['resid'], r['icode'], r['resname'], d['auth_asym_id'],
+                         d['auth_seq_id'], d['ins_code'], d['label_asym_id'], d['label_seq_id'], d['resname']])
+            for i in r['lines']:
+                l = lines[i].ljust(80)
+                num = int(d['auth_seq_id'])
+                lines[i] = l[:21] + d['auth_asym_id'][:1] + '%4d' % num + (d['ins_code'][:1] or ' ') + l[27:]
+        first, last = residues[0], residues[-1]
+        # an output chain that fits several deposited copies equally well: same numbering, chain ID undecidable
+        alts = sorted({c[n] for c in ties if c[n] is not None and c[n] != pick})
+        numbering = [(d['auth_seq_id'], d['ins_code']) for d in residues]
+        same = all([(d['auth_seq_id'], d['ins_code']) for d in dep[a[0]][a[1]:a[1] + len(ch)]] == numbering for a in alts)
+        if alts:
+            entry['equivalent_copies'] = [a[0] for a in alts]
+            entry['equivalent_numbering'] = same
+        entry.update({'mapped': same, 'auth_asym_id': pick[0],
+                      'from': first['auth_seq_id'] + first['ins_code'], 'to': last['auth_seq_id'] + last['ins_code'],
+                      'label_seq_from': int(first['label_seq_id']), 'label_seq_to': int(last['label_seq_id'])})
+        report.append(entry)
+
+    # what lies between consecutive output chains of the same deposited chain
+    gaps = []
+    mapped = sorted([e for e in report if 'auth_asym_id' in e], key=lambda e: (e['auth_asym_id'], e['label_seq_from']))
+    for a, b in zip(mapped, mapped[1:]):
+        if a['auth_asym_id'] != b['auth_asym_id']:
+            continue
+        lo, hi = a['label_seq_to'], b['label_seq_from']
+        modelled = [r for r in dep[a['auth_asym_id']] if lo < int(r['label_seq_id']) < hi]
+        gaps.append({'auth_asym_id': a['auth_asym_id'], 'after': a['to'], 'before': b['from'],
+                     'missing_positions': hi - lo - 1,
+                     'modelled_but_not_simulated': ['%s%s %s' % (r['auth_seq_id'], r['ins_code'], r['resname']) for r in modelled],
+                     'not_modelled_in_entry': hi - lo - 1 - len(modelled)})
+
+    with open(tsv, 'w') as f:
+        f.write('output_chain\toutput_chain_id\toutput_resid\toutput_icode\toutput_resname\tauth_asym_id\t'
+                'auth_seq_id\tpdbx_PDB_ins_code\tlabel_asym_id\tlabel_seq_id\tdeposited_resname\n')
+        for r in rows:
+            f.write('\t'.join(str(x) for x in r) + '\n')
+    open(author_pdb, 'w').write('\n'.join(lines) + '\n')
+    scores.sort(key=lambda x: x[0])
+    result = {'chains': report, 'gaps': gaps, 'ca_rmsd_after_superposition': round(best[0], 3) if best else None,
+              'next_best_assignment_rmsd': round(scores[1][0], 3) if len(scores) > 1 else None,
+              'residues_mapped': len(rows), 'residues_out': sum(len(c) for c in out),
+              'ambiguous_chains': sum(len(c) > 1 for c in candidates), 'assignments_tried': tried,
+              'all_mapped': all(e['mapped'] for e in report) and tried <= MAX_ASSIGNMENTS}
+    json.dump(result, open(summary, 'w'), indent=1)
+    print(json.dumps(result))
+
+
+if __name__ == '__main__':
+    main(*sys.argv[1:6])
