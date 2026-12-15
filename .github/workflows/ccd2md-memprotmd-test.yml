@@ -162,18 +162,24 @@ jobs:
         if: always()
         run: |
           set -euo pipefail
-          # Only when CCD2MD did not finish: the CG build and GROMACS inputs/logs, no trajectories
-          [ "$(cat "work/$ID/exit.status" 2>/dev/null || echo missing)" != 0 ] || exit 0
+          # Only when CCD2MD did not finish: the CG build and GROMACS inputs/logs, no trajectories.
+          # No 'exit' here: in this login shell it runs ~/.bash_logout, which returns 1.
+          status=$(cat "work/$ID/exit.status" 2>/dev/null || echo missing)
           cg="work/$ID/${ID}_MemPrO/Rank_1/CG_System_rank_1"
-          [ -d "$cg" ] || { echo "no CG system directory"; exit 0; }
-          mkdir -p "debug/$ID"
-          ( cd "$cg" && find . -maxdepth 1 -type f \( -name '*.gro' -o -name '*.top' -o -name '*.itp' \
-              -o -name '*.mdp' -o -name '*.ndx' -o -name '*.log' -o -name '*.pdb' \) -size -50M -print0 \
-            | xargs -0 -r cp -t "$GITHUB_WORKSPACE/debug/$ID" )
-          cp work/$ID/molecule_*.itp "debug/$ID/" 2>/dev/null || true
-          ( cd "debug/$ID" && sha256sum * > SHA256SUMS )
-          ls -la "debug/$ID"
-          echo "collected=true" >> "$GITHUB_OUTPUT"
+          if [ "$status" = 0 ]; then
+            echo "CCD2MD finished; nothing to collect"
+          elif [ ! -d "$cg" ]; then
+            echo "no CG system directory"
+          else
+            mkdir -p "debug/$ID"
+            ( cd "$cg" && find . -maxdepth 1 -type f \( -name '*.gro' -o -name '*.top' -o -name '*.itp' \
+                -o -name '*.mdp' -o -name '*.ndx' -o -name '*.log' -o -name '*.pdb' \) -size -50M -print0 \
+              | xargs -0 -r cp -t "$GITHUB_WORKSPACE/debug/$ID" )
+            cp work/$ID/molecule_*.itp "debug/$ID/" 2>/dev/null || true
+            ( cd "debug/$ID" && sha256sum * > SHA256SUMS )
+            ls -la "debug/$ID"
+            echo "collected=true" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Keep the CG system of a failed build
         if: always() && steps.debug.outputs.collected == 'true'
