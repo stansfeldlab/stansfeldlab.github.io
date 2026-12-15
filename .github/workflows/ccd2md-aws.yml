@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Obtain a read-only session for the CCD2MD prefix
+      - name: Obtain a read-only session for the two storage layouts
         uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a # v4
         with:
           role-to-assume: ${{ vars.MEMPROTMD_CCD2MD_ROLE_ARN }}
@@ -19,8 +19,12 @@ jobs:
           mask-aws-account-id: true
           retry-max-attempts: 3
           inline-session-policy: >-
-            {"Version":"2012-10-17","Statement":[{"Effect":"Allow","Action":"s3:ListBucket","Resource":"arn:aws:s3:::memprotmd-data","Condition":{"StringEquals":{"s3:prefix":"ccd2md/"}}}]}
+            {"Version":"2012-10-17","Statement":[{"Effect":"Allow","Action":"s3:ListBucket","Resource":"arn:aws:s3:::memprotmd-data","Condition":{"StringEquals":{"s3:prefix":["ccd2md/","pdb/pdb_000022qe/"]}}}]}
       - name: Verify prefix access without exposing object names
         run: |
-          aws s3api list-objects-v2 --bucket memprotmd-data --prefix ccd2md/ --no-paginate --max-keys 1 --query KeyCount --output text
-          echo 'OIDC and ListBucket succeeded for s3://memprotmd-data/ccd2md/. No writes tested.' >> "$GITHUB_STEP_SUMMARY"
+          set -euo pipefail
+          for prefix in pdb/pdb_000022qe/ ccd2md/; do
+            aws s3api list-objects-v2 --bucket memprotmd-data --prefix "$prefix" --no-paginate --max-keys 1 --query KeyCount --output text
+            echo "ListBucket succeeded for s3://memprotmd-data/$prefix" >> "$GITHUB_STEP_SUMMARY"
+          done
+          echo 'Read-only check. No writes tested.' >> "$GITHUB_STEP_SUMMARY"
