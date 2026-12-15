@@ -1,0 +1,36 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Description": "Dedicated GitHub Actions role for MemProtMD CCD2MD delivery",
+  "Resources": {
+    "Publisher": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "RoleName": "MemProtMDCCD2MDPublisher",
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [{
+            "Effect": "Allow",
+            "Principal": {"Federated": {"Fn::Sub": "arn:aws:iam::${AWS::AccountId}:oidc-provider/token.actions.githubusercontent.com"}},
+            "Action": "sts:AssumeRoleWithWebIdentity",
+            "Condition": {"StringEquals": {
+              "token.actions.githubusercontent.com:aud": "sts.amazonaws.com",
+              "token.actions.githubusercontent.com:sub": "repo:stansfeldlab/stansfeldlab.github.io:ref:refs/heads/main"
+            }}
+          }]
+        },
+        "Policies": [{
+          "PolicyName": "CCD2MDCreateAndVerify",
+          "PolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {"Effect":"Allow","Action":"s3:ListBucket","Resource":"arn:aws:s3:::memprotmd-data","Condition":{"StringLike":{"s3:prefix":"ccd2md/*"}}},
+              {"Effect":"Allow","Action":"s3:GetObject","Resource":"arn:aws:s3:::memprotmd-data/ccd2md/*"},
+              {"Effect":"Allow","Action":"s3:PutObject","Resource":"arn:aws:s3:::memprotmd-data/ccd2md/*","Condition":{"StringEquals":{"s3:if-none-match":"*"}}}
+            ]
+          }
+        }]
+      }
+    }
+  },
+  "Outputs": {"RoleArn": {"Value": {"Fn::GetAtt":["Publisher","Arn"]}}}
+}

@@ -1,0 +1,26 @@
+name: Check CCD2MD S3 access
+on:
+  workflow_dispatch:
+permissions:
+  id-token: write
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main' && github.repository == 'stansfeldlab/stansfeldlab.github.io'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Obtain a read-only session for the CCD2MD prefix
+        uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a # v4
+        with:
+          role-to-assume: ${{ vars.MEMPROTMD_CCD2MD_ROLE_ARN }}
+          role-session-name: ccd2md-check-${{ github.run_id }}
+          aws-region: eu-north-1
+          role-duration-seconds: 900
+          mask-aws-account-id: true
+          retry-max-attempts: 3
+          inline-session-policy: >-
+            {"Version":"2012-10-17","Statement":[{"Effect":"Allow","Action":"s3:ListBucket","Resource":"arn:aws:s3:::memprotmd-data","Condition":{"StringEquals":{"s3:prefix":"ccd2md/"}}}]}
+      - name: Verify prefix access without exposing object names
+        run: |
+          aws s3api list-objects-v2 --bucket memprotmd-data --prefix ccd2md/ --no-paginate --max-keys 1 --query KeyCount --output text
+          echo 'OIDC and ListBucket succeeded for s3://memprotmd-data/ccd2md/. No writes tested.' >> "$GITHUB_STEP_SUMMARY"
