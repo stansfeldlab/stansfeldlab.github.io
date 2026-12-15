@@ -1,0 +1,85 @@
+name: Publish CCD2MD input CIF
+# Uploads one deposited mmCIF to pdb/pdb_0000<id>/input/<id>.cif in the PDB-first layout.
+# The file is fetched from RCSB and must match the expected size and SHA-256 before upload.
+# Create-only: an existing object is never replaced; a matching one is reported as verified.
+on:
+  workflow_dispatch:
+    inputs:
+      pdb_id:
+        description: Four-character PDB ID, lowercase (e.g. 22qe)
+        required: true
+      sha256:
+        description: Expected SHA-256 of the deposited CIF (lowercase hex)
+        required: true
+      bytes:
+        description: Expected size in bytes
+        required: true
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: ccd2md-publish-${{ inputs.pdb_id }}
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' && github.repository == 'stansfeldlab/stansfeldlab.github.io'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BUCKET: memprotmd-data
+      ID: ${{ inputs.pdb_id }}
+      SHA256: ${{ inputs.sha256 }}
+      BYTES: ${{ inputs.bytes }}
+    steps:
+      - name: Validate inputs
+        run: |
+          set -euo pipefail
+          [[ "$ID" =~ ^[0-9a-z]{4}$ ]] || { echo "::error::pdb_id must be four lowercase characters"; exit 1; }
+          [[ "$SHA256" =~ ^[0-9a-f]{64}$ ]] || { echo "::error::sha256 must be 64 lowercase hex characters"; exit 1; }
+          [[ "$BYTES" =~ ^[0-9]+$ ]] || { echo "::error::bytes must be an integer"; exit 1; }
+          echo "KEY=pdb/pdb_0000${ID}/input/${ID}.cif" >> "$GITHUB_ENV"
+
+      - name: Fetch deposited CIF from RCSB and check it
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/$ID.cif" "https://files.rcsb.org/download/$ID.cif"
+          size=$(stat -c %s "$RUNNER_TEMP/$ID.cif")
+          sum=$(sha256sum "$RUNNER_TEMP/$ID.cif" | cut -d' ' -f1)
+          [ "$size" = "$BYTES" ] || { echo "::error::RCSB file is $size bytes, expected $BYTES"; exit 1; }
+          [ "$sum" = "$SHA256" ] || { echo "::error::RCSB file SHA-256 $sum does not match"; exit 1; }
+          grep -qi "^_entry.id[[:space:]]*['\"]\?$ID['\"]\?[[:space:]]*$" "$RUNNER_TEMP/$ID.cif" || { echo "::error::_entry.id does not match $ID"; exit 1; }
+
+      - name: Obtain a session limited to this one object
+        uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a # v4
+        with:
+          role-to-assume: ${{ vars.MEMPROTMD_CCD2MD_ROLE_ARN }}
+          role-session-name: ccd2md-input-${{ github.run_id }}
+          aws-region: eu-north-1
+          role-duration-seconds: 900
+          mask-aws-account-id: true
+          retry-max-attempts: 3
+          inline-session-policy: >-
+            {"Version":"2012-10-17","Statement":[{"Effect":"Allow","Action":["s3:GetObject","s3:PutObject"],"Resource":"arn:aws:s3:::memprotmd-data/pdb/pdb_0000${{ inputs.pdb_id }}/input/${{ inputs.pdb_id }}.cif"}]}
+
+      - name: Upload (create-only) and verify size and SHA-256
+        run: |
+          set -euo pipefail
+          want_b64=$(printf '%s' "$SHA256" | xxd -r -p | base64)
+          verify() {
+            aws s3api head-object --bucket "$BUCKET" --key "$KEY" --checksum-mode ENABLED \
+              --query '[ContentLength,ChecksumSHA256]' --output text > "$RUNNER_TEMP/head.txt"
+            read -r len b64 < "$RUNNER_TEMP/head.txt"
+            [ "$len" = "$BYTES" ] || { echo "::error::Remote size $len, expected $BYTES"; return 1; }
+            [ "$b64" = "$want_b64" ] || { echo "::error::Remote SHA-256 $b64 does not match $want_b64"; return 1; }
+          }
+          if aws s3api head-object --bucket "$BUCKET" --key "$KEY" >/dev/null 2>&1; then
+            echo "Object already exists; verifying without replacing."
+            verify
+            echo "Already present and verified: s3://$BUCKET/$KEY ($BYTES bytes, sha256 $SHA256)" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          aws s3api put-object --bucket "$BUCKET" --key "$KEY" --body "$RUNNER_TEMP/$ID.cif" \
+            --if-none-match '*' --checksum-algorithm SHA256 --checksum-sha256 "$want_b64" \
+            --content-type 'chemical/x-mmcif' > /dev/null
+          verify
+          echo "Uploaded and verified: s3://$BUCKET/$KEY ($BYTES bytes, sha256 $SHA256)" >> "$GITHUB_STEP_SUMMARY"
