@@ -6,6 +6,7 @@ WORKDIR holds <id>-prepared.pdb (input), <id>.pdb (final system), trial.log, exi
 prepare.json and <id>_CG2AT/FINAL/structure_quality.dat.
 """
 import collections
+import importlib.util
 import json
 import os
 import re
@@ -16,6 +17,17 @@ AMINO = {'ALA', 'ARG', 'ASN', 'ASP', 'CYS', 'GLN', 'GLU', 'GLY', 'HIS', 'HSD', '
 HIS = {'HSD', 'HSE', 'HSP'}
 LIPIDS = {'DPPC', 'POPE', 'POPG', 'CARD', 'POPC'}
 WATER = {'SOL', 'TIP3', 'HOH', 'WAT'}
+
+
+def cg2at_has_gap_fix():
+    """True when the installed cg2at-lite merges gapped chains back for its RMSD check
+    (pstansfeld/cg2at-lite#41). Reads the source rather than importing it: importing
+    cg2at_lite.bin parses the command line."""
+    spec = importlib.util.find_spec('cg2at_lite')
+    if spec is None or not spec.submodule_search_locations:
+        return False
+    src = os.path.join(list(spec.submodule_search_locations)[0], 'bin', 'at_mod_p.py')
+    return os.path.exists(src) and 'def regroup_by_cg_chains' in open(src).read()
 
 
 def sequence(path):
@@ -66,7 +78,9 @@ def main(pid, wd, out):
     if r['exit'] != '0':
         problems.append(f'exit {r["exit"]}')
     r['problems'] = problems
-    r['outcome'] = 'pass' if not problems else ('expected fail (CG2AT gap)' if r['prepare']['known_cg2at_mismatch'] else 'fail')
+    r['cg2at_gap_fix'] = cg2at_has_gap_fix()
+    gap_expected = r['prepare']['known_cg2at_mismatch'] and not r['cg2at_gap_fix']
+    r['outcome'] = 'pass' if not problems else ('expected fail (CG2AT gap)' if gap_expected else 'fail')
     if r['outcome'] == 'pass' and r['low_confidence_orientation']:
         r['outcome'] = 'pass, check orientation'
     json.dump(r, open(out, 'w'), indent=1)

@@ -13,6 +13,10 @@ on:
         description: CCD2AT tag or commit to install
         required: true
         default: v1.6.0
+      cg2at_ref:
+        description: cg2at-lite version from PyPI (e.g. 0.9.4) or a branch, tag or commit of pstansfeld/cg2at-lite
+        required: true
+        default: 0.9.4
 permissions:
   contents: read
 concurrency:
@@ -31,9 +35,11 @@ jobs:
         env:
           RAW: ${{ inputs.pdb_ids }}
           REF: ${{ inputs.ccd2md_ref }}
+          CG2AT_REF: ${{ inputs.cg2at_ref }}
         run: |
           set -euo pipefail
           [[ "$REF" =~ ^[A-Za-z0-9._/-]{1,64}$ ]] || { echo "::error::invalid ccd2md_ref"; exit 1; }
+          [[ "$CG2AT_REF" =~ ^[A-Za-z0-9._/-]{1,64}$ ]] || { echo "::error::invalid cg2at_ref"; exit 1; }
           ids=$(printf '%s' "$RAW" | tr ',[:upper:]' ' [:lower:]' | xargs -n1 | sort -u)
           [ -n "$ids" ] || { echo "::error::no IDs"; exit 1; }
           for id in $ids; do [[ "$id" =~ ^[0-9][0-9a-z]{3}$ ]] || { echo "::error::invalid PDB ID $id"; exit 1; }; done
@@ -55,6 +61,7 @@ jobs:
     env:
       ID: ${{ matrix.id }}
       REF: ${{ inputs.ccd2md_ref }}
+      CG2AT_REF: ${{ inputs.cg2at_ref }}
       OMP_NUM_THREADS: 4
       PYTHONUNBUFFERED: 1
     steps:
@@ -82,11 +89,16 @@ jobs:
           fp=$(ssh-keygen -lf ~/.ssh/github_host | awk '{print $2}')
           [ "$fp" = "SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU" ] || { echo "::error::unexpected github.com host key $fp"; exit 1; }
           export GIT_SSH_COMMAND="ssh -i ~/.ssh/ccd2at -o IdentitiesOnly=yes -o UserKnownHostsFile=$HOME/.ssh/github_host"
+          if [[ "$CG2AT_REF" =~ ^[0-9]+(\.[0-9]+)+$ ]]; then cg2at="cg2at-lite==${CG2AT_REF}"
+          else cg2at="cg2at-lite @ git+https://github.com/pstansfeld/cg2at-lite.git@${CG2AT_REF}"; fi
           pip install --quiet "ccd2md[membrane] @ git+ssh://git@github.com/pstansfeld/CCD2AT.git@${REF}" \
-            vermouth==0.15.0 mempro==0.9.4 memprod==0.5.1 cg2at-lite==0.9.4
+            vermouth==0.15.0 mempro==0.9.4 memprod==0.5.1 "$cg2at"
+          # the cached environment may already hold a cg2at-lite with the same version number
+          pip install --quiet --no-deps --force-reinstall "$cg2at"
           rm -f ~/.ssh/ccd2at
           { echo "### Software"; echo '```'; gmx --version 2>/dev/null | grep -m1 'GROMACS version';
-            pip list 2>/dev/null | grep -iE '^(ccd2md|vermouth|mempro|memprod|cg2at-lite|mdtraj|numpy) '; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+            pip list 2>/dev/null | grep -iE '^(ccd2md|vermouth|mempro|memprod|cg2at-lite|mdtraj|numpy) ';
+            echo "cg2at-lite requested: $CG2AT_REF"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Fetch MemProtMD ready.pdb and prepare it
         run: |
@@ -167,5 +179,5 @@ jobs:
               io = f"{r.get('residues_in', p['residues'])}/{r.get('residues_out', '–')}"
               probs = '; '.join(r['problems'] + r['errors'][-1:])[:160] or '–'
               print(f"| {r['id'].upper()} | {r['outcome']} | {io} | {rmsd} | {', '.join(p['terminal_o_renamed']) or '–'} | {gaps} | {probs} |")
-          print('\n⚠ C–N gap of 3.5–5 Å: CG2AT splits the atomistic chain but not the coarse-grained one.')
+          print('\n⚠ C–N gap over 3.5 Å: CG2AT splits the atomistic chain but not the coarse-grained one; cg2at-lite without pstansfeld/cg2at-lite#41 stops in its RMSD check.')
           EOF
