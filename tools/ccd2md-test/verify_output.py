@@ -1,0 +1,79 @@
+#!/usr/bin/env python3
+"""Check a CCD2MD run on its actual files, not only its exit code.
+
+Usage: verify_output.py ID WORKDIR RESULT.json
+WORKDIR holds <id>-prepared.pdb (input), <id>.pdb (final system), trial.log, exit.status,
+prepare.json and <id>_CG2AT/FINAL/structure_quality.dat.
+"""
+import collections
+import json
+import os
+import re
+import sys
+
+AMINO = {'ALA', 'ARG', 'ASN', 'ASP', 'CYS', 'GLN', 'GLU', 'GLY', 'HIS', 'HSD', 'HSE', 'HSP',
+         'ILE', 'LEU', 'LYS', 'MET', 'PHE', 'PRO', 'SER', 'THR', 'TRP', 'TYR', 'VAL'}
+HIS = {'HSD', 'HSE', 'HSP'}
+LIPIDS = {'DPPC', 'POPE', 'POPG', 'CARD', 'POPC'}
+WATER = {'SOL', 'TIP3', 'HOH', 'WAT'}
+
+
+def sequence(path):
+    seq, prev = [], None
+    for l in open(path):
+        if l.startswith('ATOM  ') and l[17:20] in AMINO:
+            k = (l[21], l[22:27])
+            if k != prev:
+                seq.append('HIS' if l[17:20] in HIS else l[17:20])
+                prev = k
+    return seq
+
+
+def main(pid, wd, out):
+    r = {'id': pid}
+    r['exit'] = open(os.path.join(wd, 'exit.status')).read().strip() if os.path.exists(os.path.join(wd, 'exit.status')) else 'missing'
+    r['prepare'] = json.load(open(os.path.join(wd, 'prepare.json')))
+    log = open(os.path.join(wd, 'trial.log'), errors='replace').read() if os.path.exists(os.path.join(wd, 'trial.log')) else ''
+    errs = [l.strip() for l in log.splitlines() if re.search(r'^(Error|ERROR|\w*Error:)|AssertionError', l.strip())]
+    r['errors'] = errs[-3:]
+    side = re.search(r'Sidedness \(rank 1\): ([^\n]+)', log)
+    r['sidedness'] = side.group(1)[:200] if side else None
+    r['low_confidence_orientation'] = bool(side and 'low-confidence' in side.group(1))
+
+    final = os.path.join(wd, f'{pid}.pdb')
+    problems = []
+    if os.path.getsize(final) if os.path.exists(final) else 0:
+        a, b = sequence(os.path.join(wd, f'{pid}-prepared.pdb')), sequence(final)
+        r['residues_in'], r['residues_out'] = len(a), len(b)
+        r['sequence_identical'] = a == b
+        names = collections.Counter(l[17:21].strip() for l in open(final) if l.startswith(('ATOM  ', 'HETATM')))
+        r['lipid_atoms'] = sum(v for k, v in names.items() if k in LIPIDS)
+        r['water_atoms'] = sum(v for k, v in names.items() if k in WATER)
+        if not r['sequence_identical']:
+            problems.append('protein sequence differs from input')
+        if not r['lipid_atoms']:
+            problems.append('no lipids')
+        if not r['water_atoms']:
+            problems.append('no water')
+    else:
+        problems.append('no final system')
+    if not os.path.exists(os.path.join(wd, 'topol.top')):
+        problems.append('no topol.top')
+    q = os.path.join(wd, f'{pid}_CG2AT', 'FINAL', 'structure_quality.dat')
+    if os.path.exists(q):
+        rows = [l.split() for l in open(q) if re.match(r'\s+\d+\s', l)]
+        r['bb_rmsd'] = [{'chain': x[0], 'de_novo': float(x[1]), 'aligned': float(x[2])} for x in rows]
+    if r['exit'] != '0':
+        problems.append(f'exit {r["exit"]}')
+    r['problems'] = problems
+    r['outcome'] = 'pass' if not problems else ('expected fail (CG2AT gap)' if r['prepare']['known_cg2at_mismatch'] else 'fail')
+    if r['outcome'] == 'pass' and r['low_confidence_orientation']:
+        r['outcome'] = 'pass, check orientation'
+    json.dump(r, open(out, 'w'), indent=1)
+    print(json.dumps(r))
+
+
+if __name__ == '__main__':
+    if len(sys.argv) != 4:
+        sys.exit(__doc__)
+    main(*sys.argv[1:])
