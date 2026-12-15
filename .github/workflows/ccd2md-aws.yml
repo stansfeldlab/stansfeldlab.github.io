@@ -19,11 +19,11 @@ jobs:
           mask-aws-account-id: true
           retry-max-attempts: 3
           inline-session-policy: >-
-            {"Version":"2012-10-17","Statement":[{"Effect":"Allow","Action":"s3:ListBucket","Resource":"arn:aws:s3:::memprotmd-data","Condition":{"StringEquals":{"s3:prefix":["ccd2md/","pdb/pdb_000022qe/"]}}}]}
+            {"Version":"2012-10-17","Statement":[{"Effect":"Allow","Action":"s3:ListBucket","Resource":"arn:aws:s3:::memprotmd-data","Condition":{"StringEquals":{"s3:prefix":["pdb/pdb_000022qe/","pdb/pdb_000022qe/input/"]}}}]}
       - name: Verify prefix access without exposing object names
         run: |
           set -euo pipefail
-          for prefix in pdb/pdb_000022qe/ ccd2md/; do
+          for prefix in pdb/pdb_000022qe/ pdb/pdb_000022qe/input/; do
             aws s3api list-objects-v2 --bucket memprotmd-data --prefix "$prefix" --no-paginate --max-keys 1 --query KeyCount --output text
             echo "ListBucket succeeded for s3://memprotmd-data/$prefix" >> "$GITHUB_STEP_SUMMARY"
           done
