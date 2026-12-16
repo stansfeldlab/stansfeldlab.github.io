@@ -29,16 +29,30 @@
   /* the site's own copy, or for an entry still without one (its picture drawn after it was listed), Oxford's */
   function pdbThumb(id) { return NOT[id] ? remote('databases/PDB/thumbs/' + oxId(id) + '_250.jpg') : 'thumbs/pdb/' + id + '.jpg'; }
   function colThumb(db, acc) { if (DERIVED[db] || NOG[db + '|' + acc]) { var m = sample(db, acc); return m ? pdbThumb(m) : null; } return 'thumbs/' + db + '/' + enc(acc) + '.jpg'; }
-  /* a group's picture: up to n of its structures, each from its own thumbnail and turned over as its entry is;
-     structures with distinct titles first, so a group of near-identical entries still shows its variety */
-  function montage(mem, n) {
+  /* a group's picture: its structures in the order the table lists them, each from its own thumbnail, turned over
+     as its entry is and linking to it; fitMontage then keeps as many rows as reach down the list beside it */
+  function montage(ids) {
     if (CFG.remoteImages === false) return null;
-    var ok = mem.filter(function (m) { return byId[m] && !NOT[m]; }), seen = {}, pick = [];
-    ok.forEach(function (m) { var t = String(byId[m][1] || '').toLowerCase(); if (pick.length < n && !seen[t]) { seen[t] = 1; pick.push(m); } });
-    ok.forEach(function (m) { if (pick.length < n && pick.indexOf(m) < 0) pick.push(m); });
+    var pick = ids.filter(function (m) { return byId[m] && !NOT[m]; });
     if (!pick.length) return null;
-    return { n: pick.length, html: pick.map(function (m) { return '<a href="' + refHref('PDB', m) + '" title="' + esc(PID(m)) + '">' + imgTag('pdbtile', m, '', 'PDB ' + PID(m) + ' in its simulated bilayer') + '</a>'; }).join('') };
+    return { n: pick.length, html: pick.map(function (m) { return '<a href="' + refHref('PDB', m) + '" title="' + esc(PID(m)) + ': ' + esc(String(byId[m][1] || '').slice(0, 80)) + '">' + imgTag('pdbtile', m, '', 'PDB ' + PID(m) + ' in its simulated bilayer') + '</a>'; }).join('') };
   }
+  /* as many whole rows of the group's picture as fit beside its structures list, down to the list's end (its
+     "Show more" button); six when the picture sits below the list on a narrow screen */
+  function fitMontage() {
+    var m = document.querySelector('.montage'), s = document.getElementById('grp-structs');
+    if (!m) return;
+    var tiles = Array.prototype.slice.call(m.children);
+    tiles.forEach(function (t) { t.hidden = false; });
+    var cols = Math.max(1, getComputedStyle(m).gridTemplateColumns.split(' ').length), keepN = tiles.length;
+    if (s && m.getBoundingClientRect().top < s.getBoundingClientRect().bottom) {
+      var bottom = s.getBoundingClientRect().bottom;
+      keepN = tiles.filter(function (t) { return t.getBoundingClientRect().bottom <= bottom + 1; }).length;
+    } else keepN = Math.min(tiles.length, 6);
+    keepN = Math.max(Math.min(tiles.length, cols), keepN - keepN % cols || Math.min(tiles.length, cols));
+    tiles.forEach(function (t, i) { t.hidden = i >= keepN; });
+  }
+  window.addEventListener('resize', function () { clearTimeout(fitMontage.t); fitMontage.t = setTimeout(fitMontage, 150); });
   function sample(db, acc) { var c = colById[db + '|' + acc]; if (!c) return null; var m = members(c); for (var i = 0; i < m.length; i++) if (!NOT[m[i]] && byId[m[i]]) return m[i]; return null; }
   function remote(path) { return CFG.remoteImages === false ? null : STORE + path; }
   /* one quiet line crediting a description taken from elsewhere: "From Wikipedia: Transmembrane protein · CC BY-SA" */
@@ -682,7 +696,7 @@
     }
     function th(k, label, cls) { return '<th class="' + (cls || '') + '"><button type="button" data-sort="' + k + '"' + (st.sort === k ? ' aria-sort="' + (st.dir > 0 ? 'ascending' : 'descending') + '"' : '') + '>' + label + (st.sort === k ? (st.dir > 0 ? ' ↑' : ' ↓') : '') + '</button></th>'; }
     function render() {
-      var f = st.full || {}, pics = montage(mem, 6), hero = pics || imgUrl('colhero', db + '/' + acc), list = sorted();
+      var f = st.full || {}, list = sorted(), pics = montage(list.slice(0, 300)), hero = pics || imgUrl('colhero', db + '/' + acc);
       var kshow = st.kidsAll ? children : children.slice(0, 10);
       var h = '<div class="stack-lg"><div class="pagehead">' + crumbs([['Home', href('home')]].concat(line.slice(0, -1).map(function (l) { return [ttl(colById[l].title), refHref(colById[l].db, colById[l].acc)]; })).concat([[ttl(c.title), null]])) +
         '<h1>' + (c.full && c.full !== c.title ? 'Ligand ' + esc(c.title) : ttl(c.title)) + '</h1><div class="idline"><span class="tag">' + esc((DBNAMES[db] || db) + ' · ' + acc) + '</span><span>' + num(c.n) + ' simulated structures</span>' + (c.sub ? '<span>' + esc(c.sub) + '</span>' : '')  + '</div>' +
@@ -692,7 +706,7 @@
         (f.href ? '<p class="small">' + extA(f.href, 'View this group at ' + esc((f.copyright && f.copyright.owner) || 'its source') + ' ↗') + '</p>' : '') + '</div>' +
         '<div class="' + (hero ? 'cols' : 'stack') + '"><div class="stack">' +
         (children.length ? '<section class="panel"><h2>Subgroups</h2><div class="rowlist">' + kshow.map(function (k) { var kc = colById[k]; return rowLink({ db: kc.db, acc: kc.acc, title: kc.title, size: kc.n }); }).join('') + '</div>' + (children.length > 10 ? '<p style="margin-top:.9rem"><button class="btn ghost" type="button" data-act="kids">' + (st.kidsAll ? 'Show fewer' : 'Show all ' + children.length + ' subgroups') + '</button></p>' : '') + '</section>' : '') +
-        (mem.length ? '<section class="panel"><h2>Structures in this group</h2><div class="scroll"><table class="tbl"><thead><tr>' + th('id', 'PDB') + '<th>Title</th>' + th('date', 'Released', 'opt') + '<th class="opt">Method</th>' + th('res', 'Å', 'num') + '</tr></thead><tbody>' +
+        (mem.length ? '<section class="panel" id="grp-structs"><h2>Structures in this group</h2><div class="scroll"><table class="tbl"><thead><tr>' + th('id', 'PDB') + '<th>Title</th>' + th('date', 'Released', 'opt') + '<th class="opt">Method</th>' + th('res', 'Å', 'num') + '</tr></thead><tbody>' +
           list.slice(0, st.n).map(function (m) { var e = byId[m]; return '<tr><td class="id"><a href="' + refHref('PDB', m) + '">' + m + '</a></td><td>' + ttl(pdbTitle(e[1], m)) + '</td><td class="nw opt">' + esc(e[5] || '') + '</td><td class="opt small muted method">' + esc(sentence(e[3] || '')) + '</td><td class="num">' + (e[4] ? Number(e[4]).toFixed(1) : '') + '</td></tr>'; }).join('') +
           '</tbody></table></div>' + (mem.length > st.n ? '<p style="margin-top:1rem"><button class="btn ghost" type="button" data-act="more">Show 25 more of ' + num(mem.length) + '</button></p>' : '') + '</section>' : '') +
         (mem.length ? groupDlPanel(db, acc, mem) : '') +
@@ -705,6 +719,7 @@
         hist('Domain of life', ALL.dom, mine.dom) + hist('Publication year', ALL.year, mine.year) + hist('Experimental method', ALL.method, mine.method) + hist('Resolution (Å)', ALL.res, mine.res) +
         '</div><p class="small muted">Each set is normalised separately. Thickness is measured from the simulations; values beyond the ends of each scale are counted in the end bars.</p></section>' + (st.aln ? alignPanel(st.aln, st) + consPanel(st.aln, st) : '') + (st.aa ? aaPanel(st.aa, st.aaAll, 'grp', 'in this group') : '') + '</div>';
       show(null, h, plain(c.title));
+      fitMontage(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitMontage);
       if (st.aa) aaWire(st.aa, 'grp', st.aaAll);
       if (st.aln) { alignWire(st.aln, st, keep); consWire(st.aln, st, keep); }
       groupDlWire(db, acc, mem);
