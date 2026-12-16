@@ -78,7 +78,8 @@ def protein_in_mempro_frame(prepared, oriented):
         if l[12:16].strip() == 'CA' and (l[21], l[22:27]) != key:
             key = (l[21], l[22:27])
             ca.append(xyz(l))
-    bb = [xyz(l) for l in atoms(oriented) if l[12:16].strip() == 'BB']
+    # MemPrO marks the membrane with DUM beads that are also named BB: protein beads only
+    bb = [xyz(l) for l in atoms(oriented) if l[12:16].strip() == 'BB' and l[17:21].strip() != 'DUM']
     if len(ca) != len(bb):
         raise ValueError(f'{len(ca)} CA atoms in {prepared}, {len(bb)} BB beads in {oriented}')
     ca, bb = np.array(ca), np.array(bb)
