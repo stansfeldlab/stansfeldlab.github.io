@@ -5,9 +5,13 @@ MemProtMD names the two C-terminal oxygens O1/O2 (GROMOS). martinize2 0.15 rejec
 second terminal oxygen supplied in the input (O2 or OXT) because it rebuilds OXT itself,
 so O1 is renamed O and O2 is dropped. CG2AT reads O1/O2 as O, so nothing downstream needs O2.
 
-Also reports backbone gaps. CG2AT starts a new atomistic chain when a C-N distance exceeds
-3.5 A, while the coarse-grained chain may stay joined up to about 5 A, so gaps in that range
-are flagged as a known CCD2MD/CG2AT mismatch (e.g. 7AKY).
+Also reports backbone gaps (C-N over 3.5 A). ready.pdb has blank chain IDs and continuous numbering,
+so a gap is either residues missing from the experimental structure (7AKY: retinal lysine 204) or
+the boundary between two deposited chains (1QD6: peptide chain A, then chain C). Either way it is
+kept and must stay a chain break; map_author_numbering.py says which.
+cg2at-lite up to 0.9.4 joins the coarse-grained chain across them and stops in its RMSD check;
+verify_output.py decides whether the installed cg2at-lite has the fix (pstansfeld/cg2at-lite#41)
+and checks the final structure is not bonded across a gap.
 
 Usage: prepare_ready.py input.pdb output.pdb report.json
 """
@@ -17,8 +21,7 @@ import sys
 
 AMINO = {'ALA', 'ARG', 'ASN', 'ASP', 'CYS', 'GLN', 'GLU', 'GLY', 'HIS', 'HSD', 'HSE', 'HSP',
          'ILE', 'LEU', 'LYS', 'MET', 'PHE', 'PRO', 'SER', 'THR', 'TRP', 'TYR', 'VAL'}
-CG2AT_SPLIT = 3.5    # read_in.py: new atomistic chain above this C-N distance
-AMBIGUOUS_MAX = 5.0  # gaps up to here may not split the coarse-grained chain
+CG2AT_SPLIT = 3.5  # read_in.py: new atomistic chain above this C-N distance
 
 
 def main(src, dst, report_path):
@@ -52,7 +55,7 @@ def main(src, dst, report_path):
             d = math.dist(prev_c, xyz)
             if d > CG2AT_SPLIT:
                 gaps.append({'after': prev_res[1].strip(), 'before': l[22:27].strip(), 'chain': l[21].strip(),
-                             'distance': round(d, 2), 'known_cg2at_mismatch': d <= AMBIGUOUS_MAX})
+                             'distance': round(d, 2), 'known_cg2at_mismatch': True})
         if name == 'C':
             prev_c, prev_res = xyz, key(l)
 

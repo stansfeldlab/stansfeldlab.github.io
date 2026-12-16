@@ -13,6 +13,14 @@ on:
         description: CCD2AT tag or commit to install
         required: true
         default: v1.6.0
+      cg2at_ref:
+        description: cg2at-lite version from PyPI (e.g. 0.9.4) or a branch, tag or commit of pstansfeld/cg2at-lite
+        required: true
+        default: 0.9.5
+      mempro_ref:
+        description: MemPrO version from PyPI (e.g. 0.9.4) or a branch, tag or commit of pstansfeld/MemPrO
+        required: true
+        default: 0.9.5
 permissions:
   contents: read
 concurrency:
@@ -31,9 +39,13 @@ jobs:
         env:
           RAW: ${{ inputs.pdb_ids }}
           REF: ${{ inputs.ccd2md_ref }}
+          CG2AT_REF: ${{ inputs.cg2at_ref }}
+          MEMPRO_REF: ${{ inputs.mempro_ref }}
         run: |
           set -euo pipefail
           [[ "$REF" =~ ^[A-Za-z0-9._/-]{1,64}$ ]] || { echo "::error::invalid ccd2md_ref"; exit 1; }
+          [[ "$CG2AT_REF" =~ ^[A-Za-z0-9._/-]{1,64}$ ]] || { echo "::error::invalid cg2at_ref"; exit 1; }
+          [[ "$MEMPRO_REF" =~ ^[A-Za-z0-9._/-]{1,64}$ ]] || { echo "::error::invalid mempro_ref"; exit 1; }
           ids=$(printf '%s' "$RAW" | tr ',[:upper:]' ' [:lower:]' | xargs -n1 | sort -u)
           [ -n "$ids" ] || { echo "::error::no IDs"; exit 1; }
           for id in $ids; do [[ "$id" =~ ^[0-9][0-9a-z]{3}$ ]] || { echo "::error::invalid PDB ID $id"; exit 1; }; done
@@ -55,6 +67,8 @@ jobs:
     env:
       ID: ${{ matrix.id }}
       REF: ${{ inputs.ccd2md_ref }}
+      CG2AT_REF: ${{ inputs.cg2at_ref }}
+      MEMPRO_REF: ${{ inputs.mempro_ref }}
       OMP_NUM_THREADS: 4
       PYTHONUNBUFFERED: 1
     steps:
@@ -82,13 +96,20 @@ jobs:
           fp=$(ssh-keygen -lf ~/.ssh/github_host | awk '{print $2}')
           [ "$fp" = "SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU" ] || { echo "::error::unexpected github.com host key $fp"; exit 1; }
           export GIT_SSH_COMMAND="ssh -i ~/.ssh/ccd2at -o IdentitiesOnly=yes -o UserKnownHostsFile=$HOME/.ssh/github_host"
+          if [[ "$CG2AT_REF" =~ ^[0-9]+(\.[0-9]+)+$ ]]; then cg2at="cg2at-lite==${CG2AT_REF}"
+          else cg2at="cg2at-lite @ git+https://github.com/pstansfeld/cg2at-lite.git@${CG2AT_REF}"; fi
+          if [[ "$MEMPRO_REF" =~ ^[0-9]+(\.[0-9]+)+$ ]]; then mempro="mempro==${MEMPRO_REF}"
+          else mempro="mempro @ git+https://github.com/pstansfeld/MemPrO.git@${MEMPRO_REF}"; fi
           pip install --quiet "ccd2md[membrane] @ git+ssh://git@github.com/pstansfeld/CCD2AT.git@${REF}" \
-            vermouth==0.15.0 mempro==0.9.4 memprod==0.5.1 cg2at-lite==0.9.4
+            vermouth==0.15.0 "$mempro" memprod==0.5.1 "$cg2at"
+          # the cached environment may already hold a package with the same version number
+          pip install --quiet --no-deps --force-reinstall "$cg2at" "$mempro"
           rm -f ~/.ssh/ccd2at
           { echo "### Software"; echo '```'; gmx --version 2>/dev/null | grep -m1 'GROMACS version';
-            pip list 2>/dev/null | grep -iE '^(ccd2md|vermouth|mempro|memprod|cg2at-lite|mdtraj|numpy) '; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+            pip list 2>/dev/null | grep -iE '^(ccd2md|vermouth|mempro|memprod|cg2at-lite|mdtraj|numpy) ';
+            echo "cg2at-lite requested: $CG2AT_REF"; echo "mempro requested: $MEMPRO_REF"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Fetch MemProtMD ready.pdb and prepare it
+      - name: Fetch MemProtMD ready.pdb and the deposited entry, and prepare
         run: |
           set -euo pipefail
           mkdir -p "work/$ID" && cd "work/$ID"
@@ -96,6 +117,11 @@ jobs:
           curl -fsSL --retry 3 -o "$ID-ready.pdb" "$url"
           grep -q '^ATOM  ' "$ID-ready.pdb" || { echo "::error::$url is not a PDB file"; exit 1; }
           printf '%s\t%s\t%s\n' "$url" "$(stat -c %s "$ID-ready.pdb")" "$(sha256sum "$ID-ready.pdb" | cut -d' ' -f1)" > source.tsv
+          # the deposited mmCIF carries the author numbering that ready.pdb and the outputs lose
+          cif="https://files.rcsb.org/download/${ID^^}.cif"
+          curl -fsSL --retry 3 -o "$ID-deposited.cif" "$cif"
+          grep -qi "^_entry.id *${ID}\b" "$ID-deposited.cif" || { echo "::error::$cif is not entry $ID"; exit 1; }
+          printf '%s\t%s\t%s\n' "$cif" "$(stat -c %s "$ID-deposited.cif")" "$(sha256sum "$ID-deposited.cif" | cut -d' ' -f1)" >> source.tsv
           python -I "$GITHUB_WORKSPACE/tools/ccd2md-test/prepare_ready.py" "$ID-ready.pdb" "$ID-prepared.pdb" prepare.json
 
       - name: Run CCD2MD
@@ -107,6 +133,16 @@ jobs:
           timeout 220m ccd2at_hdf5 "$ID-prepared.pdb" "$ID.pdb" $CCD2MD_COMMAND > trial.log 2>&1 || code=$?
           echo "$code" > exit.status
           tail -n 20 trial.log
+
+      - name: Map the deposited (author) residue numbering onto the outputs
+        if: always()
+        run: |
+          set -uo pipefail
+          cd "work/$ID"
+          if [ -s "$ID.pdb" ] && [ -s "$ID-deposited.cif" ]; then
+            python -I "$GITHUB_WORKSPACE/tools/ccd2md-test/map_author_numbering.py" "$ID.pdb" "$ID-deposited.cif" \
+              "$ID-author-map.tsv" "$ID-author.pdb" author-map.json > /dev/null || echo "::warning::author numbering map failed for $ID"
+          fi
 
       - name: Verify outputs
         if: always()
@@ -135,6 +171,40 @@ jobs:
             work/${{ matrix.id }}/topol.top
             work/${{ matrix.id }}/*.itp
             work/${{ matrix.id }}/${{ matrix.id }}_CG2AT/FINAL/structure_quality.dat
+            work/${{ matrix.id }}/${{ matrix.id }}-author-map.tsv
+            work/${{ matrix.id }}/${{ matrix.id }}-author.pdb
+
+      - name: Collect the CG system for diagnosis
+        id: debug
+        if: always()
+        run: |
+          set -euo pipefail
+          # Only when CCD2MD did not finish: the CG build and GROMACS inputs/logs, no trajectories.
+          # No 'exit' here: in this login shell it runs ~/.bash_logout, which returns 1.
+          status=$(cat "work/$ID/exit.status" 2>/dev/null || echo missing)
+          cg="work/$ID/${ID}_MemPrO/Rank_1/CG_System_rank_1"
+          if [ "$status" = 0 ]; then
+            echo "CCD2MD finished; nothing to collect"
+          elif [ ! -d "$cg" ]; then
+            echo "no CG system directory"
+          else
+            mkdir -p "debug/$ID"
+            ( cd "$cg" && find . -maxdepth 1 -type f \( -name '*.gro' -o -name '*.top' -o -name '*.itp' \
+                -o -name '*.mdp' -o -name '*.ndx' -o -name '*.log' -o -name '*.pdb' \) -size -50M -print0 \
+              | xargs -0 -r cp -t "$GITHUB_WORKSPACE/debug/$ID" )
+            cp work/$ID/molecule_*.itp "debug/$ID/" 2>/dev/null || true
+            ( cd "debug/$ID" && sha256sum * > SHA256SUMS )
+            ls -la "debug/$ID"
+            echo "collected=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Keep the CG system of a failed build
+        if: always() && steps.debug.outputs.collected == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: debug-cg-${{ matrix.id }}
+          retention-days: 14
+          path: debug/${{ matrix.id }}
 
       - name: Fail the job on an unexpected failure
         run: |
@@ -158,14 +228,20 @@ jobs:
           python3 -I - <<'EOF' >> "$GITHUB_STEP_SUMMARY"
           import glob, json
           print('### CCD2MD on MemProtMD ready.pdb\n')
-          print('| ID | Outcome | Residues in/out | BB RMSD aligned (Å) | Terminal O fixed | Gaps (Å) | Problems |')
-          print('|---|---|---|---|---|---|---|')
+          print('| ID | Outcome | Residues in/out | BB RMSD aligned (Å) | Terminal O fixed | Gaps (Å) | Author numbering | Problems |')
+          print('|---|---|---|---|---|---|---|---|')
           for f in sorted(glob.glob('results/ccd2md-*/result.json')):
               r = json.load(open(f)); p = r['prepare']
               rmsd = ', '.join(str(x['aligned']) for x in r.get('bb_rmsd', [])) or '–'
               gaps = ', '.join(f"{g['distance']}{' ⚠' if g['known_cg2at_mismatch'] else ''}" for g in p['gaps']) or '–'
               io = f"{r.get('residues_in', p['residues'])}/{r.get('residues_out', '–')}"
               probs = '; '.join(r['problems'] + r['errors'][-1:])[:160] or '–'
-              print(f"| {r['id'].upper()} | {r['outcome']} | {io} | {rmsd} | {', '.join(p['terminal_o_renamed']) or '–'} | {gaps} | {probs} |")
-          print('\n⚠ C–N gap of 3.5–5 Å: CG2AT splits the atomistic chain but not the coarse-grained one.')
+              m = r.get('author_map') or {}
+              auth = ', '.join(f"{c['auth_asym_id']}{'/' + '/'.join(c['equivalent_copies']) if c.get('equivalent_copies') else ''} {c['from']}–{c['to']}"
+                               for c in m.get('chains', []) if 'auth_asym_id' in c) or '–'
+              auth += ''.join(f"; gap {g['after']}–{g['before']}: {', '.join(g['modelled_but_not_simulated']) or ''}"
+                              f"{' + ' if g['modelled_but_not_simulated'] and g['not_modelled_in_entry'] else ''}"
+                              f"{str(g['not_modelled_in_entry']) + ' not modelled' if g['not_modelled_in_entry'] else ''}" for g in m.get('gaps', []))
+              print(f"| {r['id'].upper()} | {r['outcome']} | {io} | {rmsd} | {', '.join(p['terminal_o_renamed']) or '–'} | {gaps} | {auth} | {probs} |")
+          print('\n⚠ C–N gap over 3.5 Å: residues missing from the structure. They must stay a chain break; cg2at-lite without pstansfeld/cg2at-lite#41 joins the coarse-grained chain across them and stops.')
           EOF
