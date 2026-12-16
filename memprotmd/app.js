@@ -1741,7 +1741,23 @@
   /* systems in the PDB-first layout (tools/memprotmd-layout), each with a slim Mol* file named in its
      metadata.json ("viewer"). Only validated datasets are offered, or staged ones when CFG.previewDatasets is set. */
   var ENTRY_DATA = CFG.entryData || 'https://memprotmd-data.s3.eu-north-1.amazonaws.com/pdb/';
-  var MOL_SYS = [['MemPrO', 'mempro'], ['MemPrOD', 'memprod'], ['DPPC (Insane)', 'ccd2md/dppc'], ['Physiological', 'ccd2md/physiological']];
+  var MOL_SYS = [['MemPrO', 'mempro'], ['MemPrOD', 'memprod'], ['DPPC', 'ccd2md/dppc'], ['Physiological', 'ccd2md/physiological']];
+  /* the System row: MemProtMD, MemPrO, MemPrOD and one CCD2MD button whose membrane (DPPC or Physiological) is
+     chosen on a second row. Each button: { label, sys } or, for CCD2MD, { label, variants: [sys, ...] }, where sys
+     is 1 + the index in MOL.systems (0 is the MemProtMD snapshot). */
+  function sysButtons(m) {
+    var b = [{ label: 'MemProtMD', sys: 0 }], ccd = [];
+    (m.systems || []).forEach(function (d, i) {
+      if (d.key.indexOf('ccd2md/') === 0) ccd.push(i + 1); else b.push({ label: d.label, sys: i + 1 });
+    });
+    if (ccd.length) b.push({ label: 'CCD2MD', variants: ccd });
+    return b;
+  }
+  function sysButtonOf(m, sys) {
+    var b = sysButtons(m);
+    for (var i = 0; i < b.length; i++) if (b[i].sys === sys || (b[i].variants && b[i].variants.indexOf(sys) >= 0)) return i;
+    return 0;
+  }
   var SYS_NOTE = {
     mempro: 'MemPrO: the protein oriented in the membrane, with the predicted phosphate planes as gold beads.',
     memprod: 'MemPrOD: the predicted phosphate surfaces, coloured by the change in leaflet height from the far field, blue thinner to red thicker',
@@ -2517,8 +2533,12 @@
       return;
     }
     if (rc) MOL.color = 0;
-    var sy = MOL.systems && MOL.systems.length && !rc, alt = !!MOL.sys;
-    c.innerHTML = '<div class="molbar">' + (sy ? '<div class="molrow"><span class="eyebrow">System</span>' + seg3('sys', ['MemProtMD'].concat(MOL.systems.map(function (d) { return d.label; })), 'System') + '</div>' : '') +
+    var sy = MOL.systems && MOL.systems.length && !rc, alt = !!MOL.sys, sb = sysButtons(MOL);
+    MOL.sysBtn = sysButtonOf(MOL, MOL.sys);
+    var vars = sb[MOL.sysBtn].variants;
+    if (vars) MOL.ccdv = vars.indexOf(MOL.sys);
+    c.innerHTML = '<div class="molbar">' + (sy ? '<div class="molrow"><span class="eyebrow">System</span>' + seg3('sysBtn', sb.map(function (b) { return b.label; }), 'System') + '</div>' +
+      (vars ? '<div class="molrow"><span class="eyebrow">CCD2MD</span>' + seg3('ccdv', vars.map(function (s) { return MOL.systems[s - 1].label; }), 'CCD2MD membrane') + '</div>' : '') : '') +
       (rc ? '' : '<div class="molrow"><span class="eyebrow">Colour by</span>' + seg3('color', MOL_COLOR.map(function (x) { return x[0]; }), 'Colour by') + '</div>') +
       '<div class="molrow"><span class="eyebrow">Protein</span>' + seg3('style', MOL_STYLE, 'Protein style') + '</div>' +
       (rc ? '' : '<div class="molrow"><span class="eyebrow">' + (alt && MOL.src && MOL.src.sys && MOL.src.sys.membrane ? 'Membrane' : 'Bilayer') + '</span>' + seg3('mem', alt && MOL.src && MOL.src.sys && MOL.src.sys.membrane ? ['Shown', 'Hidden'] : MOL_MEM, 'Bilayer') + '</div>') +
@@ -2533,9 +2553,16 @@
         MOL[k] = i;
         Array.prototype.forEach.call(c.querySelectorAll('[data-mol="' + k + '"]'), function (x) { x.setAttribute('aria-pressed', String(+x.getAttribute('data-i') === i)); });
         if (k === 'cam') { sessSet('mol-cam', i); molCam(); }
-        else if (k === 'sys') {
-          var ms = MOL;
-          molStatus('Loading ' + (i ? ms.systems[i - 1].label : 'the MemProtMD snapshot') + '…');
+        else if (k === 'sysBtn' || k === 'ccdv') {
+          var ms = MOL, bt = sysButtons(ms)[k === 'sysBtn' ? i : ms.sysBtn];
+          /* CCD2MD: keep the membrane chosen before (DPPC first) */
+          if (k === 'ccdv') i = bt.variants[i];
+          else if (bt.variants) i = bt.variants.indexOf(ms.ccdSys) >= 0 ? ms.ccdSys : bt.variants[0];
+          else i = bt.sys;
+          if (ms.sys === i) return;
+          ms.sys = i;
+          if (i && ms.systems[i - 1].key.indexOf('ccd2md/') === 0) ms.ccdSys = i;
+          molStatus('Loading ' + (i ? (ms.systems[i - 1].key.indexOf('ccd2md/') === 0 ? 'CCD2MD ' : '') + ms.systems[i - 1].label : 'the MemProtMD snapshot') + '…');
           sysSource(ms).then(function (src) {
             if (ms !== MOL || ms.sys !== i) { if (src.blob && src !== ms.srcMain) URL.revokeObjectURL(src.url); return; }
             if (ms.src && ms.src.blob && ms.src !== ms.srcMain) URL.revokeObjectURL(ms.src.url);
