@@ -66,7 +66,10 @@ def read_snapshot(text):
         if not l.startswith(('ATOM', 'HETATM')):
             continue
         res = l[17:21].strip()
-        xyz = (float(l[30:38]), float(l[38:46]), float(l[46:54]))
+        try:
+            xyz = (float(l[30:38]), float(l[38:46]), float(l[46:54]))
+        except ValueError:          # a damaged line (blank or shifted coordinates): skip it
+            continue
         if res in LIPIDS or res[:3] in LIPIDS:
             # the phosphorus: P in some snapshots, P8 in others; the element column where it is written
             name, element = l[12:16].strip(), l[76:78].strip()
