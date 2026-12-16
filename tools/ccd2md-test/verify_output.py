@@ -57,6 +57,28 @@ def chain_breaks(path, cutoff=2.0):
     return n
 
 
+def segments(path, cutoff=2.0):
+    """The protein as bonded segments: split where the chain ID changes or a C-N distance shows no
+    peptide bond. Each segment is its residue names; the order of segments is not kept."""
+    res, prev = [], None
+    for l in open(path):
+        if not (l.startswith('ATOM  ') and l[17:20] in AMINO):
+            continue
+        k = (l[21], l[22:27])
+        if k != prev:
+            res.append({'chain': l[21], 'name': 'HIS' if l[17:20] in HIS else l[17:20], 'N': None, 'C': None})
+            prev = k
+        name = l[12:16].strip()
+        if name in ('N', 'C') and res[-1][name] is None:
+            res[-1][name] = tuple(float(l[i:i + 8]) for i in (30, 38, 46))
+    segs = []
+    for a, b in zip([None] + res, res):
+        if a is None or a['chain'] != b['chain'] or a['C'] is None or b['N'] is None or math.dist(a['C'], b['N']) > cutoff:
+            segs.append([])
+        segs[-1].append(b['name'])
+    return collections.Counter(' '.join(x) for x in segs)
+
+
 def main(pid, wd, out):
     r = {'id': pid}
     r['exit'] = open(os.path.join(wd, 'exit.status')).read().strip() if os.path.exists(os.path.join(wd, 'exit.status')) else 'missing'
@@ -73,17 +95,24 @@ def main(pid, wd, out):
     if os.path.getsize(final) if os.path.exists(final) else 0:
         a, b = sequence(os.path.join(wd, f'{pid}-prepared.pdb')), sequence(final)
         r['residues_in'], r['residues_out'] = len(a), len(b)
-        r['sequence_identical'] = a == b
+        # the same bonded segments in and out, in any order: a chain reordered by CCD2MD is the same protein;
+        # segments joined (bonded across missing residues) or split are not
+        sa, sb = segments(os.path.join(wd, f'{pid}-prepared.pdb')), segments(final)
+        r['segments_in'], r['segments_out'] = sum(sa.values()), sum(sb.values())
+        r['sequence_identical'] = sa == sb
+        r['chain_order_kept'] = a == b
         names = collections.Counter(l[17:21].strip() for l in open(final) if l.startswith(('ATOM  ', 'HETATM')))
         r['lipid_atoms'] = sum(v for k, v in names.items() if k in LIPIDS)
         r['water_atoms'] = sum(v for k, v in names.items() if k in WATER)
-        if not r['sequence_identical']:
-            problems.append('protein sequence differs from input')
-        # residues missing from the input must stay a chain break, never be bonded across
         r['chain_breaks_out'] = chain_breaks(final)
-        if r['chain_breaks_out'] < len(r['prepare']['gaps']):
-            problems.append(f"gap bonded across missing residues ({len(r['prepare']['gaps'])} gaps in, "
-                            f"{r['chain_breaks_out']} breaks out)")
+        if not r['sequence_identical']:
+            if sorted(a) != sorted(b):
+                problems.append('protein sequence differs from input')
+            elif r['segments_out'] < r['segments_in']:
+                # residues missing from the input must stay a chain break, never be bonded across
+                problems.append(f"gap bonded across missing residues ({r['segments_in']} segments in, {r['segments_out']} out)")
+            else:
+                problems.append(f"segments differ from input ({r['segments_in']} in, {r['segments_out']} out)")
         if not r['lipid_atoms']:
             problems.append('no lipids')
         if not r['water_atoms']:
