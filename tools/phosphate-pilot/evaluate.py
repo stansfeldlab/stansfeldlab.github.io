@@ -46,13 +46,15 @@ def atoms(path, keep=lambda r: True):
 
 
 def residues(beads):
-    order, by = [], {}
+    """Consecutive beads with the same chain and residue number. Copies of a protein can repeat both (blank
+    chain IDs, numbering restarting in each copy), so residues are runs, not keys."""
+    out = []
     for a in beads:
-        if a['key'] not in by:
-            by[a['key']] = []
-            order.append(a['key'])
-        by[a['key']].append(a)
-    return [by[k] for k in order]
+        if out and out[-1][0]['key'] == a['key'] and out[-1][0]['res'] == a['res']:
+            out[-1].append(a)
+        else:
+            out.append([a])
+    return out
 
 
 def auroc(score, truth):
@@ -109,17 +111,18 @@ def main(pid, oriented, deform, table, out, *frames):
     if len(names_md) != len(names_pr) or sum(a == b for a, b in zip(names_md, names_pr)) < 0.95 * len(names_md):
         result['problems'].append(f'residues do not match the simulation ({len(names_pr)} predicted, {len(names_md)} simulated)')
     else:
-        head = {a['key']: [] for a in prot}
-        for a in atoms(deform + '/HeadGroup_contacts.pdb'):
-            head.setdefault(a['key'], []).append(a['b'])
+        hres = residues([a for a in atoms(deform + '/HeadGroup_contacts.pdb') if a['res'] not in ('DUM', 'PGL')])
+        if len(hres) != len(pres):
+            result['problems'].append(f'HeadGroup_contacts.pdb has {len(hres)} residues, oriented protein {len(pres)}')
+        head = [[a['b'] for a in r] for r in hres] if len(hres) == len(pres) else [[0.0]] * len(pres)
         allxyz = np.array([a['xyz'] for a in prot])
         counts = np.array([len(tree.query_ball_point(x, 8.0)) for x in allxyz])
         ref = np.percentile(counts, 95)
         expo = {id(a): max(0.0, 1 - c / ref) for a, c in zip(prot, counts)}
         flat_z = {'upper': surf['upper']['far'], 'lower': surf['lower']['far']}
         s_memprod, s_def, s_flat = [], [], []
-        for r in pres:
-            s_memprod.append(max(head.get(r[0]['key'], [0.0]) or [0.0]))
+        for i, r in enumerate(pres):
+            s_memprod.append(max(head[i] or [0.0]))
             best_d, best_f = 0.0, 0.0
             for a in r:
                 for leaf in ('upper', 'lower'):
