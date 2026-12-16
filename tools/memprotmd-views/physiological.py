@@ -23,13 +23,24 @@ import sys
 import time
 import urllib.request
 
+# Leaflet compositions (upper = +z = extracellular / periplasmic-facing outer side after MemPrO -side; lower = the
+# other side). A preset is used only when SOURCES has a verified source for it; the others leave entries pending.
 PRESETS = {
     'gram_negative_inner': ('POPE:75 POPG:20 CARD:5', 'POPE:75 POPG:20 CARD:5'),
-    'gram_negative_outer': ('KLA:100', 'POPE:90 POPG:5 CARD:5'),
+    'gram_negative_outer': ('KLA:1', 'POPE:75 POPG:20 CARD:5'),
     'gram_positive_plasma': ('POPG:70 CARD:20 POPE:10', 'POPG:70 CARD:20 POPE:10'),
     'mammalian_plasma': ('POPC:40 SSM1:25 CHL1:35', 'POPE:35 POPS:15 POPC:10 POP2:5 CHL1:35'),
     'er_golgi': ('POPC:55 POPE:20 POPI:10 POPS:5 CHL1:10', 'POPC:55 POPE:20 POPI:10 POPS:5 CHL1:10'),
     'mitochondrial_inner': ('POPC:40 POPE:35 CARD:20 POPI:5', 'POPC:40 POPE:35 CARD:20 POPI:5'),
+}
+# Verified sources (checked 2026-12-16). Unlisted presets are drafts without a checked source.
+SOURCES = {
+    'gram_negative_outer': 'Inner leaflet 75 PE : 20 PG : 5 CL as built by Wu et al., "E. coli outer membrane and '
+                           'interactions with OmpLA", Biophys J 2014, 106:2493-2502 (doi:10.1016/j.bpj.2014.04.024); '
+                           'outer leaflet LPS there (rough Ra), here Kdo2-lipid A (Re), the LPS in the Martini set.',
+    'gram_negative_inner': 'E. coli membrane phospholipids PE 70-75%, PG 20-25%, CL 5-10% (review: Front Mol Biosci '
+                           '2021, doi:10.3389/fmolb.2021.666203); 75:20:5 sits inside these ranges and matches the '
+                           'Wu et al. 2014 leaflet above. Review ranges only: primary data not read.',
 }
 # phyla with an outer membrane (diderm, LPS) and with a single membrane and thick wall
 GRAM_NEGATIVE = {'Pseudomonadota', 'Proteobacteria', 'Bacteroidota', 'Bacteroidetes', 'Campylobacterota',
@@ -178,7 +189,11 @@ def assign(entry_path):
                                 'locations': locs, 'beta_barrel': beta, 'preset': preset, 'reason': why})
     if len(picks) == 1 and None not in picks:
         p = picks.pop()
-        out.update(status='assigned', preset=p, upper=PRESETS[p][0], lower=PRESETS[p][1])
+        if p not in SOURCES:
+            out.update(status='pending', preset=None, draft_preset=p,
+                       reason=f'{p}: composition has no verified source yet')
+            return out
+        out.update(status='assigned', preset=p, upper=PRESETS[p][0], lower=PRESETS[p][1], source=SOURCES[p])
         out['reason'] = next(e['reason'] for e in out['evidence'] if 'reason' in e)
     else:
         judged = [e for e in out['evidence'] if 'reason' in e or 'error' in e]
