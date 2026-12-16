@@ -8,6 +8,10 @@
                         per bead: the change in local leaflet height from the far field, mapped to 0-1
                         (0.5 = none, 0 = DEFORM_RANGE A thinner, 1 = DEFORM_RANGE A thicker)
   ccd2md/dppc/web.pdb   the CCD2MD system without water and ions (protein and lipids)
+  ccd2md/physiological/web.pdb
+                        the same for the physiological build (--physiological), with its preset, leaflet
+                        compositions, composition source and localisation evidence (--assignment, from
+                        physiological.py) and the lipids built in each leaflet in its metadata
 
 Every file is superposed on the MemProtMD snapshot the website shows (CA atoms) and its protein numbered 1..N with
 the snapshot's chains, so the snapshot's secondary structure, contacts, experimental overlay and binding sites
@@ -18,6 +22,7 @@ are 'staged': the website shows them only in preview. Nothing is uploaded.
 
 Usage: web_views.py ID OUT_ROOT --prepared P.pdb --oriented O.pdb --info info_rank_1.txt --deformations D.pdb
                     --system SYSTEM.pdb --reference web_vis.pdb [--software key=version ...]
+                    [--physiological SYSTEM.pdb --assignment physio.json [--physio-software key=version ...]]
 """
 import argparse
 import hashlib
@@ -127,6 +132,32 @@ def onto_snapshot(lines, ref_ca, what):
     return r, t, round(float(np.sqrt(np.mean(np.sum((ca @ r + t - ref_ca) ** 2, 1)))), 2)
 
 
+def ccd2md_view(system, ref_ca, ref_chains):
+    """The system without water and ions, superposed on the snapshot: (lines, report, {lipid: atoms},
+    {lipid: {'upper': n, 'lower': n}}). Leaflets by each lipid's centre against the lipids' median height along z,
+    the membrane normal of the build, before superposition."""
+    kept, lipids, removed, centres = [], {}, {}, {}
+    for l in atoms(system):
+        rn = l[17:21].strip()
+        if rn.upper() in SOLVENT:
+            removed[rn] = removed.get(rn, 0) + 1
+            continue
+        kept.append(l)
+        if rn not in AMINO:
+            lipids[rn] = lipids.get(rn, 0) + 1
+            centres.setdefault((rn, l[21], l[22:27]), []).append(xyz(l)[2])
+    mid = float(np.median([z for v in centres.values() for z in v])) if centres else 0.0
+    leaflets = {}
+    for (rn, _, _), zs in centres.items():
+        side = 'upper' if np.mean(zs) > mid else 'lower'
+        leaflets.setdefault(rn, {'upper': 0, 'lower': 0})[side] += 1
+    r, t, rmsd = onto_snapshot(kept, ref_ca, 'CCD2MD system')
+    kept = like_snapshot(moved(kept, r, t), ref_chains)
+    report = {'ca_rmsd_to_snapshot': rmsd, 'atoms': len(kept), 'removed_atoms': removed,
+              'lipid_molecules': leaflets}
+    return kept, report, lipids, leaflets
+
+
 def write(path, text):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, 'w') as f:
@@ -149,7 +180,13 @@ def main():
     ap.add_argument('--system', required=True)
     ap.add_argument('--reference', required=True, help="the MemProtMD snapshot the website shows (web_vis.pdb)")
     ap.add_argument('--software', action='append', default=[])
+    ap.add_argument('--physiological', help='the CCD2MD system built with the physiological preset')
+    ap.add_argument('--assignment', help="physiological.py's output (a list of entries, or one entry)")
+    ap.add_argument('--physio-software', action='append', default=[],
+                    help='key=version for the physiological build, where it differs from --software')
     a = ap.parse_args()
+    if bool(a.physiological) != bool(a.assignment):
+        ap.error('--physiological and --assignment go together')
     key = layout.canonical(a.id)
     entry = os.path.join(a.out, 'pdb', key)
     software = dict(s.split('=', 1) for s in a.software)
@@ -205,27 +242,27 @@ def main():
     report['memprod_surface_beads'] = len(dum)
 
     # CCD2MD DPPC: everything but water and ions
-    kept, lipids, removed = [], {}, {}
-    for l in atoms(a.system):
-        rn = l[17:21].strip()
-        if rn.upper() in SOLVENT:
-            removed[rn] = removed.get(rn, 0) + 1
-            continue
-        kept.append(l)
-        if rn not in AMINO:
-            lipids[rn] = lipids.get(rn, 0) + 1
-    r2, t2, report['ccd2md_dppc_ca_rmsd_to_snapshot'] = onto_snapshot(kept, ref_ca, 'CCD2MD system')
-    kept = like_snapshot(moved(kept, r2, t2), ref_chains)
+    kept, report['ccd2md_dppc'], lipids, _ = ccd2md_view(a.system, ref_ca, ref_chains)
     write(os.path.join(entry, 'ccd2md', 'dppc', 'web.pdb'), ''.join(kept) + 'END\n')
-    report['ccd2md_dppc_atoms'] = len(kept)
-    report['ccd2md_dppc_removed_atoms'] = removed
-    report['ccd2md_dppc_other_residue_atoms'] = lipids
+
+    # CCD2MD physiological: the same, with the assignment that chose its membrane
+    physio = None
+    if a.physiological:
+        found = json.load(open(a.assignment))
+        found = [x for x in (found if isinstance(found, list) else [found]) if x.get('entry') == key]
+        if len(found) != 1 or found[0].get('status') != 'assigned':
+            raise ValueError(f'{a.assignment}: no assigned physiological preset for {key}')
+        physio = found[0]
+        kept, report['ccd2md_physiological'], plipids, built = ccd2md_view(a.physiological, ref_ca, ref_chains)
+        write(os.path.join(entry, 'ccd2md', 'physiological', 'web.pdb'), ''.join(kept) + 'END\n')
 
     # metadata, as layout.py makes it, with the viewer files listed and status 'staged'
     viewers = {'mempro': {'path': 'web.pdb', 'membrane': 'planes'},
                'memprod': {'path': 'web.pdb', 'membrane': 'surfaces', 'colour': 'web-deformation.json',
                            'colour_range_angstrom': DEFORM_RANGE},
                'ccd2md/dppc': {'path': 'web.pdb', 'lipids': sorted(lipids)}}
+    if physio:
+        viewers['ccd2md/physiological'] = {'path': 'web.pdb', 'lipids': sorted(plipids), 'preset': physio['preset']}
     for name, viewer in viewers.items():
         meta = docs[name + '/metadata.json']
         files = []
@@ -234,6 +271,14 @@ def main():
             d['path'] = rel
             files.append(d)
         meta.update(status='staged', files=files, viewer=viewer, software=software)
+        if name == 'ccd2md/physiological':
+            meta['software'] = {**software, **dict(s.split('=', 1) for s in a.physio_software)}
+            meta['membrane'] = {'preset': physio['preset'],
+                                'leaflets': {'upper': physio['upper'], 'lower': physio['lower']},
+                                'composition_source': physio['source'],
+                                'localisation_evidence': physio['evidence'],
+                                'assignment_reason': physio['reason'],
+                                'built_lipids': built}
         docs['metadata.json']['datasets'][name]['status'] = 'staged'
     # the layout's directories, empty ones included, as layout.py init makes them
     os.makedirs(os.path.join(entry, 'input'), exist_ok=True)

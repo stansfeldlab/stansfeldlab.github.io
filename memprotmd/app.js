@@ -1764,6 +1764,21 @@
     'ccd2md/dppc': 'CCD2MD: the protein built into a DPPC bilayer with Insane, as an atomistic system (water and ions not shown).',
     'ccd2md/physiological': 'CCD2MD: the protein in a physiological bilayer (water and ions not shown).'
   };
+  var PRESET_NAME = { gram_negative_outer: 'Gram-negative outer membrane', gram_negative_inner: 'Gram-negative inner membrane',
+    gram_positive_plasma: 'Gram-positive plasma membrane', mammalian_plasma: 'mammalian plasma membrane',
+    er_golgi: 'ER / Golgi membrane', mitochondrial_inner: 'mitochondrial inner membrane' };
+  /* "POPE:75 POPG:20 CARD:5" -> "POPE:POPG:CARD 75:20:5"; one lipid -> its name */
+  function leafletText(c) {
+    var p = String(c || '').split(/\s+/).filter(Boolean).map(function (x) { return x.split(':'); });
+    return p.length === 1 ? p[0][0] : p.map(function (x) { return x[0]; }).join(':') + ' ' + p.map(function (x) { return x[1]; }).join(':');
+  }
+  function physioNote(m) {
+    if (!m || !m.preset || !m.leaflets) return SYS_NOTE['ccd2md/physiological'];
+    return 'CCD2MD: the protein in a physiological bilayer, ' + (PRESET_NAME[m.preset] || m.preset) + ': ' +
+      leafletText(m.leaflets.upper) + ' in the upper leaflet, ' + leafletText(m.leaflets.lower) + ' in the lower' +
+      (m.assignment_reason ? ' (' + m.assignment_reason + ')' : '') + '. Composition: ' + (m.composition_source || 'source not recorded') +
+      ' Water and ions not shown.';
+  }
   var SYS_CACHE = {};
   function entrySystems(pdb) {
     if (SYS_CACHE[pdb]) return SYS_CACHE[pdb];
@@ -1776,7 +1791,8 @@
           if (!ok[meta.status] || !meta.viewer || !meta.viewer.path) return null;
           var dir = base + d[1] + '/';
           return { label: d[0], key: d[1], url: dir + meta.viewer.path, colour: meta.viewer.colour ? dir + meta.viewer.colour : null,
-            range: meta.viewer.colour_range_angstrom, membrane: meta.viewer.membrane || null, lipids: meta.viewer.lipids || null, status: meta.status };
+            range: meta.viewer.colour_range_angstrom, membrane: meta.viewer.membrane || null, lipids: meta.viewer.lipids || null, status: meta.status,
+            note: d[1] === 'ccd2md/physiological' ? physioNote(meta.membrane) : null };
         }).catch(function () { return null; });
       }));
     }).then(function (l) { return l.filter(Boolean); }).catch(function () { return []; });
@@ -2481,7 +2497,7 @@
     var g = MOL_COLOR[MOL.color][1], t = [];
     if (MOL.src && MOL.src.sys) {
       var sd = MOL.src.sys;
-      t.push(SYS_NOTE[sd.key] + (sd.key === 'memprod' && sd.range ? ' (±' + sd.range + ' Å).' : '') + ' Superposed on the MemProtMD snapshot.');
+      t.push((sd.note || SYS_NOTE[sd.key]) + (sd.key === 'memprod' && sd.range ? ' (±' + sd.range + ' Å).' : '') + ' Superposed on the MemProtMD snapshot.');
       if (sd.status !== 'validated') t.push('Preview: not yet validated.');
       if (g) t.push('Protein coloured by the MemProtMD simulation\'s average occupancy within 6 Å, pale to strong.');
       n.textContent = t.join(' '); return;
