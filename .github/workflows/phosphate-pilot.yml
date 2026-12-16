@@ -117,7 +117,11 @@ jobs:
           set -uo pipefail
           cd "work/$ID"
           code=0
-          python -I "$GITHUB_WORKSPACE/tools/ccd2md-test/prepare_ready.py" md-ready.pdb prepared.pdb prepare.json > /dev/null || code=$?
+          # crystal waters kept as ATOM records (5BKI: SOL) make martinize2 stop on its warnings; only the
+          # protein is predicted here
+          grep -vE '^(ATOM  |HETATM).{11}(SOL |HOH |WAT |TIP3)' md-ready.pdb > md-ready-dry.pdb
+          echo "water records removed: $(( $(wc -l < md-ready.pdb) - $(wc -l < md-ready-dry.pdb) ))"
+          python -I "$GITHUB_WORKSPACE/tools/ccd2md-test/prepare_ready.py" md-ready-dry.pdb prepared.pdb prepare.json > /dev/null || code=$?
           # martinize2 and MemPrO/MemPrOD settings as in CCD2MD (default elastic network; MemPrO -ni 15 -ng 5)
           [ $code = 0 ] && { martinize2 -f prepared.pdb -o cg.top -x cg.pdb -ignh -elastic -ef 500 -eu 1.0 -el 0.5 \
             -ea 0 -ep 0 -dssp > martinize.log 2>&1 || code=$?; }
@@ -140,6 +144,10 @@ jobs:
             python -I "$GITHUB_WORKSPACE/tools/phosphate-pilot/evaluate.py" "$ID" oriented.pdb Deformations \
               md-by_resid_postprocess.csv eval.json $frames > /dev/null \
               || echo "{\"id\": \"$ID\", \"problems\": [\"evaluation failed\"]}" > eval.json
+            python -I "$GITHUB_WORKSPACE/tools/phosphate-pilot/sites.py" "$ID" oriented.pdb Deformations sites.json \
+              sites.pdb $frames > /dev/null \
+              || echo "{\"id\": \"$ID\", \"problems\": [\"site prediction failed\"]}" > sites.json
+            cat sites.json
           fi
           cat eval.json
 
@@ -152,6 +160,8 @@ jobs:
           if-no-files-found: warn
           path: |
             work/${{ matrix.id }}/eval.json
+            work/${{ matrix.id }}/sites.json
+            work/${{ matrix.id }}/sites.pdb
             work/${{ matrix.id }}/source.tsv
             work/${{ matrix.id }}/prepare.json
             work/${{ matrix.id }}/*.log
@@ -173,12 +183,12 @@ jobs:
           sparse-checkout: tools/phosphate-pilot
       - uses: actions/download-artifact@v4
         with:
-          pattern: pilot-*
+          pattern: pilot-[0-9]*
           path: results
       - name: Pool the results
         run: |
           set -euo pipefail
-          python3 -I tools/phosphate-pilot/aggregate.py summary.json results/pilot-*/eval.json >> "$GITHUB_STEP_SUMMARY"
+          python3 -I tools/phosphate-pilot/aggregate.py summary.json results/pilot-*/eval.json results/pilot-*/sites.json >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
           name: pilot-summary

@@ -18,6 +18,7 @@ b) and one or more final CG frames (cg.pdb, cg-2.pdb), superposed on the oriente
 Usage: evaluate.py ID ORIENTED.pdb DEFORMATIONS_DIR MD_TABLE.csv RESULT.json MD_FRAME.pdb [MD_FRAME.pdb ...]
 """
 import csv
+import difflib
 import json
 import math
 import sys
@@ -55,6 +56,29 @@ def residues(beads):
         else:
             out.append([a])
     return out
+
+
+def segment_pairs(names_pr, names_md, rows):
+    """Pair table rows with predicted residues by finding each run of consecutive author numbering in the table
+    as an exact run of residue names in the prediction (first unused occurrence), whatever the order."""
+    segs, start = [], 0
+    for j in range(1, len(rows) + 1):
+        if j == len(rows) or rows[j]['chainID'] != rows[j - 1]['chainID'] or \
+                not (rows[j]['resSeq'].lstrip('-').isdigit() and rows[j - 1]['resSeq'].lstrip('-').isdigit()) or \
+                int(rows[j]['resSeq']) != int(rows[j - 1]['resSeq']) + 1:
+            segs.append((start, j))
+            start = j
+    used = np.zeros(len(names_pr), bool)
+    pairs = []
+    for a, b in sorted(segs, key=lambda x: x[0] - x[1]):   # longest first
+        n = b - a
+        target = names_md[a:b]
+        for i in range(len(names_pr) - n + 1):
+            if not used[i:i + n].any() and names_pr[i:i + n] == target:
+                used[i:i + n] = True
+                pairs += [(i + k, a + k) for k in range(n)]
+                break
+    return sorted(pairs)
 
 
 def auroc(score, truth):
@@ -108,9 +132,20 @@ def main(pid, oriented, deform, table, out, *frames):
     truth = np.array([max(float(r[c] or 0) for c in phos) for r in rows])
     names_md = [SAME.get(r['resName'], r['resName']) for r in rows]
     names_pr = [SAME.get(r[0]['res'], r[0]['res']) for r in pres]
-    if len(names_md) != len(names_pr) or sum(a == b for a, b in zip(names_md, names_pr)) < 0.95 * len(names_md):
-        result['problems'].append(f'residues do not match the simulation ({len(names_pr)} predicted, {len(names_md)} simulated)')
+    # MemProtMD's table need not list the residues in ready.pdb's order (6C08): pair them by aligning the two
+    # sequences. Identical copies of a chain may pair with each other's rows; their contacts are alike.
+    sm = difflib.SequenceMatcher(None, names_pr, names_md, autojunk=False)
+    pairs = [(b.a + k, b.b + k) for b in sm.get_matching_blocks() for k in range(b.size)]
+    seg_pairs = segment_pairs(names_pr, names_md, rows)
+    if len(seg_pairs) > len(pairs):
+        pairs = seg_pairs
+    if len(pairs) < 0.9 * max(len(names_md), len(names_pr)):
+        result['problems'].append(f'residues do not match the simulation ({len(names_pr)} predicted, '
+                                  f'{len(names_md)} simulated, {len(pairs)} paired)')
     else:
+        if len(pairs) < len(names_md) or len(pairs) < len(names_pr) or any(i != j for i, j in pairs):
+            result['residue_pairing'] = {'predicted': len(names_pr), 'simulated': len(names_md), 'paired': len(pairs),
+                                         'in_order': sum(i == j for i, j in pairs)}
         hres = residues([a for a in atoms(deform + '/HeadGroup_contacts.pdb') if a['res'] not in ('DUM', 'PGL')])
         if len(hres) != len(pres):
             result['problems'].append(f'HeadGroup_contacts.pdb has {len(hres)} residues, oriented protein {len(pres)}')
@@ -132,6 +167,9 @@ def main(pid, oriented, deform, table, out, *frames):
                     best_f = max(best_f, math.exp(-dz * dz / (2 * SIGMA ** 2)) * expo[id(a)])
             s_def.append(best_d)
             s_flat.append(best_f)
+        pi, mj = np.array([i for i, _ in pairs]), np.array([j for _, j in pairs])
+        truth = truth[mj]
+        s_memprod, s_def, s_flat = (list(np.array(x)[pi]) for x in (s_memprod, s_def, s_flat))
         contact = truth >= CONTACT
         res = {'residues': len(truth), 'contacts': int(contact.sum())}
         for name, s in (('memprod', s_memprod), ('deformed', s_def), ('flat', s_flat)):
