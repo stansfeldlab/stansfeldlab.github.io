@@ -1772,7 +1772,9 @@
     var d = m.systems[m.sys - 1];
     return fetchText(d.url).then(function (t) {
       if (!/\n(ATOM|HETATM)/.test('\n' + t)) throw new Error('empty');
-      return { url: URL.createObjectURL(new Blob([t], { type: 'text/plain' })), format: 'pdb', blob: true, ss: { h: [], s: [] }, sys: d };
+      /* every system is superposed on the snapshot and numbered as it is (tools/memprotmd-views), so the snapshot's
+         helices and strands, contacts, experimental overlay and binding sites apply unchanged */
+      return { url: URL.createObjectURL(new Blob([t], { type: 'text/plain' })), format: 'pdb', blob: true, ss: (m.srcMain && m.srcMain.ss) || { h: [], s: [] }, sys: d };
     });
   }
   var CON_PAL = { head: ['#eef1f6', '#f2b552', '#c8003f'], tail: ['#eef1f6', '#7fcfc0', '#0b6e60'], solvent: ['#eef1f6', '#8fb0f2', '#17397b'], lipids: ['#eef1f6', '#e58a8f', '#b2182b'], upper: ['#eef1f6', '#e0a3d8', '#7b2a8c'], lower: ['#eef1f6', '#a3c9e0', '#1c5a7d'] };
@@ -2373,7 +2375,7 @@
     } finally { pair.painting=false; }
   }
   function molTree(side) {
-    var s = MOL.src, g = s.sys ? null : MOL_COLOR[MOL.color][1], cu = g && MOL.con[g], kids = [];
+    var s = MOL.src, g = MOL_COLOR[MOL.color][1], cu = g && MOL.con[g], kids = [];
     var rep = { kind: 'representation', params: MOL.style ? { type: 'surface', surface_type: 'gaussian' } : { type: 'cartoon' }, children: [] };
     if (cu) rep.children.push({ kind: 'color', params: { color: '#eef1f6' } }, { kind: 'color_from_uri', params: { uri: cu, format: 'json', schema: 'auth_residue', field_name: 'value', palette: { kind: 'continuous', colors: CON_PAL[g] } } });
     else if (s.ss && (s.ss.h.length || s.ss.s.length)) {
@@ -2405,7 +2407,7 @@
     }
     var top = [{ kind: 'canvas', params: { background_color: '#ffffff' } },
       { kind: 'download', params: { url: s.url }, children: [{ kind: 'parse', params: { format: s.format }, children: [{ kind: 'structure', params: { type: 'model' }, children: kids }] }] }];
-    if(MOL.site && MOL.sites && !s.sys){
+    if(MOL.site && MOL.sites){
       kids.splice(kids.indexOf(prot)+1);
       rep.params={type:'cartoon'};
       rep.children=[{kind:'color',params:{color:'#94acc0'}},{kind:'opacity',params:{opacity:.23}}];
@@ -2418,7 +2420,7 @@
         kids.splice(0,kids.length,prot);
       }
       densityScene(top, site, aligned && isFlip(MOL.pdb), ds.level, ds.diff && !site.em, true, side==='simulation' || (!side && !ds.ligand), aligned && ds.wide, aligned && ds.membrane, side==='experiment' ? 'none' : ds.hit);
-    } else if (MOL.exp && MOL.expData && MOL.expData.transform && !s.rcsb && !s.sys) {
+    } else if (MOL.exp && MOL.expData && MOL.expData.transform && !s.rcsb) {
       top.push(expTree());
       if (MOL.overviewOn && MOL.overview) {
         MOL.overview.layers.forEach(function (layer) {
@@ -2463,8 +2465,9 @@
     var g = MOL_COLOR[MOL.color][1], t = [];
     if (MOL.src && MOL.src.sys) {
       var sd = MOL.src.sys;
-      t.push(SYS_NOTE[sd.key] + (sd.key === 'memprod' && sd.range ? ' (±' + sd.range + ' Å).' : ''));
+      t.push(SYS_NOTE[sd.key] + (sd.key === 'memprod' && sd.range ? ' (±' + sd.range + ' Å).' : '') + ' Superposed on the MemProtMD snapshot.');
       if (sd.status !== 'validated') t.push('Preview: not yet validated.');
+      if (g) t.push('Protein coloured by the MemProtMD simulation\'s average occupancy within 6 Å, pale to strong.');
       n.textContent = t.join(' '); return;
     }
     if (MOL.src && MOL.src.rcsb) t.push('The simulation snapshot could not be loaded, so this is the deposited PDB structure without the bilayer.');
@@ -2516,11 +2519,11 @@
     if (rc) MOL.color = 0;
     var sy = MOL.systems && MOL.systems.length && !rc, alt = !!MOL.sys;
     c.innerHTML = '<div class="molbar">' + (sy ? '<div class="molrow"><span class="eyebrow">System</span>' + seg3('sys', ['MemProtMD'].concat(MOL.systems.map(function (d) { return d.label; })), 'System') + '</div>' : '') +
-      (rc || alt ? '' : '<div class="molrow"><span class="eyebrow">Colour by</span>' + seg3('color', MOL_COLOR.map(function (x) { return x[0]; }), 'Colour by') + '</div>') +
+      (rc ? '' : '<div class="molrow"><span class="eyebrow">Colour by</span>' + seg3('color', MOL_COLOR.map(function (x) { return x[0]; }), 'Colour by') + '</div>') +
       '<div class="molrow"><span class="eyebrow">Protein</span>' + seg3('style', MOL_STYLE, 'Protein style') + '</div>' +
       (rc ? '' : '<div class="molrow"><span class="eyebrow">' + (alt && MOL.src && MOL.src.sys && MOL.src.sys.membrane ? 'Membrane' : 'Bilayer') + '</span>' + seg3('mem', alt && MOL.src && MOL.src.sys && MOL.src.sys.membrane ? ['Shown', 'Hidden'] : MOL_MEM, 'Bilayer') + '</div>') +
       '<div class="molrow"><span class="eyebrow">Camera</span>' + seg3('cam', ['Orthographic', 'Perspective'], 'Camera') + '</div>' +
-      (MOL.expOK && !rc && !alt ? '<div class="molrow"><span class="eyebrow">Experimental</span>' + seg3('exp', ['Off', 'On'], 'Experimental structure') + '</div>' + expChips() : '') +
+      (MOL.expOK && !rc ? '<div class="molrow"><span class="eyebrow">Experimental</span>' + seg3('exp', ['Off', 'On'], 'Experimental structure') + '</div>' + expChips() : '') +
       '<p class="small muted" id="mol-note"></p><div class="btns"><button type="button" class="btn ghost" id="mol-close">Back to image</button></div></div>';
     molNote();
     densityControls(c,base);
@@ -2536,7 +2539,7 @@
           sysSource(ms).then(function (src) {
             if (ms !== MOL || ms.sys !== i) { if (src.blob && src !== ms.srcMain) URL.revokeObjectURL(src.url); return; }
             if (ms.src && ms.src.blob && ms.src !== ms.srcMain) URL.revokeObjectURL(ms.src.url);
-            ms.src = src; ms.first = true; ms.mem = 0;
+            ms.src = src; ms.mem = 0;   /* same frame as the snapshot: keep the camera */
             molControls(base); molPaint(base);
           }).catch(function () { if (ms === MOL) molStatus('This system could not be loaded.'); });
         }

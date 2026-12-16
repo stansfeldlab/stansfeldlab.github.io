@@ -9,11 +9,15 @@
                         (0.5 = none, 0 = DEFORM_RANGE A thinner, 1 = DEFORM_RANGE A thicker)
   ccd2md/dppc/web.pdb   the CCD2MD system without water and ions (protein and lipids)
 
+Every file is superposed on the MemProtMD snapshot the website shows (CA atoms) and its protein numbered 1..N with
+the snapshot's chains, so the snapshot's secondary structure, contacts, experimental overlay and binding sites
+apply to every system and the views can be compared in place.
+
 Each dataset's metadata.json follows layout.py and adds "viewer" (the file Mol* loads, and its colours). Statuses
 are 'staged': the website shows them only in preview. Nothing is uploaded.
 
 Usage: web_views.py ID OUT_ROOT --prepared P.pdb --oriented O.pdb --info info_rank_1.txt --deformations D.pdb
-                    --system SYSTEM.pdb [--software key=version ...]
+                    --system SYSTEM.pdb --reference web_vis.pdb [--software key=version ...]
 """
 import argparse
 import hashlib
@@ -84,6 +88,45 @@ def protein_in_mempro_frame(prepared, oriented):
     return out, rmsd, np.array([xyz(l) for l in out])
 
 
+def residues_ca(lines):
+    """CA coordinates and chain ID of each protein residue, in file order."""
+    out, key = [], None
+    for l in lines:
+        if l[17:21].strip() in AMINO and l[12:16].strip() == 'CA' and (l[21], l[22:27]) != key:
+            key = (l[21], l[22:27])
+            out.append((xyz(l), l[21]))
+    return np.array([c for c, _ in out]), [ch for _, ch in out]
+
+
+def moved(lines, r, t):
+    return [l[:30] + '%8.3f%8.3f%8.3f' % tuple(xyz(l) @ r + t) + l[54:] for l in lines]
+
+
+def like_snapshot(lines, chains):
+    """Number the protein residues 1..N and give them the snapshot's chain IDs (A where it has none), as the
+    website numbers the snapshot; other residues are left as they are."""
+    out, key, i = [], None, 0
+    for l in lines:
+        if l[17:21].strip() in AMINO:
+            if (l[21], l[22:27]) != key:
+                key = (l[21], l[22:27])
+                i += 1
+            ch = chains[i - 1] if i <= len(chains) and chains[i - 1].strip() else 'A'
+            l = l[:21] + ch + '%4d ' % (i % 10000) + l[27:]
+        out.append(l)
+    if i != len(chains):
+        raise ValueError(f'{i} protein residues, the snapshot has {len(chains)}')
+    return out
+
+
+def onto_snapshot(lines, ref_ca, what):
+    ca, _ = residues_ca(lines)
+    if len(ca) != len(ref_ca):
+        raise ValueError(f'{what}: {len(ca)} residues, the snapshot has {len(ref_ca)}')
+    r, t = kabsch(ca, ref_ca)
+    return r, t, round(float(np.sqrt(np.mean(np.sum((ca @ r + t - ref_ca) ** 2, 1)))), 2)
+
+
 def write(path, text):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, 'w') as f:
@@ -104,6 +147,7 @@ def main():
     ap.add_argument('--info', required=True)
     ap.add_argument('--deformations', required=True)
     ap.add_argument('--system', required=True)
+    ap.add_argument('--reference', required=True, help="the MemProtMD snapshot the website shows (web_vis.pdb)")
     ap.add_argument('--software', action='append', default=[])
     a = ap.parse_args()
     key = layout.canonical(a.id)
@@ -112,8 +156,14 @@ def main():
     docs = layout.documents(key, None)
     report = {'id': key}
 
+    ref_ca, ref_chains = residues_ca(list(atoms(a.reference)))
     prot, rmsd, pxyz = protein_in_mempro_frame(a.prepared, a.oriented)
     report['ca_to_bb_rmsd'] = round(rmsd, 2)
+    # MemPrO's frame onto the snapshot: the planes and surfaces move with the protein
+    r1, t1, report['mempro_ca_rmsd_to_snapshot'] = onto_snapshot(prot, ref_ca, 'MemPrO protein')
+    prot_ref = ''.join(like_snapshot(moved(prot, r1, t1), ref_chains))
+    normal = np.array([0.0, 0.0, 1.0]) @ r1
+    report['mempro_normal_tilt_from_snapshot_z_deg'] = round(float(np.degrees(np.arccos(min(1.0, abs(normal[2]))))), 1)
     lo, hi = pxyz[:, :2].min(0) - MARGIN, pxyz[:, :2].max(0) + MARGIN
 
     # MemPrO: planes at +-thickness/2 (MemPrO centres the membrane on z = 0)
@@ -124,11 +174,11 @@ def main():
     gx, gy = np.meshgrid(np.arange(lo[0], hi[0] + 1e-6, GRID), np.arange(lo[1], hi[1] + 1e-6, GRID))
     plane = np.c_[gx.ravel(), gy.ravel()]
     near = cKDTree(pxyz[:, :2]).query(plane)[0] < 2.0     # leave a hole where the protein crosses
-    text, n = ''.join(prot), 0
+    text, n = prot_ref, 0
     for z, ch in ((half, 'U'), (-half, 'L')):
         for p in plane[~near]:
             n += 1
-            text += line(n, 'DUM', 'DUM', ch, n, (p[0], p[1], z))
+            text += line(n, 'DUM', 'DUM', ch, n, np.array([p[0], p[1], z]) @ r1 + t1)
     write(os.path.join(entry, 'mempro', 'web.pdb'), text + 'END\n')
     report['mempro_thickness'] = 2 * half
 
@@ -143,13 +193,13 @@ def main():
         sel = (dum[:, 2] > mid) == upper
         bulk = sel & (dist > 25)
         far[upper] = float(np.median(dum[bulk if bulk.any() else sel, 2]))
-    text, values = ''.join(prot), []
+    text, values = prot_ref, []
     for i, p in enumerate(dum, 1):
         upper = bool(p[2] > mid)
         change = (p[2] - far[upper]) if upper else (far[upper] - p[2])   # > 0: thicker
         values.append({'auth_asym_id': 'M', 'auth_seq_id': i,
                        'value': round(float(np.clip(0.5 + change / (2 * DEFORM_RANGE), 0, 1)), 3)})
-        text += line(i, 'DUM', 'DUM', 'M', i, p, change)
+        text += line(i, 'DUM', 'DUM', 'M', i, p @ r1 + t1, change)
     write(os.path.join(entry, 'memprod', 'web.pdb'), text + 'END\n')
     write(os.path.join(entry, 'memprod', 'web-deformation.json'), json.dumps(values))
     report['memprod_surface_beads'] = len(dum)
@@ -164,6 +214,8 @@ def main():
         kept.append(l)
         if rn not in AMINO:
             lipids[rn] = lipids.get(rn, 0) + 1
+    r2, t2, report['ccd2md_dppc_ca_rmsd_to_snapshot'] = onto_snapshot(kept, ref_ca, 'CCD2MD system')
+    kept = like_snapshot(moved(kept, r2, t2), ref_chains)
     write(os.path.join(entry, 'ccd2md', 'dppc', 'web.pdb'), ''.join(kept) + 'END\n')
     report['ccd2md_dppc_atoms'] = len(kept)
     report['ccd2md_dppc_removed_atoms'] = removed
