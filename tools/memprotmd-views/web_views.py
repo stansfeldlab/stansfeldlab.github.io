@@ -189,12 +189,57 @@ def main():
         ap.error('--physiological and --assignment go together')
     key = layout.canonical(a.id)
     entry = os.path.join(a.out, 'pdb', key)
+    physio = None
+    if a.assignment:
+        found = json.load(open(a.assignment))
+        found = [x for x in (found if isinstance(found, list) else [found]) if x.get('entry') == key]
+        if len(found) != 1 or found[0].get('status') != 'assigned':
+            raise ValueError(f'{a.assignment}: no assigned physiological preset for {key}')
+        physio = found[0]
     software = dict(s.split('=', 1) for s in a.software)
+    views, report = build_views(key, entry, a.prepared, a.oriented, a.info, a.deformations, a.system, a.reference,
+                                a.physiological, physio)
     docs = layout.documents(key, None)
+    for name, viewer in views.items():
+        meta = docs[name + '/metadata.json']
+        files = []
+        for rel in viewer_files(viewer):
+            d = digest(os.path.join(entry, name, rel))
+            d['path'] = rel
+            files.append(d)
+        meta.update(status='staged', files=files, viewer=viewer, software=software)
+        if name == 'ccd2md/physiological':
+            meta['software'] = {**software, **dict(s.split('=', 1) for s in a.physio_software)}
+            meta['membrane'] = physio_membrane(physio, report)
+        docs['metadata.json']['datasets'][name]['status'] = 'staged'
+    # the layout's directories, empty ones included, as layout.py init makes them
+    os.makedirs(os.path.join(entry, 'input'), exist_ok=True)
+    for name, (_, _, dirs) in layout.DATASETS.items():
+        for sub in [''] + dirs:
+            os.makedirs(os.path.join(entry, name, sub), exist_ok=True)
+    for rel, doc in docs.items():
+        write(os.path.join(entry, rel), json.dumps(doc, indent=2) + '\n')
+    print(json.dumps(report))
+
+
+def viewer_files(viewer):
+    return [viewer['path']] + ([viewer['colour']] if 'colour' in viewer else [])
+
+
+def physio_membrane(physio, report):
+    return {'preset': physio['preset'], 'leaflets': {'upper': physio['upper'], 'lower': physio['lower']},
+            'composition_source': physio['source'], 'localisation_evidence': physio['evidence'],
+            'assignment_reason': physio['reason'],
+            'built_lipids': report['ccd2md_physiological']['lipid_molecules']}
+
+
+def build_views(key, entry, prepared, oriented, info, deformations, system, reference, physiological=None,
+                physio=None):
+    """Write the viewer files of every system under ENTRY (pdb/<key>) and return ({dataset: viewer}, report)."""
     report = {'id': key}
 
-    ref_ca, ref_chains = residues_ca(list(atoms(a.reference)))
-    prot, rmsd, pxyz = protein_in_mempro_frame(a.prepared, a.oriented)
+    ref_ca, ref_chains = residues_ca(list(atoms(reference)))
+    prot, rmsd, pxyz = protein_in_mempro_frame(prepared, oriented)
     report['ca_to_bb_rmsd'] = round(rmsd, 2)
     # MemPrO's frame onto the snapshot: the planes and surfaces move with the protein
     r1, t1, report['mempro_ca_rmsd_to_snapshot'] = onto_snapshot(prot, ref_ca, 'MemPrO protein')
@@ -204,9 +249,9 @@ def main():
     lo, hi = pxyz[:, :2].min(0) - MARGIN, pxyz[:, :2].max(0) + MARGIN
 
     # MemPrO: planes at +-thickness/2 (MemPrO centres the membrane on z = 0)
-    m = re.search(r'\(Inner\) Membrane Thickness:\s*([\d.]+)', open(a.info).read())
+    m = re.search(r'\(Inner\) Membrane Thickness:\s*([\d.]+)', open(info).read())
     if not m:
-        raise ValueError(f'no membrane thickness in {a.info}')
+        raise ValueError(f'no membrane thickness in {info}')
     half = float(m.group(1)) / 2
     gx, gy = np.meshgrid(np.arange(lo[0], hi[0] + 1e-6, GRID), np.arange(lo[1], hi[1] + 1e-6, GRID))
     plane = np.c_[gx.ravel(), gy.ravel()]
@@ -220,7 +265,7 @@ def main():
     report['mempro_thickness'] = 2 * half
 
     # MemPrOD: the deformed surfaces, coloured by the change in leaflet height from the far field
-    dum = np.array([xyz(l) for l in atoms(a.deformations) if l[17:21].strip() == 'DUM'])
+    dum = np.array([xyz(l) for l in atoms(deformations) if l[17:21].strip() == 'DUM'])
     mid = dum[:, 2].mean()
     for _ in range(5):
         mid = (np.median(dum[dum[:, 2] > mid, 2]) + np.median(dum[dum[:, 2] <= mid, 2])) / 2
@@ -242,52 +287,21 @@ def main():
     report['memprod_surface_beads'] = len(dum)
 
     # CCD2MD DPPC: everything but water and ions
-    kept, report['ccd2md_dppc'], lipids, _ = ccd2md_view(a.system, ref_ca, ref_chains)
+    kept, report['ccd2md_dppc'], lipids, _ = ccd2md_view(system, ref_ca, ref_chains)
     write(os.path.join(entry, 'ccd2md', 'dppc', 'web.pdb'), ''.join(kept) + 'END\n')
 
     # CCD2MD physiological: the same, with the assignment that chose its membrane
-    physio = None
-    if a.physiological:
-        found = json.load(open(a.assignment))
-        found = [x for x in (found if isinstance(found, list) else [found]) if x.get('entry') == key]
-        if len(found) != 1 or found[0].get('status') != 'assigned':
-            raise ValueError(f'{a.assignment}: no assigned physiological preset for {key}')
-        physio = found[0]
-        kept, report['ccd2md_physiological'], plipids, built = ccd2md_view(a.physiological, ref_ca, ref_chains)
+    if physiological:
+        kept, report['ccd2md_physiological'], plipids, built = ccd2md_view(physiological, ref_ca, ref_chains)
         write(os.path.join(entry, 'ccd2md', 'physiological', 'web.pdb'), ''.join(kept) + 'END\n')
 
-    # metadata, as layout.py makes it, with the viewer files listed and status 'staged'
     viewers = {'mempro': {'path': 'web.pdb', 'membrane': 'planes'},
                'memprod': {'path': 'web.pdb', 'membrane': 'surfaces', 'colour': 'web-deformation.json',
                            'colour_range_angstrom': DEFORM_RANGE},
                'ccd2md/dppc': {'path': 'web.pdb', 'lipids': sorted(lipids)}}
-    if physio:
+    if physiological:
         viewers['ccd2md/physiological'] = {'path': 'web.pdb', 'lipids': sorted(plipids), 'preset': physio['preset']}
-    for name, viewer in viewers.items():
-        meta = docs[name + '/metadata.json']
-        files = []
-        for rel in ['web.pdb'] + ([viewer['colour']] if 'colour' in viewer else []):
-            d = digest(os.path.join(entry, name, rel))
-            d['path'] = rel
-            files.append(d)
-        meta.update(status='staged', files=files, viewer=viewer, software=software)
-        if name == 'ccd2md/physiological':
-            meta['software'] = {**software, **dict(s.split('=', 1) for s in a.physio_software)}
-            meta['membrane'] = {'preset': physio['preset'],
-                                'leaflets': {'upper': physio['upper'], 'lower': physio['lower']},
-                                'composition_source': physio['source'],
-                                'localisation_evidence': physio['evidence'],
-                                'assignment_reason': physio['reason'],
-                                'built_lipids': built}
-        docs['metadata.json']['datasets'][name]['status'] = 'staged'
-    # the layout's directories, empty ones included, as layout.py init makes them
-    os.makedirs(os.path.join(entry, 'input'), exist_ok=True)
-    for name, (_, _, dirs) in layout.DATASETS.items():
-        for sub in [''] + dirs:
-            os.makedirs(os.path.join(entry, name, sub), exist_ok=True)
-    for rel, doc in docs.items():
-        write(os.path.join(entry, rel), json.dumps(doc, indent=2) + '\n')
-    print(json.dumps(report))
+    return viewers, report
 
 
 if __name__ == '__main__':

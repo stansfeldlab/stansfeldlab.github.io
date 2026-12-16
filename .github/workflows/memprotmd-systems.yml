@@ -1,0 +1,301 @@
+name: MemProtMD systems
+# Builds an entry's systems for the website: CCD2MD in DPPC (with MemPrO's orientation and MemPrOD's deformations
+# from that build) and, where the entry has a physiological preset with a verified source, CCD2MD in that
+# membrane. Lays each entry out in the PDB-first layout with its viewer files (tools/memprotmd-systems/assemble.py),
+# status 'staged'. Results stay in artifacts; nothing is written to S3 (memprotmd-systems-publish.yml does that
+# after review).
+on:
+  workflow_dispatch:
+    inputs:
+      pdb_ids:
+        description: PDB IDs (MemProtMD entries), space or comma separated, at most 20
+        required: true
+        default: 1py6 1qd6 2x9k 7aky
+      ccd2md_ref:
+        description: CCD2AT tag or commit to install
+        required: true
+        default: v1.6.0
+      cg2at_ref:
+        description: cg2at-lite version from PyPI
+        required: true
+        default: 0.9.5
+      mempro_ref:
+        description: MemPrO version from PyPI (0.9.6 or later builds KLA correctly)
+        required: true
+        default: 0.9.6
+permissions:
+  contents: read
+concurrency:
+  group: memprotmd-systems-${{ github.run_id }}
+  cancel-in-progress: false
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      builds: ${{ steps.plan.outputs.builds }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            tools/memprotmd-views
+            tools/memprotmd-systems
+            tools/memprotmd-ready
+            memprotmd/data/entries
+            memprotmd/data/index.json
+          sparse-checkout-cone-mode: false
+      - id: plan
+        env:
+          RAW: ${{ inputs.pdb_ids }}
+          REF: ${{ inputs.ccd2md_ref }}
+          CG2AT_REF: ${{ inputs.cg2at_ref }}
+          MEMPRO_REF: ${{ inputs.mempro_ref }}
+        run: |
+          set -euo pipefail
+          for v in "$REF" "$CG2AT_REF" "$MEMPRO_REF"; do [[ "$v" =~ ^[A-Za-z0-9._/-]{1,64}$ ]] || { echo "::error::invalid ref $v"; exit 1; }; done
+          ids=$(printf '%s' "$RAW" | tr ',[:upper:]' ' [:lower:]' | xargs -n1 | sort -u)
+          [ -n "$ids" ] || { echo "::error::no IDs"; exit 1; }
+          for id in $ids; do [[ "$id" =~ ^[1-9][0-9a-z]{3}$ ]] || { echo "::error::invalid PDB ID $id"; exit 1; }; done
+          [ "$(echo "$ids" | wc -l)" -le 20 ] || { echo "::error::at most 20 IDs per run"; exit 1; }
+          mkdir -p plan
+          IDS="$ids" python3 -I - <<'EOF'
+          import json, os, sys
+          sys.path[:0] = ['tools/memprotmd-views', 'tools/memprotmd-systems', 'tools/memprotmd-ready']
+          import physiological, sweep, membrane_args
+          storage = dict(sweep.entries('memprotmd/data/index.json'))
+          builds, rows = [], []
+          for i in os.environ['IDS'].split():
+              if i not in storage:
+                  raise SystemExit(f'{i} is not a MemProtMD entry')
+              builds.append({'id': i, 'storage': storage[i], 'membrane': 'dppc'})
+              a = physiological.assign(f'memprotmd/data/entries/pdb_0000{i}.json')
+              json.dump(a, open(f'plan/{i}-assignment.json', 'w'), indent=1)
+              if a['status'] == 'assigned':
+                  membrane_args.leaflet_args(a['preset'])       # only presets with a verified source
+                  builds.append({'id': i, 'storage': storage[i], 'membrane': a['preset']})
+              rows.append(f"| {i.upper()} | {a['preset'] or 'pending'} | {a['reason']} |")
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+              f.write('builds=' + json.dumps(builds) + '\n')
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as f:
+              f.write('### Physiological membranes\n\n| ID | Preset | Reason |\n|---|---|---|\n' + '\n'.join(rows) + '\n')
+          EOF
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plan
+          retention-days: 30
+          path: plan
+
+  build:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.builds) }}
+    defaults:
+      run:
+        shell: bash -el {0}
+    env:
+      ID: ${{ matrix.id }}
+      STORAGE: ${{ matrix.storage }}
+      MEMBRANE: ${{ matrix.membrane }}
+      REF: ${{ inputs.ccd2md_ref }}
+      CG2AT_REF: ${{ inputs.cg2at_ref }}
+      MEMPRO_REF: ${{ inputs.mempro_ref }}
+      OMP_NUM_THREADS: 4
+      PYTHONUNBUFFERED: 1
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            tools/ccd2md-test
+            tools/memprotmd-views
+            tools/memprotmd-systems
+
+      - name: Set up GROMACS and Python
+        uses: mamba-org/setup-micromamba@f457c30a868e4760d3a6fcea5f25dc655b8edf39 # v3.2.1
+        with:
+          environment-name: ccd2md
+          create-args: python=3.12 gromacs=2025.4 rdkit pip
+          init-shell: bash
+          cache-environment: true
+
+      - name: Install CCD2MD (read-only deploy key) and pinned dependencies
+        env:
+          DEPLOY_KEY: ${{ secrets.CCD2AT_DEPLOY_KEY }}
+        run: |
+          set -euo pipefail
+          [ -n "$DEPLOY_KEY" ] || { echo "::error::CCD2AT_DEPLOY_KEY secret is not set"; exit 1; }
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/ccd2at && chmod 600 ~/.ssh/ccd2at
+          ssh-keyscan -t ed25519 github.com 2>/dev/null > ~/.ssh/github_host
+          fp=$(ssh-keygen -lf ~/.ssh/github_host | awk '{print $2}')
+          [ "$fp" = "SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU" ] || { echo "::error::unexpected github.com host key $fp"; exit 1; }
+          export GIT_SSH_COMMAND="ssh -i ~/.ssh/ccd2at -o IdentitiesOnly=yes -o UserKnownHostsFile=$HOME/.ssh/github_host"
+          [[ "$CG2AT_REF" =~ ^[0-9]+(\.[0-9]+)+$ ]] && [[ "$MEMPRO_REF" =~ ^[0-9]+(\.[0-9]+)+$ ]] \
+            || { echo "::error::systems for the website use released cg2at-lite and MemPrO versions"; exit 1; }
+          pip install --quiet "ccd2md[membrane] @ git+ssh://git@github.com/pstansfeld/CCD2AT.git@${REF}" \
+            vermouth==0.15.0 "mempro==${MEMPRO_REF}" memprod==0.5.1 "cg2at-lite==${CG2AT_REF}"
+          pip install --quiet --no-deps --force-reinstall "cg2at-lite==${CG2AT_REF}" "mempro==${MEMPRO_REF}"
+          rm -f ~/.ssh/ccd2at
+          pip list 2>/dev/null | grep -iE '^(ccd2md|vermouth|mempro|memprod|cg2at-lite) ' | tee versions.txt
+          gmx --version 2>/dev/null | grep -m1 'GROMACS version' | tee -a versions.txt
+
+      - name: Fetch MemProtMD ready.pdb and the deposited entry, and prepare
+        run: |
+          set -euo pipefail
+          mkdir -p "work/$ID" && cd "work/$ID"
+          url="https://memprotmd.bioch.ox.ac.uk/data/memprotmd/simulations/${STORAGE}_default_dppc/files/structures/ready.pdb"
+          curl -fsSL --retry 3 -o "$ID-ready.pdb" "$url"
+          grep -q '^ATOM  ' "$ID-ready.pdb" || { echo "::error::$url is not a PDB file"; exit 1; }
+          printf '%s\t%s\t%s\n' "$url" "$(stat -c %s "$ID-ready.pdb")" "$(sha256sum "$ID-ready.pdb" | cut -d' ' -f1)" > source.tsv
+          cif="https://files.rcsb.org/download/${ID^^}.cif"
+          curl -fsSL --retry 3 -o "$ID-deposited.cif" "$cif"
+          grep -qi "^_entry.id *${ID}\b" "$ID-deposited.cif" || { echo "::error::$cif is not entry $ID"; exit 1; }
+          printf '%s\t%s\t%s\n' "$cif" "$(stat -c %s "$ID-deposited.cif")" "$(sha256sum "$ID-deposited.cif" | cut -d' ' -f1)" >> source.tsv
+          python -I "$GITHUB_WORKSPACE/tools/ccd2md-test/prepare_ready.py" "$ID-ready.pdb" "$ID-prepared.pdb" prepare.json
+
+      - name: Run CCD2MD
+        run: |
+          set -uo pipefail
+          cd "work/$ID"
+          args="-mem $(python -I "$GITHUB_WORKSPACE/tools/memprotmd-systems/membrane_args.py" "$MEMBRANE") -St -mdef -rCGeq"
+          echo "ccd2at_hdf5 $ID-prepared.pdb $ID.pdb $args" > command.txt
+          for attempt in 1 2; do
+            code=0
+            timeout 240m ccd2at_hdf5 "$ID-prepared.pdb" "$ID.pdb" $args > trial.log 2>&1 || code=$?
+            # GROMACS has crashed once with a segmentation fault where the same input then ran (1QD6, CG2AT's
+            # water minimisation): retry that once, from scratch
+            if [ "$code" != 0 ] && [ "$attempt" = 1 ] && grep -q 'killed by signal 11' trial.log; then
+              echo "::warning::$ID $MEMBRANE: GROMACS segmentation fault; retrying once"
+              mv trial.log trial-attempt1.log
+              find . -mindepth 1 -maxdepth 1 ! -name "$ID-ready.pdb" ! -name "$ID-prepared.pdb" ! -name "$ID-deposited.cif" \
+                ! -name source.tsv ! -name prepare.json ! -name command.txt ! -name trial-attempt1.log -exec rm -rf {} +
+              continue
+            fi
+            break
+          done
+          echo "$code" > exit.status
+          tail -n 20 trial.log
+
+      - name: Map the deposited (author) residue numbering onto the outputs
+        if: always()
+        run: |
+          set -uo pipefail
+          cd "work/$ID"
+          if [ -s "$ID.pdb" ] && [ -s "$ID-deposited.cif" ]; then
+            python -I "$GITHUB_WORKSPACE/tools/ccd2md-test/map_author_numbering.py" "$ID.pdb" "$ID-deposited.cif" \
+              "$ID-author-map.tsv" "$ID-author.pdb" author-map.json > /dev/null || echo "::warning::author numbering map failed for $ID"
+          fi
+
+      - name: Verify outputs and keep the package files the layout needs
+        if: always()
+        run: |
+          set -euo pipefail
+          cd "work/$ID"
+          python -I "$GITHUB_WORKSPACE/tools/ccd2md-test/verify_output.py" "$ID" . result.json
+          pkg=$(python -c 'import ccd2md, os; print(os.path.dirname(ccd2md.__file__))')
+          mkdir -p ccd2md-pkg/mdp_files
+          cp "$pkg"/mdp_files/{em.mdp,10ns-pr-membrane.mdp,500ns-membrane.mdp} ccd2md-pkg/mdp_files/
+          python -I -c "import sys, json; sys.path.insert(0, '$GITHUB_WORKSPACE/tools/memprotmd-systems'); import assemble; \
+            json.dump({'tree_sha256': assemble.tree_digest('$pkg/charmm36-ccd2md.ff')}, open('ccd2md-pkg/forcefield.json', 'w'))"
+          cp ../../versions.txt .
+
+      - name: Keep the build
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-${{ matrix.id }}-${{ matrix.membrane }}
+          retention-days: 30
+          if-no-files-found: warn
+          path: |
+            work/${{ matrix.id }}/*.json
+            work/${{ matrix.id }}/*.txt
+            work/${{ matrix.id }}/source.tsv
+            work/${{ matrix.id }}/exit.status
+            work/${{ matrix.id }}/trial*.log
+            work/${{ matrix.id }}/${{ matrix.id }}-prepared.pdb
+            work/${{ matrix.id }}/${{ matrix.id }}-deposited.cif
+            work/${{ matrix.id }}/${{ matrix.id }}.pdb
+            work/${{ matrix.id }}/topol.top
+            work/${{ matrix.id }}/*.itp
+            work/${{ matrix.id }}/${{ matrix.id }}-author-map.tsv
+            work/${{ matrix.id }}/ccd2md-pkg
+            work/${{ matrix.id }}/${{ matrix.id }}_MemPrO/Rank_1/oriented_rank_1.pdb
+            work/${{ matrix.id }}/${{ matrix.id }}_MemPrO/Rank_1/info_rank_1.txt
+            work/${{ matrix.id }}/${{ matrix.id }}_MemPrO/Rank_1/Deformations/Deformations.pdb
+            work/${{ matrix.id }}/${{ matrix.id }}_MemPrO/Rank_1/Deformations/Energy.txt
+            work/${{ matrix.id }}/${{ matrix.id }}_MemPrO/Rank_1/Deformations/HeadGroup_contacts.pdb
+            work/${{ matrix.id }}/${{ matrix.id }}_MemPrO/Rank_1/Deformations/Membrane_Data
+
+      - name: Fail the job on an unexpected failure
+        run: |
+          outcome=$(python -I -c 'import json;print(json.load(open("work/'"$ID"'/result.json"))["outcome"])')
+          echo "$ID $MEMBRANE: $outcome"
+          [ "$outcome" != fail ]
+
+  assemble:
+    needs: [plan, build]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            tools/memprotmd-layout
+            tools/memprotmd-views
+            tools/memprotmd-systems
+      - run: python3 -m pip install --quiet numpy scipy
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: build-*
+          path: builds
+      - uses: actions/download-artifact@v4
+        with:
+          name: plan
+          path: plan
+      - name: Assemble each entry
+        env:
+          BUILDS: ${{ needs.plan.outputs.builds }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -uo pipefail
+          mkdir -p out
+          { echo '### Assembled entries'; echo; echo '| ID | mempro | memprod | ccd2md/dppc | ccd2md/physiological | Notes |'; echo '|---|---|---|---|---|---|'; } >> "$GITHUB_STEP_SUMMARY"
+          for row in $(echo "$BUILDS" | jq -c '[.[] | {id, storage}] | unique | .[]'); do
+            id=$(jq -r .id <<< "$row"); storage=$(jq -r .storage <<< "$row")
+            dppc="builds/build-$id-dppc"
+            preset=$(jq -r 'select(.status=="assigned") | .preset' "plan/$id-assignment.json")
+            [ -d "$dppc/${id}_MemPrO" ] || { echo "| ${id^^} | | | DPPC build missing or failed | | |" >> "$GITHUB_STEP_SUMMARY"; continue; }
+            curl -fsSL --retry 3 -o "plan/$id-web_vis.pdb" \
+              "https://memprotmd.bioch.ox.ac.uk/data/memprotmd/simulations/${storage}_default_dppc/files/structures/web_vis.pdb" \
+              || { echo "| ${id^^} | | | | | snapshot unavailable |" >> "$GITHUB_STEP_SUMMARY"; continue; }
+            sw=(); while read -r name version; do sw+=(--software "$(tr '[:upper:]' '[:lower:]' <<< "$name")=$version"); done \
+              < <(grep -iE '^(ccd2md|mempro|memprod|cg2at-lite|vermouth) ' "$dppc/versions.txt")
+            sw+=(--software "gromacs=$(grep -m1 -o '[0-9][0-9.]*' <(grep 'GROMACS version' "$dppc/versions.txt"))")
+            extra=()
+            if [ -n "$preset" ]; then
+              extra=(--physiological "builds/build-$id-$preset" --assignment "plan/$id-assignment.json")
+              [ -d "builds/build-$id-$preset" ] || extra=()
+            fi
+            if python3 -I tools/memprotmd-systems/assemble.py "$id" out --cif "$dppc/$id-deposited.cif" \
+                --reference "plan/$id-web_vis.pdb" --dppc "$dppc" "${extra[@]}" "${sw[@]}" \
+                --ccd2md-dir "$dppc/ccd2md-pkg" --run "$RUN" > "plan/$id-assemble.json" 2> "plan/$id-assemble.err"; then
+              jq -r --arg id "${id^^}" '"| \($id) | \(.datasets.mempro) | \(.datasets.memprod) | \(.datasets["ccd2md/dppc"]) | \(.datasets["ccd2md/physiological"]) | CA RMSD to snapshot \(.ccd2md_dppc.ca_rmsd_to_snapshot) Å |"' \
+                "plan/$id-assemble.json" >> "$GITHUB_STEP_SUMMARY"
+            else
+              echo "| ${id^^} | | | | | assembly failed: $(tail -c 200 "plan/$id-assemble.err" | tr '\n|' '  ') |" >> "$GITHUB_STEP_SUMMARY"
+            fi
+          done
+          ls out/pdb 2>/dev/null || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: systems
+          retention-days: 30
+          if-no-files-found: error
+          path: |
+            out
+            plan

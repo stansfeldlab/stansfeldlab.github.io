@@ -53,14 +53,20 @@ RCSB = 'https://data.rcsb.org/rest/v1/core/'
 
 
 def getjson(url):
-    req = urllib.request.Request(url, headers={'User-Agent': 'memprotmd-views'})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return json.load(r)
+    for attempt in range(4):
+        try:
+            req = urllib.request.Request(url, headers={'User-Agent': 'memprotmd-views'})
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return json.load(r)
+        except Exception:
+            if attempt == 3:
+                raise
+            time.sleep(3 * (attempt + 1))
 
 
 def rcsb_uniprot(code):
     """{author chain: set of UniProt accessions} from RCSB's polymer entities (all mapped accessions, fusion
-    partners included), or {} when RCSB cannot be reached."""
+    partners included), or None when RCSB cannot be reached."""
     out = {}
     try:
         ids = getjson(RCSB + 'entry/' + code)['rcsb_entry_container_identifiers'].get('polymer_entity_ids') or []
@@ -69,7 +75,7 @@ def rcsb_uniprot(code):
             for ch in c.get('auth_asym_ids') or []:
                 out.setdefault(ch, set()).update(c.get('uniprot_ids') or [])
     except Exception:
-        return {}
+        return None
     return out
 
 
@@ -153,7 +159,12 @@ def assign(entry_path):
                     if r.get('db') == 'UniProt':
                         accs.setdefault(r['accession'], set()).add(ch)
     # the website's entities can miss an accession of a fused chain (2RH1 lists only T4 lysozyme): add RCSB's
-    for ch, found in rcsb_uniprot(entry[-4:].upper()).items():
+    rcsb = rcsb_uniprot(entry[-4:].upper())
+    if rcsb is None:
+        # without RCSB's accessions a fused chain can be judged by its fusion partner alone (2RH1): leave it
+        return {'entry': entry, 'status': 'pending', 'preset': None, 'evidence': [],
+                'reason': 'RCSB unavailable: chain accessions not checked'}
+    for ch, found in rcsb.items():
         if ch in spanning:
             for acc in found:
                 accs.setdefault(acc, set()).add(ch)

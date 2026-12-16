@@ -1,0 +1,102 @@
+name: MemProtMD physiological membrane assignment
+# Assigns each MemProtMD entry a physiological membrane preset from its membrane-spanning chains' UniProt lineage
+# and subcellular location (tools/memprotmd-views/physiological.py). Only presets whose composition has a verified
+# source are assigned (physiological.SOURCES: Gram-negative outer and inner membrane); everything else stays
+# pending with its reason. Reads UniProt and RCSB; writes only the manifest artifact. Nothing goes to S3.
+on:
+  workflow_dispatch:
+    inputs:
+      shards:
+        description: Number of shards (1-20)
+        required: true
+        default: "10"
+permissions:
+  contents: read
+concurrency:
+  group: memprotmd-physiological-assign
+  cancel-in-progress: false
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      shards: ${{ steps.s.outputs.shards }}
+      n: ${{ steps.s.outputs.n }}
+    steps:
+      - id: s
+        env:
+          N: ${{ inputs.shards }}
+        run: |
+          set -euo pipefail
+          [[ "$N" =~ ^[0-9]+$ ]] && [ "$N" -ge 1 ] && [ "$N" -le 20 ] || { echo "::error::shards must be 1-20"; exit 1; }
+          echo "n=$N" >> "$GITHUB_OUTPUT"
+          echo "shards=$(seq 0 $((N - 1)) | jq -sc .)" >> "$GITHUB_OUTPUT"
+
+  assign:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 5   # gentle on UniProt and RCSB
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            tools/memprotmd-views
+            memprotmd/data/entries
+      - name: Assign
+        env:
+          K: ${{ matrix.shard }}
+          N: ${{ needs.plan.outputs.n }}
+        run: |
+          set -euo pipefail
+          python3 -I tools/memprotmd-views/assign_sweep.py memprotmd/data/entries "$K" "$N" "assign-$K.jsonl"
+          wc -l "assign-$K.jsonl"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: assign-shard-${{ matrix.shard }}
+          retention-days: 30
+          path: assign-${{ matrix.shard }}.jsonl
+
+  manifest:
+    needs: assign
+    if: always() && needs.assign.result != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: assign-shard-*
+          path: shards
+      - name: Merge and summarise
+        run: |
+          set -euo pipefail
+          cat shards/*/assign-*.jsonl | sort -u > physiological-assignments.jsonl
+          python3 -I - <<'EOF' >> "$GITHUB_STEP_SUMMARY"
+          import collections, json
+          rows = [json.loads(l) for l in open('physiological-assignments.jsonl') if l.strip()]
+          entries = {r['entry'] for r in rows}
+          print('### Physiological membrane assignment\n')
+          print(f'{len(entries)} entries ({len(rows)} lines)\n')
+          print('| Preset | Entries |\n|---|---|')
+          for k, v in collections.Counter(r['preset'] or 'pending' for r in rows).most_common():
+              print(f'| {k} | {v} |')
+          print('\n| Pending reason | Entries |\n|---|---|')
+          for k, v in collections.Counter(r['reason'] for r in rows if not r['preset']).most_common(25):
+              print(f'| {k} | {v} |')
+          with open('physiological-assigned.tsv', 'w') as f:
+              for r in sorted(rows, key=lambda r: r['entry']):
+                  if r['preset']:
+                      f.write(f"{r['entry']}\t{r['preset']}\n")
+          EOF
+          wc -l physiological-assigned.tsv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: physiological-manifest
+          retention-days: 90
+          path: |
+            physiological-assignments.jsonl
+            physiological-assigned.tsv
