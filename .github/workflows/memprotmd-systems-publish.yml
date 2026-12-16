@@ -1,0 +1,81 @@
+name: Publish MemProtMD systems
+# Publishes reviewed entries of one successful "MemProtMD systems" run to s3://memprotmd-data/pdb/pdb_0000<id>/:
+# staged datasets become validated with the review statement recorded, layout.py check must pass, uploads are
+# create-only with a SHA-256 checksum and verified afterwards, and the entry's metadata.json goes last (the website
+# shows an entry only through it). Published entries are never changed.
+on:
+  workflow_dispatch:
+    inputs:
+      systems_run_id:
+        description: Run ID of a "MemProtMD systems" run whose outputs were reviewed
+        required: true
+      ids:
+        description: IDs to publish (comma or space separated)
+        required: true
+      review:
+        description: Review statement recorded in each validated dataset
+        required: true
+permissions:
+  contents: read
+  actions: read
+  id-token: write
+concurrency:
+  group: memprotmd-systems-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' && github.repository == 'stansfeldlab/stansfeldlab.github.io'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      RUN: ${{ inputs.systems_run_id }}
+      IDS: ${{ inputs.ids }}
+      REVIEW: ${{ inputs.review }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Check the systems run
+        run: |
+          set -euo pipefail
+          [[ "$RUN" =~ ^[0-9]+$ ]] || { echo "::error::systems_run_id must be a number"; exit 1; }
+          [[ "$IDS" =~ ^[0-9a-zA-Z,\ ]+$ ]] || { echo "::error::ids must be PDB IDs"; exit 1; }
+          read -r path status < <(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN" --jq '"\(.path) \(.status)"')
+          [ "$path" = .github/workflows/memprotmd-systems.yml ] || { echo "::error::run $RUN is $path, not MemProtMD systems"; exit 1; }
+          [ "$status" = completed ] || { echo "::error::run $RUN is $status"; exit 1; }
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            tools/memprotmd-layout
+            tools/memprotmd-systems
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ inputs.systems_run_id }}
+          github-token: ${{ github.token }}
+          name: systems
+          path: systems
+      - run: pip install --quiet 'boto3>=1.35'
+      - name: Obtain a session limited to the entries' layout objects
+        uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a # v4
+        with:
+          role-to-assume: ${{ vars.MEMPROTMD_CCD2MD_ROLE_ARN }}
+          role-session-name: memprotmd-systems-${{ github.run_id }}
+          aws-region: eu-north-1
+          role-duration-seconds: 3600
+          mask-aws-account-id: true
+          retry-max-attempts: 3
+          inline-session-policy: >-
+            {"Version":"2012-10-17","Statement":[{"Effect":"Allow","Action":["s3:GetObject","s3:PutObject"],"Resource":"arn:aws:s3:::memprotmd-data/pdb/pdb_0000*/*"}]}
+      - name: Validate, upload (create-only) and verify
+        env:
+          URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ inputs.systems_run_id }}
+        run: |
+          set -euo pipefail
+          code=0
+          python3 -I tools/memprotmd-systems/publish.py systems/out "$IDS" "$REVIEW" "$URL" results.tsv | tee out.txt || code=$?
+          { echo '### Publish MemProtMD systems'; echo; echo "Systems run $RUN, IDs: $IDS"; echo; echo '```'; cat out.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          test "$code" = 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: publish-results
+          retention-days: 90
+          path: results.tsv

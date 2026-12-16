@@ -1,0 +1,199 @@
+#!/usr/bin/env python3
+"""Lay out one entry's CCD2MD builds in the PDB-first layout (tools/memprotmd-layout), with every deliverable,
+the website's viewer files and metadata, all 'staged' (the publish workflow marks them validated after review).
+
+  input/<id>.cif                      the deposited entry (wwPDB/RCSB mmCIF)
+  mempro/oriented.pdb, info_rank_1.txt
+                                      MemPrO's orientation from the DPPC build (the prediction both CCD2MD builds use
+                                      for MemPrOD; the physiological build reruns MemPrO, compared in its metadata)
+  memprod/deformed.pdb, analysis/, Membrane_Data/
+                                      MemPrOD's deformed membrane and its data (DPPC build)
+  ccd2md/<membrane>/structure.pdb     the atomistic system (protein, lipids, water, ions)
+                    topology/         topol.top and its .itp files; the force field is named in metadata, not copied
+                    parameters/       CCD2MD's atomistic minimisation, equilibration and production .mdp files
+                    build/            command, prepare/result/author-map records of the build
+  */web.pdb ...                       the slim Mol* files (web_views.py)
+
+Usage: assemble.py ID OUT_ROOT --cif DEPOSITED.cif --reference web_vis.pdb --dppc BUILD_DIR
+                   [--physiological BUILD_DIR --assignment ASSIGNMENT.json] --software k=v ... --run RUN_URL
+A BUILD_DIR is a CCD2MD work directory (or its kept copy): ID.pdb, topol.top, *.itp, ID-prepared.pdb,
+result.json, command.txt and ID_MemPrO/Rank_1/...
+"""
+import argparse
+import glob
+import hashlib
+import json
+import os
+import shutil
+import sys
+from pathlib import Path
+
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, '..', 'memprotmd-layout'))
+sys.path.insert(0, os.path.join(HERE, '..', 'memprotmd-views'))
+import layout  # noqa: E402
+import web_views  # noqa: E402
+
+AA_MDP = ['em.mdp', '10ns-pr-membrane.mdp', '500ns-membrane.mdp']
+FORCEFIELD = 'charmm36-ccd2md.ff'
+
+
+def copy(src, dst):
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    shutil.copyfile(src, dst)
+
+
+def tree_digest(folder):
+    """sha256 over the sorted (relative path, file sha256) list of a directory."""
+    h = hashlib.sha256()
+    for p in sorted(Path(folder).rglob('*')):
+        if p.is_file():
+            h.update(f"{p.relative_to(folder).as_posix()}\t{layout.digest(p)['sha256']}\n".encode())
+    return h.hexdigest()
+
+
+def bb(path):
+    out = []
+    for l in open(path):
+        if l.startswith(('ATOM', 'HETATM')) and l[12:16].strip() == 'BB':
+            out.append([float(l[30:38]), float(l[38:46]), float(l[46:54])])
+    return np.array(out)
+
+
+def orientation_difference(a, b):
+    """Angle (deg) between the membrane normals (z) of two MemPrO orientations of the same protein, and the
+    difference in the protein's height along the normal (A)."""
+    p, q = bb(a), bb(b)
+    if len(p) != len(q) or not len(p):
+        return None
+    pc, qc = p - p.mean(0), q - q.mean(0)
+    u, _, vt = np.linalg.svd(pc.T @ qc)
+    d = np.sign(np.linalg.det(u @ vt))
+    r = u @ np.diag([1, 1, d]) @ vt       # p @ r ~ q
+    n = np.array([0, 0, 1.0]) @ r
+    return {'normal_angle_deg': round(float(np.degrees(np.arccos(np.clip(n[2], -1, 1)))), 1),
+            'centre_height_difference_angstrom': round(float(q.mean(0)[2] - (p.mean(0) @ r)[2]), 1)}
+
+
+def passed(record):
+    """verify_output.py's outcome: 'pass', 'pass, check orientation' (kept, flagged in the record) or 'fail'."""
+    return str(record.get('outcome') or '').startswith('pass')
+
+
+def ccd2md_dataset(entry, name, build, ident, ccd2md_dir):
+    """Copy one CCD2MD build into ENTRY/NAME; return its build record. A build that did not pass keeps only its
+    records (build/)."""
+    d = os.path.join(entry, name)
+    result = json.load(open(os.path.join(build, 'result.json')))
+    for rel in ('command.txt', 'prepare.json', 'result.json', 'author-map.json', f'{ident}-author-map.tsv',
+                'source.tsv'):
+        if os.path.isfile(os.path.join(build, rel)):
+            copy(os.path.join(build, rel), os.path.join(d, 'build', rel.replace(f'{ident}-', '')))
+    record = {'outcome': result.get('outcome'), 'problems': result.get('problems', []),
+              'residues_in': result.get('residues_in'), 'residues_out': result.get('residues_out'),
+              'sequence_identical': result.get('sequence_identical'),
+              'ca_rmsd_to_deposited': (result.get('author_map') or {}).get('ca_rmsd_after_superposition'),
+              'command': open(os.path.join(build, 'command.txt')).read().strip()}
+    if not passed(record):
+        return record
+    copy(os.path.join(build, f'{ident}.pdb'), os.path.join(d, 'structure.pdb'))
+    copy(os.path.join(build, 'topol.top'), os.path.join(d, 'topology', 'topol.top'))
+    for itp in sorted(glob.glob(os.path.join(build, '*.itp'))):
+        if not os.path.basename(itp).startswith('molecule_'):     # CG molecule topologies of the build
+            copy(itp, os.path.join(d, 'topology', os.path.basename(itp)))
+    for mdp in AA_MDP:
+        copy(os.path.join(ccd2md_dir, 'mdp_files', mdp), os.path.join(d, 'parameters', mdp))
+    return record
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('id')
+    ap.add_argument('out', type=Path)
+    ap.add_argument('--cif', required=True, type=Path)
+    ap.add_argument('--reference', required=True)
+    ap.add_argument('--dppc', required=True)
+    ap.add_argument('--physiological')
+    ap.add_argument('--assignment')
+    ap.add_argument('--software', action='append', default=[])
+    ap.add_argument('--ccd2md-dir', required=True, help='the installed ccd2md package, or a copy of its mdp_files/ with forcefield.json (tree_sha256)')
+    ap.add_argument('--run', required=True, help='URL of the workflow run that built the systems')
+    a = ap.parse_args()
+    if bool(a.physiological) != bool(a.assignment):
+        ap.error('--physiological and --assignment go together')
+    key = layout.canonical(a.id)
+    ident = key[-4:]
+    software = dict(s.split('=', 1) for s in a.software)
+    entry = layout.init(a.out, key, a.cif)          # fails if the entry folder exists
+    docs = {str(p.relative_to(entry)): json.loads(p.read_text()) for p in entry.rglob('metadata.json')}
+    physio = None
+    if a.assignment:
+        physio = json.load(open(a.assignment))
+        if physio.get('entry') != key or physio.get('status') != 'assigned':
+            raise ValueError(f'{a.assignment}: not an assigned preset for {key}')
+
+    rank = os.path.join(a.dppc, f'{ident}_MemPrO', 'Rank_1')
+    copy(os.path.join(rank, 'oriented_rank_1.pdb'), os.path.join(entry, 'mempro', 'oriented.pdb'))
+    copy(os.path.join(rank, 'info_rank_1.txt'), os.path.join(entry, 'mempro', 'info_rank_1.txt'))
+    dfm = os.path.join(rank, 'Deformations')
+    copy(os.path.join(dfm, 'Deformations.pdb'), os.path.join(entry, 'memprod', 'deformed.pdb'))
+    for f in ('Energy.txt', 'HeadGroup_contacts.pdb'):
+        if os.path.isfile(os.path.join(dfm, f)):
+            copy(os.path.join(dfm, f), os.path.join(entry, 'memprod', 'analysis', f))
+    for f in sorted(glob.glob(os.path.join(dfm, 'Membrane_Data', '*'))):
+        copy(f, os.path.join(entry, 'memprod', 'Membrane_Data', os.path.basename(f)))
+
+    ff = os.path.join(a.ccd2md_dir, FORCEFIELD)
+    ff_sha = tree_digest(ff) if os.path.isdir(ff) else json.load(open(os.path.join(a.ccd2md_dir, 'forcefield.json')))['tree_sha256']
+    forcefield = {'name': FORCEFIELD, 'from': f"ccd2md {software.get('ccd2md', '?')}", 'tree_sha256': ff_sha,
+                  'note': 'not copied: topol.top includes it as ' + FORCEFIELD + '/forcefield.itp'}
+    builds = {'ccd2md/dppc': ccd2md_dataset(str(entry), 'ccd2md/dppc', a.dppc, ident, a.ccd2md_dir)}
+    if not passed(builds['ccd2md/dppc']):
+        raise SystemExit(f'{key}: the DPPC build did not pass; nothing assembled for the website')
+    if a.physiological:
+        builds['ccd2md/physiological'] = ccd2md_dataset(str(entry), 'ccd2md/physiological', a.physiological, ident,
+                                                        a.ccd2md_dir)
+
+    physio_ok = bool(a.physiological) and passed(builds['ccd2md/physiological'])
+    views, report = web_views.build_views(
+        key, str(entry), os.path.join(a.dppc, f'{ident}-prepared.pdb'), os.path.join(rank, 'oriented_rank_1.pdb'),
+        os.path.join(rank, 'info_rank_1.txt'), os.path.join(dfm, 'Deformations.pdb'), os.path.join(a.dppc, f'{ident}.pdb'),
+        a.reference, os.path.join(a.physiological, f'{ident}.pdb') if physio_ok else None, physio)
+
+    for name in layout.DATASETS:
+        if name == 'memprotmd/dppc' or (name == 'ccd2md/physiological' and not a.physiological):
+            continue
+        meta = docs[name + '/metadata.json']
+        files = []
+        for p in sorted((entry / name).rglob('*')):
+            if p.is_file() and p.name != 'metadata.json':
+                files.append({'path': p.relative_to(entry / name).as_posix(), **layout.digest(p)})
+        ok = name not in builds or passed(builds[name])
+        meta.update(status='staged' if ok else 'failed', files=files, viewer=views.get(name), software=software,
+                    build={'run': a.run, **({'ccd2md': builds[name]} if name in builds else {})})
+        if name.startswith('ccd2md/'):
+            meta['forcefield'] = forcefield
+        if name == 'ccd2md/dppc':
+            meta['membrane'].update(leaflets={'upper': 'DPPC:1', 'lower': 'DPPC:1'},
+                                    built_lipids=report['ccd2md_dppc']['lipid_molecules'])
+        if name == 'ccd2md/physiological' and not physio_ok:
+            meta['membrane'] = {'preset': physio['preset'], 'leaflets': {'upper': physio['upper'],
+                                'lower': physio['lower']}, 'composition_source': physio['source'],
+                                'localisation_evidence': physio['evidence'], 'assignment_reason': physio['reason']}
+        elif name == 'ccd2md/physiological':
+            meta['membrane'] = web_views.physio_membrane(physio, report)
+            own = os.path.join(a.physiological, f'{ident}_MemPrO', 'Rank_1', 'oriented_rank_1.pdb')
+            meta['mempro_orientation_vs_mempro_dataset'] = (
+                orientation_difference(os.path.join(rank, 'oriented_rank_1.pdb'), own) if os.path.isfile(own) else None)
+        docs['metadata.json']['datasets'][name]['status'] = meta['status']
+    for rel, doc in docs.items():
+        (entry / rel).write_text(json.dumps(doc, indent=2) + '\n')
+    layout.check(a.out, key)
+    report['datasets'] = {k: v['status'] for k, v in docs['metadata.json']['datasets'].items()}
+    print(json.dumps(report))
+
+
+if __name__ == '__main__':
+    main()

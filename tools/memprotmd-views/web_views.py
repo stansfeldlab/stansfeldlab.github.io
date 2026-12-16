@@ -1,0 +1,308 @@
+#!/usr/bin/env python3
+"""Build the slim Mol* files of an entry's systems in the PDB-first layout (tools/memprotmd-layout).
+
+  mempro/web.pdb        the atomistic protein in MemPrO's frame (superposed on MemPrO's oriented coarse-grained
+                        backbone, as Mol* draws no cartoon from beads) and the two membrane planes as DUM beads
+  memprod/web.pdb       the same protein and MemPrOD's phosphate surfaces (DUM, one residue per bead, chain M);
+  memprod/web-deformation.json
+                        per bead: the change in local leaflet height from the far field, mapped to 0-1
+                        (0.5 = none, 0 = DEFORM_RANGE A thinner, 1 = DEFORM_RANGE A thicker)
+  ccd2md/dppc/web.pdb   the CCD2MD system without water and ions (protein and lipids)
+  ccd2md/physiological/web.pdb
+                        the same for the physiological build (--physiological), with its preset, leaflet
+                        compositions, composition source and localisation evidence (--assignment, from
+                        physiological.py) and the lipids built in each leaflet in its metadata
+
+Every file is superposed on the MemProtMD snapshot the website shows (CA atoms) and its protein numbered 1..N with
+the snapshot's chains, so the snapshot's secondary structure, contacts, experimental overlay and binding sites
+apply to every system and the views can be compared in place.
+
+Each dataset's metadata.json follows layout.py and adds "viewer" (the file Mol* loads, and its colours). Statuses
+are 'staged': the website shows them only in preview. Nothing is uploaded.
+
+Usage: web_views.py ID OUT_ROOT --prepared P.pdb --oriented O.pdb --info info_rank_1.txt --deformations D.pdb
+                    --system SYSTEM.pdb --reference web_vis.pdb [--software key=version ...]
+                    [--physiological SYSTEM.pdb --assignment physio.json [--physio-software key=version ...]]
+"""
+import argparse
+import hashlib
+import json
+import os
+import re
+import sys
+
+import numpy as np
+from scipy.spatial import cKDTree
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'memprotmd-layout'))
+import layout  # noqa: E402
+
+DEFORM_RANGE = 8.0   # A, the end of the colour scale either way
+GRID = 6.0           # A, spacing of the drawn membrane planes
+MARGIN = 15.0        # A beyond the protein
+AMINO = {'ALA', 'ARG', 'ASN', 'ASP', 'CYS', 'GLN', 'GLU', 'GLY', 'HIS', 'HSD', 'HSE', 'HSP', 'HIE', 'HID', 'HIP',
+         'ILE', 'LEU', 'LYS', 'MET', 'PHE', 'PRO', 'SER', 'THR', 'TRP', 'TYR', 'VAL', 'CYX', 'ACE', 'NME'}
+SOLVENT = {'SOL', 'HOH', 'WAT', 'TIP3', 'TIP', 'W', 'PW', 'NA', 'CL', 'K', 'CA', 'MG', 'ZN', 'NA+', 'CL-', 'ION', 'SOD',
+           'CLA', 'POT', 'CAL'}
+
+
+def atoms(path):
+    for l in open(path):
+        if l.startswith(('ATOM  ', 'HETATM')):
+            yield l
+
+
+def xyz(l):
+    return np.array([float(l[30:38]), float(l[38:46]), float(l[46:54])])
+
+
+def kabsch(p, q):
+    pc, qc = p.mean(0), q.mean(0)
+    u, _, vt = np.linalg.svd((p - pc).T @ (q - qc))
+    d = np.sign(np.linalg.det(u @ vt))
+    r = u @ np.diag([1, 1, d]) @ vt
+    return r, qc - pc @ r
+
+
+def line(serial, name, resn, chain, resi, p, b=0.0, het=True):
+    return '%-6s%5d %-4s %-4s%s%4d    %8.3f%8.3f%8.3f  1.00%6.2f\n' % (
+        'HETATM' if het else 'ATOM', serial % 100000, name if len(name) == 4 else ' ' + name, resn, chain, resi % 10000,
+        p[0], p[1], p[2], b)
+
+
+def protein_in_mempro_frame(prepared, oriented):
+    """Atomistic protein lines moved onto MemPrO's frame by superposing CA atoms on the BB beads."""
+    lines = list(atoms(prepared))
+    ca, key = [], None
+    for l in lines:
+        if l[12:16].strip() == 'CA' and (l[21], l[22:27]) != key:
+            key = (l[21], l[22:27])
+            ca.append(xyz(l))
+    bb = [xyz(l) for l in atoms(oriented) if l[12:16].strip() == 'BB']
+    if len(ca) != len(bb):
+        raise ValueError(f'{len(ca)} CA atoms in {prepared}, {len(bb)} BB beads in {oriented}')
+    ca, bb = np.array(ca), np.array(bb)
+    r, t = kabsch(ca, bb)
+    rmsd = float(np.sqrt(np.mean(np.sum((ca @ r + t - bb) ** 2, 1))))
+    out = []
+    for l in lines:
+        p = xyz(l) @ r + t
+        # blank chain IDs: give the protein chain A, as the website does for the snapshot
+        ch = l[21] if l[21].strip() else 'A'
+        out.append(l[:21] + ch + l[22:30] + '%8.3f%8.3f%8.3f' % tuple(p) + l[54:])
+    return out, rmsd, np.array([xyz(l) for l in out])
+
+
+def residues_ca(lines):
+    """CA coordinates and chain ID of each protein residue, in file order."""
+    out, key = [], None
+    for l in lines:
+        if l[17:21].strip() in AMINO and l[12:16].strip() == 'CA' and (l[21], l[22:27]) != key:
+            key = (l[21], l[22:27])
+            out.append((xyz(l), l[21]))
+    return np.array([c for c, _ in out]), [ch for _, ch in out]
+
+
+def moved(lines, r, t):
+    return [l[:30] + '%8.3f%8.3f%8.3f' % tuple(xyz(l) @ r + t) + l[54:] for l in lines]
+
+
+def like_snapshot(lines, chains):
+    """Number the protein residues 1..N and give them the snapshot's chain IDs (A where it has none), as the
+    website numbers the snapshot; other residues are left as they are."""
+    out, key, i = [], None, 0
+    for l in lines:
+        if l[17:21].strip() in AMINO:
+            if (l[21], l[22:27]) != key:
+                key = (l[21], l[22:27])
+                i += 1
+            ch = chains[i - 1] if i <= len(chains) and chains[i - 1].strip() else 'A'
+            l = l[:21] + ch + '%4d ' % (i % 10000) + l[27:]
+        out.append(l)
+    if i != len(chains):
+        raise ValueError(f'{i} protein residues, the snapshot has {len(chains)}')
+    return out
+
+
+def onto_snapshot(lines, ref_ca, what):
+    ca, _ = residues_ca(lines)
+    if len(ca) != len(ref_ca):
+        raise ValueError(f'{what}: {len(ca)} residues, the snapshot has {len(ref_ca)}')
+    r, t = kabsch(ca, ref_ca)
+    return r, t, round(float(np.sqrt(np.mean(np.sum((ca @ r + t - ref_ca) ** 2, 1)))), 2)
+
+
+def ccd2md_view(system, ref_ca, ref_chains):
+    """The system without water and ions, superposed on the snapshot: (lines, report, {lipid: atoms},
+    {lipid: {'upper': n, 'lower': n}}). Leaflets by each lipid's centre against the lipids' median height along z,
+    the membrane normal of the build, before superposition."""
+    kept, lipids, removed, centres = [], {}, {}, {}
+    for l in atoms(system):
+        rn = l[17:21].strip()
+        if rn.upper() in SOLVENT:
+            removed[rn] = removed.get(rn, 0) + 1
+            continue
+        kept.append(l)
+        if rn not in AMINO:
+            lipids[rn] = lipids.get(rn, 0) + 1
+            centres.setdefault((rn, l[21], l[22:27]), []).append(xyz(l)[2])
+    mid = float(np.median([z for v in centres.values() for z in v])) if centres else 0.0
+    leaflets = {}
+    for (rn, _, _), zs in centres.items():
+        side = 'upper' if np.mean(zs) > mid else 'lower'
+        leaflets.setdefault(rn, {'upper': 0, 'lower': 0})[side] += 1
+    r, t, rmsd = onto_snapshot(kept, ref_ca, 'CCD2MD system')
+    kept = like_snapshot(moved(kept, r, t), ref_chains)
+    report = {'ca_rmsd_to_snapshot': rmsd, 'atoms': len(kept), 'removed_atoms': removed,
+              'lipid_molecules': leaflets}
+    return kept, report, lipids, leaflets
+
+
+def write(path, text):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, 'w') as f:
+        f.write(text)
+
+
+def digest(path):
+    raw = open(path, 'rb').read()
+    return {'path': None, 'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('id')
+    ap.add_argument('out')
+    ap.add_argument('--prepared', required=True)
+    ap.add_argument('--oriented', required=True)
+    ap.add_argument('--info', required=True)
+    ap.add_argument('--deformations', required=True)
+    ap.add_argument('--system', required=True)
+    ap.add_argument('--reference', required=True, help="the MemProtMD snapshot the website shows (web_vis.pdb)")
+    ap.add_argument('--software', action='append', default=[])
+    ap.add_argument('--physiological', help='the CCD2MD system built with the physiological preset')
+    ap.add_argument('--assignment', help="physiological.py's output (a list of entries, or one entry)")
+    ap.add_argument('--physio-software', action='append', default=[],
+                    help='key=version for the physiological build, where it differs from --software')
+    a = ap.parse_args()
+    if bool(a.physiological) != bool(a.assignment):
+        ap.error('--physiological and --assignment go together')
+    key = layout.canonical(a.id)
+    entry = os.path.join(a.out, 'pdb', key)
+    physio = None
+    if a.assignment:
+        found = json.load(open(a.assignment))
+        found = [x for x in (found if isinstance(found, list) else [found]) if x.get('entry') == key]
+        if len(found) != 1 or found[0].get('status') != 'assigned':
+            raise ValueError(f'{a.assignment}: no assigned physiological preset for {key}')
+        physio = found[0]
+    software = dict(s.split('=', 1) for s in a.software)
+    views, report = build_views(key, entry, a.prepared, a.oriented, a.info, a.deformations, a.system, a.reference,
+                                a.physiological, physio)
+    docs = layout.documents(key, None)
+    for name, viewer in views.items():
+        meta = docs[name + '/metadata.json']
+        files = []
+        for rel in viewer_files(viewer):
+            d = digest(os.path.join(entry, name, rel))
+            d['path'] = rel
+            files.append(d)
+        meta.update(status='staged', files=files, viewer=viewer, software=software)
+        if name == 'ccd2md/physiological':
+            meta['software'] = {**software, **dict(s.split('=', 1) for s in a.physio_software)}
+            meta['membrane'] = physio_membrane(physio, report)
+        docs['metadata.json']['datasets'][name]['status'] = 'staged'
+    # the layout's directories, empty ones included, as layout.py init makes them
+    os.makedirs(os.path.join(entry, 'input'), exist_ok=True)
+    for name, (_, _, dirs) in layout.DATASETS.items():
+        for sub in [''] + dirs:
+            os.makedirs(os.path.join(entry, name, sub), exist_ok=True)
+    for rel, doc in docs.items():
+        write(os.path.join(entry, rel), json.dumps(doc, indent=2) + '\n')
+    print(json.dumps(report))
+
+
+def viewer_files(viewer):
+    return [viewer['path']] + ([viewer['colour']] if 'colour' in viewer else [])
+
+
+def physio_membrane(physio, report):
+    return {'preset': physio['preset'], 'leaflets': {'upper': physio['upper'], 'lower': physio['lower']},
+            'composition_source': physio['source'], 'localisation_evidence': physio['evidence'],
+            'assignment_reason': physio['reason'],
+            'built_lipids': report['ccd2md_physiological']['lipid_molecules']}
+
+
+def build_views(key, entry, prepared, oriented, info, deformations, system, reference, physiological=None,
+                physio=None):
+    """Write the viewer files of every system under ENTRY (pdb/<key>) and return ({dataset: viewer}, report)."""
+    report = {'id': key}
+
+    ref_ca, ref_chains = residues_ca(list(atoms(reference)))
+    prot, rmsd, pxyz = protein_in_mempro_frame(prepared, oriented)
+    report['ca_to_bb_rmsd'] = round(rmsd, 2)
+    # MemPrO's frame onto the snapshot: the planes and surfaces move with the protein
+    r1, t1, report['mempro_ca_rmsd_to_snapshot'] = onto_snapshot(prot, ref_ca, 'MemPrO protein')
+    prot_ref = ''.join(like_snapshot(moved(prot, r1, t1), ref_chains))
+    normal = np.array([0.0, 0.0, 1.0]) @ r1
+    report['mempro_normal_tilt_from_snapshot_z_deg'] = round(float(np.degrees(np.arccos(min(1.0, abs(normal[2]))))), 1)
+    lo, hi = pxyz[:, :2].min(0) - MARGIN, pxyz[:, :2].max(0) + MARGIN
+
+    # MemPrO: planes at +-thickness/2 (MemPrO centres the membrane on z = 0)
+    m = re.search(r'\(Inner\) Membrane Thickness:\s*([\d.]+)', open(info).read())
+    if not m:
+        raise ValueError(f'no membrane thickness in {info}')
+    half = float(m.group(1)) / 2
+    gx, gy = np.meshgrid(np.arange(lo[0], hi[0] + 1e-6, GRID), np.arange(lo[1], hi[1] + 1e-6, GRID))
+    plane = np.c_[gx.ravel(), gy.ravel()]
+    near = cKDTree(pxyz[:, :2]).query(plane)[0] < 2.0     # leave a hole where the protein crosses
+    text, n = prot_ref, 0
+    for z, ch in ((half, 'U'), (-half, 'L')):
+        for p in plane[~near]:
+            n += 1
+            text += line(n, 'DUM', 'DUM', ch, n, np.array([p[0], p[1], z]) @ r1 + t1)
+    write(os.path.join(entry, 'mempro', 'web.pdb'), text + 'END\n')
+    report['mempro_thickness'] = 2 * half
+
+    # MemPrOD: the deformed surfaces, coloured by the change in leaflet height from the far field
+    dum = np.array([xyz(l) for l in atoms(deformations) if l[17:21].strip() == 'DUM'])
+    mid = dum[:, 2].mean()
+    for _ in range(5):
+        mid = (np.median(dum[dum[:, 2] > mid, 2]) + np.median(dum[dum[:, 2] <= mid, 2])) / 2
+    dist = cKDTree(pxyz).query(dum)[0]
+    far = {}
+    for upper in (True, False):
+        sel = (dum[:, 2] > mid) == upper
+        bulk = sel & (dist > 25)
+        far[upper] = float(np.median(dum[bulk if bulk.any() else sel, 2]))
+    text, values = prot_ref, []
+    for i, p in enumerate(dum, 1):
+        upper = bool(p[2] > mid)
+        change = (p[2] - far[upper]) if upper else (far[upper] - p[2])   # > 0: thicker
+        values.append({'auth_asym_id': 'M', 'auth_seq_id': i,
+                       'value': round(float(np.clip(0.5 + change / (2 * DEFORM_RANGE), 0, 1)), 3)})
+        text += line(i, 'DUM', 'DUM', 'M', i, p @ r1 + t1, change)
+    write(os.path.join(entry, 'memprod', 'web.pdb'), text + 'END\n')
+    write(os.path.join(entry, 'memprod', 'web-deformation.json'), json.dumps(values))
+    report['memprod_surface_beads'] = len(dum)
+
+    # CCD2MD DPPC: everything but water and ions
+    kept, report['ccd2md_dppc'], lipids, _ = ccd2md_view(system, ref_ca, ref_chains)
+    write(os.path.join(entry, 'ccd2md', 'dppc', 'web.pdb'), ''.join(kept) + 'END\n')
+
+    # CCD2MD physiological: the same, with the assignment that chose its membrane
+    if physiological:
+        kept, report['ccd2md_physiological'], plipids, built = ccd2md_view(physiological, ref_ca, ref_chains)
+        write(os.path.join(entry, 'ccd2md', 'physiological', 'web.pdb'), ''.join(kept) + 'END\n')
+
+    viewers = {'mempro': {'path': 'web.pdb', 'membrane': 'planes'},
+               'memprod': {'path': 'web.pdb', 'membrane': 'surfaces', 'colour': 'web-deformation.json',
+                           'colour_range_angstrom': DEFORM_RANGE},
+               'ccd2md/dppc': {'path': 'web.pdb', 'lipids': sorted(lipids)}}
+    if physiological:
+        viewers['ccd2md/physiological'] = {'path': 'web.pdb', 'lipids': sorted(plipids), 'preset': physio['preset']}
+    return viewers, report
+
+
+if __name__ == '__main__':
+    main()
