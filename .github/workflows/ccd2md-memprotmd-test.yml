@@ -18,27 +18,22 @@ on:
         required: true
         default: 0.9.5
       mempro_ref:
-        description: MemPrO version from PyPI (e.g. 0.9.4) or a branch, tag or commit of pstansfeld/MemPrO
+        description: MemPrO version from PyPI (e.g. 0.9.6) or a branch, tag or commit of pstansfeld/MemPrO
         required: true
-        default: 0.9.5
+        default: 0.9.6
       membrane:
         description: "Membrane: dppc (MemProtMD default) or a physiological preset (see tools/memprotmd-views/physiological.py)"
         required: true
         default: dppc
         type: choice
-        options: [dppc, gram_negative_outer]
+        options: [dppc, gram_negative_outer, gram_negative_inner]
 permissions:
   contents: read
 concurrency:
   group: ccd2md-memprotmd-test
   cancel-in-progress: false
 env:
-  # upper leaflet (-u) is +z, the extracellular side after MemPrO -side; lower (-l) the cytoplasmic/periplasmic side.
-  # gram_negative_outer: inner leaflet PE:PG:CL 75:20:5 as in Wu et al., Biophys J 2014, 106:2493 (OmpLA OM model);
-  # outer leaflet Kdo2-lipid A (Re LPS). Presets and sources: tools/memprotmd-views/physiological.py
-  CCD2MD_COMMAND: >-
-    -mem ${{ (inputs.membrane || 'dppc') == 'gram_negative_outer' && '-u KLA:1 -l POPE:75 -l POPG:20 -l CARD:5' || '-l DPPC:1 -u DPPC:1' }}
-    -St -mdef -rCGeq
+  # membrane arguments from tools/memprotmd-systems/membrane_args.py (presets with a verified source only)
   MEMBRANE: ${{ inputs.membrane || 'dppc' }}
 jobs:
   plan:
@@ -86,7 +81,10 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
-          sparse-checkout: tools/ccd2md-test
+          sparse-checkout: |
+            tools/ccd2md-test
+            tools/memprotmd-views
+            tools/memprotmd-systems
 
       - name: Set up GROMACS and Python
         uses: mamba-org/setup-micromamba@f457c30a868e4760d3a6fcea5f25dc655b8edf39 # v3.2.1
@@ -140,6 +138,7 @@ jobs:
         run: |
           set -uo pipefail
           cd "work/$ID"
+          CCD2MD_COMMAND="-mem $(python -I "$GITHUB_WORKSPACE/tools/memprotmd-systems/membrane_args.py" "$MEMBRANE") -St -mdef -rCGeq"
           echo "ccd2at_hdf5 $ID-prepared.pdb $ID.pdb $CCD2MD_COMMAND" > command.txt
           code=0
           timeout 220m ccd2at_hdf5 "$ID-prepared.pdb" "$ID.pdb" $CCD2MD_COMMAND > trial.log 2>&1 || code=$?
