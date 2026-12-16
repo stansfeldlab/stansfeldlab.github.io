@@ -21,13 +21,25 @@ on:
         description: MemPrO version from PyPI (e.g. 0.9.4) or a branch, tag or commit of pstansfeld/MemPrO
         required: true
         default: 0.9.5
+      membrane:
+        description: "Membrane: dppc (MemProtMD default) or a physiological preset (see tools/memprotmd-views/physiological.py)"
+        required: true
+        default: dppc
+        type: choice
+        options: [dppc, gram_negative_outer]
 permissions:
   contents: read
 concurrency:
   group: ccd2md-memprotmd-test
   cancel-in-progress: false
 env:
-  CCD2MD_COMMAND: -mem -l DPPC:1 -u DPPC:1 -St -mdef -rCGeq
+  # upper leaflet (-u) is +z, the extracellular side after MemPrO -side; lower (-l) the cytoplasmic/periplasmic side.
+  # gram_negative_outer: inner leaflet PE:PG:CL 75:20:5 as in Wu et al., Biophys J 2014, 106:2493 (OmpLA OM model);
+  # outer leaflet Kdo2-lipid A (Re LPS). Presets and sources: tools/memprotmd-views/physiological.py
+  CCD2MD_COMMAND: >-
+    -mem ${{ (inputs.membrane || 'dppc') == 'gram_negative_outer' && '-u KLA:1 -l POPE:75 -l POPG:20 -l CARD:5' || '-l DPPC:1 -u DPPC:1' }}
+    -St -mdef -rCGeq
+  MEMBRANE: ${{ inputs.membrane || 'dppc' }}
 jobs:
   plan:
     runs-on: ubuntu-latest
@@ -156,7 +168,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ccd2md-${{ matrix.id }}
+          name: ccd2md-${{ matrix.id }}${{ (inputs.membrane || 'dppc') != 'dppc' && format('-{0}', inputs.membrane) || '' }}
           retention-days: 14
           if-no-files-found: warn
           path: |
