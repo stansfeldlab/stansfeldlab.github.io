@@ -117,11 +117,7 @@ jobs:
           set -uo pipefail
           cd "work/$ID"
           code=0
-          # crystal waters kept as ATOM records (5BKI: SOL) make martinize2 stop on its warnings; only the
-          # protein is predicted here
-          grep -vE '^(ATOM  |HETATM).{11}(SOL |HOH |WAT |TIP3)' md-ready.pdb > md-ready-dry.pdb
-          echo "water records removed: $(( $(wc -l < md-ready.pdb) - $(wc -l < md-ready-dry.pdb) ))"
-          python -I "$GITHUB_WORKSPACE/tools/ccd2md-test/prepare_ready.py" md-ready-dry.pdb prepared.pdb prepare.json > /dev/null || code=$?
+          python -I "$GITHUB_WORKSPACE/tools/ccd2md-test/prepare_ready.py" md-ready.pdb prepared.pdb prepare.json > /dev/null || code=$?
           # martinize2 and MemPrO/MemPrOD settings as in CCD2MD (default elastic network; MemPrO -ni 15 -ng 5)
           [ $code = 0 ] && { martinize2 -f prepared.pdb -o cg.top -x cg.pdb -ignh -elastic -ef 500 -eu 1.0 -el 0.5 \
             -ea 0 -ep 0 -dssp > martinize.log 2>&1 || code=$?; }
