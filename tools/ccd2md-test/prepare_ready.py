@@ -5,6 +5,12 @@ MemProtMD names the two C-terminal oxygens O1/O2 (GROMOS). martinize2 0.15 rejec
 second terminal oxygen supplied in the input (O2 or OXT) because it rebuilds OXT itself,
 so O1 is renamed O and O2 is dropped. CG2AT reads O1/O2 as O, so nothing downstream needs O2.
 
+Everything that is not protein is removed first: ready.pdb is meant to be protein only, but some
+carry other residues as ATOM records (5BKI: crystal waters, SOL), which make martinize2 stop on its
+warnings. A residue is protein if it is a standard amino acid or has a full N/CA/C backbone; a
+modified amino acid therefore stays in the chain (and is reported), rather than leaving a hole.
+Removed residues are reported by name.
+
 Also reports backbone gaps (C-N over 3.5 A). ready.pdb has blank chain IDs and continuous numbering,
 so a gap is either residues missing from the experimental structure (7AKY: retinal lysine 204) or
 the boundary between two deposited chains (1QD6: peptide chain A, then chain C). Either way it is
@@ -33,6 +39,22 @@ def main(src, dst, report_path):
     def key(l):
         return (l[21], l[22:27])
 
+    # protein residues: standard amino acids, or anything with a full N/CA/C backbone
+    names = {}
+    for i in atoms:
+        names.setdefault((lines[i][21], lines[i][22:27], lines[i][17:21].strip()), set()).add(lines[i][12:16].strip())
+    protein = {k for k, a in names.items() if k[2] in AMINO or {'N', 'CA', 'C'} <= a}
+    removed, nonstandard = {}, {}
+    for k in names:
+        if k not in protein:
+            removed[k[2]] = removed.get(k[2], 0) + 1
+        elif k[2] not in AMINO:
+            nonstandard[k[2]] = nonstandard.get(k[2], 0) + 1
+    if not protein:
+        sys.exit(f'{src}: no protein residues')
+    lines = [l for l in lines if not l.startswith(('ATOM  ', 'HETATM'))
+             or (l[21], l[22:27], l[17:21].strip()) in protein]
+
     renamed, dropped, out = [], [], []
     for l in lines:
         if l.startswith('ATOM  ') and l[17:20] in AMINO:
@@ -47,7 +69,7 @@ def main(src, dst, report_path):
 
     gaps, prev_c, prev_res = [], None, None
     for l in out:
-        if not (l.startswith('ATOM  ') and l[17:20] in AMINO):
+        if not l.startswith(('ATOM  ', 'HETATM')):
             continue
         name = l[12:16].strip()
         xyz = tuple(float(l[i:i + 8]) for i in (30, 38, 46))
@@ -60,11 +82,13 @@ def main(src, dst, report_path):
             prev_c, prev_res = xyz, key(l)
 
     open(dst, 'w').write('\n'.join(out) + '\n')
-    residues = len({key(l) for l in out if l.startswith('ATOM  ') and l[17:20] in AMINO})
+    residues = len(protein)
     report = {
         'residues': residues,
         'chain_ids': sorted({l[21] for l in out if l.startswith('ATOM  ')}),
         'hetatm_records': sum(1 for l in out if l.startswith('HETATM')),
+        'non_protein_removed': removed,
+        'nonstandard_protein_kept': nonstandard,
         'terminal_o_renamed': renamed,
         'terminal_o_dropped': dropped,
         'gaps': gaps,

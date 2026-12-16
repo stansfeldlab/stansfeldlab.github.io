@@ -1,0 +1,192 @@
+name: Phosphate pilot
+# Predicts the annular phosphates of MemProtMD entries with MemPrO (orientation) and MemPrOD (deformation) and
+# compares them with the published MemProtMD DPPC simulations: per-residue phosphate contacts and the heights of
+# phosphates around the protein. Results stay in the run summary and artifacts; nothing is written to S3.
+on:
+  workflow_dispatch:
+    inputs:
+      pdb_ids:
+        description: PDB IDs (space or comma separated); empty uses tools/phosphate-pilot/sample.txt
+        required: false
+        default: ''
+      mempro:
+        description: MemPrO version from PyPI
+        required: true
+        default: 0.9.5
+      memprod:
+        description: MemPrOD version from PyPI
+        required: true
+        default: 0.5.1
+  push:
+    branches: [pilot/phosphate]
+    paths: [tools/phosphate-pilot/**, .github/workflows/phosphate-pilot.yml]
+permissions:
+  contents: read
+concurrency:
+  group: phosphate-pilot-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      ids: ${{ steps.ids.outputs.ids }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: tools/phosphate-pilot
+      - id: ids
+        env:
+          RAW: ${{ inputs.pdb_ids }}
+          MEMPRO: ${{ inputs.mempro || '0.9.5' }}
+          MEMPROD: ${{ inputs.memprod || '0.5.1' }}
+        run: |
+          set -euo pipefail
+          for v in "$MEMPRO" "$MEMPROD"; do [[ "$v" =~ ^[0-9]+(\.[0-9]+)+$ ]] || { echo "::error::invalid version $v"; exit 1; }; done
+          if [ -n "$RAW" ]; then src=$(printf '%s' "$RAW"); else src=$(grep -v '^#' tools/phosphate-pilot/sample.txt); fi
+          ids=$(printf '%s' "$src" | tr ',[:upper:]' ' [:lower:]' | xargs -n1 | awk '!seen[$0]++')
+          [ -n "$ids" ] || { echo "::error::no IDs"; exit 1; }
+          for id in $ids; do [[ "$id" =~ ^[0-9][0-9a-z]{3}$ ]] || { echo "::error::invalid PDB ID $id"; exit 1; }; done
+          [ "$(echo "$ids" | wc -l)" -le 100 ] || { echo "::error::at most 100 IDs per run"; exit 1; }
+          echo "ids=$(echo "$ids" | jq -R . | jq -sc .)" >> "$GITHUB_OUTPUT"
+
+  run:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 15
+      matrix:
+        id: ${{ fromJSON(needs.plan.outputs.ids) }}
+    defaults:
+      run:
+        shell: bash -el {0}
+    env:
+      ID: ${{ matrix.id }}
+      MEMPRO: ${{ inputs.mempro || '0.9.5' }}
+      MEMPROD: ${{ inputs.memprod || '0.5.1' }}
+      OMP_NUM_THREADS: 4
+      PYTHONUNBUFFERED: 1
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            tools/phosphate-pilot
+            tools/ccd2md-test
+
+      - name: Set up Python
+        uses: mamba-org/setup-micromamba@f457c30a868e4760d3a6fcea5f25dc655b8edf39 # v3.2.1
+        with:
+          environment-name: pilot
+          create-args: python=3.12 pip
+          init-shell: bash
+          cache-environment: true
+
+      - name: Install martinize2, MemPrO and MemPrOD
+        run: |
+          set -euo pipefail
+          pip install --quiet vermouth==0.15.0 mdtraj scipy "mempro==$MEMPRO" "memprod==$MEMPROD"
+          { echo "### Software ($ID)"; echo '```'; pip list 2>/dev/null | grep -iE '^(vermouth|mempro|memprod|mdtraj|numpy|jax) '; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Fetch the MemProtMD simulation
+        id: fetch
+        run: |
+          set -uo pipefail
+          mkdir -p "work/$ID" && cd "work/$ID"
+          base="https://memprotmd.bioch.ox.ac.uk/data/memprotmd/simulations/${ID}_default_dppc/files"
+          missing=""
+          for f in structures/ready.pdb contacts/by_resid_postprocess.csv structures/cg.pdb structures/cg-2.pdb; do
+            out="md-$(basename "$f")"
+            if curl -fsSL --retry 3 -o "$out" "$base/$f" && [ -s "$out" ]; then
+              printf '%s\t%s\t%s\n' "$base/$f" "$(stat -c %s "$out")" "$(sha256sum "$out" | cut -d' ' -f1)" >> source.tsv
+            else
+              rm -f "$out"; missing="$missing $f"
+            fi
+          done
+          if [ -n "$missing" ] && { [ ! -s md-ready.pdb ] || [ ! -s md-by_resid_postprocess.csv ]; }; then
+            echo "{\"id\": \"$ID\", \"problems\": [\"MemProtMD files missing:$missing\"]}" > eval.json
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Orient (MemPrO) and deform (MemPrOD)
+        if: steps.fetch.outputs.skip == 'false'
+        run: |
+          set -uo pipefail
+          cd "work/$ID"
+          code=0
+          python -I "$GITHUB_WORKSPACE/tools/ccd2md-test/prepare_ready.py" md-ready.pdb prepared.pdb prepare.json > /dev/null || code=$?
+          # martinize2 and MemPrO/MemPrOD settings as in CCD2MD (default elastic network; MemPrO -ni 15 -ng 5)
+          [ $code = 0 ] && { martinize2 -f prepared.pdb -o cg.top -x cg.pdb -ignh -elastic -ef 500 -eu 1.0 -el 0.5 \
+            -ea 0 -ep 0 -dssp > martinize.log 2>&1 || code=$?; }
+          [ $code = 0 ] && { timeout 60m mempro -f cg.pdb -o MemPrO -ni 15 -ng 5 > mempro.log 2>&1 || code=$?; }
+          [ $code = 0 ] && grep -vE '^(ATOM  |HETATM).{11}(DUM|PGL)' MemPrO/Rank_1/oriented_rank_1.pdb > oriented.pdb
+          [ $code = 0 ] && { timeout 100m MemPrOD -f oriented.pdb -o Deformations/ > memprod.log 2>&1 || code=$?; }
+          echo "$code" > exit.status
+          if [ $code != 0 ]; then
+            echo "{\"id\": \"$ID\", \"problems\": [\"prediction failed (exit $code)\"]}" > eval.json
+            tail -n 20 *.log || true
+          fi
+
+      - name: Compare with the simulation
+        if: steps.fetch.outputs.skip == 'false'
+        run: |
+          set -uo pipefail
+          cd "work/$ID"
+          if [ "$(cat exit.status)" = 0 ]; then
+            frames=$(ls md-cg.pdb md-cg-2.pdb 2>/dev/null)
+            python -I "$GITHUB_WORKSPACE/tools/phosphate-pilot/evaluate.py" "$ID" oriented.pdb Deformations \
+              md-by_resid_postprocess.csv eval.json $frames > /dev/null \
+              || echo "{\"id\": \"$ID\", \"problems\": [\"evaluation failed\"]}" > eval.json
+            python -I "$GITHUB_WORKSPACE/tools/phosphate-pilot/sites.py" "$ID" oriented.pdb Deformations sites.json \
+              sites.pdb $frames > /dev/null \
+              || echo "{\"id\": \"$ID\", \"problems\": [\"site prediction failed\"]}" > sites.json
+            cat sites.json
+          fi
+          cat eval.json
+
+      - name: Keep results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pilot-${{ matrix.id }}
+          retention-days: 30
+          if-no-files-found: warn
+          path: |
+            work/${{ matrix.id }}/eval.json
+            work/${{ matrix.id }}/sites.json
+            work/${{ matrix.id }}/sites.pdb
+            work/${{ matrix.id }}/source.tsv
+            work/${{ matrix.id }}/prepare.json
+            work/${{ matrix.id }}/*.log
+            work/${{ matrix.id }}/oriented.pdb
+            work/${{ matrix.id }}/MemPrO/Rank_1/info_rank_1.txt
+            work/${{ matrix.id }}/Deformations/Deformations.pdb
+            work/${{ matrix.id }}/Deformations/HeadGroup_contacts.pdb
+            work/${{ matrix.id }}/Deformations/Energy.txt
+            work/${{ matrix.id }}/Deformations/Membrane_Data/*.npz
+
+  summary:
+    needs: run
+    if: always() && needs.run.result != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: tools/phosphate-pilot
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: pilot-[0-9]*
+          path: results
+      - name: Pool the results
+        run: |
+          set -euo pipefail
+          python3 -I tools/phosphate-pilot/aggregate.py summary.json results/pilot-*/eval.json results/pilot-*/sites.json >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pilot-summary
+          retention-days: 30
+          path: summary.json

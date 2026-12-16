@@ -6,6 +6,7 @@ One directory per experimental PDB entry. The entry manifest links five datasets
 pdb/pdb_000022qe/
   metadata.json
   input/22qe.cif
+  input/pdb_000022qe-ready.pdb   MemProtMD's protein-only starting structure, unchanged (memprotmd-ready-publish.yml)
   mempro/                oriented.pdb, topology.json, metadata.json
   memprod/               deformed.pdb, Membrane_Data/, analysis/, metadata.json
   memprotmd/dppc/        structure.pdb, contacts/, analysis/, metadata.json
@@ -29,4 +30,4 @@ This is a local staging format. S3 prefixes appear when actual objects are writt
 
 ## Proposed stack update
 
-ccd2md-role-pdb.json is an optional replacement template for the existing MemProtMD-CCD2MD stack. Review the change set before applying. It retains ccd2md/ and extends the role to the PDB entry manifests, input CIFs and five dataset prefixes. It keeps conditional creation and grants no deletes. It does not create any S3 objects. Run Check CCD2MD S3 access on main to verify listing for pdb/pdb_000022qe/ and ccd2md/. This does not test object reads or writes. Create-only access also means an already published manifest cannot be edited in place. Use versioned manifests for later revisions.
+ccd2md-role-pdb.json is an optional replacement template for the existing MemProtMD-CCD2MD stack. Review the change set before applying. It retains ccd2md/ and extends the role to the PDB entry manifests, input CIFs, the MemProtMD ready.pdb (input/pdb_0000<id>-ready.pdb) and five dataset prefixes. It keeps conditional creation and grants no deletes. It does not create any S3 objects. Run Check CCD2MD S3 access on main to verify listing for pdb/pdb_000022qe/ and ccd2md/. This does not test object reads or writes. Create-only access also means an already published manifest cannot be edited in place. Use versioned manifests for later revisions.

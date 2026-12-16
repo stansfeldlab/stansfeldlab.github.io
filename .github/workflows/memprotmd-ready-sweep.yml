@@ -1,0 +1,121 @@
+name: MemProtMD ready.pdb sweep
+# Fetches the ready.pdb of every entry in MemProtMD's index (memprotmd/data/index.json on main, captured once per
+# run), records size and SHA-256, and
+# audits it with tools/ccd2md-test/prepare_ready.py (non-protein residues, modified residues, gaps). The
+# unchanged files and the manifest are kept as run artifacts for a later create-only, checksum-verified
+# publication; this workflow has no AWS access and writes nothing to S3.
+on:
+  workflow_dispatch:
+  push:
+    branches: [sweep/ready-pdb]
+    paths: [tools/memprotmd-ready/**, tools/ccd2md-test/prepare_ready.py, .github/workflows/memprotmd-ready-sweep.yml]
+permissions:
+  contents: read
+concurrency:
+  group: memprotmd-ready-sweep-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          sparse-checkout: memprotmd/data/index.json
+          sparse-checkout-cone-mode: false
+      - name: Capture the index
+        run: |
+          set -euo pipefail
+          cp memprotmd/data/index.json index.json
+          python3 -I -c "import json; d=json.load(open('index.json')); print(len(d['pdb']), 'entries, updated', d.get('updated'))"
+          { echo "Index from main at $(git rev-parse --short HEAD):"; python3 -I -c "import json; d=json.load(open('index.json')); print(len(d['pdb']), 'entries, updated', d.get('updated'))"; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sweep-index
+          retention-days: 30
+          path: index.json
+
+  sweep:
+    needs: index
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            tools/memprotmd-ready
+            tools/ccd2md-test
+      - uses: actions/download-artifact@v4
+        with:
+          name: sweep-index
+      - name: Fetch and audit
+        run: |
+          set -euo pipefail
+          python3 -I tools/memprotmd-ready/sweep.py index.json ${{ matrix.shard }} 10 ready manifest.tsv
+          cut -f2 manifest.tsv | tail -n +2 | sort | uniq -c
+          tar -czf ready-${{ matrix.shard }}.tar.gz ready
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ready-shard-${{ matrix.shard }}
+          retention-days: 30
+          compression-level: 0
+          path: |
+            manifest.tsv
+            ready-${{ matrix.shard }}.tar.gz
+
+  summary:
+    needs: [index, sweep]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ready-shard-*
+          path: shards
+      - name: Merge the manifests and report
+        run: |
+          set -euo pipefail
+          { head -n 1 shards/ready-shard-0/manifest.tsv; for f in shards/ready-shard-*/manifest.tsv; do tail -n +2 "$f"; done | sort; } > manifest.tsv
+          python3 -I - <<'EOF' >> "$GITHUB_STEP_SUMMARY"
+          import csv, collections, json
+          rows = list(csv.DictReader(open('manifest.tsv'), delimiter='\t'))
+          status = collections.Counter(r['status'] for r in rows)
+          ok = [r for r in rows if r['status'] == 'ok']
+          print('### MemProtMD ready.pdb sweep\n')
+          print(f"Stored under the full ID: {sum(1 for r in rows if r['storage'] != r['id'])} entries.\n")
+          print(f"{len(rows)} IDs: " + ', '.join(f'{v} {k}' for k, v in status.most_common()) + '.')
+          print(f"{sum(int(r['bytes']) for r in ok) / 1e9:.2f} GB in {len(ok)} files.\n")
+          removed, kept = collections.Counter(), collections.Counter()
+          e_removed, e_kept = collections.Counter(), collections.Counter()
+          for r in ok:
+              for k, v in json.loads(r['non_protein_removed']).items():
+                  removed[k] += v; e_removed[k] += 1
+              for k, v in json.loads(r['nonstandard_protein_kept']).items():
+                  kept[k] += v; e_kept[k] += 1
+          print(f"**Entries with non-protein residues (removed before a run):** {sum(1 for r in ok if r['non_protein_removed'] != '{}')}\n")
+          print('| Residue | Entries | Residues |\n|---|---|---|')
+          for k, v in removed.most_common(30):
+              print(f'| {k} | {e_removed[k]} | {v} |')
+          print(f"\n**Entries with modified amino acids (kept):** {sum(1 for r in ok if r['nonstandard_protein_kept'] != '{}')}\n")
+          print('| Residue | Entries | Residues |\n|---|---|---|')
+          for k, v in kept.most_common(30):
+              print(f'| {k} | {e_kept[k]} | {v} |')
+          print(f"\n**Entries with backbone gaps:** {sum(1 for r in ok if r['gaps'] not in ('', '0'))}; "
+                f"**with HETATM records:** {sum(1 for r in ok if r['hetatm_records'] not in ('', '0'))}\n")
+          bad = [r for r in rows if r['status'] in ('error', 'unusable')]
+          if bad:
+              print('| ID | Status | Note |\n|---|---|---|')
+              for r in bad[:50]:
+                  print(f"| {r['id'].upper()} | {r['status']} | {r['note']} |")
+          EOF
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ready-manifest
+          retention-days: 30
+          path: manifest.tsv

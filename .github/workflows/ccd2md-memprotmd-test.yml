@@ -228,20 +228,21 @@ jobs:
           python3 -I - <<'EOF' >> "$GITHUB_STEP_SUMMARY"
           import glob, json
           print('### CCD2MD on MemProtMD ready.pdb\n')
-          print('| ID | Outcome | Residues in/out | BB RMSD aligned (Å) | Terminal O fixed | Gaps (Å) | Author numbering | Problems |')
-          print('|---|---|---|---|---|---|---|---|')
+          print('| ID | Outcome | Residues in/out | BB RMSD aligned (Å) | Terminal O fixed | Non-protein removed | Gaps (Å) | Author numbering | Problems |')
+          print('|---|---|---|---|---|---|---|---|---|')
           for f in sorted(glob.glob('results/ccd2md-*/result.json')):
               r = json.load(open(f)); p = r['prepare']
               rmsd = ', '.join(str(x['aligned']) for x in r.get('bb_rmsd', [])) or '–'
               gaps = ', '.join(f"{g['distance']}{' ⚠' if g['known_cg2at_mismatch'] else ''}" for g in p['gaps']) or '–'
               io = f"{r.get('residues_in', p['residues'])}/{r.get('residues_out', '–')}"
               probs = '; '.join(r['problems'] + r['errors'][-1:])[:160] or '–'
+              removed = ', '.join(f'{k} ×{v}' for k, v in p.get('non_protein_removed', {}).items()) or '–'
               m = r.get('author_map') or {}
               auth = ', '.join(f"{c['auth_asym_id']}{'/' + '/'.join(c['equivalent_copies']) if c.get('equivalent_copies') else ''} {c['from']}–{c['to']}"
                                for c in m.get('chains', []) if 'auth_asym_id' in c) or '–'
               auth += ''.join(f"; gap {g['after']}–{g['before']}: {', '.join(g['modelled_but_not_simulated']) or ''}"
                               f"{' + ' if g['modelled_but_not_simulated'] and g['not_modelled_in_entry'] else ''}"
                               f"{str(g['not_modelled_in_entry']) + ' not modelled' if g['not_modelled_in_entry'] else ''}" for g in m.get('gaps', []))
-              print(f"| {r['id'].upper()} | {r['outcome']} | {io} | {rmsd} | {', '.join(p['terminal_o_renamed']) or '–'} | {gaps} | {auth} | {probs} |")
+              print(f"| {r['id'].upper()} | {r['outcome']} | {io} | {rmsd} | {', '.join(p['terminal_o_renamed']) or '–'} | {removed} | {gaps} | {auth} | {probs} |")
           print('\n⚠ C–N gap over 3.5 Å: residues missing from the structure. They must stay a chain break; cg2at-lite without pstansfeld/cg2at-lite#41 joins the coarse-grained chain across them and stops.')
           EOF

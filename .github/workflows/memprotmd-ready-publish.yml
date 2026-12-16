@@ -1,0 +1,81 @@
+name: Publish MemProtMD ready.pdb
+# Publishes the unchanged ready.pdb files of one successful "MemProtMD ready.pdb sweep" run to
+# s3://memprotmd-data/pdb/pdb_0000<id>/input/pdb_0000<id>-ready.pdb. Every file must match the sweep manifest (size,
+# SHA-256); uploads are create-only with a SHA-256 checksum, existing objects are only verified, and every object
+# is checked afterwards. Start with a few IDs, then 'all'.
+on:
+  workflow_dispatch:
+    inputs:
+      sweep_run_id:
+        description: Run ID of a successful "MemProtMD ready.pdb sweep"
+        required: true
+      ids:
+        description: IDs to publish (comma or space separated), or 'all'
+        required: true
+permissions:
+  contents: read
+  actions: read
+  id-token: write
+concurrency:
+  group: memprotmd-ready-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' && github.repository == 'stansfeldlab/stansfeldlab.github.io'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      RUN: ${{ inputs.sweep_run_id }}
+      IDS: ${{ inputs.ids }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Check the sweep run
+        run: |
+          set -euo pipefail
+          [[ "$RUN" =~ ^[0-9]+$ ]] || { echo "::error::sweep_run_id must be a number"; exit 1; }
+          [[ "$IDS" =~ ^[0-9a-zA-Z,\ ]+$ ]] || { echo "::error::ids must be IDs or 'all'"; exit 1; }
+          read -r path conclusion < <(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN" --jq '"\(.path) \(.conclusion)"')
+          [ "$path" = .github/workflows/memprotmd-ready-sweep.yml ] || { echo "::error::run $RUN is $path, not the sweep"; exit 1; }
+          [ "$conclusion" = success ] || { echo "::error::sweep run $RUN concluded $conclusion"; exit 1; }
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: tools/memprotmd-ready
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ inputs.sweep_run_id }}
+          github-token: ${{ github.token }}
+          pattern: ready-*
+          path: sweep
+      - name: Unpack
+        run: |
+          set -euo pipefail
+          mkdir files
+          for t in sweep/ready-shard-*/ready-*.tar.gz; do tar -xzf "$t" -C files --strip-components 1; done
+          cp sweep/ready-manifest/manifest.tsv manifest.tsv
+          echo "$(ls files | wc -l) files; $(awk -F'\t' 'NR>1 && $2=="ok"' manifest.tsv | wc -l) ok in the manifest"
+          pip install --quiet 'boto3>=1.35'
+      - name: Obtain a session limited to ready.pdb objects
+        uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a # v4
+        with:
+          role-to-assume: ${{ vars.MEMPROTMD_CCD2MD_ROLE_ARN }}
+          role-session-name: memprotmd-ready-${{ github.run_id }}
+          aws-region: eu-north-1
+          role-duration-seconds: 10800
+          mask-aws-account-id: true
+          retry-max-attempts: 3
+          inline-session-policy: >-
+            {"Version":"2012-10-17","Statement":[{"Effect":"Allow","Action":["s3:GetObject","s3:PutObject"],"Resource":"arn:aws:s3:::memprotmd-data/pdb/pdb_0000*/input/pdb_0000*-ready.pdb"}]}
+      - name: Upload (create-only) and verify size and SHA-256
+        run: |
+          set -euo pipefail
+          code=0
+          python3 -I tools/memprotmd-ready/publish.py manifest.tsv files "$IDS" results.tsv | tee out.txt || code=$?
+          { echo '### Publish MemProtMD ready.pdb'; echo; echo "Sweep run $RUN, IDs: $IDS"; echo; echo '```'; cat out.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$code" != 0 ]; then echo "::error::not every object verified"; fi
+          test "$code" = 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: publish-results
+          retention-days: 90
+          path: results.tsv
