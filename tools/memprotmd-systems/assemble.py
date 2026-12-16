@@ -81,7 +81,7 @@ def ccd2md_dataset(entry, name, build, ident, ccd2md_dir):
     d = os.path.join(entry, name)
     result = json.load(open(os.path.join(build, 'result.json')))
     for rel in ('command.txt', 'prepare.json', 'result.json', 'author-map.json', f'{ident}-author-map.tsv',
-                'source.tsv'):
+                'source.tsv', 'sidecheck.json'):
         if os.path.isfile(os.path.join(build, rel)):
             copy(os.path.join(build, rel), os.path.join(d, 'build', rel.replace(f'{ident}-', '')))
     record = {'outcome': result.get('outcome'), 'problems': result.get('problems', []),
@@ -89,6 +89,13 @@ def ccd2md_dataset(entry, name, build, ident, ccd2md_dir):
               'sequence_identical': result.get('sequence_identical'),
               'ca_rmsd_to_deposited': (result.get('author_map') or {}).get('ca_rmsd_after_superposition'),
               'command': open(os.path.join(build, 'command.txt')).read().strip()}
+    # an asymmetric membrane, checked against the entry's UniProt-decided orientation (sidecheck.py)
+    side = os.path.join(build, 'sidecheck.json')
+    if os.path.isfile(side):
+        record['orientation_check'] = json.load(open(side))
+        if passed(record) and record['orientation_check'].get('ok') is not True:
+            record['outcome'] = 'fail'
+            record['problems'] = record['problems'] + ['not confirmed the right way up for its UniProt topology']
     if not passed(record):
         return record
     grompp = os.path.join(build, 'grompp.json')

@@ -1,0 +1,73 @@
+name: MemProtMD systems batch
+# Launches MemProtMD systems runs (memprotmd-systems.yml) for a slice of a list in tools/memprotmd-systems/lists,
+# at most 20 IDs per run. An ID already in a systems run that is queued, running or succeeded (its title lists its
+# IDs) is not launched again; one whose runs all failed or were cancelled is. Launches only: each systems run keeps
+# its results in artifacts, and nothing is published (memprotmd-systems-publish.yml does that after review).
+on:
+  workflow_dispatch:
+    inputs:
+      list:
+        description: List in tools/memprotmd-systems/lists (without .tsv)
+        required: true
+        default: physiological
+      preset:
+        description: Only entries with this preset (or 'any')
+        required: true
+        default: any
+      start:
+        description: First row of the (filtered) list, from 0
+        required: true
+        default: "0"
+      count:
+        description: How many entries (at most 200)
+        required: true
+        default: "20"
+      per_run:
+        description: Entries per systems run (at most 20)
+        required: true
+        default: "20"
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: memprotmd-systems-batch
+  cancel-in-progress: false
+jobs:
+  launch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: tools/memprotmd-systems/lists
+      - name: Launch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LIST: ${{ inputs.list }}
+          PRESET: ${{ inputs.preset }}
+          START: ${{ inputs.start }}
+          COUNT: ${{ inputs.count }}
+          PER_RUN: ${{ inputs.per_run }}
+        run: |
+          set -euo pipefail
+          [[ "$LIST" =~ ^[a-z0-9_-]+$ ]] && [ -f "tools/memprotmd-systems/lists/$LIST.tsv" ] || { echo "::error::no list $LIST"; exit 1; }
+          [[ "$PRESET" =~ ^[a-z_]+$ ]] || { echo "::error::invalid preset"; exit 1; }
+          for v in "$START" "$COUNT" "$PER_RUN"; do [[ "$v" =~ ^[0-9]+$ ]] || { echo "::error::not a number: $v"; exit 1; }; done
+          [ "$COUNT" -ge 1 ] && [ "$COUNT" -le 200 ] && [ "$PER_RUN" -ge 1 ] && [ "$PER_RUN" -le 20 ] || { echo "::error::count 1-200, per_run 1-20"; exit 1; }
+          # IDs in systems runs that are queued, in progress or succeeded: not launched again
+          gh run list --workflow memprotmd-systems.yml --limit 1000 --json displayTitle,status,conclusion \
+            --jq '.[] | select(.status != "completed" or .conclusion == "success") | .displayTitle' \
+            | sed -n 's/^MemProtMD systems: //p' | tr ', ' '\n\n' | tr '[:upper:]' '[:lower:]' | grep -E '^[1-9][0-9a-z]{3}$' | sort -u > launched.txt || true
+          grep -v '^#' "tools/memprotmd-systems/lists/$LIST.tsv" | awk -F'\t' -v p="$PRESET" 'NR > 1 && (p == "any" || $2 == p) {print $1}' \
+            | tail -n +"$((START + 1))" | head -n "$COUNT" > slice.txt
+          grep -vxF -f launched.txt slice.txt > todo.txt || true
+          { echo "### Batch: $LIST ($PRESET), rows $START to $((START + COUNT - 1))"; echo
+            echo "$(wc -l < slice.txt) in the slice, $(( $(wc -l < slice.txt) - $(wc -l < todo.txt) )) already launched, $(wc -l < todo.txt) to launch"; echo; } >> "$GITHUB_STEP_SUMMARY"
+          split -l "$PER_RUN" todo.txt chunk-
+          for c in chunk-*; do
+            [ -s "$c" ] || continue
+            ids=$(paste -sd' ' "$c")
+            gh workflow run memprotmd-systems.yml --ref main -f pdb_ids="$ids"
+            echo "- $ids" >> "$GITHUB_STEP_SUMMARY"
+            sleep 5
+          done

@@ -1,9 +1,12 @@
 name: MemProtMD systems
 # Builds an entry's systems for the website: CCD2MD in DPPC (with MemPrO's orientation and MemPrOD's deformations
 # from that build) and, where the entry has a physiological preset with a verified source, CCD2MD in that
-# membrane. Lays each entry out in the PDB-first layout with its viewer files (tools/memprotmd-systems/assemble.py),
+# membrane. For an asymmetric membrane (the outer membrane), the build must be the right way up: its orientation is
+# checked against the entry's UniProt-decided orientation (tools/memprotmd-orientation, tools/memprotmd-systems/
+# sidecheck.py) and, if upside down, rebuilt once with MemPrO -flip. Lays each entry out in the PDB-first layout with its viewer files (tools/memprotmd-systems/assemble.py),
 # status 'staged'. Results stay in artifacts; nothing is written to S3 (memprotmd-systems-publish.yml does that
 # after review).
+run-name: "MemProtMD systems: ${{ inputs.pdb_ids }}"
 on:
   workflow_dispatch:
     inputs:
@@ -20,9 +23,9 @@ on:
         required: true
         default: 0.9.6
       mempro_ref:
-        description: MemPrO version from PyPI (0.9.6 or later builds KLA correctly)
+        description: MemPrO version from PyPI (0.9.7 or later; 0.9.6 builds KLA correctly)
         required: true
-        default: 0.9.6
+        default: 0.9.7
 permissions:
   contents: read
 concurrency:
@@ -41,9 +44,21 @@ jobs:
             tools/memprotmd-views
             tools/memprotmd-systems
             tools/memprotmd-ready
+            tools/memprotmd-orientation
             memprotmd/data/entries
             memprotmd/data/index.json
           sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install MemPrO (for the orientation evidence of asymmetric membranes)
+        env:
+          MEMPRO_REF: ${{ inputs.mempro_ref }}
+        run: |
+          set -euo pipefail
+          [[ "$MEMPRO_REF" =~ ^[0-9]+(\.[0-9]+)+$ ]] || { echo "::error::invalid MemPrO version"; exit 1; }
+          python -m pip install --quiet "mempro==$MEMPRO_REF"
+          python -I -c "import mempro.uniprot_side, mempro.MemPrO"
       - id: plan
         env:
           RAW: ${{ inputs.pdb_ids }}
@@ -60,24 +75,36 @@ jobs:
           mkdir -p plan
           IDS="$ids" python3 -I - <<'EOF'
           import json, os, sys
-          sys.path[:0] = ['tools/memprotmd-views', 'tools/memprotmd-systems', 'tools/memprotmd-ready']
-          import physiological, sweep, membrane_args
+          sys.path[:0] = ['tools/memprotmd-views', 'tools/memprotmd-systems', 'tools/memprotmd-ready',
+                          'tools/memprotmd-orientation']
+          import physiological, sweep, membrane_args, orient
           storage = dict(sweep.entries('memprotmd/data/index.json'))
           builds, rows = [], []
           for i in os.environ['IDS'].split():
               if i not in storage:
                   raise SystemExit(f'{i} is not a MemProtMD entry')
-              builds.append({'id': i, 'storage': storage[i], 'membrane': 'dppc'})
+              builds.append({'id': i, 'storage': storage[i], 'membrane': 'dppc', 'expect_flip': ''})
               a = physiological.assign(f'memprotmd/data/entries/pdb_0000{i}.json')
               json.dump(a, open(f'plan/{i}-assignment.json', 'w'), indent=1)
+              side = ''
               if a['status'] == 'assigned':
                   membrane_args.leaflet_args(a['preset'])       # only presets with a verified source
-                  builds.append({'id': i, 'storage': storage[i], 'membrane': a['preset']})
-              rows.append(f"| {i.upper()} | {a['preset'] or 'pending'} | {a['reason']} |")
+                  flip = ''
+                  upper, lower = physiological.PRESETS[a['preset']]
+                  if upper != lower:
+                      # asymmetric: which way up matters; UniProt topology decides where it can (orient.py)
+                      o = orient.orient(f'memprotmd/data/entries/pdb_0000{i}.json', storage[i])
+                      json.dump(o, open(f'plan/{i}-orientation.json', 'w'), indent=1)
+                      if o.get('source') == 'uniprot':
+                          flip = 'true' if o['flip'] else 'false'
+                      side = (f"UniProt: snapshot {'upside down' if o['flip'] else 'right way up'}" if flip
+                              else f"no UniProt decision; MemPrO's rules ({o.get('reason', '')[:80]})")
+                  builds.append({'id': i, 'storage': storage[i], 'membrane': a['preset'], 'expect_flip': flip})
+              rows.append(f"| {i.upper()} | {a['preset'] or 'pending'} | {a['reason']} | {side} |")
           with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
               f.write('builds=' + json.dumps(builds) + '\n')
           with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as f:
-              f.write('### Physiological membranes\n\n| ID | Preset | Reason |\n|---|---|---|\n' + '\n'.join(rows) + '\n')
+              f.write('### Physiological membranes\n\n| ID | Preset | Reason | Orientation |\n|---|---|---|---|\n' + '\n'.join(rows) + '\n')
           EOF
       - uses: actions/upload-artifact@v4
         with:
@@ -101,6 +128,7 @@ jobs:
       ID: ${{ matrix.id }}
       STORAGE: ${{ matrix.storage }}
       MEMBRANE: ${{ matrix.membrane }}
+      EXPECT_FLIP: ${{ matrix.expect_flip }}
       REF: ${{ inputs.ccd2md_ref }}
       CG2AT_REF: ${{ inputs.cg2at_ref }}
       MEMPRO_REF: ${{ inputs.mempro_ref }}
@@ -162,22 +190,42 @@ jobs:
         run: |
           set -uo pipefail
           cd "work/$ID"
-          args="-mem $(python -I "$GITHUB_WORKSPACE/tools/memprotmd-systems/membrane_args.py" "$MEMBRANE") -St -mdef -rCGeq"
-          echo "ccd2at_hdf5 $ID-prepared.pdb $ID.pdb $args" > command.txt
-          for attempt in 1 2; do
-            code=0
-            timeout 240m ccd2at_hdf5 "$ID-prepared.pdb" "$ID.pdb" $args > trial.log 2>&1 || code=$?
-            # GROMACS has crashed once with a segmentation fault where the same input then ran (1QD6, CG2AT's
-            # water minimisation): retry that once, from scratch
-            if [ "$code" != 0 ] && [ "$attempt" = 1 ] && grep -q 'killed by signal 11' trial.log; then
-              echo "::warning::$ID $MEMBRANE: GROMACS segmentation fault; retrying once"
-              mv trial.log trial-attempt1.log
-              find . -mindepth 1 -maxdepth 1 ! -name "$ID-ready.pdb" ! -name "$ID-prepared.pdb" ! -name "$ID-deposited.cif" \
-                ! -name source.tsv ! -name prepare.json ! -name command.txt ! -name trial-attempt1.log -exec rm -rf {} +
-              continue
+          mem="-mem $(python -I "$GITHUB_WORKSPACE/tools/memprotmd-systems/membrane_args.py" "$MEMBRANE")"
+          keep() { find . -mindepth 1 -maxdepth 1 ! -name "$ID-ready.pdb" ! -name "$ID-prepared.pdb" ! -name "$ID-deposited.cif" \
+                     ! -name source.tsv ! -name prepare.json ! -name command.txt ! -name 'trial-*.log' ! -name 'sidecheck-*.json' \
+                     ! -name snapshot.pdb -exec rm -rf {} +; }
+          build() {   # $1: extra CCD2MD arguments; GROMACS has crashed once with a segmentation fault where the
+                      # same input then ran (1QD6, CG2AT's water minimisation): retry that once, from scratch
+            args="$mem $1 -St -mdef -rCGeq"
+            echo "ccd2at_hdf5 $ID-prepared.pdb $ID.pdb $args" >> command.txt
+            for attempt in 1 2; do
+              code=0
+              timeout 240m ccd2at_hdf5 "$ID-prepared.pdb" "$ID.pdb" $args > trial.log 2>&1 || code=$?
+              if [ "$code" != 0 ] && [ "$attempt" = 1 ] && grep -q 'killed by signal 11' trial.log; then
+                echo "::warning::$ID $MEMBRANE: GROMACS segmentation fault; retrying once"
+                mv trial.log "trial-segfault-$(date +%s).log"; keep; continue
+              fi
+              break
+            done
+            return "$code"
+          }
+          : > command.txt
+          build ""; code=$?
+          # An asymmetric membrane must be the right way up: check against the entry's UniProt-decided orientation,
+          # and rebuild once turned over (MemPrO -flip, after its own sidedness) if it is upside down
+          if [ "$code" = 0 ] && [ -n "$EXPECT_FLIP" ] && [ -s "$ID.pdb" ]; then
+            curl -fsSL --retry 3 -o snapshot.pdb \
+              "https://memprotmd.bioch.ox.ac.uk/data/memprotmd/simulations/${STORAGE}_default_dppc/files/structures/web_vis.pdb"
+            python -I "$GITHUB_WORKSPACE/tools/memprotmd-systems/sidecheck.py" "$ID.pdb" snapshot.pdb "$EXPECT_FLIP" sidecheck-1.json
+            if [ "$(jq -r .ok sidecheck-1.json)" = false ]; then
+              echo "::warning::$ID $MEMBRANE: built upside down for its UniProt topology; rebuilding with MemPrO -flip"
+              mv trial.log trial-upside-down.log; keep
+              build "-mp -flip"; code=$?
+              [ "$code" = 0 ] && python -I "$GITHUB_WORKSPACE/tools/memprotmd-systems/sidecheck.py" "$ID.pdb" snapshot.pdb "$EXPECT_FLIP" sidecheck-2.json
             fi
-            break
-          done
+            last=$(ls sidecheck-*.json | sort | tail -1)
+            jq --arg f "$last" '. + {rebuilt: ($f == "sidecheck-2.json")}' "$last" > sidecheck.json
+          fi
           echo "$code" > exit.status
           tail -n 20 trial.log
 
@@ -229,6 +277,7 @@ jobs:
             work/${{ matrix.id }}/source.tsv
             work/${{ matrix.id }}/exit.status
             work/${{ matrix.id }}/trial*.log
+            work/${{ matrix.id }}/sidecheck*.json
             work/${{ matrix.id }}/${{ matrix.id }}-prepared.pdb
             work/${{ matrix.id }}/${{ matrix.id }}-deposited.cif
             work/${{ matrix.id }}/${{ matrix.id }}.pdb
@@ -250,6 +299,11 @@ jobs:
           echo "$ID $MEMBRANE: $outcome"
           [ "$outcome" != fail ] || exit 1
           python -I -c 'import json, sys; g = json.load(open("work/'"$ID"'/grompp.json")); print(g); sys.exit(0 if all(v["ok"] for v in g.values()) else 1)'
+          # an asymmetric membrane checked against UniProt must have come out the right way up
+          if [ -n "$EXPECT_FLIP" ]; then
+            [ -s "work/$ID/sidecheck.json" ] || { echo "::error::$ID $MEMBRANE: orientation not checked"; exit 1; }
+            [ "$(jq -r .ok "work/$ID/sidecheck.json")" = true ] || { echo "::error::$ID $MEMBRANE: not confirmed the right way up for its UniProt topology"; cat "work/$ID/sidecheck.json"; exit 1; }
+          fi
 
   assemble:
     needs: [plan, build]
