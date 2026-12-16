@@ -1738,9 +1738,46 @@
   var MOL_COLOR = [['Structure', null], ['Lipids', 'lipids'], ['Head groups', 'head'], ['Tails', 'tail'], ['Solvent', 'solvent'], ['Upper leaflet', 'upper'], ['Lower leaflet', 'lower']];
   var MOL_STYLE = ['Cartoon', 'Surface'];
   var MOL_MEM = ['Phosphates', 'Lipids', 'Hidden'];
+  /* systems in the PDB-first layout (tools/memprotmd-layout), each with a slim Mol* file named in its
+     metadata.json ("viewer"). Only validated datasets are offered, or staged ones when CFG.previewDatasets is set. */
+  var ENTRY_DATA = CFG.entryData || 'https://memprotmd-data.s3.eu-north-1.amazonaws.com/pdb/';
+  var MOL_SYS = [['MemPrO', 'mempro'], ['MemPrOD', 'memprod'], ['DPPC (Insane)', 'ccd2md/dppc'], ['Physiological', 'ccd2md/physiological']];
+  var SYS_NOTE = {
+    mempro: 'MemPrO: the protein oriented in the membrane, with the predicted phosphate planes as gold beads.',
+    memprod: 'MemPrOD: the predicted phosphate surfaces, coloured by the change in leaflet height from the far field, blue thinner to red thicker',
+    'ccd2md/dppc': 'CCD2MD: the protein built into a DPPC bilayer with Insane, as an atomistic system (water and ions not shown).',
+    'ccd2md/physiological': 'CCD2MD: the protein in a physiological bilayer (water and ions not shown).'
+  };
+  var SYS_CACHE = {};
+  function entrySystems(pdb) {
+    if (SYS_CACHE[pdb]) return SYS_CACHE[pdb];
+    var base = ENTRY_DATA + pdb + '/', ok = CFG.previewDatasets ? { validated: 1, staged: 1 } : { validated: 1 };
+    SYS_CACHE[pdb] = getJSON(base + 'metadata.json').then(function (root) {
+      return Promise.all(MOL_SYS.map(function (d) {
+        var ref = root.datasets && root.datasets[d[1]];
+        if (!ref || !ok[ref.status]) return null;
+        return getJSON(base + ref.metadata).then(function (meta) {
+          if (!ok[meta.status] || !meta.viewer || !meta.viewer.path) return null;
+          var dir = base + d[1] + '/';
+          return { label: d[0], key: d[1], url: dir + meta.viewer.path, colour: meta.viewer.colour ? dir + meta.viewer.colour : null,
+            range: meta.viewer.colour_range_angstrom, membrane: meta.viewer.membrane || null, lipids: meta.viewer.lipids || null, status: meta.status };
+        }).catch(function () { return null; });
+      }));
+    }).then(function (l) { return l.filter(Boolean); }).catch(function () { return []; });
+    return SYS_CACHE[pdb];
+  }
+  /* the chosen system's file as the viewer's source; system 0 is the MemProtMD snapshot */
+  function sysSource(m) {
+    if (!m.sys) return Promise.resolve(m.srcMain);
+    var d = m.systems[m.sys - 1];
+    return fetchText(d.url).then(function (t) {
+      if (!/\n(ATOM|HETATM)/.test('\n' + t)) throw new Error('empty');
+      return { url: URL.createObjectURL(new Blob([t], { type: 'text/plain' })), format: 'pdb', blob: true, ss: { h: [], s: [] }, sys: d };
+    });
+  }
   var CON_PAL = { head: ['#eef1f6', '#f2b552', '#c8003f'], tail: ['#eef1f6', '#7fcfc0', '#0b6e60'], solvent: ['#eef1f6', '#8fb0f2', '#17397b'], lipids: ['#eef1f6', '#e58a8f', '#b2182b'], upper: ['#eef1f6', '#e0a3d8', '#7b2a8c'], lower: ['#eef1f6', '#a3c9e0', '#1c5a7d'] };
   var AA = ' ALA ARG ASN ASP CYS GLN GLU GLY HIS HSD HSE HSP ILE LEU LYS MET PHE PRO SER THR TRP TYR VAL ';
-  function molFresh() { return { pdb: null, open: false, viewer: null, el: null, src: null, con: {}, color: 0, style: 0, mem: 0, cam: +(sessGet('mol-cam') || 0), busy: false, again: false, first: true, note: '', sel: null, exp: 0, expData: null, expHide: null, expOK: false }; }
+  function molFresh() { return { pdb: null, open: false, viewer: null, el: null, src: null, con: {}, color: 0, style: 0, mem: 0, cam: +(sessGet('mol-cam') || 0), busy: false, again: false, first: true, note: '', sel: null, exp: 0, expData: null, expHide: null, expOK: false, sys: 0, systems: [], srcMain: null }; }
   /* orthographic by default, as molecular graphics usually are; perspective on request */
   function molCam() { try { MOL.viewer.plugin.canvas3d.setProps({ camera: { mode: MOL.cam ? 'perspective' : 'orthographic' } }); } catch (e) {} }
   var MOL = molFresh();
@@ -1749,6 +1786,7 @@
     if (m.viewer) { try { m.viewer.dispose(); } catch (e) {} }
     Object.keys(m.con).forEach(function (k) { if (m.con[k]) URL.revokeObjectURL(m.con[k]); });
     if (m.src && m.src.blob) URL.revokeObjectURL(m.src.url);
+    if (m.srcMain && m.srcMain !== m.src && m.srcMain.blob) URL.revokeObjectURL(m.srcMain.url);
   }
   var molLib = null;
   function loadMolstar() {
@@ -2335,7 +2373,7 @@
     } finally { pair.painting=false; }
   }
   function molTree(side) {
-    var s = MOL.src, g = MOL_COLOR[MOL.color][1], cu = g && MOL.con[g], kids = [];
+    var s = MOL.src, g = s.sys ? null : MOL_COLOR[MOL.color][1], cu = g && MOL.con[g], kids = [];
     var rep = { kind: 'representation', params: MOL.style ? { type: 'surface', surface_type: 'gaussian' } : { type: 'cartoon' }, children: [] };
     if (cu) rep.children.push({ kind: 'color', params: { color: '#eef1f6' } }, { kind: 'color_from_uri', params: { uri: cu, format: 'json', schema: 'auth_residue', field_name: 'value', palette: { kind: 'continuous', colors: CON_PAL[g] } } });
     else if (s.ss && (s.ss.h.length || s.ss.s.length)) {
@@ -2353,15 +2391,21 @@
     if (!s.rcsb) prot.children.push({ kind: 'focus', params: { direction: [0, 1, 0], up: [0, 0, 1], radius_factor: 1.15 } });
     kids.push(prot);
     if (s.rcsb) kids.push({ kind: 'component', params: { selector: 'ligand' }, children: [{ kind: 'representation', params: { type: 'ball_and_stick' }, children: [{ kind: 'color', params: { color: '#8a94a8' } }] }] });
+    else if (s.sys && s.sys.membrane) {
+      /* MemPrO planes or MemPrOD surfaces: DUM beads */
+      var drep = { kind: 'representation', params: { type: 'spacefill', size_factor: s.sys.membrane === 'planes' ? 0.6 : 0.8 }, children: [{ kind: 'color', params: { color: '#e0a526' } }] };
+      if (s.sys.colour) drep.children.push({ kind: 'color_from_uri', params: { uri: s.sys.colour, format: 'json', schema: 'auth_residue', field_name: 'value', palette: { kind: 'continuous', colors: ['#2166ac', '#f2f2f2', '#b2182b'] } } });
+      if (!MOL.mem) kids.push({ kind: 'component', params: { selector: { label_comp_id: 'DUM' } }, children: [drep] });   /* Shown, Hidden */
+    }
     else if (MOL.mem < 2) {
-      var L = molMount.lipids || ['DPPC'], names = [];
+      var L = (s.sys && s.sys.lipids && s.sys.lipids.length ? s.sys.lipids : molMount.lipids) || ['DPPC'], names = [];
       L.forEach(function (n) { n = String(n).toUpperCase(); [n, n.slice(0, 3)].forEach(function (x) { if (names.indexOf(x) < 0) names.push(x); }); });
       if (MOL.mem === 1) kids.push({ kind: 'component', params: { selector: names.map(function (n) { return { label_comp_id: n }; }) }, children: [{ kind: 'representation', params: { type: 'line' }, children: [{ kind: 'color', params: { color: '#a7afbf' } }] }] });
       kids.push({ kind: 'component', params: { selector: names.map(function (n) { return { label_comp_id: n, type_symbol: 'P' }; }) }, children: [{ kind: 'representation', params: { type: 'spacefill', size_factor: 0.85 }, children: [{ kind: 'color', params: { color: '#e0a526' } }] }] });
     }
     var top = [{ kind: 'canvas', params: { background_color: '#ffffff' } },
       { kind: 'download', params: { url: s.url }, children: [{ kind: 'parse', params: { format: s.format }, children: [{ kind: 'structure', params: { type: 'model' }, children: kids }] }] }];
-    if(MOL.site && MOL.sites){
+    if(MOL.site && MOL.sites && !s.sys){
       kids.splice(kids.indexOf(prot)+1);
       rep.params={type:'cartoon'};
       rep.children=[{kind:'color',params:{color:'#94acc0'}},{kind:'opacity',params:{opacity:.23}}];
@@ -2374,7 +2418,7 @@
         kids.splice(0,kids.length,prot);
       }
       densityScene(top, site, aligned && isFlip(MOL.pdb), ds.level, ds.diff && !site.em, true, side==='simulation' || (!side && !ds.ligand), aligned && ds.wide, aligned && ds.membrane, side==='experiment' ? 'none' : ds.hit);
-    } else if (MOL.exp && MOL.expData && MOL.expData.transform && !s.rcsb) {
+    } else if (MOL.exp && MOL.expData && MOL.expData.transform && !s.rcsb && !s.sys) {
       top.push(expTree());
       if (MOL.overviewOn && MOL.overview) {
         MOL.overview.layers.forEach(function (layer) {
@@ -2417,6 +2461,12 @@
       n.textContent=notes.join(' ');return;
     }
     var g = MOL_COLOR[MOL.color][1], t = [];
+    if (MOL.src && MOL.src.sys) {
+      var sd = MOL.src.sys;
+      t.push(SYS_NOTE[sd.key] + (sd.key === 'memprod' && sd.range ? ' (±' + sd.range + ' Å).' : ''));
+      if (sd.status !== 'validated') t.push('Preview: not yet validated.');
+      n.textContent = t.join(' '); return;
+    }
     if (MOL.src && MOL.src.rcsb) t.push('The simulation snapshot could not be loaded, so this is the deposited PDB structure without the bilayer.');
     if (g && MOL.src && MOL.con[g] === null) t.push('Contact data for this entry could not be loaded.');
     else if (g) t.push('Coloured by average occupancy within 6 Å over the final 800 ns, pale to strong.');
@@ -2464,11 +2514,13 @@
       return;
     }
     if (rc) MOL.color = 0;
-    c.innerHTML = '<div class="molbar">' + (rc ? '' : '<div class="molrow"><span class="eyebrow">Colour by</span>' + seg3('color', MOL_COLOR.map(function (x) { return x[0]; }), 'Colour by') + '</div>') +
+    var sy = MOL.systems && MOL.systems.length && !rc, alt = !!MOL.sys;
+    c.innerHTML = '<div class="molbar">' + (sy ? '<div class="molrow"><span class="eyebrow">System</span>' + seg3('sys', ['MemProtMD'].concat(MOL.systems.map(function (d) { return d.label; })), 'System') + '</div>' : '') +
+      (rc || alt ? '' : '<div class="molrow"><span class="eyebrow">Colour by</span>' + seg3('color', MOL_COLOR.map(function (x) { return x[0]; }), 'Colour by') + '</div>') +
       '<div class="molrow"><span class="eyebrow">Protein</span>' + seg3('style', MOL_STYLE, 'Protein style') + '</div>' +
-      (rc ? '' : '<div class="molrow"><span class="eyebrow">Bilayer</span>' + seg3('mem', MOL_MEM, 'Bilayer') + '</div>') +
+      (rc ? '' : '<div class="molrow"><span class="eyebrow">' + (alt && MOL.src && MOL.src.sys && MOL.src.sys.membrane ? 'Membrane' : 'Bilayer') + '</span>' + seg3('mem', alt && MOL.src && MOL.src.sys && MOL.src.sys.membrane ? ['Shown', 'Hidden'] : MOL_MEM, 'Bilayer') + '</div>') +
       '<div class="molrow"><span class="eyebrow">Camera</span>' + seg3('cam', ['Orthographic', 'Perspective'], 'Camera') + '</div>' +
-      (MOL.expOK && !rc ? '<div class="molrow"><span class="eyebrow">Experimental</span>' + seg3('exp', ['Off', 'On'], 'Experimental structure') + '</div>' + expChips() : '') +
+      (MOL.expOK && !rc && !alt ? '<div class="molrow"><span class="eyebrow">Experimental</span>' + seg3('exp', ['Off', 'On'], 'Experimental structure') + '</div>' + expChips() : '') +
       '<p class="small muted" id="mol-note"></p><div class="btns"><button type="button" class="btn ghost" id="mol-close">Back to image</button></div></div>';
     molNote();
     densityControls(c,base);
@@ -2478,6 +2530,16 @@
         MOL[k] = i;
         Array.prototype.forEach.call(c.querySelectorAll('[data-mol="' + k + '"]'), function (x) { x.setAttribute('aria-pressed', String(+x.getAttribute('data-i') === i)); });
         if (k === 'cam') { sessSet('mol-cam', i); molCam(); }
+        else if (k === 'sys') {
+          var ms = MOL;
+          molStatus('Loading ' + (i ? ms.systems[i - 1].label : 'the MemProtMD snapshot') + '…');
+          sysSource(ms).then(function (src) {
+            if (ms !== MOL || ms.sys !== i) { if (src.blob && src !== ms.srcMain) URL.revokeObjectURL(src.url); return; }
+            if (ms.src && ms.src.blob && ms.src !== ms.srcMain) URL.revokeObjectURL(ms.src.url);
+            ms.src = src; ms.first = true; ms.mem = 0;
+            molControls(base); molPaint(base);
+          }).catch(function () { if (ms === MOL) molStatus('This system could not be loaded.'); });
+        }
         else if (k === 'exp') {
           var m = MOL;
           if (!i) {
@@ -2619,7 +2681,8 @@
     expIndex().then(function (have) { if (m === MOL && have[pdb]) { m.expOK = true; if (m.src) molControls(base); } });
     Promise.all([loadMolstar(), molSource(pdb, base)]).then(function (r) {
       if (m !== MOL) { if (r[1].blob) URL.revokeObjectURL(r[1].url); return; }
-      m.src = r[1]; if (m.src.rcsb && chains && chains.length) m.src.chains = chains;
+      m.src = m.srcMain = r[1]; if (m.src.rcsb && chains && chains.length) m.src.chains = chains;
+      entrySystems(pdb).then(function (l) { if (m === MOL && l.length) { m.systems = l; molControls(base); } });
       molStatus(m.src.rcsb ? 'Loading the PDB structure…' : 'Loading the simulation snapshot…');
       molControls(base);
       return r[0].Viewer.create(m.el.querySelector('.mol-canvas'), {
