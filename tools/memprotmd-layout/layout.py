@@ -91,7 +91,7 @@ def check(base, value):
     require(set(root["datasets"]) == set(DATASETS), "dataset set")
     require(root["input"]["path"] == expected["input"]["path"], "input path")
     source = entry / root["input"]["path"]
-    require(source.parent.is_dir(), "input directory")
+    # folders are not objects in S3 (and artifacts drop empty ones): a folder is required only once it holds files
     if source.exists():
         require(root["input"] == documents(key, source.read_bytes())["metadata.json"]["input"], "source integrity")
     else:
@@ -102,7 +102,7 @@ def check(base, value):
         meta = json.loads((entry / ref["metadata"]).read_text())
         require(meta["schema_version"] == 1 and meta["pdb_id"] == key and meta["dataset"] == name, name)
         require(meta["planned_inputs"] == upstream and meta["coordinate_target"] == model, name)
-        require(all((entry / name / sub).is_dir() for sub in dirs), name)
+        require(not meta["files"] or all((entry / name / sub).is_dir() for sub in dirs), name)
         require(meta["status"] == ref["status"] in ("pending", "failed", "staged", "validated"), name)
         paths = set()
         for item in meta["files"]:
