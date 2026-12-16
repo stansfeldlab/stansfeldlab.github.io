@@ -1774,10 +1774,68 @@
   }
   function physioNote(m) {
     if (!m || !m.preset || !m.leaflets) return SYS_NOTE['ccd2md/physiological'];
+    /* the outer membrane's leaflets are named by side (KLA is built into the outer one), so the note stays true when
+       the entry is shown turned over */
+    var om = m.preset === 'gram_negative_outer', up = om ? 'outer' : 'upper', lo = om ? 'inner' : 'lower';
     return 'CCD2MD: the protein in a physiological bilayer, ' + (PRESET_NAME[m.preset] || m.preset) + ': ' +
-      leafletText(m.leaflets.upper) + ' in the upper leaflet, ' + leafletText(m.leaflets.lower) + ' in the lower' +
+      leafletText(m.leaflets.upper) + ' in the ' + up + ' leaflet, ' + leafletText(m.leaflets.lower) + ' in the ' + lo +
       (m.assignment_reason ? ' (' + m.assignment_reason + ')' : '') + '. Composition: ' + (m.composition_source || 'source not recorded') +
       ' Water and ions not shown.';
+  }
+  /* each lipid type its own colour (Okabe-Ito, colour-blind safe); DPPC keeps the gold it has always had */
+  var LIPID_COL = { DPPC: '#e0a526', DPP: '#e0a526', KLA: '#cc79a7', POPE: '#009e73', POPG: '#d55e00', CARD: '#0072b2', POPC: '#56b4e9', CHOL: '#7f7f7f' };
+  var LIPID_SPARE = ['#e69f00', '#882255', '#44aa99', '#f0e442', '#332288', '#999933'];
+  var LIPID_NAME = { KLA: 'Kdo2-lipid A', CARD: 'cardiolipin', CHOL: 'cholesterol' };
+  function lipidColour(name, list) {
+    name = String(name).toUpperCase();
+    if (LIPID_COL[name]) return LIPID_COL[name];
+    var others = (list || []).map(function (n) { return String(n).toUpperCase(); }).filter(function (n) { return !LIPID_COL[n]; });
+    return LIPID_SPARE[Math.max(0, others.indexOf(name)) % LIPID_SPARE.length];
+  }
+  /* residue names that draw a lipid: its own, and its first three letters when no other lipid shares them (DPPC is
+     DPP in some snapshots; POPE and POPG would both be POP) */
+  function lipidNames(name, list) {
+    var n = String(name).toUpperCase(), s3 = n.slice(0, 3), out = [n];
+    var clash = (list || []).some(function (o) { o = String(o).toUpperCase(); return o !== n && o.slice(0, 3) === s3; });
+    if (!clash && s3 !== n) out.push(s3);
+    return out;
+  }
+  /* which compartment lies on either side, where the system itself shows it: in the Gram-negative outer membrane
+     Kdo2-lipid A is built only into the outer leaflet. Other membranes need the protein's orientation, and get no
+     labels until that is known. */
+  var COMPARTMENTS = { gram_negative_outer: { marker: 'KLA', marked: 'Extracellular', other: 'Periplasm' } };
+  /* the bilayer's phosphate planes and each lipid's mean phosphate height, and the protein's extent, from the
+     system file */
+  function sysGeom(t, lipids) {
+    var want = {}, P = {}, all = [], px = [], py = [], pz = [];
+    (lipids || []).forEach(function (n) { lipidNames(n, lipids).forEach(function (x) { want[x] = String(n).toUpperCase(); }); });
+    t.split('\n').forEach(function (l) {
+      if (l.slice(0, 4) !== 'ATOM' && l.slice(0, 6) !== 'HETATM') return;
+      var res = l.substr(17, 4).trim(), atom = l.substr(12, 4).trim(), el = (l.substr(76, 2).trim() || atom.charAt(0)).toUpperCase();
+      var x = +l.substr(30, 8), y = +l.substr(38, 8), z = +l.substr(46, 8);
+      if (want[res] && el === 'P') { (P[want[res]] = P[want[res]] || []).push(z); all.push(z); }
+      else if (atom === 'CA' && !want[res]) { px.push(x); py.push(y); pz.push(z); }
+    });
+    if (all.length < 4 || !px.length) return null;
+    function mean(a) { return a.reduce(function (s, v) { return s + v; }, 0) / a.length; }
+    /* the two leaflets as two clusters of phosphate heights (a median would not do: leaflets can differ in
+       phosphates, e.g. two per Kdo2-lipid A) */
+    var lo = Math.min.apply(null, all), up = Math.max.apply(null, all);
+    for (var it = 0; it < 20; it++) {
+      var m0 = (lo + up) / 2, a = all.filter(function (z) { return z <= m0; }), b = all.filter(function (z) { return z > m0; });
+      if (!a.length || !b.length) return null;
+      lo = mean(a); up = mean(b);
+    }
+    var by = {}; Object.keys(P).forEach(function (k) { by[k] = mean(P[k]); });
+    return { up: up, lo: lo, mid: (lo + up) / 2, cx: mean(px), cy: mean(py), by: by,
+      top: Math.max(up, Math.max.apply(null, pz)), bottom: Math.min(lo, Math.min.apply(null, pz)) };
+  }
+  /* { upper, lower }: the compartments on the file's +z and -z sides, or null */
+  function compartments(sd) {
+    var c = sd && COMPARTMENTS[sd.preset], g = sd && sd.geom;
+    if (!c || !g || g.by[c.marker] == null) return null;
+    var markUp = g.by[c.marker] > g.mid;
+    return { upper: markUp ? c.marked : c.other, lower: markUp ? c.other : c.marked };
   }
   var SYS_CACHE = {};
   function entrySystems(pdb) {
@@ -1792,6 +1850,7 @@
           var dir = base + d[1] + '/';
           return { label: d[0], key: d[1], url: dir + meta.viewer.path, colour: meta.viewer.colour ? dir + meta.viewer.colour : null,
             range: meta.viewer.colour_range_angstrom, membrane: meta.viewer.membrane || null, lipids: meta.viewer.lipids || null, status: meta.status,
+            preset: meta.viewer.preset || (meta.membrane && meta.membrane.preset) || null, built: (meta.membrane && meta.membrane.built_lipids) || null,
             note: d[1] === 'ccd2md/physiological' ? physioNote(meta.membrane) : null };
         }).catch(function () { return null; });
       }));
@@ -1804,6 +1863,7 @@
     var d = m.systems[m.sys - 1];
     return fetchText(d.url).then(function (t) {
       if (!/\n(ATOM|HETATM)/.test('\n' + t)) throw new Error('empty');
+      if (d.lipids && d.lipids.length && d.geom === undefined) { try { d.geom = sysGeom(t, d.lipids); } catch (e) { d.geom = null; } }
       /* every system is superposed on the snapshot and numbered as it is (tools/memprotmd-views), so the snapshot's
          helices and strands, contacts, experimental overlay and binding sites apply unchanged */
       return { url: URL.createObjectURL(new Blob([t], { type: 'text/plain' })), format: 'pdb', blob: true, ss: (m.srcMain && m.srcMain.ss) || { h: [], s: [] }, sys: d };
@@ -2432,13 +2492,25 @@
       if (!MOL.mem) kids.push({ kind: 'component', params: { selector: { label_comp_id: 'DUM' } }, children: [drep] });   /* Shown, Hidden */
     }
     else if (MOL.mem < 2) {
-      var L = (s.sys && s.sys.lipids && s.sys.lipids.length ? s.sys.lipids : molMount.lipids) || ['DPPC'], names = [];
-      L.forEach(function (n) { n = String(n).toUpperCase(); [n, n.slice(0, 3)].forEach(function (x) { if (names.indexOf(x) < 0) names.push(x); }); });
-      if (MOL.mem === 1) kids.push({ kind: 'component', params: { selector: names.map(function (n) { return { label_comp_id: n }; }) }, children: [{ kind: 'representation', params: { type: 'line' }, children: [{ kind: 'color', params: { color: '#a7afbf' } }] }] });
-      kids.push({ kind: 'component', params: { selector: names.map(function (n) { return { label_comp_id: n, type_symbol: 'P' }; }) }, children: [{ kind: 'representation', params: { type: 'spacefill', size_factor: 0.85 }, children: [{ kind: 'color', params: { color: '#e0a526' } }] }] });
+      var L = (s.sys && s.sys.lipids && s.sys.lipids.length ? s.sys.lipids : molMount.lipids) || ['DPPC'];
+      /* one component per lipid type in its own colour: lines for whole lipids (Lipids), spheres for phosphorus */
+      L.forEach(function (n) {
+        var names = lipidNames(n, L), col = lipidColour(n, L);
+        if (MOL.mem === 1) kids.push({ kind: 'component', params: { selector: names.map(function (x) { return { label_comp_id: x }; }) }, children: [{ kind: 'representation', params: { type: 'line' }, children: [{ kind: 'color', params: { color: L.length > 1 ? col : '#a7afbf' } }] }] });
+        kids.push({ kind: 'component', params: { selector: names.map(function (x) { return { label_comp_id: x, type_symbol: 'P' }; }) }, children: [{ kind: 'representation', params: { type: 'spacefill', size_factor: 0.85 }, children: [{ kind: 'color', params: { color: col } }] }] });
+      });
     }
     var top = [{ kind: 'canvas', params: { background_color: '#ffffff' } },
       { kind: 'download', params: { url: s.url }, children: [{ kind: 'parse', params: { format: s.format }, children: [{ kind: 'structure', params: { type: 'model' }, children: kids }] }] }];
+    var cmp = s.sys && compartments(s.sys);
+    if (cmp && !MOL.site) {
+      /* centred over the protein, just beyond it or the head groups, whichever is further out; turned over with
+         the entry as the structure is */
+      var gm = s.sys.geom, fl = isFlip(MOL.pdb), at = function (x, y, z) { return fl ? [-x, y, -z] : [x, y, z]; };
+      top.push({ kind: 'primitives', params: { label_color: '#3d4554', label_opacity: 0.95 }, children: [
+        { kind: 'primitive', params: { kind: 'label', text: cmp.upper, position: at(gm.cx, gm.cy, gm.top + 6), label_size: 4 } },
+        { kind: 'primitive', params: { kind: 'label', text: cmp.lower, position: at(gm.cx, gm.cy, gm.bottom - 6), label_size: 4 } }] });
+    }
     if(MOL.site && MOL.sites){
       kids.splice(kids.indexOf(prot)+1);
       rep.params={type:'cartoon'};
@@ -2481,6 +2553,21 @@
   }
   function molXr(ms) { try { return [[ms.lib.plugin.PluginConfig.Viewport.ShowXR, 'auto']]; } catch (e) { return []; } }
   function molStatus(t) { var e = MOL.el && MOL.el.querySelector('.mol-status'); if (e) { e.textContent = t || ''; e.hidden = !t; } }
+  /* a mixed bilayer's lipid types, each in its colour, with the compartment its leaflet faces where that is known */
+  function lipidKey(sd) {
+    var cmp = compartments(sd), b = sd.built || {};
+    var adj = { Extracellular: 'extracellular', Periplasm: 'periplasmic' };
+    function side(n) {
+      var c = b[n]; if (!cmp || !c) return '';
+      if (c.upper && !c.lower) return ', ' + (adj[cmp.upper] || cmp.upper.toLowerCase()) + ' leaflet';
+      if (c.lower && !c.upper) return ', ' + (adj[cmp.lower] || cmp.lower.toLowerCase()) + ' leaflet';
+      return '';
+    }
+    return '<span class="hlegend lipid-key" aria-label="Lipid colours">' + (sd.preset ? '<b>' + esc(PRESET_NAME[sd.preset] || sd.preset) + '</b>' : '') + sd.lipids.map(function (n) {
+      var u = String(n).toUpperCase();
+      return '<span class="key"><i style="--sc:' + lipidColour(u, sd.lipids) + '"></i>' + esc(u) + (LIPID_NAME[u] ? ' (' + esc(LIPID_NAME[u]) + ')' : '') + esc(side(u)) + '</span>';
+    }).join('') + '</span>';
+  }
   function molNote() {
     var n = document.getElementById('mol-note'); if (!n) return;
     if (MOL.site) {
@@ -2500,7 +2587,9 @@
       t.push((sd.note || SYS_NOTE[sd.key]) + (sd.key === 'memprod' && sd.range ? ' (±' + sd.range + ' Å).' : '') + ' Superposed on the MemProtMD snapshot.');
       if (sd.status !== 'validated') t.push('Preview: not yet validated.');
       if (g) t.push('Protein coloured by the MemProtMD simulation\'s average occupancy within 6 Å, pale to strong.');
-      n.textContent = t.join(' '); return;
+      n.textContent = t.join(' ');
+      if (sd.lipids && sd.lipids.length > 1 && MOL.mem < 2) n.insertAdjacentHTML('beforeend', lipidKey(sd));
+      return;
     }
     if (MOL.src && MOL.src.rcsb) t.push('The simulation snapshot could not be loaded, so this is the deposited PDB structure without the bilayer.');
     if (g && MOL.src && MOL.con[g] === null) t.push('Contact data for this entry could not be loaded.');
