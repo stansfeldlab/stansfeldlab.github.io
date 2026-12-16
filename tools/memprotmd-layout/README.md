@@ -5,6 +5,8 @@ One directory per experimental PDB entry. The entry manifest links five datasets
 ```text
 pdb/pdb_000022qe/
   metadata.json
+  pdb_000022qe-molstar.jpeg        the entry's Mol* picture (1000 x 1000; tools/memprotmd-thumbnail)
+  pdb_000022qe-molstar-thumb.jpeg  the same at 240 x 240, for tiles and icons
   input/22qe.cif
   input/pdb_000022qe-ready.pdb   MemProtMD's protein-only starting structure, unchanged (memprotmd-ready-publish.yml)
   mempro/                oriented.pdb, topology.json, metadata.json
