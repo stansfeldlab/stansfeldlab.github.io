@@ -733,7 +733,8 @@ details.dl[open] > summary { border-color: var(--muted); }
 /* a group's picture: its structures side by side, each turned over as its entry is */
 .montage { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; padding: 8px; }
 .montage.n1 { grid-template-columns: 1fr; }
-.montage.n3, .montage.n5, .montage.n6 { grid-template-columns: repeat(3, 1fr); }
+.montage:not(.n1):not(.n2):not(.n4) { grid-template-columns: repeat(3, 1fr); }
+.montage a[hidden] { display: none; }
 .montage a { display: block; border-radius: 6px; overflow: hidden; }
 .montage a:hover, .montage a:focus-visible { outline: 2px solid var(--accent, #2457a6); outline-offset: -2px; }
 .montage img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; transition: transform 0.6s cubic-bezier(0.45, 0.05, 0.25, 1); }
