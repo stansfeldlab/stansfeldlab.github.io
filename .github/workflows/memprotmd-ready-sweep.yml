@@ -1,5 +1,6 @@
 name: MemProtMD ready.pdb sweep
-# Fetches every published MemProtMD ready.pdb (tools/memprotmd-ready/ids.txt), records size and SHA-256, and
+# Fetches the ready.pdb of every entry in MemProtMD's index (memprotmd/data/index.json on main, captured once per
+# run), records size and SHA-256, and
 # audits it with tools/ccd2md-test/prepare_ready.py (non-protein residues, modified residues, gaps). The
 # unchanged files and the manifest are kept as run artifacts for a later create-only, checksum-verified
 # publication; this workflow has no AWS access and writes nothing to S3.
@@ -14,7 +15,29 @@ concurrency:
   group: memprotmd-ready-sweep-${{ github.ref }}
   cancel-in-progress: true
 jobs:
+  index:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          sparse-checkout: memprotmd/data/index.json
+          sparse-checkout-cone-mode: false
+      - name: Capture the index
+        run: |
+          set -euo pipefail
+          cp memprotmd/data/index.json index.json
+          python3 -I -c "import json; d=json.load(open('index.json')); print(len(d['pdb']), 'entries, updated', d.get('updated'))"
+          { echo "Index from main at $(git rev-parse --short HEAD):"; python3 -I -c "import json; d=json.load(open('index.json')); print(len(d['pdb']), 'entries, updated', d.get('updated'))"; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sweep-index
+          retention-days: 30
+          path: index.json
+
   sweep:
+    needs: index
     runs-on: ubuntu-latest
     timeout-minutes: 120
     strategy:
@@ -27,10 +50,13 @@ jobs:
           sparse-checkout: |
             tools/memprotmd-ready
             tools/ccd2md-test
+      - uses: actions/download-artifact@v4
+        with:
+          name: sweep-index
       - name: Fetch and audit
         run: |
           set -euo pipefail
-          python3 -I tools/memprotmd-ready/sweep.py tools/memprotmd-ready/ids.txt ${{ matrix.shard }} 10 ready manifest.tsv
+          python3 -I tools/memprotmd-ready/sweep.py index.json ${{ matrix.shard }} 10 ready manifest.tsv
           cut -f2 manifest.tsv | tail -n +2 | sort | uniq -c
           tar -czf ready-${{ matrix.shard }}.tar.gz ready
       - uses: actions/upload-artifact@v4
@@ -43,7 +69,7 @@ jobs:
             ready-${{ matrix.shard }}.tar.gz
 
   summary:
-    needs: sweep
+    needs: [index, sweep]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -62,6 +88,7 @@ jobs:
           status = collections.Counter(r['status'] for r in rows)
           ok = [r for r in rows if r['status'] == 'ok']
           print('### MemProtMD ready.pdb sweep\n')
+          print(f"Stored under the full ID: {sum(1 for r in rows if r['storage'] != r['id'])} entries.\n")
           print(f"{len(rows)} IDs: " + ', '.join(f'{v} {k}' for k, v in status.most_common()) + '.')
           print(f"{sum(int(r['bytes']) for r in ok) / 1e9:.2f} GB in {len(ok)} files.\n")
           removed, kept = collections.Counter(), collections.Counter()

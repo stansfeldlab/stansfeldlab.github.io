@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
 """Fetch published MemProtMD ready.pdb files and audit them, writing nothing outside OUT_DIR.
 
-For each ID: download https://memprotmd.bioch.ox.ac.uk/.../<id>_default_dppc/files/structures/ready.pdb,
+The entries are those of MemProtMD's index (memprotmd/data/index.json, list 'pdb'). Each is stored under its
+short ID when listed in the index's shortFiles, otherwise under its full ID (pdb_000010ac), as the website does.
+For each entry: download https://memprotmd.bioch.ox.ac.uk/.../<storage>_default_dppc/files/structures/ready.pdb,
 record its size and SHA-256, and run tools/ccd2md-test/prepare_ready.py on it (non-protein residues removed,
 modified residues kept, terminal oxygens, backbone gaps). The file itself is kept unchanged as OUT_DIR/<id>.pdb.
 
-Usage: sweep.py IDS.txt SHARD NSHARDS OUT_DIR MANIFEST.tsv
+Usage: sweep.py INDEX.json SHARD NSHARDS OUT_DIR MANIFEST.tsv
 """
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -19,7 +22,7 @@ import urllib.request
 
 URL = 'https://memprotmd.bioch.ox.ac.uk/data/memprotmd/simulations/{}_default_dppc/files/structures/ready.pdb'
 PREPARE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'ccd2md-test', 'prepare_ready.py')
-COLUMNS = ['id', 'status', 'bytes', 'sha256', 'residues', 'chains', 'non_protein_removed', 'nonstandard_protein_kept',
+COLUMNS = ['id', 'storage', 'status', 'bytes', 'sha256', 'residues', 'chains', 'non_protein_removed', 'nonstandard_protein_kept',
            'hetatm_records', 'gaps', 'terminal_o_fixed', 'note']
 
 
@@ -38,18 +41,30 @@ def fetch(pid):
     raise RuntimeError(f'download failed: {err}')
 
 
-def main(ids_path, shard, nshards, out_dir, manifest):
+def entries(index_path):
+    """(4-character ID, storage name) for every entry of the MemProtMD index."""
+    index = json.load(open(index_path))
+    short = set(index.get('shortFiles', '').split())
+    out = []
+    for row in index['pdb']:
+        full = row[0]
+        if not re.fullmatch(r'pdb_0000[1-9][0-9a-z]{3}', full):
+            raise ValueError(f'unexpected entry ID {full}')
+        out.append((full[-4:], full[-4:] if full[-4:] in short else full))
+    return sorted(set(out))
+
+
+def main(index_path, shard, nshards, out_dir, manifest):
     shard, nshards = int(shard), int(nshards)
-    ids = [l.strip() for l in open(ids_path) if l.strip() and not l.startswith('#')]
-    ids = ids[shard::nshards]
+    ids = entries(index_path)[shard::nshards]
     os.makedirs(out_dir, exist_ok=True)
     with open(manifest, 'w') as out, tempfile.TemporaryDirectory() as tmp:
         out.write('\t'.join(COLUMNS) + '\n')
-        for pid in ids:
+        for pid, storage in ids:
             row = dict.fromkeys(COLUMNS, '')
-            row['id'] = pid
+            row.update(id=pid, storage=storage)
             try:
-                raw = fetch(pid)
+                raw = fetch(storage)
             except RuntimeError as e:
                 row.update(status='error', note=str(e)[:200])
                 raw = None
