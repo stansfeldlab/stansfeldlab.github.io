@@ -111,6 +111,7 @@ jobs:
         with:
           sparse-checkout: |
             tools/ccd2md-test
+            tools/memprotmd-layout
             tools/memprotmd-views
             tools/memprotmd-systems
 
@@ -195,13 +196,13 @@ jobs:
         run: |
           set -euo pipefail
           cd "work/$ID"
+          cp ../../versions.txt .
           python -I "$GITHUB_WORKSPACE/tools/ccd2md-test/verify_output.py" "$ID" . result.json
           pkg=$(python -c 'import ccd2md, os; print(os.path.dirname(ccd2md.__file__))')
           mkdir -p ccd2md-pkg/mdp_files
           cp "$pkg"/mdp_files/{em.mdp,10ns-pr-membrane.mdp,500ns-membrane.mdp} ccd2md-pkg/mdp_files/
           python -I -c "import sys, json; sys.path.insert(0, '$GITHUB_WORKSPACE/tools/memprotmd-systems'); import assemble; \
             json.dump({'tree_sha256': assemble.tree_digest('$pkg/charmm36-ccd2md.ff')}, open('ccd2md-pkg/forcefield.json', 'w'))"
-          cp ../../versions.txt .
 
       - name: Keep the build
         if: always()
@@ -261,6 +262,7 @@ jobs:
         env:
           BUILDS: ${{ needs.plan.outputs.builds }}
           RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        shell: bash {0}
         run: |
           set -uo pipefail
           mkdir -p out
@@ -270,6 +272,9 @@ jobs:
             dppc="builds/build-$id-dppc"
             preset=$(jq -r 'select(.status=="assigned") | .preset' "plan/$id-assignment.json")
             [ -d "$dppc/${id}_MemPrO" ] || { echo "| ${id^^} | | | DPPC build missing or failed | | |" >> "$GITHUB_STEP_SUMMARY"; continue; }
+            for f in versions.txt ccd2md-pkg/forcefield.json result.json; do
+              [ -s "$dppc/$f" ] || { echo "| ${id^^} | | | DPPC build has no $f | | |" >> "$GITHUB_STEP_SUMMARY"; continue 2; }
+            done
             curl -fsSL --retry 3 -o "plan/$id-web_vis.pdb" \
               "https://memprotmd.bioch.ox.ac.uk/data/memprotmd/simulations/${storage}_default_dppc/files/structures/web_vis.pdb" \
               || { echo "| ${id^^} | | | | | snapshot unavailable |" >> "$GITHUB_STEP_SUMMARY"; continue; }
