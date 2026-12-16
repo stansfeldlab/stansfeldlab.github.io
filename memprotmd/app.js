@@ -29,6 +29,16 @@
   /* the site's own copy, or for an entry still without one (its picture drawn after it was listed), Oxford's */
   function pdbThumb(id) { return NOT[id] ? remote('databases/PDB/thumbs/' + oxId(id) + '_250.jpg') : 'thumbs/pdb/' + id + '.jpg'; }
   function colThumb(db, acc) { if (DERIVED[db] || NOG[db + '|' + acc]) { var m = sample(db, acc); return m ? pdbThumb(m) : null; } return 'thumbs/' + db + '/' + enc(acc) + '.jpg'; }
+  /* a group's picture: up to n of its structures, each from its own thumbnail and turned over as its entry is;
+     structures with distinct titles first, so a group of near-identical entries still shows its variety */
+  function montage(mem, n) {
+    if (CFG.remoteImages === false) return null;
+    var ok = mem.filter(function (m) { return byId[m] && !NOT[m]; }), seen = {}, pick = [];
+    ok.forEach(function (m) { var t = String(byId[m][1] || '').toLowerCase(); if (pick.length < n && !seen[t]) { seen[t] = 1; pick.push(m); } });
+    ok.forEach(function (m) { if (pick.length < n && pick.indexOf(m) < 0) pick.push(m); });
+    if (!pick.length) return null;
+    return { n: pick.length, html: pick.map(function (m) { return '<a href="' + refHref('PDB', m) + '" title="' + esc(PID(m)) + '">' + imgTag('pdbtile', m, '', 'PDB ' + PID(m) + ' in its simulated bilayer') + '</a>'; }).join('') };
+  }
   function sample(db, acc) { var c = colById[db + '|' + acc]; if (!c) return null; var m = members(c); for (var i = 0; i < m.length; i++) if (!NOT[m[i]] && byId[m[i]]) return m[i]; return null; }
   function remote(path) { return CFG.remoteImages === false ? null : STORE + path; }
   /* one quiet line crediting a description taken from elsewhere: "From Wikipedia: Transmembrane protein · CC BY-SA" */
@@ -54,7 +64,7 @@
     if (kind === 'pdb100' || kind === 'pdbhero' || kind === 'pdbtile') id = a;
     else if (kind === 'col100' || kind === 'colhero') {
       var slash = a.indexOf('/'), db = a.slice(0, slash), acc = a.slice(slash + 1);
-      if (DERIVED[db] || (kind === 'col100' && NOG[db + '|' + acc])) id = sample(db, acc);
+      if (DERIVED[db] || kind === 'col100') id = sample(db, acc);
     }
     return id ? 'https://memprotmd-data.s3.eu-north-1.amazonaws.com/databases/PDB/thumbs/' + oxId(id) + '-molstar.jpg' : null;
   }
@@ -71,7 +81,8 @@
   function fbAttr(kind, a) { var f = fallback(kind, a); return legacyAttr(kind, a) + (f ? ' data-fb="' + esc(f) + '"' : ''); }
   function imgTag(kind, a, cls, alt) {
     /* an entry's pictures turn over with the entry (isFlip: its default orientation, or the reader's choice) */
-    if (/^pdb/.test(kind) && isFlip(canonId(a))) cls = (cls ? cls + ' ' : '') + 'flipped';
+    var who = /^pdb/.test(kind) ? canonId(a) : kind === 'col100' && CFG.remoteImages !== false ? (function (i) { return sample(a.slice(0, i), a.slice(i + 1)); })(a.indexOf('/')) : null;
+    if (who && isFlip(who)) cls = (cls ? cls + ' ' : '') + 'flipped';
     return '<img' + (cls ? ' class="' + cls + '"' : '') + ' src="' + (imgUrl(kind, a) || PH) + '"' + fbAttr(kind, a) + ' alt="' + esc(alt || '') + '" loading="lazy" onerror="mpmFb(this)">'; }
   function ago(d) {
     if (!d) return '';
@@ -671,7 +682,7 @@
     }
     function th(k, label, cls) { return '<th class="' + (cls || '') + '"><button type="button" data-sort="' + k + '"' + (st.sort === k ? ' aria-sort="' + (st.dir > 0 ? 'ascending' : 'descending') + '"' : '') + '>' + label + (st.sort === k ? (st.dir > 0 ? ' ↑' : ' ↓') : '') + '</button></th>'; }
     function render() {
-      var f = st.full || {}, hero = imgUrl('colhero', db + '/' + acc), list = sorted();
+      var f = st.full || {}, pics = montage(mem, 6), hero = pics || imgUrl('colhero', db + '/' + acc), list = sorted();
       var kshow = st.kidsAll ? children : children.slice(0, 10);
       var h = '<div class="stack-lg"><div class="pagehead">' + crumbs([['Home', href('home')]].concat(line.slice(0, -1).map(function (l) { return [ttl(colById[l].title), refHref(colById[l].db, colById[l].acc)]; })).concat([[ttl(c.title), null]])) +
         '<h1>' + (c.full && c.full !== c.title ? 'Ligand ' + esc(c.title) : ttl(c.title)) + '</h1><div class="idline"><span class="tag">' + esc((DBNAMES[db] || db) + ' · ' + acc) + '</span><span>' + num(c.n) + ' simulated structures</span>' + (c.sub ? '<span>' + esc(c.sub) + '</span>' : '')  + '</div>' +
@@ -685,7 +696,8 @@
           list.slice(0, st.n).map(function (m) { var e = byId[m]; return '<tr><td class="id"><a href="' + refHref('PDB', m) + '">' + m + '</a></td><td>' + ttl(pdbTitle(e[1], m)) + '</td><td class="nw opt">' + esc(e[5] || '') + '</td><td class="opt small muted method">' + esc(sentence(e[3] || '')) + '</td><td class="num">' + (e[4] ? Number(e[4]).toFixed(1) : '') + '</td></tr>'; }).join('') +
           '</tbody></table></div>' + (mem.length > st.n ? '<p style="margin-top:1rem"><button class="btn ghost" type="button" data-act="more">Show 25 more of ' + num(mem.length) + '</button></p>' : '') + '</section>' : '') +
         (mem.length ? groupDlPanel(db, acc, mem) : '') +
-        '</div>' + (hero ? '<aside class="stack"><div class="well"><img class="heroimg" src="' + hero + '"' + legacyAttr('colhero', db + '/' + acc) + ' data-fb="hide" alt="Example structures from this group in their bilayers" onerror="mpmFb(this)"></div></aside>' : '') + '</div>' +
+        '</div>' + (pics ? '<aside class="stack"><div class="well montage n' + pics.n + '">' + pics.html + '</div></aside>' :
+          hero ? '<aside class="stack"><div class="well"><img class="heroimg" src="' + hero + '"' + legacyAttr('colhero', db + '/' + acc) + ' data-fb="hide" alt="Example structures from this group in their bilayers" onerror="mpmFb(this)"></div></aside>' : '') + '</div>' +
         /* full width, its plots side by side: in the side column they ran far below everything else and left a gap */
         '<section class="panel stack cmp-wide"><h2>How this group compares</h2><div class="legend"><span><i class="s"></i>This group</span><span><i></i>All entries</span></div><div class="hists">' +
         (mine.median != null && ALL.median != null ? '<p class="small">Median bilayer thickness next to the protein: <b>' + mine.median.toFixed(1) + ' Å</b> <span class="muted">(all entries ' + ALL.median.toFixed(1) + ' Å)</span></p>' : '') +
