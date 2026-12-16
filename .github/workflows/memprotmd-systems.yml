@@ -201,8 +201,20 @@ jobs:
           pkg=$(python -c 'import ccd2md, os; print(os.path.dirname(ccd2md.__file__))')
           mkdir -p ccd2md-pkg/mdp_files
           cp "$pkg"/mdp_files/{em.mdp,10ns-pr-membrane.mdp,500ns-membrane.mdp} ccd2md-pkg/mdp_files/
-          python -I -c "import sys, json; sys.path.insert(0, '$GITHUB_WORKSPACE/tools/memprotmd-systems'); import assemble; \
-            json.dump({'tree_sha256': assemble.tree_digest('$pkg/charmm36-ccd2md.ff')}, open('ccd2md-pkg/forcefield.json', 'w'))"
+
+      - name: Collect the complete topology and check that GROMACS reads it with each .mdp
+        if: always()
+        run: |
+          set -uo pipefail
+          cd "work/$ID"
+          case "$(python -I -c 'import json; print(json.load(open("result.json"))["outcome"])' 2>/dev/null)" in pass*) ;; *) echo "not a passing build"; exit 0;; esac
+          tools="$GITHUB_WORKSPACE/tools/memprotmd-systems"
+          python -I "$tools/topology.py" collect . "$ID" topology > topology-files.txt || { echo "::error::$ID $MEMBRANE: topology not collected"; exit 0; }
+          echo "$(wc -l < topology-files.txt) topology files; unresolved conditional includes: $(cat topology-unresolved.json | tr -d '\n ')"
+          python -I "$tools/topology.py" check topology "$ID.pdb" grompp.json \
+            ccd2md-pkg/mdp_files/{em.mdp,10ns-pr-membrane.mdp,500ns-membrane.mdp} \
+            || echo "::error::$ID $MEMBRANE: grompp did not read the topology"
+          cat grompp.json
 
       - name: Keep the build
         if: always()
@@ -224,6 +236,7 @@ jobs:
             work/${{ matrix.id }}/*.itp
             work/${{ matrix.id }}/${{ matrix.id }}-author-map.tsv
             work/${{ matrix.id }}/ccd2md-pkg
+            work/${{ matrix.id }}/topology
             work/${{ matrix.id }}/${{ matrix.id }}_MemPrO/Rank_1/oriented_rank_1.pdb
             work/${{ matrix.id }}/${{ matrix.id }}_MemPrO/Rank_1/info_rank_1.txt
             work/${{ matrix.id }}/${{ matrix.id }}_MemPrO/Rank_1/Deformations/Deformations.pdb
@@ -235,7 +248,8 @@ jobs:
         run: |
           outcome=$(python -I -c 'import json;print(json.load(open("work/'"$ID"'/result.json"))["outcome"])')
           echo "$ID $MEMBRANE: $outcome"
-          [ "$outcome" != fail ]
+          [ "$outcome" != fail ] || exit 1
+          python -I -c 'import json, sys; g = json.load(open("work/'"$ID"'/grompp.json")); print(g); sys.exit(0 if all(v["ok"] for v in g.values()) else 1)'
 
   assemble:
     needs: [plan, build]
@@ -249,7 +263,10 @@ jobs:
             tools/memprotmd-layout
             tools/memprotmd-views
             tools/memprotmd-systems
-      - run: python3 -m pip install --quiet numpy scipy
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install --quiet numpy scipy && python3 -I -c 'import numpy, scipy'
       - uses: actions/download-artifact@v4
         with:
           pattern: build-*
@@ -269,15 +286,16 @@ jobs:
           { echo '### Assembled entries'; echo; echo '| ID | mempro | memprod | ccd2md/dppc | ccd2md/physiological | Notes |'; echo '|---|---|---|---|---|---|'; } >> "$GITHUB_STEP_SUMMARY"
           for row in $(echo "$BUILDS" | jq -c '[.[] | {id, storage}] | unique | .[]'); do
             id=$(jq -r .id <<< "$row"); storage=$(jq -r .storage <<< "$row")
+            ID=$(tr '[:lower:]' '[:upper:]' <<< "$id")
             dppc="builds/build-$id-dppc"
             preset=$(jq -r 'select(.status=="assigned") | .preset' "plan/$id-assignment.json")
-            [ -d "$dppc/${id}_MemPrO" ] || { echo "| ${id^^} | | | DPPC build missing or failed | | |" >> "$GITHUB_STEP_SUMMARY"; continue; }
-            for f in versions.txt ccd2md-pkg/forcefield.json result.json; do
-              [ -s "$dppc/$f" ] || { echo "| ${id^^} | | | DPPC build has no $f | | |" >> "$GITHUB_STEP_SUMMARY"; continue 2; }
+            [ -d "$dppc/${id}_MemPrO" ] || { echo "| $ID | | | DPPC build missing or failed | | |" >> "$GITHUB_STEP_SUMMARY"; continue; }
+            for f in versions.txt ccd2md-pkg/mdp_files/em.mdp result.json; do
+              [ -s "$dppc/$f" ] || { echo "| $ID | | | DPPC build has no $f | | |" >> "$GITHUB_STEP_SUMMARY"; continue 2; }
             done
             curl -fsSL --retry 3 -o "plan/$id-web_vis.pdb" \
               "https://memprotmd.bioch.ox.ac.uk/data/memprotmd/simulations/${storage}_default_dppc/files/structures/web_vis.pdb" \
-              || { echo "| ${id^^} | | | | | snapshot unavailable |" >> "$GITHUB_STEP_SUMMARY"; continue; }
+              || { echo "| $ID | | | | | snapshot unavailable |" >> "$GITHUB_STEP_SUMMARY"; continue; }
             sw=(); while read -r name version; do sw+=(--software "$(tr '[:upper:]' '[:lower:]' <<< "$name")=$version"); done \
               < <(grep -iE '^(ccd2md|mempro|memprod|cg2at-lite|vermouth) ' "$dppc/versions.txt")
             sw+=(--software "gromacs=$(grep -m1 -o '[0-9][0-9.]*' <(grep 'GROMACS version' "$dppc/versions.txt"))")
@@ -287,15 +305,18 @@ jobs:
               [ -d "builds/build-$id-$preset" ] || extra=()
             fi
             if python3 -I tools/memprotmd-systems/assemble.py "$id" out --cif "$dppc/$id-deposited.cif" \
-                --reference "plan/$id-web_vis.pdb" --dppc "$dppc" "${extra[@]}" "${sw[@]}" \
+                --reference "plan/$id-web_vis.pdb" --dppc "$dppc" ${extra[@]+"${extra[@]}"} "${sw[@]}" \
                 --ccd2md-dir "$dppc/ccd2md-pkg" --run "$RUN" > "plan/$id-assemble.json" 2> "plan/$id-assemble.err"; then
-              jq -r --arg id "${id^^}" '"| \($id) | \(.datasets.mempro) | \(.datasets.memprod) | \(.datasets["ccd2md/dppc"]) | \(.datasets["ccd2md/physiological"]) | CA RMSD to snapshot \(.ccd2md_dppc.ca_rmsd_to_snapshot) Å |"' \
+              jq -r --arg id "$ID" '"| \($id) | \(.datasets.mempro) | \(.datasets.memprod) | \(.datasets["ccd2md/dppc"]) | \(.datasets["ccd2md/physiological"]) | CA RMSD to snapshot \(.ccd2md_dppc.ca_rmsd_to_snapshot) Å |"' \
                 "plan/$id-assemble.json" >> "$GITHUB_STEP_SUMMARY"
             else
-              echo "| ${id^^} | | | | | assembly failed: $(tail -c 200 "plan/$id-assemble.err" | tr '\n|' '  ') |" >> "$GITHUB_STEP_SUMMARY"
+              echo "| $ID | | | | | assembly failed: $(tail -c 200 "plan/$id-assemble.err" | tr '\n|' '  ') |" >> "$GITHUB_STEP_SUMMARY"
             fi
           done
-          ls out/pdb 2>/dev/null || true
+          planned=$(echo "$BUILDS" | jq -r '[.[].id] | unique | length')
+          made=$(ls out/pdb 2>/dev/null | wc -l)
+          echo "assembled $made of $planned entries"
+          [ "$made" -eq "$planned" ] || { echo "::error::assembled $made of $planned entries"; exit 1; }
       - uses: actions/upload-artifact@v4
         with:
           name: systems

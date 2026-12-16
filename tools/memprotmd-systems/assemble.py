@@ -9,15 +9,17 @@ the website's viewer files and metadata, all 'staged' (the publish workflow mark
   memprod/deformed.pdb, analysis/, Membrane_Data/
                                       MemPrOD's deformed membrane and its data (DPPC build)
   ccd2md/<membrane>/structure.pdb     the atomistic system (protein, lipids, water, ions)
-                    topology/         topol.top and its .itp files; the force field is named in metadata, not copied
+                    topology/         topol.top, every .itp it includes and the system's force field
+                                      (charmm36-ccd2md.ff/: the files forcefield.itp includes), as collected and
+                                      checked with gmx grompp in the build (topology.py)
                     parameters/       CCD2MD's atomistic minimisation, equilibration and production .mdp files
                     build/            command, prepare/result/author-map records of the build
   */web.pdb ...                       the slim Mol* files (web_views.py)
 
 Usage: assemble.py ID OUT_ROOT --cif DEPOSITED.cif --reference web_vis.pdb --dppc BUILD_DIR
                    [--physiological BUILD_DIR --assignment ASSIGNMENT.json] --software k=v ... --run RUN_URL
-A BUILD_DIR is a CCD2MD work directory (or its kept copy): ID.pdb, topol.top, *.itp, ID-prepared.pdb,
-result.json, command.txt and ID_MemPrO/Rank_1/...
+A BUILD_DIR is a CCD2MD build as the systems workflow keeps it: ID.pdb, ID-prepared.pdb, result.json,
+command.txt, topology/ with topology-unresolved.json and grompp.json (topology.py), and ID_MemPrO/Rank_1/...
 """
 import argparse
 import glob
@@ -45,19 +47,10 @@ def copy(src, dst):
     shutil.copyfile(src, dst)
 
 
-def tree_digest(folder):
-    """sha256 over the sorted (relative path, file sha256) list of a directory."""
-    h = hashlib.sha256()
-    for p in sorted(Path(folder).rglob('*')):
-        if p.is_file():
-            h.update(f"{p.relative_to(folder).as_posix()}\t{layout.digest(p)['sha256']}\n".encode())
-    return h.hexdigest()
-
-
 def bb(path):
     out = []
     for l in open(path):
-        if l.startswith(('ATOM', 'HETATM')) and l[12:16].strip() == 'BB':
+        if l.startswith(('ATOM', 'HETATM')) and l[12:16].strip() == 'BB' and l[17:21].strip() != 'DUM':
             out.append([float(l[30:38]), float(l[38:46]), float(l[46:54])])
     return np.array(out)
 
@@ -98,11 +91,20 @@ def ccd2md_dataset(entry, name, build, ident, ccd2md_dir):
               'command': open(os.path.join(build, 'command.txt')).read().strip()}
     if not passed(record):
         return record
+    grompp = os.path.join(build, 'grompp.json')
+    record['grompp'] = json.load(open(grompp)) if os.path.isfile(grompp) else None
+    record['topology_unresolved_conditional_includes'] = (
+        json.load(open(os.path.join(build, 'topology-unresolved.json')))
+        if os.path.isfile(os.path.join(build, 'topology-unresolved.json')) else None)
+    if not os.path.isfile(os.path.join(build, 'topology', 'topol.top')) or not record['grompp'] or \
+            not all(v['ok'] for v in record['grompp'].values()):
+        record['outcome'] = 'fail'
+        record['problems'] = record['problems'] + ['the topology was not collected or GROMACS (grompp) did not read it']
+        return record
     copy(os.path.join(build, f'{ident}.pdb'), os.path.join(d, 'structure.pdb'))
-    copy(os.path.join(build, 'topol.top'), os.path.join(d, 'topology', 'topol.top'))
-    for itp in sorted(glob.glob(os.path.join(build, '*.itp'))):
-        if not os.path.basename(itp).startswith('molecule_'):     # CG molecule topologies of the build
-            copy(itp, os.path.join(d, 'topology', os.path.basename(itp)))
+    for f in sorted(Path(build, 'topology').rglob('*')):
+        if f.is_file():
+            copy(str(f), os.path.join(d, 'topology', f.relative_to(Path(build, 'topology')).as_posix()))
     for mdp in AA_MDP:
         copy(os.path.join(ccd2md_dir, 'mdp_files', mdp), os.path.join(d, 'parameters', mdp))
     return record
@@ -118,7 +120,7 @@ def main():
     ap.add_argument('--physiological')
     ap.add_argument('--assignment')
     ap.add_argument('--software', action='append', default=[])
-    ap.add_argument('--ccd2md-dir', required=True, help='the installed ccd2md package, or a copy of its mdp_files/ with forcefield.json (tree_sha256)')
+    ap.add_argument('--ccd2md-dir', required=True, help='the installed ccd2md package, or a copy of its mdp_files/')
     ap.add_argument('--run', required=True, help='URL of the workflow run that built the systems')
     a = ap.parse_args()
     if bool(a.physiological) != bool(a.assignment):
@@ -145,10 +147,6 @@ def main():
     for f in sorted(glob.glob(os.path.join(dfm, 'Membrane_Data', '*'))):
         copy(f, os.path.join(entry, 'memprod', 'Membrane_Data', os.path.basename(f)))
 
-    ff = os.path.join(a.ccd2md_dir, FORCEFIELD)
-    ff_sha = tree_digest(ff) if os.path.isdir(ff) else json.load(open(os.path.join(a.ccd2md_dir, 'forcefield.json')))['tree_sha256']
-    forcefield = {'name': FORCEFIELD, 'from': f"ccd2md {software.get('ccd2md', '?')}", 'tree_sha256': ff_sha,
-                  'note': 'not copied: topol.top includes it as ' + FORCEFIELD + '/forcefield.itp'}
     builds = {'ccd2md/dppc': ccd2md_dataset(str(entry), 'ccd2md/dppc', a.dppc, ident, a.ccd2md_dir)}
     if not passed(builds['ccd2md/dppc']):
         raise SystemExit(f'{key}: the DPPC build did not pass; nothing assembled for the website')
@@ -173,8 +171,11 @@ def main():
         ok = name not in builds or passed(builds[name])
         meta.update(status='staged' if ok else 'failed', files=files, viewer=views.get(name), software=software,
                     build={'run': a.run, **({'ccd2md': builds[name]} if name in builds else {})})
-        if name.startswith('ccd2md/'):
-            meta['forcefield'] = forcefield
+        if name.startswith('ccd2md/') and ok:
+            meta['forcefield'] = {'name': FORCEFIELD, 'from': f"ccd2md {software.get('ccd2md', '?')}",
+                                  'path': 'topology/' + FORCEFIELD + '/',
+                                  'note': 'the files forcefield.itp includes, as CCD2MD made them for this system '
+                                          '(ffbonded_combined.itp cut to the parameters the system uses)'}
         if name == 'ccd2md/dppc':
             meta['membrane'].update(leaflets={'upper': 'DPPC:1', 'lower': 'DPPC:1'},
                                     built_lipids=report['ccd2md_dppc']['lipid_molecules'])
