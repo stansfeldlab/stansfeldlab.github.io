@@ -1,0 +1,132 @@
+name: MemProtMD orientation (auto-flip)
+# Decides, for each MemProtMD entry, whether its DPPC snapshot is shown turned over by default, so that the
+# cytoplasmic side is at the bottom (tools/memprotmd-orientation/orient.py): UniProt topology first (MemPrO's
+# uniprot_side scoring), then MemPrO's sidedness rules when confident, otherwise no flip. Reads the snapshots, UniProt
+# and RCSB; writes only the manifest artifact. Nothing goes to S3 or the site.
+on:
+  workflow_dispatch:
+    inputs:
+      shards:
+        description: Number of shards (1-20)
+        required: true
+        default: "10"
+      mempro_ref:
+        description: MemPrO version from PyPI (0.9.6 or later has membrane_side and uniprot_side)
+        required: true
+        default: "0.9.6"
+permissions:
+  contents: read
+concurrency:
+  group: memprotmd-orientation
+  cancel-in-progress: false
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      shards: ${{ steps.s.outputs.shards }}
+      n: ${{ steps.s.outputs.n }}
+    steps:
+      - id: s
+        env:
+          N: ${{ inputs.shards }}
+          REF: ${{ inputs.mempro_ref }}
+        run: |
+          set -euo pipefail
+          [[ "$N" =~ ^[0-9]+$ ]] && [ "$N" -ge 1 ] && [ "$N" -le 20 ] || { echo "::error::shards must be 1-20"; exit 1; }
+          [[ "$REF" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::mempro_ref must be a version"; exit 1; }
+          echo "n=$N" >> "$GITHUB_OUTPUT"
+          echo "shards=$(seq 0 $((N - 1)) | jq -sc .)" >> "$GITHUB_OUTPUT"
+
+  orient:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 5   # gentle on UniProt, RCSB and the snapshot server
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            tools/memprotmd-orientation
+            tools/memprotmd-views
+            tools/memprotmd-ready
+            memprotmd/data/entries
+            memprotmd/data/index.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install MemPrO
+        env:
+          REF: ${{ inputs.mempro_ref }}
+        run: |
+          set -euo pipefail
+          python -m pip install --quiet "mempro==$REF"
+          python -I -c "import mempro.uniprot_side, mempro.MemPrO as m; assert m.membrane_side"
+          pip show mempro | grep -i '^version' > versions.txt
+      - name: Orient
+        env:
+          K: ${{ matrix.shard }}
+          N: ${{ needs.plan.outputs.n }}
+          MPLBACKEND: Agg
+        run: |
+          set -euo pipefail
+          python -I tools/memprotmd-orientation/orient_sweep.py memprotmd/data/index.json memprotmd/data/entries "$K" "$N" "orient-$K.jsonl"
+          wc -l "orient-$K.jsonl"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: orient-shard-${{ matrix.shard }}
+          retention-days: 30
+          path: |
+            orient-${{ matrix.shard }}.jsonl
+            versions.txt
+
+  manifest:
+    needs: orient
+    if: always() && needs.orient.result != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: orient-shard-*
+          path: shards
+      - name: Merge and summarise
+        run: |
+          set -euo pipefail
+          cat shards/*/orient-*.jsonl | sort -u > orientation.jsonl
+          python3 -I - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import collections, json
+          rows = {}
+          for l in open('orientation.jsonl'):
+              if l.strip():
+                  r = json.loads(l); rows[r['entry']] = r
+          rows = list(rows.values())
+          print('### MemProtMD orientation\n')
+          print(f'{len(rows)} entries\n')
+          print('| Decided by | Flip | Keep |\n|---|---|---|')
+          for s in ('uniprot', 'rules'):
+              print(f"| {s} | {sum(r['source'] == s and r['flip'] is True for r in rows)} | {sum(r['source'] == s and r['flip'] is False for r in rows)} |")
+          print(f"| undecided | | {sum(r['flip'] is None for r in rows)} |")
+          print(f"\nUniProt and MemPrO's rules disagree (UniProt used, flagged for review): {sum(bool(r.get('review')) for r in rows)}\n")
+          print('| Undecided reason | Entries |\n|---|---|')
+          for k, v in collections.Counter(r['reason'].split(':')[0] if r['reason'].startswith('error') else r['reason'].split(';')[0]
+                                          for r in rows if r['flip'] is None).most_common(15):
+              print(f'| {k} | {v} |')
+          with open('orientation.tsv', 'w') as f:
+              f.write('entry\tflip\tsource\treview\n')
+              for r in sorted(rows, key=lambda r: r['entry']):
+                  f.write(f"{r['entry']}\t{'' if r['flip'] is None else int(r['flip'])}\t{r['source'] or ''}\t{int(bool(r.get('review')))}\n")
+          PY
+          wc -l orientation.tsv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: orientation-manifest
+          retention-days: 90
+          path: |
+            orientation.jsonl
+            orientation.tsv
