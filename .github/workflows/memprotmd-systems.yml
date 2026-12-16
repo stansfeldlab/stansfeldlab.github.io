@@ -310,11 +310,12 @@ jobs:
               jq -r --arg id "$ID" '"| \($id) | \(.datasets.mempro) | \(.datasets.memprod) | \(.datasets["ccd2md/dppc"]) | \(.datasets["ccd2md/physiological"]) | CA RMSD to snapshot \(.ccd2md_dppc.ca_rmsd_to_snapshot) Å |"' \
                 "plan/$id-assemble.json" >> "$GITHUB_STEP_SUMMARY"
             else
+              rm -rf "out/pdb/pdb_0000$id"      # a refused entry leaves nothing to publish
               echo "| $ID | | | | | assembly failed: $(tail -c 200 "plan/$id-assemble.err" | tr '\n|' '  ') |" >> "$GITHUB_STEP_SUMMARY"
             fi
           done
           planned=$(echo "$BUILDS" | jq -r '[.[].id] | unique | length')
-          made=$(ls out/pdb 2>/dev/null | wc -l)
+          made=$(ls out/pdb 2>/dev/null | wc -l | tr -d ' ')
           echo "assembled $made of $planned entries"
           [ "$made" -eq "$planned" ] || { echo "::error::assembled $made of $planned entries"; exit 1; }
       - uses: actions/upload-artifact@v4
