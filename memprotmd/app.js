@@ -69,7 +69,10 @@
     if (legacy) { el.removeAttribute('data-legacy-src'); el.src = legacy; return; }
     var f = el.getAttribute('data-fb'); el.removeAttribute('data-fb'); if (f === 'hide') { el.closest('.well').hidden = true; return; } if (f) { el.src = f; return; } el.onerror = null; el.src = PH; };
   function fbAttr(kind, a) { var f = fallback(kind, a); return legacyAttr(kind, a) + (f ? ' data-fb="' + esc(f) + '"' : ''); }
-  function imgTag(kind, a, cls, alt) { return '<img' + (cls ? ' class="' + cls + '"' : '') + ' src="' + (imgUrl(kind, a) || PH) + '"' + fbAttr(kind, a) + ' alt="' + esc(alt || '') + '" loading="lazy" onerror="mpmFb(this)">'; }
+  function imgTag(kind, a, cls, alt) {
+    /* an entry's pictures turn over with the entry (isFlip: its default orientation, or the reader's choice) */
+    if (/^pdb/.test(kind) && isFlip(canonId(a))) cls = (cls ? cls + ' ' : '') + 'flipped';
+    return '<img' + (cls ? ' class="' + cls + '"' : '') + ' src="' + (imgUrl(kind, a) || PH) + '"' + fbAttr(kind, a) + ' alt="' + esc(alt || '') + '" loading="lazy" onerror="mpmFb(this)">'; }
   function ago(d) {
     if (!d) return '';
     var days = (Date.now() - new Date(d).getTime()) / 864e5;
@@ -121,7 +124,8 @@
 
   /* ---------- data ---------- */
   function load() {
-    return getJSON('data/index.json').then(function (d) {
+    var orient = getJSON('data/orientation.json').then(function (o) { AUTOFLIP = o.flip || {}; }).catch(function () {});
+    return Promise.all([getJSON('data/index.json'), orient]).then(function (r) { var d = r[0];
       DB = d; ORGS = d.orgs || []; (d.noThumb || []).forEach(function (k) { NOT[k] = 1; }); (d.noGroupThumb || []).forEach(function (k) { NOG[k] = 1; });
       d.pdb.forEach(function (r) { byId[r[0]] = r; });
       (d.shortFiles || '').split(' ').forEach(function (c) { if (c) OXF['pdb_0000' + c] = c; });
@@ -1622,8 +1626,23 @@
   /* ---------- flipping an entry the other way up ---------- */
   /* Kept per entry in this browser. A flipped entry is turned 180° about the vertical axis of the view: depths
      change sign, the leaflets swap, and pictures turn round. */
-  function isFlip(pdb) { try { return localStorage.getItem('mpm-flip-' + pdb) === '1'; } catch (e) { return false; } }
-  function setFlip(pdb, on) { try { if (on) localStorage.setItem('mpm-flip-' + pdb, '1'); else localStorage.removeItem('mpm-flip-' + pdb); } catch (e) {} }
+  /* Entries whose snapshot shows the cytoplasmic side at the top are turned over by default
+     (data/orientation.json, from tools/memprotmd-orientation: UniProt topology, else MemPrO's sidedness rules).
+     A reader's own choice, '1' or '0', wins over that default. */
+  var AUTOFLIP = {};
+  function autoFlip(pdb) { return AUTOFLIP[pdb] || null; }
+  function isFlip(pdb) {
+    var v = null; try { v = localStorage.getItem('mpm-flip-' + pdb); } catch (e) {}
+    return v === '1' ? true : v === '0' ? false : !!autoFlip(pdb);
+  }
+  function setFlip(pdb, on) {
+    try { if (on === !!autoFlip(pdb)) localStorage.removeItem('mpm-flip-' + pdb); else localStorage.setItem('mpm-flip-' + pdb, on ? '1' : '0'); } catch (e) {}
+  }
+  function flipWhy(pdb) {
+    var a = autoFlip(pdb);
+    return a === 'u' ? 'its UniProt topology puts the cytoplasmic side at the top of the simulation' :
+      a === 'r' ? "MemPrO's sidedness rules (positive-inside, or a barrel's C-terminal strand) put the cytoplasmic side at the top of the simulation" : '';
+  }
   var FLIP_ICO = '<svg class="flip-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M15.5 8A6 6 0 0 0 4.6 6.2M4.5 12a6 6 0 0 0 10.9 1.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M4 2.8v3.8h3.8M16 17.2v-3.8h-3.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   /* turns what is on screen over, then calls done to draw the new orientation: pictures and 3D views turn
      round, plots tip over top to bottom */
@@ -2881,7 +2900,8 @@
             return '<a class="lig" href="' + (g ? refHref('ligand', code) : ligCcd(code)) + '"' + (g ? '' : ' target="_blank" rel="noopener"') + ' title="' + esc(name ? code + ': ' + name : code) + '"><b>' + esc(code) + '</b>' + (name && name.length <= LIG_MAX ? ' ' + esc(name) : '') + '</a>';
           }).join(' · ')], ['Keywords', esc((r.keywords || []).join(', '))]].filter(function (p) { return p[1]; }).map(function (p) { return '<dt>' + p[0] + '</dt><dd>' + p[1] + '</dd>'; }).join('') + '</dl>' +
         (cit.title ? '<p class="cite">' + esc(ionFix(cit.title)) + ' <span class="muted">' + (r.primary_authors || []).slice(0, 4).map(function (n) { return '<a href="' + authorHref(String(n).trim()) + '">' + esc(String(n).trim().replace(/\.$/, '')) + '</a>'; }).join(', ') + ((r.primary_authors || []).length > 4 ? ' et al' : '') + '. ' + esc(/to be published/i.test(cit.journal || '') ? 'Not yet published' : [cit.journal, cit.year].filter(function (x) { return x && x !== '?'; }).join(' ')) + '.</span> ' + (cit.DOI && /^10\./.test(cit.DOI) ? extA('https://doi.org/' + cit.DOI, 'doi:' + esc(cit.DOI)) : '') + '</p>' : '') +
-        '<div class="btns">' + extA(base + 'files/structures/at.pdb', 'Atomistic PDB ↓', 'btn') + extA('https://molstar.org/viewer/?structure-url=' + encodeURIComponent(base + 'files/structures/at.pdb') + '&structure-url-format=pdb', 'Open in Mol* ↗', 'btn ghost') + '<a class="btn ghost" href="' + href('compare/' + pdb) + '">Compare…</a><button type="button" class="btn ghost" id="flip" aria-pressed="' + fl + '" title="Show this entry the other way up, if you think it sits upside down in its membrane">' + FLIP_ICO + (fl ? 'Flipped' : 'Flip') + '</button></div>' + (fl ? '<p class="small muted">Shown the other way up from the simulation: pictures, the 3D view, the chain icons, the topology and leaflets are all turned over. Select Flipped to undo.</p>' : '') + xlinks(pdb, r) + '</div></div>' +
+        '<div class="btns">' + extA(base + 'files/structures/at.pdb', 'Atomistic PDB ↓', 'btn') + extA('https://molstar.org/viewer/?structure-url=' + encodeURIComponent(base + 'files/structures/at.pdb') + '&structure-url-format=pdb', 'Open in Mol* ↗', 'btn ghost') + '<a class="btn ghost" href="' + href('compare/' + pdb) + '">Compare…</a><button type="button" class="btn ghost" id="flip" aria-pressed="' + fl + '" title="Show this entry the other way up, if you think it sits upside down in its membrane">' + FLIP_ICO + (fl ? 'Flipped' : 'Flip') + '</button></div>' + (fl ? '<p class="small muted">Shown the other way up from the simulation' + (autoFlip(pdb) ? ', because ' + flipWhy(pdb) : '') + ': pictures, the 3D view, the chain icons, the topology and leaflets are all turned over. Select Flipped to undo.</p>' :
+          autoFlip(pdb) ? '<p class="small muted">Shown as simulated, by your choice. By default it is turned over, because ' + flipWhy(pdb) + '.</p>' : '') + xlinks(pdb, r) + '</div></div>' +
         (groups ? '<section class="panel"><h2>Member of</h2><div class="groups">' + groups + '</div></section>' : '') +
         '<section class="stack"><div class="head-row" style="margin:0"><h2>Simulation</h2><span class="mono muted">' + sim + '</span></div>' +
         (s.thinning ? '<div class="panel stack"><h3>Bilayer thickness</h3>' + gauge(s.thinning) + (sv.n_lipid_molecules ? '<p class="small muted">' + num(sv.n_lipid_molecules) + ' ' + esc(Object.keys(s.composition || { lipid: 1 }).join('/')) + ' lipids around ' + num(sv.n_protein_residues) + ' protein residues.</p>' : '') + '</div>' : '') +
