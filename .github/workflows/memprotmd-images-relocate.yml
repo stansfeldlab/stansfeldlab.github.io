@@ -1,0 +1,130 @@
+name: MemProtMD pictures to entry folders
+# Copies each entry's Mol* picture from databases/PDB/thumbs/<storage>-molstar.jpg to
+# pdb/pdb_0000<id>/pdb_0000<id>-molstar.jpeg (the same bytes) and adds pdb_0000<id>-molstar-thumb.jpeg (240 x 240)
+# for tiles and icons (tools/memprotmd-thumbnail/relocate.py). Create-only with SHA-256 checksums, verified after;
+# a session policy limits writes to those two names. The old pictures are not touched.
+on:
+  workflow_dispatch:
+    inputs:
+      shards:
+        description: Number of shards (1-20)
+        required: true
+        default: "10"
+      limit:
+        description: Entries per shard (0 for all)
+        required: true
+        default: "0"
+      dry_run:
+        description: Read and make the small pictures without uploading
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: memprotmd-images-relocate
+  cancel-in-progress: false
+jobs:
+  plan:
+    if: github.ref == 'refs/heads/main' && github.repository == 'stansfeldlab/stansfeldlab.github.io'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      shards: ${{ steps.s.outputs.shards }}
+      n: ${{ steps.s.outputs.n }}
+    steps:
+      - id: s
+        env:
+          N: ${{ inputs.shards }}
+          LIMIT: ${{ inputs.limit }}
+        run: |
+          set -euo pipefail
+          [[ "$N" =~ ^[0-9]+$ ]] && [ "$N" -ge 1 ] && [ "$N" -le 20 ] || { echo "::error::shards must be 1-20"; exit 1; }
+          [[ "$LIMIT" =~ ^[0-9]+$ ]] || { echo "::error::limit must be a number"; exit 1; }
+          echo "n=$N" >> "$GITHUB_OUTPUT"
+          echo "shards=$(seq 0 $((N - 1)) | jq -sc .)" >> "$GITHUB_OUTPUT"
+
+  relocate:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            tools/memprotmd-thumbnail
+            tools/memprotmd-ready
+            memprotmd/data/index.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --quiet 'boto3>=1.35' 'pillow==13.0.0'
+      - name: Obtain a session limited to the entries' pictures
+        if: ${{ !inputs.dry_run }}
+        uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a # v4
+        with:
+          role-to-assume: ${{ vars.MEMPROTMD_CCD2MD_ROLE_ARN }}
+          role-session-name: memprotmd-images-${{ github.run_id }}-${{ matrix.shard }}
+          aws-region: eu-north-1
+          role-duration-seconds: 3600
+          mask-aws-account-id: true
+          retry-max-attempts: 3
+          inline-session-policy: >-
+            {"Version":"2012-10-17","Statement":[{"Effect":"Allow","Action":["s3:GetObject","s3:PutObject"],"Resource":["arn:aws:s3:::memprotmd-data/pdb/pdb_0000*/pdb_0000*-molstar.jpeg","arn:aws:s3:::memprotmd-data/pdb/pdb_0000*/pdb_0000*-molstar-thumb.jpeg"]}]}
+      - name: Relocate
+        env:
+          K: ${{ matrix.shard }}
+          N: ${{ needs.plan.outputs.n }}
+          LIMIT: ${{ inputs.limit }}
+          DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: |
+          set -euo pipefail
+          code=0
+          python -I tools/memprotmd-thumbnail/relocate.py memprotmd/data/index.json "$K" "$N" "relocate-$K.jsonl" --limit "$LIMIT" $DRY || code=$?
+          python -I -c "import json, collections; print(collections.Counter(json.loads(l)['result'][:40] for l in open('relocate-$K.jsonl')))"
+          exit $code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: relocate-shard-${{ matrix.shard }}
+          retention-days: 90
+          path: relocate-${{ matrix.shard }}.jsonl
+
+  summary:
+    needs: relocate
+    if: always() && needs.relocate.result != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: relocate-shard-*
+          path: shards
+      - run: |
+          set -euo pipefail
+          cat shards/*/relocate-*.jsonl > relocate.jsonl
+          python3 -I - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import collections, json
+          rows = [json.loads(l) for l in open('relocate.jsonl') if l.strip()]
+          print('### Pictures to entry folders\n')
+          print(f'{len(rows)} entries\n')
+          print('| Result | Entries |\n|---|---|')
+          for k, v in collections.Counter(r['result'][:60] for r in rows).most_common():
+              print(f'| {k} | {v} |')
+          for part in ('full', 'thumb'):
+              c = collections.Counter(r.get(part) for r in rows if r.get(part))
+              if c: print(f'\n{part}: ' + ', '.join(f'{k} {v}' for k, v in c.items()))
+          t = [r['thumb_bytes'] for r in rows if r.get('thumb_bytes')]
+          if t: print(f'\nSmall pictures: mean {sum(t) / len(t) / 1024:.1f} KB')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: relocate-manifest
+          retention-days: 90
+          path: relocate.jsonl
