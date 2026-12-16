@@ -1868,6 +1868,22 @@
     var markUp = g.by[c.marker] > g.mid;
     return { upper: markUp ? c.marked : c.other, lower: markUp ? c.other : c.marked };
   }
+  /* Compartments either side of an entry's membrane from its UniProt topology (data/compartments.json, from
+     tools/memprotmd-orientation/compartments.py), in the snapshot's frame; systems are superposed on the snapshot,
+     so they share it. A system's own marker lipid (Kdo2-lipid A) takes precedence. */
+  var CMPS = null;
+  function loadCompartments() {
+    if (!CMPS) CMPS = getJSON('data/compartments.json').then(function (d) { return d.entries || {}; }).catch(function () { return {}; });
+    return CMPS;
+  }
+  var CMP_DATA = {};
+  function sceneCompartments(s, pdb) {
+    var own = s && s.sys && compartments(s.sys);
+    if (own) return { upper: own.upper, lower: own.lower, name: PRESET_NAME[s.sys.preset] || '', from: 'lipids', geom: s.sys.geom };
+    var e = CMP_DATA[pdb], g = s && ((s.sys && s.sys.geom) || (!s.sys && s.geom));
+    if (!e || !g) return null;
+    return { lower: e[0], upper: e[1], name: e[2], from: 'uniprot', geom: g };
+  }
   var SYS_CACHE = {};
   function entrySystems(pdb) {
     if (SYS_CACHE[pdb]) return SYS_CACHE[pdb];
@@ -1988,7 +2004,8 @@
          then draws helices as thin coils; without them Mol* works out the secondary structure from the
          coordinates itself. The records are still used above to colour helices and strands. */
       t = t.split('\n').filter(function (l) { return l.slice(0, 5) !== 'HELIX' && l.slice(0, 5) !== 'SHEET'; }).join('\n');
-      return { url: URL.createObjectURL(new Blob([t], { type: 'text/plain' })), format: 'pdb', blob: true, ss: ss };
+      var geom = null; try { geom = sysGeom(t, ['DPPC']); } catch (e) {}
+      return { url: URL.createObjectURL(new Blob([t], { type: 'text/plain' })), format: 'pdb', blob: true, ss: ss, geom: geom };
     }).catch(function () { return { url: 'https://models.rcsb.org/' + pdbCode(pdb) + '.bcif', format: 'bcif', rcsb: true, chains: null }; });
   }
   /* lipids and the two leaflets come from the per-residue file (by chain and residue); heads, tails and solvent from the contact PDB files */
@@ -2533,14 +2550,15 @@
     }
     var top = [{ kind: 'canvas', params: { background_color: '#ffffff' } },
       { kind: 'download', params: { url: s.url }, children: [{ kind: 'parse', params: { format: s.format }, children: [{ kind: 'structure', params: { type: 'model' }, children: kids }] }] }];
-    var cmp = s.sys && compartments(s.sys);
+    var cmp = sceneCompartments(s, MOL.pdb);
     if (cmp && !MOL.site) {
       /* centred over the protein, just beyond it or the head groups, whichever is further out; turned over with
          the entry as the structure is */
-      var gm = s.sys.geom, fl = isFlip(MOL.pdb), at = function (x, y, z) { return fl ? [-x, y, -z] : [x, y, z]; };
-      top.push({ kind: 'primitives', params: { label_color: '#3d4554', label_opacity: 0.95 }, children: [
-        { kind: 'primitive', params: { kind: 'label', text: cmp.upper, position: at(gm.cx, gm.cy, gm.top + 6), label_size: 4 } },
-        { kind: 'primitive', params: { kind: 'label', text: cmp.lower, position: at(gm.cx, gm.cy, gm.bottom - 6), label_size: 4 } }] });
+      var gm = cmp.geom, fl = isFlip(MOL.pdb), at = function (x, y, z) { return fl ? [-x, y, -z] : [x, y, z]; }, labels = [];
+      var ls = Math.max(4, Math.min(12, (gm.top - gm.bottom) / 14));   /* readable on a large complex as on a small barrel */
+      if (cmp.upper) labels.push({ kind: 'primitive', params: { kind: 'label', text: cmp.upper, position: at(gm.cx, gm.cy, gm.top + ls * 1.5), label_size: ls } });
+      if (cmp.lower) labels.push({ kind: 'primitive', params: { kind: 'label', text: cmp.lower, position: at(gm.cx, gm.cy, gm.bottom - ls * 1.5), label_size: ls } });
+      if (labels.length) top.push({ kind: 'primitives', params: { label_color: '#3d4554', label_opacity: 0.95 }, children: labels });
     }
     if(MOL.site && MOL.sites){
       kids.splice(kids.indexOf(prot)+1);
@@ -2613,11 +2631,17 @@
       n.textContent=notes.join(' ');return;
     }
     var g = MOL_COLOR[MOL.color][1], t = [];
+    var cn = MOL.src && sceneCompartments(MOL.src, MOL.pdb), cnote = '';
+    if (cn && cn.from === 'uniprot') {
+      var fl = isFlip(MOL.pdb), up = fl ? cn.lower : cn.upper, down = fl ? cn.upper : cn.lower;
+      cnote = (cn.name ? cn.name + ': ' : 'Labels: ') + [up && up + ' above', down && down + ' below'].filter(Boolean).join(', ') + ', from the UniProt topology of its chains.';
+    }
     if (MOL.src && MOL.src.sys) {
       var sd = MOL.src.sys;
       t.push((sd.note || SYS_NOTE[sd.key]) + (sd.key === 'memprod' && sd.range ? ' (±' + sd.range + ' Å).' : '') + ' Superposed on the MemProtMD snapshot.');
       if (sd.status !== 'validated') t.push('Preview: not yet validated.');
       if (g) t.push('Protein coloured by the MemProtMD simulation\'s average occupancy within 6 Å, pale to strong.');
+      if (cnote) t.push(cnote);
       n.textContent = t.join(' ');
       if (sd.lipids && sd.lipids.length > 1 && MOL.mem < 2) n.insertAdjacentHTML('beforeend', lipidKey(sd));
       return;
@@ -2632,6 +2656,7 @@
       t.push('Deposited structure (' + (d.assembly_id ? 'biological assembly ' + d.assembly_id : 'asymmetric unit') + ') superposed on the snapshot: RMSD ' + d.transform.rmsd.toFixed(1) + ' Å over ' + d.transform.pairs + ' Cα atoms.');
       if (d.flags && d.flags.length) t.push('Check: ' + d.flags.join('; ') + '.');
     }
+    if (cnote && !(MOL.src && MOL.src.rcsb)) t.push(cnote);
     n.textContent = t.join(' ');
   }
   function molPaint(base, done) {
@@ -2845,9 +2870,10 @@
     m.el.innerHTML = '<div class="mol-canvas" role="img" aria-label="Interactive 3D view of ' + esc(PID(pdb)) + ' in its simulated bilayer"></div><div class="mol-status">Loading the 3D viewer…</div>';
     molMount(pdb, base);
     expIndex().then(function (have) { if (m === MOL && have[pdb]) { m.expOK = true; if (m.src) molControls(base); } });
-    Promise.all([loadMolstar(), molSource(pdb, base)]).then(function (r) {
+    Promise.all([loadMolstar(), molSource(pdb, base), loadCompartments()]).then(function (r) {
       if (m !== MOL) { if (r[1].blob) URL.revokeObjectURL(r[1].url); return; }
       m.src = m.srcMain = r[1]; if (m.src.rcsb && chains && chains.length) m.src.chains = chains;
+      if (r[2] && r[2][pdb]) CMP_DATA[pdb] = r[2][pdb];
       entrySystems(pdb).then(function (l) { if (m === MOL && l.length) { m.systems = l; molControls(base); } });
       molStatus(m.src.rcsb ? 'Loading the PDB structure…' : 'Loading the simulation snapshot…');
       molControls(base);
