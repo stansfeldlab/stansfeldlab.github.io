@@ -12,7 +12,8 @@ A biological assembly can hold more copies of a chain than the entry deposits (s
 large homo-oligomers have too many joint assignments to try. Then each output chain is matched on its
 own: its candidates are ranked by their own CA superposition, each deposited span is given out once
 where enough exist, and a chain left over reuses its best span (marked symmetry_copy). Its numbering
-is reported only when every equally good candidate numbers it the same way.
+is reported only when every equally good candidate numbers it the same way. A chain too short to
+superpose (fewer than 3 CA atoms) is placed with the fit of the nearest fitted chain (placed_by_chain).
 
 Writes (nothing in the simulation files is changed):
   MAP.tsv     one row per output residue: output chain/residue, author chain/number/insertion
@@ -36,6 +37,11 @@ ALIASES = {'HSD': 'HIS', 'HSE': 'HIS', 'HSP': 'HIS', 'HID': 'HIS', 'HIE': 'HIS',
            'CYX': 'CYS', 'CYM': 'CYS', 'ASH': 'ASP', 'GLH': 'GLU', 'LYN': 'LYS', 'MSE': 'MET'}
 MAX_ASSIGNMENTS = 20000
 TIE = 0.05  # A; assignments this close to the best fit are equally good (identical copies)
+# a chain too short to superpose is placed when its CA atoms land within NEIGHBOUR_MAX of one candidate and
+# every other candidate (but identical copies, within TIE) is at least NEIGHBOUR_MARGIN further. Such a piece is
+# unbonded and can shift during the build (calibration: 0.7-1.4 A for 4-5 residues, 2.3-3.4 A for 2)
+NEIGHBOUR_MAX = 5.0  # A
+NEIGHBOUR_MARGIN = 5.0  # A
 
 
 class Quoted(str):
@@ -180,6 +186,26 @@ def output_chains(pdb):
     return chains
 
 
+def kabsch_fit(p, q):
+    """Rotation and translation taking points p onto q (p @ rot + t)."""
+    p, q = np.asarray(p), np.asarray(q)
+    pc, qc = p.mean(axis=0), q.mean(axis=0)
+    u, _, vt = np.linalg.svd((p - pc).T @ (q - qc))
+    d = np.sign(np.linalg.det(u @ vt))
+    rot = u @ np.diag([1, 1, d]) @ vt
+    return rot, qc - pc @ rot
+
+
+def ca_pairs(ch, dep, cand):
+    p, q = [], []
+    for k, r in enumerate(ch):
+        d = dep[cand[0]][cand[1] + k]
+        if r['ca'] is not None and d['ca'] is not None:
+            p.append(r['ca'])
+            q.append(d['ca'])
+    return p, q
+
+
 def kabsch_rmsd(p, q):
     p, q = np.asarray(p) - np.mean(p, axis=0), np.asarray(q) - np.mean(q, axis=0)
     u, _, vt = np.linalg.svd(p.T @ q)
@@ -195,16 +221,11 @@ def match_each(out, dep, candidates):
     fits = []
     for n, (ch, cands) in enumerate(zip(out, candidates)):
         for cand in cands:
-            p, q = [], []
-            for k, r in enumerate(ch):
-                d = dep[cand[0]][cand[1] + k]
-                if r['ca'] is not None and d['ca'] is not None:
-                    p.append(r['ca'])
-                    q.append(d['ca'])
+            p, q = ca_pairs(ch, dep, cand)
             if len(p) >= 3:                          # too few CA atoms to fit: not a match, never guessed
                 fits.append((kabsch_rmsd(p, q), n, cand))
     fits.sort(key=lambda f: (f[0], f[1], f[2]))
-    result = [{'pick': None, 'rmsd': float('inf'), 'alts': [], 'reused': False} for _ in out]
+    result = [{'pick': None, 'rmsd': float('inf'), 'alts': [], 'reused': False, 'placed_by': None} for _ in out]
     taken = set()
     for rmsd, n, cand in fits:                       # each span once while enough remain
         if result[n]['pick'] is None and cand not in taken:
@@ -218,6 +239,30 @@ def match_each(out, dep, candidates):
             continue
         best_own = min(f[0] for f in fits if f[1] == n)
         r['alts'] = sorted({f[2] for f in fits if f[1] == n and f[2] != r['pick'] and f[0] - best_own <= TIE})
+    # chains too short to superpose (fewer than 3 CA atoms): placed with the fit of the nearest fitted chain
+    # when exactly one candidate (or identical copies of it) lands close (see NEIGHBOUR_MAX); never guessed
+    fitted = [n for n, r in enumerate(result) if r['pick'] is not None]
+    for n, (ch, cands) in enumerate(zip(out, candidates)):
+        if result[n]['pick'] is not None or not cands or not fitted:
+            continue
+        own = [r['ca'] for r in ch if r['ca'] is not None]
+        if not own:
+            continue
+        near = min(fitted, key=lambda m: min(math.dist(a, r['ca']) for a in own for r in out[m] if r['ca'] is not None))
+        rot, t = kabsch_fit(*ca_pairs(out[near], dep, result[near]['pick']))
+        placed = []
+        for cand in cands:
+            p, q = ca_pairs(ch, dep, cand)
+            if p:
+                dev = float(np.sqrt(np.mean(np.sum((np.asarray(p) @ rot + t - np.asarray(q)) ** 2, axis=1))))
+                placed.append((dev, cand))
+        if not placed:
+            continue
+        dev, cand = min(placed)
+        same = {c for d, c in placed if c != cand and d - dev <= TIE}
+        clear = all(d - dev >= NEIGHBOUR_MARGIN for d, c in placed if c != cand and c not in same)
+        if dev <= NEIGHBOUR_MAX and clear:
+            result[n].update(pick=cand, rmsd=dev, placed_by=near, alts=sorted(same))
     return result
 
 
@@ -296,6 +341,9 @@ def main(final, cif, tsv, author_pdb, summary):
             if per_chain[n]['reused']:
                 entry['symmetry_copy'] = True
             entry['ca_rmsd'] = round(per_chain[n]['rmsd'], 3)
+            if per_chain[n]['placed_by'] is not None:
+                # ca_rmsd is then how far its CA atoms lie from the deposited ones in the neighbour's frame
+                entry['placed_by_chain'] = per_chain[n]['placed_by']
         else:
             alts = sorted({c[n] for c in ties if c[n] is not None and c[n] != pick})
         numbering = [(d['auth_seq_id'], d['ins_code']) for d in residues]

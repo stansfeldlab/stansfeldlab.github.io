@@ -142,3 +142,36 @@ def test_quoted_value_that_looks_like_a_tag(tmp_path):
     assert c['entity'] == [{'id': '1', 'type': 'polymer'}, {'id': '2', 'type': 'water'}]
     assert [r['item'] for r in c['audit']] == ['_atom_site.occupancy', '_entity.type']
     assert c['atom_site'] == [{'id': '1', 'type_symbol': 'N'}, {'id': '2', 'type_symbol': 'C'}]
+
+
+def test_two_residue_piece_placed_by_its_neighbour(tmp_path):
+    # 6ZY2-like: the assembly has two copies of a deposited chain; each copy is a 12-residue piece and a
+    # 2-residue piece (residues 15-16, after missing 13-14). Too short to superpose, the 2-residue pieces
+    # are placed with the fit of the nearest chain, each to its own copy's numbering
+    seq = SEQ * 2
+    dep = helix(len(seq))
+    out = []
+    for k, shift in enumerate(((0, 0, 0), (30, 0, 0))):
+        pos = helix(len(seq), shift, k * 1.3)
+        out.append(('A', 1, seq[:12], pos[:12], ()))
+        out.append(('A', 20, seq[14:], pos[14:], ()))
+    r = run_map(str(tmp_path), out, [('A', seq, dep)])
+    assert r['all_mapped'] and r['matched'] == 'per chain'
+    short = [c for c in r['chains'] if c['residues'] == 2]
+    assert len(short) == 2 and all(c['from'] == '115' and c['to'] == '116' and 'placed_by_chain' in c for c in short)
+    assert all(c['ca_rmsd'] < 0.01 for c in short)
+
+
+def test_short_piece_moved_but_unambiguous_is_placed(tmp_path):
+    # the 2-residue piece shifted 3 A during the build (as 6ZY2's Pro-Thr did): still placed, shift reported
+    seq = SEQ * 2
+    out = []
+    for k, shift in enumerate(((0, 0, 0), (30, 0, 0))):
+        pos = helix(len(seq), shift, k * 1.3)
+        moved = [tuple(c + d for c, d in zip(p, (3.0 * math.cos(k * 1.3), 3.0 * math.sin(k * 1.3), 0)))
+                 for p in pos[14:]]
+        out.append(('A', 1, seq[:12], pos[:12], ()))
+        out.append(('A', 20, seq[14:], moved, ()))
+    r = run_map(str(tmp_path), out, [('A', seq, helix(len(seq)))])
+    short = [c for c in r['chains'] if c['residues'] == 2]
+    assert r['all_mapped'] and all(c['from'] == '115' and 2.9 < c['ca_rmsd'] < 3.1 for c in short)
