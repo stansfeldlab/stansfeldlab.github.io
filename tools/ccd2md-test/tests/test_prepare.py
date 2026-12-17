@@ -74,3 +74,33 @@ def test_reverse_numbered_peptide_is_kept(tmp_path):
     lines += residue(13, 'GLY', 5, (50.0 - 2 * (1.33 + 2.4), 0.0, 0.0))
     r, resids = prepare(str(tmp_path), lines)
     assert r['single_residues_removed'] == [] and resids == [1, 2, 3, 4, 5]
+
+
+def prepare_listed(tmp, lines, listed, entry='1abc'):
+    lst = os.path.join(tmp, 'list.tsv')
+    open(lst, 'w').write('# test\nid\tchain\tfrom\tto\tsequence\tentity\n' + ''.join('\t'.join(r) + '\n' for r in listed))
+    src, dst, rep = (os.path.join(tmp, f) for f in ('ready.pdb', 'prep.pdb', 'prepare.json'))
+    open(src, 'w').write('\n'.join(lines) + '\nEND\n')
+    return subprocess.run([sys.executable, '-I', os.path.join(TOOLS, 'prepare_ready.py'), src, dst, rep, entry],
+                          capture_output=True, text=True, env=dict(os.environ, PREPARE_REMOVE_LIST=lst)), dst, rep
+
+
+def test_listed_entity_is_removed(tmp_path):
+    # a 4-residue chain and a separate 3-residue peptide marked Remove
+    lines = build([('ALA', None), ('GLY', 1.33), ('LEU', 1.33), ('SER', 1.33),
+                   ('ALA', None), ('LEU', 1.33), ('ALA', 1.33)])
+    r, dst, rep = prepare_listed(str(tmp_path), lines, [('1abc', '', '5', '7', 'ALA LEU ALA', 'ALA-LEU-ALA'),
+                                                       ('2xyz', '', '1', '4', 'ALA GLY LEU SER', 'other entry')])
+    assert r.returncode == 0, r.stderr
+    rep = json.load(open(rep))
+    assert rep['entities_removed'] == [{'chain': '', 'from': '5', 'to': '7', 'sequence': 'ALA LEU ALA',
+                                        'entity': 'ALA-LEU-ALA'}]
+    assert sorted({int(l[22:26]) for l in open(dst) if l.startswith('ATOM  ')}) == [1, 2, 3, 4]
+    assert rep['residues'] == 4
+
+
+def test_listed_entity_that_does_not_match_stops(tmp_path):
+    # the input holds different residues at the listed numbers: never remove the wrong ones
+    lines = build([('ALA', None), ('GLY', 1.33), ('LEU', 1.33), ('SER', 1.33)])
+    r, _, _ = prepare_listed(str(tmp_path), lines, [('1abc', '', '3', '4', 'ALA ALA', 'peptide')])
+    assert r.returncode != 0 and 'lists 3-4 as ALA ALA, the input has LEU SER there' in r.stderr

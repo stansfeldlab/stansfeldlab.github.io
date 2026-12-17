@@ -25,10 +25,18 @@ cg2at-lite up to 0.9.4 joins the coarse-grained chain across them and stops in i
 verify_output.py decides whether the installed cg2at-lite has the fix (pstansfeld/cg2at-lite#41)
 and checks the final structure is not bonded across a gap.
 
-Usage: prepare_ready.py input.pdb output.pdb report.json
+Given the entry ID, also removes the short ligand and peptide entities listed for it in
+remove_fragments.tsv (beside this script): those marked Remove on the keep/remove list of 2026-12-17.
+Each listed range must hold exactly the listed residue names, or preparation stops: the list is in
+ready.pdb numbering and must never remove the wrong residues.
+
+Usage: prepare_ready.py input.pdb output.pdb report.json [entry_id]
 """
+import collections
+import csv
 import json
 import math
+import os
 import sys
 
 AMINO = {'ALA', 'ARG', 'ASN', 'ASP', 'CYS', 'GLN', 'GLU', 'GLY', 'HIS', 'HSD', 'HSE', 'HSP',
@@ -58,7 +66,18 @@ def single_residues(lines):
             if not (i and bonded(res[i - 1], r)) and not (i + 1 < len(res) and bonded(r, res[i + 1]))]
 
 
-def main(src, dst, report_path):
+REMOVE_LIST = os.environ.get('PREPARE_REMOVE_LIST') or os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                                         'remove_fragments.tsv')  # override: tests only
+
+
+def listed_fragments(entry):
+    """The listed fragments of this entry: (chain, from, to, residue names, entity)."""
+    rows = csv.DictReader((l for l in open(REMOVE_LIST) if not l.startswith('#')), delimiter='\t')
+    return [(r['chain'] or ' ', int(r['from']), int(r['to']), r['sequence'].split(), r['entity']) for r in rows
+            if r['id'] == entry.lower()]
+
+
+def main(src, dst, report_path, entry=None):
     lines = open(src).read().splitlines()
     atoms = [i for i, l in enumerate(lines) if l.startswith(('ATOM  ', 'HETATM'))]
     if not atoms:
@@ -82,6 +101,24 @@ def main(src, dst, report_path):
         sys.exit(f'{src}: no protein residues')
     lines = [l for l in lines if not l.startswith(('ATOM  ', 'HETATM'))
              or (l[21], l[22:27], l[17:21].strip()) in protein]
+
+    entities = []
+    for chain, lo, hi, names, entity in listed_fragments(entry) if entry else []:
+        def listed(l):
+            return l.startswith(('ATOM  ', 'HETATM')) and l[21] == chain and lo <= int(l[22:26]) <= hi
+        found = []
+        for l in lines:
+            if listed(l):
+                if not found or found[-1][0] != l[21:27]:
+                    found.append((l[21:27], l[17:21].strip()))
+        if [n for _, n in found] != names:
+            sys.exit(f'{src}: remove_fragments.tsv lists {chain.strip()}{lo}-{hi} as {" ".join(names)}, '
+                     f'the input has {" ".join(n for _, n in found) or "nothing"} there')
+        lines = [l for l in lines if not listed(l)]
+        entities.append({'chain': chain.strip(), 'from': str(lo), 'to': str(hi), 'sequence': ' '.join(names), 'entity': entity})
+    left = {(l[21], l[22:27], l[17:21].strip()) for l in lines if l.startswith(('ATOM  ', 'HETATM'))}
+    protein &= left
+    nonstandard = dict(collections.Counter(k[2] for k in protein if k[2] not in AMINO))
 
     singles = single_residues(lines)
     if len(singles) == len({(k[0], k[1]) for k in protein}):
@@ -122,6 +159,7 @@ def main(src, dst, report_path):
         'chain_ids': sorted({l[21] for l in out if l.startswith('ATOM  ')}),
         'hetatm_records': sum(1 for l in out if l.startswith('HETATM')),
         'non_protein_removed': removed,
+        'entities_removed': entities,
         'single_residues_removed': [{'resname': r['name'], 'resid': r['key'][1].strip(), 'chain': r['key'][0].strip()}
                                     for r in singles],
         'nonstandard_protein_kept': nonstandard,
@@ -135,6 +173,6 @@ def main(src, dst, report_path):
 
 
 if __name__ == '__main__':
-    if len(sys.argv) != 4:
+    if len(sys.argv) not in (4, 5):
         sys.exit(__doc__)
     main(*sys.argv[1:])
