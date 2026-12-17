@@ -128,3 +128,17 @@ def test_chain_too_short_to_fit_is_not_mapped(tmp_path):
                 [('A', seq, helix(len(seq)))])
     assert not r['all_mapped'] and r['chains'][1]['mapped'] is False
     assert r['chains'][0]['mapped'] and r['ca_rmsd_after_superposition'] < 0.01
+
+
+def test_quoted_value_that_looks_like_a_tag(tmp_path):
+    # revision history lists item names as quoted values ('_atom_site.occupancy'); they are data, not tags
+    sys.path.insert(0, TOOLS)
+    from map_author_numbering import categories
+    p = tmp_path / 'q.cif'
+    p.write_text("data_T\nloop_\n_entity.id\n_entity.type\n1 polymer\n2 water\n"
+                 "loop_\n_audit.ordinal\n_audit.item\n1 '_atom_site.occupancy'\n2 '_entity.type'\n"
+                 "loop_\n_atom_site.id\n_atom_site.type_symbol\n1 N\n2 C\n")
+    c = categories(str(p), ['entity', 'audit', 'atom_site'])
+    assert c['entity'] == [{'id': '1', 'type': 'polymer'}, {'id': '2', 'type': 'water'}]
+    assert [r['item'] for r in c['audit']] == ['_atom_site.occupancy', '_entity.type']
+    assert c['atom_site'] == [{'id': '1', 'type_symbol': 'N'}, {'id': '2', 'type_symbol': 'C'}]
