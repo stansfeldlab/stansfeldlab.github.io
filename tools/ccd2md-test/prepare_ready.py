@@ -11,6 +11,12 @@ warnings. A residue is protein if it is a standard amino acid or has a full N/CA
 modified amino acid therefore stays in the chain (and is reported), rather than leaving a hole.
 Removed residues are reported by name.
 
+A residue that CG2AT-lite would read as a chain of its own is removed and reported: no C-N of 3.5 A
+or less to the residue before or after it, in either direction (so a cyclic peptide numbered against
+its chain, 1BY5 ferrichrome, still counts as joined). That is a free amino acid ligand (8ACW: lysine)
+or a single residue between missing ones; CG2AT-lite cannot convert a one-residue chain (IndexError in
+find_connect). A terminal residue on a stretched bond (2X27, C-N 2.47 A) stays.
+
 Also reports backbone gaps (C-N over 3.5 A). ready.pdb has blank chain IDs and continuous numbering,
 so a gap is either residues missing from the experimental structure (7AKY: retinal lysine 204) or
 the boundary between two deposited chains (1QD6: peptide chain A, then chain C). Either way it is
@@ -28,6 +34,28 @@ import sys
 AMINO = {'ALA', 'ARG', 'ASN', 'ASP', 'CYS', 'GLN', 'GLU', 'GLY', 'HIS', 'HSD', 'HSE', 'HSP',
          'ILE', 'LEU', 'LYS', 'MET', 'PHE', 'PRO', 'SER', 'THR', 'TRP', 'TYR', 'VAL'}
 CG2AT_SPLIT = 3.5  # read_in.py: new atomistic chain above this C-N distance
+
+
+def single_residues(lines):
+    """Protein residues that CG2AT-lite would read as a one-residue chain: no C-N within CG2AT_SPLIT of
+    the residue before or after them, either way round."""
+    res = []
+    for l in lines:
+        if not l.startswith(('ATOM  ', 'HETATM')):
+            continue
+        k = (l[21], l[22:27])
+        if not res or res[-1]['key'] != k:
+            res.append({'key': k, 'name': l[17:21].strip(), 'N': None, 'C': None})
+        name = l[12:16].strip()
+        if name in ('N', 'C') and res[-1][name] is None:
+            res[-1][name] = tuple(float(l[i:i + 8]) for i in (30, 38, 46))
+
+    def bonded(a, b):
+        return a['key'][0] == b['key'][0] and any(
+            x['C'] and y['N'] and math.dist(x['C'], y['N']) <= CG2AT_SPLIT for x, y in ((a, b), (b, a)))
+
+    return [r for i, r in enumerate(res)
+            if not (i and bonded(res[i - 1], r)) and not (i + 1 < len(res) and bonded(r, res[i + 1]))]
 
 
 def main(src, dst, report_path):
@@ -54,6 +82,12 @@ def main(src, dst, report_path):
         sys.exit(f'{src}: no protein residues')
     lines = [l for l in lines if not l.startswith(('ATOM  ', 'HETATM'))
              or (l[21], l[22:27], l[17:21].strip()) in protein]
+
+    singles = single_residues(lines)
+    if len(singles) == len({(k[0], k[1]) for k in protein}):
+        sys.exit(f'{src}: every protein residue is a single residue')
+    drop = {r['key'] for r in singles}
+    lines = [l for l in lines if not l.startswith(('ATOM  ', 'HETATM')) or (l[21], l[22:27]) not in drop]
 
     renamed, dropped, out = [], [], []
     for l in lines:
@@ -82,12 +116,14 @@ def main(src, dst, report_path):
             prev_c, prev_res = xyz, key(l)
 
     open(dst, 'w').write('\n'.join(out) + '\n')
-    residues = len(protein)
+    residues = len(protein) - len(singles)
     report = {
         'residues': residues,
         'chain_ids': sorted({l[21] for l in out if l.startswith('ATOM  ')}),
         'hetatm_records': sum(1 for l in out if l.startswith('HETATM')),
         'non_protein_removed': removed,
+        'single_residues_removed': [{'resname': r['name'], 'resid': r['key'][1].strip(), 'chain': r['key'][0].strip()}
+                                    for r in singles],
         'nonstandard_protein_kept': nonstandard,
         'terminal_o_renamed': renamed,
         'terminal_o_dropped': dropped,
