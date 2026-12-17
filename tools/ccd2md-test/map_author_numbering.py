@@ -38,6 +38,10 @@ MAX_ASSIGNMENTS = 20000
 TIE = 0.05  # A; assignments this close to the best fit are equally good (identical copies)
 
 
+class Quoted(str):
+    """A quoted or ;-delimited mmCIF value: never a tag or keyword, whatever it reads."""
+
+
 def tokens(text):
     """mmCIF tokens: quoted strings end at a quote followed by whitespace; ;-delimited text fields."""
     lines, i = text.splitlines(), 0
@@ -49,7 +53,7 @@ def tokens(text):
             while i < len(lines) and not lines[i].startswith(';'):
                 buf.append(lines[i])
                 i += 1
-            yield '\n'.join(buf)
+            yield Quoted('\n'.join(buf))
             i += 1
             continue
         j, n = 0, len(line)
@@ -63,7 +67,7 @@ def tokens(text):
                 k = j + 1
                 while k < n and not (line[k] == c and (k + 1 == n or line[k + 1].isspace())):
                     k += 1
-                yield line[j + 1:k]
+                yield Quoted(line[j + 1:k])
                 j = k + 1
             else:
                 k = j
@@ -74,26 +78,34 @@ def tokens(text):
         i += 1
 
 
+def is_tag(t):
+    return t.startswith('_') and not isinstance(t, Quoted)
+
+
+def is_keyword(t):
+    return not isinstance(t, Quoted) and (t == 'loop_' or t.startswith('data_'))
+
+
 def categories(path, wanted):
     """{category: list of row dicts} for the wanted categories (loops and single-row items)."""
     out, toks = {w: [] for w in wanted}, list(tokens(open(path).read()))
     i = 0
     while i < len(toks):
         t = toks[i]
-        if t == 'loop_':
+        if t == 'loop_' and not isinstance(t, Quoted):
             names, i = [], i + 1
-            while i < len(toks) and toks[i].startswith('_'):
+            while i < len(toks) and is_tag(toks[i]):
                 names.append(toks[i])
                 i += 1
             values = []
-            while i < len(toks) and not toks[i].startswith('_') and toks[i] != 'loop_' and not toks[i].startswith('data_'):
+            while i < len(toks) and not is_tag(toks[i]) and not is_keyword(toks[i]):
                 values.append(toks[i])
                 i += 1
             cat = names[0].split('.')[0][1:] if names else ''
             if cat in out:
                 keys = [n.split('.', 1)[1] for n in names]
                 out[cat] += [dict(zip(keys, values[k:k + len(keys)])) for k in range(0, len(values), len(keys))]
-        elif t.startswith('_') and '.' in t:
+        elif is_tag(t) and '.' in t:
             cat, key = t[1:].split('.', 1)
             if cat in out and i + 1 < len(toks):
                 if not out[cat]:
