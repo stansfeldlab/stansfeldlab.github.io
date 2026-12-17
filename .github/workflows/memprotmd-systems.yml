@@ -177,11 +177,11 @@ jobs:
           set -euo pipefail
           mkdir -p "work/$ID" && cd "work/$ID"
           url="https://memprotmd.bioch.ox.ac.uk/data/memprotmd/simulations/${STORAGE}_default_dppc/files/structures/ready.pdb"
-          curl -fsSL --retry 3 -o "$ID-ready.pdb" "$url"
+          curl -fsSL --retry 6 --retry-all-errors --retry-delay 15 -o "$ID-ready.pdb" "$url"
           grep -q '^ATOM  ' "$ID-ready.pdb" || { echo "::error::$url is not a PDB file"; exit 1; }
           printf '%s\t%s\t%s\n' "$url" "$(stat -c %s "$ID-ready.pdb")" "$(sha256sum "$ID-ready.pdb" | cut -d' ' -f1)" > source.tsv
           cif="https://files.rcsb.org/download/${ID^^}.cif"
-          curl -fsSL --retry 3 -o "$ID-deposited.cif" "$cif"
+          curl -fsSL --retry 6 --retry-all-errors --retry-delay 15 -o "$ID-deposited.cif" "$cif"
           grep -qi "^_entry.id *${ID}\b" "$ID-deposited.cif" || { echo "::error::$cif is not entry $ID"; exit 1; }
           printf '%s\t%s\t%s\n' "$cif" "$(stat -c %s "$ID-deposited.cif")" "$(sha256sum "$ID-deposited.cif" | cut -d' ' -f1)" >> source.tsv
           python -I "$GITHUB_WORKSPACE/tools/ccd2md-test/prepare_ready.py" "$ID-ready.pdb" "$ID-prepared.pdb" prepare.json
@@ -214,7 +214,7 @@ jobs:
           # An asymmetric membrane must be the right way up: check against the entry's UniProt-decided orientation,
           # and rebuild once turned over (MemPrO -flip, after its own sidedness) if it is upside down
           if [ "$code" = 0 ] && [ -n "$EXPECT_FLIP" ] && [ -s "$ID.pdb" ]; then
-            curl -fsSL --retry 3 -o snapshot.pdb \
+            curl -fsSL --retry 6 --retry-all-errors --retry-delay 15 -o snapshot.pdb \
               "https://memprotmd.bioch.ox.ac.uk/data/memprotmd/simulations/${STORAGE}_default_dppc/files/structures/web_vis.pdb"
             python -I "$GITHUB_WORKSPACE/tools/memprotmd-systems/sidecheck.py" "$ID.pdb" snapshot.pdb "$EXPECT_FLIP" sidecheck-1.json
             if [ "$(jq -r .ok sidecheck-1.json)" = false ]; then
@@ -347,7 +347,7 @@ jobs:
             for f in versions.txt ccd2md-pkg/mdp_files/em.mdp result.json; do
               [ -s "$dppc/$f" ] || { echo "| $ID | | | DPPC build has no $f | | |" >> "$GITHUB_STEP_SUMMARY"; continue 2; }
             done
-            curl -fsSL --retry 3 -o "plan/$id-web_vis.pdb" \
+            curl -fsSL --retry 6 --retry-all-errors --retry-delay 15 -o "plan/$id-web_vis.pdb" \
               "https://memprotmd.bioch.ox.ac.uk/data/memprotmd/simulations/${storage}_default_dppc/files/structures/web_vis.pdb" \
               || { echo "| $ID | | | | | snapshot unavailable |" >> "$GITHUB_STEP_SUMMARY"; continue; }
             sw=(); while read -r name version; do sw+=(--software "$(tr '[:upper:]' '[:lower:]' <<< "$name")=$version"); done \

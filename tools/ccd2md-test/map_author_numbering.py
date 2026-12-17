@@ -8,6 +8,12 @@ matched, by sequence, to a contiguous run of modelled residues of one deposited 
 chains (homo-oligomers) are told apart by superposing CA atoms; residues are never guessed: an
 output chain without an exact match is reported unmapped.
 
+A biological assembly can hold more copies of a chain than the entry deposits (symmetry copies), and
+large homo-oligomers have too many joint assignments to try. Then each output chain is matched on its
+own: its candidates are ranked by their own CA superposition, each deposited span is given out once
+where enough exist, and a chain left over reuses its best span (marked symmetry_copy). Its numbering
+is reported only when every equally good candidate numbers it the same way.
+
 Writes (nothing in the simulation files is changed):
   MAP.tsv     one row per output residue: output chain/residue, author chain/number/insertion
               code, label_asym_id/label_seq_id and residue names
@@ -170,6 +176,39 @@ def kabsch_rmsd(p, q):
     return float(np.sqrt(np.mean(np.sum((p @ rot - q) ** 2, axis=1))))
 
 
+def match_each(out, dep, candidates):
+    """Match each output chain on its own (see the module notes). None if no chain has a candidate."""
+    if not any(candidates):
+        return None
+    fits = []
+    for n, (ch, cands) in enumerate(zip(out, candidates)):
+        for cand in cands:
+            p, q = [], []
+            for k, r in enumerate(ch):
+                d = dep[cand[0]][cand[1] + k]
+                if r['ca'] is not None and d['ca'] is not None:
+                    p.append(r['ca'])
+                    q.append(d['ca'])
+            if len(p) >= 3:                          # too few CA atoms to fit: not a match, never guessed
+                fits.append((kabsch_rmsd(p, q), n, cand))
+    fits.sort(key=lambda f: (f[0], f[1], f[2]))
+    result = [{'pick': None, 'rmsd': float('inf'), 'alts': [], 'reused': False} for _ in out]
+    taken = set()
+    for rmsd, n, cand in fits:                       # each span once while enough remain
+        if result[n]['pick'] is None and cand not in taken:
+            result[n].update(pick=cand, rmsd=rmsd)
+            taken.add(cand)
+    for rmsd, n, cand in fits:                       # chains left over: symmetry copies reuse their best span
+        if result[n]['pick'] is None:
+            result[n].update(pick=cand, rmsd=rmsd, reused=True)
+    for n, r in enumerate(result):
+        if r['pick'] is None:
+            continue
+        best_own = min(f[0] for f in fits if f[1] == n)
+        r['alts'] = sorted({f[2] for f in fits if f[1] == n and f[2] != r['pick'] and f[0] - best_own <= TIE})
+    return result
+
+
 def main(final, cif, tsv, author_pdb, summary):
     dep = deposited_chains(cif)
     out = output_chains(final)
@@ -214,8 +253,15 @@ def main(final, cif, tsv, author_pdb, summary):
         if best is None or rmsd < best[0]:
             best = (rmsd, combo)
 
-    combo = best[1] if best else [None] * len(out)
-    ties = [c for r, c in scores if best and r - best[0] <= TIE]
+    per_chain = None
+    if best is None or tried > MAX_ASSIGNMENTS:
+        per_chain = match_each(out, dep, candidates)
+    if per_chain:
+        combo = [p['pick'] for p in per_chain]
+        ties = None
+    else:
+        combo = best[1] if best else [None] * len(out)
+        ties = [c for r, c in scores if best and r - best[0] <= TIE]
     rows, report, lines = [], [], open(final).read().splitlines()
     for n, (ch, pick) in enumerate(zip(out, combo)):
         entry = {'output_chain': n, 'residues': len(ch), 'candidates': len(candidates[n])}
@@ -233,7 +279,13 @@ def main(final, cif, tsv, author_pdb, summary):
                 lines[i] = l[:21] + d['auth_asym_id'][:1] + '%4d' % num + (d['ins_code'][:1] or ' ') + l[27:]
         first, last = residues[0], residues[-1]
         # an output chain that fits several deposited copies equally well: same numbering, chain ID undecidable
-        alts = sorted({c[n] for c in ties if c[n] is not None and c[n] != pick})
+        if per_chain:
+            alts = per_chain[n]['alts']
+            if per_chain[n]['reused']:
+                entry['symmetry_copy'] = True
+            entry['ca_rmsd'] = round(per_chain[n]['rmsd'], 3)
+        else:
+            alts = sorted({c[n] for c in ties if c[n] is not None and c[n] != pick})
         numbering = [(d['auth_seq_id'], d['ins_code']) for d in residues]
         same = all([(d['auth_seq_id'], d['ins_code']) for d in dep[a[0]][a[1]:a[1] + len(ch)]] == numbering for a in alts)
         if alts:
@@ -264,11 +316,17 @@ def main(final, cif, tsv, author_pdb, summary):
             f.write('\t'.join(str(x) for x in r) + '\n')
     open(author_pdb, 'w').write('\n'.join(lines) + '\n')
     scores.sort(key=lambda x: x[0])
+    if per_chain:
+        fitted = [p['rmsd'] for p in per_chain if p['pick'] is not None]
+        best = (max(fitted), None) if fitted else None
+        scores = []
     result = {'chains': report, 'gaps': gaps, 'ca_rmsd_after_superposition': round(best[0], 3) if best else None,
               'next_best_assignment_rmsd': round(scores[1][0], 3) if len(scores) > 1 else None,
               'residues_mapped': len(rows), 'residues_out': sum(len(c) for c in out),
               'ambiguous_chains': sum(len(c) > 1 for c in candidates), 'assignments_tried': tried,
-              'all_mapped': all(e['mapped'] for e in report) and tried <= MAX_ASSIGNMENTS}
+              'matched': 'per chain' if per_chain else 'jointly',
+              'symmetry_copies': sum(bool(e.get('symmetry_copy')) for e in report),
+              'all_mapped': all(e['mapped'] for e in report) and (bool(per_chain) or tried <= MAX_ASSIGNMENTS)}
     json.dump(result, open(summary, 'w'), indent=1)
     print(json.dumps(result))
 

@@ -1,0 +1,130 @@
+"""Regression tests for the output checks, from the shapes that failed the 2026-12-16 calibration run:
+symmetry copies and large homo-oligomers (author numbering), chains reordered by CCD2MD (sequence),
+and a segment bonded across missing residues (8Q0G).  Run: python -m pytest tools/ccd2md-test/tests"""
+import json
+import math
+import os
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+TOOLS = os.path.dirname(HERE)
+sys.path.insert(0, TOOLS)
+import verify_output  # noqa: E402
+
+SEQ = ['ALA', 'GLY', 'LEU', 'SER', 'VAL', 'THR', 'ILE', 'LYS']
+
+
+def helix(n, shift=(0.0, 0.0, 0.0), turn=0.0):
+    """CA, N and C positions along a rough helix, rotated about z by turn and shifted."""
+    out = []
+    for i in range(n):
+        a = i * 100 * math.pi / 180
+        x, y, z = 2.3 * math.cos(a), 2.3 * math.sin(a), 1.5 * i
+        x, y = x * math.cos(turn) - y * math.sin(turn), x * math.sin(turn) + y * math.cos(turn)
+        out.append((x + shift[0], y + shift[1], z + shift[2]))
+    return out
+
+
+def pdb_lines(chains):
+    """chains: list of (chain_id, start_resid, names, CA positions, break_after) -> ATOM lines.
+    C sits 40% of the way to the next CA and N 40% of the way back to the previous one, so
+    consecutive residues are bonded (C-N about 0.8 A); after an index in break_after the rest of
+    the chain moves 10 A away, leaving no bond."""
+    lines, serial = [], 1
+    for cid, start, names, cas, breaks in chains:
+        pts, dz = [], 0.0
+        for i, ca in enumerate(cas):
+            pts.append((ca[0], ca[1], ca[2] + dz))
+            if i in breaks:
+                dz += 10.0
+        for i, (name, ca) in enumerate(zip(names, pts)):
+            nxt = pts[i + 1] if i + 1 < len(pts) else tuple(2 * c - p for c, p in zip(ca, pts[i - 1]))
+            prv = pts[i - 1] if i else tuple(2 * c - q for c, q in zip(ca, pts[1]))
+            atoms = (('N', tuple(c + 0.4 * (p - c) for c, p in zip(ca, prv))), ('CA', ca),
+                     ('C', tuple(c + 0.4 * (q - c) for c, q in zip(ca, nxt))))
+            for atom, xyz in atoms:
+                lines.append('ATOM  %5d  %-3s %3s %1s%4d    %8.3f%8.3f%8.3f  1.00  0.00           %s'
+                             % (serial, atom, name, cid, start + i, *xyz, atom[0]))
+                serial += 1
+    return lines
+
+
+def write(path, lines):
+    open(path, 'w').write('\n'.join(lines) + '\nEND\n')
+
+
+def cif(path, chains):
+    """Minimal mmCIF atom_site: chains is a list of (auth_asym_id, names, CA positions)."""
+    rows = ['data_TEST', 'loop_'] + ['_atom_site.' + k for k in (
+        'group_PDB', 'id', 'label_atom_id', 'label_comp_id', 'label_asym_id', 'label_seq_id',
+        'auth_asym_id', 'auth_seq_id', 'pdbx_PDB_ins_code', 'Cartn_x', 'Cartn_y', 'Cartn_z', 'pdbx_PDB_model_num')]
+    n = 1
+    for cid, names, cas in chains:
+        for i, (name, ca) in enumerate(zip(names, cas)):
+            rows.append('ATOM %d CA %s %s %d %s %d ? %.3f %.3f %.3f 1' % (n, name, cid, i + 1, cid, 101 + i, *ca))
+            n += 1
+    open(path, 'w').write('\n'.join(rows) + '\n')
+
+
+def run_map(tmp, final_chains, dep_chains):
+    final, dep = os.path.join(tmp, 'final.pdb'), os.path.join(tmp, 'dep.cif')
+    write(final, pdb_lines(final_chains))
+    cif(dep, dep_chains)
+    out = os.path.join(tmp, 'map.json')
+    subprocess.run([sys.executable, '-I', os.path.join(TOOLS, 'map_author_numbering.py'), final, dep,
+                    os.path.join(tmp, 'map.tsv'), os.path.join(tmp, 'author.pdb'), out],
+                   check=True, capture_output=True)
+    return json.load(open(out))
+
+
+def test_symmetry_copies_map(tmp_path):
+    # 1HXU-like: the entry deposits one chain; the assembly has three copies of it
+    seq = SEQ * 3
+    copies = [('A', 1, seq, helix(len(seq), (20 * k, 0, 0), k * 2.1), ()) for k in range(3)]
+    r = run_map(str(tmp_path), copies, [('A', seq, helix(len(seq)))])
+    assert r['all_mapped'] and r['matched'] == 'per chain' and r['symmetry_copies'] == 2
+    assert all(c['from'] == '101' and c['auth_asym_id'] == 'A' for c in r['chains'])
+
+
+def test_distinct_chains_still_map_jointly(tmp_path):
+    a, b = SEQ * 2, list(reversed(SEQ)) * 2
+    r = run_map(str(tmp_path), [('A', 1, a, helix(len(a)), ()), ('B', 1, b, helix(len(b), (20, 0, 0)), ())],
+                [('A', a, helix(len(a))), ('B', b, helix(len(b), (20, 0, 0)))])
+    assert r['all_mapped'] and r['matched'] == 'jointly' and r['symmetry_copies'] == 0
+
+
+def test_large_homo_oligomer_maps(tmp_path):
+    # 6W6M-like: 14 identical deposited chains, more joint assignments than are tried
+    seq = SEQ * 2
+    pos = [helix(len(seq), (25 * math.cos(k * 2 * math.pi / 14), 25 * math.sin(k * 2 * math.pi / 14), 0), k * 0.45)
+           for k in range(14)]
+    r = run_map(str(tmp_path), [('A', 1, seq, p, ()) for p in pos], [(chr(65 + k), seq, p) for k, p in enumerate(pos)])
+    assert r['all_mapped'] and r['symmetry_copies'] == 0 and r['ca_rmsd_after_superposition'] < 0.01
+
+
+def test_reordered_chains_are_the_same_protein(tmp_path):
+    a, b = SEQ, list(reversed(SEQ))
+    pin, pout = str(tmp_path / 'in.pdb'), str(tmp_path / 'out.pdb')
+    write(pin, pdb_lines([(' ', 1, a, helix(8), ()), (' ', 9, b, helix(8, (20, 0, 0)), ())]))
+    write(pout, pdb_lines([('A', 1, b, helix(8, (20, 0, 0)), ()), ('B', 1, a, helix(8), ())]))
+    assert verify_output.segments(pin) == verify_output.segments(pout)
+    assert verify_output.sequence(pin) != verify_output.sequence(pout)
+
+
+def test_segment_bonded_across_a_gap_is_caught(tmp_path):
+    # 8Q0G-like: the input has a break after residue 3; the output bonds straight through it
+    pin, pout = str(tmp_path / 'in.pdb'), str(tmp_path / 'out.pdb')
+    write(pin, pdb_lines([(' ', 1, SEQ, helix(8), (3,))]))
+    write(pout, pdb_lines([('A', 1, SEQ, helix(8), ())]))
+    sin, sout = verify_output.segments(pin), verify_output.segments(pout)
+    assert sum(sin.values()) == 2 and sum(sout.values()) == 1 and sin != sout
+
+
+def test_chain_too_short_to_fit_is_not_mapped(tmp_path):
+    # a two-residue symmetry copy has too few CA atoms to superpose: reported unmapped, not guessed
+    seq = SEQ * 2
+    r = run_map(str(tmp_path), [('A', 1, seq, helix(len(seq)), ()), ('B', 1, seq[:2], helix(2, (20, 0, 0)), ())],
+                [('A', seq, helix(len(seq)))])
+    assert not r['all_mapped'] and r['chains'][1]['mapped'] is False
+    assert r['chains'][0]['mapped'] and r['ca_rmsd_after_superposition'] < 0.01
