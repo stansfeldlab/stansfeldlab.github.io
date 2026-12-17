@@ -40,6 +40,7 @@ import layout  # noqa: E402
 DEFORM_RANGE = 8.0   # A, the end of the colour scale either way
 GRID = 6.0           # A, spacing of the drawn membrane planes
 MARGIN = 15.0        # A beyond the protein
+HIS = {'HIS', 'HSD', 'HSE', 'HSP', 'HIE', 'HID', 'HIP', 'HISA', 'HISB', 'HISH', 'HISD', 'HISE'}
 AMINO = {'ALA', 'ARG', 'ASN', 'ASP', 'CYS', 'GLN', 'GLU', 'GLY', 'HIS', 'HSD', 'HSE', 'HSP', 'HIE', 'HID', 'HIP',
          'ILE', 'LEU', 'LYS', 'MET', 'PHE', 'PRO', 'SER', 'THR', 'TRP', 'TYR', 'VAL', 'CYX', 'ACE', 'NME'}
 SOLVENT = {'SOL', 'HOH', 'WAT', 'TIP3', 'TIP', 'W', 'PW', 'NA', 'CL', 'K', 'CA', 'MG', 'ZN', 'NA+', 'CL-', 'ION', 'SOD',
@@ -123,6 +124,44 @@ def like_snapshot(lines, chains):
     if i != len(chains):
         raise ValueError(f'{i} protein residues, the snapshot has {len(chains)}')
     return out
+
+
+def snapshot_as_prepared(ref_lines, prepared):
+    """The snapshot's protein lines without the residues preparation removed (prepare.json beside the
+    prepared input). The snapshot and the MemProtMD ready.pdb kept beside it (ID-ready.pdb) hold the same
+    residues in the same order, though not always the same numbering (8DEV: ready.pdb restarts in each
+    chain, the snapshot runs 1-3125), so they are paired by position, checking every residue name; a
+    snapshot residue is dropped where its ready.pdb residue is not in the prepared input. Returns the lines
+    and the dropped residues as the snapshot numbers them."""
+    folder = os.path.dirname(prepared)
+    rep = os.path.join(folder, 'prepare.json')
+    record = json.load(open(rep)) if os.path.exists(rep) else {}
+    removed = sum(len(e['sequence'].split()) for e in record.get('entities_removed', [])) + \
+        len(record.get('single_residues_removed', []))
+    if not removed:
+        return ref_lines, []
+    ready = [f for f in os.listdir(folder) if f.endswith('-ready.pdb')]
+    if len(ready) != 1:
+        raise ValueError(f'snapshot: {removed} residues were removed in preparation and there is no ready.pdb '
+                         f'in {folder} to match the snapshot against')
+
+    def order(lines):
+        out, key = [], None
+        for l in lines:
+            if l[17:21].strip() in AMINO and l[12:16].strip() == 'CA' and (l[21], l[22:27]) != key:
+                key = (l[21], l[22:27])
+                out.append((key, 'HIS' if l[17:21].strip() in HIS else l[17:21].strip()))
+        return out
+
+    snap, rdy = order(ref_lines), order(list(atoms(os.path.join(folder, ready[0]))))
+    if [n for _, n in snap] != [n for _, n in rdy]:
+        raise ValueError(f'snapshot: {len(snap)} residues do not pair with the {len(rdy)} of {ready[0]}')
+    built = {k for k, _ in order(list(atoms(prepared)))}
+    skip = [s_k for (s_k, _), (r_k, _) in zip(snap, rdy) if r_k not in built]
+    if len(skip) != removed or len(snap) - len(skip) != len(built):
+        raise ValueError(f'snapshot: {len(skip)} residues not in the prepared input, {removed} removed in preparation')
+    gone = set(skip)
+    return [l for l in ref_lines if (l[21], l[22:27]) not in gone], [f'{c.strip()}{r.strip()}' for c, r in skip]
 
 
 def onto_snapshot(lines, ref_ca, what):
@@ -239,7 +278,8 @@ def build_views(key, entry, prepared, oriented, info, deformations, system, refe
     """Write the viewer files of every system under ENTRY (pdb/<key>) and return ({dataset: viewer}, report)."""
     report = {'id': key}
 
-    ref_ca, ref_chains = residues_ca(list(atoms(reference)))
+    ref_lines, report['snapshot_residues_not_built'] = snapshot_as_prepared(list(atoms(reference)), prepared)
+    ref_ca, ref_chains = residues_ca(ref_lines)
     prot, rmsd, pxyz = protein_in_mempro_frame(prepared, oriented)
     report['ca_to_bb_rmsd'] = round(rmsd, 2)
     # MemPrO's frame onto the snapshot: the planes and surfaces move with the protein
