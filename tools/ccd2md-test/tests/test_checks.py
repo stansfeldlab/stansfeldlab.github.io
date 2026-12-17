@@ -119,3 +119,12 @@ def test_segment_bonded_across_a_gap_is_caught(tmp_path):
     write(pout, pdb_lines([('A', 1, SEQ, helix(8), ())]))
     sin, sout = verify_output.segments(pin), verify_output.segments(pout)
     assert sum(sin.values()) == 2 and sum(sout.values()) == 1 and sin != sout
+
+
+def test_chain_too_short_to_fit_is_not_mapped(tmp_path):
+    # a two-residue symmetry copy has too few CA atoms to superpose: reported unmapped, not guessed
+    seq = SEQ * 2
+    r = run_map(str(tmp_path), [('A', 1, seq, helix(len(seq)), ()), ('B', 1, seq[:2], helix(2, (20, 0, 0)), ())],
+                [('A', seq, helix(len(seq)))])
+    assert not r['all_mapped'] and r['chains'][1]['mapped'] is False
+    assert r['chains'][0]['mapped'] and r['ca_rmsd_after_superposition'] < 0.01

@@ -86,8 +86,14 @@ def ccd2md_dataset(entry, name, build, ident, ccd2md_dir):
             copy(os.path.join(build, rel), os.path.join(d, 'build', rel.replace(f'{ident}-', '')))
     record = {'outcome': result.get('outcome'), 'problems': result.get('problems', []),
               'residues_in': result.get('residues_in'), 'residues_out': result.get('residues_out'),
+              # the same bonded protein segments as the input, in any order; chain_order_kept says whether
+              # CCD2MD also kept their order
               'sequence_identical': result.get('sequence_identical'),
+              'chain_order_kept': result.get('chain_order_kept'),
+              # 'jointly': one superposition of the whole assembly; 'per chain': the worst chain's own fit
+              # (symmetry copies or large homo-oligomers), which does not check how the chains are arranged
               'ca_rmsd_to_deposited': (result.get('author_map') or {}).get('ca_rmsd_after_superposition'),
+              'ca_rmsd_matched': (result.get('author_map') or {}).get('matched'),
               'command': open(os.path.join(build, 'command.txt')).read().strip()}
     # an asymmetric membrane, checked against the entry's UniProt-decided orientation (sidecheck.py)
     side = os.path.join(build, 'sidecheck.json')

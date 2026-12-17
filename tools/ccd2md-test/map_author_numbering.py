@@ -189,7 +189,8 @@ def match_each(out, dep, candidates):
                 if r['ca'] is not None and d['ca'] is not None:
                     p.append(r['ca'])
                     q.append(d['ca'])
-            fits.append((kabsch_rmsd(p, q) if len(p) >= 3 else float('inf'), n, cand))
+            if len(p) >= 3:                          # too few CA atoms to fit: not a match, never guessed
+                fits.append((kabsch_rmsd(p, q), n, cand))
     fits.sort(key=lambda f: (f[0], f[1], f[2]))
     result = [{'pick': None, 'rmsd': float('inf'), 'alts': [], 'reused': False} for _ in out]
     taken = set()
@@ -316,7 +317,8 @@ def main(final, cif, tsv, author_pdb, summary):
     open(author_pdb, 'w').write('\n'.join(lines) + '\n')
     scores.sort(key=lambda x: x[0])
     if per_chain:
-        best = (max(p['rmsd'] for p in per_chain if p['pick'] is not None), None)
+        fitted = [p['rmsd'] for p in per_chain if p['pick'] is not None]
+        best = (max(fitted), None) if fitted else None
         scores = []
     result = {'chains': report, 'gaps': gaps, 'ca_rmsd_after_superposition': round(best[0], 3) if best else None,
               'next_best_assignment_rmsd': round(scores[1][0], 3) if len(scores) > 1 else None,
