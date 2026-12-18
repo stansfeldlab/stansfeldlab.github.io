@@ -2791,16 +2791,18 @@
   }
 
   /* ---------- the coarse-grained simulation itself, streamed from MDDB's Oxford node ---------- */
-  /* About 25 frames from the whole run, from scattered lipids to the assembled bilayer: the coordinates are cut
-     down by MDDB on request (about 1 MB, which can take MDDB a minute or two), then played in Mol*. */
-  var DYN = null, SIM_NS = 1000;
+  /* As many frames of the whole run as a browser holds comfortably, from scattered lipids to the assembled bilayer:
+     MDDB strides the coordinates on request (about 4 bytes a bead a frame, so frames x beads is capped at DYN_BUDGET,
+     about 35 MB of XTC and 100 MB in memory; ~800 frames for a 10,000-bead system), then Mol* plays every frame. */
+  var DYN = null, SIM_NS = 1000, DYN_BUDGET = 8e6, DYN_FPS = 30;
   function dynDispose() { if (!DYN) return; DYN.dead = true; if (DYN.viewer) { try { DYN.viewer.dispose(); } catch (e) {} } if (DYN.blob) URL.revokeObjectURL(DYN.blob); if (DYN.model) URL.revokeObjectURL(DYN.model); DYN = null; }
   function dynOffer(pdb, proj) {
     var box = document.getElementById('dyn'); if (!box) return;
     box.hidden = false;
-    var n = +((proj.metadata || {}).mdFrames) || 4001, step = Math.max(1, Math.round((n - 1) / 25)), frames = Math.floor((n - 1) / step) + 1;
-    var gap = Math.round(SIM_NS * step / (n - 1)), well = box.querySelector('.dyn-well'), stat = box.querySelector('.dyn-status');
-    stat.innerHTML = frames + ' frames, ' + gap + ' ns apart, from the coarse-grained simulation at MDDB (' + extA(MDDB_OX + '#/id/' + encodeURIComponent(proj.accession) + '/overview', esc(proj.accession)) + '): the protein in its bilayer, lipids moving around it. MDDB prepares the frames on request, so loading can take a minute or two.';
+    var md = proj.metadata || {}, n = +md.mdFrames || 4001, atoms = +md.mdAtoms || 10000;
+    var step = Math.max(1, Math.ceil((n - 1) / Math.max(25, Math.floor(DYN_BUDGET / atoms) - 1))), frames = Math.floor((n - 1) / step) + 1;
+    var gap = +(SIM_NS * step / (n - 1)).toPrecision(2), well = box.querySelector('.dyn-well'), stat = box.querySelector('.dyn-status');
+    stat.innerHTML = num(frames) + ' frames, ' + gap + ' ns apart, from the coarse-grained simulation at MDDB (' + extA(MDDB_OX + '#/id/' + encodeURIComponent(proj.accession) + '/overview', esc(proj.accession)) + '): the protein in its bilayer, lipids moving around it. MDDB prepares the frames on request (about ' + Math.round(frames * atoms * 4.4 / 1e6) + ' MB), so loading can take a minute.';
     if (DYN && DYN.pdb === pdb && DYN.el) { well.classList.add('is-3d'); well.innerHTML = ''; well.appendChild(DYN.el); dynWire(box); if (DYN.viewer) DYN.viewer.handleResize(); return; }
     var b = document.getElementById('dyn-open');
     if (b) b.addEventListener('click', function () { dynOpen(box, pdb, proj.accession, n, step); });
@@ -2817,7 +2819,7 @@
   function dynAnim(on) {
     var pl = DYN && DYN.viewer && DYN.viewer.plugin; if (!pl) return;
     var am = pl.managers.animation, a = am.animations.filter(function (x) { return x.name === 'built-in.animate-model-index'; })[0];
-    if (on && a) am.play(a, { mode: { name: 'loop', params: { direction: 'forward' } }, duration: { name: 'fixed', params: { durationInS: 12 } } });
+    if (on && a) am.play(a, { mode: { name: 'palindrome', params: {} }, duration: { name: 'sequential', params: { maxFps: DYN_FPS } } });
     else am.stop();
     DYN.playing = !!(on && a);
     var b = document.getElementById('dyn-play'); if (b) b.textContent = DYN.playing ? 'Pause' : 'Play';
@@ -2864,7 +2866,7 @@
     }).then(function (c) {
       return Promise.all([show(c[0], { type: 'spacefill', color: 'chain-id', typeParams: { sizeFactor: 1 } }),
         show(c[1], { type: 'spacefill', color: 'uniform', colorParams: { value: 0xe0a526 }, typeParams: { sizeFactor: 1 } }),
-        show(c[2], { type: 'spacefill', color: 'uniform', colorParams: { value: 0xc9ced8 }, typeParams: { sizeFactor: 0.6, alpha: 0.5 } })]);
+        show(c[2], { type: 'spacefill', color: 'uniform', colorParams: { value: 0xc9ced8 }, typeParams: { sizeFactor: 0.6 } })]);
     }).then(function () {
       pl.managers.camera.reset();
       var cam = pl.canvas3d.camera, sn = cam.getSnapshot(), t = sn.target, d = Math.hypot(sn.position[0] - t[0], sn.position[1] - t[1], sn.position[2] - t[2]);
