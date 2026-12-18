@@ -341,7 +341,7 @@
       [-40, -20, 0, 20, 40].map(function (z) { return '<text class="xtick" x="' + X(z) + '" y="' + (FH - B + 14) + '" text-anchor="middle">' + (z < 0 ? '−' + (-z) : z) + '</text>'; }).join('') +
       '<text class="xtick" x="' + (FW - R) + '" y="' + (FH - 2) + '" text-anchor="end">Å from bilayer centre</text>' +
       show.map(function (a) { return '<path class="sline ' + a[2] + '" d="' + h[a[0]].map(function (v, i) { return (i ? 'L' : 'M') + X(mid[i]).toFixed(1) + ',' + Y(v).toFixed(1); }).join('') + '"><title>' + a[1] + '</title></path>'; }).join('') + '</svg>';
-    return { t: 'Where amino acids sit', p: 'Across ' + num(DB.pdb.length) + ' simulations, tryptophan gathers about ' + peak('TRP') + ' Å from the bilayer centre, just inside the lipid phosphates (dotted). Leucine fills the hydrophobic core, and lysine sits beyond the phosphates, about ' + peak('LYS') + ' Å out.',
+    return { t: 'Amino acid depth in the bilayer', p: 'Across ' + num(DB.pdb.length) + ' simulations, tryptophan gathers about ' + peak('TRP') + ' Å from the bilayer centre, just inside the lipid phosphates (dotted). Leucine fills the hydrophobic core, and lysine sits beyond the phosphates, about ' + peak('LYS') + ' Å out.',
       body: svg + '<div class="hlegend">' + show.map(function (a) { return '<span class="key ' + a[2] + '"><i></i>' + a[1] + '</span>'; }).join('') + '</div>', more: [href('stats'), 'All twenty amino acids, and how often each touches lipid and water'] };
   }
   function findMethods(g) {
@@ -359,7 +359,7 @@
       ticks.map(function (yr) { return '<text class="xtick" x="' + X(yr - y0) + '" y="' + (FH - B + 14) + '" text-anchor="middle">' + yr + '</text>'; }).join('') +
       '<rect class="partial" x="' + X(full) + '" y="' + T + '" width="' + (X(last) - X(full)) + '" height="' + (FH - T - B) + '"><title>' + (y0 + last) + ' so far</title></rect>' +
       line(per.xray, 's1') + line(per.em, 's2') + '</svg>';
-    return { t: 'The cryo-EM era', p: 'Cryo-EM overtook X-ray crystallography as the main source of new membrane proteins in ' + (y0 + cross) + '. In ' + (y0 + full) + ' it gave ' + num(per.em[full]) + ' of the ' + num(per.all[full]) + ' proteins seen for the first time, and X-ray ' + num(per.xray[full]) + '.',
+    return { t: 'Cryo-EM and X-ray structures', p: 'Cryo-EM overtook X-ray crystallography as the main source of new membrane proteins in ' + (y0 + cross) + '. In ' + (y0 + full) + ' it gave ' + num(per.em[full]) + ' of the ' + num(per.all[full]) + ' proteins seen for the first time, and X-ray ' + num(per.xray[full]) + '.',
       body: svg + '<div class="hlegend"><span class="key s1"><i></i>X-ray</span><span class="key s2"><i></i>Cryo-EM</span><span class="key"><span class="sw-partial"></span>' + (y0 + last) + ' so far</span></div>', more: [href('stats'), 'How the database has grown'] };
   }
   function findThick() {
@@ -383,7 +383,7 @@
       '<line class="phos" x1="' + X(med) + '" x2="' + X(med) + '" y1="' + T + '" y2="' + (FH - B) + '"/>' +
       [20, 25, 30, 35, 40, 45].map(function (z) { return '<text class="xtick" x="' + X(z) + '" y="' + (FH - B + 14) + '" text-anchor="middle">' + z + '</text>'; }).join('') +
       '<text class="xtick" x="' + (FW - R) + '" y="' + (FH - 2) + '" text-anchor="end">bilayer thickness next to the protein, Å</text></svg>';
-    return { t: 'Proteins shape their membrane', p: 'Next to the protein, the bilayer is typically ' + med.toFixed(1) + ' Å thick (dotted)' + (bb && gp ? '. β-barrel outer membrane proteins thin it to about ' + bb + ' Å, while GPCRs hold it at about ' + gp + ' Å.' : ', and each protein thins or thickens it to fit.'),
+    return { t: 'Bilayer thickness', p: 'Next to the protein, the bilayer is typically ' + med.toFixed(1) + ' Å thick (dotted)' + (bb && gp ? '. β-barrel outer membrane proteins thin it to about ' + bb + ' Å, while GPCRs hold it at about ' + gp + ' Å.' : ', and each protein thins or thickens it to fit.'),
       body: svg, more: [href('methods'), 'How the thickness is measured'] };
   }
   function findContacts(d) {
@@ -405,7 +405,7 @@
     var nm = { ALA: 'alanine', ARG: 'arginine', ASN: 'asparagine', ASP: 'aspartate', CYS: 'cysteine', GLN: 'glutamine', GLU: 'glutamate', GLY: 'glycine', HIS: 'histidine', ILE: 'isoleucine', LEU: 'leucine', LYS: 'lysine', MET: 'methionine', PHE: 'phenylalanine', PRO: 'proline', SER: 'serine', THR: 'threonine', TRP: 'tryptophan', TYR: 'tyrosine', VAL: 'valine' };
     var tt = nm[top(rows[0])] || top(rows[0]), th = nm[top(rows[1])] || top(rows[1]), tw = nm[top(rows[2])] || top(rows[2]);
     var lead = tt === th ? cap(tt) + ' leads in both the tails and the head groups, and ' + tw + ' in the water.' : cap(tt) + ' leads in the tails, ' + th + ' at the head groups and ' + tw + ' in the water.';
-    return { t: 'Who touches what', p: 'How often each amino acid meets lipid tails, head groups and water, darker for more. ' + lead,
+    return { t: 'Amino acid contacts with lipid and water', p: 'How often each amino acid meets lipid tails, head groups and water, darker for more. ' + lead,
       body: svg, more: [href('stats'), 'Contacts with each part of the lipid'] };
   }
   function findCycle(el, slides) {
@@ -434,9 +434,9 @@
     var roots = [['organism', 'organism', 'Organisms', 'By the source species of the membrane chains'],
       ['topology', 'topology', 'Membrane topology', 'By the number of transmembrane helices or β-strands'], ['ligand', 'ligand', 'Bound ligands', 'Structures sharing a ligand, lipid, detergent or ion'],
       ['mpm', 'membrane_proteins', 'MemProtMD groups', 'Fold and family groups assigned from the simulations'], ['TCDB', 'TCDB', 'Transporter Classification Database', 'Channels, carriers and pumps by transport mechanism'], ['mpstruc', 'mpstruc', 'mpstruc', 'Membrane proteins of known structure, curated by family']];
-    /* a random entry with an image, beside the introduction on wide screens; it can open in 3D in place */
+    /* an entry picked at random, with an image, beside the introduction on wide screens; it can open in 3D in place */
     var pool = DB.pdb.filter(function (r) { return !NOT[r[0]]; }), nw = pool.length ? pool[Math.floor(Math.random() * pool.length)] : null;
-    var card = nw ? '<aside class="hero-new" aria-label="Random entry"><span class="eyebrow">Random entry</span><div class="well herowell" id="mol-host" data-compact="1"><a class="hero-img" href="' + refHref('PDB', nw[0]) + '">' + imgTag('pdbhero', nw[0], '', 'PDB ' + nw[0] + ' in its simulated bilayer') + '</a>' +
+    var card = nw ? '<aside class="hero-new" aria-label="A structure from the database"><div class="well herowell" id="mol-host" data-compact="1"><a class="hero-img" href="' + refHref('PDB', nw[0]) + '">' + imgTag('pdbhero', nw[0], '', 'PDB ' + nw[0] + ' in its simulated bilayer') + '</a>' +
       '<button type="button" class="btn mol-open" id="mol-open"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 17 6v8l-7 4-7-4V6z M10 2v8m0 0 7-4m-7 4-7-4m7 4v8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>3D view</button></div><a class="t" href="' + refHref('PDB', nw[0]) + '">' + ttl(pdbTitle(nw[1], nw[0])) + '</a><span class="k">PDB ' + esc(PID(nw[0])) + (nw[5] ? ' · released ' + esc(fmtDate(nw[5])) : '') + '</span><div id="mol-ctrl"></div></aside>' : '';
     var h = '<div class="stack-lg"><section class="hero"><div class="hero-main stack"><img class="hero-mark" src="../images/research-tools/memprotmd-wordmark.svg" alt="MemProtMD"><h1>Membrane proteins, simulated in their lipid bilayer</h1>' +
       '<p class="lede">Every intrinsic membrane protein structure in the Protein Data Bank, inserted into a lipid bilayer by coarse-grained self-assembly molecular dynamics. Browse the analysis, or download the files to run your own coarse-grained and atomistic simulations.</p>' +
