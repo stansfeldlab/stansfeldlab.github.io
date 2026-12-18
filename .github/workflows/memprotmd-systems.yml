@@ -278,6 +278,7 @@ jobs:
             work/${{ matrix.id }}/exit.status
             work/${{ matrix.id }}/trial*.log
             work/${{ matrix.id }}/sidecheck*.json
+            work/${{ matrix.id }}/${{ matrix.id }}-ready.pdb
             work/${{ matrix.id }}/${{ matrix.id }}-prepared.pdb
             work/${{ matrix.id }}/${{ matrix.id }}-deposited.cif
             work/${{ matrix.id }}/${{ matrix.id }}.pdb
