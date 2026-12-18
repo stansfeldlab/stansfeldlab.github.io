@@ -1,5 +1,5 @@
 name: Publish MemProtMD systems
-# Publishes reviewed entries of one successful "MemProtMD systems" run to s3://memprotmd-data/pdb/pdb_0000<id>/:
+# Publishes reviewed entries of one "MemProtMD systems" run (or of a "MemProtMD systems assemble" run of one) to s3://memprotmd-data/pdb/pdb_0000<id>/:
 # staged datasets become validated with the review statement recorded, layout.py check must pass, uploads are
 # create-only with a SHA-256 checksum and verified afterwards, and the entry's metadata.json goes last (the website
 # shows an entry only through it). Published entries are never changed.
@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       systems_run_id:
-        description: Run ID of a "MemProtMD systems" run whose outputs were reviewed
+        description: Run ID of a "MemProtMD systems" or "MemProtMD systems assemble" run whose outputs were reviewed
         required: true
       ids:
         description: IDs to publish (comma or space separated)
@@ -38,9 +38,13 @@ jobs:
           set -euo pipefail
           [[ "$RUN" =~ ^[0-9]+$ ]] || { echo "::error::systems_run_id must be a number"; exit 1; }
           [[ "$IDS" =~ ^[0-9a-zA-Z,\ ]+$ ]] || { echo "::error::ids must be PDB IDs"; exit 1; }
-          read -r path status < <(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN" --jq '"\(.path) \(.status)"')
-          [ "$path" = .github/workflows/memprotmd-systems.yml ] || { echo "::error::run $RUN is $path, not MemProtMD systems"; exit 1; }
+          read -r path status branch < <(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN" --jq '"\(.path) \(.status) \(.head_branch)"')
+          case "$path" in
+            .github/workflows/memprotmd-systems.yml|.github/workflows/memprotmd-systems-assemble.yml) ;;
+            *) echo "::error::run $RUN is $path, not MemProtMD systems or MemProtMD systems assemble"; exit 1;;
+          esac
           [ "$status" = completed ] || { echo "::error::run $RUN is $status"; exit 1; }
+          [ "$branch" = main ] || { echo "::error::run $RUN ran on $branch, not main"; exit 1; }
       - uses: actions/checkout@v5
         with:
           sparse-checkout: |

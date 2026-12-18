@@ -79,6 +79,25 @@ def segments(path, cutoff=2.0):
     return collections.Counter(' '.join(x) for x in segs)
 
 
+def bb_rmsd(path):
+    """Backbone RMSD rows of CG2AT's structure_quality.dat: chain, de novo, aligned. A row CG2AT left incomplete (no
+    aligned value when it wrote no aligned structure) is kept with the missing values as None, not read as a crash."""
+    out = []
+    for line in open(path, errors='replace'):
+        if not re.match(r'\s+\d+\s', line):
+            continue
+        x = line.split()
+        vals = []
+        for v in x[1:3]:
+            try:
+                vals.append(float(v))
+            except ValueError:
+                vals.append(None)
+        vals += [None] * (2 - len(vals))
+        out.append({'chain': x[0], 'de_novo': vals[0], 'aligned': vals[1]})
+    return out
+
+
 def main(pid, wd, out):
     r = {'id': pid}
     r['exit'] = open(os.path.join(wd, 'exit.status')).read().strip() if os.path.exists(os.path.join(wd, 'exit.status')) else 'missing'
@@ -131,8 +150,7 @@ def main(pid, wd, out):
         problems.append('no topol.top')
     q = os.path.join(wd, f'{pid}_CG2AT', 'FINAL', 'structure_quality.dat')
     if os.path.exists(q):
-        rows = [l.split() for l in open(q) if re.match(r'\s+\d+\s', l)]
-        r['bb_rmsd'] = [{'chain': x[0], 'de_novo': float(x[1]), 'aligned': float(x[2])} for x in rows]
+        r['bb_rmsd'] = bb_rmsd(q)
     if r['exit'] != '0':
         problems.append(f'exit {r["exit"]}')
     r['problems'] = problems

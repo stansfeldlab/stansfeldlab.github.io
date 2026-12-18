@@ -1,0 +1,79 @@
+name: MemProtMD systems assemble
+# Assembles the entries of an earlier "MemProtMD systems" run again from that run's own artifacts (its plan and its
+# build-<id>-<membrane> builds), with tools/memprotmd-systems/assemble_all.sh as on main. Nothing is rebuilt. Use it
+# for a run whose assembly failed or was not kept; the systems artifact it makes can be published with
+# memprotmd-systems-publish.yml (give this run's ID). Each assembled dataset still records the run that built it.
+run-name: "MemProtMD systems assemble: run ${{ inputs.systems_run_id }}"
+on:
+  workflow_dispatch:
+    inputs:
+      systems_run_id:
+        description: Run ID of the "MemProtMD systems" run whose builds to assemble
+        required: true
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: memprotmd-systems-assemble-${{ inputs.systems_run_id }}
+  cancel-in-progress: false
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      SOURCE: ${{ inputs.systems_run_id }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Check the systems run and list its builds
+        id: source
+        run: |
+          set -euo pipefail
+          [[ "$SOURCE" =~ ^[0-9]+$ ]] || { echo "::error::systems_run_id must be a number"; exit 1; }
+          read -r path status branch < <(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE" --jq '"\(.path) \(.status) \(.head_branch)"')
+          [ "$path" = .github/workflows/memprotmd-systems.yml ] || { echo "::error::run $SOURCE is $path, not MemProtMD systems"; exit 1; }
+          [ "$status" = completed ] || { echo "::error::run $SOURCE is $status"; exit 1; }
+          [ "$branch" = main ] || { echo "::error::run $SOURCE ran on $branch, not main"; exit 1; }
+          # the build jobs are named "build (<id>, <storage>, <membrane>[, <expect_flip>])"
+          builds=$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE/jobs?per_page=100" --jq '.jobs[].name' \
+            | sed -nE 's/^build \(([0-9a-z]{4,8}), ([0-9a-z_]+), ([a-z_]+).*/\1 \2 \3/p' \
+            | jq -Rsc 'split("\n") | map(select(length > 0) | split(" ") | {id: .[0], storage: .[1], membrane: .[2]})')
+          [ "$(jq length <<< "$builds")" -gt 0 ] || { echo "::error::run $SOURCE has no build jobs"; exit 1; }
+          echo "builds=$builds" >> "$GITHUB_OUTPUT"
+          echo "Run $SOURCE: $(jq -r '[.[].id] | unique | length' <<< "$builds") entries, $(jq length <<< "$builds") builds"
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            tools/memprotmd-layout
+            tools/memprotmd-views
+            tools/memprotmd-systems
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install --quiet numpy scipy && python3 -I -c 'import numpy, scipy'
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ inputs.systems_run_id }}
+          github-token: ${{ github.token }}
+          pattern: build-*
+          path: builds
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ inputs.systems_run_id }}
+          github-token: ${{ github.token }}
+          name: plan
+          path: plan
+      - name: Assemble each entry
+        env:
+          BUILDS: ${{ steps.source.outputs.builds }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ inputs.systems_run_id }}
+        run: bash tools/memprotmd-systems/assemble_all.sh
+      # kept even when some entries failed, so the ones that were assembled can be reviewed and published
+      - if: always() && steps.source.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: systems
+          retention-days: 30
+          if-no-files-found: error
+          path: |
+            out
+            plan
