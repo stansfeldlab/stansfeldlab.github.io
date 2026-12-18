@@ -175,3 +175,23 @@ def test_short_piece_moved_but_unambiguous_is_placed(tmp_path):
     r = run_map(str(tmp_path), out, [('A', seq, helix(len(seq)))])
     short = [c for c in r['chains'] if c['residues'] == 2]
     assert r['all_mapped'] and all(c['from'] == '115' and 2.9 < c['ca_rmsd'] < 3.1 for c in short)
+
+
+def test_cg2at_without_final_structure_is_recorded_as_a_failure(tmp_path):
+    """Pilot run, 2ZLD and five other entries: CG2AT stopped before writing final_cg2at_aligned.pdb and left a
+    structure_quality.dat row with no aligned value. The check must record the failure, not crash."""
+    wd = tmp_path
+    (wd / 'prepare.json').write_text(json.dumps({'residues': 10, 'known_cg2at_mismatch': False}))
+    (wd / 'exit.status').write_text('1\n')
+    (wd / 'trial.log').write_text("FileNotFoundError: [Errno 2] No such file or directory: "
+                                  "'2zld_CG2AT/FINAL/final_cg2at_aligned.pdb'\n")
+    final = wd / '2zld_CG2AT' / 'FINAL'
+    final.mkdir(parents=True)
+    (final / 'structure_quality.dat').write_text('   chain   de novo   aligned\n   0   1.234\n   1   0.987   0.654\n')
+    out = wd / 'result.json'
+    verify_output.main('2zld', str(wd), str(out))
+    r = json.load(open(out))
+    assert r['outcome'] == 'fail'
+    assert 'no final system' in r['problems'] and 'exit 1' in r['problems']
+    assert r['bb_rmsd'] == [{'chain': '0', 'de_novo': 1.234, 'aligned': None},
+                            {'chain': '1', 'de_novo': 0.987, 'aligned': 0.654}]
