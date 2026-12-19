@@ -999,12 +999,6 @@ def main(site, dry):
                 changed_ids.append(pid)
             csvt = get(DATA + 'simulations/%s_default_dppc/files/contacts/relative_z_histogram.csv' % pid)
             p = profile(csvt.decode('utf-8', 'replace')) if csvt else None
-            if not dry:
-                img = get(DATA + 'databases/PDB/thumbs/%s_250.jpg' % pid)
-                if img:
-                    os.makedirs(os.path.join(site, 'thumbs', 'pdb'), exist_ok=True)
-                    with open(os.path.join(site, 'thumbs', 'pdb', sid[pid] + '.jpg'), 'wb') as f:
-                        f.write(img)
         else:
             p = (prev or {}).get('prof')
         if p:
