@@ -2,7 +2,7 @@ name: MemProtMD copy structures to S3
 # Copies each DPPC simulation's structure files (web_vis, cg, at, distortions and the three contacts PDBs) from
 # Oxford's file storage to s3://memprotmd-data/pdb/<entry>/memprotmd/dppc/structures/<name>.pdb, gzipped with
 # Content-Encoding: gzip (tools/memprotmd-simfiles/copy_structures.py). Create-only: an existing object is never
-# replaced, only checked, so a run can be repeated to fill gaps. The S3 session lasts an hour, so each job starts no
+# replaced; files already stored are skipped unless 'refetch' is set, so a run can be repeated to fill gaps. The S3 session lasts an hour, so each job starts no
 # new file after 50 minutes; files left are listed as 'not attempted' and the next run picks them up. Start with a
 # few IDs, then batches.
 on:
@@ -17,6 +17,10 @@ on:
         default: "1"
       dry_run:
         description: Fetch, check and pack only; send nothing to S3
+        type: boolean
+        default: false
+      refetch:
+        description: Fetch files already stored again and compare them (otherwise they are skipped)
         type: boolean
         default: false
 permissions:
@@ -84,10 +88,11 @@ jobs:
       - name: Copy, then check every object
         env:
           DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
+          REFETCH: ${{ inputs.refetch && '--refetch' || '' }}
         run: |
           set -euo pipefail
           code=0
-          python3 -I tools/memprotmd-simfiles/copy_structures.py memprotmd "$IDS" "$K" "$N" "results-$K.tsv" --minutes=50 $DRY | tee out.txt || code=$?
+          python3 -I tools/memprotmd-simfiles/copy_structures.py memprotmd "$IDS" "$K" "$N" "results-$K.tsv" --minutes=50 $DRY $REFETCH | tee out.txt || code=$?
           { echo "### Shard $K of $N"; echo; echo '```'; tail -60 out.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           test "$code" = 0
       - uses: actions/upload-artifact@v4

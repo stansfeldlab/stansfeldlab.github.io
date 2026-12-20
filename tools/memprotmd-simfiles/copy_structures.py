@@ -14,11 +14,12 @@ Oxford does not have (404) is recorded as missing, not as an error. Files are st
 with Content-Encoding: gzip, so the URL still ends .pdb and browsers unpack them. The object carries the size and
 SHA-256 of the unpacked file as metadata (bytes, sha256) and the SHA-256 of the stored bytes as its S3 checksum.
 
-Uploads are create-only (If-None-Match: *): an existing object is never replaced, only checked against the file just
-fetched (unpacked SHA-256). Every object is checked afterwards with HeadObject. A run can therefore be repeated or
-stopped and started again. Writes RESULTS.tsv, one row per file; exits 1 if any file is neither verified nor missing.
+Uploads are create-only (If-None-Match: *): an existing object is never replaced. Every object is checked after upload
+with HeadObject. An object already stored by this script (gzip encoding, unpacked size and SHA-256 in its metadata) is
+not fetched from Oxford again: it was checked when it was written, and a repeated run only fills the gaps. With
+--refetch, every file is fetched again and compared with what is stored. Writes RESULTS.tsv, one row per file; exits 1 if any file is neither verified nor missing.
 
-Usage: copy_structures.py SITE IDS SHARD NSHARDS RESULTS.tsv [--dry-run] [--minutes=M]
+Usage: copy_structures.py SITE IDS SHARD NSHARDS RESULTS.tsv [--dry-run] [--minutes=M] [--refetch]
   SITE      the site directory (memprotmd), for data/index.json and each entry's folder name
   IDS       'all' or entry IDs (pdb_00001a0s or 1a0s), comma or space separated
   SHARD/NSHARDS   this job's share of the IDs
@@ -88,10 +89,22 @@ def b64(hexs):
     return base64.b64encode(bytes.fromhex(hexs)).decode()
 
 
+REFETCH = False
+
+
 def copy_file(s3, sid, folder, name):
     """One row of the results: entry, file, unpacked bytes, unpacked sha256, stored bytes, result."""
     url = ORIGIN + '%s/files/structures/%s.pdb' % (folder, name)
     key = 'pdb/%s/memprotmd/dppc/structures/%s.pdb' % (sid, name)
+    if s3 is not None and not REFETCH:
+        try:
+            h = head(s3, key)
+        except Exception as e:
+            return [sid, name, '', '', '', 'error: %s: %s' % (type(e).__name__, str(e)[:150])]
+        meta = (h or {}).get('Metadata') or {}
+        if h is not None and h.get('ContentEncoding') == 'gzip' and re.fullmatch(r'[0-9a-f]{64}', meta.get('sha256', '')) \
+                and meta.get('bytes', '').isdigit():
+            return [sid, name, meta['bytes'], meta['sha256'], str(h['ContentLength']), 'already present, verified when written']
     raw, why = fetch(url)
     if raw is None:
         return [sid, name, '', '', '', 'missing at Oxford' if why == 'missing' else 'error: fetch: ' + why]
@@ -185,6 +198,7 @@ def main(site, ids, shard, nshards, results, dry=False, minutes=None):
 if __name__ == '__main__':
     a = [x for x in sys.argv[1:] if not x.startswith('--')]
     mins = next((float(x.split('=')[1]) for x in sys.argv[1:] if x.startswith('--minutes=')), None)
+    REFETCH = '--refetch' in sys.argv
     if len(a) != 5:
         sys.exit(__doc__)
     main(*a, dry='--dry-run' in sys.argv, minutes=mins)
