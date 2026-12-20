@@ -1135,16 +1135,19 @@ def main(site, dry):
     old_stats = load(stats_path, None)
     stats = contact_stats() or old_stats
 
-    # thickness histograms per MemProtMD group
-    thick = old.get('thick') or {}
-    st = get(DATA + 'databases/mpm/stats.csv')
-    if st:
-        t = collections.defaultdict(dict)
-        for r in csv.DictReader(io.StringIO(st.decode('utf-8', 'replace'))):
-            if r.get('metric') == 'thickness':
-                t[r['accession']][r['bin']] = num(r['density'])
-        if t:
-            thick = dict(t)
+    # thickness histograms per MemProtMD group: the annular thickness of each member's simulation, in 0.5 A bins.
+    # Oxford's databases/mpm/stats.csv holds the same histograms (2026-12-19: 1 of 10 groups identical, the rest
+    # differing only by entries simulated since it was written); built here, they follow every new simulation.
+    thick = {}
+    for c in cols.get('mpm', []):
+        h = collections.Counter()
+        for pid in c[5].split():
+            v = ((sim_by.get(pid) or {}).get('thinning') or {}).get('annular_thickness')
+            if isinstance(v, (int, float)) and math.isfinite(v):
+                h['%.1f' % (round(v * 2) / 2)] += 1
+        if h:
+            thick[c[0]] = {b: float(h[b]) for b in sorted(h, key=float)}
+    thick = thick or old.get('thick') or {}
 
     def row(pid, r):
         sub = r.get('subtitle') if r.get('subtitle') and r.get('subtitle') != r.get('title') else 0
