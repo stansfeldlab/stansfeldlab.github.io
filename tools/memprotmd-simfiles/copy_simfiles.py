@@ -1,26 +1,29 @@
 #!/usr/bin/env python3
-"""Copy each MemProtMD DPPC simulation's structure files from Oxford's file storage to
-s3://memprotmd-data/pdb/<entry>/memprotmd/dppc/structures/<name>.pdb.
+"""Copy MemProtMD DPPC simulation files from Oxford's file storage to s3://memprotmd-data/pdb/<entry>/memprotmd/dppc/.
 
-The files, all from <oxford>/simulations/<folder>/files/structures/:
-  web_vis.pdb                       the snapshot the site's 3D view shows
-  cg.pdb                            the coarse-grained system at the end of the simulation
-  at.pdb                            the atomistic conversion of that system (MemProtMD's own, not CCD2MD's)
-  distortions.pdb                   the bilayer distortion around the protein
-  group_{head,tail,solvent}.contacts.pdb   the protein with contacts to lipid heads, tails and solvent
+Three sets, each from <oxford>/simulations/<folder>/:
+  structures  files/structures/{web_vis,cg,at,distortions,group_{head,tail,solvent}.contacts}.pdb
+              -> structures/<name>.pdb
+  data        files/contacts/{by_resid_postprocess,relative_z_histogram}.csv -> contacts/<name>.csv
+              {thinning,build_ss_topology,leaflet_summary,sim_validate,sim_complete}.latest.yml -> analysis/<name>.latest.yml
+  images      images/<view>.jpg (the 12 views the entry page shows) -> images/<view>.jpg
 
-Each file is checked as it arrives: HTTP 200, as many bytes as the server announced, and PDB records inside. A file
-Oxford does not have (404) is recorded as missing, not as an error. Files are stored gzipped (level 9, no time stamp)
-with Content-Encoding: gzip, so the URL still ends .pdb and browsers unpack them. The object carries the size and
-SHA-256 of the unpacked file as metadata (bytes, sha256) and the SHA-256 of the stored bytes as its S3 checksum.
+Each file is checked as it arrives: HTTP 200, as many bytes as the server announced, and the right kind of content
+(PDB: ATOM or HETATM records; CSV: a header row with commas; YAML: a key; JPEG: the JPEG signature). A file Oxford
+does not have (404) is recorded as missing, not as an error. PDB, CSV and YAML files are stored gzipped (level 9, no
+time stamp) with Content-Encoding: gzip, so the URL keeps its name and browsers unpack them; JPEGs are stored as they
+are. Every object carries the size and SHA-256 of the file as Oxford serves it as metadata (bytes, sha256) and the
+SHA-256 of the stored bytes as its S3 checksum.
 
 Uploads are create-only (If-None-Match: *): an existing object is never replaced. Every object is checked after upload
-with HeadObject. An object already stored by this script (gzip encoding, unpacked size and SHA-256 in its metadata) is
-not fetched from Oxford again: it was checked when it was written, and a repeated run only fills the gaps. With
---refetch, every file is fetched again and compared with what is stored. Writes RESULTS.tsv, one row per file; exits 1 if any file is neither verified nor missing.
+with HeadObject. An object already stored by this script (its encoding, and size and SHA-256 in its metadata) is not
+fetched from Oxford again: it was checked when it was written, and a repeated run only fills the gaps. With
+--refetch, every file is fetched again and compared with what is stored. Writes RESULTS.tsv, one row per file; exits
+1 if any file is neither verified nor missing.
 
-Usage: copy_structures.py SITE IDS SHARD NSHARDS RESULTS.tsv [--dry-run] [--minutes=M] [--refetch]
+Usage: copy_simfiles.py SITE SET IDS SHARD NSHARDS RESULTS.tsv [--dry-run] [--minutes=M] [--refetch]
   SITE      the site directory (memprotmd), for data/index.json and each entry's folder name
+  SET       structures, data or images
   IDS       'all' or entry IDs (pdb_00001a0s or 1a0s), comma or space separated
   SHARD/NSHARDS   this job's share of the IDs
   --dry-run fetch, check and pack, but send nothing to S3
@@ -41,9 +44,24 @@ from concurrent.futures import ThreadPoolExecutor
 
 BUCKET = 'memprotmd-data'
 ORIGIN = 'https://memprotmd.bioch.ox.ac.uk/data/memprotmd/simulations/'
-NAMES = ['web_vis', 'cg', 'at', 'distortions', 'group_head.contacts', 'group_tail.contacts', 'group_solvent.contacts']
-UA = {'User-Agent': 'memprotmd-copy-structures (GitHub Actions)'}
-RECORD = re.compile(rb'^(ATOM  |HETATM)', re.M)
+VIEWS = ['top-distortions', 'front-distortions', 'bottom-distortions', 'front-cg_lipids', 'front-at_lipids', 'front-cartoon'] + \
+        ['front-contacts-%s-%s' % (g, r) for g in ('head', 'tail', 'solvent') for r in ('cartoon', 'surface')]
+# set -> [(path under the simulation folder, path under memprotmd/dppc/, kind)]
+SETS = {
+    'structures': [('files/structures/%s.pdb' % n, 'structures/%s.pdb' % n, 'pdb') for n in
+                   ['web_vis', 'cg', 'at', 'distortions', 'group_head.contacts', 'group_tail.contacts', 'group_solvent.contacts']],
+    'data': [('files/contacts/%s.csv' % n, 'contacts/%s.csv' % n, 'csv') for n in ('by_resid_postprocess', 'relative_z_histogram')] +
+            [('%s.latest.yml' % n, 'analysis/%s.latest.yml' % n, 'yml') for n in
+             ('thinning', 'build_ss_topology', 'leaflet_summary', 'sim_validate', 'sim_complete')],
+    'images': [('images/%s.jpg' % v, 'images/%s.jpg' % v, 'jpg') for v in VIEWS],
+}
+KIND = {   # content check, content type, stored gzipped
+    'pdb': (re.compile(rb'^(ATOM  |HETATM)', re.M), 'chemical/x-pdb', True),
+    'csv': (re.compile(rb'\A[^\n]*,[^\n]*\n'), 'text/csv', True),
+    'yml': (re.compile(rb'^[A-Za-z_][^\n:]*:', re.M), 'application/yaml', True),
+    'jpg': (re.compile(rb'\A\xff\xd8\xff'), 'image/jpeg', False),
+}
+UA = {'User-Agent': 'memprotmd-copy-simfiles (GitHub Actions)'}
 
 
 def site_id(i):
@@ -51,7 +69,7 @@ def site_id(i):
     return i if i.startswith('pdb_') else 'pdb_0000' + i
 
 
-def fetch(url, tries=6):
+def fetch(url, kind, tries=6):
     """(bytes, None), (None, 'missing'), or (None, reason) after every try failed."""
     why = None
     for k in range(tries):
@@ -61,8 +79,8 @@ def fetch(url, tries=6):
                 raw = r.read()
             if want is not None and len(raw) != int(want):
                 why = 'short read: %d of %s bytes' % (len(raw), want)
-            elif not RECORD.search(raw):
-                why = 'no ATOM or HETATM records'
+            elif not KIND[kind][0].search(raw):
+                why = 'not a %s file' % kind
             else:
                 return raw, None
         except urllib.error.HTTPError as e:
@@ -92,26 +110,28 @@ def b64(hexs):
 REFETCH = False
 
 
-def copy_file(s3, sid, folder, name):
-    """One row of the results: entry, file, unpacked bytes, unpacked sha256, stored bytes, result."""
-    url = ORIGIN + '%s/files/structures/%s.pdb' % (folder, name)
-    key = 'pdb/%s/memprotmd/dppc/structures/%s.pdb' % (sid, name)
+def copy_file(s3, sid, folder, src, dest, kind):
+    """One row of the results: entry, file, bytes, sha256, stored bytes, result."""
+    url = ORIGIN + '%s/%s' % (folder, src)
+    key = 'pdb/%s/memprotmd/dppc/%s' % (sid, dest)
+    check, ctype, packed = KIND[kind]
+    enc = 'gzip' if packed else None
     if s3 is not None and not REFETCH:
         try:
             h = head(s3, key)
         except Exception as e:
-            return [sid, name, '', '', '', 'error: %s: %s' % (type(e).__name__, str(e)[:150])]
+            return [sid, dest, '', '', '', 'error: %s: %s' % (type(e).__name__, str(e)[:150])]
         meta = (h or {}).get('Metadata') or {}
-        if h is not None and h.get('ContentEncoding') == 'gzip' and re.fullmatch(r'[0-9a-f]{64}', meta.get('sha256', '')) \
+        if h is not None and h.get('ContentEncoding') == enc and re.fullmatch(r'[0-9a-f]{64}', meta.get('sha256', '')) \
                 and meta.get('bytes', '').isdigit():
-            return [sid, name, meta['bytes'], meta['sha256'], str(h['ContentLength']), 'already present, verified when written']
-    raw, why = fetch(url)
+            return [sid, dest, meta['bytes'], meta['sha256'], str(h['ContentLength']), 'already present, verified when written']
+    raw, why = fetch(url, kind)
     if raw is None:
-        return [sid, name, '', '', '', 'missing at Oxford' if why == 'missing' else 'error: fetch: ' + why]
+        return [sid, dest, '', '', '', 'missing at Oxford' if why == 'missing' else 'error: fetch: ' + why]
     sha = hashlib.sha256(raw).hexdigest()
-    gz = gzip.compress(raw, compresslevel=9, mtime=0)
-    gsha = hashlib.sha256(gz).hexdigest()
-    row = [sid, name, str(len(raw)), sha, str(len(gz))]
+    body = gzip.compress(raw, compresslevel=9, mtime=0) if packed else raw
+    bsha = hashlib.sha256(body).hexdigest()
+    row = [sid, dest, str(len(raw)), sha, str(len(body))]
     if s3 is None:
         return row + ['dry run, packed']
     try:
@@ -119,10 +139,11 @@ def copy_file(s3, sid, folder, name):
         h = head(s3, key)
         action = 'already present'
         if h is None:
+            extra = {'ContentEncoding': enc} if enc else {}
             try:
-                s3.put_object(Bucket=BUCKET, Key=key, Body=gz, IfNoneMatch='*', ChecksumAlgorithm='SHA256',
-                              ChecksumSHA256=b64(gsha), ContentType='chemical/x-pdb', ContentEncoding='gzip',
-                              Metadata={'sha256': sha, 'bytes': str(len(raw))})
+                s3.put_object(Bucket=BUCKET, Key=key, Body=body, IfNoneMatch='*', ChecksumAlgorithm='SHA256',
+                              ChecksumSHA256=b64(bsha), ContentType=ctype, Metadata={'sha256': sha, 'bytes': str(len(raw))},
+                              **extra)
                 action = 'uploaded'
             except ClientError as e:
                 if e.response['Error']['Code'] not in ('PreconditionFailed', 'ConditionalRequestConflict'):
@@ -133,16 +154,18 @@ def copy_file(s3, sid, folder, name):
         meta = h.get('Metadata') or {}
         if meta.get('sha256') != sha or meta.get('bytes') != str(len(raw)):
             return row + ['error: %s; stored file is a different one (sha256 %s)' % (action, meta.get('sha256'))]
-        if action == 'uploaded' and (h['ContentLength'] != len(gz) or h.get('ChecksumSHA256') != b64(gsha)):
+        if action == 'uploaded' and (h['ContentLength'] != len(body) or h.get('ChecksumSHA256') != b64(bsha)):
             return row + ['error: uploaded; stored size or checksum does not match']
-        if h.get('ContentEncoding') != 'gzip':
-            return row + ['error: %s; stored without Content-Encoding gzip' % action]
+        if h.get('ContentEncoding') != enc:
+            return row + ['error: %s; stored with Content-Encoding %s' % (action, h.get('ContentEncoding'))]
         return row + [action + ', verified']
     except Exception as e:  # report and carry on; the run fails at the end
         return row + ['error: %s: %s' % (type(e).__name__, str(e)[:150])]
 
 
-def main(site, ids, shard, nshards, results, dry=False, minutes=None):
+def main(site, which, ids, shard, nshards, results, dry=False, minutes=None):
+    if which not in SETS:
+        sys.exit('SET must be one of ' + ', '.join(SETS))
     idx = json.load(open(os.path.join(site, 'data', 'index.json')))
     known = sorted(r[0] for r in idx['pdb'])
     if ids.strip().lower() == 'all':
@@ -159,7 +182,7 @@ def main(site, ids, shard, nshards, results, dry=False, minutes=None):
         folder = e.get('files')
         if not folder or not re.fullmatch(r'[0-9a-z_]+_default_dppc', folder):
             sys.exit('%s: no simulation folder in its entry record' % sid)
-        jobs += [(sid, folder, n) for n in NAMES]
+        jobs += [(sid, folder) + f for f in SETS[which]]
     s3 = None
     if not dry:
         import boto3
@@ -170,7 +193,7 @@ def main(site, ids, shard, nshards, results, dry=False, minutes=None):
 
     def work(j):
         if minutes and time.time() - t0 > minutes * 60:
-            return [j[0], j[2], '', '', '', 'not attempted (time limit)']
+            return [j[0], j[3], '', '', '', 'not attempted (time limit)']
         return copy_file(s3, *j)
     with ThreadPoolExecutor(4) as pool:   # gentle on Oxford's server
         for i, r in enumerate(pool.map(work, jobs)):
@@ -199,6 +222,6 @@ if __name__ == '__main__':
     a = [x for x in sys.argv[1:] if not x.startswith('--')]
     mins = next((float(x.split('=')[1]) for x in sys.argv[1:] if x.startswith('--minutes=')), None)
     REFETCH = '--refetch' in sys.argv
-    if len(a) != 5:
+    if len(a) != 6:
         sys.exit(__doc__)
     main(*a, dry='--dry-run' in sys.argv, minutes=mins)

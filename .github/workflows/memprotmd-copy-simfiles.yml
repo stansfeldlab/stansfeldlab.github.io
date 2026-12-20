@@ -1,13 +1,21 @@
-name: MemProtMD copy structures to S3
-# Copies each DPPC simulation's structure files (web_vis, cg, at, distortions and the three contacts PDBs) from
-# Oxford's file storage to s3://memprotmd-data/pdb/<entry>/memprotmd/dppc/structures/<name>.pdb, gzipped with
-# Content-Encoding: gzip (tools/memprotmd-simfiles/copy_structures.py). Create-only: an existing object is never
-# replaced; files already stored are skipped unless 'refetch' is set, so a run can be repeated to fill gaps. The S3 session lasts an hour, so each job starts no
-# new file after 50 minutes; files left are listed as 'not attempted' and the next run picks them up. Start with a
-# few IDs, then batches.
+name: MemProtMD copy simulation files to S3
+# Copies the DPPC simulations' files from Oxford's file storage to s3://memprotmd-data/pdb/<entry>/memprotmd/dppc/
+# (tools/memprotmd-simfiles/copy_simfiles.py), one set at a time:
+#   structures  web_vis, cg, at, distortions and the three contacts PDBs -> structures/, gzipped
+#   data        the per-residue and depth CSVs and the analysis YAML files -> contacts/ and analysis/, gzipped
+#   images      the 12 rendered views the entry page shows -> images/, as they are
+# Create-only: an existing object is never replaced; files already stored are skipped unless 'refetch' is set, so a
+# run can be repeated to fill gaps. The S3 session lasts an hour, so each job starts no new file after 50 minutes;
+# files left are listed as 'not attempted' and the next run picks them up. Dispatch one run at a time: a second
+# waiting run replaces the first. Start with a few IDs, then 'all'.
 on:
   workflow_dispatch:
     inputs:
+      set:
+        description: Which files
+        type: choice
+        options: [structures, data, images]
+        required: true
       ids:
         description: Entry IDs (comma or space separated), or 'all'
         required: true
@@ -27,7 +35,7 @@ permissions:
   contents: read
   id-token: write
 concurrency:
-  group: memprotmd-copy-structures
+  group: memprotmd-copy-simfiles
   cancel-in-progress: false
 jobs:
   plan:
@@ -60,6 +68,7 @@ jobs:
         shard: ${{ fromJSON(needs.plan.outputs.shards) }}
     env:
       IDS: ${{ inputs.ids }}
+      SET: ${{ inputs.set }}
       K: ${{ matrix.shard }}
       N: ${{ needs.plan.outputs.n }}
     steps:
@@ -73,18 +82,18 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - run: pip install --quiet 'boto3>=1.35'
-      - name: Obtain a session limited to the structure files
+      - name: Obtain a session limited to the simulation files
         if: ${{ !inputs.dry_run }}
         uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a # v4
         with:
           role-to-assume: ${{ vars.MEMPROTMD_CCD2MD_ROLE_ARN }}
-          role-session-name: memprotmd-structures-${{ github.run_id }}-${{ matrix.shard }}
+          role-session-name: memprotmd-simfiles-${{ github.run_id }}-${{ matrix.shard }}
           aws-region: eu-north-1
           role-duration-seconds: 3600
           mask-aws-account-id: true
           retry-max-attempts: 3
           inline-session-policy: >-
-            {"Version":"2012-10-17","Statement":[{"Effect":"Allow","Action":["s3:GetObject","s3:PutObject"],"Resource":"arn:aws:s3:::memprotmd-data/pdb/pdb_????????/memprotmd/dppc/structures/*.pdb"}]}
+            {"Version":"2012-10-17","Statement":[{"Effect":"Allow","Action":["s3:GetObject","s3:PutObject"],"Resource":"arn:aws:s3:::memprotmd-data/pdb/pdb_????????/memprotmd/dppc/*"}]}
       - name: Copy, then check every object
         env:
           DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
@@ -92,8 +101,8 @@ jobs:
         run: |
           set -euo pipefail
           code=0
-          python3 -I tools/memprotmd-simfiles/copy_structures.py memprotmd "$IDS" "$K" "$N" "results-$K.tsv" --minutes=50 $DRY $REFETCH | tee out.txt || code=$?
-          { echo "### Shard $K of $N"; echo; echo '```'; tail -60 out.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          python3 -I tools/memprotmd-simfiles/copy_simfiles.py memprotmd "$SET" "$IDS" "$K" "$N" "results-$K.tsv" --minutes=50 $DRY $REFETCH | tee out.txt || code=$?
+          { echo "### $SET, shard $K of $N"; echo; echo '```'; tail -60 out.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           test "$code" = 0
       - uses: actions/upload-artifact@v4
         if: always()
