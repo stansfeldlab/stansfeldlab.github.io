@@ -25,9 +25,9 @@
   function num(n) { return Number(n).toLocaleString('en-GB'); }
   var PH = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#fff"/><rect y="38" width="100" height="24" fill="#eaf0fb"/><g fill="#1f499e" opacity=".45"><rect x="33" y="24" width="8" height="52" rx="4"/><rect x="46" y="20" width="8" height="60" rx="4"/><rect x="59" y="24" width="8" height="52" rx="4"/></g></svg>');
   window.mpmPh = function (el) { el.onerror = null; el.src = PH; };
-  /* Thumbnails are hosted with the site. Full-size renders stay on file storage and fall back to the thumbnail. */
-  /* the site's own copy, or for an entry still without one (its picture drawn after it was listed), Oxford's */
-  function pdbThumb(id) { return NOT[id] ? remote('databases/PDB/thumbs/' + oxId(id) + '_250.jpg') : 'thumbs/pdb/' + id + '.jpg'; }
+  /* Pictures: each entry's Mol* render in the memprotmd-data bucket (molstarThumb), else the copy of Oxford's picture
+     kept with the site. Entries with neither are in noThumb (NOT) and get the placeholder. */
+  function pdbThumb(id) { return NOT[id] ? null : 'thumbs/pdb/' + id + '.jpg'; }
   function colThumb(db, acc) { if (DERIVED[db] || NOG[db + '|' + acc]) { var m = sample(db, acc); return m ? pdbThumb(m) : null; } return 'thumbs/' + db + '/' + enc(acc) + '.jpg'; }
   /* a group's picture: its structures in the order the table lists them, each from its own thumbnail, turned over
      as its entry is and linking to it; fitMontage then keeps as many rows as reach down the list beside it */
@@ -66,9 +66,9 @@
   function legacyImgUrl(kind, a) {
     var p = a.split('/');
     if (kind === 'pdb100') return pdbThumb(a);
-    if (kind === 'pdbhero' || kind === 'pdbtile') return remote('databases/PDB/thumbs/' + oxId(a) + '.jpg') || pdbThumb(a);
+    if (kind === 'pdbhero' || kind === 'pdbtile') return pdbThumb(a);
     if (kind === 'col100') return colThumb(p[0], p.slice(1).join('/'));
-    if (kind === 'colhero') { if (DERIVED[p[0]]) { var sm = sample(p[0], p.slice(1).join('/')); return sm ? remote('databases/PDB/thumbs/' + oxId(sm) + '.jpg') || pdbThumb(sm) : null; } return remote('databases/' + p[0] + '/thumbs/' + encodeURIComponent(p.slice(1).join('/')) + '.jpg'); }
+    if (kind === 'colhero') return colThumb(p[0], p.slice(1).join('/'));
     if (kind === 'sim') return remote('simulations/' + oxId(p[0]) + '_default_dppc/images/' + p[1] + '.jpg');
     return null;
   }
@@ -87,12 +87,11 @@
     var url = molstarThumb(kind, a) && legacyImgUrl(kind, a);
     return url ? ' data-legacy-src="' + esc(url) + '"' : '';
   }
-  function fallback(kind, a) { return kind === 'pdbhero' || kind === 'pdbtile' ? pdbThumb(a) : null; }
   window.mpmFb = function (el) {
     var legacy = el.getAttribute('data-legacy-src');
     if (legacy) { el.removeAttribute('data-legacy-src'); el.src = legacy; return; }
     var f = el.getAttribute('data-fb'); el.removeAttribute('data-fb'); if (f === 'hide') { el.closest('.well').hidden = true; return; } if (f) { el.src = f; return; } el.onerror = null; el.src = PH; };
-  function fbAttr(kind, a) { var f = fallback(kind, a); return legacyAttr(kind, a) + (f ? ' data-fb="' + esc(f) + '"' : ''); }
+  function fbAttr(kind, a) { return legacyAttr(kind, a); }
   function imgTag(kind, a, cls, alt) {
     /* an entry's pictures turn over with the entry (isFlip: its default orientation, or the reader's choice) */
     var who = /^pdb/.test(kind) ? canonId(a) : kind === 'col100' && CFG.remoteImages !== false ? (function (i) { return sample(a.slice(0, i), a.slice(i + 1)); })(a.indexOf('/')) : null;

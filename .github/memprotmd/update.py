@@ -634,6 +634,31 @@ def pdb_alias(x):
     return 'pdb_' + x.rjust(8, '0') if re.match(r'[1-9][0-9a-z]{3,6}$', x) else x
 
 
+MOLSTAR = 'https://memprotmd-data.s3.eu-north-1.amazonaws.com/'
+
+
+def molstar_thumbs():
+    """The storage IDs with a Mol* picture in the public memprotmd-data bucket (databases/PDB/thumbs/<id>-molstar.jpg),
+    or None if the bucket could not be listed."""
+    have, token = set(), None
+    while True:
+        q = {'list-type': '2', 'prefix': 'databases/PDB/thumbs/', 'max-keys': '1000'}
+        if token:
+            q['continuation-token'] = token
+        try:
+            page = get(MOLSTAR + '?' + urllib.parse.urlencode(q))
+        except RuntimeError:
+            page = None
+        if page is None:
+            return None
+        text = page.decode('utf-8', 'replace')
+        have.update(re.findall(r'<Key>databases/PDB/thumbs/([^<]+)-molstar\.jpg</Key>', text))
+        m = re.search(r'<NextContinuationToken>([^<]+)</NextContinuationToken>', text)
+        if not m:
+            return have
+        token = m.group(1)
+
+
 def site_id(acc):
     """The ID an entry is published under: the PDB's extended form, so 1a0s and pdb_00001a0s are both pdb_00001a0s."""
     a = str(acc).lower()
@@ -974,12 +999,6 @@ def main(site, dry):
                 changed_ids.append(pid)
             csvt = get(DATA + 'simulations/%s_default_dppc/files/contacts/relative_z_histogram.csv' % pid)
             p = profile(csvt.decode('utf-8', 'replace')) if csvt else None
-            if not dry:
-                img = get(DATA + 'databases/PDB/thumbs/%s_250.jpg' % pid)
-                if img:
-                    os.makedirs(os.path.join(site, 'thumbs', 'pdb'), exist_ok=True)
-                    with open(os.path.join(site, 'thumbs', 'pdb', sid[pid] + '.jpg'), 'wb') as f:
-                        f.write(img)
         else:
             p = (prev or {}).get('prof')
         if p:
@@ -1018,35 +1037,19 @@ def main(site, dry):
                 details.setdefault(db, {})[db + '|' + acc] = d
         cols[db] = rows
 
-    # thumbnails: new entries and groups without one yet. An entry's picture is fetched with its record, but Oxford
-    # can draw it after the simulation is listed, so one missing then was never fetched again (11ID had none in the
-    # lists while its own page, which loads Oxford's picture directly, had one): try again for every entry still
-    # without one, a few hundred a run.
-    retry = [pid for pid in sorted(ref_by) if not os.path.exists(os.path.join(site, 'thumbs', 'pdb', sid[pid] + '.jpg'))]
-    for pid in ([] if dry else retry[:400]):
-        img = get(DATA + 'databases/PDB/thumbs/%s_250.jpg' % pid)
-        if img:
-            os.makedirs(os.path.join(site, 'thumbs', 'pdb'), exist_ok=True)
-            with open(os.path.join(site, 'thumbs', 'pdb', sid[pid] + '.jpg'), 'wb') as f:
-                f.write(img)
-    if retry:
-        print('Thumbnails: %d entries had none; tried %d' % (len(retry), min(len(retry), 0 if dry else 400)))
-    no_t = sorted(sid[pid] for pid in ref_by if not os.path.exists(os.path.join(site, 'thumbs', 'pdb', sid[pid] + '.jpg')))
-    no_g = []
-    for db, rows in cols.items():
-        if db not in DBS:
-            continue   # worked-out groupings have no montage of their own; the site shows a member's image
-        for c in rows:
-            f = os.path.join(site, 'thumbs', db, enc(c[0]) + '.jpg')
-            if os.path.exists(f):
-                continue
-            img = None if dry else get(DATA + 'databases/%s/thumbs/%s_100.jpg' % (db, c[0]))
-            if img:
-                os.makedirs(os.path.dirname(f), exist_ok=True)
-                with open(f, 'wb') as fh:
-                    fh.write(img)
-            else:
-                no_g.append(db + '|' + c[0])
+    # thumbnails: the site shows each entry's Mol* picture from the memprotmd-data bucket (drawn by
+    # memprotmd-thumbnail.yml, queued for every new entry), else the copy of Oxford's picture kept in thumbs/pdb.
+    # Entries with neither are listed in noThumb, so the site does not pick them for montages; groups without a
+    # picture of their own in thumbs/<db>/ are listed in noGroupThumb and show a member's. Oxford's pictures are no
+    # longer fetched.
+    molstar = molstar_thumbs()
+    no_t = sorted(sid[pid] for pid in ref_by
+                  if not os.path.exists(os.path.join(site, 'thumbs', 'pdb', sid[pid] + '.jpg'))
+                  and (molstar is None or pid not in molstar))
+    no_g = [db + '|' + c[0] for db, rows in cols.items() if db in DBS for c in rows
+            if not os.path.exists(os.path.join(site, 'thumbs', db, enc(c[0]) + '.jpg'))]
+    print('Thumbnails: %s Mol* pictures in the bucket; %d entries without any picture'
+          % ('could not list' if molstar is None else len(molstar), len(no_t)))
 
     # organisms and UniProt names from the RCSB PDB: looked up once per entry and kept in rcsb.json
     org_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'rcsb.json')
