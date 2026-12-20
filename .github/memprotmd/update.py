@@ -3,7 +3,7 @@
 Reads the Oxford API (refs and simulations) and a few shared files, then rewrites, inside
 memprotmd/:
 
-  data/index.json, data/entries/<pdb>.json, data/groups/<db>.json, data/status.json, data/stats.json
+  data/index.json, data/entries/<pdb>.json, data/groups/<db>.json, data/status.json
   thumbs/pdb/<pdb>.jpg and thumbs/<db>/<acc>.jpg   (only new or changed ones are downloaded)
   pdb/<pdb>/index.html, sitemap.xml, data/entries.tsv, data/release.json   (via pages_build)
 
@@ -754,34 +754,6 @@ def mddb_lookup(ref_by):
     return dict(sorted(out.items()))
 
 
-def contact_stats():
-    """The residue contact tables and depth histograms on the Statistics page, from the pipeline's
-    statistics over all simulations. Contacts are scaled as the original site scaled them: glycine 0,
-    the highest amino acid 100, with columns ordered by tail contact. None if the files are missing."""
-    import yaml
-    try:
-        sc = (yaml.safe_load(get(DATA + 'ensembles/statistics/contact_scales.latest.yml') or b'') or {})['scales']
-        h = (yaml.safe_load(get(DATA + 'ensembles/statistics/resname_hists.latest.yml') or b'') or {})['hists']
-
-        def table(which, labels, order):
-            R = sc[which]['resNames']
-            cols = sorted(R, key=lambda c: R[c][order])
-            rows = []
-            for label in labels:
-                k = label.lower().replace(' ', '_')
-                g, top = R['GLY'][k], max(R[c][k] for c in R)
-                rows.append({'label': label, 'v': [math.floor(100 * (R[c][k] - g) / (top - g) + 0.5) for c in cols]})
-            return {'cols': cols, 'rows': rows}
-        keep = [i for i, b in enumerate(h['bins']) if b['minVal'] >= -50 and b['maxVal'] <= 50]
-        return {'overview': table('byGroup', ('Solvent', 'Head', 'Tail'), 'tail'),
-                'detail': table('byBead', ('Chloride', 'Sodium', 'Water', 'Choline', 'Phosphate', 'Glycerol', 'Tail 1', 'Tail 2', 'Tail 3', 'Tail 4'), 'tail_2'),
-                'bins': [[h['bins'][i]['minVal'], h['bins'][i]['maxVal']] for i in keep],
-                'groups': [{'desc': g['desc'], 'counts': g['counts'], 'h': {aa: [round(v[i], 6) for i in keep] for aa, v in g['hists'].items()}} for g in h['groups']]}
-    except (RuntimeError, KeyError, TypeError, ValueError, ZeroDivisionError, yaml.YAMLError) as e:
-        print('Statistics: could not rebuild from the pipeline files, keeping the last ones:', e)
-        return None
-
-
 def author_index(ref_by):
     """The PDB primary authors of every entry, for the author network page: {"names": [...], "n": [structures
     per author], "e": {pdb: [name indexes]}}. Spellings that differ only in spaces and full stops
@@ -1133,11 +1105,6 @@ def main(site, dry):
     authors = author_index(ref_by)
     authors['e'] = {sid[p]: v for p, v in authors['e'].items()}
 
-    # residue contact tables and depth histograms for the Statistics page
-    stats_path = os.path.join(site, 'data', 'stats.json')
-    old_stats = load(stats_path, None)
-    stats = contact_stats() or old_stats
-
     # thickness histograms per MemProtMD group: the annular thickness of each member's simulation, in 0.5 A bins.
     # Oxford's databases/mpm/stats.csv holds the same histograms (2026-12-19: 1 of 10 groups identical, the rest
     # differing only by entries simulated since it was written); built here, they follow every new simulation.
@@ -1205,7 +1172,7 @@ def main(site, dry):
     groups_changed = any(load(os.path.join(site, 'data', 'groups', db + '.json'), None) != json.loads(json.dumps(d, ensure_ascii=False)) for db, d in details.items())
     reasons = [x for x, c in (('entries', pending or new_ids or removed), ('index', strip(index, 'built') != strip(old, 'built')),
                                ('groups', groups_changed), ('pipeline status', strip(status, 'written') != strip(old_status, 'written')),
-                               ('statistics', stats != old_stats), ('authors', authors != old_authors), ('change tracking', state != old_state)) if c]
+                               ('authors', authors != old_authors), ('change tracking', state != old_state)) if c]
     def strip2(d):
         return strip(d, 'built', 'updated')
     reasons = [r for r in reasons if r != 'index'] + (['index'] if strip2(index) != strip2(old) else [])
@@ -1238,8 +1205,6 @@ def main(site, dry):
         for db, d in details.items():
             dump(os.path.join(site, 'data', 'groups', db + '.json'), d)
         dump(os.path.join(site, 'data', 'status.json'), status)
-        if stats:
-            dump(stats_path, stats)
         dump(authors_path, authors)
         dump(os.path.join(site, 'data', 'growth.json'), growth_stats(ref_by, rcsb, cols))
         dump(org_path, rcsb)

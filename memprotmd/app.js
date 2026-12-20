@@ -314,12 +314,20 @@
       el.innerHTML = '<h2>What\'s new</h2><ul class="news">' + items.slice(0, 4).map(newsItem).join('') + '</ul>' +
         (items.length > 4 ? '<p class="small"><a href="' + href('news') + '">All news</a></p>' : '') + (rel ? '<p class="small muted">Current data release: <span class="mono">' + esc(rel) + '</span>. ' + '<a href="' + href('api') + '">Releases</a></p>' : '');
     }).catch(function () { var el = document.getElementById('home-news'); if (el) el.remove(); });
-    Promise.all([getJSON('data/stats.json').catch(function () { return null; }), getJSON('data/growth.json').catch(function () { return null; })]).then(function (res) {
+    Promise.all([getJSON('data/residues/all.json').catch(function () { return null; }), getJSON('data/growth.json').catch(function () { return null; })]).then(function (res) {
       var el = document.getElementById('home-find'); if (!el) return;
       var slides = [findDepth(res[0]), findMethods(res[1]), findThick(), findContacts(res[0])].filter(Boolean);
       if (!slides.length) { el.remove(); return; }
       findCycle(el, slides);
     });
+  }
+  /* the membrane in a depth chart: the core band and the lipid phosphates, at the profiles' own half-thickness, and
+     which side is which where the profiles are oriented (cytoplasmic, or periplasmic for outer-membrane proteins, at left) */
+  function membraneMarks(d, X, top, bot, left, right) {
+    var p = d.phos || 20;
+    return '<rect class="band" x="' + X(-p) + '" y="' + top + '" width="' + (X(p) - X(-p)) + '" height="' + (bot - top) + '"/>' +
+      '<line class="phos" x1="' + X(-p) + '" x2="' + X(-p) + '" y1="' + top + '" y2="' + bot + '"/><line class="phos" x1="' + X(p) + '" x2="' + X(p) + '" y1="' + top + '" y2="' + bot + '"/>' +
+      (d.depth ? '<text class="xtick" x="' + left + '" y="' + (top + 9) + '">Inside</text><text class="xtick" x="' + right + '" y="' + (top + 9) + '" text-anchor="end">Outside</text>' : '');
   }
   /* "What the simulations show" on the home page: a few findings in turn, each a sentence and a small chart */
   var FW = 520, FH = 190;
@@ -335,12 +343,14 @@
     function X(z) { return L + (z - x0) / (x1 - x0) * (FW - L - R); }
     function Y(v) { return T + (1 - v / ym) * (FH - T - B); }
     var svg = '<svg class="find-chart" viewBox="0 0 ' + FW + ' ' + FH + '" role="img" aria-label="Where tryptophan, leucine and lysine sit across the membrane, from all simulations">' +
-      '<rect class="band" x="' + X(-20) + '" y="' + T + '" width="' + (X(20) - X(-20)) + '" height="' + (FH - T - B) + '"/>' +
-      '<line class="phos" x1="' + X(-20) + '" x2="' + X(-20) + '" y1="' + T + '" y2="' + (FH - B) + '"/><line class="phos" x1="' + X(20) + '" x2="' + X(20) + '" y1="' + T + '" y2="' + (FH - B) + '"/>' +
+      membraneMarks(d, X, T, FH - B, X(x0) + 2, X(x1) - 2) +
       [-40, -20, 0, 20, 40].map(function (z) { return '<text class="xtick" x="' + X(z) + '" y="' + (FH - B + 14) + '" text-anchor="middle">' + (z < 0 ? '−' + (-z) : z) + '</text>'; }).join('') +
       '<text class="xtick" x="' + (FW - R) + '" y="' + (FH - 2) + '" text-anchor="end">Å from bilayer centre</text>' +
       show.map(function (a) { return '<path class="sline ' + a[2] + '" d="' + h[a[0]].map(function (v, i) { return (i ? 'L' : 'M') + X(mid[i]).toFixed(1) + ',' + Y(v).toFixed(1); }).join('') + '"><title>' + a[1] + '</title></path>'; }).join('') + '</svg>';
-    return { t: 'Amino acid depth in the bilayer', p: 'Across ' + num(DB.pdb.length) + ' simulations, tryptophan gathers about ' + peak('TRP') + ' Å from the bilayer centre, just inside the lipid phosphates (dotted). Leucine fills the hydrophobic core, and lysine sits beyond the phosphates, about ' + peak('LYS') + ' Å out.',
+    function sides(aa) { var i = 0, o = 0; h[aa].forEach(function (v, k) { if (mid[k] < 0) i += v; else o += v; }); return o ? i / o : 0; }
+    var lys = d.depth ? 'Leucine fills the hydrophobic core, and lysine is ' + sides('LYS').toFixed(1) + ' times as common on the inside (cytoplasmic) face as the outside, the positive-inside rule.'
+      : 'Leucine fills the hydrophobic core, and lysine sits beyond the phosphates, about ' + peak('LYS') + ' Å out.';
+    return { t: 'Amino acid depth in the bilayer', p: 'Across ' + num(d.depth ? d.depth.entries : DB.pdb.length) + ' simulations' + (d.depth ? ' whose cytoplasmic side is known' : '') + ', tryptophan gathers about ' + peak('TRP') + ' Å from the bilayer centre, just inside the lipid phosphates (dotted). ' + lys,
       body: svg + '<div class="hlegend">' + show.map(function (a) { return '<span class="key ' + a[2] + '"><i></i>' + a[1] + '</span>'; }).join('') + '</div>', more: [href('stats'), 'All twenty amino acids, and how often each touches lipid and water'] };
   }
   function findMethods(g) {
@@ -3918,7 +3928,7 @@
     var rawv = function (b, aa) { return raws[b] ? 100 * raws[b][cols.indexOf(aa)] : 0; };
     var view = 'lipid', pick = 'TRP', sel = ['TRP', 'PHE', 'TYR', 'LYS', 'LEU'], bead = 1;
     var notes = { lipid: 'Pick an amino acid to shade the beads of a coarse-grained lipid by how often it touches each one; click a bead to rank every amino acid there. Scores per bead: glycine 0, the amino acid with most contact 100. The two tails are pooled.',
-      raw: 'The measured contact behind the scores: for each amino acid, the mean share of the simulation that its residues spend within 6 Å of each bead, from choline down to the end of the tails. Averaged over every residue of that amino acid in every simulation, so it also reflects how often that amino acid sits in the membrane at all. Pick amino acids to follow.',
+      raw: 'The measured contact behind the scores: for each amino acid, the mean share of the simulation that its residues spend within 6 Å of each bead, from choline down to the end of the tails. Averaged over the residues of that amino acid in each simulation, then over each protein\'s structures, then over proteins, so it also reflects how often that amino acid sits in the membrane at all. Pick amino acids to follow.',
       comp: 'Who makes the contacts at each bead: all residues\' contact with that bead added up, and the share of it from each amino acid. Common amino acids take large shares everywhere; Enrichment corrects for that. Each column is all the contacts at one bead; hover over a block to see that amino acid\'s share at every bead.',
       enr: 'How much more or less often each amino acid touches each bead than its numbers alone would give: its share of the contacts at that bead over its share of all residues, on a log2 scale. 0 is as expected; +1 is twice as often (teal), −1 half as often (purple), +2 four times. Click a bead\'s name to sort by it, again to reverse, a third time for the usual order.',
       rank: 'Each amino acid\'s rank at each bead, from choline down to the end of the tails, by its score (most contact at the top). Pick amino acids to follow, or hover over any line to see its rank at each bead; small differences near the bottom move ranks a long way.' };
@@ -4185,11 +4195,9 @@
   }
   function pageStats() {
     show('stats', '<p class="muted">Loading…</p>', 'Statistics');
-    Promise.all([getJSON('data/stats.json'), getJSON('data/growth.json').catch(function () { return null; }), getJSON('data/residues/all.json').catch(function () { return null; })]).then(function (res) {
-      var d = res[0], gj = res[1];
-      /* the lipid-beads panel takes the site's own residue build where it has the measured means and residue counts
-         (Contact, Composition, Enrichment); data/stats.json, from Oxford, has only the scores */
-      var bd = res[2] && res[2].detail && res[2].detail.n ? res[2].detail : d.detail;
+    Promise.all([getJSON('data/residues/all.json'), getJSON('data/growth.json').catch(function () { return null; })]).then(function (res) {
+      /* the contact tables and depth profiles of every simulation, from the site's own residue build (residues.py) */
+      var d = res[0], gj = res[1], bd = d.detail;
       if (route.current !== 'stats') return;
       var GC = growthChart(growth()), counts = gj ? COUNTS : COUNTS.slice(0, 1);
       var W = 300, H = 170, L = 34, R = 8, T = 8, B = 26, x0 = d.bins[0][0], x1 = d.bins[d.bins.length - 1][1];
@@ -4212,9 +4220,8 @@
       var cards = d.groups.map(function (g, gi) {
         var aas = Object.keys(g.h), ym = ymax(mode);
         return '<figure class="hcard"><figcaption>' + GROUP_NAMES[gi] + '</figcaption><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Depth distribution of ' + aas.join(', ') + '">' +
-          '<rect class="band" x="' + X(-20) + '" y="' + T + '" width="' + (X(20) - X(-20)) + '" height="' + (H - T - B) + '"/>' +
+          membraneMarks(d, X, T, H - B, X(x0) + 2, X(x1) - 2) +
           '<g class="yaxis">' + axis(ym) + '</g>' +
-          '<line class="phos" x1="' + X(-20) + '" x2="' + X(-20) + '" y1="' + T + '" y2="' + (H - B) + '"/><line class="phos" x1="' + X(20) + '" x2="' + X(20) + '" y1="' + T + '" y2="' + (H - B) + '"/>' +
           [-40, -20, 0, 20, 40].map(function (z) { return '<text class="xtick" x="' + X(z) + '" y="' + (H - B + 13) + '" text-anchor="middle">' + (z < 0 ? '−' + (-z) : z) + '</text>'; }).join('') +
           '<text class="xtick" x="' + (W - R) + '" y="' + (H - 2) + '" text-anchor="end">Å from bilayer centre</text>' +
           aas.map(function (aa, k) { return '<path class="sline s' + (k + 1) + '" data-line="1" data-aa="' + aa + '" d="' + path(modes[mode][aa], ym) + '"><title>' + aa + '</title></path>'; }).join('') +
@@ -4237,7 +4244,8 @@
         box.innerHTML = C.html; C.wire(box.querySelector('.growth'));
       }); });
       wireTable('ct-over', d.overview, [2, 1]); wireTable('ct-detail', d.detail, [null, 1]); beadWire(bd);
-      var note = { norm: 'Abundance of each amino acid at each depth, normalised so the area under each line is one. Dotted lines mark the phosphate groups of the lipids next to the protein; the shaded band is the membrane core.', abs: 'Abundance scaled by how common each amino acid is, so commoner residues have larger areas. Dotted lines mark the phosphate groups of the lipids next to the protein; the shaded band is the membrane core.' };
+      var how = d.depth ? ' From the ' + num(d.depth.entries) + ' simulations (' + num(d.depth.proteins) + ' proteins) whose cytoplasmic side UniProt topology decides, turned so it is on the left (the periplasmic side, for outer-membrane proteins). Depth is measured between the lipid head groups beside each residue, so it follows the membrane where it bends or thins, and each residue counts by how exposed it is; each protein counts once.' : '';
+      var note = { norm: 'Abundance of each amino acid at each depth, normalised so the area under each line is one. Dotted lines mark the phosphate groups of the lipids next to the protein; the shaded band is the membrane core.' + how, abs: 'Abundance scaled by how common each amino acid is, so commoner residues have larger areas. Dotted lines mark the phosphate groups of the lipids next to the protein; the shaded band is the membrane core.' + how };
       document.getElementById('h-note').textContent = note.norm;
       var anim = null;
       each('[data-mode]', function (b) { b.addEventListener('click', function () {
@@ -4280,8 +4288,7 @@
       function path(vals) { return vals.map(function (v, i) { var z = (d.bins[i][0] + d.bins[i][1]) / 2; return (i ? 'L' : 'M') + X(z).toFixed(1) + ',' + (T + (1 - v / ym) * (H - T - B)).toFixed(1); }).join(''); }
       var gi = GROUP_NAMES.length ? d.groups.indexOf(g) : 0, name = (all && all.groups.map(function (x) { return x.desc; }).indexOf(g.desc) >= 0) ? GROUP_NAMES[all.groups.map(function (x) { return x.desc; }).indexOf(g.desc)] || g.desc : g.desc;
       return '<figure class="hcard"><figcaption>' + esc(name) + '</figcaption><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Depth distribution of ' + aas.join(', ') + ' in this group">' +
-        '<rect class="band" x="' + X(-20) + '" y="' + T + '" width="' + (X(20) - X(-20)) + '" height="' + (H - T - B) + '"/>' +
-        '<line class="phos" x1="' + X(-20) + '" x2="' + X(-20) + '" y1="' + T + '" y2="' + (H - B) + '"/><line class="phos" x1="' + X(20) + '" x2="' + X(20) + '" y1="' + T + '" y2="' + (H - B) + '"/>' +
+        membraneMarks(d, X, T, H - B, X(x0) + 2, X(x1) - 2) +
         [-40, -20, 0, 20, 40].map(function (z) { return '<text class="xtick" x="' + X(z) + '" y="' + (H - B + 13) + '" text-anchor="middle">' + (z < 0 ? '−' + (-z) : z) + '</text>'; }).join('') +
         '<text class="xtick" x="' + (W - R) + '" y="' + (H - 2) + '" text-anchor="end">Å from bilayer centre</text>' +
         aas.map(function (aa, k) { return allH[aa] ? '<path class="sline s' + (k + 1) + ' all" data-all="' + aa + '" d="' + path(allH[aa]) + '"/>' : ''; }).join('') +
@@ -4293,8 +4300,9 @@
     return '<section class="panel stack aa-panel"><h2>Amino acids ' + what + '</h2><p class="small muted" style="max-width:46rem">From the per-residue contacts of ' + num(d.entries) + ' simulation' + (d.entries === 1 ? '' : 's') + ' (' + num(d.residues) + ' residues). Contacts are relative to glycine (0), scaled so the amino acid with most contact in each row is 100: teal means more contact than glycine, purple less. Select a row to sort by it.</p>' +
       '<div class="ct-key" aria-hidden="true"><span>Less contact than glycine</span><i></i><span>More</span></div>' + ctable(pfx + '-over', d.overview) +
       '<details class="aa-more"><summary>By lipid bead and solvent species</summary>' + ctable(pfx + '-detail', d.detail) + '</details>' +
-      '<h3>Where the amino acids sit</h3><p class="small muted" style="max-width:46rem">Share of each amino acid at each depth' + (all ? '; dashed lines are all of MemProtMD, for comparison. Select an amino acid, here or in the tables above, to set it against all of MemProtMD' : '') + '. Dotted lines mark the lipid phosphates; the shaded band is the membrane core.</p>' +
-      (all ? '<div class="aa-focus" id="' + pfx + '-focus"></div>' : '') + '<div class="hgrid">' + depthCards(d, all) + '</div></section>';
+      (d.groups && d.groups.length ? '<h3>Where the amino acids sit</h3><p class="small muted" style="max-width:46rem">Share of each amino acid at each depth' + (all ? '; dashed lines are all of MemProtMD, for comparison. Select an amino acid, here or in the tables above, to set it against all of MemProtMD' : '') + '. Dotted lines mark the lipid phosphates; the shaded band is the membrane core.' +
+        (d.depth ? ' From the ' + num(d.depth.entries) + ' simulations here whose cytoplasmic side UniProt topology decides, with that side on the left; each protein counts once.' : '') + '</p>' +
+        (all ? '<div class="aa-focus" id="' + pfx + '-focus"></div>' : '') + '<div class="hgrid">' + depthCards(d, all) + '</div>' : '') + '</section>';
   }
   /* one amino acid in this group (solid) against all of MemProtMD (dashed) */
   function aaFocus(d, all, aa) {
@@ -4311,8 +4319,7 @@
     var mg = mean(G.h[aa]), ma = A.h[aa] ? mean(A.h[aa]) : null;
     return '<div class="aa-chips" role="group" aria-label="Amino acid">' + have.map(function (k) { return '<button type="button" class="chip" data-focus="' + k + '" aria-pressed="' + (k === aa) + '">' + k + '</button>'; }).join('') + '</div>' +
       '<figure class="hcard aa-fig"><figcaption>' + aa + ' at each depth</figcaption><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Depth distribution of ' + aa + ' in this group and in all of MemProtMD">' +
-      '<rect class="band" x="' + X(-20) + '" y="' + T + '" width="' + (X(20) - X(-20)) + '" height="' + (H - T - B) + '"/>' +
-      '<line class="phos" x1="' + X(-20) + '" x2="' + X(-20) + '" y1="' + T + '" y2="' + (H - B) + '"/><line class="phos" x1="' + X(20) + '" x2="' + X(20) + '" y1="' + T + '" y2="' + (H - B) + '"/>' +
+      membraneMarks(d, X, T, H - B, X(x0) + 2, X(x1) - 2) +
       yt.map(function (v) { return '<text class="xtick" x="' + (L - 6) + '" y="' + (Y(v) + 3).toFixed(1) + '" text-anchor="end">' + Math.round(v * 100) + '%</text>'; }).join('') +
       [-40, -20, 0, 20, 40].map(function (z) { return '<text class="xtick" x="' + X(z) + '" y="' + (H - B + 14) + '" text-anchor="middle">' + (z < 0 ? '−' + (-z) : z) + '</text>'; }).join('') +
       '<text class="xtick" x="' + (W - R) + '" y="' + (H - 2) + '" text-anchor="end">Å from bilayer centre</text>' +
