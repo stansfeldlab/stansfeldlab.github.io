@@ -214,21 +214,28 @@ def depth_profiles(entries, cache, side):
 
 
 def depth_summary(members, prof, H, key):
-    """The depth profiles of a set of entries: each protein once, each entry's profile normalised."""
+    """The depth profiles of a set of entries. Each entry's profile is normalised per amino acid; the structures of
+    one protein (its set of UniProt accessions) are averaged into that protein's profile; the profiles of the
+    proteins are then averaged, so every protein counts once whatever its number of structures."""
     ms = [p for p in members if p in prof]
     if len(ms) < MIN_GROUP or not H:
         return None
-    nk = collections.Counter(key.get(p, p) for p in ms)
-    P = [[0.0] * len(DBINS) for _ in AAS]
-    W = [0.0] * len(AAS)
-    C = [0.0] * len(AAS)
+    by = collections.defaultdict(list)
     for p in ms:
-        wt = 1.0 / nk[key.get(p, p)]
-        for a, (h, c) in prof[p].items():
-            for i, v in enumerate(h):
-                P[a][i] += wt * v / c
-            W[a] += wt
-            C[a] += c
+        by[key.get(p, p)].append(p)
+    P = [[0.0] * len(DBINS) for _ in AAS]   # sum over proteins of each protein's mean profile
+    W = [0] * len(AAS)                      # proteins with that amino acid
+    C = [0.0] * len(AAS)                    # surface-weighted residues
+    for ents in by.values():
+        for a in range(len(AAS)):
+            hs = [prof[p][a] for p in ents if a in prof[p]]
+            if not hs:
+                continue
+            for h, c in hs:
+                for i, v in enumerate(h):
+                    P[a][i] += v / c / len(hs)
+                C[a] += c
+            W[a] += 1
     groups = []
     for desc, aas in HGROUPS:
         aas = [x for x in aas if W[AAI[x]] > 0]
@@ -236,7 +243,7 @@ def depth_summary(members, prof, H, key):
             groups.append({'desc': desc, 'counts': {x: int(round(C[AAI[x]])) for x in aas},
                            'h': {x: [round(v / W[AAI[x]], 6) for v in P[AAI[x]]] for x in aas}})
     return {'bins': [list(b) for b in DBINS], 'groups': groups, 'phos': round(H, 1),
-            'depth': {'entries': len(ms), 'proteins': len(nk)}}
+            'depth': {'entries': len(ms), 'proteins': len(by)}}
 
 
 def main(site, out, force=False, limit=None, minutes=None):
