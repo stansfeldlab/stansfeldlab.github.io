@@ -14,8 +14,9 @@ Reads each simulation's files/contacts/by_resid_postprocess.csv from file storag
 Each JSON file holds contact tables (overview, detail) and depth profiles (bins, groups), drawn by the Statistics
 page and the group pages.
 
-Contacts: each amino acid's mean contact is averaged over its residues in each simulation, then over simulations, so
-large structures do not outweigh small ones. Scores put glycine at 0 and the amino acid with most contact in each row
+Contacts: each amino acid's mean contact is averaged over its residues in each simulation, then over the structures of
+each protein (its set of UniProt accessions), then over proteins, so neither large structures nor much-studied
+proteins outweigh the rest. Scores put glycine at 0 and the amino acid with most contact in each row
 at 100.
 
 Depth profiles: only entries whose cytoplasmic side UniProt topology decides (data/orientation.json, "side"), turned
@@ -312,23 +313,26 @@ def main(site, out, force=False, limit=None, minutes=None):
     print('Residues: %d entries read, %d without a contacts file; parquet %.0f MB' % (len(per), len(missing), os.path.getsize(pq_path) / 1e6))
 
     def add(members):
-        """Per amino acid: the mean over entries of each entry's mean contact, and the residue count."""
-        M = [[0.0] * len(MEAS) for _ in AAS]
-        E = [0] * len(AAS)
-        N = [0] * len(AAS)
-        k = 0
+        """Per amino acid: the mean contact of each entry's residues, averaged over the structures of each protein
+        (its set of UniProt accessions), then over proteins; with the residue count and the number of entries."""
+        by = collections.defaultdict(list)
         for p in members:
-            if p not in per:
-                continue
-            k += 1
-            for a, row in enumerate(per[p]):
-                c = row[-1]
-                if c:
-                    E[a] += 1
-                    N[a] += c
+            if p in per:
+                by[key.get(p, p)].append(per[p])
+        M = [[0.0] * len(MEAS) for _ in AAS]   # sum over proteins of each protein's mean
+        E = [0] * len(AAS)                      # proteins with that amino acid
+        N = [0] * len(AAS)                      # residues
+        for ents in by.values():
+            for a in range(len(AAS)):
+                rows = [e[a] for e in ents if e[a][-1]]
+                if not rows:
+                    continue
+                E[a] += 1
+                for row in rows:
+                    N[a] += row[-1]
                     for j in range(len(MEAS)):
-                        M[a][j] += row[j] / c
-        return [[x / E[a] if E[a] else 0.0 for x in M[a]] for a in range(len(AAS))], N, k
+                        M[a][j] += row[j] / row[-1] / len(rows)
+        return [[x / E[a] if E[a] else 0.0 for x in M[a]] for a in range(len(AAS))], N, sum(len(v) for v in by.values())
 
     # depth profiles: entries whose cytoplasmic side UniProt decides; a protein is its set of UniProt accessions
     side = (U.load(os.path.join(site, 'data', 'orientation.json'), {}) or {}).get('side') or {}
