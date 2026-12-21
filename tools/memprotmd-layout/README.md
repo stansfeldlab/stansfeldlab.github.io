@@ -26,6 +26,22 @@ python3 -m unittest -v
 
 Only metadata, directories and optionally the exact deposited CIF are created. Coordinate names are targets for the website. Empty datasets start pending and should stay hidden. The classic DPPC self-assembly is independent. The two CCD2MD builds share the same planned MemPrO and MemPrOD predictions. Preserve the full deformation data needed for insertion, including leaflet or membrane-specific subfolders when applicable. A streamlined viewer PDB alone cannot replace those data. Actual prediction reuse requires a later CCD2MD change.
 
+### Shared CCD2MD force field
+
+The CHARMM36 force field that CCD2MD ships with each system (`topology/charmm36-ccd2md.ff/`, about 8 MB per build) is identical in almost every build, so publishing stores it once, outside the entries:
+
+```text
+ccd2md/forcefields/charmm36-ccd2md.ff-<id>/   forcefield.itp, ffbonded.itp, ffnonbonded.itp, cmap.itp, ...
+```
+
+`<id>` is the first 16 hex digits of the SHA-256 of the folder's file list (`path<TAB>sha256` per line, sorted), so a build whose force field differs gets its own folder. The published dataset's `metadata.json` leaves those files out of `files` and records them under `forcefield`: `path` (where topol.top expects them, `topology/charmm36-ccd2md.ff/`), `shared` (the folder above) and `files` (path, bytes and sha256 of each). To run a system, copy the shared folder to that path:
+
+```sh
+aws s3 cp --no-sign-request --recursive s3://memprotmd-data/ccd2md/forcefields/charmm36-ccd2md.ff-<id>/ topology/charmm36-ccd2md.ff/
+```
+
+Entries published before this change keep their own copy.
+
 Record tool versions in software. Each files item contains path, bytes and lowercase hex sha256. For physiological systems record the preset, leaflet composition and localisation evidence. Leave uncertain assignments pending. The checker verifies layout and declared file integrity only. Independent scientific validation must precede marking a dataset validated.
 
 This is a local staging format. S3 prefixes appear when actual objects are written. Do not sync the staging tree or publish pending manifests. Publish only verified deliverables, excluding raw trajectories, and publish the entry manifest last. The existing GitHub role covers ccd2md/ only. Switching storage to pdb/ requires a separate IAM change and workflow test. No existing collections or Mol* assets are moved.
