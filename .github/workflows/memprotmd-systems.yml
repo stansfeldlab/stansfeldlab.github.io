@@ -229,6 +229,15 @@ jobs:
           echo "$code" > exit.status
           tail -n 20 trial.log
 
+      - name: Neutralise the system (the atomistic protein charge can differ from the coarse-grained one)
+        if: always()
+        run: |
+          set -uo pipefail
+          cd "work/$ID"
+          [ "$(cat exit.status 2>/dev/null)" = 0 ] && [ -s "$ID.pdb" ] && [ -s topol.top ] || { echo "no system to neutralise"; exit 0; }
+          python -I "$GITHUB_WORKSPACE/tools/memprotmd-systems/neutralise.py" . "$ID" neutralise.json \
+            || echo "::warning::$ID $MEMBRANE: the system could not be neutralised"
+
       - name: Map the deposited (author) residue numbering onto the outputs
         if: always()
         run: |
