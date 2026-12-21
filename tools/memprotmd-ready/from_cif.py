@@ -18,7 +18,12 @@ written as PDB by gemmi. Modified amino acids would be dropped by the 'Protein' 
 chain (7AKY's retinal lysine), so each is first turned into its parent amino acid: MSE into MET (Se becomes SD), LYR
 into LYS (the retinal is dropped), and any other into the parent the CIF names (_pdbx_struct_mod_residue or
 _chem_comp.mon_nstd_parent_comp_id), keeping only the parent's heavy atoms; pdb2pqr rebuilds any that are missing.
-A residue with no N, CA and C is left out. Every conversion is recorded. Every gap becomes a chain end before pdb2gmx, which would otherwise bond across it (and
+A residue with no N, CA and C is left out. Every conversion is recorded.
+
+Partners added for crystallisation or cryo-EM are removed, from what the CIF itself records (and listed in the
+record): an entity whose description names an antibody, Fab, Fv, scFv, nanobody (also as Nb1, Nb_TM1, Elen-Nb1-Nb2),
+sybody, megabody, VHH or immunoglobulin is left out whole; and the residues of a chain that _struct_ref_seq maps to a
+fusion partner's UniProt entry (FUSIONS: T4 lysozyme, BRIL/cytochrome b562) are cut out, which leaves a chain break. Every gap becomes a chain end before pdb2gmx, which would otherwise bond across it (and
 the minimisation would pull the ends together): each stretch of residues with no missing residue, no C-N over
 3.5 A and no residue other than the 20 standard amino acids (which the 'Protein' group drops) becomes its own chain,
 named so that neighbouring stretches always differ (pdb2gmx starts a new chain where the chain ID changes).
@@ -27,6 +32,7 @@ Usage: from_cif.py ENTRY.cif READY.pdb READY.json [--structure auto|assembly|asu
 """
 import argparse
 import json
+import re
 import os
 import shutil
 import subprocess
@@ -42,6 +48,9 @@ HEAVY = {'ALA': 'CB', 'ARG': 'CB CG CD NE CZ NH1 NH2', 'ASN': 'CB CG OD1 ND2', '
          'PHE': 'CB CG CD1 CD2 CE1 CE2 CZ', 'PRO': 'CB CG CD', 'SER': 'CB OG', 'THR': 'CB OG1 CG2',
          'TRP': 'CB CG CD1 CD2 NE1 CE2 CE3 CZ2 CZ3 CH2', 'TYR': 'CB CG CD1 CD2 CE1 CE2 CZ OH', 'VAL': 'CB CG1 CG2'}
 HEAVY = {k: {'N', 'CA', 'C', 'O', 'OXT'} | set(v.split()) for k, v in HEAVY.items()}
+FUSIONS = {'P00720': 'T4 lysozyme', 'P0ABE7': 'BRIL (cytochrome b562)'}
+BINDER = re.compile(r'(?i)\b(?:fab|fv|scfv|nanobod(?:y|ies)|sybod(?:y|ies)|megabod(?:y|ies)|antibod(?:y|ies)|'
+                    r'immunoglobulin|vhh|igg\d?)\b|(?<![A-Za-z])Nb(?=[0-9_\-])')
 PARENT = {'MSE': 'MET', 'LYR': 'LYS'}
 RENAME = {('MSE', 'SE'): ('SD', 'S')}
 NAMES = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'
@@ -92,6 +101,39 @@ def standardise(model, table):
     return done
 
 
+def partners(cif, model):
+    """Remove antibody-type entities and fusion-partner residues from MODEL in place; returns what was removed."""
+    block = gemmi.cif.read(cif).sole_block()
+    desc = {r.str(0): r.str(1) for r in block.find('_entity.', ['id', 'pdbx_description'])}
+    binders = {e for e, d in desc.items() if BINDER.search(d)}
+    ref = {r.str(0): (r.str(1), r.str(2)) for r in block.find('_struct_ref.', ['id', 'entity_id', 'pdbx_db_accession'])}
+    cuts = {}
+    for r in block.find('_struct_ref_seq.', ['ref_id', 'seq_align_beg', 'seq_align_end']):
+        entity, acc = ref.get(r.str(0), (None, None))
+        if acc in FUSIONS:
+            cuts.setdefault(entity, set()).add((int(r.str(1)), int(r.str(2)), acc))
+    removed = {'entities': {e: desc[e] for e in sorted(binders)}, 'fusions': []}
+    for chain in model:
+        for i in reversed(range(len(chain))):
+            res = chain[i]
+            e = res.entity_id
+            if e in binders:
+                del chain[i]
+                continue
+            for beg, end, acc in cuts.get(e, ()):
+                if res.label_seq is not None and beg <= res.label_seq <= end:
+                    del chain[i]
+                    break
+    for e, spans in cuts.items():
+        for beg, end, acc in sorted(spans):
+            removed['fusions'].append({'entity': e, 'description': desc.get(e), 'partner': FUSIONS[acc],
+                                       'uniprot': acc, 'label_seq': [beg, end]})
+    for i in reversed(range(len(model))):
+        if not len(model[i]):
+            del model[i]
+    return removed
+
+
 def structure_pdb(cif, out, which):
     st = gemmi.read_structure(cif)
     st.setup_entities()
@@ -106,6 +148,7 @@ def structure_pdb(cif, out, which):
         name = st.assemblies[0].name
     else:
         model, name = st[0], 'asymmetric unit'
+    removed = partners(cif, model)
     chains = len(model)
     converted = standardise(model, parents(cif))
     model, nseg = split_at_gaps(model)
@@ -113,7 +156,7 @@ def structure_pdb(cif, out, which):
     new.cell, new.spacegroup_hm = st.cell, st.spacegroup_hm
     new.add_model(model)
     new.write_pdb(out, gemmi.PdbWriteOptions(minimal=True))
-    return {'structure': which, 'assembly': name, 'chains': chains, 'segments': nseg, 'converted': converted,
+    return {'structure': which, 'assembly': name, 'chains': chains, 'segments': nseg, 'converted': converted, 'removed': removed,
             'cif_entry': st.name}
 
 
