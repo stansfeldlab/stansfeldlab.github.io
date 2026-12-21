@@ -31,7 +31,7 @@
 <h2>Where the files are</h2>
 <p>Each entry's simulation files are in the <code>memprotmd-data</code> bucket on Amazon S3, under the entry's PDB extended ID (for example <code>pdb_00001a0s</code> for 1A0S):</p>
 <pre><code>https://memprotmd-data.s3.eu-north-1.amazonaws.com/pdb/&lt;pdb&gt;/memprotmd/dppc/</code></pre>
-<p>This base address is also given in <code>files</code> in <code>data/release.json</code>. The ready-to-run zips, the alignment files and the group thumbnails and statistics are still on the original file storage at Oxford, <code>https://memprotmd.bioch.ox.ac.uk/data/memprotmd/</code>, in a folder named from the PDB code the Oxford database gave the entry, for example <code>simulations/1a0s_default_dppc/</code>. An entry's record gives that folder in <code>files</code>.</p>
+<p>This base address is also given in <code>files</code> in <code>data/release.json</code>. The alignment files and the group thumbnails and statistics are still on the original file storage at Oxford, <code>https://memprotmd.bioch.ox.ac.uk/data/memprotmd/</code>, in a folder named from the PDB code the Oxford database gave the entry, for example <code>simulations/1a0s_default_dppc/</code>. An entry's record gives that folder in <code>files</code>.</p>
 <p>Coordinate files, contact tables and YAML files are stored compressed and served with <code>Content-Encoding: gzip</code>. Browsers unpack them automatically; with <code>curl</code>, add <code>--compressed</code>.</p>
 
 <h2>Folder layout</h2>
@@ -41,9 +41,12 @@
     structures/                 coordinate files (PDB)
     contacts/                   per-residue analysis (CSV)
     analysis/*.latest.yml       analysis results (YAML)
-    images/                     rendered views (JPEG)</code></pre>
+    images/                     rendered views (JPEG)
+    run/at.json, run/cg.json    the ready-to-run zips, as manifests of their parts
+    run/at/, run/cg/            the parts no other zip shares (topologies, restraints, index files)</code></pre>
+<p>The ready-to-run zips are kept as parts rather than as zips. A manifest lists every file of the zip in order, with its size, SHA-256, time stamp and source: <code>run/&lt;at|cg&gt;/&lt;name&gt;</code> in the entry's folder; <code>structures/at.pdb</code> or <code>structures/cg.pdb</code>, which are byte for byte the zip's coordinates; or <code>shared</code>, a file every zip carries (force fields, lipid topologies, run settings), served once from <code>https://stansfeldlab.github.io/memprotmd/run-files/&lt;sha256&gt;</code>. The entry page builds the zip from these and checks every file. Entries are being copied in; until an entry has its manifest, its zips are at Oxford in <code>simulations/&lt;folder&gt;/files/run/</code>.</p>
 <p>On the Oxford file storage:</p>
-<pre><code>simulations/&lt;folder&gt;/files/run/   ready-to-run simulation inputs (ZIP)
+<pre><code>simulations/&lt;folder&gt;/files/run/   ready-to-run simulation inputs (ZIP), until copied
 databases/&lt;collection&gt;/thumbs/     thumbnails for PDB entries and groups
 databases/mpm/stats.csv            histograms for each MemProtMD group
 ensembles/statistics/              statistics across all simulations</code></pre>
@@ -61,8 +64,8 @@ ensembles/statistics/              statistics across all simulations</code></pre
 
 <h3>Simulation inputs</h3>
 <div class="scroll"><table class="tbl"><thead><tr><th>File</th><th>Contents</th></tr></thead><tbody>
-<tr><td class="id">files/run/at.zip</td><td>GROMACS input files to continue the simulation at atomistic resolution. At Oxford, in the simulation's folder.</td></tr>
-<tr><td class="id">files/run/cg.zip</td><td>GROMACS input files for the coarse-grained simulation. At Oxford, in the simulation's folder.</td></tr>
+<tr><td class="id">run/at.json</td><td>GROMACS input files to continue the simulation at atomistic resolution (the zip's manifest; the entry page builds the zip).</td></tr>
+<tr><td class="id">run/cg.json</td><td>GROMACS input files for the coarse-grained simulation (the zip's manifest).</td></tr>
 </tbody></table></div>
 
 <h3>Analysis</h3>

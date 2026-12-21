@@ -25,7 +25,9 @@
     "groups": "data/groups/{collection}.json",
     "page": "pdb/{pdb}/",
     "simulation_files": "{files}{pdb}/memprotmd/dppc/",
-    "run_zips": "{run_files}simulations/{folder}/files/run/"
+    "run_zips": "{files}{pdb}/memprotmd/dppc/run/{at|cg}.json",
+    "run_shared": "https://stansfeldlab.github.io/memprotmd/run-files/{sha256}",
+    "run_zips_at_oxford": "{run_files}simulations/{folder}/files/run/"
   },
-  "ids": "Entries are listed under the PDB extended ID (pdb_00001a0s). Simulation files are under {files}{pdb}/memprotmd/dppc/ (structures/, contacts/, analysis/, images/). The run zips are still on Oxford's file storage, where {folder} is the record's \"files\" field: it keeps the four-character code (1a0s_default_dppc) for entries listed in index.json \"shortFiles\"."
+  "ids": "Entries are listed under the PDB extended ID (pdb_00001a0s). Simulation files are under {files}{pdb}/memprotmd/dppc/ (structures/, contacts/, analysis/, images/, run/). The run zips are kept as parts: run/<at|cg>.json lists each file of the zip with its source (run/..., structures/..., or shared: run_shared). Until an entry has them, its zips are on Oxford's file storage, where {folder} is the record's \"files\" field: it keeps the four-character code (1a0s_default_dppc) for entries listed in index.json \"shortFiles\"."
 }
