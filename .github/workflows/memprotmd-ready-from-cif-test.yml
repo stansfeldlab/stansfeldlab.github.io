@@ -38,7 +38,7 @@ jobs:
           mkdir -p out && cd out
           curl -fsSL --retry 5 -o "$ID.cif" "https://files.rcsb.org/download/${ID^^}.cif"
           curl -fsSL --retry 5 --compressed -o oxford.pdb "https://memprotmd-data.s3.eu-north-1.amazonaws.com/pdb/pdb_0000$ID/input/pdb_0000$ID-ready.pdb"
-          for s in assembly asu; do
+          for s in auto; do
             if python -I ../tools/memprotmd-ready/from_cif.py "$ID.cif" "$ID-$s.pdb" "$ID-$s.json" --structure $s --workdir "work-$s" > /dev/null 2> "err-$s.txt"; then
               python -I ../tools/memprotmd-ready/compare_ready.py "$ID-$s.pdb" oxford.pdb > "cmp-$s.json"
               echo "$ID $s $(cat cmp-$s.json)"

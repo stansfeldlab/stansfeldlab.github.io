@@ -14,7 +14,14 @@ GromacsWrapper:
 
 The input structure is model 1 of the CIF: biological assembly 1 where the entry has one, otherwise the deposited
 asymmetric unit, as MemProtMD does (--structure auto, the default; assembly or asu force one), with alternative conformations reduced to the first and hydrogens removed,
-written as PDB by gemmi.
+written as PDB by gemmi. Modified amino acids would be dropped by the 'Protein' group and leave a hole in the
+chain (7AKY's retinal lysine), so each is first turned into its parent amino acid: MSE into MET (Se becomes SD), LYR
+into LYS (the retinal is dropped), and any other into the parent the CIF names (_pdbx_struct_mod_residue or
+_chem_comp.mon_nstd_parent_comp_id), keeping only the parent's heavy atoms; pdb2pqr rebuilds any that are missing.
+A residue with no N, CA and C is left out. Every conversion is recorded. Every gap becomes a chain end before pdb2gmx, which would otherwise bond across it (and
+the minimisation would pull the ends together): each stretch of residues with no missing residue, no C-N over
+3.5 A and no residue other than the 20 standard amino acids (which the 'Protein' group drops) becomes its own chain,
+named so that neighbouring stretches always differ (pdb2gmx starts a new chain where the chain ID changes).
 
 Usage: from_cif.py ENTRY.cif READY.pdb READY.json [--structure auto|assembly|asu] [--workdir DIR]
 """
@@ -27,6 +34,17 @@ import tempfile
 
 import gemmi
 
+STANDARD = {'ALA', 'ARG', 'ASN', 'ASP', 'CYS', 'GLN', 'GLU', 'GLY', 'HIS', 'ILE', 'LEU', 'LYS', 'MET', 'PHE', 'PRO',
+            'SER', 'THR', 'TRP', 'TYR', 'VAL'}
+HEAVY = {'ALA': 'CB', 'ARG': 'CB CG CD NE CZ NH1 NH2', 'ASN': 'CB CG OD1 ND2', 'ASP': 'CB CG OD1 OD2', 'CYS': 'CB SG',
+         'GLN': 'CB CG CD OE1 NE2', 'GLU': 'CB CG CD OE1 OE2', 'GLY': '', 'HIS': 'CB CG ND1 CD2 CE1 NE2',
+         'ILE': 'CB CG1 CG2 CD1', 'LEU': 'CB CG CD1 CD2', 'LYS': 'CB CG CD CE NZ', 'MET': 'CB CG SD CE',
+         'PHE': 'CB CG CD1 CD2 CE1 CE2 CZ', 'PRO': 'CB CG CD', 'SER': 'CB OG', 'THR': 'CB OG1 CG2',
+         'TRP': 'CB CG CD1 CD2 NE1 CE2 CE3 CZ2 CZ3 CH2', 'TYR': 'CB CG CD1 CD2 CE1 CE2 CZ OH', 'VAL': 'CB CG1 CG2'}
+HEAVY = {k: {'N', 'CA', 'C', 'O', 'OXT'} | set(v.split()) for k, v in HEAVY.items()}
+PARENT = {'MSE': 'MET', 'LYR': 'LYS'}
+RENAME = {('MSE', 'SE'): ('SD', 'S')}
+NAMES = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'
 EM_MDP = 'integrator = steep\nnsteps = 5000\nemtol = 100\nemstep = 0.001\n'
 
 
@@ -35,6 +53,43 @@ def gmx(args, stdin=None, cwd=None):
     if r.returncode:
         raise RuntimeError(f"gmx {args[0]} failed:\n{r.stderr[-3000:]}")
     return r.stderr
+
+
+def parents(cif):
+    """Modified residue name -> standard parent amino acid, as the CIF records it."""
+    block = gemmi.cif.read(cif).sole_block()
+    out = dict(PARENT)
+    for tag, a, b in (('_pdbx_struct_mod_residue.', 'label_comp_id', 'parent_comp_id'),
+                      ('_chem_comp.', 'id', 'mon_nstd_parent_comp_id')):
+        for row in block.find(tag, [a, b]):
+            name, parent = row.str(0), row.str(1)
+            if parent in STANDARD and name not in STANDARD:
+                out.setdefault(name, parent)
+    return out
+
+
+def standardise(model, table):
+    """Turn modified amino acids into their parents in place; returns {name: count} of the conversions."""
+    done = {}
+    for chain in model:
+        for res in chain:
+            parent = table.get(res.name)
+            if not parent:
+                continue
+            names = {a.name for a in res}
+            if not {'N', 'CA', 'C'} <= names:
+                continue
+            for i in reversed(range(len(res))):
+                a = res[i]
+                new = RENAME.get((res.name, a.name))
+                if new:
+                    a.name, a.element = new[0], gemmi.Element(new[1])
+                if a.name not in HEAVY[parent]:
+                    del res[i]
+            key = f'{res.name}->{parent}'
+            done[key] = done.get(key, 0) + 1
+            res.name, res.het_flag = parent, 'A'
+    return done
 
 
 def structure_pdb(cif, out, which):
@@ -51,12 +106,40 @@ def structure_pdb(cif, out, which):
         name = st.assemblies[0].name
     else:
         model, name = st[0], 'asymmetric unit'
+    chains = len(model)
+    converted = standardise(model, parents(cif))
+    model, nseg = split_at_gaps(model)
     new = gemmi.Structure()
     new.cell, new.spacegroup_hm = st.cell, st.spacegroup_hm
     new.add_model(model)
-    new.setup_entities()
     new.write_pdb(out, gemmi.PdbWriteOptions(minimal=True))
-    return {'structure': which, 'assembly': name, 'chains': len(model), 'cif_entry': st.name}
+    return {'structure': which, 'assembly': name, 'chains': chains, 'segments': nseg, 'converted': converted,
+            'cif_entry': st.name}
+
+
+def split_at_gaps(model):
+    """A model with each unbroken stretch of standard amino acids as its own chain; the number of chain breaks."""
+    segments = []
+    for chain in model:
+        prev = None
+        for res in chain:
+            if res.name not in STANDARD:
+                prev = None
+                continue
+            joined = prev is not None and res.label_seq is not None and prev.label_seq is not None and \
+                res.label_seq == prev.label_seq + 1 and prev.find_atom('C', '*') and res.find_atom('N', '*') and \
+                prev.find_atom('C', '*').pos.dist(res.find_atom('N', '*').pos) <= 3.5
+            if not joined:
+                segments.append([])
+            segments[-1].append(res)
+            prev = res
+    out = gemmi.Model('1')
+    for k, seg in enumerate(segments):
+        ch = gemmi.Chain(NAMES[k % len(NAMES)])
+        for res in seg:
+            ch.add_residue(res)
+        out.add_chain(ch)
+    return out, len(segments)
 
 
 def residues(pdb):
