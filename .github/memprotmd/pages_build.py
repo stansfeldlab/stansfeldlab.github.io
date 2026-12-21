@@ -24,7 +24,7 @@ import shutil
 import sys
 
 SITE = 'https://stansfeldlab.github.io/memprotmd/'
-STORE = 'https://memprotmd.bioch.ox.ac.uk/data/memprotmd/simulations/'   # Oxford: now only the run zips
+STORE = 'https://memprotmd.bioch.ox.ac.uk/data/memprotmd/simulations/'   # Oxford: the run zips not yet copied as parts
 BUCKET = 'https://memprotmd-data.s3.eu-north-1.amazonaws.com/pdb/'        # each entry's files: {pdb}/memprotmd/dppc/
 NAR = 'https://doi.org/10.1093/nar/gky1047'
 BIOSCHEMAS_DATASET = 'https://bioschemas.org/profiles/Dataset/1.0-RELEASE'
@@ -323,9 +323,11 @@ def main(site):
            'citation': NAR, 'documentation': SITE + '#/api',
            'paths': {'index': 'data/index.json', 'table': 'data/entries.tsv', 'record': 'data/entries/{pdb}.json',
                      'groups': 'data/groups/{collection}.json', 'page': 'pdb/{pdb}/', 'simulation_files': '{files}{pdb}/memprotmd/dppc/',
-                     'run_zips': '{run_files}simulations/{folder}/files/run/'},
+                     'run_zips': '{files}{pdb}/memprotmd/dppc/run/{at|cg}.json', 'run_shared': SITE + 'run-files/{sha256}',
+                     'run_zips_at_oxford': '{run_files}simulations/{folder}/files/run/'},
            'ids': 'Entries are listed under the PDB extended ID (pdb_00001a0s). Simulation files are under {files}{pdb}/memprotmd/dppc/ '
-                  '(structures/, contacts/, analysis/, images/). The run zips are still on Oxford\'s file storage, where {folder} is the record\'s '
+                  '(structures/, contacts/, analysis/, images/, run/). The run zips are kept as parts: run/<at|cg>.json lists each file of the zip '
+                  'with its source (run/..., structures/..., or shared: run_shared). Until an entry has them, its zips are on Oxford\'s file storage, where {folder} is the record\'s '
                   '"files" field: it keeps the four-character code (1a0s_default_dppc) for entries listed in index.json "shortFiles".'}
     with open(os.path.join(site, 'data', 'release.json'), 'w') as f:
         json.dump(rel, f, indent=2)

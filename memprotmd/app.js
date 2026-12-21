@@ -4,7 +4,7 @@
   var CFG = window.MPM_CFG || {};
   var STORE = CFG.storage || 'https://memprotmd.bioch.ox.ac.uk/data/memprotmd/';
   /* Each simulation's files are in the memprotmd-data bucket under pdb/<entry>/memprotmd/dppc/ (structures/,
-     contacts/, analysis/, images/), copied from Oxford's file storage. The run zips are still served from Oxford. */
+     contacts/, analysis/, images/, and run/: the parts of the ready-to-run zips), copied from Oxford's file storage. */
   var BUCKET = CFG.entryData || 'https://memprotmd-data.s3.eu-north-1.amazonaws.com/pdb/';
   function simBase(pdb) { return BUCKET + pdb + '/memprotmd/dppc/'; }
   /* Entries are listed under the PDB's extended ID (pdb_00001a0s). Their folders on file storage keep the name the
@@ -135,18 +135,76 @@
     if (box.tagName === 'FIGURE') { box.classList.add('playing'); box.innerHTML = html + '<figcaption class="small">' + esc(b.getAttribute('data-yt-title') || '') + '</figcaption>'; }
     else box.outerHTML = html;
   });
+  /* The ready-to-run zips are kept as parts (tools/memprotmd-simfiles/copy_runs.py): a manifest, run/<at|cg>.json,
+     lists the zip's members in order; each comes from the entry's own run/ folder, its structures/ folder, or the
+     files every zip shares (run-files/<sha256> on this site). runZip fetches them, checks each one's size and
+     SHA-256, and builds the zip (deflated where the browser can, else stored). */
+  var RUNFILES = CFG.runFiles || 'run-files/';
+  var CRC = (function () { var t = new Uint32Array(256); for (var n = 0; n < 256; n++) { var c = n; for (var k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+  function crc32(u8) { var c = 0xFFFFFFFF; for (var i = 0; i < u8.length; i++) c = CRC[(c ^ u8[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+  function hex(buf) { return Array.prototype.map.call(new Uint8Array(buf), function (b) { return ('0' + b.toString(16)).slice(-2); }).join(''); }
+  function deflate(u8) {
+    if (!window.CompressionStream || u8.length < 64) return Promise.resolve(null);
+    try { return new Response(new Blob([u8]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer().then(function (b) { return new Uint8Array(b); }, function () { return null; }); }
+    catch (e) { return Promise.resolve(null); }
+  }
+  function runZip(manUrl, base, progress) {
+    return getJSON(manUrl).then(function (m) {
+      var parts = [], done = 0;
+      return m.members.reduce(function (p, f) {
+        return p.then(function () {
+          var u = f.source === 'shared' ? RUNFILES + f.sha256 : base + f.source.split('/').map(encodeURIComponent).join('/');
+          return fetch(u).then(function (r) { if (!r.ok) throw new Error(f.name + ': ' + r.status); return r.arrayBuffer(); }).then(function (buf) {
+            if (buf.byteLength !== f.bytes) throw new Error(f.name + ': wrong size');
+            return crypto.subtle.digest('SHA-256', buf).then(function (h) {
+              if (hex(h) !== f.sha256) throw new Error(f.name + ': checksum does not match');
+              var raw = new Uint8Array(buf);
+              return deflate(raw).then(function (z) {
+                var use = z && z.length < raw.length;
+                parts.push({ f: f, crc: crc32(raw), data: use ? z : raw, method: use ? 8 : 0, size: raw.length });
+                done++; if (progress) progress(done, m.members.length);
+              });
+            });
+          });
+        });
+      }, Promise.resolve()).then(function () { return zipBlob(parts); });
+    });
+  }
+  function zipBlob(parts) {
+    var out = [], cd = [], off = 0, te = new TextEncoder();
+    function hdr(n) { return new DataView(new ArrayBuffer(n)); }
+    parts.forEach(function (p) {
+      var name = te.encode(p.f.name), d = p.f.date_time || [1980, 1, 1, 0, 0, 0];
+      var time = (d[3] << 11) | (d[4] << 5) | (d[5] >> 1), date = ((Math.max(d[0], 1980) - 1980) << 9) | (d[1] << 5) | d[2];
+      var l = hdr(30); l.setUint32(0, 0x04034b50, true); l.setUint16(4, 20, true); l.setUint16(6, 0x0800, true); l.setUint16(8, p.method, true);
+      l.setUint16(10, time, true); l.setUint16(12, date, true); l.setUint32(14, p.crc, true); l.setUint32(18, p.data.length, true);
+      l.setUint32(22, p.size, true); l.setUint16(26, name.length, true); l.setUint16(28, 0, true);
+      var c = hdr(46); c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true);
+      c.setUint16(10, p.method, true); c.setUint16(12, time, true); c.setUint16(14, date, true); c.setUint32(16, p.crc, true);
+      c.setUint32(20, p.data.length, true); c.setUint32(24, p.size, true); c.setUint16(28, name.length, true); c.setUint32(42, off, true);
+      out.push(l.buffer, name, p.data); cd.push(c.buffer, name);
+      off += 30 + name.length + p.data.length;
+    });
+    var cdLen = cd.reduce(function (n, b) { return n + (b.byteLength || b.length); }, 0), e = hdr(22);
+    e.setUint32(0, 0x06054b50, true); e.setUint16(8, parts.length, true); e.setUint16(10, parts.length, true);
+    e.setUint32(12, cdLen, true); e.setUint32(16, off, true);
+    return new Blob(out.concat(cd, [e.buffer]), { type: 'application/zip' });
+  }
   /* Downloads are saved under the entry's ID (pdb_00001a0s-ready.pdb). Browsers ignore a link's file name for files
-     from another site, so the file is fetched and saved from here; if that fails, the link opens as usual. */
+     from another site, so the file is fetched and saved from here; if that fails, the link opens as usual. A link
+     with data-zip is built from its parts (runZip); if that fails, the link (Oxford's zip) opens instead. */
   document.addEventListener('click', function (ev) {
     var a = ev.target.closest && ev.target.closest('a[data-save]');
     if (!a || ev.button || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey || a.classList.contains('saving')) return;
     ev.preventDefault();
     a.classList.add('saving');
-    fetch(a.href).then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(function (b) {
+    var label = a.textContent, zip = a.getAttribute('data-zip');
+    (zip ? runZip(zip, a.getAttribute('data-base'), function (n, t) { a.textContent = label + ' (preparing ' + n + ' of ' + t + ' files)'; })
+      : fetch(a.href).then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); })).then(function (b) {
       var u = URL.createObjectURL(b), t = document.createElement('a');
       t.href = u; t.download = a.getAttribute('data-save'); document.body.appendChild(t); t.click(); t.remove();
       setTimeout(function () { URL.revokeObjectURL(u); }, 60000);
-    }).catch(function () { window.open(a.href, '_blank', 'noopener'); }).then(function () { a.classList.remove('saving'); });
+    }).catch(function () { window.open(a.href, '_blank', 'noopener'); }).then(function () { a.classList.remove('saving'); a.textContent = label; });
   });
 
   /* ---------- data ---------- */
@@ -1653,7 +1711,7 @@
   var FILES = [
     ['Snapshots', [['ready.pdb', 'ready:', 'Starting structure used for the simulation'], ['atomistic.pdb', 'structures/at.pdb', 'Atomistic snapshot made with CG2AT'], ['coarsegrained.pdb', 'structures/cg.pdb', 'Coarse-grained snapshot (MARTINI)'], ['distortions.pdb', 'structures/distortions.pdb', 'Membrane surface as PDB']]],
     ['Structures with contacts', [['head-contacts.pdb', 'structures/group_head.contacts.pdb', 'Head-group contacts as temperature factors'], ['tail-contacts.pdb', 'structures/group_tail.contacts.pdb', 'Acyl-tail contacts as temperature factors'], ['solvent-contacts.pdb', 'structures/group_solvent.contacts.pdb', 'Solvent contacts as temperature factors']]],
-    ['Run files and data', [['atomistic-simulation.zip', 'ox:files/run/at.zip', 'Ready-to-run atomistic simulation'], ['coarsegrained-simulation.zip', 'ox:files/run/cg.zip', 'Ready-to-run coarse-grained simulation'], ['by-resid.csv', 'contacts/by_resid_postprocess.csv', 'Per-residue analysis'], ['thinning.latest.yml', 'analysis/thinning.latest.yml', 'Membrane thinning data']]]
+    ['Run files and data', [['atomistic-simulation.zip', 'zip:at', 'Ready-to-run atomistic simulation'], ['coarsegrained-simulation.zip', 'zip:cg', 'Ready-to-run coarse-grained simulation'], ['by-resid.csv', 'contacts/by_resid_postprocess.csv', 'Per-residue analysis'], ['thinning.latest.yml', 'analysis/thinning.latest.yml', 'Membrane thinning data']]]
   ];
   function gauge(t) {
     var sc = 2.2, bulk = t.bulk_thickness, ann = t.annular_thickness, H = Math.max(bulk, ann) * sc + 30;
@@ -3034,8 +3092,9 @@
           '<div class="btns dyn-ctl" hidden><button type="button" class="btn ghost" id="dyn-play">Pause</button></div><p class="small muted dyn-status"></p></section>' +
         '<section class="panel stack"><h2>Downloads</h2><p class="small muted">Files are served from file storage. Licensed under Creative Commons Attribution 4.0.</p><div class="files">' + FILES.map(function (g) {
           return '<div><h3>' + g[0] + '</h3><ul>' + g[1].map(function (f) { var name = extId(pdb) + '-' + f[0];
-            var u = f[1] === 'ready:' ? BUCKET + pdb + '/input/' + pdb + '-ready.pdb' : /^ox:/.test(f[1]) ? oxBase + f[1].slice(3) : base + f[1];
-            return '<li><a href="' + esc(u) + '" download="' + esc(name) + '" data-save="' + esc(name) + '" target="_blank" rel="noopener">' + f[2] + '</a><span>' + esc(name) + '</span></li>'; }).join('') + '</ul></div>';
+            var z = /^zip:/.test(f[1]) && f[1].slice(4);
+            var u = f[1] === 'ready:' ? BUCKET + pdb + '/input/' + pdb + '-ready.pdb' : z ? oxBase + 'files/run/' + z + '.zip' : /^ox:/.test(f[1]) ? oxBase + f[1].slice(3) : base + f[1];
+            return '<li><a href="' + esc(u) + '" download="' + esc(name) + '" data-save="' + esc(name) + '"' + (z ? ' data-zip="' + esc(base + 'run/' + z + '.json') + '" data-base="' + esc(base) + '"' : '') + ' target="_blank" rel="noopener">' + f[2] + '</a><span>' + esc(name) + '</span></li>'; }).join('') + '</ul></div>';
         }).join('') + '</div></section>' + citeBox(pdb, cit) + '</div>';
       show(null, h, plain(pdbTitle(r.title || e[1], pdb)) + ' (' + PID(pdb) + ')');
       if (molMount.pdb !== pdb) { molMount.pdb = pdb; molMount.lipids = molMount.chains = null; }

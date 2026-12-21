@@ -46,6 +46,7 @@ jobs:
           ref: main   # the latest state.json, including what the update that started this run published
           sparse-checkout: |
             tools/memprotmd-simfiles
+            memprotmd/run-files/index.json
             memprotmd/data/index.json
             memprotmd/data/entries
             .github/memprotmd/state.json

@@ -5,6 +5,8 @@ name: MemProtMD copy simulation files to S3
 #   data        the per-residue and depth CSVs and the analysis YAML files -> contacts/ and analysis/, gzipped
 #   images      the 12 rendered views the entry page shows -> images/, as they are
 #   ready       the simulation's input, ready.pdb -> pdb/<entry>/input/<entry>-ready.pdb, as it is
+#   run         the ready-to-run zips, files/run/{at,cg}.zip, kept as parts: run/<at|cg>.json lists the members; files
+#               not in structures/ or the site's shared run-files/ go to run/<at|cg>/, gzipped (copy_runs.py)
 # New and rerun simulations are copied automatically by memprotmd-simfiles-sync.yml; this one is for bulk copies.
 # Create-only: an existing object is never replaced; files already stored are skipped unless 'refetch' is set, so a
 # run can be repeated to fill gaps. The S3 session lasts an hour, so each job starts no new file after 50 minutes;
@@ -16,7 +18,7 @@ on:
       set:
         description: Which files
         type: choice
-        options: [ready, structures, data, images]
+        options: [ready, structures, data, images, run]
         required: true
       ids:
         description: Entry IDs (comma or space separated), or 'all'
@@ -78,6 +80,7 @@ jobs:
         with:
           sparse-checkout: |
             tools/memprotmd-simfiles
+            memprotmd/run-files/index.json
             memprotmd/data/index.json
             memprotmd/data/entries
           sparse-checkout-cone-mode: false
@@ -103,7 +106,11 @@ jobs:
         run: |
           set -euo pipefail
           code=0
-          python3 -I tools/memprotmd-simfiles/copy_simfiles.py memprotmd "$SET" "$IDS" "$K" "$N" "results-$K.tsv" --minutes=50 $DRY $REFETCH | tee out.txt || code=$?
+          if [ "$SET" = run ]; then
+            python3 -I tools/memprotmd-simfiles/copy_runs.py memprotmd "$IDS" "$K" "$N" "results-$K.tsv" --minutes=50 $DRY | tee out.txt || code=$?
+          else
+            python3 -I tools/memprotmd-simfiles/copy_simfiles.py memprotmd "$SET" "$IDS" "$K" "$N" "results-$K.tsv" --minutes=50 $DRY $REFETCH | tee out.txt || code=$?
+          fi
           { echo "### $SET, shard $K of $N"; echo; echo '```'; tail -60 out.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           test "$code" = 0
       - uses: actions/upload-artifact@v4
