@@ -9,12 +9,20 @@ SHA-256). Data files go first, then the datasets' metadata.json, and the entry's
 reads an entry only through that file, so an entry that fails part-way is never shown. An entry whose metadata.json
 is already in S3 is left alone (create-only: published entries are never changed).
 
+The CHARMM36 force field CCD2MD ships with each system (topology/charmm36-ccd2md.ff/, about 8 MB) is the same in
+almost every build, so it is stored once: share_forcefield uploads it to ccd2md/forcefields/charmm36-ccd2md.ff-<id>/,
+where <id> is a hash of its files' names and SHA-256, and takes it out of the entry. The dataset's metadata.json
+records the shared folder with every file's size and SHA-256 under "forcefield"; to run a system, copy that folder
+to topology/charmm36-ccd2md.ff/ (topol.top includes it there). A build whose force field differs gets its own folder.
+
 Usage: publish.py SYSTEMS_DIR IDS REVIEW RUN_URL RESULTS.tsv     (SYSTEMS_DIR holds pdb/pdb_0000<id>/...)
 """
 import base64
 import datetime
+import hashlib
 import json
 import re
+import shutil
 import sys
 from pathlib import Path
 
@@ -26,6 +34,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'memprotmd-layou
 import layout  # noqa: E402
 
 BUCKET = 'memprotmd-data'
+FF = 'charmm36-ccd2md.ff'
+SHARED = 'ccd2md/forcefields/'
 TYPES = {'.pdb': 'chemical/x-pdb', '.cif': 'chemical/x-cif', '.json': 'application/json',
          '.npz': 'application/octet-stream'}
 
@@ -59,6 +69,35 @@ def put(s3, key, path):
     if have != (want['bytes'], want['sha256']):
         raise RuntimeError(f'{key}: remote {have} does not match {want["bytes"]} bytes, sha256 {want["sha256"]}')
     return action
+
+
+def share_forcefield(s3, base, key):
+    """Move each CCD2MD dataset's force field to the shared folder named by its contents; returns those folders."""
+    entry = base / 'pdb' / key
+    folders = []
+    for name in ('ccd2md/dppc', 'ccd2md/physiological'):
+        ff = entry / name / 'topology' / FF
+        meta_path = entry / name / 'metadata.json'
+        if not ff.is_dir() or not meta_path.is_file():
+            continue
+        files = [{'path': p.relative_to(ff).as_posix(), **layout.digest(p)} for p in sorted(ff.rglob('*')) if p.is_file()]
+        if not files:
+            continue
+        ident = hashlib.sha256(''.join(f"{f['path']}\t{f['sha256']}\n" for f in files).encode()).hexdigest()[:16]
+        folder = f'{SHARED}{FF}-{ident}/'
+        for f in files:                      # shared copy first, so no entry ever points at a missing file
+            put(s3, folder + f['path'], ff / f['path'])
+        meta = json.loads(meta_path.read_text())
+        prefix = f'topology/{FF}/'
+        meta['files'] = [f for f in meta['files'] if not f['path'].startswith(prefix)]
+        meta['forcefield'] = {**(meta.get('forcefield') or {'name': FF}), 'path': prefix, 'shared': folder,
+                              'files': files,
+                              'note': 'not stored with the entry: the identical files are in the shared folder (same bucket); '
+                                      'copy them to ' + prefix + ' before running, as topol.top includes them from there'}
+        meta_path.write_text(json.dumps(meta, indent=2) + '\n')
+        shutil.rmtree(ff)
+        folders.append(folder)
+    return folders
 
 
 def validate(base, key, review, run, today):
@@ -108,6 +147,8 @@ def main(systems, ids, review, run, results):
         try:
             if not (base / 'pdb' / key / 'metadata.json').is_file():
                 raise RuntimeError('not assembled in this run')
+            if remote(s3, f'pdb/{key}/metadata.json') is None:
+                share_forcefield(s3, base, key)
             marked = validate(base, key, review.strip(), run, today)
             if not marked:
                 raise RuntimeError('no staged dataset to validate')

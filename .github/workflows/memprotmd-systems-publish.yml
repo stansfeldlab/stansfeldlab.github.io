@@ -67,7 +67,7 @@ jobs:
           mask-aws-account-id: true
           retry-max-attempts: 3
           inline-session-policy: >-
-            {"Version":"2012-10-17","Statement":[{"Effect":"Allow","Action":["s3:GetObject","s3:PutObject"],"Resource":"arn:aws:s3:::memprotmd-data/pdb/pdb_0000*/*"}]}
+            {"Version":"2012-10-17","Statement":[{"Effect":"Allow","Action":["s3:GetObject","s3:PutObject"],"Resource":["arn:aws:s3:::memprotmd-data/pdb/pdb_0000*/*","arn:aws:s3:::memprotmd-data/ccd2md/forcefields/*"]}]}
       - name: Validate, upload (create-only) and verify
         env:
           URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ inputs.systems_run_id }}
