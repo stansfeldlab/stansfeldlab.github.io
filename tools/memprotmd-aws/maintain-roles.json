@@ -1,0 +1,154 @@
+{
+ "AWSTemplateFormatVersion": "2010-09-09",
+ "Description": "MemProtMD maintenance roles for GitHub Actions: Sync may replace the Oxford simulation files; Delete may delete objects under pdb/ and ccd2md/. Each is usable only from its GitHub environment. Turn on bucket versioning first (README.md).",
+ "Resources": {
+  "Sync": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "RoleName": "MemProtMDSync",
+    "MaxSessionDuration": 3600,
+    "AssumeRolePolicyDocument": {
+     "Version": "2012-10-17",
+     "Statement": [
+      {
+       "Effect": "Allow",
+       "Principal": {
+        "Federated": {
+         "Fn::Sub": "arn:aws:iam::${AWS::AccountId}:oidc-provider/token.actions.githubusercontent.com"
+        }
+       },
+       "Action": "sts:AssumeRoleWithWebIdentity",
+       "Condition": {
+        "StringEquals": {
+         "token.actions.githubusercontent.com:aud": "sts.amazonaws.com",
+         "token.actions.githubusercontent.com:sub": "repo:stansfeldlab/stansfeldlab.github.io:environment:memprotmd-sync"
+        }
+       }
+      }
+     ]
+    },
+    "Policies": [
+     {
+      "PolicyName": "ReplaceSimulationFiles",
+      "PolicyDocument": {
+       "Version": "2012-10-17",
+       "Statement": [
+        {
+         "Effect": "Allow",
+         "Action": [
+          "s3:GetObject",
+          "s3:PutObject"
+         ],
+         "Resource": [
+          "arn:aws:s3:::memprotmd-data/pdb/pdb_????????/memprotmd/dppc/*",
+          "arn:aws:s3:::memprotmd-data/pdb/pdb_????????/input/pdb_????????-ready.pdb"
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "Delete": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "RoleName": "MemProtMDDelete",
+    "MaxSessionDuration": 3600,
+    "AssumeRolePolicyDocument": {
+     "Version": "2012-10-17",
+     "Statement": [
+      {
+       "Effect": "Allow",
+       "Principal": {
+        "Federated": {
+         "Fn::Sub": "arn:aws:iam::${AWS::AccountId}:oidc-provider/token.actions.githubusercontent.com"
+        }
+       },
+       "Action": "sts:AssumeRoleWithWebIdentity",
+       "Condition": {
+        "StringEquals": {
+         "token.actions.githubusercontent.com:aud": "sts.amazonaws.com",
+         "token.actions.githubusercontent.com:sub": "repo:stansfeldlab/stansfeldlab.github.io:environment:memprotmd-delete"
+        }
+       }
+      }
+     ]
+    },
+    "Policies": [
+     {
+      "PolicyName": "DeleteCurrentVersions",
+      "PolicyDocument": {
+       "Version": "2012-10-17",
+       "Statement": [
+        {
+         "Effect": "Allow",
+         "Action": "s3:GetBucketVersioning",
+         "Resource": "arn:aws:s3:::memprotmd-data"
+        },
+        {
+         "Effect": "Allow",
+         "Action": [
+          "s3:ListBucket",
+          "s3:ListBucketVersions"
+         ],
+         "Resource": "arn:aws:s3:::memprotmd-data",
+         "Condition": {
+          "StringLike": {
+           "s3:prefix": [
+            "pdb/*",
+            "ccd2md/*"
+           ]
+          }
+         }
+        },
+        {
+         "Effect": "Allow",
+         "Action": [
+          "s3:GetObject",
+          "s3:DeleteObject"
+         ],
+         "Resource": [
+          "arn:aws:s3:::memprotmd-data/pdb/*",
+          "arn:aws:s3:::memprotmd-data/ccd2md/*"
+         ]
+        },
+        {
+         "Sid": "NeverPurgeHistory",
+         "Effect": "Deny",
+         "Action": [
+          "s3:DeleteObjectVersion",
+          "s3:PutBucketVersioning",
+          "s3:PutLifecycleConfiguration"
+         ],
+         "Resource": [
+          "arn:aws:s3:::memprotmd-data",
+          "arn:aws:s3:::memprotmd-data/*"
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ "Outputs": {
+  "SyncRoleArn": {
+   "Value": {
+    "Fn::GetAtt": [
+     "Sync",
+     "Arn"
+    ]
+   }
+  },
+  "DeleteRoleArn": {
+   "Value": {
+    "Fn::GetAtt": [
+     "Delete",
+     "Arn"
+    ]
+   }
+  }
+ }
+}

@@ -5,8 +5,9 @@ name: MemProtMD sync simulation files to S3
 # create-only marker, memprotmd/dppc/sync/<stamp>.json, once its files match that stamp; only new entries (and, with
 # replace, rerun simulations) are fetched from Oxford (ready.pdb, structures, data and images). An entry is marked
 # only when every file is verified, so anything unfinished is picked up by the next run. Nothing is deleted.
-# Reruns need files replaced, which the publishing role must allow: set the repository variable
-# MEMPROTMD_SYNC_REPLACE to true once it does (or tick "replace" for one run). Until then they are only counted.
+# Reruns need files replaced, which the create-only publishing role cannot do. Once the MemProtMDSync role exists
+# (tools/memprotmd-aws/README.md) and the repository variable MEMPROTMD_SYNC_ROLE_ARN names it, the job runs in the
+# GitHub environment memprotmd-sync with that role and replaces them. Until then they are only counted.
 # Run it by hand with "dry run" to see the plan without AWS access.
 on:
   workflow_run:
@@ -18,10 +19,6 @@ on:
     inputs:
       dry_run:
         description: Report the plan and fetch a few entries' files; send nothing to S3
-        type: boolean
-        default: false
-      replace:
-        description: Also copy rerun simulations, replacing stored files that differ (the role must allow overwrites)
         type: boolean
         default: false
       ids:
@@ -39,6 +36,8 @@ jobs:
     if: >-
       github.repository == 'stansfeldlab/stansfeldlab.github.io' && github.ref == 'refs/heads/main' &&
       (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+    # with the sync role: its environment (the role trusts only that); without: none, and the create-only role
+    environment: ${{ vars.MEMPROTMD_SYNC_ROLE_ARN != '' && 'memprotmd-sync' || '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 75
     steps:
@@ -58,7 +57,7 @@ jobs:
         if: ${{ !inputs.dry_run }}
         uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a # v4
         with:
-          role-to-assume: ${{ vars.MEMPROTMD_CCD2MD_ROLE_ARN }}
+          role-to-assume: ${{ vars.MEMPROTMD_SYNC_ROLE_ARN || vars.MEMPROTMD_CCD2MD_ROLE_ARN }}
           role-session-name: memprotmd-simfiles-sync-${{ github.run_id }}
           aws-region: eu-north-1
           role-duration-seconds: 3600
@@ -69,7 +68,7 @@ jobs:
       - name: Sync
         env:
           DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
-          REPLACE: ${{ (inputs.replace || vars.MEMPROTMD_SYNC_REPLACE == 'true') && '--replace' || '' }}
+          REPLACE: ${{ vars.MEMPROTMD_SYNC_ROLE_ARN != '' && '--replace' || '' }}
           IDS: ${{ inputs.ids }}
         run: |
           set -euo pipefail
