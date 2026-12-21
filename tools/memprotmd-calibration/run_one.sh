@@ -16,4 +16,9 @@ res=$(python -c "from ccd2md.FuncConv_hdf5 import ptm_residues; print(','.join(p
 export PATH_TO_MARTINI=$(python -c "import ccd2md.FuncConv_hdf5 as f; print(f.newmartini)")
 mempro -f cg.pdb -res "$res" -o mp >> log.txt 2>&1 || fail "mempro"
 cp mp/Rank_1/info_rank_1.txt "$OUT/$ID.txt" || fail "no info_rank_1"
+gzip -c mp/Rank_1/oriented_rank_1.pdb > "$OUT/$ID.pdb.gz"
+# The outer-membrane setting: a thinner starting membrane (MemPrO -mt 24, its default for an outer membrane)
+if mempro -f cg.pdb -res "$res" -o mp24 -mt 24 >> log.txt 2>&1; then
+  cp mp24/Rank_1/info_rank_1.txt "$OUT/$ID-mt24.txt"; gzip -c mp24/Rank_1/oriented_rank_1.pdb > "$OUT/$ID-mt24.pdb.gz"
+fi
 python -c "import json; r=json.load(open('ready.json')); r['seconds']=$(( $(date +%s) - start )); r['ptm_res']='$res'; json.dump(r, open('$OUT/$ID.json','w'))"
