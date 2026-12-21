@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Copy MemProtMD DPPC simulation files from Oxford's file storage to s3://memprotmd-data/pdb/<entry>/memprotmd/dppc/.
 
-Three sets, each from <oxford>/simulations/<folder>/:
+Four sets, each from <oxford>/simulations/<folder>/:
+  ready       files/structures/ready.pdb -> pdb/<entry>/input/<entry>-ready.pdb, as it is (the simulation's input)
   structures  files/structures/{web_vis,cg,at,distortions,group_{head,tail,solvent}.contacts}.pdb
               -> structures/<name>.pdb
   data        files/contacts/{by_resid_postprocess,relative_z_histogram}.csv -> contacts/<name>.csv
@@ -15,7 +16,9 @@ time stamp) with Content-Encoding: gzip, so the URL keeps its name and browsers 
 are. Every object carries the size and SHA-256 of the file as Oxford serves it as metadata (bytes, sha256) and the
 SHA-256 of the stored bytes as its S3 checksum.
 
-Uploads are create-only (If-None-Match: *): an existing object is never replaced. Every object is checked after upload
+Uploads are create-only (If-None-Match: *): an existing object is never replaced, except by copy_file(replace=True),
+which sync_simfiles.py uses for a simulation Oxford has rerun: a stored file whose size or SHA-256 differs from
+Oxford's is then replaced, conditional on the object being the one just read (If-Match). Every object is checked after upload
 with HeadObject. An object already stored by this script (its encoding, and size and SHA-256 in its metadata) is not
 fetched from Oxford again: it was checked when it was written, and a repeated run only fills the gaps. With
 --refetch, every file is fetched again and compared with what is stored. Writes RESULTS.tsv, one row per file; exits
@@ -23,7 +26,7 @@ fetched from Oxford again: it was checked when it was written, and a repeated ru
 
 Usage: copy_simfiles.py SITE SET IDS SHARD NSHARDS RESULTS.tsv [--dry-run] [--minutes=M] [--refetch]
   SITE      the site directory (memprotmd), for data/index.json and each entry's folder name
-  SET       structures, data or images
+  SET       ready, structures, data or images
   IDS       'all' or entry IDs (pdb_00001a0s or 1a0s), comma or space separated
   SHARD/NSHARDS   this job's share of the IDs
   --dry-run fetch, check and pack, but send nothing to S3
@@ -48,6 +51,7 @@ VIEWS = ['top-distortions', 'front-distortions', 'bottom-distortions', 'front-cg
         ['front-contacts-%s-%s' % (g, r) for g in ('head', 'tail', 'solvent') for r in ('cartoon', 'surface')]
 # set -> [(path under the simulation folder, path under memprotmd/dppc/, kind)]
 SETS = {
+    'ready': [('files/structures/ready.pdb', 'input/ready.pdb', 'ready')],
     'structures': [('files/structures/%s.pdb' % n, 'structures/%s.pdb' % n, 'pdb') for n in
                    ['web_vis', 'cg', 'at', 'distortions', 'group_head.contacts', 'group_tail.contacts', 'group_solvent.contacts']],
     'data': [('files/contacts/%s.csv' % n, 'contacts/%s.csv' % n, 'csv') for n in ('by_resid_postprocess', 'relative_z_histogram')] +
@@ -60,6 +64,7 @@ KIND = {   # content check, content type, stored gzipped
     'csv': (re.compile(rb'\A[^\n]*,[^\n]*\n'), 'text/csv', True),
     'yml': (re.compile(rb'^[A-Za-z_][^\n:]*:', re.M), 'application/yaml', True),
     'jpg': (re.compile(rb'\A\xff\xd8\xff'), 'image/jpeg', False),
+    'ready': (re.compile(rb'^(ATOM  |HETATM)', re.M), 'chemical/x-pdb', False),   # stored plain, as before
 }
 UA = {'User-Agent': 'memprotmd-copy-simfiles (GitHub Actions)'}
 
@@ -110,23 +115,47 @@ def b64(hexs):
 REFETCH = False
 
 
-def copy_file(s3, sid, folder, src, dest, kind):
-    """One row of the results: entry, file, bytes, sha256, stored bytes, result."""
+def key_of(sid, dest):
+    if dest == 'input/ready.pdb':
+        return 'pdb/%s/input/%s-ready.pdb' % (sid, sid)
+    return 'pdb/%s/memprotmd/dppc/%s' % (sid, dest)
+
+
+def identity(h, enc):
+    """(bytes, sha256) of the file as Oxford served it, from a stored object's head: its metadata, or for a plain
+    object stored without metadata (ready.pdb from the sweep) its size and full-object SHA-256 checksum."""
+    if h is None or h.get('ContentEncoding') != enc:
+        return None
+    meta = h.get('Metadata') or {}
+    if re.fullmatch(r'[0-9a-f]{64}', meta.get('sha256', '')) and meta.get('bytes', '').isdigit():
+        return meta['bytes'], meta['sha256']
+    c = h.get('ChecksumSHA256') or ''
+    if enc is None and c and '-' not in c:
+        return str(h['ContentLength']), base64.b64decode(c).hex()
+    return None
+
+
+def copy_file(s3, sid, folder, src, dest, kind, replace=False):
+    """One row of the results: entry, file, bytes, sha256, stored bytes, result.
+    replace: fetch the file even if stored, and replace a stored copy that differs (a rerun simulation)."""
     url = ORIGIN + '%s/%s' % (folder, src)
-    key = 'pdb/%s/memprotmd/dppc/%s' % (sid, dest)
+    key = key_of(sid, dest)
     check, ctype, packed = KIND[kind]
     enc = 'gzip' if packed else None
-    if s3 is not None and not REFETCH:
+    h = None
+    if s3 is not None:
         try:
             h = head(s3, key)
         except Exception as e:
             return [sid, dest, '', '', '', 'error: %s: %s' % (type(e).__name__, str(e)[:150])]
-        meta = (h or {}).get('Metadata') or {}
-        if h is not None and h.get('ContentEncoding') == enc and re.fullmatch(r'[0-9a-f]{64}', meta.get('sha256', '')) \
-                and meta.get('bytes', '').isdigit():
-            return [sid, dest, meta['bytes'], meta['sha256'], str(h['ContentLength']), 'already present, verified when written']
+        have = identity(h, enc)
+        if have and not REFETCH and not replace:
+            return [sid, dest, have[0], have[1], str(h['ContentLength']), 'already present, verified when written']
     raw, why = fetch(url, kind)
     if raw is None:
+        if why == 'missing' and h is not None:
+            # nothing is deleted: the publishing role cannot, and a file Oxford dropped is better kept than lost
+            return [sid, dest, '', '', str(h['ContentLength']), 'missing at Oxford, stored copy kept']
         return [sid, dest, '', '', '', 'missing at Oxford' if why == 'missing' else 'error: fetch: ' + why]
     sha = hashlib.sha256(raw).hexdigest()
     body = gzip.compress(raw, compresslevel=9, mtime=0) if packed else raw
@@ -136,28 +165,30 @@ def copy_file(s3, sid, folder, src, dest, kind):
         return row + ['dry run, packed']
     try:
         from botocore.exceptions import ClientError
-        h = head(s3, key)
         action = 'already present'
-        if h is None:
+        same = identity(h, enc) == (str(len(raw)), sha)
+        if h is None or (replace and not same):
             extra = {'ContentEncoding': enc} if enc else {}
+            cond = {'IfMatch': h['ETag']} if h is not None else {'IfNoneMatch': '*'}
             try:
-                s3.put_object(Bucket=BUCKET, Key=key, Body=body, IfNoneMatch='*', ChecksumAlgorithm='SHA256',
+                s3.put_object(Bucket=BUCKET, Key=key, Body=body, ChecksumAlgorithm='SHA256',
                               ChecksumSHA256=b64(bsha), ContentType=ctype, Metadata={'sha256': sha, 'bytes': str(len(raw))},
-                              **extra)
-                action = 'uploaded'
+                              **cond, **extra)
+                action = 'uploaded' if h is None else 'replaced'
             except ClientError as e:
                 if e.response['Error']['Code'] not in ('PreconditionFailed', 'ConditionalRequestConflict'):
                     raise
+                if h is not None:
+                    return row + ['error: changed by someone else while being replaced']
             h = head(s3, key)
+        elif same:
+            action = 'unchanged' if replace else 'already present'
         if h is None:
             return row + ['error: not found after upload']
-        meta = h.get('Metadata') or {}
-        if meta.get('sha256') != sha or meta.get('bytes') != str(len(raw)):
-            return row + ['error: %s; stored file is a different one (sha256 %s)' % (action, meta.get('sha256'))]
-        if action == 'uploaded' and (h['ContentLength'] != len(body) or h.get('ChecksumSHA256') != b64(bsha)):
-            return row + ['error: uploaded; stored size or checksum does not match']
-        if h.get('ContentEncoding') != enc:
-            return row + ['error: %s; stored with Content-Encoding %s' % (action, h.get('ContentEncoding'))]
+        if identity(h, enc) != (str(len(raw)), sha):
+            return row + ['error: %s; stored file is a different one (%s)' % (action, identity(h, enc))]
+        if action in ('uploaded', 'replaced') and (h['ContentLength'] != len(body) or h.get('ChecksumSHA256') != b64(bsha)):
+            return row + ['error: %s; stored size or checksum does not match' % action]
         return row + [action + ', verified']
     except Exception as e:  # report and carry on; the run fails at the end
         return row + ['error: %s: %s' % (type(e).__name__, str(e)[:150])]
