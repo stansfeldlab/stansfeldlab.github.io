@@ -4,6 +4,8 @@ name: MemProtMD copy simulation files to S3
 #   structures  web_vis, cg, at, distortions and the three contacts PDBs -> structures/, gzipped
 #   data        the per-residue and depth CSVs and the analysis YAML files -> contacts/ and analysis/, gzipped
 #   images      the 12 rendered views the entry page shows -> images/, as they are
+#   ready       the simulation's input, ready.pdb -> pdb/<entry>/input/<entry>-ready.pdb, as it is
+# New and rerun simulations are copied automatically by memprotmd-simfiles-sync.yml; this one is for bulk copies.
 # Create-only: an existing object is never replaced; files already stored are skipped unless 'refetch' is set, so a
 # run can be repeated to fill gaps. The S3 session lasts an hour, so each job starts no new file after 50 minutes;
 # files left are listed as 'not attempted' and the next run picks them up. Dispatch one run at a time: a second
@@ -14,7 +16,7 @@ on:
       set:
         description: Which files
         type: choice
-        options: [structures, data, images]
+        options: [ready, structures, data, images]
         required: true
       ids:
         description: Entry IDs (comma or space separated), or 'all'
@@ -93,7 +95,7 @@ jobs:
           mask-aws-account-id: true
           retry-max-attempts: 3
           inline-session-policy: >-
-            {"Version":"2012-10-17","Statement":[{"Effect":"Allow","Action":["s3:GetObject","s3:PutObject"],"Resource":"arn:aws:s3:::memprotmd-data/pdb/pdb_????????/memprotmd/dppc/*"}]}
+            {"Version":"2012-10-17","Statement":[{"Effect":"Allow","Action":["s3:GetObject","s3:PutObject"],"Resource":["arn:aws:s3:::memprotmd-data/pdb/pdb_????????/memprotmd/dppc/*","arn:aws:s3:::memprotmd-data/pdb/pdb_????????/input/pdb_????????-ready.pdb"]}]}
       - name: Copy, then check every object
         env:
           DRY: ${{ inputs.dry_run && '--dry-run' || '' }}

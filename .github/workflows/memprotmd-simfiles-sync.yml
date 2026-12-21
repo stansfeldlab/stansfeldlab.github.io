@@ -1,0 +1,80 @@
+name: MemProtMD sync simulation files to S3
+# Keeps s3://memprotmd-data/pdb/<entry>/ in step with Oxford as simulations complete or are rerun
+# (tools/memprotmd-simfiles/sync_simfiles.py). Runs after every "MemProtMD update", which records each simulation's
+# Oxford time stamp in .github/memprotmd/state.json, and once a day in case one is missed. Each entry carries a marker,
+# memprotmd/dppc/sync.json, naming the stamp it was copied at; only new entries and rerun simulations are fetched
+# from Oxford (ready.pdb, structures, data and images), a stored file that differs is replaced, and an entry is
+# marked done only when every file is verified, so anything unfinished is picked up by the next run. Nothing is
+# deleted. Run it by hand with "dry run" to see the plan without AWS access.
+on:
+  workflow_run:
+    workflows: [MemProtMD update]
+    types: [completed]
+  schedule:
+    - cron: '41 3 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Report the plan and fetch a few entries' files; send nothing to S3
+        type: boolean
+        default: false
+      ids:
+        description: Only these entry IDs (comma or space separated); empty for all
+        required: false
+        default: ""
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: memprotmd-simfiles-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    if: >-
+      github.repository == 'stansfeldlab/stansfeldlab.github.io' && github.ref == 'refs/heads/main' &&
+      (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main   # the latest state.json, including what the update that started this run published
+          sparse-checkout: |
+            tools/memprotmd-simfiles
+            memprotmd/data/index.json
+            memprotmd/data/entries
+            .github/memprotmd/state.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install --quiet 'boto3>=1.36'
+      - name: Obtain a session limited to the entries' simulation and input files
+        if: ${{ !inputs.dry_run }}
+        uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a # v4
+        with:
+          role-to-assume: ${{ vars.MEMPROTMD_CCD2MD_ROLE_ARN }}
+          role-session-name: memprotmd-simfiles-sync-${{ github.run_id }}
+          aws-region: eu-north-1
+          role-duration-seconds: 3600
+          mask-aws-account-id: true
+          retry-max-attempts: 3
+          inline-session-policy: >-
+            {"Version":"2012-10-17","Statement":[{"Effect":"Allow","Action":["s3:GetObject","s3:PutObject"],"Resource":["arn:aws:s3:::memprotmd-data/pdb/pdb_????????/memprotmd/dppc/*","arn:aws:s3:::memprotmd-data/pdb/pdb_????????/input/pdb_????????-ready.pdb"]}]}
+      - name: Sync
+        env:
+          DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
+          IDS: ${{ inputs.ids }}
+        run: |
+          set -euo pipefail
+          [[ "$IDS" =~ ^[0-9a-zA-Z_,\ ]*$ ]] || { echo "::error::ids must be entry IDs"; exit 1; }
+          code=0
+          python3 -I tools/memprotmd-simfiles/sync_simfiles.py memprotmd .github/memprotmd/state.json \
+            tools/memprotmd-simfiles/baseline_state.json results.tsv --minutes=50 ${IDS:+"--ids=$IDS"} $DRY | tee out.txt || code=$?
+          { echo "### Sync"; echo; echo '```'; head -1 out.txt; tail -40 out.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          test "$code" = 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sync-results
+          retention-days: 90
+          path: results.tsv
