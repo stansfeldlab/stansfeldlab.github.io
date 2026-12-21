@@ -5,11 +5,13 @@ The steps are MemProtMD's own (the maintainer's pdb-fix.py), run with the GROMAC
 GromacsWrapper:
 
   1. protein only: gmx make_ndx, then gmx trjconv with the default 'Protein' group;
-  2. missing heavy atoms within residues completed: pdb2pqr30 --ff CHARMM --keep-chain (missing residues stay
-     missing, so a gap stays a chain break);
+  2. missing heavy atoms within residues completed: pdb2pqr30 --ff CHARMM --keep-chain, through pdb2pqr_run.py (no
+     limit on how many are rebuilt, as the older pdb2pqr; missing residues stay missing, so a gap stays a chain break);
   3. gmx pdb2gmx -ignh -ff charmm27 -water tip3p (hydrogens rebuilt);
   4. gmx editconf -d 8 -c (centred in a box with 8 nm on every side);
-  5. 5,000 steps of steepest-descent minimisation in vacuum (emtol 100, emstep 0.001), grompp -maxwarn 5;
+  5. 5,000 steps of steepest-descent minimisation in vacuum (emtol 100, emstep 0.001), grompp -maxwarn 5, with the
+     Calpha atoms held where the experiment put them (freezegrps C-alpha): in vacuum the two new charged termini
+     at a short gap otherwise pull together (7L0Q, 9CNY: 6 A gaps closed to 3-3.8 A, read as joined downstream);
   6. gmx trjconv of the minimised structure, group System.
 
 The input structure is model 1 of the CIF: biological assembly 1 where the entry has one, otherwise the deposited
@@ -36,6 +38,7 @@ import re
 import os
 import shutil
 import subprocess
+import sys
 import tempfile
 
 import gemmi
@@ -54,7 +57,9 @@ BINDER = re.compile(r'(?i)\b(?:fab|fv|scfv|nanobod(?:y|ies)|sybod(?:y|ies)|megab
 PARENT = {'MSE': 'MET', 'LYR': 'LYS'}
 RENAME = {('MSE', 'SE'): ('SD', 'S')}
 NAMES = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'
-EM_MDP = 'integrator = steep\nnsteps = 5000\nemtol = 100\nemstep = 0.001\n'
+EM_MDP = ('integrator = steep\nnsteps = 5000\nemtol = 100\nemstep = 0.001\n'
+          'freezegrps = C-alpha\nfreezedim = Y Y Y\n')
+HERE = os.path.dirname(os.path.abspath(__file__))
 
 
 def gmx(args, stdin=None, cwd=None):
@@ -203,23 +208,24 @@ def make(cif, ready, which='auto', workdir=None):
     gmx(['make_ndx', '-f', 'input.pdb', '-o', 'index.ndx'], stdin='q\n', cwd=work)
     gmx(['trjconv', '-f', 'input.pdb', '-s', 'input.pdb', '-n', 'index.ndx', '-o', 'protein-only.pdb'],
         stdin='Protein\n', cwd=work)
-    r = subprocess.run(['pdb2pqr30', '--ff', 'CHARMM', '--keep-chain', 'protein-only.pdb', 'pqr.pdb'], cwd=work,
-                       capture_output=True, text=True)
-    if r.returncode or not os.path.getsize(os.path.join(work, 'pqr.pdb')):
+    r = subprocess.run([sys.executable, '-I', os.path.join(HERE, 'pdb2pqr_run.py'), '--ff', 'CHARMM', '--keep-chain',
+                        'protein-only.pdb', 'pqr.pdb'], cwd=work, capture_output=True, text=True)
+    if r.returncode or not os.path.isfile(os.path.join(work, 'pqr.pdb')):
         raise RuntimeError(f'pdb2pqr30 failed:\n{r.stderr[-3000:]}')
     gmx(['pdb2gmx', '-f', 'pqr.pdb', '-ignh', '-ff', 'charmm27', '-water', 'tip3p', '-o', 'conf.pdb'], cwd=work)
     gmx(['editconf', '-f', 'conf.pdb', '-d', '8', '-c', '-o', 'conf.pdb'], cwd=work)
     with open(os.path.join(work, 'em.mdp'), 'w') as f:
         f.write(EM_MDP)
-    gmx(['grompp', '-f', 'em.mdp', '-maxwarn', '5', '-o', 'em', '-c', 'conf.pdb'], cwd=work)
+    gmx(['make_ndx', '-f', 'conf.pdb', '-o', 'em.ndx'], stdin='q\n', cwd=work)
+    gmx(['grompp', '-f', 'em.mdp', '-maxwarn', '5', '-o', 'em', '-c', 'conf.pdb', '-n', 'em.ndx'], cwd=work)
     log = gmx(['mdrun', '-deffnm', 'em', '-c', 'clean.pdb', '-ntmpi', '1'], cwd=work)
     gmx(['trjconv', '-f', 'clean.pdb', '-o', 'ready.pdb', '-s', 'em.tpr'], stdin='System\n', cwd=work)
     shutil.copyfile(os.path.join(work, 'ready.pdb'), ready)
     final = [l for l in log.splitlines() if 'Potential Energy' in l or 'converged' in l.lower()]
     rec.update(residues_input=residues(os.path.join(work, 'protein-only.pdb')), residues_ready=residues(ready),
                minimisation=final[-3:],
-               steps=['make_ndx/trjconv Protein', 'pdb2pqr30 --ff CHARMM --keep-chain',
-                      'pdb2gmx -ignh -ff charmm27 -water tip3p', 'editconf -d 8 -c', 'em steep 5000 (emtol 100)',
+               steps=['make_ndx/trjconv Protein', 'pdb2pqr30 --ff CHARMM --keep-chain (pdb2pqr_run.py)',
+                      'pdb2gmx -ignh -ff charmm27 -water tip3p', 'editconf -d 8 -c', 'em steep 5000 (emtol 100, C-alpha frozen)',
                       'trjconv System'])
     if not workdir:
         shutil.rmtree(work, ignore_errors=True)
