@@ -17,6 +17,13 @@ Every file is superposed on the MemProtMD snapshot the website shows (CA atoms) 
 the snapshot's chains, so the snapshot's secondary structure, contacts, experimental overlay and binding sites
 apply to every system and the views can be compared in place.
 
+Residues are paired by position when both hold the same residues in the same order and fit well. Otherwise they are
+paired by sequence (pair()): the chains of the prepared input, MemPrO's beads, the snapshot and CCD2MD's system are
+not always in the same order, and an old snapshot may have chains wrapped across the periodic box. Each bonded
+segment is found in the other's sequence, and where a segment occurs more than once (identical chains) the copy
+nearest in space is taken; the superposition then leaves out residues more than OUTLIER A away (a wrapped chain),
+reported as the core.
+
 Each dataset's metadata.json follows layout.py and adds "viewer" (the file Mol* loads, and its colours). Statuses
 are 'staged': the website shows them only in preview. Nothing is uploaded.
 
@@ -37,6 +44,12 @@ from scipy.spatial import cKDTree
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'memprotmd-layout'))
 import layout  # noqa: E402
 
+ONE = {'ALA': 'A', 'ARG': 'R', 'ASN': 'N', 'ASP': 'D', 'CYS': 'C', 'CYX': 'C', 'GLN': 'Q', 'GLU': 'E', 'GLY': 'G',
+       'ILE': 'I', 'LEU': 'L', 'LYS': 'K', 'MET': 'M', 'PHE': 'F', 'PRO': 'P', 'SER': 'S', 'THR': 'T', 'TRP': 'W',
+       'TYR': 'Y', 'VAL': 'V'}
+POSITION_OK = 2.0    # A: pairing by position is kept when it fits at least this well
+BREAK = 4.6          # A: consecutive CA atoms (or BB beads) further apart than this start a new segment
+OUTLIER = 4.0        # A: residues further than this from their partner after the fit are left out of it
 DEFORM_RANGE = 8.0   # A, the end of the colour scale either way
 GRID = 6.0           # A, spacing of the drawn membrane planes
 MARGIN = 15.0        # A beyond the protein
@@ -65,6 +78,94 @@ def kabsch(p, q):
     return r, qc - pc @ r
 
 
+def fit(p, q, keep=None):
+    """Superpose p on q (on the rows in keep, if given): (r, t, rmsd over all rows, rmsd over keep)."""
+    k = slice(None) if keep is None else keep
+    r, t = kabsch(p[k], q[k])
+    d = np.sqrt(np.sum((p @ r + t - q) ** 2, 1))
+    return r, t, float(np.sqrt(np.mean(d ** 2))), float(np.sqrt(np.mean(d[k] ** 2))), d
+
+
+def robust_fit(p, q):
+    """Superpose p on q leaving out pairs more than OUTLIER A apart (refitted until stable). Returns
+    (r, t, report): rmsd over all pairs, rmsd and fraction of the core used for the fit."""
+    keep = np.ones(len(p), bool)
+    for _ in range(10):
+        r, t, full, core, d = fit(p, q, keep)
+        new = d <= max(OUTLIER, 3 * float(np.median(d)))
+        if new.sum() < max(3, len(p) // 4) or (new == keep).all():
+            break
+        keep = new
+    r, t, full, core, d = fit(p, q, keep)
+    return r, t, {'rmsd': round(full, 2), 'core_rmsd': round(core, 2), 'core_fraction': round(float(keep.mean()), 3)}
+
+
+def segments(xyzs, chains):
+    out = [[0]]
+    for i in range(1, len(xyzs)):
+        if chains[i] != chains[i - 1] or np.linalg.norm(xyzs[i] - xyzs[i - 1]) > BREAK:
+            out.append([i])
+        else:
+            out[-1].append(i)
+    return out
+
+
+def pair(a, b, what):
+    """Pair residues a with residues b, each (names, xyz, chains) in file order. Returns (order, report):
+    order[i] is the index in b of a's residue i. By position where the names agree and it fits within POSITION_OK;
+    otherwise by sequence, segment by segment."""
+    an, ax, ac = a
+    bn, bx, bc = b
+    if len(an) != len(bn):
+        raise ValueError(f'{what}: {len(an)} residues, against {len(bn)}')
+    seq = lambda names: ''.join(ONE.get('HIS' if n in HIS else n, 'X') for n in names)  # noqa: E731
+    sa, sb = seq(an), seq(bn)
+    if sa == sb:
+        r, t, rep_ = robust_fit(ax, bx)
+        if rep_['rmsd'] <= POSITION_OK:
+            return list(range(len(an))), dict(rep_, pairing='position')
+    segs = segments(ax, ac)
+    cand = []
+    for sg in segs:
+        q = ''.join(sa[i] for i in sg)
+        cand.append([m.start() for m in re.finditer('(?=' + re.escape(q) + ')', sb)])
+        if not cand[-1]:
+            raise ValueError(f'{what}: segment {q[:20]}... ({len(q)} residues) is not in the other sequence')
+    best = None
+    # anchor on a few of the longest, least ambiguous segments in turn: one may be misplaced (wrapped across the box)
+    anchors = sorted(range(len(segs)), key=lambda k: (len(cand[k]), -len(segs[k])))[:3]
+    for first, c0 in [(f, c) for f in anchors for c in cand[f][:50]]:
+        sg = segs[first]
+        r, t = kabsch(ax[sg], bx[c0:c0 + len(sg)]) if len(sg) >= 3 else (np.eye(3), np.zeros(3))
+        x = ax @ r + t
+        start, used = {first: c0}, np.zeros(len(bn), bool)
+        used[c0:c0 + len(sg)] = True
+        for k in sorted(range(len(segs)), key=lambda k: -len(segs[k])):
+            if k in start:
+                continue
+            n = len(segs[k])
+            free = [c for c in cand[k] if not used[c:c + n].any()]
+            if not free:
+                break
+            c = min(free, key=lambda c: float(np.median(np.linalg.norm(x[segs[k]] - bx[c:c + n], axis=1))))
+            start[k] = c
+            used[c:c + n] = True
+        if len(start) != len(segs) or not used.all():
+            continue
+        order = [start[k] + j for k, sg in enumerate(segs) for j in range(len(sg))]
+        idx = [i for sg in segs for i in sg]
+        o = [0] * len(an)
+        for i, j in zip(idx, order):
+            o[i] = j
+        _, _, rep_ = robust_fit(ax, bx[o])
+        score = (rep_['core_fraction'], -rep_['core_rmsd'])
+        if best is None or score > best[0]:
+            best = (score, o, rep_)
+    if best is None:
+        raise ValueError(f'{what}: the {len(segs)} segments could not be paired one to one by sequence')
+    return best[1], dict(best[2], pairing='sequence', segments=len(segs))
+
+
 def line(serial, name, resn, chain, resi, p, b=0.0, het=True):
     return '%-6s%5d %-4s %-4s%s%4d    %8.3f%8.3f%8.3f  1.00%6.2f\n' % (
         'HETATM' if het else 'ATOM', serial % 100000, name if len(name) == 4 else ' ' + name, resn, chain, resi % 10000,
@@ -78,48 +179,58 @@ def protein_in_mempro_frame(prepared, oriented):
     for l in lines:
         if l[12:16].strip() == 'CA' and (l[21], l[22:27]) != key:
             key = (l[21], l[22:27])
-            ca.append(xyz(l))
+            ca.append((l[17:21].strip(), xyz(l), l[21]))
     # MemPrO marks the membrane with DUM beads that are also named BB: protein beads only
-    bb = [xyz(l) for l in atoms(oriented) if l[12:16].strip() == 'BB' and l[17:21].strip() != 'DUM']
+    bb = [(l[17:21].strip(), xyz(l), l[21]) for l in atoms(oriented) if l[12:16].strip() == 'BB' and l[17:21].strip() != 'DUM']
     if len(ca) != len(bb):
         raise ValueError(f'{len(ca)} CA atoms in {prepared}, {len(bb)} BB beads in {oriented}')
-    ca, bb = np.array(ca), np.array(bb)
-    r, t = kabsch(ca, bb)
-    rmsd = float(np.sqrt(np.mean(np.sum((ca @ r + t - bb) ** 2, 1))))
+    a = ([n for n, _, _ in ca], np.array([p for _, p, _ in ca]), [c for _, _, c in ca])
+    b = ([n for n, _, _ in bb], np.array([p for _, p, _ in bb]), [c for _, _, c in bb])
+    order, how = pair(a, b, 'MemPrO beads')
+    r, t, rep_ = robust_fit(a[1], b[1][order])
+    rmsd = rep_['rmsd']
     out = []
     for l in lines:
         p = xyz(l) @ r + t
         # blank chain IDs: give the protein chain A, as the website does for the snapshot
         ch = l[21] if l[21].strip() else 'A'
         out.append(l[:21] + ch + l[22:30] + '%8.3f%8.3f%8.3f' % tuple(p) + l[54:])
-    return out, rmsd, np.array([xyz(l) for l in out])
+    return out, rmsd, np.array([xyz(l) for l in out]), how
 
 
 def residues_ca(lines):
     """CA coordinates and chain ID of each protein residue, in file order."""
+    c, ch, _ = residues(lines)
+    return c, ch
+
+
+def residues(lines):
+    """(CA coordinates, chain IDs, residue names) of the protein residues, in file order."""
     out, key = [], None
     for l in lines:
         if l[17:21].strip() in AMINO and l[12:16].strip() == 'CA' and (l[21], l[22:27]) != key:
             key = (l[21], l[22:27])
-            out.append((xyz(l), l[21]))
-    return np.array([c for c, _ in out]), [ch for _, ch in out]
+            out.append((xyz(l), l[21], l[17:21].strip()))
+    return np.array([c for c, _, _ in out]), [ch for _, ch, _ in out], [n for _, _, n in out]
 
 
 def moved(lines, r, t):
     return [l[:30] + '%8.3f%8.3f%8.3f' % tuple(xyz(l) @ r + t) + l[54:] for l in lines]
 
 
-def like_snapshot(lines, chains):
-    """Number the protein residues 1..N and give them the snapshot's chain IDs (A where it has none), as the
-    website numbers the snapshot; other residues are left as they are."""
+def like_snapshot(lines, chains, order=None):
+    """Number the protein residues as the website numbers the snapshot (1..N) and give them the snapshot's chain IDs
+    (A where it has none): residue i becomes the snapshot's residue order[i] (by default i). Other residues are left
+    as they are."""
     out, key, i = [], None, 0
     for l in lines:
         if l[17:21].strip() in AMINO:
             if (l[21], l[22:27]) != key:
                 key = (l[21], l[22:27])
                 i += 1
-            ch = chains[i - 1] if i <= len(chains) and chains[i - 1].strip() else 'A'
-            l = l[:21] + ch + '%4d ' % (i % 10000) + l[27:]
+            j = order[i - 1] if order is not None and i <= len(order) else i - 1
+            ch = chains[j] if j < len(chains) and chains[j].strip() else 'A'
+            l = l[:21] + ch + '%4d ' % ((j + 1) % 10000) + l[27:]
         out.append(l)
     if i != len(chains):
         raise ValueError(f'{i} protein residues, the snapshot has {len(chains)}')
@@ -164,15 +275,78 @@ def snapshot_as_prepared(ref_lines, prepared):
     return [l for l in ref_lines if (l[21], l[22:27]) not in gone], [f'{c.strip()}{r.strip()}' for c, r in skip]
 
 
-def onto_snapshot(lines, ref_ca, what):
-    ca, _ = residues_ca(lines)
-    if len(ca) != len(ref_ca):
-        raise ValueError(f'{what}: {len(ca)} residues, the snapshot has {len(ref_ca)}')
-    r, t = kabsch(ca, ref_ca)
-    return r, t, round(float(np.sqrt(np.mean(np.sum((ca @ r + t - ref_ca) ** 2, 1)))), 2)
+def onto_snapshot(lines, ref, what):
+    """Pair LINES' protein residues with the snapshot's (REF: residues() of it) and superpose on the core of the pairs:
+    (r, t, rmsd over all residues, order, report)."""
+    ca, chains, names = residues(lines)
+    order, how = pair((names, ca, chains), (ref[2], ref[0], ref[1]), what)
+    r, t, rep_ = robust_fit(ca, ref[0][order])
+    return r, t, rep_['rmsd'], order, dict(how, **rep_)
 
 
-def ccd2md_view(system, ref_ca, ref_chains):
+def box_of(path):
+    """The orthorhombic box edges from CRYST1, or None (no CRYST1, or a triclinic box)."""
+    for l in open(path):
+        if l.startswith('CRYST1'):
+            a, b, c, al, be, ga = (float(x) for x in l[6:54].split())
+            return np.array([a, b, c]) if max(abs(al - 90), abs(be - 90), abs(ga - 90)) < 0.01 else None
+    return None
+
+
+def unwrap_protein(lines, box):
+    """Move each protein segment by whole box edges next to the rest of the protein, as GROMACS writes each chain
+    whole but may leave one in the next periodic image. Returns (lines, number of segments moved)."""
+    if box is None:
+        return lines, 0
+    ca, ch, _ = residues(lines)
+    if len(ca) < 2:
+        return lines, 0
+    segs = segments(ca, ch)
+    seg_of = [0] * len(ca)          # by residue in file order: chain IDs and numbers can repeat between chains
+    for k, sg in enumerate(segs):
+        for i in sg:
+            seg_of[i] = k
+    shift = {}
+    # start from the segment with the most neighbours where it is, so that the odd one out is what moves (the lipids
+    # stay where they are)
+    trees = [cKDTree(ca[sg]) for sg in segs]
+    near = [sum(1 for j in range(len(segs)) if j != k and trees[k].query(ca[segs[j]])[0].min() < 8.0)
+            for k in range(len(segs))]
+    order = sorted(range(len(segs)), key=lambda k: (-near[k], -len(segs[k])))
+    placed = ca[segs[order[0]]]
+    shift[order[0]] = np.zeros(3)
+    images = np.array([[i, j, k] for i in (-1, 0, 1) for j in (-1, 0, 1) for k in (-1, 0, 1)]) * box
+    rest = order[1:]
+    while rest:
+        tree = cKDTree(placed)
+        best = None
+        for k in rest:
+            for v in images:
+                d = float(tree.query(ca[segs[k]] + v)[0].min())
+                if best is None or d < best[0]:
+                    best = (d, k, v)
+        _, k, v = best
+        shift[k] = v
+        placed = np.vstack([placed, ca[segs[k]] + v])
+        rest.remove(k)
+    moved_n = sum(1 for v in shift.values() if v.any())
+    if not moved_n:
+        return lines, 0
+    out, key, i = [], None, -1
+    for l in lines:
+        if l[17:21].strip() in AMINO:
+            if (l[21], l[22:27]) != key:
+                key = (l[21], l[22:27])
+                i += 1
+            k = seg_of[min(i, len(seg_of) - 1)]
+            if shift[k].any():
+                p = xyz(l) + shift[k]
+                l = l[:30] + '%8.3f%8.3f%8.3f' % tuple(p) + l[54:]
+        out.append(l)
+    return out, moved_n
+
+
+def ccd2md_view(system, ref):
     """The system without water and ions, superposed on the snapshot: (lines, report, {lipid: atoms},
     {lipid: {'upper': n, 'lower': n}}). Leaflets by each lipid's centre against the lipids' median height along z,
     the membrane normal of the build, before superposition."""
@@ -191,9 +365,12 @@ def ccd2md_view(system, ref_ca, ref_chains):
     for (rn, _, _), zs in centres.items():
         side = 'upper' if np.mean(zs) > mid else 'lower'
         leaflets.setdefault(rn, {'upper': 0, 'lower': 0})[side] += 1
-    r, t, rmsd = onto_snapshot(kept, ref_ca, 'CCD2MD system')
-    kept = like_snapshot(moved(kept, r, t), ref_chains)
-    report = {'ca_rmsd_to_snapshot': rmsd, 'atoms': len(kept), 'removed_atoms': removed,
+    kept, unwrapped = unwrap_protein(kept, box_of(system))
+    r, t, rmsd, order, fitrep = onto_snapshot(kept, ref, 'CCD2MD system')
+    if unwrapped:
+        fitrep['segments_moved_by_box_edges'] = unwrapped
+    kept = like_snapshot(moved(kept, r, t), ref[1], order)
+    report = {'ca_rmsd_to_snapshot': rmsd, 'snapshot_fit': fitrep, 'atoms': len(kept), 'removed_atoms': removed,
               'lipid_molecules': leaflets}
     return kept, report, lipids, leaflets
 
@@ -279,12 +456,13 @@ def build_views(key, entry, prepared, oriented, info, deformations, system, refe
     report = {'id': key}
 
     ref_lines, report['snapshot_residues_not_built'] = snapshot_as_prepared(list(atoms(reference)), prepared)
-    ref_ca, ref_chains = residues_ca(ref_lines)
-    prot, rmsd, pxyz = protein_in_mempro_frame(prepared, oriented)
+    ref = residues(ref_lines)
+    prot, rmsd, pxyz, report['ca_to_bb_fit'] = protein_in_mempro_frame(prepared, oriented)
     report['ca_to_bb_rmsd'] = round(rmsd, 2)
     # MemPrO's frame onto the snapshot: the planes and surfaces move with the protein
-    r1, t1, report['mempro_ca_rmsd_to_snapshot'] = onto_snapshot(prot, ref_ca, 'MemPrO protein')
-    prot_ref = ''.join(like_snapshot(moved(prot, r1, t1), ref_chains))
+    r1, t1, report['mempro_ca_rmsd_to_snapshot'], order, report['mempro_snapshot_fit'] = \
+        onto_snapshot(prot, ref, 'MemPrO protein')
+    prot_ref = ''.join(like_snapshot(moved(prot, r1, t1), ref[1], order))
     normal = np.array([0.0, 0.0, 1.0]) @ r1
     report['mempro_normal_tilt_from_snapshot_z_deg'] = round(float(np.degrees(np.arccos(min(1.0, abs(normal[2]))))), 1)
     lo, hi = pxyz[:, :2].min(0) - MARGIN, pxyz[:, :2].max(0) + MARGIN
@@ -328,12 +506,12 @@ def build_views(key, entry, prepared, oriented, info, deformations, system, refe
     report['memprod_surface_beads'] = len(dum)
 
     # CCD2MD DPPC: everything but water and ions
-    kept, report['ccd2md_dppc'], lipids, _ = ccd2md_view(system, ref_ca, ref_chains)
+    kept, report['ccd2md_dppc'], lipids, _ = ccd2md_view(system, ref)
     write(os.path.join(entry, 'ccd2md', 'dppc', 'web.pdb'), ''.join(kept) + 'END\n')
 
     # CCD2MD physiological: the same, with the assignment that chose its membrane
     if physiological:
-        kept, report['ccd2md_physiological'], plipids, built = ccd2md_view(physiological, ref_ca, ref_chains)
+        kept, report['ccd2md_physiological'], plipids, built = ccd2md_view(physiological, ref)
         write(os.path.join(entry, 'ccd2md', 'physiological', 'web.pdb'), ''.join(kept) + 'END\n')
 
     viewers = {'mempro': {'path': 'web.pdb', 'membrane': 'planes'},
