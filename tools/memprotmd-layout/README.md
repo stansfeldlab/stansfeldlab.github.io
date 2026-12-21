@@ -42,6 +42,10 @@ aws s3 cp --no-sign-request --recursive s3://memprotmd-data/ccd2md/forcefields/c
 
 Entries published before this change keep their own copy.
 
+### Compressed objects
+
+Published text files (`.pdb`, `.cif`, `.itp`, `.top`, `.mdp`, `.json`, `.tsv`, `.txt`, `.gro`) are stored gzipped and served with `Content-Encoding: gzip`, like the copy of Oxford's simulation files; `metadata.json` files stay plain. Browsers and Mol* unpack them on the fly; with curl add `--compressed`, and with the AWS CLI unpack after download (`gunzip -S ''` or `zcat`). Each object carries the unpacked file's size and SHA-256 as `x-amz-meta-bytes` and `x-amz-meta-sha256` (the values in `files`); its S3 checksum is that of the stored bytes. Entries published before this change are stored plain.
+
 Record tool versions in software. Each files item contains path, bytes and lowercase hex sha256. For physiological systems record the preset, leaflet composition and localisation evidence. Leave uncertain assignments pending. The checker verifies layout and declared file integrity only. Independent scientific validation must precede marking a dataset validated.
 
 This is a local staging format. S3 prefixes appear when actual objects are written. Do not sync the staging tree or publish pending manifests. Publish only verified deliverables, excluding raw trajectories, and publish the entry manifest last. The existing GitHub role covers ccd2md/ only. Switching storage to pdb/ requires a separate IAM change and workflow test. No existing collections or Mol* assets are moved.
