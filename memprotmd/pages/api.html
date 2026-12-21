@@ -18,7 +18,7 @@
 <tr><td class="id">pdb/{pdb}/</td><td>HTML</td><td>A permanent web page for each entry (the old address, <code>pdb/1a0s/</code>, forwards to it). It carries a schema.org <code>Dataset</code> record (Bioschemas profile) and links to the JSON record.</td></tr>
 <tr><td class="id">sitemap.xml</td><td>XML</td><td>The address of every entry page.</td></tr>
 </tbody></table></div>
-<p>Coordinate files, images, contact tables and simulation inputs for each entry are on file storage, under the base address given on the <a href="#/data">Data files</a> page and in <code>files</code> in <code>data/release.json</code>.</p>
+<p>Coordinate files, images and contact tables for each entry are in the <code>memprotmd-data</code> bucket, under the base address given on the <a href="#/data">Data files</a> page and in <code>files</code> in <code>data/release.json</code>. The ready-to-run zips are still on the Oxford file storage (<code>run_files</code>).</p>
 
 <h2>Examples</h2>
 <h3>Command line</h3>
@@ -55,7 +55,7 @@ console.log(rec.ref.title, rec.sim.thinning.annular_thickness);</code></pre>
 <tr><td class="id">n_chains, n_lipids, n_protein_residues</td><td>Size of the simulated system.</td></tr>
 <tr><td class="id">bulk_thickness_A, annular_thickness_A, thickness_change_A</td><td>Bilayer thickness away from the protein and next to it, and the difference, in ångströms.</td></tr>
 <tr><td class="id">memprotmd_groups, mpstruc, tcdb, pfam</td><td>The most specific groups the entry belongs to in each classification, as accessions. Group pages are at <code>#/ref/{collection}/{accession}</code>.</td></tr>
-<tr><td class="id">entry_url, record_url, files_url</td><td>The entry's web page, its JSON record and its folder on file storage.</td></tr>
+<tr><td class="id">entry_url, record_url, files_url</td><td>The entry's web page, its JSON record and its folder of simulation files in the bucket.</td></tr>
 </tbody></table></div>
 
 <h2>Releases</h2>

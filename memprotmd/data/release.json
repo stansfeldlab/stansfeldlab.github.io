@@ -13,7 +13,8 @@
     "ligand": 433
   },
   "site": "https://stansfeldlab.github.io/memprotmd/",
-  "files": "https://memprotmd.bioch.ox.ac.uk/data/memprotmd/",
+  "files": "https://memprotmd-data.s3.eu-north-1.amazonaws.com/pdb/",
+  "run_files": "https://memprotmd.bioch.ox.ac.uk/data/memprotmd/",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "citation": "https://doi.org/10.1093/nar/gky1047",
   "documentation": "https://stansfeldlab.github.io/memprotmd/#/api",
@@ -23,7 +24,8 @@
     "record": "data/entries/{pdb}.json",
     "groups": "data/groups/{collection}.json",
     "page": "pdb/{pdb}/",
-    "simulation_files": "{files}simulations/{folder}/"
+    "simulation_files": "{files}{pdb}/memprotmd/dppc/",
+    "run_zips": "{run_files}simulations/{folder}/files/run/"
   },
-  "ids": "Entries are listed under the PDB extended ID (pdb_00001a0s). {folder} is the record's \"files\" field: the simulation's folder on file storage, which keeps the four-character code (1a0s_default_dppc) for entries listed in index.json \"shortFiles\"."
+  "ids": "Entries are listed under the PDB extended ID (pdb_00001a0s). Simulation files are under {files}{pdb}/memprotmd/dppc/ (structures/, contacts/, analysis/, images/). The run zips are still on Oxford's file storage, where {folder} is the record's \"files\" field: it keeps the four-character code (1a0s_default_dppc) for entries listed in index.json \"shortFiles\"."
 }

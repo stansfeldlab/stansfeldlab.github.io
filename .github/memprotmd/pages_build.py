@@ -24,7 +24,8 @@ import shutil
 import sys
 
 SITE = 'https://stansfeldlab.github.io/memprotmd/'
-STORE = 'https://memprotmd.bioch.ox.ac.uk/data/memprotmd/simulations/'
+STORE = 'https://memprotmd.bioch.ox.ac.uk/data/memprotmd/simulations/'   # Oxford: now only the run zips
+BUCKET = 'https://memprotmd-data.s3.eu-north-1.amazonaws.com/pdb/'        # each entry's files: {pdb}/memprotmd/dppc/
 NAR = 'https://doi.org/10.1093/nar/gky1047'
 BIOSCHEMAS_DATASET = 'https://bioschemas.org/profiles/Dataset/1.0-RELEASE'
 TSV_COLS = ['pdb_id', 'pdb_code', 'title', 'method', 'resolution_A', 'released', 'uniprot', 'organism', 'ncbi_taxid', 'domain', 'n_chains', 'n_lipids', 'n_protein_residues',
@@ -39,6 +40,11 @@ TEXT_PAGES = [('learn', 'Learn to use MemProtMD', 'Sixteen illustrated exercises
 GROUP_LABEL = {'UniProt': 'Protein', 'Pfam': 'Pfam family', 'mpstruc': 'mpstruc group', 'TCDB': 'TCDB family', 'mpm': 'MemProtMD group',
                'organism': 'Organism', 'ligand': 'Ligand', 'topology': 'Membrane topology'}
 GROUP_LINKS = 200  # entries linked from a group page's static summary (the full list is on the page itself)
+
+
+def enc(p):
+    """The app's file-name encoding for group thumbnails (app.js enc): each character other than A-Z, a-z and 0-9 becomes -xx."""
+    return re.sub(r'[^A-Za-z0-9]', lambda m: '-%02x' % ord(m.group(0)), p)
 
 
 def esc(s):
@@ -140,6 +146,12 @@ def main(site):
     linkable = {(db, str(c[0])) for db, cols in idx['cols'].items() for c in cols
                 if re.match(r'[A-Za-z0-9._-]+$', str(c[0])) and (c[-1] or '').split()}
 
+    no_thumb, no_group_thumb = set(idx.get('noThumb') or []), set(idx.get('noGroupThumb') or [])
+
+    def entry_thumb(pid):
+        """The entry's picture kept with the site (thumbs/pdb/), as the app shows it; '' if it has none."""
+        return '' if pid in no_thumb or not os.path.exists(os.path.join(site, 'thumbs', 'pdb', pid + '.jpg')) else SITE + 'thumbs/pdb/%s.jpg' % pid
+
     def group_links(pid):
         """The groups an entry belongs to, as links to their own pages (real addresses that crawlers follow)."""
         out = []
@@ -186,7 +198,7 @@ def main(site):
             'citation': [NAR] + (['https://doi.org/' + cit['DOI']] if cit.get('DOI') else []),
             'measurementTechnique': 'Molecular dynamics simulation',
             'distribution': [{'@type': 'DataDownload', 'encodingFormat': 'chemical/x-pdb', 'name': 'Atomistic snapshot',
-                              'contentUrl': STORE + folder + 'files/structures/at.pdb'}],
+                              'contentUrl': BUCKET + pid + '/memprotmd/dppc/structures/at.pdb'}],
         }
         # per-entry dates, so entry pages only change when the entry does (not with every weekly release)
         if isinstance(sim.get('sim_complete_time'), (int, float)) and sim['sim_complete_time'] > 0:
@@ -209,7 +221,7 @@ def main(site):
               '<meta property="og:title" content="%s (%s) · MemProtMD">\n<meta property="og:description" content="%s">\n<meta property="og:url" content="%s">\n'
               '<meta property="og:image" content="%s">\n<meta property="og:image:alt" content="PDB %s in its simulated lipid bilayer">\n'
               '<meta name="twitter:card" content="summary_large_image">\n<!-- /og -->\n') % (
-            esc(t), P, esc(desc), url, STORE.replace('simulations/', 'databases/PDB/thumbs/') + folder.split('_default_dppc')[0] + '.jpg', P)
+            esc(t), P, esc(desc), url, entry_thumb(pid) or SITE + 'og-image.png', P)
         page = re.sub(r'<!-- og -->\n.*?<!-- /og -->\n', lambda _: og, page, count=1, flags=re.S)
         page = page.replace('<div id="mpm-app"></div>', '<div id="mpm-app">%s</div>' % body, 1)
         page = page.replace('<script src="app.js">', '<script>window.MPM_ROUTE = "ref/PDB/%s";</script>\n<script src="app.js">' % pid, 1)
@@ -231,7 +243,7 @@ def main(site):
                      '; '.join(o[0] for o in org), '; '.join(str(o[2]) for o in org if o[2]), '; '.join(sorted({o[1] for o in org if o[1]})), sim.get('n_chains', ''),
                      sv.get('n_lipid_molecules', ''), sv.get('n_protein_residues', ''), th('bulk_thickness'), th('annular_thickness'), th('thickness_diff'),
                      '; '.join(mg.get('mpm', [])), '; '.join(mg.get('mpstruc', [])), '; '.join(mg.get('TCDB', [])), '; '.join(mg.get('Pfam', [])),
-                     url, rec, STORE + folder])
+                     url, rec, BUCKET + pid + '/memprotmd/dppc/'])
     built = str(idx.get('built') or '')[:10]
 
     # the Learn, Methods, About, Data and API pages at their own addresses, with their text for search engines
@@ -248,19 +260,15 @@ def main(site):
     # one page per group, listing its entries
     shutil.rmtree(os.path.join(site, 'group'), ignore_errors=True)   # groups that are gone lose their pages
     dates = {r[0]: str(r[5])[:10] for r in idx['pdb'] if len(r) > 5 and r[5]}
-    no_thumb, no_group_thumb = set(idx.get('noThumb') or []), set(idx.get('noGroupThumb') or [])
-    thumbs = STORE.replace('simulations/', 'databases/')
-
-    def entry_thumb(pid):
-        return thumbs + 'PDB/thumbs/%s.jpg' % (pid[-4:] if pid.startswith('pdb_0000') and pid[-4:] in short_files else pid)
 
     def group_image(db, acc, members):
         """The picture the app shows for a group: its own, or (for protein, organism, topology and ligand groups, and
         groups without one) its first entry that has a picture, in its bilayer."""
         if db not in ('UniProt', 'organism', 'topology', 'ligand') and db + '|' + acc not in no_group_thumb:
-            return thumbs + '%s/thumbs/%s.jpg' % (db, acc)
+            if os.path.exists(os.path.join(site, 'thumbs', db, enc(acc) + '.jpg')):
+                return SITE + 'thumbs/%s/%s.jpg' % (db, enc(acc))
         for m in members:
-            if m not in no_thumb:
+            if entry_thumb(m):
                 return entry_thumb(m)
         return ''
     children = {}
@@ -311,12 +319,14 @@ def main(site):
         for r in rows:
             f.write('\t'.join(tsv_cell(v) for v in r) + '\n')
     rel = {'release': release, 'updated': str(idx.get('updated') or release)[:10], 'entries': len(idx['pdb']), 'groups': {db: len(c) for db, c in idx['cols'].items()},
-           'site': SITE, 'files': STORE.rsplit('simulations/', 1)[0], 'license': 'https://creativecommons.org/licenses/by/4.0/',
+           'site': SITE, 'files': BUCKET, 'run_files': STORE.rsplit('simulations/', 1)[0], 'license': 'https://creativecommons.org/licenses/by/4.0/',
            'citation': NAR, 'documentation': SITE + '#/api',
            'paths': {'index': 'data/index.json', 'table': 'data/entries.tsv', 'record': 'data/entries/{pdb}.json',
-                     'groups': 'data/groups/{collection}.json', 'page': 'pdb/{pdb}/', 'simulation_files': '{files}simulations/{folder}/'},
-           'ids': 'Entries are listed under the PDB extended ID (pdb_00001a0s). {folder} is the record\'s "files" field: the simulation\'s '
-                  'folder on file storage, which keeps the four-character code (1a0s_default_dppc) for entries listed in index.json "shortFiles".'}
+                     'groups': 'data/groups/{collection}.json', 'page': 'pdb/{pdb}/', 'simulation_files': '{files}{pdb}/memprotmd/dppc/',
+                     'run_zips': '{run_files}simulations/{folder}/files/run/'},
+           'ids': 'Entries are listed under the PDB extended ID (pdb_00001a0s). Simulation files are under {files}{pdb}/memprotmd/dppc/ '
+                  '(structures/, contacts/, analysis/, images/). The run zips are still on Oxford\'s file storage, where {folder} is the record\'s '
+                  '"files" field: it keeps the four-character code (1a0s_default_dppc) for entries listed in index.json "shortFiles".'}
     with open(os.path.join(site, 'data', 'release.json'), 'w') as f:
         json.dump(rel, f, indent=2)
         f.write('\n')
