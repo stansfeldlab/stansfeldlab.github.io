@@ -1,0 +1,55 @@
+name: MemProtMD ready.pdb from CIF (test)
+# Test only: makes ready.pdb with tools/memprotmd-ready/from_cif.py (MemProtMD's own steps) from biological assembly 1
+# and from the asymmetric unit, and compares each with Oxford's ready.pdb (the copy in the bucket). Writes nothing.
+on:
+  push:
+    branches: [test/ready-from-cif]
+    paths: [tools/memprotmd-ready/**, .github/workflows/memprotmd-ready-from-cif-test.yml]
+permissions:
+  contents: read
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        id: [7q38, 1py6, 1qd6, 7aky, 4yay, 2xow, 5oon, 7qjj, 25if, 3abv, 9cny, 3me1, 7l0q, 9kck, 3tlu, 8wui, 6qv1, 2qto, 4bw5, 8w9y]
+    defaults:
+      run:
+        shell: bash -el {0}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: tools/memprotmd-ready
+      - uses: mamba-org/setup-micromamba@f457c30a868e4760d3a6fcea5f25dc655b8edf39 # v3.2.1
+        with:
+          environment-name: ready
+          create-args: python=3.12 gromacs=2025.4 pip
+          init-shell: bash
+          cache-environment: true
+      - run: pip install --quiet pdb2pqr gemmi numpy && pdb2pqr30 --version && gmx --version 2>/dev/null | grep -m1 'GROMACS version'
+      - name: Make and compare
+        env:
+          ID: ${{ matrix.id }}
+        run: |
+          set -uo pipefail
+          mkdir -p out && cd out
+          curl -fsSL --retry 5 -o "$ID.cif" "https://files.rcsb.org/download/${ID^^}.cif"
+          curl -fsSL --retry 5 --compressed -o oxford.pdb "https://memprotmd-data.s3.eu-north-1.amazonaws.com/pdb/pdb_0000$ID/input/pdb_0000$ID-ready.pdb"
+          for s in assembly asu; do
+            if python -I ../tools/memprotmd-ready/from_cif.py "$ID.cif" "$ID-$s.pdb" "$ID-$s.json" --structure $s --workdir "work-$s" > /dev/null 2> "err-$s.txt"; then
+              python -I ../tools/memprotmd-ready/compare_ready.py "$ID-$s.pdb" oxford.pdb > "cmp-$s.json"
+              echo "$ID $s $(cat cmp-$s.json)"
+            else
+              echo "$ID $s FAILED: $(tail -5 err-$s.txt | tr '\n' ' ')"; echo "{\"failed\": true}" > "cmp-$s.json"
+            fi
+          done
+          head -5 oxford.pdb > oxford-head.txt
+          rm -rf work-* "$ID.cif"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ready-${{ matrix.id }}
+          path: out
+          retention-days: 14
