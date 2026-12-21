@@ -3,6 +3,10 @@
   'use strict';
   var CFG = window.MPM_CFG || {};
   var STORE = CFG.storage || 'https://memprotmd.bioch.ox.ac.uk/data/memprotmd/';
+  /* Each simulation's files are in the memprotmd-data bucket under pdb/<entry>/memprotmd/dppc/ (structures/,
+     contacts/, analysis/, images/), copied from Oxford's file storage. The run zips are still served from Oxford. */
+  var BUCKET = CFG.entryData || 'https://memprotmd-data.s3.eu-north-1.amazonaws.com/pdb/';
+  function simBase(pdb) { return BUCKET + pdb + '/memprotmd/dppc/'; }
   /* Entries are listed under the PDB's extended ID (pdb_00001a0s). Their folders on file storage keep the name the
      Oxford database gave them, which for most is the four-character code: oxId gives that name. */
   var OXF = {};
@@ -54,7 +58,6 @@
   }
   window.addEventListener('resize', function () { clearTimeout(fitMontage.t); fitMontage.t = setTimeout(fitMontage, 150); });
   function sample(db, acc) { var c = colById[db + '|' + acc]; if (!c) return null; var m = members(c); for (var i = 0; i < m.length; i++) if (!NOT[m[i]] && byId[m[i]]) return m[i]; return null; }
-  function remote(path) { return CFG.remoteImages === false ? null : STORE + path; }
   /* one quiet line crediting a description taken from elsewhere: "From Wikipedia: Transmembrane protein · CC BY-SA" */
   function srcCredit(cr) {
     if (!cr || !cr.origin) return '';
@@ -69,7 +72,7 @@
     if (kind === 'pdbhero' || kind === 'pdbtile') return pdbThumb(a);
     if (kind === 'col100') return colThumb(p[0], p.slice(1).join('/'));
     if (kind === 'colhero') return colThumb(p[0], p.slice(1).join('/'));
-    if (kind === 'sim') return remote('simulations/' + oxId(p[0]) + '_default_dppc/images/' + p[1] + '.jpg');
+    if (kind === 'sim') return CFG.remoteImages === false ? null : simBase(p[0]) + 'images/' + p[1] + '.jpg';
     return null;
   }
   function molstarThumb(kind, a) {
@@ -466,7 +469,7 @@
     homeExtras();
     if (nw) {
       if (molMount.pdb !== nw[0]) { molMount.pdb = nw[0]; molMount.lipids = molMount.chains = null; }
-      molMount(nw[0], STORE + 'simulations/' + oxId(nw[0]) + '_default_dppc/');
+      molMount(nw[0], simBase(nw[0]));
     }
     var q = document.getElementById('home-q');
     getJSON('data/growth.json').then(function (g) { var el = document.getElementById('home-prot'); if (el && g.uniprot && g.uniprot.total) { el.firstChild.textContent = num(g.uniprot.total); el.hidden = false; } }).catch(function () {});
@@ -1033,7 +1036,7 @@
   }
   /* one entry's chain, with its thinning, turned over if the entry is shown flipped */
   function chainRows(pdb, ch) {
-    return Promise.all([chainData(STORE + 'simulations/' + oxId(pdb) + '_default_dppc/'), getJSON('data/entries/' + pdb + '.json').catch(function () { return {}; })]).then(function (res) {
+    return Promise.all([chainData(simBase(pdb)), getJSON('data/entries/' + pdb + '.json').catch(function () { return {}; })]).then(function (res) {
       var d = res[0], rec = res[1], rows = d && d.csv ? chainRows(d.csv.rows, ch) : [];
       var th = rec.sim && rec.sim.thinning; if (typeof th === 'string') { try { th = JSON.parse(th.replace(/'/g, '"')); } catch (e) { th = null; } }
       if (isFlip(pdb)) { rows = flipRows(rows); th = flipTh(th); }
@@ -1627,7 +1630,7 @@
         var head = null, rows = [], done = 0, failed = 0, queue = mem.slice(); b.disabled = true;
         function next() {
           var p = queue.shift(); if (!p) return Promise.resolve();
-          return chainData(STORE + 'simulations/' + oxId(p) + '_default_dppc/').then(function (d) {
+          return chainData(simBase(p)).then(function (d) {
             if (d && d.csv) { if (!head) head = d.csv.head.filter(function (h) { return h && h !== 'lipids'; }); d.csv.rows.forEach(function (r) { rows.push([p].concat(head.map(function (h) { return csvCell(r[h]); })).join(',')); }); } else failed++;
           }).catch(function () { failed++; }).then(function () { done++; msg.textContent = 'Fetched ' + done + ' of ' + mem.length + ' entries…'; return next(); });
         }
@@ -1648,9 +1651,9 @@
   ];
   var CONTACTS = [['Head groups', 'head'], ['Acyl tails', 'tail'], ['Solvent', 'solvent']], REPS = [['Cartoon', 'cartoon'], ['Surface', 'surface']];
   var FILES = [
-    ['Snapshots', [['ready.pdb', 'files/structures/ready.pdb', 'Starting structure used for the simulation'], ['atomistic.pdb', 'files/structures/at.pdb', 'Atomistic snapshot made with CG2AT'], ['coarsegrained.pdb', 'files/structures/cg.pdb', 'Coarse-grained snapshot (MARTINI)'], ['distortions.pdb', 'files/structures/distortions.pdb', 'Membrane surface as PDB']]],
-    ['Structures with contacts', [['head-contacts.pdb', 'files/structures/group_head.contacts.pdb', 'Head-group contacts as temperature factors'], ['tail-contacts.pdb', 'files/structures/group_tail.contacts.pdb', 'Acyl-tail contacts as temperature factors'], ['solvent-contacts.pdb', 'files/structures/group_solvent.contacts.pdb', 'Solvent contacts as temperature factors']]],
-    ['Run files and data', [['atomistic-simulation.zip', 'files/run/at.zip', 'Ready-to-run atomistic simulation'], ['coarsegrained-simulation.zip', 'files/run/cg.zip', 'Ready-to-run coarse-grained simulation'], ['by-resid.csv', 'files/contacts/by_resid_postprocess.csv', 'Per-residue analysis'], ['thinning.latest.yml', 'thinning.latest.yml', 'Membrane thinning data']]]
+    ['Snapshots', [['ready.pdb', 'ready:', 'Starting structure used for the simulation'], ['atomistic.pdb', 'structures/at.pdb', 'Atomistic snapshot made with CG2AT'], ['coarsegrained.pdb', 'structures/cg.pdb', 'Coarse-grained snapshot (MARTINI)'], ['distortions.pdb', 'structures/distortions.pdb', 'Membrane surface as PDB']]],
+    ['Structures with contacts', [['head-contacts.pdb', 'structures/group_head.contacts.pdb', 'Head-group contacts as temperature factors'], ['tail-contacts.pdb', 'structures/group_tail.contacts.pdb', 'Acyl-tail contacts as temperature factors'], ['solvent-contacts.pdb', 'structures/group_solvent.contacts.pdb', 'Solvent contacts as temperature factors']]],
+    ['Run files and data', [['atomistic-simulation.zip', 'ox:files/run/at.zip', 'Ready-to-run atomistic simulation'], ['coarsegrained-simulation.zip', 'ox:files/run/cg.zip', 'Ready-to-run coarse-grained simulation'], ['by-resid.csv', 'contacts/by_resid_postprocess.csv', 'Per-residue analysis'], ['thinning.latest.yml', 'analysis/thinning.latest.yml', 'Membrane thinning data']]]
   ];
   function gauge(t) {
     var sc = 2.2, bulk = t.bulk_thickness, ann = t.annular_thickness, H = Math.max(bulk, ann) * sc + 30;
@@ -1795,7 +1798,6 @@
   var MOL_MEM = ['Phosphates', 'Lipids', 'Hidden'];
   /* systems in the PDB-first layout (tools/memprotmd-layout), each with a slim Mol* file named in its
      metadata.json ("viewer"). Only validated datasets are offered, or staged ones when CFG.previewDatasets is set. */
-  var ENTRY_DATA = CFG.entryData || 'https://memprotmd-data.s3.eu-north-1.amazonaws.com/pdb/';
   var MOL_SYS = [['MemPrO', 'mempro'], ['MemPrOD', 'memprod'], ['DPPC', 'ccd2md/dppc'], ['Physiological', 'ccd2md/physiological']];
   /* the System row: MemProtMD, MemPrO, MemPrOD and one CCD2MD button whose membrane (DPPC or Physiological) is
      chosen on a second row. Each button: { label, sys } or, for CCD2MD, { label, variants: [sys, ...] }, where sys
@@ -1911,7 +1913,7 @@
   var SYS_CACHE = {};
   function entrySystems(pdb) {
     if (SYS_CACHE[pdb]) return SYS_CACHE[pdb];
-    var base = ENTRY_DATA + pdb + '/', ok = CFG.previewDatasets ? { validated: 1, staged: 1 } : { validated: 1 };
+    var base = BUCKET + pdb + '/', ok = CFG.previewDatasets ? { validated: 1, staged: 1 } : { validated: 1 };
     SYS_CACHE[pdb] = getJSON(base + 'metadata.json').then(function (root) {
       return Promise.all(MOL_SYS.map(function (d) {
         var ref = root.datasets && root.datasets[d[1]];
@@ -2006,7 +2008,7 @@
     return s.out.map(function (r) { return r.n; }).filter(function (n) { return seen[n] === 1 && /^\d+$/.test(n); });
   }
   function molSource(pdb, base) {
-    return fetchText(base + 'files/structures/web_vis.pdb').then(function (t) {
+    return fetchText(base + 'structures/web_vis.pdb').then(function (t) {
       if (!/\n(ATOM|HETATM)/.test('\n' + t)) throw new Error('empty');
       t = dropStray(t);
       /* some snapshots leave the chain ID blank; Mol* then cannot match their HELIX and SHEET records to the
@@ -2048,7 +2050,7 @@
         return URL.createObjectURL(new Blob([JSON.stringify(rows)], { type: 'application/json' }));
       }).catch(function () { return null; }).then(function (u) { if (m === MOL) m.con[g] = u; else if (u) URL.revokeObjectURL(u); return u; });
     }
-    return fetchText(base + 'files/structures/group_' + g + '.contacts.pdb').then(function (t) {
+    return fetchText(base + 'structures/group_' + g + '.contacts.pdb').then(function (t) {
       var rows = [], at = {};
       pdbLines(t, function (l) {
         var r = parseInt(l.substr(22, 4), 10), b = parseFloat(l.substr(60, 6)), k = 'r' + r;
@@ -2914,7 +2916,7 @@
   function pageEntry(pdb, chainSel) {
     var e = byId[pdb];
     if (!e) return notFound('PDB ' + PID(pdb));
-    var sim = oxId(pdb) + '_default_dppc', base = STORE + 'simulations/' + sim + '/';
+    var sim = oxId(pdb) + '_default_dppc', base = simBase(pdb), oxBase = STORE + 'simulations/' + sim + '/';
     var st = { rec: null, tried: false, v: [1, 0], contact: 0, rep: 0, violins: null, cv: null };
     function seg(g, labels, sel, aria) { return '<div class="seg" role="group" aria-label="' + esc(aria) + '">' + labels.map(function (l, i) { return '<button type="button" data-g="' + g + '" data-i="' + i + '" aria-pressed="' + (i === sel) + '">' + l + '</button>'; }).join('') + '</div>'; }
     function view(title, opts, sel, stage, mode, controls, note) {
@@ -2964,7 +2966,7 @@
             return '<a class="lig" href="' + (g ? refHref('ligand', code) : ligCcd(code)) + '"' + (g ? '' : ' target="_blank" rel="noopener"') + ' title="' + esc(name ? code + ': ' + name : code) + '"><b>' + esc(code) + '</b>' + (name && name.length <= LIG_MAX ? ' ' + esc(name) : '') + '</a>';
           }).join(' · ')], ['Keywords', esc((r.keywords || []).join(', '))]].filter(function (p) { return p[1]; }).map(function (p) { return '<dt>' + p[0] + '</dt><dd>' + p[1] + '</dd>'; }).join('') + '</dl>' +
         (cit.title ? '<p class="cite">' + esc(ionFix(cit.title)) + ' <span class="muted">' + (r.primary_authors || []).slice(0, 4).map(function (n) { return '<a href="' + authorHref(String(n).trim()) + '">' + esc(String(n).trim().replace(/\.$/, '')) + '</a>'; }).join(', ') + ((r.primary_authors || []).length > 4 ? ' et al' : '') + '. ' + esc(/to be published/i.test(cit.journal || '') ? 'Not yet published' : [cit.journal, cit.year].filter(function (x) { return x && x !== '?'; }).join(' ')) + '.</span> ' + (cit.DOI && /^10\./.test(cit.DOI) ? extA('https://doi.org/' + cit.DOI, 'doi:' + esc(cit.DOI)) : '') + '</p>' : '') +
-        '<div class="btns">' + extA(base + 'files/structures/at.pdb', 'Atomistic PDB ↓', 'btn') + extA('https://molstar.org/viewer/?structure-url=' + encodeURIComponent(base + 'files/structures/at.pdb') + '&structure-url-format=pdb', 'Open in Mol* ↗', 'btn ghost') + '<a class="btn ghost" href="' + href('compare/' + pdb) + '">Compare…</a><button type="button" class="btn ghost" id="flip" aria-pressed="' + fl + '" title="Show this entry the other way up, if you think it sits upside down in its membrane">' + FLIP_ICO + (fl ? 'Flipped' : 'Flip') + '</button></div>' + (fl ? '<p class="small muted">Shown the other way up from the simulation' + (autoFlip(pdb) ? ', because ' + flipWhy(pdb) : '') + ': pictures, the 3D view, the chain icons, the topology and leaflets are all turned over. Select Flipped to undo.</p>' :
+        '<div class="btns">' + extA(base + 'structures/at.pdb', 'Atomistic PDB ↓', 'btn') + extA('https://molstar.org/viewer/?structure-url=' + encodeURIComponent(base + 'structures/at.pdb') + '&structure-url-format=pdb', 'Open in Mol* ↗', 'btn ghost') + '<a class="btn ghost" href="' + href('compare/' + pdb) + '">Compare…</a><button type="button" class="btn ghost" id="flip" aria-pressed="' + fl + '" title="Show this entry the other way up, if you think it sits upside down in its membrane">' + FLIP_ICO + (fl ? 'Flipped' : 'Flip') + '</button></div>' + (fl ? '<p class="small muted">Shown the other way up from the simulation' + (autoFlip(pdb) ? ', because ' + flipWhy(pdb) : '') + ': pictures, the 3D view, the chain icons, the topology and leaflets are all turned over. Select Flipped to undo.</p>' :
           autoFlip(pdb) ? '<p class="small muted">Shown as simulated, by your choice. By default it is turned over, because ' + flipWhy(pdb) + '.</p>' : '') + xlinks(pdb, r) + '</div></div>' +
         (groups ? '<section class="panel"><h2>Member of</h2><div class="groups">' + groups + '</div></section>' : '') +
         '<section class="stack"><div class="head-row" style="margin:0"><h2>Simulation</h2><span class="mono muted">' + sim + '</span></div>' +
@@ -2987,7 +2989,8 @@
           '<div class="btns dyn-ctl" hidden><button type="button" class="btn ghost" id="dyn-play">Pause</button></div><p class="small muted dyn-status"></p></section>' +
         '<section class="panel stack"><h2>Downloads</h2><p class="small muted">Files are served from file storage. Licensed under Creative Commons Attribution 4.0.</p><div class="files">' + FILES.map(function (g) {
           return '<div><h3>' + g[0] + '</h3><ul>' + g[1].map(function (f) { var name = extId(pdb) + '-' + f[0];
-            return '<li><a href="' + esc(base + f[1]) + '" download="' + esc(name) + '" data-save="' + esc(name) + '" target="_blank" rel="noopener">' + f[2] + '</a><span>' + esc(name) + '</span></li>'; }).join('') + '</ul></div>';
+            var u = f[1] === 'ready:' ? BUCKET + pdb + '/input/' + pdb + '-ready.pdb' : /^ox:/.test(f[1]) ? oxBase + f[1].slice(3) : base + f[1];
+            return '<li><a href="' + esc(u) + '" download="' + esc(name) + '" data-save="' + esc(name) + '" target="_blank" rel="noopener">' + f[2] + '</a><span>' + esc(name) + '</span></li>'; }).join('') + '</ul></div>';
         }).join('') + '</div></section>' + citeBox(pdb, cit) + '</div>';
       show(null, h, plain(pdbTitle(r.title || e[1], pdb)) + ' (' + PID(pdb) + ')');
       if (molMount.pdb !== pdb) { molMount.pdb = pdb; molMount.lipids = molMount.chains = null; }
@@ -3048,11 +3051,9 @@
       o.lipids = lip.length ? String(Math.max.apply(null, lip.map(function (h) { return parseFloat(o[h]) || 0; }))) : String(Math.max(parseFloat(o['group=Tail']) || 0, parseFloat(o['group=Head']) || 0)); return o; }) };
   }
   function chainData(base) {
-    /* the topology is worked out from the per-residue table for every entry; the pipeline's own topology
-       file is only fetched if that table cannot be loaded */
-    if (!CHAIN_DATA[base]) CHAIN_DATA[base] = fetchText(base + 'files/contacts/by_resid_postprocess.csv').then(parseCsv).catch(function () { return null; }).then(function (csv) {
-      if (csv && csv.rows.length) return { topo: null, csv: csv };
-      return Promise.all([loadYaml(), fetchText(base + 'build_ss_topology.latest.yml')]).then(function (r) { return { topo: r[0].load(r[1]), csv: csv }; }).catch(function () { return { topo: null, csv: csv }; });
+    /* the topology is worked out in the browser from the per-residue table, for every entry */
+    if (!CHAIN_DATA[base]) CHAIN_DATA[base] = fetchText(base + 'contacts/by_resid_postprocess.csv').then(parseCsv).catch(function () { return null; }).then(function (csv) {
+      return { topo: null, csv: csv };
     });
     return CHAIN_DATA[base];
   }
@@ -4399,7 +4400,7 @@
     el.innerHTML = '<div class="molview"><div class="mol-canvas" role="img" aria-label="Interactive 3D view of ' + esc(PID(p)) + ' in its simulated bilayer"></div><div class="mol-status">Loading the 3D viewer…</div></div>';
     var stat = el.querySelector('.mol-status');
     v.status = stat;
-    Promise.all([loadMolstar(), molSource(p, STORE + 'simulations/' + oxId(p) + '_default_dppc/')]).then(function (r) {
+    Promise.all([loadMolstar(), molSource(p, simBase(p))]).then(function (r) {
       if (v.dead) { if (r[1].blob) URL.revokeObjectURL(r[1].url); return; }
       v.src = r[1];
       return r[0].Viewer.create(el.querySelector('.mol-canvas'), {
@@ -4437,7 +4438,7 @@
       inp.addEventListener('blur', function () { setTimeout(function () { pop.hidden = true; }, 200); });
     }
     if (!b || !byId[b]) { show(null, '<div class="stack-lg">' + head() + picker() + '</div>', 'Compare ' + PID(a)); wirePicker(); return; }
-    var P = [a, b], baseOf = function (p) { return STORE + 'simulations/' + oxId(p) + '_default_dppc/'; };
+    var P = [a, b], baseOf = function (p) { return simBase(p); };
     var structs = '<section class="panel stack"><h2>Structures</h2><div class="cmp-structs">' + P.map(function (p, i) {
       return '<figure class="cmp-struct"><div class="well herowell" id="cmp-mol-' + i + '"><img class="heroimg' + (isFlip(p) ? ' flipped' : '') + '" src="' + (imgUrl('pdbhero', p) || PH) + '"' + fbAttr('pdbhero', p) + ' alt="' + esc(PID(p)) + ' in its simulated bilayer" onerror="mpmFb(this)"></div>' +
         '<figcaption><a href="' + refHref('PDB', p) + '"><b>' + PID(p) + '</b></a><div class="btns"><button type="button" class="btn ghost" data-cmp3d="' + i + '">3D view</button><button type="button" class="btn ghost" data-cmpflip="' + i + '" aria-pressed="' + isFlip(p) + '">' + FLIP_ICO + 'Flip</button></div></figcaption></figure>';

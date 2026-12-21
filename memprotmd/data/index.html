@@ -28,53 +28,54 @@
 <h1>Data files and layout</h1>
 <p>Everything in MemProtMD is available as plain files over HTTPS. No account or API key is needed, and all files are licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">Creative Commons Attribution 4.0</a>. This page describes where each file lives and what it contains.</p>
 
-<h2>Base address</h2>
-<p>All paths below are relative to one base address. At present this is:</p>
-<pre><code>https://memprotmd.bioch.ox.ac.uk/data/memprotmd/</code></pre>
-<p>Entries are listed under the PDB's extended ID, for example <code>pdb_00001a0s</code> for 1A0S. Each simulation's folder on file storage is named from the PDB code the Oxford database gave the entry and the simulation set-up, for example <code>1a0s_default_dppc</code>: PDB entry 1A0S, default protocol, DPPC bilayer. Newer entries use the extended ID there too (<code>pdb_000010ac_default_dppc</code>). An entry's record gives its folder in <code>files</code>.</p>
+<h2>Where the files are</h2>
+<p>Each entry's simulation files are in the <code>memprotmd-data</code> bucket on Amazon S3, under the entry's PDB extended ID (for example <code>pdb_00001a0s</code> for 1A0S):</p>
+<pre><code>https://memprotmd-data.s3.eu-north-1.amazonaws.com/pdb/&lt;pdb&gt;/memprotmd/dppc/</code></pre>
+<p>This base address is also given in <code>files</code> in <code>data/release.json</code>. The ready-to-run zips, the alignment files and the group thumbnails and statistics are still on the original file storage at Oxford, <code>https://memprotmd.bioch.ox.ac.uk/data/memprotmd/</code>, in a folder named from the PDB code the Oxford database gave the entry, for example <code>simulations/1a0s_default_dppc/</code>. An entry's record gives that folder in <code>files</code>.</p>
+<p>Coordinate files, contact tables and YAML files are stored compressed and served with <code>Content-Encoding: gzip</code>. Browsers unpack them automatically; with <code>curl</code>, add <code>--compressed</code>.</p>
 
 <h2>Folder layout</h2>
-<pre><code>simulations/
-  &lt;pdb&gt;_default_dppc/
-    images/                     rendered views (JPEG)
-    files/structures/           coordinate files (PDB)
-    files/contacts/             per-residue analysis (CSV)
-    files/run/                  ready-to-run simulation inputs (ZIP)
-    *.latest.yml                analysis results (YAML)
-databases/
-  &lt;collection&gt;/thumbs/          thumbnails for PDB entries and groups
-  mpm/stats.csv                 histograms for each MemProtMD group
-ensembles/
-  statistics/                   statistics across all simulations</code></pre>
+<pre><code>pdb/&lt;pdb&gt;/
+  input/&lt;pdb&gt;-ready.pdb         the protein as prepared for simulation
+  memprotmd/dppc/
+    structures/                 coordinate files (PDB)
+    contacts/                   per-residue analysis (CSV)
+    analysis/*.latest.yml       analysis results (YAML)
+    images/                     rendered views (JPEG)</code></pre>
+<p>On the Oxford file storage:</p>
+<pre><code>simulations/&lt;folder&gt;/files/run/   ready-to-run simulation inputs (ZIP)
+databases/&lt;collection&gt;/thumbs/     thumbnails for PDB entries and groups
+databases/mpm/stats.csv            histograms for each MemProtMD group
+ensembles/statistics/              statistics across all simulations</code></pre>
 
 <h2>Files for one simulation</h2>
 <h3>Structures</h3>
 <div class="scroll"><table class="tbl"><thead><tr><th>File</th><th>Contents</th></tr></thead><tbody>
-<tr><td class="id">files/structures/ready.pdb</td><td>The protein structure as prepared for simulation.</td></tr>
-<tr><td class="id">files/structures/at.pdb</td><td>Final snapshot at atomistic resolution: protein, lipids, water and ions, converted from coarse-grained with CG2AT.</td></tr>
-<tr><td class="id">files/structures/cg.pdb</td><td>Final snapshot in coarse-grained (MARTINI) representation.</td></tr>
-<tr><td class="id">files/structures/web_vis.pdb</td><td>A reduced atomistic snapshot for viewing in a web browser.</td></tr>
-<tr><td class="id">files/structures/distortions.pdb</td><td>The average membrane surface, written as PDB so it can be opened alongside the protein.</td></tr>
-<tr><td class="id">files/structures/group_head.contacts.pdb<br>group_tail.contacts.pdb<br>group_solvent.contacts.pdb</td><td>The protein with lipid head-group, acyl-tail or solvent contacts written into the temperature-factor column, ready for colouring in a molecular viewer.</td></tr>
+<tr><td class="id">../../input/&lt;pdb&gt;-ready.pdb</td><td>The protein structure as prepared for simulation.</td></tr>
+<tr><td class="id">structures/at.pdb</td><td>Final snapshot at atomistic resolution: protein, lipids, water and ions, converted from coarse-grained with CG2AT.</td></tr>
+<tr><td class="id">structures/cg.pdb</td><td>Final snapshot in coarse-grained (MARTINI) representation.</td></tr>
+<tr><td class="id">structures/web_vis.pdb</td><td>A reduced atomistic snapshot for viewing in a web browser.</td></tr>
+<tr><td class="id">structures/distortions.pdb</td><td>The average membrane surface, written as PDB so it can be opened alongside the protein.</td></tr>
+<tr><td class="id">structures/group_head.contacts.pdb<br>group_tail.contacts.pdb<br>group_solvent.contacts.pdb</td><td>The protein with lipid head-group, acyl-tail or solvent contacts written into the temperature-factor column, ready for colouring in a molecular viewer.</td></tr>
 </tbody></table></div>
 
 <h3>Simulation inputs</h3>
 <div class="scroll"><table class="tbl"><thead><tr><th>File</th><th>Contents</th></tr></thead><tbody>
-<tr><td class="id">files/run/at.zip</td><td>GROMACS input files to continue the simulation at atomistic resolution.</td></tr>
-<tr><td class="id">files/run/cg.zip</td><td>GROMACS input files for the coarse-grained simulation.</td></tr>
+<tr><td class="id">files/run/at.zip</td><td>GROMACS input files to continue the simulation at atomistic resolution. At Oxford, in the simulation's folder.</td></tr>
+<tr><td class="id">files/run/cg.zip</td><td>GROMACS input files for the coarse-grained simulation. At Oxford, in the simulation's folder.</td></tr>
 </tbody></table></div>
 
 <h3>Analysis</h3>
 <div class="scroll"><table class="tbl"><thead><tr><th>File</th><th>Contents</th></tr></thead><tbody>
-<tr><td class="id">files/contacts/by_resid_postprocess.csv</td><td>One row per residue. See the column list below.</td></tr>
-<tr><td class="id">files/contacts/relative_z_histogram.csv</td><td>For each chain, the density of each amino acid type, and of helix, strand and other residues, in slices along the bilayer normal.</td></tr>
-<tr><td class="id">thinning.latest.yml</td><td>Bilayer thickness in the bulk and next to the protein, and the difference between them, in ångströms.</td></tr>
-<tr><td class="id">build_ss_topology.latest.yml</td><td>For each chain, the helices and strands with their start and end residues and their path relative to the bilayer. Not available for every simulation; the site's topology view is worked out from <code>by_resid_postprocess.csv</code> instead, by the same method.</td></tr>
-<tr><td class="id">align_sim_structure.latest.yml</td><td>The mapping between residues in the simulation and residues in the original PDB entry, with secondary structure.</td></tr>
+<tr><td class="id">contacts/by_resid_postprocess.csv</td><td>One row per residue. See the column list below.</td></tr>
+<tr><td class="id">contacts/relative_z_histogram.csv</td><td>For each chain, the density of each amino acid type, and of helix, strand and other residues, in slices along the bilayer normal.</td></tr>
+<tr><td class="id">analysis/thinning.latest.yml</td><td>Bilayer thickness in the bulk and next to the protein, and the difference between them, in ångströms.</td></tr>
+<tr><td class="id">analysis/leaflet_summary.latest.yml<br>sim_validate.latest.yml<br>sim_complete.latest.yml</td><td>Lipids in each leaflet, checks on the finished simulation, and when it finished.</td></tr>
+<tr><td class="id">align_sim_structure.latest.yml</td><td>The mapping between residues in the simulation and residues in the original PDB entry, with secondary structure. At Oxford, in the simulation's folder.</td></tr>
 </tbody></table></div>
 
 <h3>Images</h3>
-<p>Rendered with VMD and Tachyon. All are in <code>images/</code>.</p>
+<p>Rendered with VMD and Tachyon. All are in <code>images/</code>. The thumbnails and the top and bottom cartoons are at Oxford only.</p>
 <div class="scroll"><table class="tbl"><thead><tr><th>File</th><th>Contents</th></tr></thead><tbody>
 <tr><td class="id">thumb_50.jpg, thumb_100.jpg, thumb_250.jpg</td><td>Thumbnails of the protein in its bilayer.</td></tr>
 <tr><td class="id">front-cartoon.jpg, top-cartoon.jpg, bottom-cartoon.jpg</td><td>The protein alone, from the side, from above and from below.</td></tr>
@@ -136,9 +137,9 @@ ensembles/
 <h2>Example</h2>
 <p>Download the record, the atomistic snapshot and the per-residue analysis for 1A0S:</p>
 <pre><code>curl -O https://stansfeldlab.github.io/memprotmd/data/entries/pdb_00001a0s.json
-BASE=https://memprotmd.bioch.ox.ac.uk/data/memprotmd
-curl -O $BASE/simulations/1a0s_default_dppc/files/structures/at.pdb
-curl -O $BASE/simulations/1a0s_default_dppc/files/contacts/by_resid_postprocess.csv</code></pre>
+BASE=https://memprotmd-data.s3.eu-north-1.amazonaws.com/pdb/pdb_00001a0s/memprotmd/dppc
+curl --compressed -O $BASE/structures/at.pdb
+curl --compressed -O $BASE/contacts/by_resid_postprocess.csv</code></pre>
 
 <h2>Citing</h2>
 <p>Newport TD, Sansom MSP, Stansfeld PJ. The MemProtMD database: a resource for membrane-embedded protein structures and their lipid interactions. <i>Nucleic Acids Research</i> (2019). <a href="https://doi.org/10.1093/nar/gky1047" target="_blank" rel="noopener">doi:10.1093/nar/gky1047</a></p>
