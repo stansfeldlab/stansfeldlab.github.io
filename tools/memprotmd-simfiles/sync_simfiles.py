@@ -43,11 +43,13 @@ from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import copy_simfiles as cs  # noqa: E402
+import copy_runs as cr  # noqa: E402
 
 PUBLIC = 'https://%s.s3.eu-north-1.amazonaws.com/' % cs.BUCKET
 ORDER = ['ready', 'structures', 'data', 'images']
 OK = ('uploaded, verified', 'replaced, verified', 'unchanged, verified', 'already present, verified',
-      'missing at Oxford', 'missing at Oxford, stored copy kept')
+      'already present, verified when written', 'missing at Oxford', 'missing at Oxford, stored copy kept',
+      'manifest uploaded, verified', 'manifest replaced, verified', 'manifest already present, verified')
 
 
 def marker_key(sid, stamp):
@@ -96,6 +98,7 @@ def write_marker(s3, sid, stamp, body):
 
 def main(site, state_path, base_path, results, dry=False, minutes=None, limit=400, only=None, replace=False):
     t0 = time.time()
+    cr.load_shared(site)
     idx = json.load(open(os.path.join(site, 'data', 'index.json')))
     state, base = json.load(open(state_path)), json.load(open(base_path))
     entries = []
@@ -170,6 +173,8 @@ def main(site, state_path, base_path, results, dry=False, minutes=None, limit=40
         jobs = [(s3, sid, folder) + f for st in ORDER for f in cs.SETS[st]]
         with ThreadPoolExecutor(4) as pool:   # gentle on Oxford's server
             got = list(pool.map(lambda j: cs.copy_file(*j, replace=why == 'rerun'), jobs))
+            got += [r for zs in pool.map(lambda k: cr.copy_zip(s3, sid, folder, k, replace=why == 'rerun'), ('cg', 'at'))
+                    for r in zs]
         ok = all(r[-1] in OK for r in got)
         rows += [[sid, why] + r[1:] for r in got]
         if s3 is not None and ok:
