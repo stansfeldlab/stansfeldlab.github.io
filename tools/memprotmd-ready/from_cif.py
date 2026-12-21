@@ -12,11 +12,11 @@ GromacsWrapper:
   5. 5,000 steps of steepest-descent minimisation in vacuum (emtol 100, emstep 0.001), grompp -maxwarn 5;
   6. gmx trjconv of the minimised structure, group System.
 
-The input structure is model 1 of the CIF, either biological assembly 1 (--structure assembly) or the deposited
-asymmetric unit (--structure asu), with alternative conformations reduced to the first and hydrogens removed,
+The input structure is model 1 of the CIF: biological assembly 1 where the entry has one, otherwise the deposited
+asymmetric unit, as MemProtMD does (--structure auto, the default; assembly or asu force one), with alternative conformations reduced to the first and hydrogens removed,
 written as PDB by gemmi.
 
-Usage: from_cif.py ENTRY.cif READY.pdb READY.json [--structure assembly|asu] [--workdir DIR]
+Usage: from_cif.py ENTRY.cif READY.pdb READY.json [--structure auto|assembly|asu] [--workdir DIR]
 """
 import argparse
 import json
@@ -42,6 +42,8 @@ def structure_pdb(cif, out, which):
     st.setup_entities()
     st.remove_alternative_conformations()
     st.remove_hydrogens()
+    if which == 'auto':
+        which = 'assembly' if st.assemblies else 'asu'
     if which == 'assembly':
         if not st.assemblies:
             raise ValueError('no biological assembly in the CIF')
@@ -68,7 +70,7 @@ def residues(pdb):
     return n
 
 
-def make(cif, ready, which='assembly', workdir=None):
+def make(cif, ready, which='auto', workdir=None):
     work = workdir or tempfile.mkdtemp(prefix='ready-')
     os.makedirs(work, exist_ok=True)
     rec = structure_pdb(cif, os.path.join(work, 'input.pdb'), which)
@@ -103,7 +105,7 @@ if __name__ == '__main__':
     ap.add_argument('cif')
     ap.add_argument('ready')
     ap.add_argument('record')
-    ap.add_argument('--structure', choices=['assembly', 'asu'], default='assembly')
+    ap.add_argument('--structure', choices=['auto', 'assembly', 'asu'], default='auto')
     ap.add_argument('--workdir')
     a = ap.parse_args()
     rec = make(a.cif, a.ready, a.structure, a.workdir)
