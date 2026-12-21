@@ -15,10 +15,18 @@ where <id> is a hash of its files' names and SHA-256, and takes it out of the en
 records the shared folder with every file's size and SHA-256 under "forcefield"; to run a system, copy that folder
 to topology/charmm36-ccd2md.ff/ (topol.top includes it there). A build whose force field differs gets its own folder.
 
+Text files (.pdb, .cif, .itp, .top, .mdp, .json, .tsv, .txt, .gro) are stored gzipped and served with
+Content-Encoding: gzip, as the copy of Oxford's files is: browsers and Mol* unpack them on the fly; with curl, use
+--compressed. The gzip stream is deterministic (no name, mtime 0), so a repeated upload stores the same bytes. The
+entries' metadata.json files stay plain. Every object carries the unpacked file's size and SHA-256 as metadata
+(x-amz-meta-bytes, x-amz-meta-sha256: the values in the dataset's "files"), and its S3 checksum is that of the
+stored bytes; both are checked after upload.
+
 Usage: publish.py SYSTEMS_DIR IDS REVIEW RUN_URL RESULTS.tsv     (SYSTEMS_DIR holds pdb/pdb_0000<id>/...)
 """
 import base64
 import datetime
+import gzip
 import hashlib
 import json
 import re
@@ -36,12 +44,13 @@ import layout  # noqa: E402
 BUCKET = 'memprotmd-data'
 FF = 'charmm36-ccd2md.ff'
 SHARED = 'ccd2md/forcefields/'
+PACK = {'.pdb', '.cif', '.itp', '.top', '.mdp', '.json', '.tsv', '.txt', '.gro'}   # stored gzipped
 TYPES = {'.pdb': 'chemical/x-pdb', '.cif': 'chemical/x-cif', '.json': 'application/json',
          '.npz': 'application/octet-stream'}
 
 
 def remote(s3, key):
-    """(bytes, sha256 hex) of an existing object, or None."""
+    """(stored bytes, stored sha256 hex, unpacked bytes, unpacked sha256, content encoding) of an object, or None."""
     try:
         h = s3.head_object(Bucket=BUCKET, Key=key, ChecksumMode='ENABLED')
     except ClientError as e:
@@ -49,25 +58,45 @@ def remote(s3, key):
             return None
         raise
     b64 = h.get('ChecksumSHA256')
-    return h['ContentLength'], (base64.b64decode(b64).hex() if b64 and '-' not in b64 else None)
+    meta = h.get('Metadata') or {}
+    return (h['ContentLength'], base64.b64decode(b64).hex() if b64 and '-' not in b64 else None,
+            int(meta['bytes']) if 'bytes' in meta else None, meta.get('sha256'), h.get('ContentEncoding'))
+
+
+def packed(path):
+    """The bytes to store and their Content-Encoding: gzipped (deterministically) for text files, except metadata.json."""
+    raw = path.read_bytes()
+    if path.suffix in PACK and path.name != 'metadata.json':
+        return gzip.compress(raw, compresslevel=9, mtime=0), 'gzip'
+    return raw, None
 
 
 def put(s3, key, path):
-    """Upload create-only and verify; returns 'uploaded' or 'already present' (identical), else raises."""
+    """Upload create-only and verify; returns 'uploaded' or 'already present' (identical), else raises.
+    An object already there passes if its stored bytes match what would be stored now, or, for an object written
+    before files were packed, if it is that file unpacked."""
     want = layout.digest(path)
+    body, enc = packed(path)
+    stored = {'bytes': len(body), 'sha256': hashlib.sha256(body).hexdigest()}
     action = 'already present'
     if remote(s3, key) is None:
         try:
-            s3.put_object(Bucket=BUCKET, Key=key, Body=path.read_bytes(), IfNoneMatch='*', ChecksumAlgorithm='SHA256',
-                          ChecksumSHA256=base64.b64encode(bytes.fromhex(want['sha256'])).decode(),
-                          ContentType=TYPES.get(path.suffix, 'text/plain'))
+            extra = {'ContentEncoding': enc} if enc else {}
+            s3.put_object(Bucket=BUCKET, Key=key, Body=body, IfNoneMatch='*', ChecksumAlgorithm='SHA256',
+                          ChecksumSHA256=base64.b64encode(bytes.fromhex(stored['sha256'])).decode(),
+                          ContentType=TYPES.get(path.suffix, 'text/plain'),
+                          Metadata={'sha256': want['sha256'], 'bytes': str(want['bytes'])}, **extra)
             action = 'uploaded'
         except ClientError as e:
             if e.response['Error']['Code'] not in ('PreconditionFailed', 'ConditionalRequestConflict'):
                 raise
     have = remote(s3, key)
-    if have != (want['bytes'], want['sha256']):
-        raise RuntimeError(f'{key}: remote {have} does not match {want["bytes"]} bytes, sha256 {want["sha256"]}')
+    fresh = have and have[:2] == (stored['bytes'], stored['sha256']) and have[4] == enc and \
+        have[2:4] == (want['bytes'], want['sha256'])
+    legacy = have and have[:2] == (want['bytes'], want['sha256']) and not have[4]
+    if not (fresh or legacy):
+        raise RuntimeError(f'{key}: remote {have} does not match {stored["bytes"]} bytes stored ({enc or "plain"}), '
+                           f'{want["bytes"]} bytes unpacked, sha256 {want["sha256"]}')
     return action
 
 
