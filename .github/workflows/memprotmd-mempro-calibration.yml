@@ -1,0 +1,67 @@
+name: MemPrO insertion calibration (test)
+# Test only: runs MemPrO as a CCD2MD build does (tools/memprotmd-calibration/run_one.sh) on the entries in
+# tools/memprotmd-calibration/sets.tsv: published membrane proteins (to check against their published MemPrO results),
+# soluble proteins from the full-PDB screen, and 'needs review' entries. Writes nothing outside its artifacts.
+on:
+  push:
+    branches: [test/mempro-calibration]
+    paths: [tools/memprotmd-calibration/**, .github/workflows/memprotmd-mempro-calibration.yml]
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34]
+    defaults:
+      run:
+        shell: bash -el {0}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            tools/memprotmd-ready
+            tools/memprotmd-calibration
+            tools/ccd2md-test
+      - uses: mamba-org/setup-micromamba@f457c30a868e4760d3a6fcea5f25dc655b8edf39 # v3.2.1
+        with:
+          environment-name: ccd2md
+          create-args: python=3.12 gromacs=2025.4 rdkit pip
+          init-shell: bash
+          cache-environment: true
+      - name: Install CCD2MD v1.6.0 and the pinned versions the systems builds use
+        env:
+          DEPLOY_KEY: ${{ secrets.CCD2AT_DEPLOY_KEY }}
+        run: |
+          set -euo pipefail
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/ccd2at && chmod 600 ~/.ssh/ccd2at
+          ssh-keyscan -t ed25519 github.com 2>/dev/null > ~/.ssh/github_host
+          fp=$(ssh-keygen -lf ~/.ssh/github_host | awk '{print $2}')
+          [ "$fp" = "SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU" ] || { echo "::error::unexpected github.com host key $fp"; exit 1; }
+          export GIT_SSH_COMMAND="ssh -i ~/.ssh/ccd2at -o IdentitiesOnly=yes -o UserKnownHostsFile=$HOME/.ssh/github_host"
+          pip install --quiet "ccd2md[membrane] @ git+ssh://git@github.com/pstansfeld/CCD2AT.git@v1.6.0" \
+            vermouth==0.15.0 mempro==0.9.7 memprod==0.5.1 cg2at-lite==0.9.6 pdb2pqr gemmi numpy
+          pip install --quiet --no-deps --force-reinstall cg2at-lite==0.9.6 mempro==0.9.7
+          rm -f ~/.ssh/ccd2at
+          pip list 2>/dev/null | grep -iE '^(ccd2md|vermouth|mempro|pdb2pqr|gemmi) '
+      - name: MemPrO on this chunk's entries
+        env:
+          CHUNK: ${{ matrix.chunk }}
+        run: |
+          set -uo pipefail
+          mkdir -p out
+          tail -n +2 tools/memprotmd-calibration/sets.tsv | sed -n "$((CHUNK*15+1)),$((CHUNK*15+15))p" | cut -f1 > ids.txt
+          while read -r id; do
+            timeout 30m tools/memprotmd-calibration/run_one.sh "$id" "$PWD/out" "$PWD/tools" || echo "timeout" > "out/$id.err"
+            echo "$id $( [ -f out/$id.txt ] && echo ok || head -1 out/$id.err )"
+          done < ids.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: calib-${{ matrix.chunk }}
+          path: out
+          retention-days: 30
