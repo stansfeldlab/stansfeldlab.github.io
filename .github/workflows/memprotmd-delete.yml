@@ -1,0 +1,95 @@
+name: MemProtMD delete objects from S3
+# Controlled deletion from s3://memprotmd-data (tools/memprotmd-aws/delete.py). The plan job lists exactly what would
+# be deleted, without credentials, and shows it in the run summary. The delete job runs in the GitHub environment
+# memprotmd-delete, which waits for a required reviewer to approve it after reading that plan, and only then obtains
+# the MemProtMDDelete role. It deletes only objects unchanged since the plan, and refuses to run unless bucket
+# versioning is on, so every deleted object stays recoverable until the bucket's lifecycle rule expires it.
+# Setup: tools/memprotmd-aws/README.md.
+on:
+  workflow_dispatch:
+    inputs:
+      targets:
+        description: Keys or prefixes (a prefix ends with /) under pdb/ or ccd2md/, separated by spaces
+        required: true
+      match:
+        description: Only keys matching this regular expression (optional)
+        required: false
+        default: ""
+      reason:
+        description: Why (shown in the summary for the reviewer)
+        required: true
+      dry_run:
+        description: Plan only
+        type: boolean
+        default: true
+permissions:
+  contents: read
+concurrency:
+  group: memprotmd-delete
+  cancel-in-progress: false
+jobs:
+  plan:
+    if: github.repository == 'stansfeldlab/stansfeldlab.github.io' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: tools/memprotmd-aws
+          sparse-checkout-cone-mode: false
+      - name: List what would be deleted
+        env:
+          TARGETS: ${{ inputs.targets }}
+          MATCH: ${{ inputs.match }}
+          REASON: ${{ inputs.reason }}
+        run: |
+          set -euo pipefail
+          python3 -I tools/memprotmd-aws/delete.py plan "$TARGETS" "$MATCH" plan.tsv | tee out.txt
+          { echo "### Delete plan"; echo; echo "Reason: $REASON"; echo; echo "Plan SHA-256: $(sha256sum plan.tsv | cut -d' ' -f1)";
+            echo; echo '```'; cat out.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: delete-plan
+          retention-days: 90
+          path: plan.tsv
+
+  delete:
+    needs: plan
+    if: ${{ !inputs.dry_run }}
+    environment: memprotmd-delete   # waits for a required reviewer
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: tools/memprotmd-aws
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: delete-plan
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install --quiet 'boto3>=1.36'
+      - uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a # v4
+        with:
+          role-to-assume: ${{ vars.MEMPROTMD_DELETE_ROLE_ARN }}
+          role-session-name: memprotmd-delete-${{ github.run_id }}
+          aws-region: eu-north-1
+          role-duration-seconds: 3600
+          mask-aws-account-id: true
+      - name: Delete the planned objects
+        run: |
+          set -euo pipefail
+          code=0
+          python3 -I tools/memprotmd-aws/delete.py apply plan.tsv results.tsv | tee out.txt || code=$?
+          { echo "### Deleted"; echo; echo '```'; tail -60 out.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          test "$code" = 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: delete-results
+          retention-days: 400
+          path: results.tsv
