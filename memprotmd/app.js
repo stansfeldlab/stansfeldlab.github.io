@@ -1793,7 +1793,7 @@
   /* ---------- 3D viewer (Mol*, loaded on demand) ---------- */
   var MOLSTAR = CFG.molstar || 'https://cdn.jsdelivr.net/npm/molstar@5.13.1/build/viewer/';
   var CHAIN_COLS = ['#1f499e', '#c8003f', '#0f8b7a', '#d48a00', '#6b4fbb', '#2f86c9', '#b5476b', '#5a7d1a'];
-  var MOL_COLOR = [['Structure', null], ['Lipids', 'lipids'], ['Head groups', 'head'], ['Tails', 'tail'], ['Solvent', 'solvent'], ['Upper leaflet', 'upper'], ['Lower leaflet', 'lower']];
+  var MOL_COLOR = [['Structure', null], ['Subunit', 'subunit'], ['Lipids', 'lipids'], ['Head groups', 'head'], ['Tails', 'tail'], ['Solvent', 'solvent'], ['Upper leaflet', 'upper'], ['Lower leaflet', 'lower']];
   var MOL_STYLE = ['Cartoon', 'Surface'];
   var MOL_MEM = ['Phosphates', 'Lipids', 'Hidden'];
   /* systems in the PDB-first layout (tools/memprotmd-layout), each with a slim Mol* file named in its
@@ -1939,7 +1939,7 @@
       if (d.lipids && d.lipids.length && d.geom === undefined) { try { d.geom = sysGeom(t, d.lipids); } catch (e) { d.geom = null; } }
       /* every system is superposed on the snapshot and numbered as it is (tools/memprotmd-views), so the snapshot's
          helices and strands, contacts, experimental overlay and binding sites apply unchanged */
-      return { url: URL.createObjectURL(new Blob([t], { type: 'text/plain' })), format: 'pdb', blob: true, ss: (m.srcMain && m.srcMain.ss) || { h: [], s: [] }, sys: d };
+      return { url: URL.createObjectURL(new Blob([t], { type: 'text/plain' })), format: 'pdb', blob: true, ss: (m.srcMain && m.srcMain.ss) || { h: [], s: [] }, sys: d, chains: protChains(t) };
     });
   }
   var CON_PAL = { head: ['#eef1f6', '#f2b552', '#c8003f'], tail: ['#eef1f6', '#7fcfc0', '#0b6e60'], solvent: ['#eef1f6', '#8fb0f2', '#17397b'], lipids: ['#eef1f6', '#e58a8f', '#b2182b'], upper: ['#eef1f6', '#e0a3d8', '#7b2a8c'], lower: ['#eef1f6', '#a3c9e0', '#1c5a7d'] };
@@ -2031,12 +2031,37 @@
          coordinates itself. The records are still used above to colour helices and strands. */
       t = t.split('\n').filter(function (l) { return l.slice(0, 5) !== 'HELIX' && l.slice(0, 5) !== 'SHEET'; }).join('\n');
       var geom = null; try { geom = sysGeom(t, ['DPPC']); } catch (e) {}
-      return { url: URL.createObjectURL(new Blob([t], { type: 'text/plain' })), format: 'pdb', blob: true, ss: ss, geom: geom };
+      return { url: URL.createObjectURL(new Blob([t], { type: 'text/plain' })), format: 'pdb', blob: true, ss: ss, geom: geom, chains: protChains(t) };
     }).catch(function () { return { url: 'https://models.rcsb.org/' + pdbCode(pdb) + '.bcif', format: 'bcif', rcsb: true, chains: null }; });
   }
   /* lipids and the two leaflets come from the per-residue file (by chain and residue); heads, tails and solvent from the contact PDB files */
   var MOL_CSV = { lipids: 'lipids', upper: 'leaflet=a', lower: 'leaflet=b' };
+  /* the protein's chain IDs in the order the file lists them, for colouring by subunit */
+  function protChains(t) {
+    var seen = {}, out = [];
+    t.split('\n').forEach(function (l) {
+      if (l.slice(0, 4) !== 'ATOM' || !AA1[l.substr(17, 3)]) return;
+      var c = l.charAt(21);
+      if (c !== ' ' && !seen[c]) { seen[c] = 1; out.push(c); }
+    });
+    return out;
+  }
+  /* subunits as runs of the 3D file's residues (numbered 1.. in the per-residue table's order), one per chain
+     of the table: the old snapshots often give every chain the same ID, the table keeps them apart */
+  function molSubunits(base) {
+    if ('subunit' in MOL.con) return Promise.resolve(MOL.con.subunit);
+    var m = MOL;
+    return chainData(base).then(function (d) {
+      var runs = [];
+      (d && d.csv ? d.csv.rows : []).forEach(function (r, i) {
+        var k = (r.chainID || '') + (r.chainInstance && r.chainInstance !== '1' ? ' (' + r.chainInstance + ')' : ''), last = runs[runs.length - 1];
+        if (last && last.id === k) last.end = i + 1; else runs.push({ id: k, beg: i + 1, end: i + 1 });
+      });
+      return runs.length > 1 ? runs : null;
+    }).catch(function () { return null; }).then(function (r) { m.con.subunit = r; return r; });
+  }
   function molContacts(base, g) {
+    if (g === 'subunit') return molSubunits(base);
     if (g in MOL.con) return Promise.resolve(MOL.con[g]);
     var m = MOL;
     if (MOL_CSV[g]) {
@@ -2541,13 +2566,16 @@
     } finally { pair.painting=false; }
   }
   function molTree(side) {
-    var s = MOL.src, g = MOL_COLOR[MOL.color][1], cu = g && MOL.con[g], kids = [];
+    var s = MOL.src, g = MOL_COLOR[MOL.color][1], cu = g && g !== 'subunit' && MOL.con[g], kids = [];
     var rep = { kind: 'representation', params: MOL.style ? { type: 'surface', surface_type: 'gaussian' } : { type: 'cartoon' }, children: [] };
     if (cu) rep.children.push({ kind: 'color', params: { color: '#eef1f6' } }, { kind: 'color_from_uri', params: { uri: cu, format: 'json', schema: 'auth_residue', field_name: 'value', palette: { kind: 'continuous', colors: CON_PAL[g] } } });
-    else if (s.ss && (s.ss.h.length || s.ss.s.length)) {
+    else if (g !== 'subunit' && s.ss && (s.ss.h.length || s.ss.s.length)) {
       rep.children.push({ kind: 'color', params: { color: '#dfe4ec' } });
       if (s.ss.h.length) rep.children.push({ kind: 'color', params: { selector: s.ss.h, color: '#2f6fd0' } });
       if (s.ss.s.length) rep.children.push({ kind: 'color', params: { selector: s.ss.s, color: '#17946b' } });
+    } else if (g === 'subunit' && MOL.con.subunit) {
+      rep.children.push({ kind: 'color', params: { color: CHAIN_COLS[0] } });
+      MOL.con.subunit.forEach(function (u, i) { rep.children.push({ kind: 'color', params: { selector: { beg_auth_seq_id: u.beg, end_auth_seq_id: u.end }, color: CHAIN_COLS[i % CHAIN_COLS.length] } }); });
     } else {
       var ch = s.chains && s.chains.length ? s.chains : null;
       rep.children.push({ kind: 'color', params: { color: CHAIN_COLS[0] } });
@@ -2666,14 +2694,17 @@
       var sd = MOL.src.sys;
       t.push((sd.note || SYS_NOTE[sd.key]) + (sd.key === 'memprod' && sd.range ? ' (±' + sd.range + ' Å).' : '') + ' Superposed on the MemProtMD snapshot.');
       if (sd.status !== 'validated') t.push('Preview: not yet validated.');
-      if (g) t.push('Protein coloured by the MemProtMD simulation\'s average occupancy within 6 Å, pale to strong.');
+      if (g === 'subunit') t.push(subunitNote(MOL.src));
+      else if (g) t.push('Protein coloured by the MemProtMD simulation\'s average occupancy within 6 Å, pale to strong.');
       if (cnote) t.push(cnote);
       n.textContent = t.join(' ');
+      if (g === 'subunit') n.insertAdjacentHTML('beforeend', subunitKey(MOL.src));
       if (sd.lipids && sd.lipids.length > 1 && MOL.mem < 2) n.insertAdjacentHTML('beforeend', lipidKey(sd));
       return;
     }
     if (MOL.src && MOL.src.rcsb) t.push('The simulation snapshot could not be loaded, so this is the deposited PDB structure without the bilayer.');
-    if (g && MOL.src && MOL.con[g] === null) t.push('Contact data for this entry could not be loaded.');
+    if (g === 'subunit') t.push(subunitNote(MOL.src));
+    else if (g && MOL.src && MOL.con[g] === null) t.push('Contact data for this entry could not be loaded.');
     else if (g) t.push('Coloured by average occupancy within 6 Å over the final 800 ns, pale to strong.');
     else if (MOL.src && !MOL.src.rcsb) t.push('Final atomistic snapshot: helices in blue, strands in green, and lipid phosphorus atoms in gold.');
     var d = MOL.exp && MOL.expData;
@@ -2684,6 +2715,20 @@
     }
     if (cnote && !(MOL.src && MOL.src.rcsb)) t.push(cnote);
     n.textContent = t.join(' ');
+    if (g === 'subunit') n.insertAdjacentHTML('beforeend', subunitKey(MOL.src));
+  }
+  /* colour by subunit: each protein chain in its own colour, in the order the file lists them */
+  function subunitList(src) { return MOL.con.subunit ? MOL.con.subunit.map(function (u) { return u.id; }) : (src && src.chains) || []; }
+  function subunitNote(src) {
+    var n = subunitList(src).length;
+    return n > 1 ? 'Protein coloured by subunit: ' + n + ' chains' + (n > CHAIN_COLS.length ? ', colours repeating after ' + CHAIN_COLS.length : '') + '.'
+      : 'Protein coloured by subunit: this structure has one chain.';
+  }
+  function subunitKey(src) {
+    var ch = subunitList(src);
+    if (ch.length < 2) return '';
+    return '<span class="hlegend lipid-key" aria-label="Subunit colours">' + ch.map(function (c, i) {
+      return '<span class="key"><i style="--sc:' + CHAIN_COLS[i % CHAIN_COLS.length] + '"></i>Chain ' + esc(c) + '</span>'; }).join('') + '</span>';
   }
   function molPaint(base, done) {
     var m = MOL;
