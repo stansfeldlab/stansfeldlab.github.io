@@ -18,9 +18,14 @@ on:
         description: Review statement recorded in each validated dataset
         required: true
       add:
-        description: "Add this run's physiological system to entries already published with DPPC only"
+        description: "Add one dataset of this run to entries already published (see add_dataset)"
         type: boolean
         default: false
+      add_dataset:
+        description: "With add: ccd2md/physiological (to entries published with DPPC only), or ccd2md/dppc; either replaces a validated dataset only after a reviewed deletion removed it"
+        type: choice
+        default: ccd2md/physiological
+        options: [ccd2md/physiological, ccd2md/dppc]
 permissions:
   contents: read
   actions: read
@@ -84,10 +89,11 @@ jobs:
         env:
           URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ inputs.systems_run_id }}
           ADD: ${{ inputs.add }}
+          ADD_DATASET: ${{ inputs.add_dataset }}
         run: |
           set -euo pipefail
           code=0
-          add=(); [ "$ADD" = true ] && add=(--add ccd2md/physiological)
+          add=(); [ "$ADD" = true ] && add=(--add "$ADD_DATASET")
           python3 -I tools/memprotmd-systems/publish.py systems/out "$IDS" "$REVIEW" "$URL" results.tsv "${add[@]}" | tee out.txt || code=$?
           { echo '### Publish MemProtMD systems'; echo; echo "Systems run $RUN, IDs: $IDS"; echo; echo '```'; cat out.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           test "$code" = 0
