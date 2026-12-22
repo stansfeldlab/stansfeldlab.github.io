@@ -193,7 +193,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p results
-          python3 -I tools/memprotmd-weekly/report.py screen/weekly/candidates.tsv screen/weekly/incomplete.tsv \
+          python3 -I tools/memprotmd-weekly/report.py screen/candidates.tsv screen/incomplete.tsv \
             results weekly "$RELEASES" | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
