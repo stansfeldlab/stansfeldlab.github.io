@@ -58,8 +58,11 @@ jobs:
           gh run list --workflow memprotmd-systems.yml --limit 1000 --json displayTitle,status,conclusion \
             --jq '.[] | select(.status != "completed" or .conclusion == "success") | .displayTitle' \
             | sed -n 's/^MemProtMD systems: //p' | tr ', ' '\n\n' | tr '[:upper:]' '[:lower:]' | grep -E '^[1-9][0-9a-z]{3}$' | sort -u > launched.txt || true
-          grep -v '^#' "tools/memprotmd-systems/lists/$LIST.tsv" | awk -F'\t' -v p="$PRESET" 'NR > 1 && (p == "any" || $2 == p) {print $1}' \
-            | tail -n +"$((START + 1))" | head -n "$COUNT" > slice.txt
+          # One awk reads the whole list and picks the slice: a pipe into head would stop the reader early (SIGPIPE),
+          # which pipefail turns into a failure once the list is longer than the pipe buffer
+          grep -v '^#' "tools/memprotmd-systems/lists/$LIST.tsv" \
+            | awk -F'\t' -v p="$PRESET" -v s="$START" -v c="$COUNT" \
+                'NR > 1 && (p == "any" || $2 == p) { k++; if (k > s && k <= s + c) print $1 }' > slice.txt
           grep -vxF -f launched.txt slice.txt > todo.txt || true
           { echo "### Batch: $LIST ($PRESET), rows $START to $((START + COUNT - 1))"; echo
             echo "$(wc -l < slice.txt) in the slice, $(( $(wc -l < slice.txt) - $(wc -l < todo.txt) )) already launched, $(wc -l < todo.txt) to launch"; echo; } >> "$GITHUB_STEP_SUMMARY"
