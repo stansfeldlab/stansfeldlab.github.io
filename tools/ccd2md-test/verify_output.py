@@ -151,6 +151,11 @@ def main(pid, wd, out):
     q = os.path.join(wd, f'{pid}_CG2AT', 'FINAL', 'structure_quality.dat')
     if os.path.exists(q):
         r['bb_rmsd'] = bb_rmsd(q)
+    cc = os.path.join(wd, 'crosscheck.json')   # beta-barrels (tools/memprotmd-systems/crosscheck.py)
+    if os.path.exists(cc):
+        r['crosscheck'] = json.load(open(cc))
+        if not r['crosscheck']['ok']:
+            problems.append(f"barrel not upright in the membrane ({r['crosscheck']['crossings']} crossings, fewer than {r['crosscheck']['min_crossings']})")
     if r['exit'] != '0':
         problems.append(f'exit {r["exit"]}')
     r['problems'] = problems
