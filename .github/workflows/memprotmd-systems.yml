@@ -9,6 +9,11 @@ name: MemProtMD systems
 # ready_source 'cif' is for a new entry, not yet on the site (memprotmd-weekly.yml): ready.pdb is made from the
 # deposited CIF (tools/memprotmd-ready/from_cif.py), only the DPPC build is made, and the entry is assembled against
 # the prepared protein in MemPrO's frame, as there is no MemProtMD snapshot.
+# A beta-barrel (the site's topology group 'beta', or listed in barrel_ids) runs MemPrO from its outer-membrane
+# thickness (-mp -mt 24) in every build (both are built from MemPrO's prediction): with CCD2MD's MemPrO search, 279 of
+# 316 calibration barrels passed the insertion rule from MemPrO's default of 28 A and 301 from 24 A (run 51025814532).
+# The search can still leave one flat or tilted, so a barrel's built system must cross its membrane 8 times
+# (tools/memprotmd-systems/crosscheck.py), or it is rebuilt once.
 run-name: "MemProtMD systems: ${{ inputs.pdb_ids }}"
 on:
   workflow_dispatch:
@@ -35,6 +40,10 @@ on:
         default: oxford
         type: choice
         options: [oxford, cif]
+      barrel_ids:
+        description: Beta-barrels beyond the site's topology group (new entries), space or comma separated
+        required: false
+        default: ''
 permissions:
   contents: read
 concurrency:
@@ -75,8 +84,10 @@ jobs:
           CG2AT_REF: ${{ inputs.cg2at_ref }}
           MEMPRO_REF: ${{ inputs.mempro_ref }}
           READY_SOURCE: ${{ inputs.ready_source }}
+          BARREL_IDS: ${{ inputs.barrel_ids }}
         run: |
           set -euo pipefail
+          [[ "$BARREL_IDS" =~ ^[0-9a-zA-Z,\ ]*$ ]] || { echo "::error::barrel_ids must be PDB IDs"; exit 1; }
           for v in "$REF" "$CG2AT_REF" "$MEMPRO_REF"; do [[ "$v" =~ ^[A-Za-z0-9._/-]{1,64}$ ]] || { echo "::error::invalid ref $v"; exit 1; }; done
           ids=$(printf '%s' "$RAW" | tr ',[:upper:]' ' [:lower:]' | xargs -n1 | sort -u)
           [ -n "$ids" ] || { echo "::error::no IDs"; exit 1; }
@@ -89,6 +100,10 @@ jobs:
                           'tools/memprotmd-orientation']
           import physiological, sweep, membrane_args, orient
           storage = dict(sweep.entries('memprotmd/data/index.json'))
+          # beta-barrels: the site's topology group 'beta' (strands per chain), and any named for new entries
+          groups = json.load(open('memprotmd/data/index.json'))['cols']['topology']
+          barrels = {k[8:] for g in groups if g[0] == 'beta' for k in g[-1].split()}
+          barrels |= set(os.environ['BARREL_IDS'].replace(',', ' ').lower().split())
           builds, rows = [], []
           for i in os.environ['IDS'].split():
               if os.environ['READY_SOURCE'] == 'cif':
@@ -101,7 +116,8 @@ jobs:
                   continue
               if i not in storage:
                   raise SystemExit(f'{i} is not a MemProtMD entry')
-              builds.append({'id': i, 'storage': storage[i], 'membrane': 'dppc', 'expect_flip': ''})
+              mp = '-mt 24' if i in barrels else ''
+              builds.append({'id': i, 'storage': storage[i], 'membrane': 'dppc', 'expect_flip': '', 'mempro': mp})
               a = physiological.assign(f'memprotmd/data/entries/pdb_0000{i}.json')
               json.dump(a, open(f'plan/{i}-assignment.json', 'w'), indent=1)
               side = ''
@@ -117,12 +133,13 @@ jobs:
                           flip = 'true' if o['flip'] else 'false'
                       side = (f"UniProt: snapshot {'upside down' if o['flip'] else 'right way up'}" if flip
                               else f"no UniProt decision; MemPrO's rules ({o.get('reason', '')[:80]})")
-                  builds.append({'id': i, 'storage': storage[i], 'membrane': a['preset'], 'expect_flip': flip})
-              rows.append(f"| {i.upper()} | {a['preset'] or 'pending'} | {a['reason']} | {side} |")
+                  builds.append({'id': i, 'storage': storage[i], 'membrane': a['preset'], 'expect_flip': flip,
+                                 'mempro': mp})
+              rows.append(f"| {i.upper()} | {a['preset'] or 'pending'} | {a['reason']} | {side} | {'beta-barrel: MemPrO -mt 24' if mp else ''} |")
           with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
               f.write('builds=' + json.dumps(builds) + '\n')
           with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as f:
-              f.write('### Physiological membranes\n\n| ID | Preset | Reason | Orientation |\n|---|---|---|---|\n' + '\n'.join(rows) + '\n')
+              f.write('### Physiological membranes\n\n| ID | Preset | Reason | Orientation | MemPrO |\n|---|---|---|---|---|\n' + '\n'.join(rows) + '\n')
           EOF
       - uses: actions/upload-artifact@v4
         with:
@@ -147,6 +164,7 @@ jobs:
       STORAGE: ${{ matrix.storage }}
       MEMBRANE: ${{ matrix.membrane }}
       EXPECT_FLIP: ${{ matrix.expect_flip }}
+      MEMPRO_EXTRA: ${{ matrix.mempro }}
       REF: ${{ inputs.ccd2md_ref }}
       CG2AT_REF: ${{ inputs.cg2at_ref }}
       MEMPRO_REF: ${{ inputs.mempro_ref }}
@@ -237,7 +255,9 @@ jobs:
             return "$code"
           }
           : > command.txt
-          build ""; code=$?
+          case "$MEMPRO_EXTRA" in ""|"-mt 24") ;; *) echo "::error::unexpected MemPrO options $MEMPRO_EXTRA"; exit 1;; esac
+          mp=${MEMPRO_EXTRA:+-mp $MEMPRO_EXTRA}      # a beta-barrel: MemPrO from the outer-membrane thickness
+          build "$mp"; code=$?
           # An asymmetric membrane must be the right way up: check against the entry's UniProt-decided orientation,
           # and rebuild once turned over (MemPrO -flip, after its own sidedness) if it is upside down
           if [ "$code" = 0 ] && [ -n "$EXPECT_FLIP" ] && [ -s "$ID.pdb" ]; then
@@ -247,7 +267,7 @@ jobs:
             if [ "$(jq -r .ok sidecheck-1.json)" = false ]; then
               echo "::warning::$ID $MEMBRANE: built upside down for its UniProt topology; rebuilding with MemPrO -flip"
               mv trial.log trial-upside-down.log; keep
-              build "-mp -flip"; code=$?
+              build "-mp $MEMPRO_EXTRA -flip"; code=$?
               [ "$code" = 0 ] && python -I "$GITHUB_WORKSPACE/tools/memprotmd-systems/sidecheck.py" "$ID.pdb" snapshot.pdb "$EXPECT_FLIP" sidecheck-2.json
             fi
             last=$(ls sidecheck-*.json | sort | tail -1)
