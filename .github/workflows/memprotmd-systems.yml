@@ -12,8 +12,8 @@ name: MemProtMD systems
 # A beta-barrel (the site's topology group 'beta', or listed in barrel_ids) runs MemPrO from its outer-membrane
 # thickness (-mp -mt 24) in every build (both are built from MemPrO's prediction): with CCD2MD's MemPrO search, 279 of
 # 316 calibration barrels passed the insertion rule from MemPrO's default of 28 A and 301 from 24 A (run 51025814532).
-# The search can still leave one flat or tilted, so a barrel's built system must cross its membrane 8 times
-# (tools/memprotmd-systems/crosscheck.py), or it is rebuilt once.
+# The search can still leave one flat or tilted, so a barrel's built system must cross its membrane at least half as
+# many times as it has strands, and at least 4 (tools/memprotmd-systems/crosscheck.py), or it is rebuilt once.
 run-name: "MemProtMD systems: ${{ inputs.pdb_ids }}"
 on:
   workflow_dispatch:
@@ -104,11 +104,15 @@ jobs:
           groups = json.load(open('memprotmd/data/index.json'))['cols']['topology']
           barrels = {k[8:] for g in groups if g[0] == 'beta' for k in g[-1].split()}
           barrels |= set(os.environ['BARREL_IDS'].replace(',', ' ').lower().split())
+          # strands per barrel, from the groups 'beta-N' (none for a new entry): the crossing check asks for half
+          strands = {k[8:]: g[0][5:] for g in groups if g[0].startswith('beta-') for k in g[-1].split()}
           builds, rows = [], []
           for i in os.environ['IDS'].split():
+              mp = '-mt 24' if i in barrels else ''
               if os.environ['READY_SOURCE'] == 'cif':
                   # a new entry: no Oxford storage, no entry record for a physiological preset; DPPC only
-                  builds.append({'id': i, 'storage': '', 'membrane': 'dppc', 'expect_flip': ''})
+                  builds.append({'id': i, 'storage': '', 'membrane': 'dppc', 'expect_flip': '', 'mempro': mp,
+                                 'strands': strands.get(i, '') if mp else ''})
                   a = {'status': 'not assessed', 'preset': None,
                        'reason': 'new entry, ready.pdb from the deposited CIF: DPPC only'}
                   json.dump(a, open(f'plan/{i}-assignment.json', 'w'), indent=1)
@@ -116,8 +120,9 @@ jobs:
                   continue
               if i not in storage:
                   raise SystemExit(f'{i} is not a MemProtMD entry')
-              mp = '-mt 24' if i in barrels else ''
-              builds.append({'id': i, 'storage': storage[i], 'membrane': 'dppc', 'expect_flip': '', 'mempro': mp})
+              ns = strands.get(i, '') if mp else ''
+              builds.append({'id': i, 'storage': storage[i], 'membrane': 'dppc', 'expect_flip': '', 'mempro': mp,
+                             'strands': ns})
               a = physiological.assign(f'memprotmd/data/entries/pdb_0000{i}.json')
               json.dump(a, open(f'plan/{i}-assignment.json', 'w'), indent=1)
               side = ''
@@ -134,7 +139,7 @@ jobs:
                       side = (f"UniProt: snapshot {'upside down' if o['flip'] else 'right way up'}" if flip
                               else f"no UniProt decision; MemPrO's rules ({o.get('reason', '')[:80]})")
                   builds.append({'id': i, 'storage': storage[i], 'membrane': a['preset'], 'expect_flip': flip,
-                                 'mempro': mp})
+                                 'mempro': mp, 'strands': ns})
               rows.append(f"| {i.upper()} | {a['preset'] or 'pending'} | {a['reason']} | {side} | {'beta-barrel: MemPrO -mt 24' if mp else ''} |")
           with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
               f.write('builds=' + json.dumps(builds) + '\n')
@@ -165,6 +170,7 @@ jobs:
       MEMBRANE: ${{ matrix.membrane }}
       EXPECT_FLIP: ${{ matrix.expect_flip }}
       MEMPRO_EXTRA: ${{ matrix.mempro }}
+      BARREL_STRANDS: ${{ matrix.strands }}
       REF: ${{ inputs.ccd2md_ref }}
       CG2AT_REF: ${{ inputs.cg2at_ref }}
       MEMPRO_REF: ${{ inputs.mempro_ref }}
@@ -262,9 +268,9 @@ jobs:
           # a beta-barrel can come out of MemPrO's coarse search lying flat in the membrane: count the protein's
           # membrane crossings in the built system, and rebuild once (the search starts afresh) if it has none
           if [ "$code" = 0 ] && [ -n "$MEMPRO_EXTRA" ] && [ -s "$ID.pdb" ]; then
-            python -I "$GITHUB_WORKSPACE/tools/memprotmd-systems/crosscheck.py" "$ID.pdb" crosscheck-1.json || code=$?
+            python -I "$GITHUB_WORKSPACE/tools/memprotmd-systems/crosscheck.py" "$ID.pdb" crosscheck-1.json $BARREL_STRANDS || code=$?
             if [ "$code" = 0 ] && [ "$(jq -r .ok crosscheck-1.json)" = false ]; then
-              echo "::warning::$ID $MEMBRANE: the barrel does not cross the membrane upright ($(jq -r .crossings crosscheck-1.json) crossings, fewer than 8); rebuilding once"
+              echo "::warning::$ID $MEMBRANE: the barrel does not cross the membrane upright ($(jq -r .crossings crosscheck-1.json) crossings, below the minimum); rebuilding once"
               mv trial.log trial-flat.log; keep
               build "$mp"; code=$?
             fi
@@ -286,7 +292,7 @@ jobs:
           fi
           # the system kept, after any rebuild, must cross its membrane
           if [ "$code" = 0 ] && [ -n "$MEMPRO_EXTRA" ] && [ -s "$ID.pdb" ]; then
-            python -I "$GITHUB_WORKSPACE/tools/memprotmd-systems/crosscheck.py" "$ID.pdb" crosscheck.json || code=$?
+            python -I "$GITHUB_WORKSPACE/tools/memprotmd-systems/crosscheck.py" "$ID.pdb" crosscheck.json $BARREL_STRANDS || code=$?
             if [ "$code" = 0 ] && [ "$(jq -r .ok crosscheck.json)" = false ]; then
               echo "::error::$ID $MEMBRANE: the barrel still does not cross the membrane upright after a rebuild"; code=3
             fi
