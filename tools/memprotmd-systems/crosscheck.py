@@ -12,16 +12,21 @@ A beta-barrel lying flat in the membrane, as MemPrO's coarse search sometimes le
 barrel the right way through has about one per strand. Tested on published systems: flat 1PRN and 1H6S (DPPC) and
 2POR (outer membrane) give 0, 1 and 0; 1QJ9 (DPPC) 8, 6IVK 10 in both membranes, 1PRN (outer membrane) 46.
 A barrel left tilted across the membrane scores a few (5PRN in the outer membrane: 4, its C-alpha atoms spread over
-69 A of the normal against 37 A when built upright). ok: at least MIN_CROSSINGS.
+69 A of the normal against 37 A when built upright). Over the 658 published barrel systems (DPPC and physiological),
+crossings per strand fall in two groups: 13 systems at 0 to 0.2 (flat or tilted), all others at 0.6 or more (small
+8-stranded barrels such as PagP, 1MM4, score 6: short strands, not all past the cut). ok: at least half as many
+crossings as strands (the site's topology groups 'beta-N'), and at least MIN_CROSSINGS.
 
-Usage: crosscheck.py SYSTEM.pdb OUT.json
+Usage: crosscheck.py SYSTEM.pdb OUT.json [STRANDS]
 """
 import json
+import math
 import sys
 
 import numpy as np
 
-MIN_CROSSINGS = 8   # every beta-barrel has 8 strands or more; correctly built barrels score 8 (1QJ9) to 48
+MIN_CROSSINGS = 4        # at least, for any barrel
+PER_STRAND = 0.5         # and at least half its strands, when the strand count is known
 FRACTION = 0.6   # of the phosphate half-thickness: about 12 A from the centre, the edge of the hydrophobic core
 MAX_INSIDE = 60
 BREAK = 5.0
@@ -71,10 +76,12 @@ def crossings(ca, p):
 
 def main():
     path, out = sys.argv[1:3]
+    strands = int(sys.argv[3]) if len(sys.argv) > 3 and sys.argv[3] else None
     ca, p = read(path)
     n, thickness = crossings(ca, p)
-    record = {'ok': n >= MIN_CROSSINGS, 'crossings': n, 'phosphate_thickness_A': round(thickness, 1),
-              'min_crossings': MIN_CROSSINGS, 'ca_atoms': len(ca), 'phosphorus_atoms': len(p)}
+    need = max(MIN_CROSSINGS, math.ceil(PER_STRAND * strands)) if strands else MIN_CROSSINGS
+    record = {'ok': n >= need, 'crossings': n, 'phosphate_thickness_A': round(thickness, 1), 'strands': strands,
+              'min_crossings': need, 'ca_atoms': len(ca), 'phosphorus_atoms': len(p)}
     with open(out, 'w') as f:
         json.dump(record, f, indent=1)
     print(json.dumps(record))
