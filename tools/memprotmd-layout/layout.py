@@ -113,7 +113,9 @@ def check_dataset(entry, key, name, meta, have_source):
     model, upstream, dirs = DATASETS[name]
     require(meta["schema_version"] == 1 and meta["pdb_id"] == key and meta["dataset"] == name, name)
     require(meta["planned_inputs"] == upstream and meta["coordinate_target"] == model, name)
-    require(not meta["files"] or all((entry / name / sub).is_dir() for sub in dirs), name)
+    # a staged or validated dataset has all its folders; a failed one may keep only the records of its build
+    require(meta["status"] not in ("staged", "validated") or not meta["files"]
+            or all((entry / name / sub).is_dir() for sub in dirs), name)
     require(meta["status"] in ("pending", "failed", "staged", "validated"), name)
     paths = set()
     for item in meta["files"]:
