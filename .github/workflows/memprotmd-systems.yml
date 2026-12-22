@@ -264,7 +264,7 @@ jobs:
           if [ "$code" = 0 ] && [ -n "$MEMPRO_EXTRA" ] && [ -s "$ID.pdb" ]; then
             python -I "$GITHUB_WORKSPACE/tools/memprotmd-systems/crosscheck.py" "$ID.pdb" crosscheck-1.json || code=$?
             if [ "$code" = 0 ] && [ "$(jq -r .ok crosscheck-1.json)" = false ]; then
-              echo "::warning::$ID $MEMBRANE: the barrel lies flat in the membrane ($(jq -r .crossings crosscheck-1.json) crossings); rebuilding once"
+              echo "::warning::$ID $MEMBRANE: the barrel does not cross the membrane upright ($(jq -r .crossings crosscheck-1.json) crossings, fewer than 8); rebuilding once"
               mv trial.log trial-flat.log; keep
               build "$mp"; code=$?
             fi
@@ -288,7 +288,7 @@ jobs:
           if [ "$code" = 0 ] && [ -n "$MEMPRO_EXTRA" ] && [ -s "$ID.pdb" ]; then
             python -I "$GITHUB_WORKSPACE/tools/memprotmd-systems/crosscheck.py" "$ID.pdb" crosscheck.json || code=$?
             if [ "$code" = 0 ] && [ "$(jq -r .ok crosscheck.json)" = false ]; then
-              echo "::error::$ID $MEMBRANE: the barrel still lies flat in the membrane after a rebuild"; code=3
+              echo "::error::$ID $MEMBRANE: the barrel still does not cross the membrane upright after a rebuild"; code=3
             fi
           fi
           echo "$code" > exit.status

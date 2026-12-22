@@ -11,7 +11,8 @@ apart (a gap: missing residues are never bridged).
 A beta-barrel lying flat in the membrane, as MemPrO's coarse search sometimes leaves one, has no crossings; any
 barrel the right way through has about one per strand. Tested on published systems: flat 1PRN and 1H6S (DPPC) and
 2POR (outer membrane) give 0, 1 and 0; 1QJ9 (DPPC) 8, 6IVK 10 in both membranes, 1PRN (outer membrane) 46.
-ok: at least MIN_CROSSINGS.
+A barrel left tilted across the membrane scores a few (5PRN in the outer membrane: 4, its C-alpha atoms spread over
+69 A of the normal against 37 A when built upright). ok: at least MIN_CROSSINGS.
 
 Usage: crosscheck.py SYSTEM.pdb OUT.json
 """
@@ -20,7 +21,7 @@ import sys
 
 import numpy as np
 
-MIN_CROSSINGS = 2
+MIN_CROSSINGS = 8   # every beta-barrel has 8 strands or more; correctly built barrels score 8 (1QJ9) to 48
 FRACTION = 0.6   # of the phosphate half-thickness: about 12 A from the centre, the edge of the hydrophobic core
 MAX_INSIDE = 60
 BREAK = 5.0

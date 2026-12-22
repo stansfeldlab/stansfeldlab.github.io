@@ -155,7 +155,7 @@ def main(pid, wd, out):
     if os.path.exists(cc):
         r['crosscheck'] = json.load(open(cc))
         if not r['crosscheck']['ok']:
-            problems.append(f"protein lies flat in the membrane ({r['crosscheck']['crossings']} crossings)")
+            problems.append(f"barrel not upright in the membrane ({r['crosscheck']['crossings']} crossings, fewer than {r['crosscheck']['min_crossings']})")
     if r['exit'] != '0':
         problems.append(f'exit {r["exit"]}')
     r['problems'] = problems
