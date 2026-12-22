@@ -222,10 +222,14 @@ jobs:
           grep -E '^[1-9][0-9a-z]{3}$' weekly/continue.txt > ids.txt || true
           { echo "### CCD2MD DPPC builds"; echo; } >> "$GITHUB_STEP_SUMMARY"
           [ -s ids.txt ] || { echo "No 'continue' entries to build." >> "$GITHUB_STEP_SUMMARY"; exit 0; }
+          # beta-barrels by the screen's spans (insertion.tsv 'barrel'): their builds run MemPrO with -mt 24, as here
+          awk -F'\t' 'NR==1{for(i=1;i<=NF;i++)if($i=="barrel")c=i} NR>1&&c&&$c==1{print $1}' weekly/insertion.tsv \
+            | grep -E '^[1-9][0-9a-z]{3}$' > barrels.txt || true
           split -l 20 ids.txt chunk-
           for c in chunk-*; do
             ids=$(paste -sd' ' "$c")
-            gh workflow run memprotmd-systems.yml --ref "$REF" -f pdb_ids="$ids" -f ready_source=cif
+            barrels=$(grep -Fxf "$c" barrels.txt | paste -sd' ' - || true)
+            gh workflow run memprotmd-systems.yml --ref "$REF" -f pdb_ids="$ids" -f ready_source=cif -f barrel_ids="$barrels"
             echo "- launched: $ids" >> "$GITHUB_STEP_SUMMARY"
             sleep 5
           done
