@@ -14,9 +14,6 @@ name: MemProtMD weekly new membrane proteins
 # Runs on Wednesdays at 05:30 UTC, after the wwPDB release at 00:00 UTC, on that day's release; or by hand on any
 # release dates.
 on:
-  push:      # TEST ONLY: removed before merging
-    branches: [memprotmd-weekly]
-    paths: [tools/memprotmd-weekly/**, tools/memprotmd-ready/**, .github/workflows/memprotmd-weekly.yml]
   schedule:
     - cron: '30 5 * * 3'
   workflow_dispatch:
