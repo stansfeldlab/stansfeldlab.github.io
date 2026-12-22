@@ -1,0 +1,59 @@
+#!/usr/bin/env python3
+"""Collect the weekly MemPrO insertion results into lists and a review table.
+
+Reads candidates.tsv (candidates.py) and RESULTS/<id>/insertion.json or error.txt (mempro_one.sh). Writes
+continue.txt, hold.txt, stop.txt and failed.txt (one ID per line), insertion.tsv, and a markdown table on stdout
+(for the job summary).
+
+Usage: report.py CANDIDATES.tsv INCOMPLETE.tsv RESULTS OUTDIR RELEASES
+"""
+import csv
+import json
+import os
+import sys
+
+
+def main(candidates, incomplete, results, outdir, releases):
+    os.makedirs(outdir, exist_ok=True)
+    rows = []
+    for c in csv.DictReader(open(candidates), delimiter='\t'):
+        d = os.path.join(results, c['pdb'])
+        r = dict(c)
+        if os.path.isfile(os.path.join(d, 'insertion.json')):
+            ins = json.load(open(os.path.join(d, 'insertion.json')))
+            r.update(decision=ins['call'], reason=ins['reason'], setting=ins['setting'],
+                     membrane_residues=ins['membrane_residues'], energy=ins['potential_energy'],
+                     energy_per_residue=ins['energy_per_membrane_residue'], crossings=ins['crossings'])
+        else:
+            err = os.path.join(d, 'error.txt')
+            r.update(decision='failed', reason=open(err).readline().strip() if os.path.isfile(err) else 'no result')
+        rows.append(r)
+    fields = ['pdb', 'call', 'decision', 'reason', 'barrel', 'setting', 'membrane_residues', 'energy',
+              'energy_per_residue', 'crossings', 'oxford_queue', 'title']
+    with open(os.path.join(outdir, 'insertion.tsv'), 'w', newline='') as f:
+        w = csv.DictWriter(f, fieldnames=fields, delimiter='\t', extrasaction='ignore')
+        w.writeheader()
+        w.writerows(rows)
+    for decision in ('continue', 'hold', 'stop', 'failed'):
+        with open(os.path.join(outdir, decision + '.txt'), 'w') as f:
+            f.writelines(r['pdb'] + '\n' for r in rows if r['decision'] == decision)
+    carried = list(csv.DictReader(open(incomplete), delimiter='\t')) if os.path.isfile(incomplete) else []
+    count = lambda d: sum(r['decision'] == d for r in rows)
+    print(f'### Weekly new membrane proteins: release {releases}\n')
+    print(f'{len(rows)} entries tested with MemPrO: **{count("continue")} continue**, **{count("hold")} hold for '
+          f'review**, {count("stop")} stop, {count("failed")} failed. {len(carried)} entries the screen could not '
+          f'finish (retried next run).\n')
+    order = {'hold': 0, 'continue': 1, 'failed': 2, 'stop': 3}
+    print('| Entry | Screen | MemPrO | Why | Barrel | Oxford queue | Title |')
+    print('|---|---|---|---|---|---|---|')
+    for r in sorted(rows, key=lambda r: (order[r['decision']], r['pdb'])):
+        link = f'[{r["pdb"].upper()}](https://www.rcsb.org/structure/{r["pdb"].upper()})'
+        title = r['title'].replace('|', '/')[:90]
+        print(f'| {link} | {r["call"]} | **{r["decision"]}** | {r["reason"]} | {"yes" if r["barrel"] == "1" else ""} '
+              f'| {r["oxford_queue"]} | {title} |')
+    if carried:
+        print('\nNot finished by the screen: ' + ', '.join(f'{c["pdb"].upper()} ({c["call"]})' for c in carried))
+
+
+if __name__ == '__main__':
+    main(*sys.argv[1:6])
