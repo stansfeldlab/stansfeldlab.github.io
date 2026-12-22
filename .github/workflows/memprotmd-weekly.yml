@@ -93,9 +93,11 @@ jobs:
         run: |
           set -euo pipefail
           python -I tools/memprotmd-weekly/candidates.py weekly/screen/chain_evidence.jsonl weekly
-          # chunks of 3 entries, each "id:barrel id:barrel ..."
-          chunks=$(tail -n +2 weekly/candidates.tsv | awk -F'\t' '{printf "%s:%s\n", $1, $3}' | paste -d' ' - - - \
-                   | sed 's/ *$//' | python3 -c 'import json,sys; print(json.dumps([l.strip() for l in sys.stdin if l.strip()]))')
+          # chunks of 3 entries, each "id:barrel id:barrel ..."; an entry over 5,000 residues has a chunk of its own
+          # (and the longer time limit: the complex I supercomplexes of 2026-12-16 took over 45 min in martinize2)
+          { tail -n +2 weekly/candidates.tsv | awk -F'\t' '$6 <= 5000 {printf "%s:%s\n", $1, $3}' | paste -d' ' - - -
+            tail -n +2 weekly/candidates.tsv | awk -F'\t' '$6 > 5000 {printf "%s:%s\n", $1, $3}'; } > chunks.txt
+          chunks=$(sed 's/ *$//' chunks.txt | python3 -c 'import json,sys; print(json.dumps([l.strip() for l in sys.stdin if l.strip()]))')
           echo "chunks=$chunks" >> "$GITHUB_OUTPUT"
           { echo "### Screen"; echo; for d in weekly/screen/*/snapshot.json; do
               python3 -c 'import json,sys; s=json.load(open(sys.argv[1])); print("- " + sys.argv[2] + ": " + str(s["entries"]) + " entries, " + json.dumps(s["decisions"]))' "$d" "$(basename "$(dirname "$d")")"
@@ -109,7 +111,7 @@ jobs:
     needs: detect
     if: needs.detect.outputs.chunks != '[]'
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 330
     strategy:
       fail-fast: false
       max-parallel: 20
@@ -152,11 +154,12 @@ jobs:
         run: |
           set -uo pipefail
           mkdir -p results
+          n=$(wc -w <<< "$CHUNK"); limit=$([ "$n" = 1 ] && echo 280m || echo 90m)    # one large entry: most of the job
           for item in $CHUNK; do
             id=${item%%:*}; barrel=${item##*:}
             [[ "$id" =~ ^[0-9][0-9a-z]{3}$ && "$barrel" =~ ^[01]$ ]] || { echo "::error::bad item $item"; continue; }
-            timeout 45m tools/memprotmd-weekly/mempro_one.sh "$id" "$barrel" "$PWD/results" "$PWD/tools" \
-              || echo "timeout (45 min)" > "results/$id/error.txt"
+            timeout "$limit" tools/memprotmd-weekly/mempro_one.sh "$id" "$barrel" "$PWD/results" "$PWD/tools" \
+              || echo "timeout ($limit)" > "results/$id/error.txt"
             echo "$id: $(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["call"])' "results/$id/insertion.json" 2>/dev/null || head -1 "results/$id/error.txt")"
           done
       - name: Artifact name

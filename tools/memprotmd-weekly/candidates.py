@@ -3,8 +3,8 @@
 
 Reads the screen's chain_evidence.jsonl and writes:
   candidates.tsv   'integral candidate' and 'needs review' entries not already on the MemProtMD site, with whether
-                   each is a beta-barrel (run with MemPrO's outer-membrane thickness) and whether it is in Oxford's
-                   queue;
+                   each is a beta-barrel (run with MemPrO's outer-membrane thickness), its observed residues (in
+                   the screen's assembly) and whether it is in Oxford's queue;
   incomplete.tsv   entries the screen could not finish ('awaiting prediction', 'input failure'): never counted as
                    negatives, for the next run to retry.
 
@@ -47,10 +47,11 @@ def main(evidence, outdir):
         if r['call'] not in ('integral candidate', 'needs review') or r['published']:
             continue
         helix, beta = spans(r)
+        residues = sum(c.get('observed_residues', 0) for c in r['chains'].values())
         rows.append(dict(pdb=r['pdb'].lower(), call=r['call'], barrel=int(beta > helix), helical_spans=helix,
-                         beta_spans=beta, oxford_queue=r['pipeline'], title=r['title']))
+                         beta_spans=beta, residues=residues, oxford_queue=r['pipeline'], title=r['title']))
     for name, data, fields in (('candidates.tsv', rows, ['pdb', 'call', 'barrel', 'helical_spans', 'beta_spans',
-                                                          'oxford_queue', 'title']),
+                                                          'residues', 'oxford_queue', 'title']),
                                ('incomplete.tsv', incomplete, ['pdb', 'call', 'error'])):
         with open(os.path.join(outdir, name), 'w', newline='') as f:
             w = csv.DictWriter(f, fieldnames=fields, delimiter='\t')
