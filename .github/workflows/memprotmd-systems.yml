@@ -234,9 +234,13 @@ jobs:
         run: |
           set -uo pipefail
           cd "work/$ID"
-          [ "$(cat exit.status 2>/dev/null)" = 0 ] && [ -s "$ID.pdb" ] && [ -s topol.top ] || { echo "no system to neutralise"; exit 0; }
-          python -I "$GITHUB_WORKSPACE/tools/memprotmd-systems/neutralise.py" . "$ID" neutralise.json \
-            || echo "::warning::$ID $MEMBRANE: the system could not be neutralised"
+          # no `exit` here: in this login shell, exit runs .bash_logout and can turn exit 0 into 1
+          if [ "$(cat exit.status 2>/dev/null)" = 0 ] && [ -s "$ID.pdb" ] && [ -s topol.top ]; then
+            python -I "$GITHUB_WORKSPACE/tools/memprotmd-systems/neutralise.py" . "$ID" neutralise.json \
+              || echo "::warning::$ID $MEMBRANE: the system could not be neutralised"
+          else
+            echo "no system to neutralise"
+          fi
 
       - name: Map the deposited (author) residue numbering onto the outputs
         if: always()
