@@ -55,13 +55,15 @@ jobs:
         run: |
           set -uo pipefail
           mkdir -p out
-          tail -n +2 tools/memprotmd-calibration/sets.tsv | sed -n "$((CHUNK*15+1)),$((CHUNK*15+15))p" | cut -f1 > ids.txt
+          # third run: CCD2MD's MemPrO search (-ng 5 -ni 15) on the membrane, barrel and soluble sets
+          tail -n +2 tools/memprotmd-calibration/sets.tsv | sed -n "$((CHUNK*15+1)),$((CHUNK*15+15))p" \
+            | awk -F'\t' '$2=="positive" || $2=="barrel" || $2=="negative" {print $1}' > ids.txt
           while read -r id; do
-            timeout 45m tools/memprotmd-calibration/run_one.sh "$id" "$PWD/out" "$PWD/tools" || echo "timeout" > "out/$id.err"
-            echo "$id $( [ -f out/$id.txt ] && echo ok || head -1 out/$id.err )"
+            timeout 45m tools/memprotmd-calibration/run_ccd.sh "$id" "$PWD/out" "$PWD/tools" || echo "timeout" > "out/$id.err"
+            echo "$id $( [ -f out/$id-ccd.txt ] && echo ok || head -1 out/$id.err )"
           done < ids.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: calib-${{ matrix.chunk }}
+          name: ccd-${{ matrix.chunk }}
           path: out
           retention-days: 30

@@ -201,6 +201,41 @@ def residues(pdb):
     return n
 
 
+def pdb2pqr_in_groups(work, src, out):
+    """pdb2pqr30 on src, in groups of at most len(NAMES) chains, joined in order into out.
+
+    A structure with more stretches than there are chain IDs reuses IDs (split_at_gaps names neighbouring stretches
+    differently, which is all pdb2gmx needs), but pdb2pqr gathers residues by chain ID and would join two stretches
+    that share one (21JR: 64 stretches; stretch 63 appended to chain A after its C-terminus). Within a group every ID
+    is unique."""
+    groups, ids, prev = [[]], set(), None
+    for line in open(os.path.join(work, src)):
+        if not line.startswith(('ATOM', 'HETATM')):
+            continue
+        cid = line[21]
+        if cid != prev and cid in ids:
+            groups.append([])
+            ids = set()
+        ids.add(cid)
+        prev = cid
+        groups[-1].append(line)
+    joined = []
+    for k, lines in enumerate(groups):
+        name = f'group{k}.pdb'
+        with open(os.path.join(work, name), 'w') as f:
+            f.writelines(lines)
+            f.write('END\n')
+        r = subprocess.run([sys.executable, '-I', os.path.join(HERE, 'pdb2pqr_run.py'), '--ff', 'CHARMM',
+                            '--keep-chain', name, f'pqr{k}.pdb'], cwd=work, capture_output=True, text=True)
+        if r.returncode or not os.path.isfile(os.path.join(work, f'pqr{k}.pdb')):
+            raise RuntimeError(f'pdb2pqr30 failed:\n{r.stderr[-3000:]}')
+        joined += [l for l in open(os.path.join(work, f'pqr{k}.pdb')) if l.startswith(('ATOM', 'HETATM', 'TER'))]
+    with open(os.path.join(work, out), 'w') as f:
+        f.writelines(joined)
+        f.write('END\n')
+    return len(groups)
+
+
 def make(cif, ready, which='auto', workdir=None):
     work = workdir or tempfile.mkdtemp(prefix='ready-')
     os.makedirs(work, exist_ok=True)
@@ -208,10 +243,7 @@ def make(cif, ready, which='auto', workdir=None):
     gmx(['make_ndx', '-f', 'input.pdb', '-o', 'index.ndx'], stdin='q\n', cwd=work)
     gmx(['trjconv', '-f', 'input.pdb', '-s', 'input.pdb', '-n', 'index.ndx', '-o', 'protein-only.pdb'],
         stdin='Protein\n', cwd=work)
-    r = subprocess.run([sys.executable, '-I', os.path.join(HERE, 'pdb2pqr_run.py'), '--ff', 'CHARMM', '--keep-chain',
-                        'protein-only.pdb', 'pqr.pdb'], cwd=work, capture_output=True, text=True)
-    if r.returncode or not os.path.isfile(os.path.join(work, 'pqr.pdb')):
-        raise RuntimeError(f'pdb2pqr30 failed:\n{r.stderr[-3000:]}')
+    pdb2pqr_in_groups(work, 'protein-only.pdb', 'pqr.pdb')
     gmx(['pdb2gmx', '-f', 'pqr.pdb', '-ignh', '-ff', 'charmm27', '-water', 'tip3p', '-o', 'conf.pdb'], cwd=work)
     gmx(['editconf', '-f', 'conf.pdb', '-d', '8', '-c', '-o', 'conf.pdb'], cwd=work)
     with open(os.path.join(work, 'em.mdp'), 'w') as f:
