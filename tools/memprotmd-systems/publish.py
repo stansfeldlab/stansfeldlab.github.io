@@ -22,7 +22,17 @@ entries' metadata.json files stay plain. Every object carries the unpacked file'
 (x-amz-meta-bytes, x-amz-meta-sha256: the values in the dataset's "files"), and its S3 checksum is that of the
 stored bytes; both are checked after upload.
 
-Usage: publish.py SYSTEMS_DIR IDS REVIEW RUN_URL RESULTS.tsv     (SYSTEMS_DIR holds pdb/pdb_0000<id>/...)
+Adding a dataset to a published entry (--add ccd2md/physiological): an entry published with DPPC only keeps its
+physiological dataset 'pending' or 'failed'. With --add, only that dataset is taken from this run: it must be
+'staged' here and 'pending' or 'failed' in S3 (a validated dataset is never replaced). Its force field is shared as
+above, it is marked validated and checked on its own (layout.check_dataset), its files are uploaded (an object a
+failed build left at the same key is replaced), then its metadata.json, then the entry's metadata.json: the published
+one with only that dataset's status changed, written with If-Match on the version read at the start, so a concurrent
+change is refused rather than overwritten. Replacing needs the MemProtMDAddDataset role (tools/memprotmd-aws); the
+bucket's versioning keeps every replaced object recoverable. Files of the earlier failed build that the new one does
+not have stay in S3, unlisted.
+
+Usage: publish.py SYSTEMS_DIR IDS REVIEW RUN_URL RESULTS.tsv [--add DATASET]   (SYSTEMS_DIR holds pdb/pdb_0000<id>/...)
 """
 import base64
 import datetime
@@ -71,15 +81,27 @@ def packed(path):
     return raw, None
 
 
-def put(s3, key, path):
+def put(s3, key, path, replace=False, if_match=None):
     """Upload create-only and verify; returns 'uploaded' or 'already present' (identical), else raises.
     An object already there passes if its stored bytes match what would be stored now, or, for an object written
-    before files were packed, if it is that file unpacked."""
+    before files were packed, if it is that file unpacked. With replace, an object that differs is overwritten
+    (If-Match on its ETag, or on IF_MATCH when given) and 'replaced' is returned."""
     want = layout.digest(path)
     body, enc = packed(path)
     stored = {'bytes': len(body), 'sha256': hashlib.sha256(body).hexdigest()}
     action = 'already present'
-    if remote(s3, key) is None:
+    have = remote(s3, key)
+    if have is not None and replace:
+        same = have[:2] == (stored['bytes'], stored['sha256']) and have[4] == enc and \
+            have[2:4] == (want['bytes'], want['sha256'])
+        if not same:
+            extra = {'ContentEncoding': enc} if enc else {}
+            s3.put_object(Bucket=BUCKET, Key=key, Body=body, IfMatch=if_match or etag(s3, key), ChecksumAlgorithm='SHA256',
+                          ChecksumSHA256=base64.b64encode(bytes.fromhex(stored['sha256'])).decode(),
+                          ContentType=TYPES.get(path.suffix, 'text/plain'),
+                          Metadata={'sha256': want['sha256'], 'bytes': str(want['bytes'])}, **extra)
+            action = 'replaced'
+    elif have is None:
         try:
             extra = {'ContentEncoding': enc} if enc else {}
             s3.put_object(Bucket=BUCKET, Key=key, Body=body, IfNoneMatch='*', ChecksumAlgorithm='SHA256',
@@ -100,11 +122,15 @@ def put(s3, key, path):
     return action
 
 
-def share_forcefield(s3, base, key):
+def etag(s3, key):
+    return s3.head_object(Bucket=BUCKET, Key=key)['ETag']
+
+
+def share_forcefield(s3, base, key, names=('ccd2md/dppc', 'ccd2md/physiological')):
     """Move each CCD2MD dataset's force field to the shared folder named by its contents; returns those folders."""
     entry = base / 'pdb' / key
     folders = []
-    for name in ('ccd2md/dppc', 'ccd2md/physiological'):
+    for name in names:
         ff = entry / name / 'topology' / FF
         meta_path = entry / name / 'metadata.json'
         if not ff.is_dir() or not meta_path.is_file():
@@ -161,7 +187,41 @@ def publish(s3, base, key):
     return f"{counts['uploaded']} uploaded, {counts['already present']} already present, all verified"
 
 
-def main(systems, ids, review, run, results):
+def add(s3, base, key, name, review, run, today):
+    """Add dataset NAME of this run to the published entry KEY (see the module docstring)."""
+    entry = base / 'pdb' / key
+    obj = s3.get_object(Bucket=BUCKET, Key=f'pdb/{key}/metadata.json')
+    tag, root = obj['ETag'], json.loads(obj['Body'].read())
+    published = root['datasets'][name]['status']
+    if published not in ('pending', 'failed'):
+        raise RuntimeError(f'{name} is {published} in S3; only a pending or failed dataset is replaced')
+    if root['input']['status'] == 'pending':
+        raise RuntimeError('the published entry has no deposited CIF')
+    meta_path = entry / name / 'metadata.json'
+    meta = json.loads(meta_path.read_text())
+    if meta['status'] != 'staged':
+        raise RuntimeError(f'{name} is {meta["status"]} in this run, not staged')
+    share_forcefield(s3, base, key, (name,))
+    meta = json.loads(meta_path.read_text())
+    meta.update(status='validated', validation='passed',
+                validation_record={'review': review, 'systems_run': run, 'date': today,
+                                   'added_to_published_entry': True})
+    meta_path.write_text(json.dumps(meta, indent=2) + '\n')
+    layout.check_dataset(entry, key, name, meta, True)
+    counts = {'uploaded': 0, 'already present': 0, 'replaced': 0}
+    for p in sorted(q for q in (entry / name).rglob('*') if q.is_file() and q != meta_path):
+        counts[put(s3, f'pdb/{key}/{p.relative_to(entry).as_posix()}', p, replace=True)] += 1
+    counts[put(s3, f'pdb/{key}/{name}/metadata.json', meta_path, replace=True)] += 1
+    root['datasets'][name]['status'] = 'validated'
+    merged = entry.parent / f'{key}.published' / 'metadata.json'     # named metadata.json: stored plain
+    merged.parent.mkdir(exist_ok=True)
+    merged.write_text(json.dumps(root, indent=2) + '\n')
+    put(s3, f'pdb/{key}/metadata.json', merged, replace=True, if_match=tag)
+    return (f"{name} added: {counts['uploaded']} uploaded, {counts['replaced']} replaced, "
+            f"{counts['already present']} already present, entry metadata updated, all verified")
+
+
+def main(systems, ids, review, run, results, add_dataset=None):
     base = Path(systems)
     want = sorted(set(re.split(r'[\s,]+', ids.strip().lower())) - {''})
     if not want or not all(re.fullmatch(r'[1-9][0-9a-z]{3}', i) for i in want):
@@ -176,6 +236,9 @@ def main(systems, ids, review, run, results):
         try:
             if not (base / 'pdb' / key / 'metadata.json').is_file():
                 raise RuntimeError('not assembled in this run')
+            if add_dataset:
+                out.append((i, add_dataset, add(s3, base, key, add_dataset, review.strip(), run, today)))
+                continue
             if remote(s3, f'pdb/{key}/metadata.json') is None:
                 share_forcefield(s3, base, key)
             marked = validate(base, key, review.strip(), run, today)
@@ -194,6 +257,13 @@ def main(systems, ids, review, run, results):
 
 
 if __name__ == '__main__':
-    if len(sys.argv) != 6:
+    args = sys.argv[1:]
+    extra = None
+    if len(args) == 7 and args[5] == '--add':
+        extra = args.pop(6)
+        args.pop(5)
+        if extra != 'ccd2md/physiological':
+            sys.exit('--add takes ccd2md/physiological')
+    if len(args) != 5:
         sys.exit(__doc__)
-    main(*sys.argv[1:])
+    main(*args, add_dataset=extra)

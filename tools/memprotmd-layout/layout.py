@@ -96,28 +96,38 @@ def check(base, value):
         require(root["input"] == documents(key, source.read_bytes())["metadata.json"]["input"], "source integrity")
     else:
         require(root["input"] == expected["input"], "missing input")
-    for name, (model, upstream, dirs) in DATASETS.items():
+    for name in DATASETS:
         ref = root["datasets"][name]
         require(ref["metadata"] == name + "/metadata.json", name)
         meta = json.loads((entry / ref["metadata"]).read_text())
-        require(meta["schema_version"] == 1 and meta["pdb_id"] == key and meta["dataset"] == name, name)
-        require(meta["planned_inputs"] == upstream and meta["coordinate_target"] == model, name)
-        require(not meta["files"] or all((entry / name / sub).is_dir() for sub in dirs), name)
-        require(meta["status"] == ref["status"] in ("pending", "failed", "staged", "validated"), name)
-        paths = set()
-        for item in meta["files"]:
-            rel = item["path"]
-            require(rel not in paths and re.fullmatch(r"[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*", rel)
-                    and not {".", ".."}.intersection(rel.split("/")), "invalid file path")
-            paths.add(rel)
-            require(item == {"path": rel, **digest(entry / name / rel)} and item["bytes"] > 0, rel)
-        if meta["status"] == "validated":
-            require(model in paths and meta["validation"] == "passed" and meta["software"], name)
-            require(source.exists(), "missing experimental input")
-            if name == "ccd2md/physiological":
-                m = meta["membrane"]
-                require(m["preset"] and m["leaflets"] and m["localisation_evidence"], "physiological assignment")
+        require(meta["status"] == ref["status"], name)
+        check_dataset(entry, key, name, meta, source.exists())
     return entry
+
+
+def check_dataset(entry, key, name, meta, have_source):
+    """Check one dataset's metadata and files under ENTRY/NAME (also used alone, to add a dataset to a published entry)."""
+    def require(ok, message):
+        if not ok:
+            raise ValueError(f"{key}: {message}")
+    model, upstream, dirs = DATASETS[name]
+    require(meta["schema_version"] == 1 and meta["pdb_id"] == key and meta["dataset"] == name, name)
+    require(meta["planned_inputs"] == upstream and meta["coordinate_target"] == model, name)
+    require(not meta["files"] or all((entry / name / sub).is_dir() for sub in dirs), name)
+    require(meta["status"] in ("pending", "failed", "staged", "validated"), name)
+    paths = set()
+    for item in meta["files"]:
+        rel = item["path"]
+        require(rel not in paths and re.fullmatch(r"[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*", rel)
+                and not {".", ".."}.intersection(rel.split("/")), "invalid file path")
+        paths.add(rel)
+        require(item == {"path": rel, **digest(entry / name / rel)} and item["bytes"] > 0, rel)
+    if meta["status"] == "validated":
+        require(model in paths and meta["validation"] == "passed" and meta["software"], name)
+        require(have_source, "missing experimental input")
+        if name == "ccd2md/physiological":
+            m = meta["membrane"]
+            require(m["preset"] and m["leaflets"] and m["localisation_evidence"], "physiological assignment")
 
 
 if __name__ == "__main__":

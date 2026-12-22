@@ -1,15 +1,16 @@
 # MemProtMD maintenance access: replacing and deleting objects
 
 The publishing role (MemProtMDCCD2MDPublisher, `tools/ccd2md-aws/`) only creates objects. Nothing it writes can be
-overwritten or deleted. This folder adds two narrower roles for the jobs that need more. Each role can be used only
+overwritten or deleted. This folder adds three narrower roles for the jobs that need more. Each role can be used only
 from its own GitHub environment:
 
 | Role | GitHub environment | May | Used by |
 |---|---|---|---|
 | MemProtMDSync | `memprotmd-sync` | read and **replace** the Oxford simulation files (`pdb/<id>/memprotmd/dppc/*`) and `pdb/<id>/input/<id>-ready.pdb` | `memprotmd-simfiles-sync.yml`, for simulations Oxford has rerun |
+| MemProtMDAddDataset | `memprotmd-add-dataset` | read and **replace** an entry's `metadata.json` and its `ccd2md/physiological/*`, and add shared force fields | `memprotmd-systems-publish.yml` with "add": a physiological system for an entry published with DPPC only |
 | MemProtMDDelete | `memprotmd-delete` (a reviewer must approve each run) | list, read and **delete** current objects under `pdb/` and `ccd2md/` | `memprotmd-delete.yml` |
 
-Neither role can delete an object version, or change versioning or the lifecycle rules. With versioning on, a replaced
+No role can delete an object version, or change versioning or the lifecycle rules. With versioning on, a replaced
 or deleted object stays recoverable until the lifecycle rule below expires it.
 
 ## Setup (in this order)
@@ -28,10 +29,15 @@ or deleted object stays recoverable until the lifecycle rule below expires it.
 4. **Create the GitHub environments** (Settings, then Environments):
    - `memprotmd-sync`: deployment branches limited to `main`, no reviewers. The sync runs unattended.
    - `memprotmd-delete`: deployment branches limited to `main`, required reviewer: you.
+   - `memprotmd-add-dataset`: deployment branches limited to `main`, no reviewers (each publish run is started after review).
 5. **Set the repository variables** (Settings, then Secrets and variables, then Actions, then Variables) from the
    stack outputs:
    - `MEMPROTMD_SYNC_ROLE_ARN` = SyncRoleArn. From the next run, the sync replaces the files of rerun simulations.
    - `MEMPROTMD_DELETE_ROLE_ARN` = DeleteRoleArn.
+   - `MEMPROTMD_ADD_DATASET_ROLE_ARN` = AddDatasetRoleArn. Until it is set, publishing with "add" stops before uploading.
+
+An existing MemProtMD-Maintain stack takes the AddDataset role by updating the stack with the new template
+(CloudFormation, the stack, Update, Replace existing template, upload `maintain-roles.json`).
 
 Until step 5, everything runs as before. The sync stays create-only, and the delete workflow can only plan.
 

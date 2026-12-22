@@ -2,7 +2,9 @@ name: Publish MemProtMD systems
 # Publishes reviewed entries of one "MemProtMD systems" run (or of a "MemProtMD systems assemble" run of one) to s3://memprotmd-data/pdb/pdb_0000<id>/:
 # staged datasets become validated with the review statement recorded, layout.py check must pass, uploads are
 # create-only with a SHA-256 checksum and verified afterwards, and the entry's metadata.json goes last (the website
-# shows an entry only through it). Published entries are never changed.
+# shows an entry only through it). Published entries are never changed, except with "add": an entry published with
+# DPPC only then gets this run's physiological system, which must be staged here and pending or failed in S3
+# (publish.py --add; the MemProtMDAddDataset role, usable only from the memprotmd-add-dataset environment).
 on:
   workflow_dispatch:
     inputs:
@@ -15,6 +17,10 @@ on:
       review:
         description: Review statement recorded in each validated dataset
         required: true
+      add:
+        description: "Add this run's physiological system to entries already published with DPPC only"
+        type: boolean
+        default: false
 permissions:
   contents: read
   actions: read
@@ -27,6 +33,7 @@ jobs:
     if: github.ref == 'refs/heads/main' && github.repository == 'stansfeldlab/stansfeldlab.github.io'
     runs-on: ubuntu-latest
     timeout-minutes: 120
+    environment: ${{ inputs.add && 'memprotmd-add-dataset' || '' }}
     env:
       RUN: ${{ inputs.systems_run_id }}
       IDS: ${{ inputs.ids }}
@@ -56,11 +63,16 @@ jobs:
           github-token: ${{ github.token }}
           name: systems
           path: systems
-      - run: pip install --quiet 'boto3>=1.35'
+      - run: pip install --quiet 'boto3>=1.36'       # If-Match on PutObject
+      - name: Check the add role is set
+        if: ${{ inputs.add }}
+        env:
+          ARN: ${{ vars.MEMPROTMD_ADD_DATASET_ROLE_ARN }}
+        run: '[ -n "$ARN" ] || { echo "::error::MEMPROTMD_ADD_DATASET_ROLE_ARN is not set (tools/memprotmd-aws/README.md)"; exit 1; }'
       - name: Obtain a session limited to the entries' layout objects
         uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a # v4
         with:
-          role-to-assume: ${{ vars.MEMPROTMD_CCD2MD_ROLE_ARN }}
+          role-to-assume: ${{ inputs.add && vars.MEMPROTMD_ADD_DATASET_ROLE_ARN || vars.MEMPROTMD_CCD2MD_ROLE_ARN }}
           role-session-name: memprotmd-systems-${{ github.run_id }}
           aws-region: eu-north-1
           role-duration-seconds: 3600
@@ -71,10 +83,12 @@ jobs:
       - name: Validate, upload (create-only) and verify
         env:
           URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ inputs.systems_run_id }}
+          ADD: ${{ inputs.add }}
         run: |
           set -euo pipefail
           code=0
-          python3 -I tools/memprotmd-systems/publish.py systems/out "$IDS" "$REVIEW" "$URL" results.tsv | tee out.txt || code=$?
+          add=(); [ "$ADD" = true ] && add=(--add ccd2md/physiological)
+          python3 -I tools/memprotmd-systems/publish.py systems/out "$IDS" "$REVIEW" "$URL" results.tsv "${add[@]}" | tee out.txt || code=$?
           { echo '### Publish MemProtMD systems'; echo; echo "Systems run $RUN, IDs: $IDS"; echo; echo '```'; cat out.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           test "$code" = 0
       - uses: actions/upload-artifact@v4
