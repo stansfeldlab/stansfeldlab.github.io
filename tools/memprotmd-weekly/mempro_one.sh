@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# One new entry: ready.pdb from the deposited CIF (memprotmd-ready/from_cif.py, then ccd2md-test/prepare_ready.py),
+# then MemPrO as CCD2MD runs it in a MemProtMD build (martinize2 with CCD2MD's elastic network, then
+# mempro -f CG -res <PTM residues> with the Martini parameters CCD2MD points it at), then insertion.py's decision.
+# A beta-barrel (BARREL=1) uses MemPrO's outer-membrane thickness, -mt 24.
+# Writes OUT/ID/: ID.cif, ready.pdb, ready.json, prepared.pdb, info_rank_1.txt, oriented_rank_1.pdb.gz,
+# insertion.json, log.txt; or error.txt with the stage that failed.
+# Usage: mempro_one.sh ID BARREL OUT TOOLS
+set -uo pipefail
+ID=$1; BARREL=$2; OUT=$3/$1; TOOLS=$4
+mkdir -p "$OUT"; W=$(mktemp -d); trap 'rm -rf "$W"' EXIT; cd "$W"
+fail() { echo "$1" > "$OUT/error.txt"; tail -30 log.txt >> "$OUT/error.txt" 2>/dev/null; cp log.txt "$OUT/" 2>/dev/null; exit 0; }
+: > log.txt
+curl -fsSL --retry 5 --retry-all-errors -o "$ID.cif" "https://files.rcsb.org/download/${ID^^}.cif" || fail "download"
+python -I "$TOOLS/memprotmd-ready/from_cif.py" "$ID.cif" ready.pdb ready.json --workdir rw >> log.txt 2>&1 || fail "ready.pdb"
+python -I "$TOOLS/ccd2md-test/prepare_ready.py" ready.pdb prepared.pdb prepare.json "$ID" >> log.txt 2>&1 || fail "prepare"
+cp "$ID.cif" ready.pdb ready.json prepared.pdb "$OUT/"
+martinize2 -f prepared.pdb -o cg.top -x cg.pdb -ignh -elastic -ef 500 -eu 1.0 -el 0.5 -ea 0 -ep 0 -dssp \
+  -p backbone >> log.txt 2>&1 || fail "martinize2"
+res=$(python -c "from ccd2md.FuncConv_hdf5 import ptm_residues; print(','.join(ptm_residues('cg.pdb')))" 2>>log.txt) || fail "ptm residues"
+export PATH_TO_MARTINI=$(python -c "import ccd2md.FuncConv_hdf5 as f; print(f.newmartini)")
+if [ "$BARREL" = 1 ]; then thick=(-mt 24); setting="beta-barrel: -mt 24"; else thick=(); setting="default thickness"; fi
+mempro -f cg.pdb -res "$res" -o mp "${thick[@]}" >> log.txt 2>&1 || fail "mempro"
+[ -s mp/Rank_1/info_rank_1.txt ] || fail "mempro: no info_rank_1.txt"
+cp mp/Rank_1/info_rank_1.txt "$OUT/"; gzip -c mp/Rank_1/oriented_rank_1.pdb > "$OUT/oriented_rank_1.pdb.gz"
+python -I "$TOOLS/memprotmd-weekly/insertion.py" mp/Rank_1/info_rank_1.txt mp/Rank_1/oriented_rank_1.pdb \
+  "$OUT/insertion.json" --setting "$setting" >> log.txt 2>&1 || fail "insertion"
+cp log.txt "$OUT/"

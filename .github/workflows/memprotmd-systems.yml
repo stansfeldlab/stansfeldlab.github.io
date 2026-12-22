@@ -6,6 +6,9 @@ name: MemProtMD systems
 # sidecheck.py) and, if upside down, rebuilt once with MemPrO -flip. Lays each entry out in the PDB-first layout with its viewer files (tools/memprotmd-systems/assemble.py),
 # status 'staged'. Results stay in artifacts; nothing is written to S3 (memprotmd-systems-publish.yml does that
 # after review).
+# ready_source 'cif' is for a new entry, not yet on the site (memprotmd-weekly.yml): ready.pdb is made from the
+# deposited CIF (tools/memprotmd-ready/from_cif.py), only the DPPC build is made, and the entry is assembled against
+# the prepared protein in MemPrO's frame, as there is no MemProtMD snapshot.
 run-name: "MemProtMD systems: ${{ inputs.pdb_ids }}"
 on:
   workflow_dispatch:
@@ -26,6 +29,12 @@ on:
         description: MemPrO version from PyPI (0.9.7 or later; 0.9.6 builds KLA correctly)
         required: true
         default: 0.9.7
+      ready_source:
+        description: "ready.pdb from: oxford (MemProtMD entries) or cif (new entries: from the deposited CIF, DPPC only)"
+        required: true
+        default: oxford
+        type: choice
+        options: [oxford, cif]
 permissions:
   contents: read
 concurrency:
@@ -65,6 +74,7 @@ jobs:
           REF: ${{ inputs.ccd2md_ref }}
           CG2AT_REF: ${{ inputs.cg2at_ref }}
           MEMPRO_REF: ${{ inputs.mempro_ref }}
+          READY_SOURCE: ${{ inputs.ready_source }}
         run: |
           set -euo pipefail
           for v in "$REF" "$CG2AT_REF" "$MEMPRO_REF"; do [[ "$v" =~ ^[A-Za-z0-9._/-]{1,64}$ ]] || { echo "::error::invalid ref $v"; exit 1; }; done
@@ -81,6 +91,14 @@ jobs:
           storage = dict(sweep.entries('memprotmd/data/index.json'))
           builds, rows = [], []
           for i in os.environ['IDS'].split():
+              if os.environ['READY_SOURCE'] == 'cif':
+                  # a new entry: no Oxford storage, no entry record for a physiological preset; DPPC only
+                  builds.append({'id': i, 'storage': '', 'membrane': 'dppc', 'expect_flip': ''})
+                  a = {'status': 'not assessed', 'preset': None,
+                       'reason': 'new entry, ready.pdb from the deposited CIF: DPPC only'}
+                  json.dump(a, open(f'plan/{i}-assignment.json', 'w'), indent=1)
+                  rows.append(f"| {i.upper()} | DPPC only | {a['reason']} | |")
+                  continue
               if i not in storage:
                   raise SystemExit(f'{i} is not a MemProtMD entry')
               builds.append({'id': i, 'storage': storage[i], 'membrane': 'dppc', 'expect_flip': ''})
@@ -142,6 +160,7 @@ jobs:
             tools/memprotmd-layout
             tools/memprotmd-views
             tools/memprotmd-systems
+            tools/memprotmd-ready
 
       - name: Set up GROMACS and Python
         uses: mamba-org/setup-micromamba@f457c30a868e4760d3a6fcea5f25dc655b8edf39 # v3.2.1
@@ -168,21 +187,29 @@ jobs:
           pip install --quiet "ccd2md[membrane] @ git+ssh://git@github.com/pstansfeld/CCD2AT.git@${REF}" \
             vermouth==0.15.0 "mempro==${MEMPRO_REF}" memprod==0.5.1 "cg2at-lite==${CG2AT_REF}"
           pip install --quiet --no-deps --force-reinstall "cg2at-lite==${CG2AT_REF}" "mempro==${MEMPRO_REF}"
+          if [ -z "$STORAGE" ]; then pip install --quiet pdb2pqr gemmi; fi     # ready.pdb from the CIF
           rm -f ~/.ssh/ccd2at
           pip list 2>/dev/null | grep -iE '^(ccd2md|vermouth|mempro|memprod|cg2at-lite) ' | tee versions.txt
           gmx --version 2>/dev/null | grep -m1 'GROMACS version' | tee -a versions.txt
 
-      - name: Fetch MemProtMD ready.pdb and the deposited entry, and prepare
+      - name: Fetch MemProtMD ready.pdb (or make it from the CIF) and the deposited entry, and prepare
         run: |
           set -euo pipefail
           mkdir -p "work/$ID" && cd "work/$ID"
-          url="https://memprotmd.bioch.ox.ac.uk/data/memprotmd/simulations/${STORAGE}_default_dppc/files/structures/ready.pdb"
-          curl -fsSL --retry 6 --retry-all-errors --retry-delay 15 -o "$ID-ready.pdb" "$url"
-          grep -q '^ATOM  ' "$ID-ready.pdb" || { echo "::error::$url is not a PDB file"; exit 1; }
-          printf '%s\t%s\t%s\n' "$url" "$(stat -c %s "$ID-ready.pdb")" "$(sha256sum "$ID-ready.pdb" | cut -d' ' -f1)" > source.tsv
           cif="https://files.rcsb.org/download/${ID^^}.cif"
           curl -fsSL --retry 6 --retry-all-errors --retry-delay 15 -o "$ID-deposited.cif" "$cif"
           grep -qi "^_entry.id *${ID}\b" "$ID-deposited.cif" || { echo "::error::$cif is not entry $ID"; exit 1; }
+          if [ -n "$STORAGE" ]; then
+            url="https://memprotmd.bioch.ox.ac.uk/data/memprotmd/simulations/${STORAGE}_default_dppc/files/structures/ready.pdb"
+            curl -fsSL --retry 6 --retry-all-errors --retry-delay 15 -o "$ID-ready.pdb" "$url"
+          else
+            url="tools/memprotmd-ready/from_cif.py $ID-deposited.cif"
+            python -I "$GITHUB_WORKSPACE/tools/memprotmd-ready/from_cif.py" "$ID-deposited.cif" "$ID-ready.pdb" ready.json --workdir ready-work > ready.log 2>&1 \
+              || { tail -30 ready.log; echo "::error::$ID: ready.pdb could not be made from the CIF"; exit 1; }
+            rm -rf ready-work
+          fi
+          grep -q '^ATOM  ' "$ID-ready.pdb" || { echo "::error::$url is not a PDB file"; exit 1; }
+          printf '%s\t%s\t%s\n' "$url" "$(stat -c %s "$ID-ready.pdb")" "$(sha256sum "$ID-ready.pdb" | cut -d' ' -f1)" > source.tsv
           printf '%s\t%s\t%s\n' "$cif" "$(stat -c %s "$ID-deposited.cif")" "$(sha256sum "$ID-deposited.cif" | cut -d' ' -f1)" >> source.tsv
           python -I "$GITHUB_WORKSPACE/tools/ccd2md-test/prepare_ready.py" "$ID-ready.pdb" "$ID-prepared.pdb" prepare.json "$ID"
 

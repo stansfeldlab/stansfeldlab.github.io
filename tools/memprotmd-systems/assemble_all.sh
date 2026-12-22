@@ -16,9 +16,13 @@ for row in $(echo "$BUILDS" | jq -c '[.[] | {id, storage}] | unique | .[]'); do
   for f in versions.txt ccd2md-pkg/mdp_files/em.mdp result.json; do
     [ -s "$dppc/$f" ] || { echo "| $ID | | | DPPC build has no $f | | |" >> "$GITHUB_STEP_SUMMARY"; continue 2; }
   done
-  curl -fsSL --retry 6 --retry-all-errors --retry-delay 15 -o "plan/$id-web_vis.pdb" \
-    "https://memprotmd.bioch.ox.ac.uk/data/memprotmd/simulations/${storage}_default_dppc/files/structures/web_vis.pdb" \
-    || { echo "| $ID | | | | | snapshot unavailable |" >> "$GITHUB_STEP_SUMMARY"; continue; }
+  ref=()
+  if [ -n "$storage" ]; then
+    curl -fsSL --retry 6 --retry-all-errors --retry-delay 15 -o "plan/$id-web_vis.pdb" \
+      "https://memprotmd.bioch.ox.ac.uk/data/memprotmd/simulations/${storage}_default_dppc/files/structures/web_vis.pdb" \
+      || { echo "| $ID | | | | | snapshot unavailable |" >> "$GITHUB_STEP_SUMMARY"; continue; }
+    ref=(--reference "plan/$id-web_vis.pdb")
+  fi       # a new entry (no Oxford storage) is referenced to its prepared protein in MemPrO's frame
   sw=(); while read -r name version; do sw+=(--software "$(tr '[:upper:]' '[:lower:]' <<< "$name")=$version"); done \
     < <(grep -iE '^(ccd2md|mempro|memprod|cg2at-lite|vermouth) ' "$dppc/versions.txt")
   sw+=(--software "gromacs=$(grep -m1 -o '[0-9][0-9.]*' <(grep 'GROMACS version' "$dppc/versions.txt"))")
@@ -28,9 +32,9 @@ for row in $(echo "$BUILDS" | jq -c '[.[] | {id, storage}] | unique | .[]'); do
     [ -d "builds/build-$id-$preset" ] || extra=()
   fi
   if python3 -I "$(dirname "$0")/assemble.py" "$id" out --cif "$dppc/$id-deposited.cif" \
-      --reference "plan/$id-web_vis.pdb" --dppc "$dppc" ${extra[@]+"${extra[@]}"} "${sw[@]}" \
+      ${ref[@]+"${ref[@]}"} --dppc "$dppc" ${extra[@]+"${extra[@]}"} "${sw[@]}" \
       --ccd2md-dir "$dppc/ccd2md-pkg" --run "$RUN" > "plan/$id-assemble.json" 2> "plan/$id-assemble.err"; then
-    jq -r --arg id "$ID" '"| \($id) | \(.datasets.mempro) | \(.datasets.memprod) | \(.datasets["ccd2md/dppc"]) | \(.datasets["ccd2md/physiological"]) | CA RMSD to snapshot \(.ccd2md_dppc.ca_rmsd_to_snapshot) Å |"' \
+    jq -r --arg id "$ID" '"| \($id) | \(.datasets.mempro) | \(.datasets.memprod) | \(.datasets["ccd2md/dppc"]) | \(.datasets["ccd2md/physiological"]) | CA RMSD to \(.reference) \(.ccd2md_dppc.ca_rmsd_to_snapshot) Å |"' \
       "plan/$id-assemble.json" >> "$GITHUB_STEP_SUMMARY"
   else
     rm -rf "out/pdb/pdb_0000$id"      # a refused entry leaves nothing to publish
