@@ -238,6 +238,7 @@ jobs:
           mem="-mem $(python -I "$GITHUB_WORKSPACE/tools/memprotmd-systems/membrane_args.py" "$MEMBRANE")"
           keep() { find . -mindepth 1 -maxdepth 1 ! -name "$ID-ready.pdb" ! -name "$ID-prepared.pdb" ! -name "$ID-deposited.cif" \
                      ! -name source.tsv ! -name prepare.json ! -name command.txt ! -name 'trial-*.log' ! -name 'sidecheck-*.json' \
+                     ! -name 'crosscheck-*.json' \
                      ! -name snapshot.pdb -exec rm -rf {} +; }
           build() {   # $1: extra CCD2MD arguments; GROMACS has crashed once with a segmentation fault where the
                       # same input then ran (1QD6, CG2AT's water minimisation): retry that once, from scratch
@@ -258,6 +259,16 @@ jobs:
           case "$MEMPRO_EXTRA" in ""|"-mt 24") ;; *) echo "::error::unexpected MemPrO options $MEMPRO_EXTRA"; exit 1;; esac
           mp=${MEMPRO_EXTRA:+-mp $MEMPRO_EXTRA}      # a beta-barrel: MemPrO from the outer-membrane thickness
           build "$mp"; code=$?
+          # a beta-barrel can come out of MemPrO's coarse search lying flat in the membrane: count the protein's
+          # membrane crossings in the built system, and rebuild once (the search starts afresh) if it has none
+          if [ "$code" = 0 ] && [ -n "$MEMPRO_EXTRA" ] && [ -s "$ID.pdb" ]; then
+            python -I "$GITHUB_WORKSPACE/tools/memprotmd-systems/crosscheck.py" "$ID.pdb" crosscheck-1.json || code=$?
+            if [ "$code" = 0 ] && [ "$(jq -r .ok crosscheck-1.json)" = false ]; then
+              echo "::warning::$ID $MEMBRANE: the barrel lies flat in the membrane ($(jq -r .crossings crosscheck-1.json) crossings); rebuilding once"
+              mv trial.log trial-flat.log; keep
+              build "$mp"; code=$?
+            fi
+          fi
           # An asymmetric membrane must be the right way up: check against the entry's UniProt-decided orientation,
           # and rebuild once turned over (MemPrO -flip, after its own sidedness) if it is upside down
           if [ "$code" = 0 ] && [ -n "$EXPECT_FLIP" ] && [ -s "$ID.pdb" ]; then
@@ -272,6 +283,13 @@ jobs:
             fi
             last=$(ls sidecheck-*.json | sort | tail -1)
             jq --arg f "$last" '. + {rebuilt: ($f == "sidecheck-2.json")}' "$last" > sidecheck.json
+          fi
+          # the system kept, after any rebuild, must cross its membrane
+          if [ "$code" = 0 ] && [ -n "$MEMPRO_EXTRA" ] && [ -s "$ID.pdb" ]; then
+            python -I "$GITHUB_WORKSPACE/tools/memprotmd-systems/crosscheck.py" "$ID.pdb" crosscheck.json || code=$?
+            if [ "$code" = 0 ] && [ "$(jq -r .ok crosscheck.json)" = false ]; then
+              echo "::error::$ID $MEMBRANE: the barrel still lies flat in the membrane after a rebuild"; code=3
+            fi
           fi
           echo "$code" > exit.status
           tail -n 20 trial.log
@@ -338,6 +356,7 @@ jobs:
             work/${{ matrix.id }}/exit.status
             work/${{ matrix.id }}/trial*.log
             work/${{ matrix.id }}/sidecheck*.json
+            work/${{ matrix.id }}/crosscheck*.json
             work/${{ matrix.id }}/${{ matrix.id }}-ready.pdb
             work/${{ matrix.id }}/${{ matrix.id }}-prepared.pdb
             work/${{ matrix.id }}/${{ matrix.id }}-deposited.cif
