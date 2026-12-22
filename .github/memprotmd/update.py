@@ -948,6 +948,21 @@ def main(site, dry):
     if n_old and len(ref_by) < MIN_FRACTION * n_old:
         raise SystemExit('Stopping: the database lists %d entries but the site already has %d. Nothing was changed.' % (len(ref_by), n_old))
 
+    # baseline entries: membrane proteins not (yet) simulated by MemProtMD, published with their CCD2MD, MemPrO and
+    # MemPrOD systems (baseline.json: {code: {ref: <the record in Oxford's shape, from the RCSB PDB>, ...}}, written
+    # by tools/memprotmd-weekly/baseline_ref.py). Their entry record has the ref and 'pending': true, no simulation.
+    # Once Oxford publishes the same entry, its record is used instead.
+    baseline = load(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'baseline.json'), {})
+    base_ids = set()
+    for code, b in sorted(baseline.items()):
+        code = str(code).lower()
+        if code in ref_by or pdb_alias(code) in ref_by or not (b or {}).get('ref'):
+            continue
+        ref_by[code], sim_by[code] = b['ref'], {}
+        base_ids.add(code)
+    if base_ids:
+        print('baseline: %d entries without a MemProtMD simulation' % len(base_ids))
+
     # Oxford's accession for an ID read from the site (pdb_00001a0s, or 1a0s in files from before the switch)
     def ox_of(x):
         x = str(x).lower()
@@ -959,9 +974,14 @@ def main(site, dry):
     written, pending = 0, {}
     for pid in sorted(ref_by):
         ref, sim = ref_by[pid], sim_by[pid]
-        stamp = sim.get('last_update_time') or sim.get('sim_complete_time')
         path = os.path.join(entries_dir, sid[pid] + '.json')
         prev = load(path, None)
+        if pid in base_ids:
+            rec = {'ref': r3({k: ref[k] for k in REF_FIELDS if k in ref}), 'pending': True}
+            if prev != json.loads(json.dumps(rec, ensure_ascii=False)):
+                pending[path] = rec
+            continue
+        stamp = sim.get('last_update_time') or sim.get('sim_complete_time')
         # fetch the profile and thumbnail again only for new entries and simulations that changed since the last run
         fresh = pid in new_ids or prev is None or (pid in state and state[pid] != stamp)
         rec = {'ref': r3({k: ref[k] for k in REF_FIELDS if k in ref}), 'sim': r3({k: sim[k] for k in SIM_FIELDS if k in sim}),
@@ -1017,7 +1037,7 @@ def main(site, dry):
     molstar = molstar_thumbs()
     no_t = sorted(sid[pid] for pid in ref_by
                   if not os.path.exists(os.path.join(site, 'thumbs', 'pdb', sid[pid] + '.jpg'))
-                  and (molstar is None or pid not in molstar))
+                  and (molstar is None or (sid[pid] if pid in base_ids else pid) not in molstar))
     no_g = [db + '|' + c[0] for db, rows in cols.items() if db in DBS for c in rows
             if not os.path.exists(os.path.join(site, 'thumbs', db, enc(c[0]) + '.jpg'))]
     print('Thumbnails: %s Mol* pictures in the bucket; %d entries without any picture'
@@ -1138,7 +1158,8 @@ def main(site, dry):
              'noThumb': no_t, 'noGroupThumb': sorted(no_g), 'built': release, 'updated': old.get('updated') or release,
              'orgs': [[n, dom[n], tax[n]] for n in names],   # [scientific name, domain, NCBI taxonomy id]; pdb rows list indexes into this
              'mddb': mddb,   # {pdb: number of MDDB simulations}, entries in MDDB only
-             'shortFiles': ' '.join(sorted(p for p in ref_by if not p.startswith('pdb_')))}   # entries whose folder on file storage uses the four-character code
+             'shortFiles': ' '.join(sorted(p for p in ref_by if not p.startswith('pdb_') and p not in base_ids)),   # entries whose folder on file storage uses the four-character code
+             'pending': sorted(sid[p] for p in base_ids)}   # baseline entries: systems from CCD2MD, MemPrO and MemPrOD; MemProtMD simulation pending
 
     # pipeline status, from the pipeline's own status file
     status = load(os.path.join(site, 'data', 'status.json'), {'written': release, 'jobs': []})

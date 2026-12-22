@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       storage_id:
-        description: Oxford simulation folder ID (for example 7aky)
+        description: Oxford simulation folder ID (for example 7aky), or s3:<entry ID> (s3:pdb_000021gk) to draw an entry with no simulation from its CCD2MD DPPC system
         required: true
         type: string
 
@@ -33,7 +33,41 @@ jobs:
           npm install --no-save --ignore-scripts playwright-core@1.57.0
           node test-live-1brx.mjs
 
+  # storage_id 'test': renders a baseline entry (no simulation) from its CCD2MD DPPC system, to check that mode,
+  # and publishes nothing
+  render-test:
+    if: inputs.storage_id == 'test'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            tools/memprotmd-thumbnail
+            memprotmd/molstar-gaps.mjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Render 6ivk from its CCD2MD DPPC system
+        working-directory: tools/memprotmd-thumbnail
+        run: |
+          npm install --no-save --ignore-scripts playwright-core@1.57.0
+          curl -fsSL --retry 3 https://cdn.jsdelivr.net/npm/molstar@5.13.1/build/viewer/molstar.js -o molstar.js
+          echo '4fc6493c2471db8834dcc391151b344d7017e4eb8a4eb76c152be5f9dbd23874  molstar.js' | sha256sum -c -
+          node render.mjs s3:pdb_00006ivk
+          test -s pdb_00006ivk-molstar.jpg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: render-test
+          retention-days: 7
+          path: tools/memprotmd-thumbnail/pdb_00006ivk-molstar.jpg
+
   thumbnail:
+    if: inputs.storage_id != 'test'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
@@ -66,5 +100,5 @@ jobs:
       - name: Render, publish, and verify batch
         working-directory: tools/memprotmd-thumbnail
         run: |
-          if [[ ! "$STORAGE_IDS" =~ ^([a-z0-9]{4}|pdb_[a-z0-9]{8})$ ]]; then exit 2; fi
+          if [[ ! "$STORAGE_IDS" =~ ^([a-z0-9]{4}|pdb_[a-z0-9]{8}|s3:pdb_[a-z0-9]{8})$ ]]; then exit 2; fi
           python backfill.py
