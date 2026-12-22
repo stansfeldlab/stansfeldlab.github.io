@@ -6,7 +6,9 @@ For each ID, checks that the entry is published in s3://memprotmd-data (its ccd2
 builds its record in the shape of Oxford's refs from the RCSB PDB: title, first_published (initial release),
 keywords, experimental_method, primary_authors, resolution, ligands, entities (chains, UniProt references,
 description) and primary_citation. sim_chains_meta (the chains placed in the membrane, alpha or beta) comes from the
-weekly membrane screen's chain_evidence.jsonl when given: the chains it calls 'integral candidate'.
+weekly membrane screen's chain_evidence.jsonl when given: the chains it calls 'integral candidate'; with their
+membrane-spanning helices and strands (UniProt or DeepTMHMM spans), kept as 'chains', from which update.py gives the
+entry a provisional membrane topology until its MemProtMD simulation has run.
 
 Usage: baseline_ref.py BASELINE.json ID... [--evidence CHAIN_EVIDENCE.jsonl]
 """
@@ -54,9 +56,22 @@ def published(code):
     return meta if meta['datasets'].get('ccd2md/dppc', {}).get('status') == 'validated' else None
 
 
+def counted(e):
+    """'alpha', 'beta' or None: a membrane-spanning span from UniProt or DeepTMHMM that the structure covers in full.
+    Unlike the screen's membrane call (tools/memprotmd-weekly/candidates.py), the DSSP end-to-end test is not required:
+    it asks for 20 A, which kinked helices (the S6 of a Kv channel) and every beta strand fall short of."""
+    if e['kind'] == 'Intramembrane' or not e['observed'] or e['observed'] != e['length']:
+        return None
+    if e['kind'] == 'beta strand' or e.get('description', '').startswith('Beta'):
+        return 'beta'
+    return 'alpha' if e['kind'] in ('helix', 'Transmembrane') else None
+
+
 def membrane_chains(evidence, code):
-    """[{chainID, tm, tm_ss}] for the chains the screen calls integral candidates (author chain IDs)."""
-    out = []
+    """The chains the screen calls integral candidates (author chain IDs), as ([{chainID, tm, tm_ss}] for the ref's
+    sim_chains_meta, [{chainID, type, tm_alpha, tm_beta}] for the provisional topology): the membrane-spanning
+    helices and strands counted from UniProt or DeepTMHMM spans, not yet from a MemProtMD simulation."""
+    meta, chains = [], []
     for line in open(evidence):
         r = json.loads(line)
         if r['pdb'].lower() != code:
@@ -64,11 +79,12 @@ def membrane_chains(evidence, code):
         for cid, c in r['chains'].items():
             if c['call'] != 'integral candidate':
                 continue
-            kinds = [e for e in c['evidence'] if e['kind'] != 'Intramembrane' and e['observed'] == e['length']]
-            beta = sum(e['kind'] == 'beta strand' or e.get('description', '').startswith('Beta') for e in kinds)
-            out.append({'tm': 'membrane spanning', 'tm_ss': 'beta' if beta > len(kinds) - beta else 'alpha',
-                        'chainID': c.get('author') or cid})
-    return out
+            kinds = [counted(e) for e in c['evidence']]
+            a, b = kinds.count('alpha'), kinds.count('beta')
+            chain = c.get('author') or cid
+            meta.append({'tm': 'membrane spanning', 'tm_ss': 'beta' if b > a else 'alpha', 'chainID': chain})
+            chains.append({'chainID': chain, 'type': 'membrane spanning', 'tm_alpha': a, 'tm_beta': b, 'source': 'screen'})
+    return meta, chains
 
 
 def ref_for(code, evidence=None):
@@ -103,11 +119,12 @@ def ref_for(code, evidence=None):
     if c.get('title'):
         ref['primary_citation'] = {k2: str(c[k1]) for k1, k2 in (('title', 'title'), ('journal_abbrev', 'journal'),
                                    ('pdbx_database_id_DOI', 'DOI'), ('year', 'year')) if c.get(k1)}
+    chains = []
     if evidence:
-        chains = membrane_chains(evidence, code)
-        if chains:
-            ref['sim_chains_meta'] = chains
-    return ref
+        meta, chains = membrane_chains(evidence, code)
+        if meta:
+            ref['sim_chains_meta'] = meta
+    return ref, chains
 
 
 def main():
@@ -130,8 +147,12 @@ def main():
             if not meta:
                 refused.append((code, 'ccd2md/dppc is not published (validated) in the bucket'))
                 continue
-            data[code] = {'ref': ref_for(code, a.evidence), 'added': data.get(code, {}).get('added') or today,
+            ref, chains = ref_for(code, a.evidence)
+            old = data.get(code, {})
+            data[code] = {'ref': ref, 'chains': chains or old.get('chains') or [], 'added': old.get('added') or today,
                           'datasets': {k: v['status'] for k, v in meta['datasets'].items()}}
+            if not chains and old.get('ref', {}).get('sim_chains_meta'):   # keep the screen's chains from an earlier run
+                ref['sim_chains_meta'] = old['ref']['sim_chains_meta']
             added.append(code)
     with open(a.baseline, 'w') as f:
         json.dump(dict(sorted(data.items())), f, indent=1, ensure_ascii=False)

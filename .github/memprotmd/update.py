@@ -958,7 +958,7 @@ def main(site, dry):
         code = str(code).lower()
         if code in ref_by or pdb_alias(code) in ref_by or not (b or {}).get('ref'):
             continue
-        ref_by[code], sim_by[code] = b['ref'], {}
+        ref_by[code], sim_by[code] = b['ref'], {'chains': b.get('chains') or []}   # chains: the screen's spans, for a provisional topology
         base_ids.add(code)
     if base_ids:
         print('baseline: %d entries without a MemProtMD simulation' % len(base_ids))
