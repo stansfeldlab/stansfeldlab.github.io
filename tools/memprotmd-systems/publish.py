@@ -24,7 +24,9 @@ stored bytes; both are checked after upload.
 
 Adding a dataset to a published entry (--add ccd2md/physiological): an entry published with DPPC only keeps its
 physiological dataset 'pending' or 'failed'. With --add, only that dataset is taken from this run: it must be
-'staged' here and 'pending' or 'failed' in S3 (a validated dataset is never replaced). Its force field is shared as
+'staged' here and 'pending' or 'failed' in S3. A validated dataset is replaced only when a reviewed deletion
+(memprotmd-delete.yml) has removed all its files first (a beta-barrel built lying flat, for example); --add
+ccd2md/dppc then rebuilds the DPPC dataset the same way, and its validation record says it replaced a deleted one. Its force field is shared as
 above, it is marked validated and checked on its own (layout.check_dataset), its files are uploaded (an object a
 failed build left at the same key is replaced), then its metadata.json, then the entry's metadata.json: the published
 one with only that dataset's status changed, written with If-Match on the version read at the start, so a concurrent
@@ -40,6 +42,8 @@ import gzip
 import hashlib
 import json
 import re
+import urllib.parse
+import urllib.request
 import shutil
 import sys
 from pathlib import Path
@@ -187,14 +191,25 @@ def publish(s3, base, key):
     return f"{counts['uploaded']} uploaded, {counts['already present']} already present, all verified"
 
 
+def listed(prefix):
+    """The keys under PREFIX in the bucket's public listing (the bucket is publicly listable over HTTPS)."""
+    url = f'https://{BUCKET}.s3.eu-north-1.amazonaws.com/?list-type=2&max-keys=5&prefix={urllib.parse.quote(prefix)}'
+    with urllib.request.urlopen(url, timeout=60) as r:
+        return re.findall(r'<Key>([^<]+)</Key>', r.read().decode())
+
+
 def add(s3, base, key, name, review, run, today):
     """Add dataset NAME of this run to the published entry KEY (see the module docstring)."""
     entry = base / 'pdb' / key
     obj = s3.get_object(Bucket=BUCKET, Key=f'pdb/{key}/metadata.json')
     tag, root = obj['ETag'], json.loads(obj['Body'].read())
     published = root['datasets'][name]['status']
-    if published not in ('pending', 'failed'):
-        raise RuntimeError(f'{name} is {published} in S3; only a pending or failed dataset is replaced')
+    # a validated dataset is replaced only after a reviewed deletion (memprotmd-delete.yml) removed its files,
+    # its metadata.json included: the bucket's public listing must show nothing left under it
+    retracted = published == 'validated' and not listed(f'pdb/{key}/{name}/')
+    if published not in ('pending', 'failed') and not retracted:
+        raise RuntimeError(f'{name} is {published} in S3; only a pending or failed dataset, or a validated one whose '
+                           'files a reviewed deletion removed, is replaced')
     if root['input']['status'] == 'pending':
         raise RuntimeError('the published entry has no deposited CIF')
     meta_path = entry / name / 'metadata.json'
@@ -205,7 +220,8 @@ def add(s3, base, key, name, review, run, today):
     meta = json.loads(meta_path.read_text())
     meta.update(status='validated', validation='passed',
                 validation_record={'review': review, 'systems_run': run, 'date': today,
-                                   'added_to_published_entry': True})
+                                   'added_to_published_entry': True,
+                                   **({'replaces_deleted_dataset': True} if retracted else {})})
     meta_path.write_text(json.dumps(meta, indent=2) + '\n')
     layout.check_dataset(entry, key, name, meta, True)
     counts = {'uploaded': 0, 'already present': 0, 'replaced': 0}
@@ -262,8 +278,8 @@ if __name__ == '__main__':
     if len(args) == 7 and args[5] == '--add':
         extra = args.pop(6)
         args.pop(5)
-        if extra != 'ccd2md/physiological':
-            sys.exit('--add takes ccd2md/physiological')
+        if extra not in ('ccd2md/physiological', 'ccd2md/dppc'):
+            sys.exit('--add takes ccd2md/physiological or ccd2md/dppc')
     if len(args) != 5:
         sys.exit(__doc__)
     main(*args, add_dataset=extra)
