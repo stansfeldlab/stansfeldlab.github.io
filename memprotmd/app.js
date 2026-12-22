@@ -10,6 +10,8 @@
   /* Entries are listed under the PDB's extended ID (pdb_00001a0s). Their folders on file storage keep the name the
      Oxford database gave them, which for most is the four-character code: oxId gives that name. */
   var OXF = {};
+  /* baseline entries (index.json 'pending'): systems from CCD2MD, MemPrO and MemPrOD, no MemProtMD simulation yet */
+  var PEND = {};
   function oxId(id) { id = String(id); return OXF[id] || id; }
   var DB = null, byId = {}, colById = {}, kids = {}, memberOf = null, searchRecs = null, ALL = null, NOT = {}, NOG = {}, GROUPS = {}, ORGS = [];
   var app = document.getElementById('mpm-app');
@@ -214,6 +216,7 @@
       DB = d; ORGS = d.orgs || []; (d.noThumb || []).forEach(function (k) { NOT[k] = 1; }); (d.noGroupThumb || []).forEach(function (k) { NOG[k] = 1; });
       d.pdb.forEach(function (r) { byId[r[0]] = r; });
       (d.shortFiles || '').split(' ').forEach(function (c) { if (c) OXF['pdb_0000' + c] = c; });
+      (d.pending || []).forEach(function (k) { PEND[k] = 1; });
       Object.keys(d.cols).forEach(function (db) {
         d.cols[db].forEach(function (c) {
           var o = colById[db + '|' + c[0]] = { db: db, acc: c[0], title: c[1], n: c[2], parent: c[3] || null, sub: c[4] || '', mem: c[5] };
@@ -1861,7 +1864,7 @@
      chosen on a second row. Each button: { label, sys } or, for CCD2MD, { label, variants: [sys, ...] }, where sys
      is 1 + the index in MOL.systems (0 is the MemProtMD snapshot). */
   function sysButtons(m) {
-    var b = [{ label: 'MemProtMD', sys: 0 }], ccd = [];
+    var b = PEND[m.pdb] ? [] : [{ label: 'MemProtMD', sys: 0 }], ccd = [];
     (m.systems || []).forEach(function (d, i) {
       if (d.key.indexOf('ccd2md/') === 0) ccd.push(i + 1); else b.push({ label: d.label, sys: i + 1 });
     });
@@ -2750,7 +2753,7 @@
     }
     if (MOL.src && MOL.src.sys) {
       var sd = MOL.src.sys;
-      t.push((sd.note || SYS_NOTE[sd.key]) + (sd.key === 'memprod' && sd.range ? ' (±' + sd.range + ' Å).' : '') + ' Superposed on the MemProtMD snapshot.');
+      t.push((sd.note || SYS_NOTE[sd.key]) + (sd.key === 'memprod' && sd.range ? ' (±' + sd.range + ' Å).' : '') + (PEND[MOL.pdb] ? ' Superposed on the protein as built.' : ' Superposed on the MemProtMD snapshot.'));
       if (sd.status !== 'validated') t.push('Preview: not yet validated.');
       if (g === 'subunit') t.push(subunitNote(MOL.src));
       else if (g) t.push('Protein coloured by the MemProtMD simulation\'s average occupancy within 6 Å, pale to strong.');
@@ -2825,11 +2828,11 @@
     if (rc) MOL.color = 0;
     var sy = MOL.systems && MOL.systems.length && !rc, alt = !!MOL.sys, sb = sysButtons(MOL);
     MOL.sysBtn = sysButtonOf(MOL, MOL.sys);
-    var vars = sb[MOL.sysBtn].variants;
+    var vars = (sb[MOL.sysBtn] || {}).variants;
     if (vars) MOL.ccdv = vars.indexOf(MOL.sys);
     c.innerHTML = '<div class="molbar">' + (sy ? '<div class="molrow"><span class="eyebrow">System</span>' + seg3('sysBtn', sb.map(function (b) { return b.label; }), 'System') + '</div>' +
       (vars ? '<div class="molrow"><span class="eyebrow">CCD2MD</span>' + seg3('ccdv', vars.map(function (s) { return MOL.systems[s - 1].label; }), 'CCD2MD membrane') + '</div>' : '') : '') +
-      (rc ? '' : '<div class="molrow"><span class="eyebrow">Colour by</span>' + seg3('color', MOL_COLOR.map(function (x) { return x[0]; }), 'Colour by') + '</div>') +
+      (rc ? '' : '<div class="molrow"><span class="eyebrow">Colour by</span>' + seg3('color', MOL_COLOR.slice(0, PEND[MOL.pdb] ? 2 : MOL_COLOR.length).map(function (x) { return x[0]; }), 'Colour by') + '</div>') +
       '<div class="molrow"><span class="eyebrow">Protein</span>' + seg3('style', MOL_STYLE, 'Protein style') + '</div>' +
       (rc ? '' : '<div class="molrow"><span class="eyebrow">' + (alt && MOL.src && MOL.src.sys && MOL.src.sys.membrane ? 'Membrane' : 'Bilayer') + '</span>' + seg3('mem', alt && MOL.src && MOL.src.sys && MOL.src.sys.membrane ? ['Shown', 'Hidden'] : MOL_MEM, 'Bilayer') + '</div>') +
       '<div class="molrow"><span class="eyebrow">Camera</span>' + seg3('cam', ['Orthographic', 'Perspective'], 'Camera') + '</div>' +
@@ -2994,6 +2997,17 @@
     if (c) c.innerHTML = '';
     if (host) { host.classList.remove('is-3d'); host.innerHTML = molMount.html || ''; molMount(pdb, base); var b = document.getElementById('mol-open'); if (b) b.focus(); }
   }
+  /* a baseline entry has no MemProtMD snapshot: open on its CCD2MD DPPC system (else the first system it has),
+     with the PDB structure kept as the main source for anything that needs one */
+  function pendingSource(m, pdb) {
+    var main = { url: 'https://models.rcsb.org/' + pdbCode(pdb) + '.bcif', format: 'bcif', rcsb: true, chains: null };
+    return entrySystems(pdb).then(function (l) {
+      if (!l.length) return main;
+      var i = 0; l.forEach(function (d, k) { if (d.key === 'ccd2md/dppc') i = k; });
+      m.systems = l; m.sys = i + 1; if (l[i].key.indexOf('ccd2md/') === 0) m.ccdSys = i + 1;
+      return sysSource(m).then(function (src) { src.main = main; return src; }).catch(function () { m.sys = 0; return main; });
+    });
+  }
   function molOpen(pdb, base) {
     if (MOL.pdb !== pdb) molReset();
     var m = MOL, chains = molMount.chains; m.pdb = pdb; m.open = true;
@@ -3001,12 +3015,13 @@
     m.el.innerHTML = '<div class="mol-canvas" role="img" aria-label="Interactive 3D view of ' + esc(PID(pdb)) + ' in its simulated bilayer"></div><div class="mol-status">Loading the 3D viewer…</div>';
     molMount(pdb, base);
     expIndex().then(function (have) { if (m === MOL && have[pdb]) { m.expOK = true; if (m.src) molControls(base); } });
-    Promise.all([loadMolstar(), molSource(pdb, base), loadCompartments()]).then(function (r) {
+    Promise.all([loadMolstar(), PEND[pdb] ? pendingSource(m, pdb) : molSource(pdb, base), loadCompartments()]).then(function (r) {
       if (m !== MOL) { if (r[1].blob) URL.revokeObjectURL(r[1].url); return; }
-      m.src = m.srcMain = r[1]; if (m.src.rcsb && chains && chains.length) m.src.chains = chains;
+      if (r[1].main) { m.srcMain = r[1].main; m.src = r[1]; } else m.src = m.srcMain = r[1];
+      if (m.src.rcsb && chains && chains.length) m.src.chains = chains;
       if (r[2] && r[2][pdb]) CMP_DATA[pdb] = r[2][pdb];
       entrySystems(pdb).then(function (l) { if (m === MOL && l.length) { m.systems = l; molControls(base); } });
-      molStatus(m.src.rcsb ? 'Loading the PDB structure…' : 'Loading the simulation snapshot…');
+      molStatus(m.src.rcsb ? 'Loading the PDB structure…' : m.src.sys ? 'Loading the ' + (m.src.sys.key.indexOf('ccd2md/') === 0 ? 'CCD2MD ' : '') + m.src.sys.label + ' system…' : 'Loading the simulation snapshot…');
       molControls(base);
       return r[0].Viewer.create(m.el.querySelector('.mol-canvas'), {
         layoutIsExpanded: false, layoutShowControls: false, layoutShowRemoteState: false, layoutShowSequence: false, layoutShowLog: false, layoutShowLeftPanel: false,
@@ -3045,6 +3060,25 @@
       var cur = { v0: st.v[0], v1: st.v[1], contact: st.contact, rep: st.rep };
       each('[data-g]', function (b) { b.setAttribute('aria-pressed', String(cur[b.getAttribute('data-g')] === +b.getAttribute('data-i'))); });
     }
+    var pend = !!PEND[pdb], pendBase = BUCKET + pdb + '/ccd2md/dppc/';
+    /* a baseline entry: its systems from CCD2MD, MemPrO and MemPrOD, while the MemProtMD simulation is pending */
+    function pendingPanel() {
+      var l = st.systems || [];
+      return '<section class="panel stack"><div class="head-row" style="margin:0"><h2>Membrane systems</h2><span class="tag">MemProtMD simulation pending</span></div>' +
+        '<p>This structure was found among the week\'s new PDB releases and placed in a membrane automatically: oriented by MemPrO, the membrane\'s deformation by MemPrOD, and a DPPC bilayer built around it by CCD2MD. Its MemProtMD coarse-grained simulation, with the analyses and pictures that come from it, will replace these when it has run.</p>' +
+        (st.systems ? '<p class="small muted">' + (l.length ? 'Available: ' + l.map(function (d) { return (d.key.indexOf('ccd2md/') === 0 ? 'CCD2MD ' : '') + d.label; }).join(', ') + '. Choose <b>3D view</b> to see them.' : 'Its membrane systems could not be loaded.') + '</p>' : '<p class="small muted">Loading the membrane systems…</p>') + '</section>';
+    }
+    function pendingFiles() {
+      var b = BUCKET + pdb + '/', id = extId(pdb), files = [
+        ['Input', [['input/' + pdb + '-ready.pdb', 'ready.pdb', 'Prepared structure (PDB)'], ['input/' + pdbCode(pdb) + '.cif', pdbCode(pdb) + '.cif', 'Deposited structure (mmCIF)']]],
+        ['MemPrO and MemPrOD', [['mempro/oriented.pdb', 'mempro-oriented.pdb', 'MemPrO orientation (PDB)'], ['mempro/info_rank_1.txt', 'mempro-info.txt', 'MemPrO report'], ['memprod/deformed.pdb', 'memprod-deformed.pdb', 'MemPrOD deformation (PDB)']]],
+        ['CCD2MD DPPC', [['ccd2md/dppc/structure.pdb', 'ccd2md-dppc.pdb', 'Coarse-grained system (PDB)'], ['ccd2md/dppc/metadata.json', 'ccd2md-dppc-metadata.json', 'Build record and file list (JSON)']]]];
+      return '<section class="panel stack"><h2>Downloads</h2><p class="small muted">Files are served from file storage. Licensed under Creative Commons Attribution 4.0. Each dataset\'s metadata.json lists all its files, topologies and parameters included.</p><div class="files">' + files.map(function (g) {
+        return '<div><h3>' + g[0] + '</h3><ul>' + g[1].map(function (f) { var name = id + '-' + f[1];
+          return '<li><a href="' + esc(b + f[0]) + '" download="' + esc(name) + '" data-save="' + esc(name) + '" target="_blank" rel="noopener">' + f[2] + '</a><span>' + esc(name) + '</span></li>'; }).join('') + '</ul></div>';
+      }).join('') + '</div></section>';
+    }
+    if (pend) entrySystems(pdb).then(function (l) { st.systems = l; if (route.current.indexOf('ref/PDB/' + pdb) === 0) keep(); });
     function render() {
       var r = (st.rec && st.rec.ref) || {}, s = (st.rec && st.rec.sim) || {}, cit = r.primary_citation || {}, sv = s.sim_validate || {};
       var hasImgs = CFG.remoteImages !== false;
@@ -3069,18 +3103,18 @@
             return '<a class="lig" href="' + (g ? refHref('ligand', code) : ligCcd(code)) + '"' + (g ? '' : ' target="_blank" rel="noopener"') + ' title="' + esc(name ? code + ': ' + name : code) + '"><b>' + esc(code) + '</b>' + (name && name.length <= LIG_MAX ? ' ' + esc(name) : '') + '</a>';
           }).join(' · ')], ['Keywords', esc((r.keywords || []).join(', '))]].filter(function (p) { return p[1]; }).map(function (p) { return '<dt>' + p[0] + '</dt><dd>' + p[1] + '</dd>'; }).join('') + '</dl>' +
         (cit.title ? '<p class="cite">' + esc(ionFix(cit.title)) + ' <span class="muted">' + (r.primary_authors || []).slice(0, 4).map(function (n) { return '<a href="' + authorHref(String(n).trim()) + '">' + esc(String(n).trim().replace(/\.$/, '')) + '</a>'; }).join(', ') + ((r.primary_authors || []).length > 4 ? ' et al' : '') + '. ' + esc(/to be published/i.test(cit.journal || '') ? 'Not yet published' : [cit.journal, cit.year].filter(function (x) { return x && x !== '?'; }).join(' ')) + '.</span> ' + (cit.DOI && /^10\./.test(cit.DOI) ? extA('https://doi.org/' + cit.DOI, 'doi:' + esc(cit.DOI)) : '') + '</p>' : '') +
-        '<div class="btns">' + extA(base + 'structures/at.pdb', 'Atomistic PDB ↓', 'btn') + extA('https://molstar.org/viewer/?structure-url=' + encodeURIComponent(base + 'structures/at.pdb') + '&structure-url-format=pdb', 'Open in Mol* ↗', 'btn ghost') + '<a class="btn ghost" href="' + href('compare/' + pdb) + '">Compare…</a><button type="button" class="btn ghost" id="flip" aria-pressed="' + fl + '" title="Show this entry the other way up, if you think it sits upside down in its membrane">' + FLIP_ICO + (fl ? 'Flipped' : 'Flip') + '</button></div>' + (fl ? '<p class="small muted">Shown the other way up from the simulation' + (autoFlip(pdb) ? ', because ' + flipWhy(pdb) : '') + ': pictures, the 3D view, the chain icons, the topology and leaflets are all turned over. Select Flipped to undo.</p>' :
+        '<div class="btns">' + (pend ? extA(pendBase + 'structure.pdb', 'CCD2MD DPPC system ↓', 'btn') : extA(base + 'structures/at.pdb', 'Atomistic PDB ↓', 'btn') + extA('https://molstar.org/viewer/?structure-url=' + encodeURIComponent(base + 'structures/at.pdb') + '&structure-url-format=pdb', 'Open in Mol* ↗', 'btn ghost')) + '<a class="btn ghost" href="' + href('compare/' + pdb) + '">Compare…</a><button type="button" class="btn ghost" id="flip" aria-pressed="' + fl + '" title="Show this entry the other way up, if you think it sits upside down in its membrane">' + FLIP_ICO + (fl ? 'Flipped' : 'Flip') + '</button></div>' + (fl ? '<p class="small muted">Shown the other way up from the simulation' + (autoFlip(pdb) ? ', because ' + flipWhy(pdb) : '') + ': pictures, the 3D view, the chain icons, the topology and leaflets are all turned over. Select Flipped to undo.</p>' :
           autoFlip(pdb) ? '<p class="small muted">Shown as simulated, by your choice. By default it is turned over, because ' + flipWhy(pdb) + '.</p>' : '') + xlinks(pdb, r) + '</div></div>' +
         (groups ? '<section class="panel"><h2>Member of</h2><div class="groups">' + groups + '</div></section>' : '') +
-        '<section class="stack"><div class="head-row" style="margin:0"><h2>Simulation</h2><span class="mono muted">' + sim + '</span></div>' +
+        (pend ? pendingPanel() : '<section class="stack"><div class="head-row" style="margin:0"><h2>Simulation</h2><span class="mono muted">' + sim + '</span></div>' +
         (s.thinning ? '<div class="panel stack"><h3>Bilayer thickness</h3>' + gauge(s.thinning) + (sv.n_lipid_molecules ? '<p class="small muted">' + num(sv.n_lipid_molecules) + ' ' + esc(Object.keys(s.composition || { lipid: 1 }).join('/')) + ' lipids around ' + num(sv.n_protein_residues) + ' protein residues.</p>' : '') + '</div>' : '') +
         (hasImgs ? '<div class="panel"><div class="views">' +
           view(VIEWS[0][0], VIEWS[0][1], st.v[0], 'dist', 'rotate', seg('v0', VIEWS[0][1].map(function (o) { return o[0]; }), st.v[0], 'Membrane distortion view'), VIEWS[0][3]) +
           view(VIEWS[1][0], VIEWS[1][1], st.v[1], 'lip', 'fade', seg('v1', VIEWS[1][1].map(function (o) { return o[0]; }), st.v[1], 'Lipid view'), VIEWS[1][3]) +
           view('Lipid contacts', contactImgs, st.contact * 2 + st.rep, 'con', 'fade', '<div class="btns">' + seg('contact', CONTACTS.map(function (c) { return c[0]; }), st.contact, 'Contact group') + seg('rep', REPS.map(function (c) { return c[0]; }), st.rep, 'Representation') + '</div>', 'Average occupancy of the chosen group within 6 Å of the protein over the final 800 ns.') + '</div></div>'
           : '<p class="small muted">Rendered images load from file storage, which this preview cannot reach.</p>') +
-          '</section>' +
-        '<section class="panel stack"><h2>Polypeptide chains</h2>' + (!st.tried ? '<p class="muted">Loading…</p>' : !ch.length ? '<p class="muted">No chain analysis is recorded for this entry.</p>' :
+          '</section>') +
+        '<section class="panel stack"><h2>Polypeptide chains</h2>' + (!st.tried ? '<p class="muted">Loading…</p>' : !ch.length ? '<p class="muted">' + (pend ? 'The chain analysis comes from the MemProtMD simulation, which is pending for this entry.' : 'No chain analysis is recorded for this entry.') + '</p>' :
           '<div class="chainpick">' + ch.map(function (c) {
             var tm = c.tm_alpha ? c.tm_alpha + ' TM helices' : c.tm_beta ? c.tm_beta + ' TM strands' : c.type;
             return '<a href="' + href('ref/PDB/' + pdb + '/chain/' + c.chainID) + '"' + (c.chainID === chainSel ? ' aria-current="true"' : '') + '>' + (prof && prof.c[c.chainID] ? '<span class="chainsvg">' + violin(prof, c.chainID, th) + '</span>' : '') + '<span>Chain ' + esc(c.chainID) + '<small>' + esc(tm) + '</small></span></a>';
@@ -3090,12 +3124,12 @@
           '<section class="panel stack" id="dyn" hidden><h2>Coarse-grained Molecular Dynamics Simulation</h2><div class="well herowell dyn-well"><img class="heroimg' + (fl ? ' flipped' : '') + '" src="' + (imgUrl('pdbhero', pdb) || PH) + '"' + fbAttr('pdbhero', pdb) + ' alt="" onerror="mpmFb(this)">' +
           '<button type="button" class="btn mol-open" id="dyn-open"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4v12l10-6z" fill="currentColor"/></svg>Play the simulation</button></div>' +
           '<div class="btns dyn-ctl" hidden><button type="button" class="btn ghost" id="dyn-play">Pause</button></div><p class="small muted dyn-status"></p></section>' +
-        '<section class="panel stack"><h2>Downloads</h2><p class="small muted">Files are served from file storage. Licensed under Creative Commons Attribution 4.0.</p><div class="files">' + FILES.map(function (g) {
+        (pend ? pendingFiles() : '<section class="panel stack"><h2>Downloads</h2><p class="small muted">Files are served from file storage. Licensed under Creative Commons Attribution 4.0.</p><div class="files">' + FILES.map(function (g) {
           return '<div><h3>' + g[0] + '</h3><ul>' + g[1].map(function (f) { var name = extId(pdb) + '-' + f[0];
             var z = /^zip:/.test(f[1]) && f[1].slice(4);
             var u = f[1] === 'ready:' ? BUCKET + pdb + '/input/' + pdb + '-ready.pdb' : z ? oxBase + 'files/run/' + z + '.zip' : /^ox:/.test(f[1]) ? oxBase + f[1].slice(3) : base + f[1];
             return '<li><a href="' + esc(u) + '" download="' + esc(name) + '" data-save="' + esc(name) + '"' + (z ? ' data-zip="' + esc(base + 'run/' + z + '.json') + '" data-base="' + esc(base) + '"' : '') + ' target="_blank" rel="noopener">' + f[2] + '</a><span>' + esc(name) + '</span></li>'; }).join('') + '</ul></div>';
-        }).join('') + '</div></section>' + citeBox(pdb, cit) + '</div>';
+        }).join('') + '</div></section>') + citeBox(pdb, cit) + '</div>';
       show(null, h, plain(pdbTitle(r.title || e[1], pdb)) + ' (' + PID(pdb) + ')');
       if (molMount.pdb !== pdb) { molMount.pdb = pdb; molMount.lipids = molMount.chains = null; }
       molMount(pdb, base, Object.keys(s.composition || {}), ch.map(function (c) { return c.chainID; }));

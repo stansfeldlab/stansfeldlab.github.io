@@ -176,8 +176,13 @@ def main(site):
         r = r.rstrip('0') if r.endswith('0') else r
         facts = [x for x in [m, (r + ' Å') if r else '', ('released ' + str(date)[:4]) if date else ''] if x]
         thick = (sim.get('thinning') or {})
-        desc = '%s (PDB %s%s) simulated in a DPPC lipid bilayer by MemProtMD: lipid contacts, bilayer thickness, membrane placement of each chain, and simulation files to download.' % (
-            t, P, ', ' + ', '.join(facts) if facts else '')
+        pending = bool(e.get('pending'))   # a baseline entry: CCD2MD, MemPrO and MemPrOD systems, MemProtMD simulation pending
+        if pending:
+            desc = '%s (PDB %s%s) placed in a membrane: oriented by MemPrO, its deformation by MemPrOD, and a DPPC bilayer built by CCD2MD, with the system files to download. MemProtMD simulation pending.' % (
+                t, P, ', ' + ', '.join(facts) if facts else '')
+        else:
+            desc = '%s (PDB %s%s) simulated in a DPPC lipid bilayer by MemProtMD: lipid contacts, bilayer thickness, membrane placement of each chain, and simulation files to download.' % (
+                t, P, ', ' + ', '.join(facts) if facts else '')
         url = SITE + 'pdb/' + pid + '/'
         cit = ref.get('primary_citation') or {}
         accs = []
@@ -188,7 +193,7 @@ def main(site):
         ld = {
             '@context': 'https://schema.org', '@type': 'Dataset',
             'http://purl.org/dc/terms/conformsTo': {'@id': BIOSCHEMAS_DATASET, '@type': 'CreativeWork'},
-            'name': 'MemProtMD simulation of %s (PDB %s)' % (t, P),
+            'name': ('MemProtMD membrane systems of %s (PDB %s)' if pending else 'MemProtMD simulation of %s (PDB %s)') % (t, P),
             'description': desc, 'url': url, 'identifier': url, 'alternateName': ['MemProtMD ' + P, 'MemProtMD ' + pid],
             'isBasedOn': 'https://doi.org/10.2210/pdb%s/pdb' % (P.lower() if len(P) == 4 else pid),
             'keywords': ['membrane protein', 'molecular dynamics', 'lipid bilayer', 'DPPC', 'lipid interactions'] + [k for k in (ref.get('keywords') or [])][:6],
@@ -196,8 +201,10 @@ def main(site):
             'creator': [{'@type': 'Person', 'name': n} for n in ('Thomas D. Newport', 'Mark S. P. Sansom', 'Phillip J. Stansfeld')],
             'includedInDataCatalog': {'@type': 'DataCatalog', 'name': 'MemProtMD', 'url': SITE},
             'citation': [NAR] + (['https://doi.org/' + cit['DOI']] if cit.get('DOI') else []),
-            'measurementTechnique': 'Molecular dynamics simulation',
-            'distribution': [{'@type': 'DataDownload', 'encodingFormat': 'chemical/x-pdb', 'name': 'Atomistic snapshot',
+            'measurementTechnique': 'Coarse-grained membrane system building' if pending else 'Molecular dynamics simulation',
+            'distribution': [{'@type': 'DataDownload', 'encodingFormat': 'chemical/x-pdb', 'name': 'CCD2MD DPPC system',
+                              'contentUrl': BUCKET + pid + '/ccd2md/dppc/structure.pdb'}] if pending else
+                            [{'@type': 'DataDownload', 'encodingFormat': 'chemical/x-pdb', 'name': 'Atomistic snapshot',
                               'contentUrl': BUCKET + pid + '/memprotmd/dppc/structures/at.pdb'}],
         }
         # per-entry dates, so entry pages only change when the entry does (not with every weekly release)
@@ -243,7 +250,7 @@ def main(site):
                      '; '.join(o[0] for o in org), '; '.join(str(o[2]) for o in org if o[2]), '; '.join(sorted({o[1] for o in org if o[1]})), sim.get('n_chains', ''),
                      sv.get('n_lipid_molecules', ''), sv.get('n_protein_residues', ''), th('bulk_thickness'), th('annular_thickness'), th('thickness_diff'),
                      '; '.join(mg.get('mpm', [])), '; '.join(mg.get('mpstruc', [])), '; '.join(mg.get('TCDB', [])), '; '.join(mg.get('Pfam', [])),
-                     url, rec, BUCKET + pid + '/memprotmd/dppc/'])
+                     url, rec, BUCKET + pid + ('/' if pending else '/memprotmd/dppc/')])
     built = str(idx.get('built') or '')[:10]
 
     # the Learn, Methods, About, Data and API pages at their own addresses, with their text for search engines

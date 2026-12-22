@@ -84,11 +84,12 @@ jobs:
           ], text=True).splitlines()
           index = json.loads(Path('memprotmd/data/index.json').read_text())
           short_ids = set(index.get('shortFiles', '').split())
+          pending = set(index.get('pending') or [])   # baseline entries: drawn from their CCD2MD DPPC system
           for path in added:
               entry = Path(path).stem
               if not re.fullmatch(r'pdb_[0-9a-z]{8}', entry):
                   continue
-              storage = entry[-4:] if entry.startswith('pdb_0000') and entry[-4:] in short_ids else entry
+              storage = 's3:' + entry if entry in pending else entry[-4:] if entry.startswith('pdb_0000') and entry[-4:] in short_ids else entry
               subprocess.run(['gh', 'workflow', 'run', 'memprotmd-thumbnail.yml',
                               '--ref', 'main', '-f', f'storage_id={storage}'], check=True)
           PYTHON

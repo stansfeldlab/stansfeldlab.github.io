@@ -1,0 +1,71 @@
+# MemProtMD baseline entries: lists on the site entries published in s3://memprotmd-data with their CCD2MD DPPC,
+# MemPrO and MemPrOD systems but no MemProtMD simulation yet (for example the weekly pipeline's new releases).
+# Adds their records, built from the RCSB PDB, to .github/memprotmd/baseline.json and then runs MemProtMD update,
+# which publishes them (entry pages, index, groups) and queues their thumbnails, drawn from the CCD2MD DPPC system.
+# An entry is refused unless its ccd2md/dppc dataset is validated in the bucket. When Oxford publishes the
+# entry's simulation, its record there is used instead. The script is tools/memprotmd-weekly/baseline_ref.py.
+name: MemProtMD baseline entries
+
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: PDB IDs (four characters, space or comma separated) already published in the bucket
+        required: true
+        type: string
+      screen_run_id:
+        description: Optional weekly run whose screen artifact gives the membrane chains (chain_evidence.jsonl)
+        required: false
+        type: string
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: memprotmd-update
+  cancel-in-progress: false
+
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Membrane chains from the weekly screen
+        if: inputs.screen_run_id != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ inputs.screen_run_id }}
+        run: |
+          [[ "$RUN" =~ ^[0-9]+$ ]] || { echo "screen_run_id must be a run number"; exit 2; }
+          gh run download "$RUN" -R "$GITHUB_REPOSITORY" -n screen -D "$RUNNER_TEMP/screen"
+          find "$RUNNER_TEMP/screen" -name chain_evidence.jsonl | head -1 > "$RUNNER_TEMP/evidence"
+          test -s "$RUNNER_TEMP/evidence"
+      - name: Add the entries to baseline.json
+        env:
+          IDS: ${{ inputs.ids }}
+        run: |
+          [[ "$IDS" =~ ^[0-9a-zA-Z,\ ]+$ ]] || { echo "IDs must be PDB codes separated by spaces or commas"; exit 2; }
+          ev=(); [ -s "$RUNNER_TEMP/evidence" ] && ev=(--evidence "$(cat "$RUNNER_TEMP/evidence")")
+          python3 -I tools/memprotmd-weekly/baseline_ref.py .github/memprotmd/baseline.json $IDS "${ev[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Commit and start MemProtMD update
+        env:
+          GH_TOKEN: ${{ github.token }}
+          IDS: ${{ inputs.ids }}
+        run: |
+          git add .github/memprotmd/baseline.json
+          if git diff --cached --quiet; then echo "baseline.json is unchanged." | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "MemProtMD baseline entries: $IDS"
+          ok=; for i in 1 2 3; do git pull -q --rebase && git push -q && ok=1 && break; sleep 10; done
+          [ -n "$ok" ] || { echo "Could not push after three tries."; exit 1; }
+          gh workflow run memprotmd-update.yml --ref main
+          echo "Committed; MemProtMD update started." >> "$GITHUB_STEP_SUMMARY"
