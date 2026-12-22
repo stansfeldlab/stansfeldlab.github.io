@@ -13,7 +13,7 @@ name: MemProtMD weekly new membrane proteins
 on:
   push:      # TEST ONLY: removed before merging
     branches: [memprotmd-weekly]
-    paths: [tools/memprotmd-weekly/**, .github/workflows/memprotmd-weekly.yml]
+    paths: [tools/memprotmd-weekly/**, tools/memprotmd-ready/**, .github/workflows/memprotmd-weekly.yml]
   schedule:
     - cron: '30 5 * * 3'
   workflow_dispatch:
