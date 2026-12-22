@@ -1,6 +1,6 @@
 name: MemProtMD weekly new membrane proteins
-# Stage 1 of the weekly pipeline: detection and the MemPrO insertion check. Nothing is built, written to S3 or
-# published; the results are this run's artifacts and job summary.
+# The weekly pipeline: detection, the MemPrO insertion check, and CCD2MD DPPC builds of the entries that pass.
+# Nothing is written to S3 or published; results are artifacts and job summaries.
 #   detect   the membrane screen (.github/membrane-screen/replay_integral.py --release) on each release date, with
 #            DeepTMHMM2 for chains without UniProt features; 'integral candidate' and 'needs review' entries not yet
 #            on the site go on (tools/memprotmd-weekly/candidates.py).
@@ -8,6 +8,9 @@ name: MemProtMD weekly new membrane proteins
 #            runs it in a build, at MemPrO's outer-membrane thickness (-mt 24) for beta-barrels; then the insertion
 #            decision (tools/memprotmd-weekly/insertion.py): continue, hold for review, or stop.
 #   report   continue/hold/stop lists and a review table (tools/memprotmd-weekly/report.py).
+#   systems  the 'continue' entries go to memprotmd-systems.yml with ready_source cif (ready.pdb from the CIF, the
+#            CCD2MD DPPC build, assembled against MemPrO's frame), 20 to a run. Those runs keep their results in
+#            artifacts; publishing stays a separate, reviewed step.
 # Runs on Wednesdays at 05:30 UTC, after the wwPDB release at 00:00 UTC, on that day's release; or by hand on any
 # release dates.
 on:
@@ -22,6 +25,11 @@ on:
         description: Release dates, YYYY-MM-DD separated by spaces (empty = the latest Wednesday)
         required: false
         default: ''
+      build:
+        description: Launch the CCD2MD DPPC builds of the 'continue' entries
+        type: boolean
+        required: false
+        default: true
 permissions:
   contents: read
 concurrency:
@@ -192,3 +200,32 @@ jobs:
           name: weekly-report
           path: weekly
           retention-days: 90
+  systems:
+    needs: report
+    if: always() && needs.report.result == 'success' && (github.event_name != 'workflow_dispatch' || inputs.build)
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: weekly-report
+          path: weekly
+      - name: Launch the CCD2MD DPPC builds (memprotmd-systems.yml, ready_source cif)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          REF: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          grep -E '^[1-9][0-9a-z]{3}$' weekly/continue.txt > ids.txt || true
+          { echo "### CCD2MD DPPC builds"; echo; } >> "$GITHUB_STEP_SUMMARY"
+          [ -s ids.txt ] || { echo "No 'continue' entries to build." >> "$GITHUB_STEP_SUMMARY"; exit 0; }
+          split -l 20 ids.txt chunk-
+          for c in chunk-*; do
+            ids=$(paste -sd' ' "$c")
+            gh workflow run memprotmd-systems.yml --ref "$REF" -f pdb_ids="$ids" -f ready_source=cif
+            echo "- launched: $ids" >> "$GITHUB_STEP_SUMMARY"
+            sleep 5
+          done

@@ -395,7 +395,8 @@ def main():
     ap.add_argument('--info', required=True)
     ap.add_argument('--deformations', required=True)
     ap.add_argument('--system', required=True)
-    ap.add_argument('--reference', required=True, help="the MemProtMD snapshot the website shows (web_vis.pdb)")
+    ap.add_argument('--reference', help="the MemProtMD snapshot the website shows (web_vis.pdb); without one, the "
+                                        "prepared protein in MemPrO's frame")
     ap.add_argument('--software', action='append', default=[])
     ap.add_argument('--physiological', help='the CCD2MD system built with the physiological preset')
     ap.add_argument('--assignment', help="physiological.py's output (a list of entries, or one entry)")
@@ -455,9 +456,17 @@ def build_views(key, entry, prepared, oriented, info, deformations, system, refe
     """Write the viewer files of every system under ENTRY (pdb/<key>) and return ({dataset: viewer}, report)."""
     report = {'id': key}
 
-    ref_lines, report['snapshot_residues_not_built'] = snapshot_as_prepared(list(atoms(reference)), prepared)
-    ref = residues(ref_lines)
     prot, rmsd, pxyz, report['ca_to_bb_fit'] = protein_in_mempro_frame(prepared, oriented)
+    if reference is None:
+        # a new entry has no MemProtMD snapshot: the reference is the prepared protein in MemPrO's frame, so the
+        # MemPrO fit is the identity and each system is superposed on (and measured against) the protein it was
+        # built from
+        report['reference'] = 'mempro'
+        ref_lines, report['snapshot_residues_not_built'] = prot, []
+    else:
+        report['reference'] = 'snapshot'
+        ref_lines, report['snapshot_residues_not_built'] = snapshot_as_prepared(list(atoms(reference)), prepared)
+    ref = residues(ref_lines)
     report['ca_to_bb_rmsd'] = round(rmsd, 2)
     # MemPrO's frame onto the snapshot: the planes and surfaces move with the protein
     r1, t1, report['mempro_ca_rmsd_to_snapshot'], order, report['mempro_snapshot_fit'] = \

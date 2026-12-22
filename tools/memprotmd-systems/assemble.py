@@ -16,7 +16,7 @@ the website's viewer files and metadata, all 'staged' (the publish workflow mark
                     build/            command, prepare/result/author-map records of the build
   */web.pdb ...                       the slim Mol* files (web_views.py)
 
-Usage: assemble.py ID OUT_ROOT --cif DEPOSITED.cif --reference web_vis.pdb --dppc BUILD_DIR
+Usage: assemble.py ID OUT_ROOT --cif DEPOSITED.cif [--reference web_vis.pdb] --dppc BUILD_DIR
                    [--physiological BUILD_DIR --assignment ASSIGNMENT.json] --software k=v ... --run RUN_URL
 A BUILD_DIR is a CCD2MD build as the systems workflow keeps it: ID.pdb, ID-prepared.pdb, result.json,
 command.txt, topology/ with topology-unresolved.json and grompp.json (topology.py), and ID_MemPrO/Rank_1/...
@@ -131,7 +131,8 @@ def main():
     ap.add_argument('id')
     ap.add_argument('out', type=Path)
     ap.add_argument('--cif', required=True, type=Path)
-    ap.add_argument('--reference', required=True)
+    ap.add_argument('--reference', help="the MemProtMD snapshot (web_vis.pdb); a new entry without one is "
+                                        "referenced to the prepared protein in MemPrO's frame")
     ap.add_argument('--dppc', required=True)
     ap.add_argument('--physiological')
     ap.add_argument('--assignment')
