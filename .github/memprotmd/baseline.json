@@ -4148,6 +4148,620 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "39vd": {
+  "ref": {
+   "title": "ugcg structure with eliglustat",
+   "first_published": "2026-12-23",
+   "keywords": [
+    "UGCG",
+    "Glccer",
+    "Ceramide",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Li, D.Y.",
+    "Pan, A.",
+    "Li, X.C."
+   ],
+   "resolution": 3.5,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q16739",
+       "key": "UniProt|Q16739"
+      }
+     ],
+     "type": "Protein",
+     "description": "Ceramide glucosyltransferase"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1E94",
+     "description": "Eliglustat"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular basis of human UDP-glucose ceramide glucosyltransferase catalysis, inhibition, and trafficking",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-23",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "39vf": {
+  "ref": {
+   "title": "UGCG-CNIH4 COMPLEX",
+   "first_published": "2026-12-23",
+   "keywords": [
+    "UGCG",
+    "Glccer",
+    "Ceramide",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Li, D.Y.",
+    "Pan, A.",
+    "Li, X.C."
+   ],
+   "resolution": 3.6,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q16739",
+       "key": "UniProt|Q16739"
+      }
+     ],
+     "type": "Protein",
+     "description": "Ceramide glucosyltransferase"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9P003",
+       "key": "UniProt|Q9P003"
+      }
+     ],
+     "type": "Protein",
+     "description": "Protein cornichon homolog 4"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular basis of human UDP-glucose ceramide glucosyltransferase catalysis, inhibition, and trafficking",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-23",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "39vh": {
+  "ref": {
+   "title": "UGCG structure with eliglustat and UDP-Glucose",
+   "first_published": "2026-12-23",
+   "keywords": [
+    "UGCG",
+    "Glccer",
+    "Ceramide",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Li, D.Y.",
+    "Pan, A.",
+    "Li, X.C."
+   ],
+   "resolution": 3.4,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [],
+     "type": "Protein",
+     "description": "ugcg-binder"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q16739",
+       "key": "UniProt|Q16739"
+      }
+     ],
+     "type": "Protein",
+     "description": "Ceramide glucosyltransferase"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1E94",
+     "description": "Eliglustat"
+    },
+    {
+     "ligand_id": "UPG",
+     "description": "URIDINE-5'-DIPHOSPHATE-GLUCOSE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular basis of human UDP-glucose ceramide glucosyltransferase catalysis, inhibition, and trafficking",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-23",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "39vu": {
+  "ref": {
+   "title": "UDP-Glucose bound UGCG",
+   "first_published": "2026-12-23",
+   "keywords": [
+    "UGCG",
+    "Glccer",
+    "Ceramide",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Li, D.Y.",
+    "Pan, A.",
+    "Li, X.C."
+   ],
+   "resolution": 3.0,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [],
+     "type": "Protein",
+     "description": "UGCG binder"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q16739",
+       "key": "UniProt|Q16739"
+      }
+     ],
+     "type": "Protein",
+     "description": "Ceramide glucosyltransferase"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "UPG",
+     "description": "URIDINE-5'-DIPHOSPHATE-GLUCOSE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular basis of human UDP-glucose ceramide glucosyltransferase catalysis, inhibition, and trafficking",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-23",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "39vz": {
+  "ref": {
+   "title": "TP-060 bound UGCG",
+   "first_published": "2026-12-23",
+   "keywords": [
+    "UGCG",
+    "Glccer",
+    "Ceramide",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Li, D.Y.",
+    "Pan, A.",
+    "Li, X.C."
+   ],
+   "resolution": 3.5,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q16739",
+       "key": "UniProt|Q16739"
+      }
+     ],
+     "type": "Protein",
+     "description": "Ceramide glucosyltransferase"
+    },
+    {
+     "chains": "A",
+     "refs": [],
+     "type": "Protein",
+     "description": "UGCG binder"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1PXO",
+     "description": "(4P)-4-[4-fluoro-2-(2,2,2-trifluoroethoxy)phenyl]-2-[4-(2-hydroxypropan-2-yl)phenyl]-2,3-dihydro-1H-pyrrolo[3,4-c]pyridin-1-one"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular basis of human UDP-glucose ceramide glucosyltransferase catalysis, inhibition, and trafficking",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-23",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "39wd": {
+  "ref": {
+   "title": "GlcCer-bound UGCG",
+   "first_published": "2026-12-23",
+   "keywords": [
+    "UGCG",
+    "Glccer",
+    "Ceramide",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Li, D.Y.",
+    "Pan, A.",
+    "Li, X.C."
+   ],
+   "resolution": 3.3,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q16739",
+       "key": "UniProt|Q16739"
+      }
+     ],
+     "type": "Protein",
+     "description": "Ceramide glucosyltransferase"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1PXR",
+     "description": "N-[(2S,3R,5E)-1-(beta-D-glucopyranosyloxy)-3-hydroxyundec-5-en-2-yl]heptanamide"
+    },
+    {
+     "ligand_id": "UDP",
+     "description": "URIDINE-5'-DIPHOSPHATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular basis of human UDP-glucose ceramide glucosyltransferase catalysis, inhibition, and trafficking",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-23",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "45nj": {
+  "ref": {
+   "title": "Human gamma-secretase bound to ITA(200uM) and L-685,458",
+   "first_published": "2026-12-23",
+   "keywords": [
+    "gamma-secretase",
+    "ITA",
+    "GSM",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Li, H.T.",
+    "Kong, F.",
+    "Shi, Y.G.",
+    "Zhou, R."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P49768",
+       "key": "UniProt|P49768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Presenilin-1"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9NZ42",
+       "key": "UniProt|Q9NZ42"
+      }
+     ],
+     "type": "Protein",
+     "description": "Gamma-secretase subunit PEN-2"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q96BI3",
+       "key": "UniProt|Q96BI3"
+      }
+     ],
+     "type": "Protein",
+     "description": "Gamma-secretase subunit APH-1A"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q92542",
+       "key": "UniProt|Q92542"
+      }
+     ],
+     "type": "Protein",
+     "description": "Nicastrin"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "FTO",
+     "description": "~{tert}-butyl ~{N}-[(2~{S},3~{R},5~{R})-6-[[(2~{S})-1-[[(2~{S})-1-azanyl-1-oxidanylidene-3-phenyl-propan-2-yl]amino]-4-methyl-1-oxidanylidene-pentan-2-yl]amino]-3-oxidanyl-6-oxidanylidene-1-phenyl-5-(phenylmethyl)hexan-2-yl]carbamate"
+    },
+    {
+     "ligand_id": "PC1",
+     "description": "1,2-DIACYL-SN-GLYCERO-3-PHOSPHOCHOLINE"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "H50",
+     "description": "1-(3',4'-dichloro-2-fluorobiphenyl-4-yl)cyclopropanecarboxylic acid"
+    },
+    {
+     "ligand_id": "PTY",
+     "description": "PHOSPHATIDYLETHANOLAMINE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Allosteric activation and inhibition of human gamma-secretase by a clinical",
+    "journal": "Vita",
+    "DOI": "10.15302/vita.2026.11.0094",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 9,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-23",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9p2v": {
   "ref": {
    "title": "Mouse Liver NDUFS4 Knockout Supercomplex Complex I Q/P subassembly intermediate (N-less), with NDUFA6, NDUFAB1-a and assembly factor NDUFAF2 +III2",
@@ -6276,6 +6890,466 @@
    }
   ],
   "added": "2026-12-22",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9tkd": {
+  "ref": {
+   "title": "An amino acid-based photo-cage bound to Glttk before irradiation (dark state)",
+   "first_published": "2026-12-23",
+   "keywords": [
+    "Amino acid transporter Membrane protein Nanodisc Photo-cage",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Whittaker, J.J.",
+    "Guskov, A."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "A,B,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q5JID0",
+       "key": "UniProt|Q5JID0"
+      }
+     ],
+     "type": "Protein",
+     "description": "Proton/glutamate symporter, SDF family"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1JWT",
+     "description": "(2~{S},3~{S})-2-azanyl-3-[(4,5-dimethoxy-2-nitro-phenyl)methoxy]butanedioic acid"
+    },
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Controlled photolysis of a bound photo-cage triggers transport in an amino acid transport protein",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-23",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9twp": {
+  "ref": {
+   "title": "cryo-EM structure of L-alanine-bound GerAA-GerAB",
+   "first_published": "2026-12-23",
+   "keywords": [
+    "germination receptor",
+    "channel",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Dong, H.",
+    "Tang, X.",
+    "Zerang, Z.",
+    "Chen, Y."
+   ],
+   "resolution": 2.4,
+   "entities": [
+    {
+     "chains": "H,I,J,K,L",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P07869",
+       "key": "UniProt|P07869"
+      }
+     ],
+     "type": "Protein",
+     "description": "Spore germination protein A2"
+    },
+    {
+     "chains": "F,G,M,N,O",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P07868",
+       "key": "UniProt|P07868"
+      }
+     ],
+     "type": "Protein",
+     "description": "Spore germination protein A1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ALA",
+     "description": "ALANINE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure reveals the native GerA receptor",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "M"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "H"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "N"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "I"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "O"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "J"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "K"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "G"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "L"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "M",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "H",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "N",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "I",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "O",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "J",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "K",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "G",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "L",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-23",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9tys": {
+  "ref": {
+   "title": "cryo-EM structure of apo GerAA-GerAB",
+   "first_published": "2026-12-23",
+   "keywords": [
+    "germination receptor",
+    "channel",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Dong, H.",
+    "Tang, X.",
+    "Zerang, Z.",
+    "Chen, Y."
+   ],
+   "resolution": 3.38,
+   "entities": [
+    {
+     "chains": "J,K,L,M,N",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P07869",
+       "key": "UniProt|P07869"
+      }
+     ],
+     "type": "Protein",
+     "description": "Spore germination protein A2"
+    },
+    {
+     "chains": "O,P,Q,R,S",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P07868",
+       "key": "UniProt|P07868"
+      }
+     ],
+     "type": "Protein",
+     "description": "Spore germination protein A1"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure reveals the native GerA receptor",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "O"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "J"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "P"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "K"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "Q"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "L"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "M"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "S"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "N"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "O",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "J",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "P",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "K",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "Q",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "L",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "M",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "S",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "N",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-23",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
