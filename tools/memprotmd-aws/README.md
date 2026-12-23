@@ -7,7 +7,7 @@ from its own GitHub environment:
 | Role | GitHub environment | May | Used by |
 |---|---|---|---|
 | MemProtMDSync | `memprotmd-sync` | read and **replace** the Oxford simulation files (`pdb/<id>/memprotmd/dppc/*`) and `pdb/<id>/input/<id>-ready.pdb` | `memprotmd-simfiles-sync.yml`, for simulations Oxford has rerun |
-| MemProtMDAddDataset | `memprotmd-add-dataset` | read and **replace** an entry's `metadata.json` and its `ccd2md/physiological/*`, and add shared force fields | `memprotmd-systems-publish.yml` with "add": a physiological system for an entry published with DPPC only |
+| MemProtMDAddDataset | `memprotmd-add-dataset` | read and **replace** an entry's `metadata.json` and its `ccd2md/physiological/*` or `ccd2md/dppc/*`, and add shared force fields | `memprotmd-systems-publish.yml` with "add": a physiological system for an entry published with DPPC only, or a DPPC system in place of one deleted with `memprotmd-delete.yml` |
 | MemProtMDDelete | `memprotmd-delete` (a reviewer must approve each run) | list, read and **delete** current objects under `pdb/` and `ccd2md/` | `memprotmd-delete.yml` |
 
 No role can delete an object version, or change versioning or the lifecycle rules. With versioning on, a replaced
