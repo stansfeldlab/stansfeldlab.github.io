@@ -4,7 +4,7 @@
 # mempro -f CG -res <PTM residues> with the Martini parameters CCD2MD points it at), then insertion.py's decision.
 # A beta-barrel (BARREL=1) uses MemPrO's outer-membrane thickness, -mt 24.
 # Writes OUT/ID/: ID.cif, ready.pdb, ready.json, prepared.pdb, info_rank_1.txt, oriented_rank_1.pdb.gz,
-# insertion.json, log.txt; or error.txt with the stage that failed.
+# sidedness.json, insertion.json, log.txt; or error.txt with the stage that failed.
 # Usage: mempro_one.sh ID BARREL OUT TOOLS
 set -uo pipefail
 ID=$1; BARREL=$2; OUT=$3/$1; TOOLS=$4

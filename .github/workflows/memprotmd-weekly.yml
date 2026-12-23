@@ -5,8 +5,10 @@ name: MemProtMD weekly new membrane proteins
 #            DeepTMHMM2 for chains without UniProt features; 'integral candidate' and 'needs review' entries not yet
 #            on the site go on (tools/memprotmd-weekly/candidates.py).
 #   mempro   per entry: ready.pdb from the deposited CIF (tools/memprotmd-ready/from_cif.py), then MemPrO as CCD2MD
-#            runs it in a build, at MemPrO's outer-membrane thickness (-mt 24) for beta-barrels; then the insertion
-#            decision (tools/memprotmd-weekly/insertion.py): continue, hold for review, or stop.
+#            runs it in a build, at MemPrO's outer-membrane thickness (-mt 24) for beta-barrels; which way up it
+#            goes (tools/memprotmd-weekly/sidedness.py: UniProt's topology, else MemPrO's own call), turning the
+#            pose over where the evidence says so; then the insertion decision
+#            (tools/memprotmd-weekly/insertion.py): continue, hold for review, or stop.
 #   report   continue/hold/stop lists and a review table (tools/memprotmd-weekly/report.py).
 #   systems  the 'continue' entries go to memprotmd-systems.yml with ready_source cif (ready.pdb from the CIF, the
 #            CCD2MD DPPC build around the MemPrO pose accepted here, assembled against its frame), 20 to a run. Those runs keep their results in
