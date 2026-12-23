@@ -101,16 +101,22 @@ def main(site, state_path, base_path, results, dry=False, minutes=None, limit=40
     cr.load_shared(site)
     idx = json.load(open(os.path.join(site, 'data', 'index.json')))
     state, base = json.load(open(state_path)), json.load(open(base_path))
-    entries = []
+    entries, pending = [], []
     for row in idx['pdb']:
         sid = row[0]
         if only and sid not in only:
             continue
-        folder = json.load(open(os.path.join(site, 'data', 'entries', sid + '.json'))).get('files') or ''
+        rec = json.load(open(os.path.join(site, 'data', 'entries', sid + '.json')))
+        folder = rec.get('files') or ''
+        if rec.get('pending') and not folder:     # a baseline entry: Oxford has no simulation of it yet
+            pending.append(sid)
+            continue
         if not re.fullmatch(r'[0-9a-z_]+_default_dppc', folder):
             sys.exit('%s: no simulation folder in its entry record' % sid)
         ox = folder[:-len('_default_dppc')]
         entries.append((sid, folder, ox, state.get(ox)))
+    if pending:
+        print('%d baseline entries with no simulation yet, skipped' % len(pending))
     with ThreadPoolExecutor(16) as pool:
         cur = dict(zip([e[0] for e in entries], pool.map(lambda e: e[3] is not None and has_marker(e[0], e[3]), entries)))
     plan = {'current': [], 'adopt': [], 'copy': [], 'rerun waiting': [], 'no stamp': []}

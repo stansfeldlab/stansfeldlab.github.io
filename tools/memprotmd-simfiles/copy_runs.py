@@ -155,7 +155,11 @@ def main(site, ids, shard, nshards, results, dry=False, minutes=None):
     want = want[int(shard)::int(nshards)]
     jobs = []
     for sid in want:
-        folder = json.load(open(os.path.join(site, 'data', 'entries', sid + '.json'))).get('files') or ''
+        rec = json.load(open(os.path.join(site, 'data', 'entries', sid + '.json')))
+        folder = rec.get('files') or ''
+        if rec.get('pending') and not folder:     # a baseline entry: Oxford has no simulation of it yet
+            print('%s: no simulation yet, skipped' % sid)
+            continue
         if not re.fullmatch(r'[0-9a-z_]+_default_dppc', folder):
             sys.exit('%s: no simulation folder in its entry record' % sid)
         jobs += [(sid, folder, k) for k in ('cg', 'at')]
