@@ -50,6 +50,9 @@ def check_build(entry_dir, name, report, core):
     dep = ((meta.get('build') or {}).get('ccd2md') or {}).get('ca_rmsd_to_deposited')
     if dep is None:
         return f'{name}: no fit to the deposited structure'
+    pose = ((meta.get('build') or {}).get('ccd2md') or {}).get('pose_check') or {}
+    if pose.get('ok') is False:
+        return f"{name}: pose: {'; '.join(pose.get('reasons', []))}"
     if dep > LIMIT:
         return f'{name}: deposited fit {dep} A'
     ok, value = snapshot_ok(report or {}, core)

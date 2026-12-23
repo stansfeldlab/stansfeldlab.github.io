@@ -9,7 +9,7 @@ name: MemProtMD weekly new membrane proteins
 #            decision (tools/memprotmd-weekly/insertion.py): continue, hold for review, or stop.
 #   report   continue/hold/stop lists and a review table (tools/memprotmd-weekly/report.py).
 #   systems  the 'continue' entries go to memprotmd-systems.yml with ready_source cif (ready.pdb from the CIF, the
-#            CCD2MD DPPC build, assembled against MemPrO's frame), 20 to a run. Those runs keep their results in
+#            CCD2MD DPPC build around the MemPrO pose accepted here, assembled against its frame), 20 to a run. Those runs keep their results in
 #            artifacts; publishing stays a separate, reviewed step.
 # Runs on Wednesdays at 05:30 UTC, after the wwPDB release at 00:00 UTC, on that day's release; or by hand on any
 # release dates.
@@ -229,7 +229,7 @@ jobs:
           for c in chunk-*; do
             ids=$(paste -sd' ' "$c")
             barrels=$(grep -Fxf "$c" barrels.txt | paste -sd' ' - || true)
-            gh workflow run memprotmd-systems.yml --ref "$REF" -f pdb_ids="$ids" -f ready_source=cif -f barrel_ids="$barrels"
+            gh workflow run memprotmd-systems.yml --ref "$REF" -f pdb_ids="$ids" -f ready_source=cif -f barrel_ids="$barrels" -f weekly_run_id="$GITHUB_RUN_ID"
             echo "- launched: $ids" >> "$GITHUB_STEP_SUMMARY"
             sleep 5
           done
