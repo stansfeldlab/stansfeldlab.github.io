@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Publish missing site thumbnails for a planned batch."""
+"""Publish missing site thumbnails for a planned batch.
+
+REPLACE=true draws and overwrites pictures that exist, for an entry whose system was replaced (the bucket's versioning
+keeps the old picture).
+"""
 
 import json
 import os
@@ -33,9 +37,9 @@ def existing_names(names):
     return existing.intersection(names)
 
 
-def publish_missing(storage_id, temp_dir):
+def publish_missing(storage_id, temp_dir, replace=False):
     names = names_for(storage_id)
-    missing = set(names) - existing_names(names)
+    missing = set(names) if replace else set(names) - existing_names(names)
     if not missing:
         return 0
 
@@ -50,7 +54,7 @@ def publish_missing(storage_id, temp_dir):
             result = subprocess.run(
                 ["aws", "s3api", "put-object", "--bucket", BUCKET,
                  "--key", PREFIX + name, "--body", str(image),
-                 "--content-type", "image/jpeg", "--if-none-match", "*"],
+                 "--content-type", "image/jpeg"] + ([] if replace else ["--if-none-match", "*"]),
                 capture_output=True, text=True,
             )
             if result.returncode:
@@ -75,12 +79,13 @@ def main():
     if not storage_ids or any(not STORAGE_ID.fullmatch(value) for value in storage_ids):
         raise SystemExit("Invalid storage IDs in planned batch")
 
+    replace = os.environ.get("REPLACE") == "true"
     succeeded = 0
     published = 0
     failed = []
     for storage_id in storage_ids:
         try:
-            published += publish_missing(storage_id, Path(os.environ["RUNNER_TEMP"]))
+            published += publish_missing(storage_id, Path(os.environ["RUNNER_TEMP"]), replace)
             succeeded += 1
         except (subprocess.CalledProcessError, OSError, ValueError, KeyError) as error:
             failed.append(storage_id)
@@ -88,10 +93,11 @@ def main():
             print(f"Failed {storage_id}: {detail}; continuing with this batch.", flush=True)
 
     batch = os.environ["BATCH_NUMBER"]
+    what = "Thumbnails drawn again" if replace else "Missing thumbnails published"
     with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
         summary.write(f"## Thumbnail batch {batch}\n\n")
         summary.write(f"- Entries checked: {succeeded} / {len(storage_ids)}\n")
-        summary.write(f"- Missing thumbnails published and verified: {published}\n")
+        summary.write(f"- {what} and verified: {published}\n")
         if failed:
             summary.write(f"- Failed ({len(failed)}): {', '.join(failed)}\n")
     print(f"Batch {batch}: {succeeded} entries checked, {published} thumbnails published, {len(failed)} failed.")

@@ -11,6 +11,10 @@ on:
         description: Oxford simulation folder ID (for example 7aky), or s3:<entry ID> (s3:pdb_000021gk) to draw an entry with no simulation from its CCD2MD DPPC system
         required: true
         type: string
+      replace:
+        description: Draw the picture again and overwrite the one there (after an entry's system was replaced)
+        type: boolean
+        default: false
 
 permissions: {}
 
@@ -76,6 +80,7 @@ jobs:
     env:
       STORAGE_IDS: ${{ inputs.storage_id }}
       BATCH_NUMBER: 1
+      REPLACE: ${{ inputs.replace || false }}
     steps:
       - uses: actions/checkout@v4
         with:
