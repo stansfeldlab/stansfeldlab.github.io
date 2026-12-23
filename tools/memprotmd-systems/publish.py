@@ -159,6 +159,15 @@ def share_forcefield(s3, base, key, names=('ccd2md/dppc', 'ccd2md/physiological'
     return folders
 
 
+def check_pose(name, meta, review):
+    """Refuse a CCD2MD build whose pose in the membrane looks wrong (posecheck.py), unless the review statement says
+    that a person looked at it."""
+    pose = ((meta.get('build') or {}).get('ccd2md') or {}).get('pose_check') or {}
+    if pose.get('ok') is False and 'pose reviewed' not in review.lower():
+        raise RuntimeError(f"{name}: pose to review ({'; '.join(pose.get('reasons', []))}); to publish it anyway, say "
+                           "'pose reviewed' in the review statement")
+
+
 def validate(base, key, review, run, today):
     entry = base / 'pdb' / key
     root = json.loads((entry / 'metadata.json').read_text())
@@ -168,6 +177,7 @@ def validate(base, key, review, run, today):
         meta = json.loads(meta_path.read_text())
         if meta['status'] != 'staged':
             continue
+        check_pose(name, meta, review)
         meta.update(status='validated', validation='passed',
                     validation_record={'review': review, 'systems_run': run, 'date': today})
         meta_path.write_text(json.dumps(meta, indent=2) + '\n')
@@ -216,6 +226,7 @@ def add(s3, base, key, name, review, run, today):
     meta = json.loads(meta_path.read_text())
     if meta['status'] != 'staged':
         raise RuntimeError(f'{name} is {meta["status"]} in this run, not staged')
+    check_pose(name, meta, review)
     share_forcefield(s3, base, key, (name,))
     meta = json.loads(meta_path.read_text())
     meta.update(status='validated', validation='passed',

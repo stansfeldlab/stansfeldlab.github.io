@@ -81,7 +81,7 @@ def ccd2md_dataset(entry, name, build, ident, ccd2md_dir):
     d = os.path.join(entry, name)
     result = json.load(open(os.path.join(build, 'result.json')))
     for rel in ('command.txt', 'prepare.json', 'result.json', 'author-map.json', f'{ident}-author-map.tsv',
-                'source.tsv', 'sidecheck.json', 'neutralise.json'):
+                'source.tsv', 'sidecheck.json', 'neutralise.json', 'posecheck.json'):
         if os.path.isfile(os.path.join(build, rel)):
             copy(os.path.join(build, rel), os.path.join(d, 'build', rel.replace(f'{ident}-', '')))
     record = {'outcome': result.get('outcome'), 'problems': result.get('problems', []),
@@ -98,6 +98,9 @@ def ccd2md_dataset(entry, name, build, ident, ccd2md_dir):
     # counter-ions added after CCD2MD where the atomistic protein charge differed from the coarse-grained one
     if os.path.isfile(os.path.join(build, 'neutralise.json')):
         record['neutralise'] = json.load(open(os.path.join(build, 'neutralise.json')))
+    # the protein's pose in the membrane (posecheck.py); publish.py holds an entry whose pose is off
+    if os.path.isfile(os.path.join(build, 'posecheck.json')):
+        record['pose_check'] = json.load(open(os.path.join(build, 'posecheck.json')))
     # an asymmetric membrane, checked against the entry's UniProt-decided orientation (sidecheck.py)
     side = os.path.join(build, 'sidecheck.json')
     if os.path.isfile(side):

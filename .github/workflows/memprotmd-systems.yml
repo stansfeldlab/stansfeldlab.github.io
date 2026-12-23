@@ -14,6 +14,10 @@ name: MemProtMD systems
 # 316 calibration barrels passed the insertion rule from MemPrO's default of 28 A and 301 from 24 A (run 51025814532).
 # The search can still leave one flat or tilted, so a barrel's built system must cross its membrane at least half as
 # many times as it has strands, and at least 4 (tools/memprotmd-systems/crosscheck.py), or it is rebuilt once.
+# MemPrO's search does not always end in the same pose (22MC: upright in the weekly check, 37 deg over in its build), so
+# with weekly_run_id a build uses the pose that run accepted (ccd2md -mpin) instead of searching again. Every build's
+# pose is then checked (tools/memprotmd-systems/posecheck.py): one that MemPrO found here is rebuilt once if it is
+# off, keeping the better of the two; one still off is assembled but held (publish.py wants it reviewed by eye).
 run-name: "MemProtMD systems: ${{ inputs.pdb_ids }}"
 on:
   workflow_dispatch:
@@ -25,7 +29,7 @@ on:
       ccd2md_ref:
         description: CCD2AT tag or commit to install
         required: true
-        default: v1.6.0
+        default: 91b1d7a159daf5a774525a80c9d20c580c564a04    # v1.6.0 with -mpin/-mdin (CCD2AT PR 36)
       cg2at_ref:
         description: cg2at-lite version from PyPI
         required: true
@@ -44,8 +48,13 @@ on:
         description: Beta-barrels beyond the site's topology group (new entries), space or comma separated
         required: false
         default: ''
+      weekly_run_id:
+        description: "With cif: the MemProtMD weekly run whose accepted MemPrO poses the builds use (ccd2md -mpin); empty: MemPrO runs in each build"
+        required: false
+        default: ''
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: memprotmd-systems-${{ github.run_id }}
   cancel-in-progress: false
@@ -85,6 +94,8 @@ jobs:
           MEMPRO_REF: ${{ inputs.mempro_ref }}
           READY_SOURCE: ${{ inputs.ready_source }}
           BARREL_IDS: ${{ inputs.barrel_ids }}
+          WEEKLY: ${{ inputs.weekly_run_id }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           [[ "$BARREL_IDS" =~ ^[0-9a-zA-Z,\ ]*$ ]] || { echo "::error::barrel_ids must be PDB IDs"; exit 1; }
@@ -94,6 +105,19 @@ jobs:
           for id in $ids; do [[ "$id" =~ ^[1-9][0-9a-z]{3}$ ]] || { echo "::error::invalid PDB ID $id"; exit 1; }; done
           [ "$(echo "$ids" | wc -l)" -le 20 ] || { echo "::error::at most 20 IDs per run"; exit 1; }
           mkdir -p plan
+          if [ -n "$WEEKLY" ]; then       # the accepted poses: plan/pose/<id>/, with the weekly check's decision
+            [[ "$WEEKLY" =~ ^[0-9]+$ ]] && [ "$READY_SOURCE" = cif ] || { echo "::error::weekly_run_id is a run number, with ready_source cif"; exit 1; }
+            read -r path branch < <(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$WEEKLY" --jq '"\(.path) \(.head_branch)"')
+            [ "$path" = .github/workflows/memprotmd-weekly.yml ] && [ "$branch" = main ] || { echo "::error::run $WEEKLY is $path on $branch, not the weekly pipeline on main"; exit 1; }
+            gh run download "$WEEKLY" -R "$GITHUB_REPOSITORY" -p 'mempro-*' -D weekly-poses
+            for id in $ids; do
+              from=$(find weekly-poses -mindepth 2 -maxdepth 2 -type d -name "$id" | head -1)
+              [ -n "$from" ] && [ "$(jq -r .call "$from/insertion.json" 2>/dev/null)" = continue ] \
+                || { echo "::error::run $WEEKLY has no accepted MemPrO pose of $id"; exit 1; }
+              mkdir -p "plan/pose/$id"
+              cp "$from"/{oriented_rank_1.pdb.gz,info_rank_1.txt,insertion.json} "plan/pose/$id/"
+            done
+          fi
           IDS="$ids" python3 -I - <<'EOF'
           import json, os, sys
           sys.path[:0] = ['tools/memprotmd-views', 'tools/memprotmd-systems', 'tools/memprotmd-ready',
@@ -186,6 +210,11 @@ jobs:
             tools/memprotmd-systems
             tools/memprotmd-ready
 
+      - uses: actions/download-artifact@v4
+        with:
+          name: plan
+          path: plan
+
       - name: Set up GROMACS and Python
         uses: mamba-org/setup-micromamba@f457c30a868e4760d3a6fcea5f25dc655b8edf39 # v3.2.1
         with:
@@ -244,7 +273,7 @@ jobs:
           mem="-mem $(python -I "$GITHUB_WORKSPACE/tools/memprotmd-systems/membrane_args.py" "$MEMBRANE")"
           keep() { find . -mindepth 1 -maxdepth 1 ! -name "$ID-ready.pdb" ! -name "$ID-prepared.pdb" ! -name "$ID-deposited.cif" \
                      ! -name source.tsv ! -name prepare.json ! -name command.txt ! -name 'trial-*.log' ! -name 'sidecheck-*.json' \
-                     ! -name 'crosscheck-*.json' \
+                     ! -name 'crosscheck-*.json' ! -name 'posecheck-*.json' \
                      ! -name snapshot.pdb -exec rm -rf {} +; }
           build() {   # $1: extra CCD2MD arguments; GROMACS has crashed once with a segmentation fault where the
                       # same input then ran (1QD6, CG2AT's water minimisation): retry that once, from scratch
@@ -264,7 +293,10 @@ jobs:
           : > command.txt
           case "$MEMPRO_EXTRA" in ""|"-mt 24") ;; *) echo "::error::unexpected MemPrO options $MEMPRO_EXTRA"; exit 1;; esac
           mp=${MEMPRO_EXTRA:+-mp $MEMPRO_EXTRA}      # a beta-barrel: MemPrO from the outer-membrane thickness
-          build "$mp"; code=$?
+          given="$GITHUB_WORKSPACE/plan/pose/$ID"      # the pose the weekly check accepted, if any: used as it is
+          if [ -d "$given" ]; then mp="-mpin $given"; else given=; fi
+          # (under bash -e a plain failing command would end the step here, with no exit.status and no log)
+          code=0; build "$mp" || code=$?
           # a beta-barrel can come out of MemPrO's coarse search lying flat in the membrane: count the protein's
           # membrane crossings in the built system, and rebuild once (the search starts afresh) if it has none
           if [ "$code" = 0 ] && [ -n "$MEMPRO_EXTRA" ] && [ -s "$ID.pdb" ]; then
@@ -272,7 +304,7 @@ jobs:
             if [ "$code" = 0 ] && [ "$(jq -r .ok crosscheck-1.json)" = false ]; then
               echo "::warning::$ID $MEMBRANE: the barrel does not cross the membrane upright ($(jq -r .crossings crosscheck-1.json) crossings, below the minimum); rebuilding once"
               mv trial.log trial-flat.log; keep
-              build "$mp"; code=$?
+              build "$mp" || code=$?
             fi
           fi
           # An asymmetric membrane must be the right way up: check against the entry's UniProt-decided orientation,
@@ -284,8 +316,8 @@ jobs:
             if [ "$(jq -r .ok sidecheck-1.json)" = false ]; then
               echo "::warning::$ID $MEMBRANE: built upside down for its UniProt topology; rebuilding with MemPrO -flip"
               mv trial.log trial-upside-down.log; keep
-              build "-mp $MEMPRO_EXTRA -flip"; code=$?
-              [ "$code" = 0 ] && python -I "$GITHUB_WORKSPACE/tools/memprotmd-systems/sidecheck.py" "$ID.pdb" snapshot.pdb "$EXPECT_FLIP" sidecheck-2.json
+              build "-mp $MEMPRO_EXTRA -flip" || code=$?
+              [ "$code" != 0 ] || python -I "$GITHUB_WORKSPACE/tools/memprotmd-systems/sidecheck.py" "$ID.pdb" snapshot.pdb "$EXPECT_FLIP" sidecheck-2.json
             fi
             last=$(ls sidecheck-*.json | sort | tail -1)
             jq --arg f "$last" '. + {rebuilt: ($f == "sidecheck-2.json")}' "$last" > sidecheck.json
@@ -296,6 +328,34 @@ jobs:
             if [ "$code" = 0 ] && [ "$(jq -r .ok crosscheck.json)" = false ]; then
               echo "::error::$ID $MEMBRANE: the barrel still does not cross the membrane upright after a rebuild"; code=3
             fi
+          fi
+          # the pose the build used (posecheck.py). MemPrO's own search can end badly: rebuild once, keeping the better
+          # pose; not after another rebuild, for an asymmetric membrane (built the right way up above), or without
+          # the time for a second build. A pose that is still off is recorded, and publish.py holds the entry.
+          pose() { python -I "$GITHUB_WORKSPACE/tools/memprotmd-systems/posecheck.py" "${ID}_MemPrO/Rank_1/oriented_rank_1.pdb" \
+                     "${ID}_MemPrO/Rank_1/info_rank_1.txt" "$1" ${given:+--reference "$given/oriented_rank_1.pdb.gz" "$given/info_rank_1.txt"}; }
+          if [ "$code" = 0 ] && [ -s "$ID.pdb" ]; then
+            pose posecheck.json || code=$?
+            if [ "$code" = 0 ] && [ "$(jq -r .ok posecheck.json)" = false ] && [ -z "$given$EXPECT_FLIP" ] \
+                && [ "$(wc -l < command.txt)" = 1 ] && [ "$SECONDS" -lt 7200 ]; then
+              echo "::warning::$ID $MEMBRANE: $(jq -r '.reasons | join("; ")' posecheck.json); rebuilding once"
+              cp posecheck.json posecheck-1.json; mv trial.log trial-pose.log
+              rm -rf ../first; cp -a . ../first; keep
+              again=0; build "$mp" || again=$?
+              [ "$again" = 0 ] && [ -s "$ID.pdb" ] && pose posecheck-2.json || again=1
+              if [ "$again" = 0 ] && [ "$(python -I "$GITHUB_WORKSPACE/tools/memprotmd-systems/posecheck.py" --better posecheck-1.json posecheck-2.json)" = B ] \
+                  && { [ -z "$MEMPRO_EXTRA" ] || { python -I "$GITHUB_WORKSPACE/tools/memprotmd-systems/crosscheck.py" "$ID.pdb" crosscheck.json $BARREL_STRANDS \
+                       && [ "$(jq -r .ok crosscheck.json)" = true ]; }; }; then
+                jq '. + {rebuilt: true}' posecheck-2.json > posecheck.json
+              else
+                [ ! -s posecheck-2.json ] || cp posecheck-2.json ../first/
+                cp command.txt ../first/; find . -mindepth 1 -maxdepth 1 -exec rm -rf {} +; cp -a ../first/. .; mv trial-pose.log trial.log
+                jq '. + {rebuilt: false}' posecheck-1.json > posecheck.json      # tried; the first build is kept
+              fi
+              rm -rf ../first
+              code=0      # a build that passed is kept either way (build() sets code)
+            fi
+            [ "$(jq -r .ok posecheck.json)" = true ] || echo "::warning::$ID $MEMBRANE: pose to review: $(jq -r '.reasons | join("; ")' posecheck.json)"
           fi
           echo "$code" > exit.status
           tail -n 20 trial.log
