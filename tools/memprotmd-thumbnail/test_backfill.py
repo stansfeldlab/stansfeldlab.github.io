@@ -51,6 +51,16 @@ class BackfillTest(unittest.TestCase):
         self.assertEqual(sum(call[0] == "cmp" for call in calls), 1)
 
     @patch("backfill.subprocess.run")
+    def test_replace_overwrites_an_existing_picture(self, run):
+        run.return_value = subprocess.CompletedProcess([], 0, "", "")
+        with tempfile.TemporaryDirectory() as temp_dir:
+            self.assertEqual(publish_missing("s3:pdb_000022mc", Path(temp_dir), replace=True), 1)
+        puts = [c.args[0] for c in run.call_args_list if c.args[0][:3] == ["aws", "s3api", "put-object"]]
+        self.assertEqual(len(puts), 1)
+        self.assertIn(PREFIX + "pdb_000022mc-molstar.jpg", puts[0])
+        self.assertNotIn("--if-none-match", puts[0])
+
+    @patch("backfill.subprocess.run")
     def test_list_failure_does_not_render(self, run):
         run.side_effect = subprocess.CalledProcessError(1, ["aws"], stderr="Access denied")
         with tempfile.TemporaryDirectory() as temp_dir, self.assertRaises(subprocess.CalledProcessError):
