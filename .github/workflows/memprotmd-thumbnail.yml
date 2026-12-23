@@ -35,6 +35,7 @@ jobs:
         working-directory: tools/memprotmd-thumbnail
         run: |
           npm install --no-save --ignore-scripts playwright-core@1.57.0
+          node test-dssp.mjs
           node test-live-1brx.mjs
 
   # storage_id 'test': renders a baseline entry (no simulation) from its CCD2MD DPPC system, to check that mode,
@@ -52,6 +53,7 @@ jobs:
           sparse-checkout: |
             tools/memprotmd-thumbnail
             memprotmd/molstar-gaps.mjs
+            memprotmd/dssp.mjs
           sparse-checkout-cone-mode: false
       - uses: actions/setup-node@v4
         with:
@@ -88,6 +90,7 @@ jobs:
           sparse-checkout: |
             tools/memprotmd-thumbnail
             memprotmd/molstar-gaps.mjs
+            memprotmd/dssp.mjs
           sparse-checkout-cone-mode: false
       - uses: actions/setup-node@v4
         with:

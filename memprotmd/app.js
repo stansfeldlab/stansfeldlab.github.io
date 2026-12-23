@@ -1999,8 +1999,13 @@
       if (!/\n(ATOM|HETATM)/.test('\n' + t)) throw new Error('empty');
       if (d.lipids && d.lipids.length && d.geom === undefined) { try { d.geom = sysGeom(t, d.lipids); } catch (e) { d.geom = null; } }
       /* every system is superposed on the snapshot and numbered as it is (tools/memprotmd-views), so the snapshot's
-         helices and strands, contacts, experimental overlay and binding sites apply unchanged */
-      return { url: URL.createObjectURL(new Blob([t], { type: 'text/plain' })), format: 'pdb', blob: true, ss: (m.srcMain && m.srcMain.ss) || { h: [], s: [] }, sys: d, chains: protChains(t) };
+         helices and strands, contacts, experimental overlay and binding sites apply unchanged. A baseline entry has no
+         snapshot: its helices and strands come from the first system opened, and apply to the others the same way. */
+      var ss = m.srcMain && m.srcMain.ss;
+      if (!hasSS(ss)) ss = m.sysSS || (m.sysSS = molSecondary(t));
+      return Promise.resolve(ss).then(function (ss) {
+        return { url: URL.createObjectURL(new Blob([t], { type: 'text/plain' })), format: 'pdb', blob: true, ss: ss, sys: d, chains: protChains(t) };
+      });
     });
   }
   var CON_PAL = { head: ['#eef1f6', '#f2b552', '#c8003f'], tail: ['#eef1f6', '#7fcfc0', '#0b6e60'], solvent: ['#eef1f6', '#8fb0f2', '#17397b'], lipids: ['#eef1f6', '#e58a8f', '#b2182b'], upper: ['#eef1f6', '#e0a3d8', '#7b2a8c'], lower: ['#eef1f6', '#a3c9e0', '#1c5a7d'] };
@@ -2032,6 +2037,11 @@
   function molHideGaps(viewer) {
     return import('./molstar-gaps.mjs?v=20261211').then(function (m) { return m.hidePolymerGaps(viewer); });
   }
+  /* helices and strands worked out from the coordinates (DSSP), for a system with no MemProtMD snapshot to take them from */
+  function molSecondary(t) {
+    return import('./dssp.mjs?v=20261223').then(function (m) { return m.secondary(t); }).catch(function () { return { h: [], s: [] }; });
+  }
+  function hasSS(ss) { return !!ss && (ss.h.length > 0 || ss.s.length > 0); }
   function fetchText(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }); }
   function pdbLines(t, f) { t.split('\n').forEach(function (l) { var k = l.slice(0, 6); if (k === 'ATOM  ' || k === 'HETATM') f(l); }); }
   /* lipids left outside the bilayer (stuck to a large soluble domain, or adrift in the water): drop any whose
@@ -2756,6 +2766,7 @@
       t.push((sd.note || SYS_NOTE[sd.key]) + (sd.key === 'memprod' && sd.range ? ' (±' + sd.range + ' Å).' : '') + (PEND[MOL.pdb] ? ' Superposed on the protein as built.' : ' Superposed on the MemProtMD snapshot.'));
       if (sd.status !== 'validated') t.push('Preview: not yet validated.');
       if (g === 'subunit') t.push(subunitNote(MOL.src));
+      else if (!g && hasSS(MOL.src.ss)) t.push('Helices in blue, strands in green.');
       else if (g) t.push('Protein coloured by the MemProtMD simulation\'s average occupancy within 6 Å, pale to strong.');
       if (cnote) t.push(cnote);
       n.textContent = t.join(' ');
