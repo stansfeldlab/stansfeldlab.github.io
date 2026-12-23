@@ -1551,10 +1551,6 @@
    ],
    "ligands": [
     {
-     "ligand_id": "CLA",
-     "description": "CHLOROPHYLL A"
-    },
-    {
      "ligand_id": "PQN",
      "description": "PHYLLOQUINONE"
     },
@@ -1571,14 +1567,6 @@
      "description": "IRON/SULFUR CLUSTER"
     },
     {
-     "ligand_id": "DGD",
-     "description": "DIGALACTOSYL DIACYL GLYCEROL (DGDG)"
-    },
-    {
-     "ligand_id": "LMG",
-     "description": "1,2-DISTEAROYL-MONOGALACTOSYL-DIGLYCERIDE"
-    },
-    {
      "ligand_id": "CHL",
      "description": "CHLOROPHYLL B"
     },
@@ -1589,6 +1577,18 @@
     {
      "ligand_id": "XAT",
      "description": "(3S,5R,6S,3'S,5'R,6'S)-5,6,5',6'-DIEPOXY-5,6,5',6'- TETRAHYDRO-BETA,BETA-CAROTENE-3,3'-DIOL"
+    },
+    {
+     "ligand_id": "LMG",
+     "description": "1,2-DISTEAROYL-MONOGALACTOSYL-DIGLYCERIDE"
+    },
+    {
+     "ligand_id": "DGD",
+     "description": "DIGALACTOSYL DIACYL GLYCEROL (DGDG)"
+    },
+    {
+     "ligand_id": "CLA",
+     "description": "CHLOROPHYLL A"
     }
    ],
    "primary_citation": {
@@ -8899,28 +8899,28 @@
    "resolution": 3.37,
    "entities": [
     {
-     "chains": "e",
+     "chains": "A,B,C",
      "refs": [
       {
        "db": "UniProt",
-       "accession": "A0A2H1W910",
-       "key": "UniProt|A0A2H1W910"
+       "accession": "A0A2H1W1X7",
+       "key": "UniProt|A0A2H1W1X7"
       }
      ],
      "type": "Protein",
-     "description": "ATP synthase subunit e, mitochondrial"
+     "description": "ATP synthase subunit alpha"
     },
     {
-     "chains": "r",
+     "chains": "b",
      "refs": [
       {
        "db": "UniProt",
-       "accession": "A0A2H1WBL5",
-       "key": "UniProt|A0A2H1WBL5"
+       "accession": "A0A2H1WII3",
+       "key": "UniProt|A0A2H1WII3"
       }
      ],
      "type": "Protein",
-     "description": "ATP synthase subunit gamma"
+     "description": "ATP synthase subunit b"
     },
     {
      "chains": "d",
@@ -8935,16 +8935,64 @@
      "description": "ATP synthase subunit d, mitochondrial"
     },
     {
-     "chains": "b",
+     "chains": "r",
      "refs": [
       {
        "db": "UniProt",
-       "accession": "A0A2H1WII3",
-       "key": "UniProt|A0A2H1WII3"
+       "accession": "A0A2H1WBL5",
+       "key": "UniProt|A0A2H1WBL5"
       }
      ],
      "type": "Protein",
-     "description": "ATP synthase subunit b"
+     "description": "ATP synthase subunit gamma"
+    },
+    {
+     "chains": "g",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A2H1W5F6",
+       "key": "UniProt|A0A2H1W5F6"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP synthase subunit"
+    },
+    {
+     "chains": "l",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A2H1VRJ0",
+       "key": "UniProt|A0A2H1VRJ0"
+      }
+     ],
+     "type": "Protein",
+     "description": "SFRICE_001955"
+    },
+    {
+     "chains": "p",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P08183",
+       "key": "UniProt|P08183"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-dependent translocase ABCB1"
+    },
+    {
+     "chains": "e",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A2H1W910",
+       "key": "UniProt|A0A2H1W910"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP synthase subunit e, mitochondrial"
     },
     {
      "chains": "J,K,L,M,N,O,P,Q",
@@ -8995,18 +9043,6 @@
      "description": "ATP synthase subunit beta"
     },
     {
-     "chains": "p",
-     "refs": [
-      {
-       "db": "UniProt",
-       "accession": "P08183",
-       "key": "UniProt|P08183"
-      }
-     ],
-     "type": "Protein",
-     "description": "ATP-dependent translocase ABCB1"
-    },
-    {
      "chains": "t",
      "refs": [
       {
@@ -9043,18 +9079,6 @@
      "description": "ATP synthase protein 8"
     },
     {
-     "chains": "l",
-     "refs": [
-      {
-       "db": "UniProt",
-       "accession": "A0A2H1VRJ0",
-       "key": "UniProt|A0A2H1VRJ0"
-      }
-     ],
-     "type": "Protein",
-     "description": "SFRICE_001955"
-    },
-    {
      "chains": "f",
      "refs": [
       {
@@ -9077,40 +9101,16 @@
      ],
      "type": "Protein",
      "description": "ATP synthase subunit O, mitochondrial"
-    },
-    {
-     "chains": "g",
-     "refs": [
-      {
-       "db": "UniProt",
-       "accession": "A0A2H1W5F6",
-       "key": "UniProt|A0A2H1W5F6"
-      }
-     ],
-     "type": "Protein",
-     "description": "ATP synthase subunit"
-    },
-    {
-     "chains": "A,B,C",
-     "refs": [
-      {
-       "db": "UniProt",
-       "accession": "A0A2H1W1X7",
-       "key": "UniProt|A0A2H1W1X7"
-      }
-     ],
-     "type": "Protein",
-     "description": "ATP synthase subunit alpha"
     }
    ],
    "ligands": [
     {
-     "ligand_id": "ADP",
-     "description": "ADENOSINE-5'-DIPHOSPHATE"
-    },
-    {
      "ligand_id": "ATP",
      "description": "ADENOSINE-5'-TRIPHOSPHATE"
+    },
+    {
+     "ligand_id": "ADP",
+     "description": "ADENOSINE-5'-DIPHOSPHATE"
     }
    ],
    "primary_citation": {
@@ -9691,6 +9691,78 @@
    "resolution": 3.34,
    "entities": [
     {
+     "chains": "A,B,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A2H1W1X7",
+       "key": "UniProt|A0A2H1W1X7"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP synthase subunit alpha"
+    },
+    {
+     "chains": "6",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A2H1W3L0",
+       "key": "UniProt|A0A2H1W3L0"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP synthase-coupling factor 6, mitochondrial"
+    },
+    {
+     "chains": "J,K,L,M,N,O,P,Q",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A2H1W6R3",
+       "key": "UniProt|A0A2H1W6R3"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATPase protein 9"
+    },
+    {
+     "chains": "d",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A2H1W3Y3",
+       "key": "UniProt|A0A2H1W3Y3"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP synthase subunit d, mitochondrial"
+    },
+    {
+     "chains": "l",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A2H1VRJ0",
+       "key": "UniProt|A0A2H1VRJ0"
+      }
+     ],
+     "type": "Protein",
+     "description": "SFRICE_001955"
+    },
+    {
+     "chains": "s",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A2H1VA11",
+       "key": "UniProt|A0A2H1VA11"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP synthase subunit delta, mitochondrial"
+    },
+    {
      "chains": "r",
      "refs": [
       {
@@ -9715,18 +9787,6 @@
      "description": "ATP synthase subunit e, mitochondrial"
     },
     {
-     "chains": "d",
-     "refs": [
-      {
-       "db": "UniProt",
-       "accession": "A0A2H1W3Y3",
-       "key": "UniProt|A0A2H1W3Y3"
-      }
-     ],
-     "type": "Protein",
-     "description": "ATP synthase subunit d, mitochondrial"
-    },
-    {
      "chains": "b",
      "refs": [
       {
@@ -9737,30 +9797,6 @@
      ],
      "type": "Protein",
      "description": "ATP synthase subunit b"
-    },
-    {
-     "chains": "J,K,L,M,N,O,P,Q",
-     "refs": [
-      {
-       "db": "UniProt",
-       "accession": "A0A2H1W6R3",
-       "key": "UniProt|A0A2H1W6R3"
-      }
-     ],
-     "type": "Protein",
-     "description": "ATPase protein 9"
-    },
-    {
-     "chains": "6",
-     "refs": [
-      {
-       "db": "UniProt",
-       "accession": "A0A2H1W3L0",
-       "key": "UniProt|A0A2H1W3L0"
-      }
-     ],
-     "type": "Protein",
-     "description": "ATP synthase-coupling factor 6, mitochondrial"
     },
     {
      "chains": "a",
@@ -9811,18 +9847,6 @@
      "description": "Protein stunted isoform X1"
     },
     {
-     "chains": "s",
-     "refs": [
-      {
-       "db": "UniProt",
-       "accession": "A0A2H1VA11",
-       "key": "UniProt|A0A2H1VA11"
-      }
-     ],
-     "type": "Protein",
-     "description": "ATP synthase subunit delta, mitochondrial"
-    },
-    {
      "chains": "8",
      "refs": [
       {
@@ -9833,18 +9857,6 @@
      ],
      "type": "Protein",
      "description": "ATP synthase protein 8"
-    },
-    {
-     "chains": "l",
-     "refs": [
-      {
-       "db": "UniProt",
-       "accession": "A0A2H1VRJ0",
-       "key": "UniProt|A0A2H1VRJ0"
-      }
-     ],
-     "type": "Protein",
-     "description": "SFRICE_001955"
     },
     {
      "chains": "f",
@@ -9881,28 +9893,16 @@
      ],
      "type": "Protein",
      "description": "ATP synthase subunit"
-    },
-    {
-     "chains": "A,B,C",
-     "refs": [
-      {
-       "db": "UniProt",
-       "accession": "A0A2H1W1X7",
-       "key": "UniProt|A0A2H1W1X7"
-      }
-     ],
-     "type": "Protein",
-     "description": "ATP synthase subunit alpha"
     }
    ],
    "ligands": [
     {
-     "ligand_id": "ADP",
-     "description": "ADENOSINE-5'-DIPHOSPHATE"
-    },
-    {
      "ligand_id": "ATP",
      "description": "ADENOSINE-5'-TRIPHOSPHATE"
+    },
+    {
+     "ligand_id": "ADP",
+     "description": "ADENOSINE-5'-DIPHOSPHATE"
     }
    ],
    "primary_citation": {
@@ -20241,12 +20241,12 @@
    ],
    "ligands": [
     {
-     "ligand_id": "ADP",
-     "description": "ADENOSINE-5'-DIPHOSPHATE"
-    },
-    {
      "ligand_id": "ATP",
      "description": "ADENOSINE-5'-TRIPHOSPHATE"
+    },
+    {
+     "ligand_id": "ADP",
+     "description": "ADENOSINE-5'-DIPHOSPHATE"
     }
    ],
    "primary_citation": {
