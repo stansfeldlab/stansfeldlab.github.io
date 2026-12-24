@@ -42,6 +42,7 @@ from mempro.topology import AA_RESNAMES as AA  # noqa: E402
 from mempro.MemPrO import membrane_side  # noqa: E402
 
 HALF = 19.0
+UNANIMOUS_DOMAINS = 8   # domains that all agree may decide on their own, whatever the coverage
 SNAPSHOT = 'https://memprotmd.bioch.ox.ac.uk/data/memprotmd/simulations/{}_default_dppc/files/structures/web_vis.pdb'
 LIPIDS = {'DPP', 'DPPC'}
 NOT_PROTEIN = LIPIDS | {'W', 'SOL', 'HOH', 'TIP3', 'NA', 'CL', 'ION', 'NA+', 'CL-', 'K', 'SOD', 'CLA'}
@@ -192,7 +193,13 @@ def orient(entry_path, storage):
     out['rules'] = {'side': int(side), 'reasons': reasons, 'warning': warning}
 
     agree, conflict, cover = counts['agree'], counts['conflict'], counts['membrane_coverage']
-    if agree + conflict >= 2 and not (agree and conflict) and cover >= 0.5:
+    # UniProt decides when its domains all agree with one another and either they were scored on chains holding at
+    # least half the residues inside the membrane, or there are at least UNANIMOUS_DOMAINS of them. The coverage rule
+    # keeps a small partner subunit from deciding for the protein it binds; in a large complex most chains carry no
+    # topology at all, so coverage stays low however good the evidence is (7TNK and 8WX4: 16 and 14 domains agreeing,
+    # coverage 0.49). The same rule decides a new entry before it is built (tools/memprotmd-weekly/sidedness.py).
+    total = agree + conflict
+    if total >= 2 and not (agree and conflict) and (cover >= 0.5 or total >= UNANIMOUS_DOMAINS):
         flip = bool(conflict)
         if side and not warning and (side < 0) != flip:
             out['review'] = "MemPrO's rules decide the other way: " + '; '.join(reasons)
@@ -202,7 +209,7 @@ def orient(entry_path, storage):
     if side and not warning:
         return {**out, 'flip': side < 0, 'source': 'rules', 'reason': '; '.join(reasons)}
     why = ('UniProt domains disagree' if agree and conflict else
-           f'UniProt covers {cover:.0%} of the residues within the membrane' if agree + conflict >= 2 else
+           f'UniProt covers {cover:.0%} of the residues within the membrane' if total >= 2 else
            'no UniProt topology for these chains')
     return {**out, 'flip': None, 'source': None,
             'reason': f"{why}; MemPrO's rules: {warning or 'no decision'}"}
