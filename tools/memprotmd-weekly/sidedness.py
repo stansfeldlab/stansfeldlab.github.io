@@ -12,9 +12,14 @@ The evidence is the same as the site's (tools/memprotmd-orientation/orient.py), 
 
   uniprot   UniProt's topological domains (mempro.uniprot_side), scored against the heights of the residues that
             carry them. Accessions come from the deposited CIF (its _struct_ref records). The call is taken when at
-            least MIN_DOMAINS domains were scored, they all agree or all conflict, and the chains they were scored
-            on hold at least MIN_COVERAGE of the residues inside the membrane (a small partner subunit must not
-            decide for the protein it binds).
+            least MIN_DOMAINS domains were scored, they all agree or all conflict, and either the chains they were
+            scored on hold at least MIN_COVERAGE of the residues inside the membrane, or at least
+            UNANIMOUS_DOMAINS domains were scored. The coverage rule keeps a small partner subunit from
+            deciding for the protein it binds; the second way in is for a large complex, where most chains
+            carry no topology annotation at all and coverage stays low however good the evidence is. On the
+            79 poses of 2026-12-23, coverage alone left 30 entries to MemPrO: about thirty copies of one
+            complex, each scoring 12 domains one way and none the other. 9URA scored 12 the other way from
+            its siblings, with MemPrO's own rules agreeing that it was upside down.
   rules     otherwise MemPrO's own decision, which the pose already follows: the pose is kept.
 
 Writes OUT.json: {side_evidence, flip, reason, ...}; with --apply, writes the pose with the protein turned 180
@@ -33,6 +38,7 @@ from mempro.topology import AA_RESNAMES as AA
 
 MIN_DOMAINS = 2
 MIN_COVERAGE = 0.5
+UNANIMOUS_DOMAINS = 8
 BREAK = 4.3      # A between neighbouring backbone beads: a new chain or a gap
 
 
@@ -129,16 +135,19 @@ def decide(cif, oriented, info):
     record['rules'] = {'side': int(side), 'reasons': reasons, 'warning': warning}
 
     agree, conflict, cover = counts['agree'], counts['conflict'], counts['membrane_coverage']
-    if agree + conflict >= MIN_DOMAINS and not (agree and conflict) and cover >= MIN_COVERAGE:
+    total = agree + conflict
+    if total >= MIN_DOMAINS and not (agree and conflict) and (cover >= MIN_COVERAGE or total >= UNANIMOUS_DOMAINS):
         flip = bool(conflict)
+        how = ('' if cover >= MIN_COVERAGE else
+               f', under the usual {MIN_COVERAGE:.0%}, but all {total} domains agree with one another')
         record.update(flip=flip, side_evidence='uniprot',
                       reason=f'UniProt topology: {agree} domain(s) agree with the pose, {conflict} conflict; the '
-                             f'scored chains hold {cover:.0%} of the residues within the membrane')
+                             f'scored chains hold {cover:.0%} of the residues within the membrane{how}')
         if side and not warning and (side < 0) != flip:
             record['review'] = "MemPrO's rules decide the other way: " + '; '.join(reasons)
         return record
     why = ('UniProt domains disagree' if agree and conflict else
-           f'UniProt covers {cover:.0%} of the residues within the membrane' if agree + conflict >= MIN_DOMAINS else
+           f'UniProt covers {cover:.0%} of the residues within the membrane' if total >= MIN_DOMAINS else
            'no UniProt topology for these chains')
     record.update(flip=False, side_evidence='rules',
                   reason=f"{why}; MemPrO's own call is kept ({'; '.join(reasons) or warning or 'no decision'})")
