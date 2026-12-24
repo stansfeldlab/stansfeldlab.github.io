@@ -5419,6 +5419,347 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "22rf": {
+  "ref": {
+   "title": "PTH1R (T410P) Ligand Free: Gs Complex",
+   "first_published": "2026-12-02",
+   "keywords": [
+    "GPCR",
+    "PTH1",
+    "Membrane bound",
+    "peptide hormone",
+    "ligand free",
+    "MEMBRANE PROTEIN",
+    "MEMBRANE PROTEIN-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Russel, I.C.",
+    "Belousoff, M.J.",
+    "Sexton, P.",
+    "Wootten, D."
+   ],
+   "resolution": 3.3,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q03431",
+       "key": "UniProt|Q03431"
+      }
+     ],
+     "type": "Protein",
+     "description": "Parathyroid hormone/parathyroid hormone-related peptide receptor"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody35"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural and biochemical impact of clinically relevant constitutively active parathyroid hormone receptor 1 mutations.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2602869123",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-24",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "22sa": {
+  "ref": {
+   "title": "human KCNQ2-CaM-c60 complex in the presence of PIP2",
+   "first_published": "2026-12-02",
+   "keywords": [
+    "voltage-gated potassium channel",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Yang, Z.",
+    "Guo, J."
+   ],
+   "resolution": 3.1,
+   "entities": [
+    {
+     "chains": "E,F,G,H",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0DP23",
+       "key": "UniProt|P0DP23"
+      }
+     ],
+     "type": "Protein",
+     "description": "Calmodulin-1"
+    },
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O43526",
+       "key": "UniProt|O43526"
+      }
+     ],
+     "type": "Protein",
+     "description": "Isoform 3 of Potassium voltage-gated channel subfamily KQT member 2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1E4S",
+     "description": "~{N}-[2-azanyl-3-fluoranyl-4-[[4-(trifluoromethyl)phenyl]methylamino]phenyl]-3,3-dimethyl-butanamide"
+    },
+    {
+     "ligand_id": "PIO",
+     "description": "[(2R)-2-octanoyloxy-3-[oxidanyl-[(1R,2R,3S,4R,5R,6S)-2,3,6-tris(oxidanyl)-4,5-diphosphonooxy-cyclohexyl]oxy-phosphoryl]oxy-propyl] octanoate"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular Basis for Activation to Inhibition Switching in Kv7.2 Channel Modulators.",
+    "journal": "Angew.Chem.Int.Ed.Engl.",
+    "DOI": "10.1002/anie.7948330",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-24",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "22sb": {
+  "ref": {
+   "title": "human KCNQ2-CaM-c106 complex.",
+   "first_published": "2026-12-02",
+   "keywords": [
+    "voltage-gated potassium channel",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Yang, Z.",
+    "Guo, J."
+   ],
+   "resolution": 3.0,
+   "entities": [
+    {
+     "chains": "E,F,G,H",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0DP23",
+       "key": "UniProt|P0DP23"
+      }
+     ],
+     "type": "Protein",
+     "description": "Calmodulin-1"
+    },
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O43526",
+       "key": "UniProt|O43526"
+      }
+     ],
+     "type": "Protein",
+     "description": "Isoform 3 of Potassium voltage-gated channel subfamily KQT member 2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1E4T",
+     "description": "~{N}-[2-azanyl-4-[[4-(trifluoromethyl)phenyl]methylamino]phenyl]-2,2-diphenyl-ethanamide"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular Basis for Activation to Inhibition Switching in Kv7.2 Channel Modulators.",
+    "journal": "Angew.Chem.Int.Ed.Engl.",
+    "DOI": "10.1002/anie.7948330",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-24",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "22uj": {
   "ref": {
    "title": "Cryo-EM structure of B0AT2 in apo state",
@@ -5829,6 +6170,568 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "23bc": {
+  "ref": {
+   "title": "Cryo-EM structure of 5-HT transporter",
+   "first_published": "2026-11-25",
+   "keywords": [
+    "5-HT transporter",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Jiang, D.H.",
+    "Chen, H.W."
+   ],
+   "resolution": 2.86,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P31645",
+       "key": "UniProt|P31645"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium-dependent serotonin transporter"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CL",
+     "description": "CHLORIDE ION"
+    },
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    },
+    {
+     "ligand_id": "29J",
+     "description": "4-[(1R)-2-(dimethylamino)-1-(1-hydroxycyclohexyl)ethyl]phenol"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of 5-HT transporter",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-24",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "23be": {
+  "ref": {
+   "title": "Cryo-EM structure of 5HT transporter",
+   "first_published": "2026-11-25",
+   "keywords": [
+    "Transporter protein",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Jiang, D.H.",
+    "Chen, H.W."
+   ],
+   "resolution": 3.18,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P31645",
+       "key": "UniProt|P31645"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium-dependent serotonin transporter"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1EA3",
+     "description": "[4-[(1~{R})-2-(dimethylamino)-1-(1-oxidanylcyclohexyl)ethyl]phenyl] 4-methylbenzoate"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of 5HT transporter",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-24",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "23bi": {
+  "ref": {
+   "title": "Cryo-EM structure of norepinephrine transporter",
+   "first_published": "2026-11-25",
+   "keywords": [
+    "norepinephrine transporter",
+    "SURFACTANT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Jiang, D.H.",
+    "Chen, H.W."
+   ],
+   "resolution": 3.18,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P23975",
+       "key": "UniProt|P23975"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium-dependent noradrenaline transporter"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1EA3",
+     "description": "[4-[(1~{R})-2-(dimethylamino)-1-(1-oxidanylcyclohexyl)ethyl]phenyl] 4-methylbenzoate"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of norepinephrine transporter",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-24",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "23bj": {
+  "ref": {
+   "title": "Cryo-EM structure of dopamine transporter",
+   "first_published": "2026-11-25",
+   "keywords": [
+    "dopamine transporter",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Jiang, D.H.",
+    "Chen, H.W."
+   ],
+   "resolution": 3.41,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q01959",
+       "key": "UniProt|Q01959"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium-dependent dopamine transporter"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of dopamine transporter",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-24",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "23cb": {
+  "ref": {
+   "title": "Cryo-EM structure of 5ht transporter",
+   "first_published": "2026-11-25",
+   "keywords": [
+    "5ht transporter",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Jiang, D.H.",
+    "Chen, H.W."
+   ],
+   "resolution": 3.4,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P31645",
+       "key": "UniProt|P31645"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium-dependent serotonin transporter"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "92S",
+     "description": "1-(4-fluorophenyl)-4-[(10~{R},15~{S})-4-methyl-1,4,12-triazatetracyclo[7.6.1.0^{5,16}.0^{10,15}]hexadeca-5,7,9(16)-trien-12-yl]butan-1-one"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of 5ht transporter",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-24",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "23cc": {
+  "ref": {
+   "title": "Cryo-EM structure of norepinephrine transporter",
+   "first_published": "2026-11-25",
+   "keywords": [
+    "norepinephrine transporter",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Jiang, D.H.",
+    "Chen, H.W."
+   ],
+   "resolution": 2.99,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P23975",
+       "key": "UniProt|P23975"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium-dependent noradrenaline transporter"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "92S",
+     "description": "1-(4-fluorophenyl)-4-[(10~{R},15~{S})-4-methyl-1,4,12-triazatetracyclo[7.6.1.0^{5,16}.0^{10,15}]hexadeca-5,7,9(16)-trien-12-yl]butan-1-one"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of norepinephrine transporter",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-24",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "23ce": {
+  "ref": {
+   "title": "Cryo-EM structure of norepinephrine transporter",
+   "first_published": "2026-11-25",
+   "keywords": [
+    "norepinephrine transporter",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Jiang, D.H.",
+    "Chen, H.W."
+   ],
+   "resolution": 3.33,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P23975",
+       "key": "UniProt|P23975"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium-dependent noradrenaline transporter"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of norepinephrine transporter",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-24",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "23ck": {
+  "ref": {
+   "title": "Cryo-EM structure of dopamine transporter",
+   "first_published": "2026-11-25",
+   "keywords": [
+    "dopamine transporter",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Jiang, D.H.",
+    "Chen, H.W."
+   ],
+   "resolution": 3.58,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q01959",
+       "key": "UniProt|Q01959"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium-dependent dopamine transporter"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of dopamine transporter",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-24",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "23cn": {
+  "ref": {
+   "title": "Cryo-EM structure of AtGTR1 apo at pH 6.0",
+   "first_published": "2026-11-25",
+   "keywords": [
+    "transporter",
+    "PROTEIN TRANSPORT"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Li, S.",
+    "Nan, J."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q944G5",
+       "key": "UniProt|Q944G5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Protein NRT1/ PTR FAMILY 2.10"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of glucosinolate recognition and polyspecific transport by the glucosinolate transporter GTR1.",
+    "journal": "J.Biol.Chem.",
+    "DOI": "10.1016/j.jbc.2026.113190",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-24",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "23ct": {
   "ref": {
    "title": "Cryo-EM structure of fungi fks1 in complex with inhibitor",
@@ -5910,6 +6813,474 @@
    }
   ],
   "added": "2026-12-23",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "23cz": {
+  "ref": {
+   "title": "Cryo-EM structure of AtGTR1 in complex with I3M at pH 8.0",
+   "first_published": "2026-11-25",
+   "keywords": [
+    "transporter",
+    "PROTEIN TRANSPORT"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Li, S.",
+    "Nan, J."
+   ],
+   "resolution": 3.66,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q944G5",
+       "key": "UniProt|Q944G5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Protein NRT1/ PTR FAMILY 2.10"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1EPL",
+     "description": "[(2~{S},3~{R},4~{S},5~{S},6~{R})-6-(hydroxymethyl)-3,4,5-tris(oxidanyl)oxan-2-yl] 2-(1~{H}-indol-3-yl)-~{N}-sulfooxy-ethanimidothioate"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of glucosinolate recognition and polyspecific transport by the glucosinolate transporter GTR1.",
+    "journal": "J.Biol.Chem.",
+    "DOI": "10.1016/j.jbc.2026.113190",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-24",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "23da": {
+  "ref": {
+   "title": "Cryo-EM structure of AtGTR1 apo at pH 8.0",
+   "first_published": "2026-11-25",
+   "keywords": [
+    "transporter",
+    "PROTEIN TRANSPORT"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Li, S.",
+    "Nan, J."
+   ],
+   "resolution": 3.4,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q944G5",
+       "key": "UniProt|Q944G5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Protein NRT1/ PTR FAMILY 2.10"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of glucosinolate recognition and polyspecific transport by the glucosinolate transporter GTR1.",
+    "journal": "J.Biol.Chem.",
+    "DOI": "10.1016/j.jbc.2026.113190",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-24",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "23db": {
+  "ref": {
+   "title": "Cryo-EM structure of AtGTR1 in complex with I3M at pH 6.0",
+   "first_published": "2026-11-25",
+   "keywords": [
+    "transporter",
+    "PROTEIN TRANSPORT"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Li, S.",
+    "Nan, J."
+   ],
+   "resolution": 3.26,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q944G5",
+       "key": "UniProt|Q944G5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Protein NRT1/ PTR FAMILY 2.10"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1EPL",
+     "description": "[(2~{S},3~{R},4~{S},5~{S},6~{R})-6-(hydroxymethyl)-3,4,5-tris(oxidanyl)oxan-2-yl] 2-(1~{H}-indol-3-yl)-~{N}-sulfooxy-ethanimidothioate"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of glucosinolate recognition and polyspecific transport by the glucosinolate transporter GTR1.",
+    "journal": "J.Biol.Chem.",
+    "DOI": "10.1016/j.jbc.2026.113190",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-24",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "23kk": {
+  "ref": {
+   "title": "LHCP-CP29 complex from Mesostigma viride.",
+   "first_published": "2026-11-25",
+   "keywords": [
+    "LHCP",
+    "CP29",
+    "Photosynthesis"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Bai, T.Y.",
+    "Mao, Z.Y.",
+    "Qian, P.",
+    "Wang, Y.M.",
+    "Tian, L.R."
+   ],
+   "resolution": 2.86,
+   "entities": [
+    {
+     "chains": "u",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A2SY24",
+       "key": "UniProt|A2SY24"
+      }
+     ],
+     "type": "Protein",
+     "description": "Chlorophyll a-b binding protein, chloroplastic"
+    },
+    {
+     "chains": "Y",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A2SY26",
+       "key": "UniProt|A2SY26"
+      }
+     ],
+     "type": "Protein",
+     "description": "Chlorophyll a-b binding protein, chloroplastic"
+    },
+    {
+     "chains": "0",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A2SY27",
+       "key": "UniProt|A2SY27"
+      }
+     ],
+     "type": "Protein",
+     "description": "Chlorophyll a-b binding protein, chloroplastic"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "LUT",
+     "description": "(3R,3'R,6S)-4,5-DIDEHYDRO-5,6-DIHYDRO-BETA,BETA-CAROTENE-3,3'-DIOL"
+    },
+    {
+     "ligand_id": "LMN",
+     "description": "Lauryl Maltose Neopentyl Glycol"
+    },
+    {
+     "ligand_id": "0UR",
+     "description": "Siphonein"
+    },
+    {
+     "ligand_id": "0IE",
+     "description": "Siphonaxanthin"
+    },
+    {
+     "ligand_id": "CHL",
+     "description": "CHLOROPHYLL B"
+    },
+    {
+     "ligand_id": "CLA",
+     "description": "CHLOROPHYLL A"
+    },
+    {
+     "ligand_id": "NEX",
+     "description": "(1R,3R)-6-{(3E,5E,7E,9E,11E,13E,15E,17E)-18-[(1S,4R,6R)-4-HYDROXY-2,2,6-TRIMETHYL-7-OXABICYCLO[4.1.0]HEPT-1-YL]-3,7,12,16-TETRAMETHYLOCTADECA-1,3,5,7,9,11,13,15,17-NONAENYLIDENE}-1,5,5-TRIMETHYLCYCLOHEXANE-1,3-DIOL"
+    },
+    {
+     "ligand_id": "LMG",
+     "description": "1,2-DISTEAROYL-MONOGALACTOSYL-DIGLYCERIDE"
+    },
+    {
+     "ligand_id": "LHG",
+     "description": "1,2-DIPALMITOYL-PHOSPHATIDYL-GLYCEROLE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into light harvesting and photosystem II evolution in the basal streptophyte Mesostigma viride.",
+    "journal": "Sci Adv",
+    "DOI": "10.1126/sciadv.aej8837",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "Y"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "u"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "Y",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "u",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-24",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "23km": {
+  "ref": {
+   "title": "LHCP-CP29 complex from Mesostigma viride.",
+   "first_published": "2026-11-25",
+   "keywords": [
+    "LHCP",
+    "CP29",
+    "Photosynthesis"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Bai, T.Y.",
+    "Mao, Z.Y.",
+    "Qian, P.",
+    "Wang, Y.M.",
+    "Tian, L.R."
+   ],
+   "resolution": 2.94,
+   "entities": [
+    {
+     "chains": "y",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A2SY26",
+       "key": "UniProt|A2SY26"
+      }
+     ],
+     "type": "Protein",
+     "description": "Chlorophyll a-b binding protein, chloroplastic"
+    },
+    {
+     "chains": "U",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A2SY24",
+       "key": "UniProt|A2SY24"
+      }
+     ],
+     "type": "Protein",
+     "description": "Chlorophyll a-b binding protein, chloroplastic"
+    },
+    {
+     "chains": "1",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A2SY27",
+       "key": "UniProt|A2SY27"
+      }
+     ],
+     "type": "Protein",
+     "description": "Chlorophyll a-b binding protein, chloroplastic"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "LMG",
+     "description": "1,2-DISTEAROYL-MONOGALACTOSYL-DIGLYCERIDE"
+    },
+    {
+     "ligand_id": "0IE",
+     "description": "Siphonaxanthin"
+    },
+    {
+     "ligand_id": "LUT",
+     "description": "(3R,3'R,6S)-4,5-DIDEHYDRO-5,6-DIHYDRO-BETA,BETA-CAROTENE-3,3'-DIOL"
+    },
+    {
+     "ligand_id": "0UR",
+     "description": "Siphonein"
+    },
+    {
+     "ligand_id": "CHL",
+     "description": "CHLOROPHYLL B"
+    },
+    {
+     "ligand_id": "CLA",
+     "description": "CHLOROPHYLL A"
+    },
+    {
+     "ligand_id": "NEX",
+     "description": "(1R,3R)-6-{(3E,5E,7E,9E,11E,13E,15E,17E)-18-[(1S,4R,6R)-4-HYDROXY-2,2,6-TRIMETHYL-7-OXABICYCLO[4.1.0]HEPT-1-YL]-3,7,12,16-TETRAMETHYLOCTADECA-1,3,5,7,9,11,13,15,17-NONAENYLIDENE}-1,5,5-TRIMETHYLCYCLOHEXANE-1,3-DIOL"
+    },
+    {
+     "ligand_id": "LMN",
+     "description": "Lauryl Maltose Neopentyl Glycol"
+    },
+    {
+     "ligand_id": "LHG",
+     "description": "1,2-DIPALMITOYL-PHOSPHATIDYL-GLYCEROLE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into light harvesting and photosystem II evolution in the basal streptophyte Mesostigma viride.",
+    "journal": "Sci Adv",
+    "DOI": "10.1126/sciadv.aej8837",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "U"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "y"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "U",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "y",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-24",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -6480,6 +7851,104 @@
    }
   ],
   "added": "2026-12-23",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "24ho": {
+  "ref": {
+   "title": "Cryo-EM structure of Corndog Mycobacteriophage baseplate",
+   "first_published": "2026-11-25",
+   "keywords": [
+    "Baseplate complex",
+    "VIRAL PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Tewary, S.K.",
+    "Ho, M.C.",
+    "Lowary, T.L.",
+    "Wang, H.C.",
+    "Tsai, L.A.",
+    "Shen, M.C.",
+    "Maharana, J."
+   ],
+   "resolution": 2.74,
+   "entities": [
+    {
+     "chains": "G,H,I,J,K,L",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q856N6",
+       "key": "UniProt|Q856N6"
+      }
+     ],
+     "type": "Protein",
+     "description": "DUF7257 domain-containing protein"
+    },
+    {
+     "chains": "A,B,C,D,E,F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "S5YLL3",
+       "key": "UniProt|S5YLL3"
+      }
+     ],
+     "type": "Protein",
+     "description": "Major tail subunit"
+    },
+    {
+     "chains": "P,Q,R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q856N3",
+       "key": "UniProt|Q856N3"
+      }
+     ],
+     "type": "Protein",
+     "description": "Minor tail protein"
+    },
+    {
+     "chains": "S,T,U,V,W,X,Y,Z,a,b,c,d,e,f,g,h,i,j",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q856N4",
+       "key": "UniProt|Q856N4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Minor tail protein"
+    },
+    {
+     "chains": "M,N,O",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q856N5",
+       "key": "UniProt|Q856N5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Minor tail protein"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM reveals conserved baseplate-architecture and distinct accessory-protein assemblies in mycobacteriophages Claus, Corndog and Mysterious.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-026-79213-1",
+    "year": "2026"
+   }
+  },
+  "chains": [],
+  "added": "2026-12-24",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
