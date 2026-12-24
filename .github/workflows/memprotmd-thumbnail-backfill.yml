@@ -70,6 +70,7 @@ jobs:
           sparse-checkout: |
             tools/memprotmd-thumbnail
             memprotmd/molstar-gaps.mjs
+            memprotmd/dssp.mjs
           sparse-checkout-cone-mode: false
       - uses: actions/setup-node@v4
         with:

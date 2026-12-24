@@ -1,6 +1,7 @@
 import { chromium } from 'playwright-core';
 import { prepare, sceneFor } from './scene.mjs';
 import { hidePolymerGaps } from '../../memprotmd/molstar-gaps.mjs';
+import { secondary } from '../../memprotmd/dssp.mjs';
 import fs from 'node:fs/promises';
 
 // Use the simulation folder's exact basename before "_default_dppc"; or s3:<entry ID> for an entry with no MemProtMD
@@ -43,8 +44,10 @@ if (fromS3) {
   const composition = entry.ok ? (await entry.json()).sim?.composition : {};
   names = Object.keys(composition ?? {});
 }
-const { pdb, ss } = prepare(source);
+let { pdb, ss } = prepare(source);
 if (!/^ATOM  /m.test(pdb)) throw Error('Snapshot has no protein atom records');
+// no helix and strand records (a CCD2MD system): work them out from the coordinates, as the 3D view does
+if (!ss.h.length && !ss.s.length) ss = secondary(pdb);
 const scene = sceneFor('http://render.test/clean.pdb', ss, names.length ? names : ['DPPC'], false);
 const imageSize = 1000;
 const browser = await chromium.launch({channel:'chrome',args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
