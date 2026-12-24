@@ -6,6 +6,7 @@ import csv
 from itertools import groupby
 import gzip
 import hashlib
+from http.client import HTTPException
 import json
 from pathlib import Path
 import re
@@ -22,17 +23,17 @@ from structural_spans import GeometryCheck, needs_geometry
 SITE = "https://stansfeldlab.github.io/memprotmd/data/"
 
 
-def download(url):
-    for attempt in range(3):
+def download(url, attempts=5):
+    for attempt in range(attempts):
         try:
             with urlopen(url, timeout=90) as handle:
                 return handle.read()
         except HTTPError as exc:
-            if exc.code == 404 or attempt == 2:
+            if exc.code == 404 or attempt == attempts - 1:
                 raise
-        except OSError:
-            if attempt == 2:
-                raise
+        except (OSError, HTTPException) as exc:    # HTTPException: a download cut short (IncompleteRead) is not an OSError
+            if attempt == attempts - 1:
+                raise OSError(f"{url}: {type(exc).__name__}: {exc}") from exc
         time.sleep(2 ** attempt)
 
 
