@@ -943,10 +943,11 @@ def main(site, dry):
 
     sim_by = {s['accession']: s for s in sims if s.get('accession') and s.get('sim_complete_time')}
     ref_by = {r['accession']: r for r in refs if r.get('accession') in sim_by}
-    n_old = len(old.get('pdb') or [])
-    print('database %s: %d PDB records, %d finished simulations, %d published; site has %d' % (version, len(refs), len(sim_by), len(ref_by), n_old))
+    # without the baseline entries, which the database never had: with them, enough new ones would look like a loss
+    n_old = len(old.get('pdb') or []) - len(old.get('pending') or [])
+    print('database %s: %d PDB records, %d finished simulations, %d published; site has %d of its entries' % (version, len(refs), len(sim_by), len(ref_by), n_old))
     if n_old and len(ref_by) < MIN_FRACTION * n_old:
-        raise SystemExit('Stopping: the database lists %d entries but the site already has %d. Nothing was changed.' % (len(ref_by), n_old))
+        raise SystemExit('Stopping: the database lists %d entries but the site already has %d of its entries. Nothing was changed.' % (len(ref_by), n_old))
 
     # baseline entries: membrane proteins not (yet) simulated by MemProtMD, published with their CCD2MD, MemPrO and
     # MemPrOD systems (baseline.json: {code: {ref: <the record in Oxford's shape, from the RCSB PDB>, ...}}, written

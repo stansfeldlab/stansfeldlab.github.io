@@ -162,12 +162,19 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          python3 -I tools/memprotmd-orientation/to_site.py manifest/orientation.jsonl memprotmd/data/orientation.json | tee -a "$GITHUB_STEP_SUMMARY"
-          git add memprotmd/data/orientation.json
-          if git diff --cached --quiet; then echo "No change."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -q -m "MemProtMD orientation: new entries (run $GITHUB_RUN_ID)"
-          ok=; for i in 1 2 3; do git pull -q --rebase && git push -q && ok=1 && break; sleep 10; done
+          # the file is one line, so two changes to it cannot be rebased: merge into the newest version each time
+          ok=
+          for i in 1 2 3; do
+            git fetch -q origin main && git reset -q --hard FETCH_HEAD
+            python3 -I tools/memprotmd-orientation/to_site.py manifest/orientation.jsonl memprotmd/data/orientation.json | tee counts.json
+            git add memprotmd/data/orientation.json
+            if git diff --cached --quiet; then echo "No change."; exit 0; fi
+            git commit -q -m "MemProtMD orientation: new entries (run $GITHUB_RUN_ID)"
+            git push -q origin HEAD:main && ok=1 && break
+            sleep 10
+          done
           [ -n "$ok" ] || { echo "Could not push after three tries."; exit 1; }
+          cat counts.json >> "$GITHUB_STEP_SUMMARY"
           gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" >/dev/null || echo "Pages will rebuild on its next run."
