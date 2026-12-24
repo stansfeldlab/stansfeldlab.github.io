@@ -2,7 +2,8 @@ name: MemProtMD orientation (auto-flip)
 # Decides, for each MemProtMD entry, whether its DPPC snapshot is shown turned over by default, so that the
 # cytoplasmic side is at the bottom (tools/memprotmd-orientation/orient.py): UniProt topology first (MemPrO's
 # uniprot_side scoring), then MemPrO's sidedness rules when confident, otherwise no flip. Reads the snapshots, UniProt
-# and RCSB; writes only the manifest artifact. Nothing goes to S3 or the site.
+# and RCSB; writes the manifest artifact and, with 'apply' (as memprotmd-update.yml
+# asks for new baseline entries), merges it into memprotmd/data/orientation.json (to_site.py). Nothing goes to S3.
 on:
   workflow_dispatch:
     inputs:
@@ -14,6 +15,11 @@ on:
         description: "Narrow the sweep: 'pending' for the baseline entries, or a list of IDs (blank: every entry)"
         required: false
         default: ""
+      apply:
+        description: Merge the result into the site's orientation.json
+        type: boolean
+        required: false
+        default: false
       mempro_ref:
         description: MemPrO version from PyPI (0.9.6 or later has membrane_side and uniprot_side)
         required: true
@@ -136,3 +142,32 @@ jobs:
           path: |
             orientation.jsonl
             orientation.tsv
+
+  apply:
+    needs: manifest
+    if: ${{ !cancelled() && inputs.apply && needs.manifest.result == 'success' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: orientation-manifest
+          path: manifest
+      - name: Merge into orientation.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 -I tools/memprotmd-orientation/to_site.py manifest/orientation.jsonl memprotmd/data/orientation.json | tee -a "$GITHUB_STEP_SUMMARY"
+          git add memprotmd/data/orientation.json
+          if git diff --cached --quiet; then echo "No change."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "MemProtMD orientation: new entries (run $GITHUB_RUN_ID)"
+          ok=; for i in 1 2 3; do git pull -q --rebase && git push -q && ok=1 && break; sleep 10; done
+          [ -n "$ok" ] || { echo "Could not push after three tries."; exit 1; }
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" >/dev/null || echo "Pages will rebuild on its next run."

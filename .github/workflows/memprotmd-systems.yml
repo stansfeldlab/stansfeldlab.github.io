@@ -4,8 +4,9 @@ name: MemProtMD systems
 # membrane. For an asymmetric membrane (the outer membrane), the build must be the right way up: its orientation is
 # checked against the entry's UniProt-decided orientation (tools/memprotmd-orientation, tools/memprotmd-systems/
 # sidecheck.py) and, if upside down, rebuilt once with MemPrO -flip. Lays each entry out in the PDB-first layout with its viewer files (tools/memprotmd-systems/assemble.py),
-# status 'staged'. Results stay in artifacts; nothing is written to S3 (memprotmd-systems-publish.yml does that
-# after review).
+# status 'staged'. Results stay in artifacts; nothing is written to S3 here (memprotmd-systems-publish.yml does that
+# after review, or straight away with 'publish', as the weekly pipeline asks: only the entries that pass
+# select_entries.py; the others are held and listed in the summary).
 # ready_source 'cif' is for a new entry, not yet on the site (memprotmd-weekly.yml): ready.pdb is made from the
 # deposited CIF (tools/memprotmd-ready/from_cif.py), only the DPPC build is made, and the entry is assembled against
 # the prepared protein in MemPrO's frame, as there is no MemProtMD snapshot.
@@ -48,6 +49,11 @@ on:
         description: Beta-barrels beyond the site's topology group (new entries), space or comma separated
         required: false
         default: ''
+      publish:
+        description: "With cif: publish the entries that pass the fit and pose checks when the builds finish, without a review by eye"
+        type: boolean
+        required: false
+        default: false
       weekly_run_id:
         description: "With cif: the MemProtMD weekly run whose accepted MemPrO poses the builds use (ccd2md -mpin); empty: MemPrO runs in each build"
         required: false
@@ -491,3 +497,33 @@ jobs:
           path: |
             out
             plan
+
+  publish:
+    needs: [plan, assemble]
+    if: ${{ !cancelled() && inputs.publish && inputs.ready_source == 'cif' && github.ref == 'refs/heads/main' && needs.plan.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: tools/memprotmd-systems
+      - uses: actions/download-artifact@v4
+        with:
+          name: systems
+          path: runs/${{ github.run_id }}
+      - name: Publish the entries that pass the checks
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 -I tools/memprotmd-systems/select_entries.py runs sel.json --core | tee sel.txt
+          { echo '### Automatic publishing'; echo '```'; cat sel.txt; echo; cat held.tsv; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          ids=$(jq -r --arg r "$GITHUB_RUN_ID" '.[$r] // [] | join(" ")' sel.json)
+          [ -n "$ids" ] || { echo "Nothing to publish."; exit 0; }
+          # must not contain the words publish.py takes to mean that a person looked at the pose
+          gh workflow run memprotmd-systems-publish.yml --ref main -f systems_run_id="$GITHUB_RUN_ID" -f ids="$ids" \
+            -f review="Published automatically: passed the fit checks (select_entries.py) and the pose check (posecheck.py); not inspected by eye."
+          echo "Publishing: $ids" >> "$GITHUB_STEP_SUMMARY"

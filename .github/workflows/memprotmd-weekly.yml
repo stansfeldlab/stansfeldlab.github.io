@@ -1,6 +1,6 @@
 name: MemProtMD weekly new membrane proteins
 # The weekly pipeline: detection, the MemPrO insertion check, and CCD2MD DPPC builds of the entries that pass.
-# Nothing is written to S3 or published; results are artifacts and job summaries.
+# Entries whose builds pass the fit and pose checks are then published and listed on the site automatically.
 #   detect   the membrane screen (.github/membrane-screen/replay_integral.py --release) on each release date, with
 #            DeepTMHMM2 for chains without UniProt features; 'integral candidate' and 'needs review' entries not yet
 #            on the site go on (tools/memprotmd-weekly/candidates.py).
@@ -11,8 +11,9 @@ name: MemProtMD weekly new membrane proteins
 #            (tools/memprotmd-weekly/insertion.py): continue, hold for review, or stop.
 #   report   continue/hold/stop lists and a review table (tools/memprotmd-weekly/report.py).
 #   systems  the 'continue' entries go to memprotmd-systems.yml with ready_source cif (ready.pdb from the CIF, the
-#            CCD2MD DPPC build around the MemPrO pose accepted here, assembled against its frame), 20 to a run. Those runs keep their results in
-#            artifacts; publishing stays a separate, reviewed step.
+#            CCD2MD DPPC build around the MemPrO pose accepted here, assembled against its frame), 20 to a run. Those runs publish the
+#            entries that pass select_entries.py (memprotmd-systems-publish.yml), which lists them on the site
+#            (memprotmd-baseline.yml, memprotmd-update.yml, thumbnails, memprotmd-orientation.yml); others are held.
 # Runs on Wednesdays at 05:30 UTC, after the wwPDB release at 00:00 UTC, on that day's release; or by hand on any
 # release dates.
 on:
@@ -231,7 +232,7 @@ jobs:
           for c in chunk-*; do
             ids=$(paste -sd' ' "$c")
             barrels=$(grep -Fxf "$c" barrels.txt | paste -sd' ' - || true)
-            gh workflow run memprotmd-systems.yml --ref "$REF" -f pdb_ids="$ids" -f ready_source=cif -f barrel_ids="$barrels" -f weekly_run_id="$GITHUB_RUN_ID"
+            gh workflow run memprotmd-systems.yml --ref "$REF" -f pdb_ids="$ids" -f ready_source=cif -f barrel_ids="$barrels" -f weekly_run_id="$GITHUB_RUN_ID" -f publish=true
             echo "- launched: $ids" >> "$GITHUB_STEP_SUMMARY"
             sleep 5
           done

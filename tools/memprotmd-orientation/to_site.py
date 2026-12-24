@@ -20,6 +20,8 @@ def merge(rows, site):
     side = dict(site.get('side') or {})
     counts = {'flip added': 0, 'flip removed': 0, 'side added': 0, 'side changed': 0, 'side removed': 0}
     for r in rows:
+        if r['flip'] is None and r['reason'].startswith(('error', 'no simulation snapshot')):
+            continue                     # not read this time (a network failure, say): keep the decision there is
         e, uniprot = r['entry'], r['source'] == 'uniprot'
         want_flip = 'u' if (uniprot and r['flip']) else None
         if want_flip and e not in flip:

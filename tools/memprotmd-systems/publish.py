@@ -46,6 +46,7 @@ import urllib.parse
 import urllib.request
 import shutil
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import boto3
@@ -56,6 +57,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'memprotmd-layou
 import layout  # noqa: E402
 
 BUCKET = 'memprotmd-data'
+WORKERS = 16          # files of one entry uploaded at a time
 FF = 'charmm36-ccd2md.ff'
 SHARED = 'ccd2md/forcefields/'
 PACK = {'.pdb', '.cif', '.itp', '.top', '.mdp', '.json', '.tsv', '.txt', '.gro'}   # stored gzipped
@@ -126,6 +128,13 @@ def put(s3, key, path, replace=False, if_match=None):
     return action
 
 
+def put_all(s3, pairs):
+    """put() each (key, path), several at a time; returns the actions. The first failure is raised, after the uploads
+    under way have finished, so nothing that depends on these files is written after it."""
+    with ThreadPoolExecutor(WORKERS) as pool:
+        return list(pool.map(lambda kp: put(s3, *kp), pairs))
+
+
 def etag(s3, key):
     return s3.head_object(Bucket=BUCKET, Key=key)['ETag']
 
@@ -144,8 +153,8 @@ def share_forcefield(s3, base, key, names=('ccd2md/dppc', 'ccd2md/physiological'
             continue
         ident = hashlib.sha256(''.join(f"{f['path']}\t{f['sha256']}\n" for f in files).encode()).hexdigest()[:16]
         folder = f'{SHARED}{FF}-{ident}/'
-        for f in files:                      # shared copy first, so no entry ever points at a missing file
-            put(s3, folder + f['path'], ff / f['path'])
+        # shared copy first, so no entry ever points at a missing file
+        put_all(s3, [(folder + f['path'], ff / f['path']) for f in files])
         meta = json.loads(meta_path.read_text())
         prefix = f'topology/{FF}/'
         meta['files'] = [f for f in meta['files'] if not f['path'].startswith(prefix)]
@@ -196,8 +205,9 @@ def publish(s3, base, key):
     data = [p for p in files if p.name != 'metadata.json']
     metas = [p for p in files if p.name == 'metadata.json' and p.parent != entry]
     counts = {'uploaded': 0, 'already present': 0}
-    for p in data + metas + [entry / 'metadata.json']:
-        counts[put(s3, f'pdb/{key}/{p.relative_to(entry).as_posix()}', p)] += 1
+    for step in (data, metas, [entry / 'metadata.json']):     # each step complete and verified before the next
+        for action in put_all(s3, [(f'pdb/{key}/{p.relative_to(entry).as_posix()}', p) for p in step]):
+            counts[action] += 1
     return f"{counts['uploaded']} uploaded, {counts['already present']} already present, all verified"
 
 
@@ -256,7 +266,8 @@ def main(systems, ids, review, run, results, add_dataset=None):
     if not review.strip():
         sys.exit('a review statement is required')
     today = datetime.date.today().isoformat()
-    s3 = boto3.client('s3', region_name='eu-north-1', config=Config(retries={'max_attempts': 8, 'mode': 'adaptive'}))
+    s3 = boto3.client('s3', region_name='eu-north-1', config=Config(retries={'max_attempts': 8, 'mode': 'adaptive'},
+                                                                       max_pool_connections=WORKERS))
     out = []
     for i in want:
         key = layout.canonical(i)
