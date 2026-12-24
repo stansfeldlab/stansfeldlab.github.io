@@ -2,7 +2,10 @@
 """Which way up each MemProtMD snapshot is: the evidence for showing an entry turned over by default (auto-flip).
 
 The snapshot (web_vis.pdb) sits in a DPPC bilayer with its normal along z, so the side rules apply to it directly,
-without orienting it again. Both rules are MemPrO's own (mempro >= 0.9.6), unchanged:
+without orienting it again. A baseline entry has no simulation yet and so no snapshot: its CCD2MD DPPC system stands
+in, built in the pose MemPrO chose and kept, which is the pose the snapshot would be run from. Where that pose was
+already turned over at build time (tools/memprotmd-weekly/sidedness.py --apply), the system is the right way up and
+the decision here comes out 'keep': the flip is never applied twice. Both rules are MemPrO's own (mempro >= 0.9.6), unchanged:
 
   UniProt   mempro.uniprot_side.map_depths and score: a chain is matched to one UniProt entry by exact, unique
             7-residue anchors, and each annotated topological domain's median height is compared with the side its
@@ -25,6 +28,7 @@ Decision, strongest evidence first:
 
 Usage: orient.py ENTRY_JSON STORAGE OUT.json      (ENTRY_JSON: memprotmd/data/entries/pdb_0000<id>.json)
 """
+import gzip
 import json
 import math
 import os
@@ -44,6 +48,12 @@ from mempro.MemPrO import membrane_side  # noqa: E402
 HALF = 19.0
 UNANIMOUS_DOMAINS = 8   # domains that all agree may decide on their own, whatever the coverage
 SNAPSHOT = 'https://memprotmd.bioch.ox.ac.uk/data/memprotmd/simulations/{}_default_dppc/files/structures/web_vis.pdb'
+# A baseline entry has no MemProtMD simulation yet, so no snapshot: its CCD2MD DPPC system stands in. The system is
+# built in the pose MemPrO chose and kept, the same pose the snapshot would be run from, so the side rules apply to it
+# unchanged. It is coarse-grained: the phosphate is the PO4 bead and the backbone the BB bead (named below for
+# read_snapshot and the UniProt matching, which both read atomistic names).
+BUCKET = 'https://memprotmd-data.s3.eu-north-1.amazonaws.com/pdb/'
+BUILT = 'ccd2md/dppc'
 LIPIDS = {'DPP', 'DPPC'}
 NOT_PROTEIN = LIPIDS | {'W', 'SOL', 'HOH', 'TIP3', 'NA', 'CL', 'ION', 'NA+', 'CL-', 'K', 'SOD', 'CLA'}
 
@@ -53,7 +63,15 @@ def fetch_text(url):
     for attempt in range(4):
         try:
             with urllib.request.urlopen(req, timeout=60) as r:
-                return r.read().decode('utf-8', 'replace')
+                b = r.read()
+            if b[:2] == b'\x1f\x8b':        # file storage keeps the systems gzipped
+                b = gzip.decompress(b)
+            return b.decode('utf-8', 'replace')
+        except urllib.error.HTTPError as e:
+            if e.code == 404:                # missing, not flaky: no point retrying
+                raise
+            if attempt == 3:
+                raise
         except Exception:
             if attempt == 3:
                 raise
@@ -79,6 +97,31 @@ def read_snapshot(text):
         elif res not in NOT_PROTEIN:
             protein.append((l[12:16].strip(), res, int(l[22:26]), l[21], xyz))
     return box, protein, np.array(p_z)
+
+
+def built_system(entry):
+    """(text, url) of the entry's CCD2MD DPPC system, with the coarse-grained beads named as read_snapshot and the
+    UniProt matching expect them. Raises when the entry has no validated system."""
+    base = BUCKET + entry + '/'
+    root = json.loads(fetch_text(base + 'metadata.json'))
+    ref = (root.get('datasets') or {}).get(BUILT)
+    if not ref:
+        raise LookupError('no %s dataset' % BUILT)
+    meta = json.loads(fetch_text(base + ref['metadata']))
+    path = (meta.get('viewer') or {}).get('path')
+    if not path or meta.get('status') != 'validated':
+        raise LookupError('no validated %s system' % BUILT)
+    url = base + BUILT + '/' + path
+    out = []
+    for l in fetch_text(url).splitlines():
+        if l.startswith(('ATOM', 'HETATM')):
+            name = l[12:16].strip()
+            if name == 'PO4':
+                l = l[:12] + ' P  ' + l[16:]
+            elif name == 'BB':
+                l = l[:12] + ' CA ' + l[16:]
+        out.append(l)
+    return '\n'.join(out), url
 
 
 def midplane(p_z, box):
@@ -175,7 +218,18 @@ def uniprot_chains(protein, xyz, records):
 
 def orient(entry_path, storage):
     out = {'entry': os.path.basename(entry_path)[:-5], 'snapshot': SNAPSHOT.format(storage)}
-    box, protein, p_z = read_snapshot(fetch_text(out['snapshot']))
+    try:
+        text = fetch_text(out['snapshot'])
+    except urllib.error.HTTPError as e:
+        if e.code != 404:
+            raise
+        try:                             # a baseline entry: decide from the system that was built instead
+            text, out['snapshot'] = built_system(out['entry'])
+        except Exception as err:
+            return {**out, 'flip': None, 'source': None,
+                    'reason': 'no simulation snapshot and no built system (%s)' % err}
+        out['built'] = True
+    box, protein, p_z = read_snapshot(text)
     m = midplane(p_z, box) if len(p_z) >= 10 else None
     if not protein or m is None:
         return {**out, 'flip': None, 'source': None, 'reason': 'no protein or no bilayer in the snapshot'}

@@ -10,6 +10,10 @@ on:
         description: Number of shards (1-20)
         required: true
         default: "10"
+      entries:
+        description: "Narrow the sweep: 'pending' for the baseline entries, or a list of IDs (blank: every entry)"
+        required: false
+        default: ""
       mempro_ref:
         description: MemPrO version from PyPI (0.9.6 or later has membrane_side and uniprot_side)
         required: true
@@ -72,10 +76,12 @@ jobs:
         env:
           K: ${{ matrix.shard }}
           N: ${{ needs.plan.outputs.n }}
+          ONLY: ${{ inputs.entries }}
           MPLBACKEND: Agg
         run: |
           set -euo pipefail
-          python -I tools/memprotmd-orientation/orient_sweep.py memprotmd/data/index.json memprotmd/data/entries "$K" "$N" "orient-$K.jsonl"
+          [[ "$ONLY" =~ ^[0-9A-Za-z,\ ]*$ ]] || { echo "::error::entries must be IDs or 'pending'"; exit 1; }
+          python -I tools/memprotmd-orientation/orient_sweep.py memprotmd/data/index.json memprotmd/data/entries "$K" "$N" "orient-$K.jsonl" "$ONLY"
           wc -l "orient-$K.jsonl"
       - uses: actions/upload-artifact@v4
         with:
