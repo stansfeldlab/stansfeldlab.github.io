@@ -28,10 +28,12 @@ on:
         options: [ccd2md/physiological, ccd2md/dppc]
 permissions:
   contents: read
-  actions: read
+  actions: write     # to start the site listing
   id-token: write
 concurrency:
-  group: memprotmd-systems-publish
+  # one at a time per systems run: GitHub keeps only one waiting run in a group and cancels the others, and uploads
+  # are create-only, so runs for different entries can go side by side
+  group: memprotmd-systems-publish-${{ inputs.systems_run_id }}
   cancel-in-progress: false
 jobs:
   publish:
@@ -55,6 +57,11 @@ jobs:
             .github/workflows/memprotmd-systems.yml|.github/workflows/memprotmd-systems-assemble.yml) ;;
             *) echo "::error::run $RUN is $path, not MemProtMD systems or MemProtMD systems assemble"; exit 1;;
           esac
+          # started by the systems run's own last job, so give that run time to finish
+          for i in $(seq 60); do
+            [ "$status" != completed ] || break
+            sleep 10; status=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN" --jq .status)
+          done
           [ "$status" = completed ] || { echo "::error::run $RUN is $status"; exit 1; }
           [ "$branch" = main ] || { echo "::error::run $RUN ran on $branch, not main"; exit 1; }
       - uses: actions/checkout@v5
@@ -103,3 +110,10 @@ jobs:
           name: publish-results
           retention-days: 90
           path: results.tsv
+      - name: List the new entries on the site
+        if: ${{ !cancelled() && !inputs.add }}
+        run: |
+          if [ -s results.tsv ] && awk -F'\t' 'NR>1 && $3 !~ /^error/ {ok=1} END {exit !ok}' results.tsv; then
+            gh workflow run memprotmd-baseline.yml -R "$GITHUB_REPOSITORY" --ref main
+            echo "Site listing started (MemProtMD baseline entries)." >> "$GITHUB_STEP_SUMMARY"
+          fi

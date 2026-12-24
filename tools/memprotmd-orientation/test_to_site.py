@@ -10,8 +10,8 @@ from to_site import merge
 SITE = {'about': 'a', 'flip': {'pdb_1': 'u'}, 'side_about': 'b', 'side': {'pdb_1': '+', 'pdb_9': '-'}}
 
 
-def row(entry, flip, source, review=None):
-    return {'entry': entry, 'flip': flip, 'source': source, 'review': review}
+def row(entry, flip, source, review=None, reason=''):
+    return {'entry': entry, 'flip': flip, 'source': source, 'review': review, 'reason': reason}
 
 
 class MergeTest(unittest.TestCase):
@@ -46,6 +46,10 @@ class MergeTest(unittest.TestCase):
         self.assertNotIn('pdb_1', flip)
         self.assertNotIn('pdb_1', side)
         self.assertEqual((c['flip removed'], c['side removed']), (1, 1))
+
+    def test_an_entry_that_could_not_be_read_keeps_its_decision(self):
+        flip, side, _ = merge([row('pdb_1', None, None, reason='error: URLError: timed out')], SITE)
+        self.assertEqual((flip['pdb_1'], side['pdb_1']), ('u', '+'))
 
 
 if __name__ == '__main__':

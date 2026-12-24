@@ -7,11 +7,13 @@
 name: MemProtMD baseline entries
 
 on:
+  schedule:
+    - cron: '37 9 * * *'     # catches up on anything published whose listing did not run
   workflow_dispatch:
     inputs:
       ids:
-        description: PDB IDs (four characters, space or comma separated) already published in the bucket
-        required: true
+        description: "PDB IDs (four characters, space or comma separated) already published in the bucket; empty: every published entry the site does not list yet"
+        required: false
         type: string
       screen_run_id:
         description: Optional weekly run whose screen artifact gives the membrane chains (chain_evidence.jsonl)
@@ -38,6 +40,28 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
+      - name: Entries to list
+        id: ids
+        env:
+          GH_TOKEN: ${{ github.token }}
+          IDS: ${{ inputs.ids }}
+          RUN: ${{ inputs.screen_run_id }}
+        run: |
+          set -euo pipefail
+          if [ -z "$IDS" ]; then
+            IDS=$(python3 -I tools/memprotmd-weekly/unlisted.py memprotmd/data/index.json .github/memprotmd/baseline.json)
+            # the membrane chains, from the screens that may have found these entries
+            if [ -n "$IDS" ] && [ -z "$RUN" ]; then
+              mkdir -p "$RUNNER_TEMP/screens"
+              for r in $(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/memprotmd-weekly.yml/runs?branch=main&per_page=40" --jq '.workflow_runs[].id'); do
+                gh run download "$r" -R "$GITHUB_REPOSITORY" -n screen -D "$RUNNER_TEMP/screens/$r" 2>/dev/null || true
+              done
+              python3 -I tools/memprotmd-weekly/unlisted.py --merge-evidence "$RUNNER_TEMP/screens" "$RUNNER_TEMP/merged.jsonl"
+              [ ! -s "$RUNNER_TEMP/merged.jsonl" ] || echo "$RUNNER_TEMP/merged.jsonl" > "$RUNNER_TEMP/evidence"
+            fi
+          fi
+          echo "To list: ${IDS:-none}" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "ids=$IDS" >> "$GITHUB_OUTPUT"
       - name: Membrane chains from the weekly screen
         if: inputs.screen_run_id != ''
         env:
@@ -49,16 +73,18 @@ jobs:
           find "$RUNNER_TEMP/screen" -name chain_evidence.jsonl | head -1 > "$RUNNER_TEMP/evidence"
           test -s "$RUNNER_TEMP/evidence"
       - name: Add the entries to baseline.json
+        if: steps.ids.outputs.ids != ''
         env:
-          IDS: ${{ inputs.ids }}
+          IDS: ${{ steps.ids.outputs.ids }}
         run: |
           [[ "$IDS" =~ ^[0-9a-zA-Z,\ ]+$ ]] || { echo "IDs must be PDB codes separated by spaces or commas"; exit 2; }
           ev=(); [ -s "$RUNNER_TEMP/evidence" ] && ev=(--evidence "$(cat "$RUNNER_TEMP/evidence")")
           python3 -I tools/memprotmd-weekly/baseline_ref.py .github/memprotmd/baseline.json $IDS "${ev[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Commit and start MemProtMD update
+        if: steps.ids.outputs.ids != ''
         env:
           GH_TOKEN: ${{ github.token }}
-          IDS: ${{ inputs.ids }}
+          IDS: ${{ steps.ids.outputs.ids }}
         run: |
           git add .github/memprotmd/baseline.json
           if git diff --cached --quiet; then echo "baseline.json is unchanged." | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; fi
