@@ -4,7 +4,7 @@
 # mempro -f CG -res <PTM residues> with the Martini parameters CCD2MD points it at), then insertion.py's decision.
 # A beta-barrel (BARREL=1) uses MemPrO's outer-membrane thickness, -mt 24.
 # Writes OUT/ID/: ID.cif, ready.pdb, ready.json, prepared.pdb, info_rank_1.txt, oriented_rank_1.pdb.gz,
-# insertion.json, log.txt; or error.txt with the stage that failed.
+# sidedness.json, insertion.json, log.txt; or error.txt with the stage that failed.
 # Usage: mempro_one.sh ID BARREL OUT TOOLS
 set -uo pipefail
 ID=$1; BARREL=$2; OUT=$3/$1; TOOLS=$4
@@ -22,7 +22,10 @@ export PATH_TO_MARTINI=$(python -c "import ccd2md.FuncConv_hdf5 as f; print(f.ne
 if [ "$BARREL" = 1 ]; then thick=(-mt 24); setting="beta-barrel: -mt 24"; else thick=(); setting="default thickness"; fi
 mempro -f cg.pdb -res "$res" -o mp "${thick[@]}" >> log.txt 2>&1 || fail "mempro"
 [ -s mp/Rank_1/info_rank_1.txt ] || fail "mempro: no info_rank_1.txt"
-cp mp/Rank_1/info_rank_1.txt "$OUT/"; gzip -c mp/Rank_1/oriented_rank_1.pdb > "$OUT/oriented_rank_1.pdb.gz"
+# which way up: UniProt's topology, else MemPrO's own call (sidedness.py); the pose kept is the one the build uses
+python -I "$TOOLS/memprotmd-weekly/sidedness.py" "$ID.cif" mp/Rank_1/oriented_rank_1.pdb mp/Rank_1/info_rank_1.txt \
+  "$OUT/sidedness.json" --apply oriented.pdb >> log.txt 2>&1 || fail "sidedness"
+cp mp/Rank_1/info_rank_1.txt "$OUT/"; gzip -c oriented.pdb > "$OUT/oriented_rank_1.pdb.gz"
 python -I "$TOOLS/memprotmd-weekly/insertion.py" mp/Rank_1/info_rank_1.txt mp/Rank_1/oriented_rank_1.pdb \
   "$OUT/insertion.json" --setting "$setting" >> log.txt 2>&1 || fail "insertion"
 cp log.txt "$OUT/"

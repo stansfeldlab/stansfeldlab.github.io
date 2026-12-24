@@ -24,12 +24,17 @@ def main(candidates, incomplete, results, outdir, releases):
             r.update(decision=ins['call'], reason=ins['reason'], setting=ins['setting'],
                      membrane_residues=ins['membrane_residues'], energy=ins['potential_energy'],
                      energy_per_residue=ins['energy_per_membrane_residue'], crossings=ins['crossings'])
+        sd = os.path.join(d, 'sidedness.json')
+        if os.path.isfile(sd):
+            s = json.load(open(sd))
+            r.update(sidedness=('turned over' if s['flip'] else 'kept') + ' (' + s['side_evidence'] + ')',
+                     sidedness_review=s.get('review', ''))
         else:
             err = os.path.join(d, 'error.txt')
             r.update(decision='failed', reason=open(err).readline().strip() if os.path.isfile(err) else 'no result')
         rows.append(r)
     fields = ['pdb', 'call', 'decision', 'reason', 'barrel', 'setting', 'membrane_residues', 'energy',
-              'energy_per_residue', 'crossings', 'oxford_queue', 'title']
+              'energy_per_residue', 'crossings', 'sidedness', 'sidedness_review', 'oxford_queue', 'title']
     with open(os.path.join(outdir, 'insertion.tsv'), 'w', newline='') as f:
         w = csv.DictWriter(f, fieldnames=fields, delimiter='\t', extrasaction='ignore')
         w.writeheader()
@@ -44,12 +49,13 @@ def main(candidates, incomplete, results, outdir, releases):
           f'review**, {count("stop")} stop, {count("failed")} failed. {len(carried)} entries the screen could not '
           f'finish (retried next run).\n')
     order = {'hold': 0, 'continue': 1, 'failed': 2, 'stop': 3}
-    print('| Entry | Screen | MemPrO | Why | Barrel | Oxford queue | Title |')
-    print('|---|---|---|---|---|---|---|')
+    print('| Entry | Screen | MemPrO | Why | Barrel | Which way up | Oxford queue | Title |')
+    print('|---|---|---|---|---|---|---|---|')
     for r in sorted(rows, key=lambda r: (order[r['decision']], r['pdb'])):
         link = f'[{r["pdb"].upper()}](https://www.rcsb.org/structure/{r["pdb"].upper()})'
         title = r['title'].replace('|', '/')[:90]
         print(f'| {link} | {r["call"]} | **{r["decision"]}** | {r["reason"]} | {"yes" if r["barrel"] == "1" else ""} '
+              f'| {r.get("sidedness", "")}{" (review)" if r.get("sidedness_review") else ""} '
               f'| {r["oxford_queue"]} | {title} |')
     if carried:
         print('\nNot finished by the screen: ' + ', '.join(f'{c["pdb"].upper()} ({c["call"]})' for c in carried))
