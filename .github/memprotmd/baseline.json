@@ -4977,6 +4977,89 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "22qe": {
+  "ref": {
+   "title": "Cryo-EM structure of the Thermus thermophilus SecDF in complex with a peptide",
+   "first_published": "2026-12-09",
+   "keywords": [
+    "secdf",
+    "sec",
+    "translocon",
+    "cell membrane",
+    "membrane",
+    "protein transport",
+    "translocation",
+    "transmembrane",
+    "transport",
+    "membrane protein",
+    "TRANSLOCASE"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Takahashi, J.F.",
+    "Kohga, H.",
+    "Miyazaki, R.",
+    "Tsukazaki, T."
+   ],
+   "resolution": 3.44,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A910",
+       "key": "UniProt|P0A910"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein A"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q5SKE6",
+       "key": "UniProt|Q5SKE6"
+      }
+     ],
+     "type": "Protein",
+     "description": "Protein translocase subunit SecDF"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of substrate capture by SecDF in the SecYEG translocation system.",
+    "journal": "Embo Rep.",
+    "DOI": "10.1038/s44319-026-01027-5",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-24",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "22qf": {
   "ref": {
    "title": "CryoEM structure of alkaline taste receptor Alka at pH 7.5",
