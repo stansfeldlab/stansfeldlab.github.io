@@ -25,7 +25,9 @@ permissions:
   actions: write
 
 concurrency:
-  group: memprotmd-update
+  # not memprotmd-update's group: the update this starts would cancel a listing waiting there. The two change
+  # different files, and both rebase before they push
+  group: memprotmd-baseline
   cancel-in-progress: false
 
 jobs:
