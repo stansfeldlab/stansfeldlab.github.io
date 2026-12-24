@@ -290,13 +290,36 @@ jobs:
                      ! -name source.tsv ! -name prepare.json ! -name command.txt ! -name 'trial-*.log' ! -name 'sidecheck-*.json' \
                      ! -name 'crosscheck-*.json' ! -name 'posecheck-*.json' \
                      ! -name snapshot.pdb -exec rm -rf {} +; }
+          # A build that fills the disk takes the runner down with it, and its log. Every 10 minutes note the space left
+          # and the largest files; under 4 GB, record them, stop the build and remove the largest, so it fails with a reason
+          watch_disk() {
+            n=0
+            while sleep 30; do
+              n=$((n + 1)); free=$(df --output=avail -BM . | tail -1 | tr -dc 0-9)
+              [ $((n % 20)) = 0 ] || [ "$free" -lt 4000 ] || continue
+              echo "disk: $free MB free after $((n / 2)) min; largest files:"
+              find . -type f -size +20M -printf '%s %p\n' | sort -rn | head -8 | awk '{printf "  %d MB %s\n", $1/1e6, $2}'
+              echo "  files: $(find . -type f | wc -l), total $(du -sm . | cut -f1) MB, /tmp $(du -sm /tmp 2>/dev/null | cut -f1) MB"
+              if [ "$free" -lt 4000 ]; then
+                find . -type f -printf '%h\n' | sort | uniq -c | sort -rn | head -5
+                echo "::error::$ID $MEMBRANE: the build filled the disk and was stopped"
+                echo "build filled the disk and was stopped" > disk-full
+                pkill -TERM -f ccd2at_hdf5 || true; sleep 5; pkill -KILL -x gmx || true; pkill -KILL -f ccd2at_hdf5 || true
+                tail -c 3000 trial.log
+                find . -type f -size +100M -delete
+                return
+              fi
+            done
+          }
           build() {   # $1: extra CCD2MD arguments; GROMACS has crashed once with a segmentation fault where the
                       # same input then ran (1QD6, CG2AT's water minimisation): retry that once, from scratch
             args="$mem $1 -St -mdef -rCGeq"
             echo "ccd2at_hdf5 $ID-prepared.pdb $ID.pdb $args" >> command.txt
             for attempt in 1 2; do
               code=0
+              watch_disk & watcher=$!
               timeout 240m ccd2at_hdf5 "$ID-prepared.pdb" "$ID.pdb" $args > trial.log 2>&1 || code=$?
+              if [ -e disk-full ]; then wait "$watcher" || true; else kill "$watcher" 2>/dev/null || true; fi
               if [ "$code" != 0 ] && [ "$attempt" = 1 ] && grep -q 'killed by signal 11' trial.log; then
                 echo "::warning::$ID $MEMBRANE: GROMACS segmentation fault; retrying once"
                 mv trial.log "trial-segfault-$(date +%s).log"; keep; continue
