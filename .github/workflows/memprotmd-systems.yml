@@ -296,6 +296,15 @@ jobs:
             n=0
             while sleep 30; do
               n=$((n + 1)); free=$(df --output=avail -BM . | tail -1 | tr -dc 0-9)
+              # CG2AT-lite asks at the terminal about a cysteine pair it is unsure of; with nobody there it asks for ever
+              if [ "$(stat -c %s trial.log 2>/dev/null || echo 0)" -gt 200000000 ] && tail -c 2000 trial.log | grep -q 'Oops! That was an invalid choice'; then
+                q=$(tail -c 2000 trial.log | grep -o 'disulphide bond in chain.*[0-9]--[0-9]*' | tail -1)
+                echo "::error::$ID $MEMBRANE: CG2AT-lite is waiting for an answer: ${q:-unknown question}"
+                echo "CG2AT-lite waiting for an answer: $q" > disk-full
+                pkill -TERM -f ccd2at_hdf5 || true; sleep 5; pkill -KILL -f cg2at_lite || true; pkill -KILL -f ccd2at_hdf5 || true
+                head -c 1000000 trial.log > trial.head; { cat trial.head; echo; cat disk-full; } > trial.log; rm -f trial.head
+                return
+              fi
               [ $((n % 20)) = 0 ] || [ "$free" -lt 4000 ] || continue
               echo "disk: $free MB free after $((n / 2)) min; largest files:"
               find . -type f -size +20M -printf '%s %p\n' | sort -rn | head -8 | awk '{printf "  %d MB %s\n", $1/1e6, $2}'

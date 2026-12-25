@@ -38,7 +38,7 @@ concurrency:
 jobs:
   detect:
     runs-on: ubuntu-24.04
-    timeout-minutes: 240
+    timeout-minutes: 350
     outputs:
       chunks: ${{ steps.plan.outputs.chunks }}
       releases: ${{ steps.dates.outputs.releases }}
