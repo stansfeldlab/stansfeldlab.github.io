@@ -1217,6 +1217,81 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "10sp": {
+  "ref": {
+   "title": "AZD5462-bound RXFP1-miniGs complex",
+   "first_published": "2026-12-02",
+   "keywords": [
+    "Relaxin-2 receptor",
+    "RXFP1",
+    "GPCR",
+    "MEMBRANE PROTEIN",
+    "AZD5462"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Osei-Owusu, J.",
+    "Kruse, A."
+   ],
+   "resolution": 3.96,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [],
+     "type": "Protein",
+     "description": "miniGs protein"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9HBX9",
+       "key": "UniProt|Q9HBX9"
+      }
+     ],
+     "type": "Protein",
+     "description": "Relaxin receptor 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1C7Y",
+     "description": "(1S,4s)-4-(2-fluoro-4-methoxy-5-{[(1R,2S,3S)-3-methyl-2-{[(1-methylcyclobutyl)methyl]carbamoyl}cyclohexyl]carbamoyl}phenoxy)-1-methylcyclohexane-1-carboxylic acid"
+    }
+   ],
+   "primary_citation": {
+    "title": "Divergent activation of the RXFP1 relaxin receptor by protein and small-molecule agonists.",
+    "journal": "Science",
+    "DOI": "10.1126/science.aei0135",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "10uz": {
   "ref": {
    "title": "relaxin-2-bound RXFP1",
@@ -1301,6 +1376,312 @@
    }
   ],
   "added": "2026-12-24",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "10vs": {
+  "ref": {
+   "title": "Human muscle nAChR resting state",
+   "first_published": "2026-12-02",
+   "keywords": [
+    "Neurotransmitter receptor",
+    "cys-loop receptor",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Dalton, M.P.",
+    "Hibbs, R.E."
+   ],
+   "resolution": 2.8,
+   "entities": [
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P11230",
+       "key": "UniProt|P11230"
+      }
+     ],
+     "type": "Protein",
+     "description": "Acetylcholine receptor subunit beta"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q07001",
+       "key": "UniProt|Q07001"
+      }
+     ],
+     "type": "Protein",
+     "description": "Acetylcholine receptor subunit delta"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q04844",
+       "key": "UniProt|Q04844"
+      }
+     ],
+     "type": "Protein",
+     "description": "Acetylcholine receptor subunit epsilon"
+    },
+    {
+     "chains": "A,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P02708",
+       "key": "UniProt|P02708"
+      }
+     ],
+     "type": "Protein",
+     "description": "Acetylcholine receptor subunit alpha"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CCE",
+     "description": "2-[(AMINOCARBONYL)OXY]-N,N,N-TRIMETHYLETHANAMINIUM"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Visualizing activation of the muscle acetylcholine receptor.",
+    "journal": "Nat.Struct.Mol.Biol.",
+    "DOI": "10.1038/s41594-026-01929-x",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "10vt": {
+  "ref": {
+   "title": "Human muscle nAChR intermediate 1",
+   "first_published": "2026-12-02",
+   "keywords": [
+    "Neurotransmitter receptor",
+    "cys-loop receptor",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Dalton, M.P.",
+    "Hibbs, R.E."
+   ],
+   "resolution": 3.3,
+   "entities": [
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P11230",
+       "key": "UniProt|P11230"
+      }
+     ],
+     "type": "Protein",
+     "description": "Acetylcholine receptor subunit beta"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q07001",
+       "key": "UniProt|Q07001"
+      }
+     ],
+     "type": "Protein",
+     "description": "Acetylcholine receptor subunit delta"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q04844",
+       "key": "UniProt|Q04844"
+      }
+     ],
+     "type": "Protein",
+     "description": "Acetylcholine receptor subunit epsilon"
+    },
+    {
+     "chains": "A,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P02708",
+       "key": "UniProt|P02708"
+      }
+     ],
+     "type": "Protein",
+     "description": "Acetylcholine receptor subunit alpha"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CCE",
+     "description": "2-[(AMINOCARBONYL)OXY]-N,N,N-TRIMETHYLETHANAMINIUM"
+    }
+   ],
+   "primary_citation": {
+    "title": "Visualizing activation of the muscle acetylcholine receptor.",
+    "journal": "Nat.Struct.Mol.Biol.",
+    "DOI": "10.1038/s41594-026-01929-x",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -9680,6 +10061,126 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "22qx": {
+  "ref": {
+   "title": "PTH1R (H223R): PTH(1-34): Gs Complex",
+   "first_published": "2026-12-02",
+   "keywords": [
+    "GPCR",
+    "PTH1",
+    "Membrane bound",
+    "peptide hormone",
+    "MEMBRANE PROTEIN",
+    "MEMBRANE PROTEIN-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Russel, I.C.",
+    "Belousoff, M.J.",
+    "Sexton, P.",
+    "Wootten, D."
+   ],
+   "resolution": 3.4,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q03431",
+       "key": "UniProt|Q03431"
+      }
+     ],
+     "type": "Protein",
+     "description": "Parathyroid hormone/parathyroid hormone-related peptide receptor"
+    },
+    {
+     "chains": "P",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P01270",
+       "key": "UniProt|P01270"
+      }
+     ],
+     "type": "Protein",
+     "description": "Parathyroid hormone"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody35"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural and biochemical impact of clinically relevant constitutively active parathyroid hormone receptor 1 mutations.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2602869123",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "22ra": {
   "ref": {
    "title": "PTH1R (H223R): Ligand free: Gs Complex",
@@ -9781,6 +10282,126 @@
    }
   ],
   "added": "2026-12-24",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "22re": {
+  "ref": {
+   "title": "PTH1R (T410P): PTH(1-34): Gs Complex",
+   "first_published": "2026-12-02",
+   "keywords": [
+    "GPCR",
+    "PTH1",
+    "Membrane bound",
+    "peptide hormone",
+    "MEMBRANE PROTEIN",
+    "MEMBRANE PROTEIN-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Russel, I.C.",
+    "Belousoff, M.J.",
+    "Sexton, P.",
+    "Wootten, D."
+   ],
+   "resolution": 2.8,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q03431",
+       "key": "UniProt|Q03431"
+      }
+     ],
+     "type": "Protein",
+     "description": "Parathyroid hormone/parathyroid hormone-related peptide receptor"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+    },
+    {
+     "chains": "P",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P01270",
+       "key": "UniProt|P01270"
+      }
+     ],
+     "type": "Protein",
+     "description": "Parathyroid hormone"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody35"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural and biochemical impact of clinically relevant constitutively active parathyroid hormone receptor 1 mutations.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2602869123",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -11120,6 +11741,70 @@
    }
   ],
   "added": "2026-12-24",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "23bk": {
+  "ref": {
+   "title": "Cryo-EM structure of dopamine transporter",
+   "first_published": "2026-11-25",
+   "keywords": [
+    "dopamine transporter",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Jiang, D.H.",
+    "Chen, H.W."
+   ],
+   "resolution": 3.4,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q01959",
+       "key": "UniProt|Q01959"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium-dependent dopamine transporter"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1EA3",
+     "description": "[4-[(1~{R})-2-(dimethylamino)-1-(1-oxidanylcyclohexyl)ethyl]phenyl] 4-methylbenzoate"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of dopamine transporter",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -18574,6 +19259,623 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "29ab": {
+  "ref": {
+   "title": "Cryo-EM structure of respiratory complex I Y277A (NuoCD) variant of E.coli",
+   "first_published": "2026-12-09",
+   "keywords": [
+    "Respiratory chain",
+    "complex I",
+    "NADH ubiquinone oxidoreductase",
+    "electron transport",
+    "proton transport",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Weiss, M.",
+    "Hentschel, J.",
+    "Wohlwend, D.",
+    "Friedrich, T."
+   ],
+   "resolution": 2.62,
+   "entities": [
+    {
+     "chains": "J",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0AFE0",
+       "key": "UniProt|P0AFE0"
+      }
+     ],
+     "type": "Protein",
+     "description": "NADH-quinone oxidoreductase subunit J"
+    },
+    {
+     "chains": "I",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0AFD6",
+       "key": "UniProt|P0AFD6"
+      }
+     ],
+     "type": "Protein",
+     "description": "NADH-quinone oxidoreductase subunit I"
+    },
+    {
+     "chains": "H",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0AFD4",
+       "key": "UniProt|P0AFD4"
+      }
+     ],
+     "type": "Protein",
+     "description": "NADH-quinone oxidoreductase subunit H"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P33602",
+       "key": "UniProt|P33602"
+      }
+     ],
+     "type": "Protein",
+     "description": "NADH-quinone oxidoreductase subunit G"
+    },
+    {
+     "chains": "F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P31979",
+       "key": "UniProt|P31979"
+      }
+     ],
+     "type": "Protein",
+     "description": "NADH-quinone oxidoreductase subunit F"
+    },
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0AFD1",
+       "key": "UniProt|P0AFD1"
+      }
+     ],
+     "type": "Protein",
+     "description": "NADH-quinone oxidoreductase subunit E"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "B7N5P8",
+       "key": "UniProt|B7N5P8"
+      }
+     ],
+     "type": "Protein",
+     "description": "NADH-quinone oxidoreductase subunit C/D"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0AFC7",
+       "key": "UniProt|P0AFC7"
+      }
+     ],
+     "type": "Protein",
+     "description": "NADH-quinone oxidoreductase subunit B"
+    },
+    {
+     "chains": "N",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0AFF0",
+       "key": "UniProt|P0AFF0"
+      }
+     ],
+     "type": "Protein",
+     "description": "NADH-quinone oxidoreductase subunit N"
+    },
+    {
+     "chains": "M",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0AFE8",
+       "key": "UniProt|P0AFE8"
+      }
+     ],
+     "type": "Protein",
+     "description": "NADH-quinone oxidoreductase subunit M"
+    },
+    {
+     "chains": "L",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P33607",
+       "key": "UniProt|P33607"
+      }
+     ],
+     "type": "Protein",
+     "description": "NADH-quinone oxidoreductase subunit L"
+    },
+    {
+     "chains": "K",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0AFE4",
+       "key": "UniProt|P0AFE4"
+      }
+     ],
+     "type": "Protein",
+     "description": "NADH-quinone oxidoreductase subunit K"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0AFC3",
+       "key": "UniProt|P0AFC3"
+      }
+     ],
+     "type": "Protein",
+     "description": "NADH-quinone oxidoreductase subunit A"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "LFA",
+     "description": "EICOSANE"
+    },
+    {
+     "ligand_id": "3PE",
+     "description": "1,2-Distearoyl-sn-glycerophosphoethanolamine"
+    },
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    },
+    {
+     "ligand_id": "FMN",
+     "description": "FLAVIN MONONUCLEOTIDE"
+    },
+    {
+     "ligand_id": "FES",
+     "description": "FE2/S2 (INORGANIC) CLUSTER"
+    },
+    {
+     "ligand_id": "SF4",
+     "description": "IRON/SULFUR CLUSTER"
+    }
+   ],
+   "primary_citation": {
+    "title": "To Be Published",
+    "journal": "To Be Published",
+    "DOI": "10.1038/s41467-026-80231-2"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "H"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "J"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "K"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "L"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "M"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "N"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "H",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "J",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "K",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "L",
+    "type": "membrane spanning",
+    "tm_alpha": 14,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "M",
+    "type": "membrane spanning",
+    "tm_alpha": 14,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "N",
+    "type": "membrane spanning",
+    "tm_alpha": 14,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "29al": {
+  "ref": {
+   "title": "Cryo-EM structure of E.coli complex I variant H228A/Y277A(NuoCD)",
+   "first_published": "2026-12-09",
+   "keywords": [
+    "Respiratory chain",
+    "complex I",
+    "NADH ubiquinone oxidoreductase",
+    "electron transport",
+    "proton transport",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Hentschel, J.",
+    "Wohlwend, D.",
+    "Friedrich, T."
+   ],
+   "resolution": 2.43,
+   "entities": [
+    {
+     "chains": "J",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0AFE0",
+       "key": "UniProt|P0AFE0"
+      }
+     ],
+     "type": "Protein",
+     "description": "NADH-quinone oxidoreductase subunit J"
+    },
+    {
+     "chains": "I",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0AFD6",
+       "key": "UniProt|P0AFD6"
+      }
+     ],
+     "type": "Protein",
+     "description": "NADH-quinone oxidoreductase subunit I"
+    },
+    {
+     "chains": "H",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0AFD4",
+       "key": "UniProt|P0AFD4"
+      }
+     ],
+     "type": "Protein",
+     "description": "NADH-quinone oxidoreductase subunit H"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P33602",
+       "key": "UniProt|P33602"
+      }
+     ],
+     "type": "Protein",
+     "description": "NADH-quinone oxidoreductase subunit G"
+    },
+    {
+     "chains": "F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P31979",
+       "key": "UniProt|P31979"
+      }
+     ],
+     "type": "Protein",
+     "description": "NADH-quinone oxidoreductase subunit F"
+    },
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0AFD1",
+       "key": "UniProt|P0AFD1"
+      }
+     ],
+     "type": "Protein",
+     "description": "NADH-quinone oxidoreductase subunit E"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "B1X8Z8",
+       "key": "UniProt|B1X8Z8"
+      }
+     ],
+     "type": "Protein",
+     "description": "NADH-quinone oxidoreductase subunit C/D"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0AFC7",
+       "key": "UniProt|P0AFC7"
+      }
+     ],
+     "type": "Protein",
+     "description": "NADH-quinone oxidoreductase subunit B"
+    },
+    {
+     "chains": "N",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0AFF0",
+       "key": "UniProt|P0AFF0"
+      }
+     ],
+     "type": "Protein",
+     "description": "NADH-quinone oxidoreductase subunit N"
+    },
+    {
+     "chains": "M",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0AFE8",
+       "key": "UniProt|P0AFE8"
+      }
+     ],
+     "type": "Protein",
+     "description": "NADH-quinone oxidoreductase subunit M"
+    },
+    {
+     "chains": "L",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P33607",
+       "key": "UniProt|P33607"
+      }
+     ],
+     "type": "Protein",
+     "description": "NADH-quinone oxidoreductase subunit L"
+    },
+    {
+     "chains": "K",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0AFE4",
+       "key": "UniProt|P0AFE4"
+      }
+     ],
+     "type": "Protein",
+     "description": "NADH-quinone oxidoreductase subunit K"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0AFC3",
+       "key": "UniProt|P0AFC3"
+      }
+     ],
+     "type": "Protein",
+     "description": "NADH-quinone oxidoreductase subunit A"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "LFA",
+     "description": "EICOSANE"
+    },
+    {
+     "ligand_id": "3PE",
+     "description": "1,2-Distearoyl-sn-glycerophosphoethanolamine"
+    },
+    {
+     "ligand_id": "CL",
+     "description": "CHLORIDE ION"
+    },
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    },
+    {
+     "ligand_id": "FMN",
+     "description": "FLAVIN MONONUCLEOTIDE"
+    },
+    {
+     "ligand_id": "FES",
+     "description": "FE2/S2 (INORGANIC) CLUSTER"
+    },
+    {
+     "ligand_id": "SF4",
+     "description": "IRON/SULFUR CLUSTER"
+    }
+   ],
+   "primary_citation": {
+    "title": "To Be Published",
+    "journal": "To Be Published",
+    "DOI": "10.1038/s41467-026-80231-2"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "H"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "J"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "K"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "L"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "M"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "N"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "H",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "J",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "K",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "L",
+    "type": "membrane spanning",
+    "tm_alpha": 14,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "M",
+    "type": "membrane spanning",
+    "tm_alpha": 14,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "N",
+    "type": "membrane spanning",
+    "tm_alpha": 14,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "29qb": {
   "ref": {
    "title": "Avicennia marina PSI",
@@ -22719,6 +24021,125 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "35wn": {
+  "ref": {
+   "title": "GluA1-y4 closed state with competitive antagonist ZK (Composite)",
+   "first_published": "2026-12-09",
+   "keywords": [
+    "ionotropic glutamate receptor (iGluR)",
+    "iGluR",
+    "GluA1",
+    "transmembrane AMPAR regulatory protein (TARP) y4",
+    "gamma4",
+    "competitive antagonist",
+    "ZK",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Newton, T.P.",
+    "Yen, L.Y.",
+    "Gangwar, S.P.",
+    "Sobolevsky, A.I."
+   ],
+   "resolution": 3.75,
+   "entities": [
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P19490",
+       "key": "UniProt|P19490"
+      },
+      {
+       "db": "UniProt",
+       "accession": "Q9JJV4",
+       "key": "UniProt|Q9JJV4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Glutamate receptor 1,Voltage-dependent calcium channel gamma-4 subunit"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    },
+    {
+     "ligand_id": "ZK1",
+     "description": "{[7-morpholin-4-yl-2,3-dioxo-6-(trifluoromethyl)-3,4-dihydroquinoxalin-1(2H)-yl]methyl}phosphonic acid"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural and functional modulation of GluA1 AMPA receptor by type I TARP gamma 4 and type II TARP gamma 7.",
+    "journal": "Sci Adv",
+    "DOI": "10.1126/sciadv.aek4295",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -30483,6 +31904,107 @@
    ],
    "primary_citation": {
     "title": "Cryo-EM structure of BETP-oxyntomodulin-GLP-1R-Gs complex",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9o7n": {
+  "ref": {
+   "title": "CryoEM Structure of Gq-coupled MRGPRX1 in coupled with de novo protein mM1_068 (F8)",
+   "first_published": "2026-12-16",
+   "keywords": [
+    "GPCR",
+    "de novo protein",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Krumm, B.E.",
+    "Roth, B.L."
+   ],
+   "resolution": 3.29,
+   "entities": [
+    {
+     "chains": "F",
+     "refs": [],
+     "type": "Protein",
+     "description": "de novo protein mM1_068 (F8)"
+    },
+    {
+     "chains": "E",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "A",
+     "refs": [],
+     "type": "Protein",
+     "description": "MiniGsq71"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q96LB2",
+       "key": "UniProt|Q96LB2"
+      }
+     ],
+     "type": "Protein",
+     "description": "Mas-related G-protein coupled receptor member X1"
+    }
+   ],
+   "primary_citation": {
+    "title": "CryoEM Structure of Gq-coupled MRGPRX1 in coupled with de novo protein F8",
     "journal": "To Be Published"
    },
    "sim_chains_meta": [
@@ -63461,6 +64983,290 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9xos": {
+  "ref": {
+   "title": "Cryo-EM structure of the S. japonica PSI-LHCI supercomlex",
+   "first_published": "2026-12-02",
+   "keywords": [
+    "PHOTOSYNTHESIS"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Dong, S.S.",
+    "Huang, G.Q.",
+    "Ju, J.X.",
+    "Sui, S.F.",
+    "Qin, X.C."
+   ],
+   "resolution": 2.1,
+   "entities": [
+    {
+     "chains": "F",
+     "refs": [],
+     "type": "Protein",
+     "description": "PsaF"
+    },
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A8F0F8D1",
+       "key": "UniProt|A0A8F0F8D1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem I reaction center subunit IV"
+    },
+    {
+     "chains": "D",
+     "refs": [],
+     "type": "Protein",
+     "description": "PsaD"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A8F0F8D0",
+       "key": "UniProt|A0A8F0F8D0"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem I iron-sulfur center"
+    },
+    {
+     "chains": "B",
+     "refs": [],
+     "type": "Protein",
+     "description": "PsaB"
+    },
+    {
+     "chains": "A",
+     "refs": [],
+     "type": "Protein",
+     "description": "PsaA"
+    },
+    {
+     "chains": "8",
+     "refs": [],
+     "type": "Protein",
+     "description": "RedCAP"
+    },
+    {
+     "chains": "2",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "D8LMR8",
+       "key": "UniProt|D8LMR8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Light harvesting complex protein"
+    },
+    {
+     "chains": "M",
+     "refs": [],
+     "type": "Protein",
+     "description": "PsaM"
+    },
+    {
+     "chains": "L",
+     "refs": [],
+     "type": "Protein",
+     "description": "PsaL"
+    },
+    {
+     "chains": "J",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A8F0F8B4",
+       "key": "UniProt|A0A8F0F8B4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem I reaction center subunit IX"
+    },
+    {
+     "chains": "I",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A8F0F8C2",
+       "key": "UniProt|A0A8F0F8C2"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem I reaction center subunit VIII"
+    },
+    {
+     "chains": "1",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "D7G8V9",
+       "key": "UniProt|D7G8V9"
+      }
+     ],
+     "type": "Protein",
+     "description": "Light harvesting complex protein"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A86",
+     "description": "(3S,3'S,5R,5'R,6S,6'R,8'R)-3,5'-dihydroxy-8-oxo-6',7'-didehydro-5,5',6,6',7,8-hexahydro-5,6-epoxy-beta,beta-caroten-3'-\nyl acetate"
+    },
+    {
+     "ligand_id": "CLA",
+     "description": "CHLOROPHYLL A"
+    },
+    {
+     "ligand_id": "XAT",
+     "description": "(3S,5R,6S,3'S,5'R,6'S)-5,6,5',6'-DIEPOXY-5,6,5',6'- TETRAHYDRO-BETA,BETA-CAROTENE-3,3'-DIOL"
+    },
+    {
+     "ligand_id": "PQN",
+     "description": "PHYLLOQUINONE"
+    },
+    {
+     "ligand_id": "LHG",
+     "description": "1,2-DIPALMITOYL-PHOSPHATIDYL-GLYCEROLE"
+    },
+    {
+     "ligand_id": "BCR",
+     "description": "BETA-CAROTENE"
+    },
+    {
+     "ligand_id": "LMT",
+     "description": "DODECYL-BETA-D-MALTOSIDE"
+    },
+    {
+     "ligand_id": "SF4",
+     "description": "IRON/SULFUR CLUSTER"
+    },
+    {
+     "ligand_id": "DGD",
+     "description": "DIGALACTOSYL DIACYL GLYCEROL (DGDG)"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of the S. japonica PSI-LHCI supercomlex",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "2"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "8"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "I"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "J"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "L"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "2",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "8",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "I",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "J",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "L",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9xqf": {
   "ref": {
    "title": "Cryo-EM structure of human SLC26A11",
@@ -64683,6 +66489,113 @@
    }
   ],
   "added": "2026-12-24",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9xvz": {
+  "ref": {
+   "title": "GABAB hetero_tetramer apo state",
+   "first_published": "2026-12-09",
+   "keywords": [
+    "GPCR",
+    "GABAB",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Shen, C.S.",
+    "Liu, J.F."
+   ],
+   "resolution": 3.83,
+   "entities": [
+    {
+     "chains": "B,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O75899",
+       "key": "UniProt|O75899"
+      }
+     ],
+     "type": "Protein",
+     "description": "Gamma-aminobutyric acid type B receptor subunit 2"
+    },
+    {
+     "chains": "A,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9UBS5",
+       "key": "UniProt|Q9UBS5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Gamma-aminobutyric acid type B receptor subunit 1"
+    }
+   ],
+   "primary_citation": {
+    "title": "Functional and structural basis of a negative allostery within GABAB hetero-tetramers",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
