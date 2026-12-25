@@ -139,9 +139,9 @@ def main(site):
     out_dir = os.path.join(site, 'pdb')
     # entries taken off the site by hand lose their pages (not_listed.json, which tools/memprotmd-weekly also reads)
     left_out = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'not_listed.json')
-    for code in json.load(open(left_out)) if os.path.exists(left_out) else {}:
-        for name in (code, 'pdb_0000' + code):
-            shutil.rmtree(os.path.join(out_dir, name), ignore_errors=True)
+    for gone in json.load(open(left_out)) if os.path.exists(left_out) else {}:
+        for folder in (gone, 'pdb_0000' + gone):
+            shutil.rmtree(os.path.join(out_dir, folder), ignore_errors=True)
     os.makedirs(out_dir, exist_ok=True)
     urls = []
     # entries whose folder on file storage still uses the four-character code
