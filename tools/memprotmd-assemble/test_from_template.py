@@ -40,3 +40,29 @@ class ChecksTest(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class SplitTest(unittest.TestCase):
+    """A model with no label_seq (one that has been through a PDB file) still splits into whole chains."""
+
+    def test_author_numbering_keeps_a_chain_together(self):
+        import os
+        import sys
+        import gemmi
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'memprotmd-ready'))
+        import from_cif
+        model = gemmi.Model('1')
+        chain = gemmi.Chain('A')
+        for i in range(1, 8):
+            res = gemmi.Residue()
+            res.name, res.seqid = 'ALA', gemmi.SeqId(str(i))
+            for name, dx in (('N', 0.0), ('CA', 1.5), ('C', 2.5)):
+                atom = gemmi.Atom()
+                atom.name, atom.element = name, gemmi.Element('C')
+                atom.pos = gemmi.Position(i * 3.0 + dx, 0, 0)
+                res.add_atom(atom)
+            chain.add_residue(res)
+        model.add_chain(chain)
+        out, segments = from_cif.split_at_gaps(model)
+        self.assertEqual(segments, 1)
+        self.assertEqual(len(out[0]), 7)

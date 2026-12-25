@@ -50,6 +50,22 @@ def rings(centres):
     return float(d.max() - d.min())
 
 
+def chains_of_model(model):
+    """{chain name: its sequence and CA atoms} for a model already cleaned (no ligands, no alternatives)."""
+    out = {}
+    for chain in model:
+        poly = chain.get_polymer()
+        seq = gemmi.one_letter_code(poly.extract_sequence())
+        ca = {}
+        for i, res in enumerate(poly):
+            atom = res.find_atom('CA', '*')
+            if atom:
+                ca[i] = np.array([atom.pos.x, atom.pos.y, atom.pos.z])
+        if len(ca) >= 10:
+            out[chain.name] = {'seq': seq, 'ca': ca, 'chain': chain}
+    return out
+
+
 def chains_of(path, assembly=False):
     """{chain name: sequence and CA atoms}. With assembly, the entry's first biological assembly, as the systems are
     built (tools/memprotmd-ready/from_cif.py): a template's whole oligomer is often not in the deposited file."""
@@ -63,18 +79,7 @@ def chains_of(path, assembly=False):
     st.remove_ligands_and_waters()
     st.remove_alternative_conformations()
     st.remove_hydrogens()
-    out = {}
-    for chain in st[0]:
-        poly = chain.get_polymer()
-        seq = gemmi.one_letter_code(poly.extract_sequence())
-        ca = {}
-        for i, res in enumerate(poly):
-            atom = res.find_atom('CA', '*')
-            if atom:
-                ca[i] = np.array([atom.pos.x, atom.pos.y, atom.pos.z])
-        if len(ca) >= 10:
-            out[chain.name] = {'seq': seq, 'ca': ca, 'chain': chain, 'st': st}
-    return st, out
+    return st, chains_of_model(st[0])
 
 
 def pairs(a, b):
@@ -116,19 +121,19 @@ def close_pairs(a, b, cutoff):
     return int((d < cutoff).sum())
 
 
-def build(template_path, subunit_path, out_path, want=None, label=''):
+def build_model(template_path, subunit_model, want=None, label=''):
+    """(a model of the copies, the report). The subunit comes as a gemmi Model, so residues keep what they carry
+    (label_seq, which says where the chain breaks are); nothing goes through a file in between."""
     t_st, t_chains = chains_of(template_path, assembly=True)
-    _, s_chains = chains_of(subunit_path)
+    s_chains = chains_of_model(subunit_model)
     if not s_chains:
         raise SystemExit('the subunit has no protein chain')
     sub = s_chains[sorted(s_chains)[0]]
     names = [c for c in (want or sorted(t_chains)) if c in t_chains]
     if not names:
         raise SystemExit('none of those chains are in the template')
-    out = gemmi.Structure()
-    out.spacegroup_hm = 'P 1'
     model = gemmi.Model('1')
-    report = {'template': str(template_path), 'subunit': str(subunit_path), 'label': label, 'copies': []}
+    report = {'template': str(template_path), 'label': label, 'copies': []}
     placed, t_placed, centres = [], [], []
     for n, name in enumerate(names):
         tgt = t_chains[name]
@@ -151,9 +156,6 @@ def build(template_path, subunit_path, out_path, want=None, label=''):
         centres.append(placed[-1].mean(0))
         report['copies'].append({'template_chain': name, 'chain': chain.name, 'identity': round(identity, 3),
                                  'matched_residues': len(idx), 'rmsd_A': round(rmsd, 2)})
-    out.add_model(model)
-    out.setup_entities()
-    out.write_pdb(str(out_path))
     clashes = contacts = t_contacts = 0
     for i in range(len(placed)):
         for j in range(i + 1, len(placed)):
@@ -179,6 +181,19 @@ def build(template_path, subunit_path, out_path, want=None, label=''):
     report.update(chains=len(placed), worst_rmsd_A=round(worst, 2), clashes=clashes, contacts=contacts,
                   other_chains=other, template_contacts=t_contacts, contact_fraction=round(fraction, 2), ring_spread_A=round(spread, 1),
                   call='ok' if not reasons else 'hold', reasons=reasons)
+    return model, report
+
+
+def build(template_path, subunit_path, out_path, want=None, label=''):
+    """As build_model, from a file, writing the assembly to out_path."""
+    st, _ = chains_of(subunit_path)
+    model, report = build_model(template_path, st[0], want, label)
+    out = gemmi.Structure()
+    out.cell, out.spacegroup_hm = st.cell, 'P 1'
+    out.add_model(model)
+    out.setup_entities()
+    out.write_pdb(str(out_path))
+    report['subunit'] = str(subunit_path)
     return report
 
 
