@@ -6,9 +6,10 @@ the authors meant; the site's record says how many chains were simulated. An ent
 Antibody-type partners (Fab, nanobody and the rest, by the same pattern the builds use) are left out of the count,
 as the builds leave them out.
 
-The comparison is with the entry's own deposition, not with other structures of the same protein: a protein that
-other entries hold as an oligomer may be deposited as a monomer on purpose (bacteriorhodopsin), and that is the
-authors' call, not an error. Those show up in the second list, 'smaller than its siblings', for a person to judge.
+Both comparisons are reported, because neither alone is enough. An entry can be short of its own deposited assembly
+(bacteriorhodopsin 1C8R, deposited as the trimer and simulated as one chain), and an entry can match its deposition
+and still be smaller than the protein's usual state (KcsA 6BY2, whose assembly 1 is one chain with its antibody).
+The second list is a judgement for a person: a monomer can be deliberate.
 
 Writes a TSV of every entry checked and a JSON summary; prints a markdown table of what it found.
 
@@ -60,7 +61,13 @@ def fetch(ids, attempts=5):
 
 
 def expected(entry):
-    """(protein chains in assembly 1 that are not an antibody-type partner, what they are) for an RCSB entry."""
+    """(protein chains in assembly 1 that are not an antibody-type partner, what each entity is), or (None, kinds).
+
+    polymer_entity_instances lists the asymmetric unit's chains, while rcsb_assembly_info counts the assembly's, so
+    the assembly repeats the asymmetric unit assembly_count / asu_count times (1K4C: 12 chains for 3, so 4 copies of
+    one KcsA chain and two Fab chains). Where that is not a whole number the entities are not all repeated the same
+    way and the count is left out rather than guessed.
+    """
     kinds = {}
     for e in entry.get('polymer_entities') or []:
         eid = e['rcsb_id'].split('_')[-1]
@@ -71,15 +78,18 @@ def expected(entry):
     if not assemblies:
         return None, kinds
     first = assemblies[0]
-    counts = Counter()
+    asu = Counter()
     for inst in first.get('polymer_entity_instances') or []:
         eid = ((inst.get('rcsb_polymer_entity_instance_container_identifiers') or {}).get('entity_id'))
         if eid:
-            counts[str(eid)] += 1
-    if not counts:
-        n = (first.get('rcsb_assembly_info') or {}).get('polymer_entity_instance_count')
-        return (int(n) if n else None), kinds
-    return sum(n for eid, n in counts.items() if not kinds.get(eid, {}).get('binder')), kinds
+            asu[str(eid)] += 1
+    total = (first.get('rcsb_assembly_info') or {}).get('polymer_entity_instance_count')
+    if not asu or not total:
+        return None, kinds
+    copies, left = divmod(int(total), sum(asu.values()))
+    if left or copies < 1:
+        return None, kinds
+    return copies * sum(n for eid, n in asu.items() if not kinds.get(eid, {}).get('binder')), kinds
 
 
 def main(table, entries_dir, out_dir, limit=None, only=None):
