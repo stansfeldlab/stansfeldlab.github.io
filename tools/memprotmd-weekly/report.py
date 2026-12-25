@@ -10,7 +10,21 @@ Usage: report.py CANDIDATES.tsv INCOMPLETE.tsv RESULTS OUTDIR RELEASES
 import csv
 import json
 import os
+import re
 import sys
+
+
+UNIT = r'(?:monomers?|protomers?|subunits?)'
+EXPANDED = r'symmetry[- ]expan'
+
+
+def title_hold(title):
+    """Why an entry is left for a person whatever MemPrO says, from its title, or None."""
+    if re.search(r'fibril', title, re.I):
+        return 'a fibril (amyloid), not a membrane protein, by its title'      # 31AM
+    if re.search(f'{UNIT}.*{EXPANDED}|{EXPANDED}.*{UNIT}', title, re.I):
+        return 'one subunit of an oligomer (symmetry expansion), by its title'  # SthK, 35VD and nine others
+    return None
 
 
 def main(candidates, incomplete, results, outdir, releases):
@@ -32,6 +46,9 @@ def main(candidates, incomplete, results, outdir, releases):
         else:
             err = os.path.join(d, 'error.txt')
             r.update(decision='failed', reason=open(err).readline().strip() if os.path.isfile(err) else 'no result')
+        why = title_hold(r['title'])
+        if why and r['decision'] == 'continue':
+            r.update(decision='hold', reason=why)
         rows.append(r)
     fields = ['pdb', 'call', 'decision', 'reason', 'barrel', 'setting', 'membrane_residues', 'energy',
               'energy_per_residue', 'crossings', 'sidedness', 'sidedness_review', 'oxford_queue', 'title']
