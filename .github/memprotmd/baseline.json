@@ -23589,28 +23589,10 @@
    "resolution": 3.44,
    "entities": [
     {
-     "chains": "E",
-     "refs": [
-      {
-       "db": "UniProt",
-       "accession": "Q6F8G3",
-       "key": "UniProt|Q6F8G3"
-      }
-     ],
+     "chains": "A",
+     "refs": [],
      "type": "Protein",
-     "description": "Outer-membrane lipoprotein carrier protein"
-    },
-    {
-     "chains": "D,G",
-     "refs": [
-      {
-       "db": "UniProt",
-       "accession": "Q9EYM3",
-       "key": "UniProt|Q9EYM3"
-      }
-     ],
-     "type": "Protein",
-     "description": "Putative integral membrane protein"
+     "description": "outer membrane lipoprotein EcnB"
     },
     {
      "chains": "C,F",
@@ -23625,20 +23607,38 @@
      "description": "Lipoprotein-releasing system ATP-binding protein LolD"
     },
     {
-     "chains": "A",
-     "refs": [],
+     "chains": "D,G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9EYM3",
+       "key": "UniProt|Q9EYM3"
+      }
+     ],
      "type": "Protein",
-     "description": "outer membrane lipoprotein EcnB"
+     "description": "Putative integral membrane protein"
+    },
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q6F8G3",
+       "key": "UniProt|Q6F8G3"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer-membrane lipoprotein carrier protein"
     }
    ],
    "ligands": [
     {
-     "ligand_id": "Z41",
-     "description": "(2S)-3-hydroxypropane-1,2-diyl dihexadecanoate"
-    },
-    {
      "ligand_id": "PLM",
      "description": "PALMITIC ACID"
+    },
+    {
+     "ligand_id": "Z41",
+     "description": "(2S)-3-hydroxypropane-1,2-diyl dihexadecanoate"
     }
    ],
    "primary_citation": {
@@ -33826,12 +33826,12 @@
    ],
    "ligands": [
     {
-     "ligand_id": "GLA",
-     "description": "alpha-D-galactopyranose"
-    },
-    {
      "ligand_id": "LMN",
      "description": "Lauryl Maltose Neopentyl Glycol"
+    },
+    {
+     "ligand_id": "GLA",
+     "description": "alpha-D-galactopyranose"
     }
    ],
    "primary_citation": {
@@ -35073,12 +35073,12 @@
    ],
    "ligands": [
     {
-     "ligand_id": "KNA",
-     "description": "nonanoic acid"
-    },
-    {
      "ligand_id": "NAG",
      "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "KNA",
+     "description": "nonanoic acid"
     }
    ],
    "primary_citation": {
@@ -49775,18 +49775,6 @@
    "resolution": 3.38,
    "entities": [
     {
-     "chains": "B",
-     "refs": [
-      {
-       "db": "UniProt",
-       "accession": "P39321",
-       "key": "UniProt|P39321"
-      }
-     ],
-     "type": "Protein",
-     "description": "Translocation and assembly module subunit TamB"
-    },
-    {
      "chains": "A",
      "refs": [
       {
@@ -49797,6 +49785,18 @@
      ],
      "type": "Protein",
      "description": "Translocation and assembly module subunit TamA"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P39321",
+       "key": "UniProt|P39321"
+      }
+     ],
+     "type": "Protein",
+     "description": "Translocation and assembly module subunit TamB"
     }
    ],
    "primary_citation": {
@@ -50296,6 +50296,91 @@
    }
   ],
   "added": "2026-12-22",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9tib": {
+  "ref": {
+   "title": "Cryo-EM structure of the y LAT1/CD98hc heteromeric complex",
+   "first_published": "2026-11-11",
+   "keywords": [
+    "Membrane Protein Transporter",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Aparicio, D.",
+    "Martinez, M.",
+    "Llorca, O.",
+    "Palacin, M."
+   ],
+   "resolution": 3.5,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P08195",
+       "key": "UniProt|P08195"
+      }
+     ],
+     "type": "Protein",
+     "description": "4F2 cell-surface antigen heavy chain"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9UM01",
+       "key": "UniProt|Q9UM01"
+      }
+     ],
+     "type": "Protein",
+     "description": "Y+L amino acid transporter 1"
+    }
+   ],
+   "primary_citation": {
+    "title": "Membrane Protein Transporter",
+    "journal": "Nat Commun",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -65772,6 +65857,114 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9url": {
+  "ref": {
+   "title": "Cryo-EM structure of SKF-83566 bound dopamine receptor DRD1-Gs signaling complex.",
+   "first_published": "2026-11-04",
+   "keywords": [
+    "complex",
+    "GPCR",
+    "MEMBRANE PROTEIN/IMMUNE SYSTEM",
+    "MEMBRANE PROTEIN-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhong, Y.N.",
+    "Pu, X.Y."
+   ],
+   "resolution": 3.04,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P21728",
+       "key": "UniProt|P21728"
+      }
+     ],
+     "type": "Protein",
+     "description": "D(1A) dopamine receptor"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nb35"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1EP3",
+     "description": "(5~{S})-8-bromanyl-3-methyl-5-phenyl-1,2,4,5-tetrahydro-3-benzazepin-7-ol"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural Biology and Mechanistic Analysis of the SKF-83566+DRD1+Gs Signaling Complex",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9uto": {
   "ref": {
    "title": "Cryo-EM structure of the oxytocin receptor bound to nanobody Nb2B1",
@@ -68657,18 +68850,6 @@
    "resolution": 3.26,
    "entities": [
     {
-     "chains": "C,D",
-     "refs": [
-      {
-       "db": "UniProt",
-       "accession": "A7NL87",
-       "key": "UniProt|A7NL87"
-      }
-     ],
-     "type": "Protein",
-     "description": "ABC transporter related"
-    },
-    {
      "chains": "A,B",
      "refs": [
       {
@@ -68679,6 +68860,18 @@
      ],
      "type": "Protein",
      "description": "Molybdenum transport system permease"
+    },
+    {
+     "chains": "C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A7NL87",
+       "key": "UniProt|A7NL87"
+      }
+     ],
+     "type": "Protein",
+     "description": "ABC transporter related"
     }
    ],
    "ligands": [
@@ -68954,18 +69147,6 @@
    "resolution": 2.43,
    "entities": [
     {
-     "chains": "C,D",
-     "refs": [
-      {
-       "db": "UniProt",
-       "accession": "A7NL87",
-       "key": "UniProt|A7NL87"
-      }
-     ],
-     "type": "Protein",
-     "description": "ABC transporter related"
-    },
-    {
      "chains": "A,B",
      "refs": [
       {
@@ -68976,16 +69157,28 @@
      ],
      "type": "Protein",
      "description": "Molybdenum transport system permease"
+    },
+    {
+     "chains": "C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A7NL87",
+       "key": "UniProt|A7NL87"
+      }
+     ],
+     "type": "Protein",
+     "description": "ABC transporter related"
     }
    ],
    "ligands": [
     {
-     "ligand_id": "PO4",
-     "description": "PHOSPHATE ION"
-    },
-    {
      "ligand_id": "MOO",
      "description": "MOLYBDATE ION"
+    },
+    {
+     "ligand_id": "PO4",
+     "description": "PHOSPHATE ION"
     }
    ],
    "primary_citation": {
@@ -69132,70 +69325,10 @@
    "resolution": 4.1,
    "entities": [
     {
-     "chains": "C",
-     "refs": [
-      {
-       "db": "UniProt",
-       "accession": "Q00914",
-       "key": "UniProt|Q00914"
-      }
-     ],
-     "type": "Protein",
-     "description": "Photosystem I iron-sulfur center"
-    },
-    {
-     "chains": "B",
-     "refs": [
-      {
-       "db": "UniProt",
-       "accession": "P09144",
-       "key": "UniProt|P09144"
-      }
-     ],
-     "type": "Protein",
-     "description": "PsaB"
-    },
-    {
-     "chains": "A",
-     "refs": [
-      {
-       "db": "UniProt",
-       "accession": "P12154",
-       "key": "UniProt|P12154"
-      }
-     ],
-     "type": "Protein",
-     "description": "PsaA"
-    },
-    {
-     "chains": "8",
+     "chains": "1",
      "refs": [],
      "type": "Protein",
-     "description": "Lhca8"
-    },
-    {
-     "chains": "7",
-     "refs": [],
-     "type": "Protein",
-     "description": "Lhca7"
-    },
-    {
-     "chains": "6",
-     "refs": [],
-     "type": "Protein",
-     "description": "Lhca5"
-    },
-    {
-     "chains": "5",
-     "refs": [
-      {
-       "db": "UniProt",
-       "accession": "Q75VY8",
-       "key": "UniProt|Q75VY8"
-      }
-     ],
-     "type": "Protein",
-     "description": "Lhca5"
+     "description": "Lhca1"
     },
     {
      "chains": "3",
@@ -69210,64 +69343,76 @@
      "description": "Lhca3"
     },
     {
-     "chains": "M",
+     "chains": "5",
      "refs": [
       {
        "db": "UniProt",
-       "accession": "A0A0D6E2L8",
-       "key": "UniProt|A0A0D6E2L8"
+       "accession": "Q75VY8",
+       "key": "UniProt|Q75VY8"
       }
      ],
      "type": "Protein",
-     "description": "Photosystem I reaction center subunit XII"
+     "description": "Lhca5"
     },
     {
-     "chains": "L",
-     "refs": [
-      {
-       "db": "UniProt",
-       "accession": "A8IL32",
-       "key": "UniProt|A8IL32"
-      }
-     ],
-     "type": "Protein",
-     "description": "PsaL"
-    },
-    {
-     "chains": "K",
+     "chains": "6",
      "refs": [],
      "type": "Protein",
-     "description": "PsaK"
+     "description": "Lhca5"
     },
     {
-     "chains": "J",
-     "refs": [
-      {
-       "db": "UniProt",
-       "accession": "P59777",
-       "key": "UniProt|P59777"
-      }
-     ],
-     "type": "Protein",
-     "description": "Photosystem I reaction center subunit IX"
-    },
-    {
-     "chains": "I",
-     "refs": [
-      {
-       "db": "UniProt",
-       "accession": "A8IFG7",
-       "key": "UniProt|A8IFG7"
-      }
-     ],
-     "type": "Protein",
-     "description": "Photosystem I reaction center subunit VIII"
-    },
-    {
-     "chains": "F",
+     "chains": "7",
      "refs": [],
      "type": "Protein",
-     "description": "PsaF"
+     "description": "Lhca7"
+    },
+    {
+     "chains": "8",
+     "refs": [],
+     "type": "Protein",
+     "description": "Lhca8"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P12154",
+       "key": "UniProt|P12154"
+      }
+     ],
+     "type": "Protein",
+     "description": "PsaA"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P09144",
+       "key": "UniProt|P09144"
+      }
+     ],
+     "type": "Protein",
+     "description": "PsaB"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q00914",
+       "key": "UniProt|Q00914"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem I iron-sulfur center"
+    },
+    {
+     "chains": "D",
+     "refs": [],
+     "type": "Protein",
+     "description": "PsaD"
     },
     {
      "chains": "E",
@@ -69282,46 +69427,94 @@
      "description": "PsaE"
     },
     {
-     "chains": "D",
+     "chains": "F",
      "refs": [],
      "type": "Protein",
-     "description": "PsaD"
+     "description": "PsaF"
     },
     {
-     "chains": "1",
+     "chains": "I",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A8IFG7",
+       "key": "UniProt|A8IFG7"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem I reaction center subunit VIII"
+    },
+    {
+     "chains": "J",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59777",
+       "key": "UniProt|P59777"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem I reaction center subunit IX"
+    },
+    {
+     "chains": "K",
      "refs": [],
      "type": "Protein",
-     "description": "Lhca1"
+     "description": "PsaK"
+    },
+    {
+     "chains": "L",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A8IL32",
+       "key": "UniProt|A8IL32"
+      }
+     ],
+     "type": "Protein",
+     "description": "PsaL"
+    },
+    {
+     "chains": "M",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A0D6E2L8",
+       "key": "UniProt|A0A0D6E2L8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem I reaction center subunit XII"
     }
    ],
    "ligands": [
     {
-     "ligand_id": "SF4",
-     "description": "IRON/SULFUR CLUSTER"
-    },
-    {
-     "ligand_id": "PQN",
-     "description": "PHYLLOQUINONE"
-    },
-    {
-     "ligand_id": "NEX",
-     "description": "(1R,3R)-6-{(3E,5E,7E,9E,11E,13E,15E,17E)-18-[(1S,4R,6R)-4-HYDROXY-2,2,6-TRIMETHYL-7-OXABICYCLO[4.1.0]HEPT-1-YL]-3,7,12,16-TETRAMETHYLOCTADECA-1,3,5,7,9,11,13,15,17-NONAENYLIDENE}-1,5,5-TRIMETHYLCYCLOHEXANE-1,3-DIOL"
-    },
-    {
-     "ligand_id": "BCR",
-     "description": "BETA-CAROTENE"
-    },
-    {
-     "ligand_id": "XAT",
-     "description": "(3S,5R,6S,3'S,5'R,6'S)-5,6,5',6'-DIEPOXY-5,6,5',6'- TETRAHYDRO-BETA,BETA-CAROTENE-3,3'-DIOL"
+     "ligand_id": "CLA",
+     "description": "CHLOROPHYLL A"
     },
     {
      "ligand_id": "LUT",
      "description": "(3R,3'R,6S)-4,5-DIDEHYDRO-5,6-DIHYDRO-BETA,BETA-CAROTENE-3,3'-DIOL"
     },
     {
-     "ligand_id": "CLA",
-     "description": "CHLOROPHYLL A"
+     "ligand_id": "XAT",
+     "description": "(3S,5R,6S,3'S,5'R,6'S)-5,6,5',6'-DIEPOXY-5,6,5',6'- TETRAHYDRO-BETA,BETA-CAROTENE-3,3'-DIOL"
+    },
+    {
+     "ligand_id": "BCR",
+     "description": "BETA-CAROTENE"
+    },
+    {
+     "ligand_id": "NEX",
+     "description": "(1R,3R)-6-{(3E,5E,7E,9E,11E,13E,15E,17E)-18-[(1S,4R,6R)-4-HYDROXY-2,2,6-TRIMETHYL-7-OXABICYCLO[4.1.0]HEPT-1-YL]-3,7,12,16-TETRAMETHYLOCTADECA-1,3,5,7,9,11,13,15,17-NONAENYLIDENE}-1,5,5-TRIMETHYLCYCLOHEXANE-1,3-DIOL"
+    },
+    {
+     "ligand_id": "PQN",
+     "description": "PHYLLOQUINONE"
+    },
+    {
+     "ligand_id": "SF4",
+     "description": "IRON/SULFUR CLUSTER"
     }
    ],
    "primary_citation": {
@@ -69639,32 +69832,32 @@
    ],
    "ligands": [
     {
-     "ligand_id": "DGD",
-     "description": "DIGALACTOSYL DIACYL GLYCEROL (DGDG)"
-    },
-    {
-     "ligand_id": "LMU",
-     "description": "DODECYL-ALPHA-D-MALTOSIDE"
-    },
-    {
-     "ligand_id": "SF4",
-     "description": "IRON/SULFUR CLUSTER"
-    },
-    {
-     "ligand_id": "BCR",
-     "description": "BETA-CAROTENE"
-    },
-    {
-     "ligand_id": "LHG",
-     "description": "1,2-DIPALMITOYL-PHOSPHATIDYL-GLYCEROLE"
+     "ligand_id": "CLA",
+     "description": "CHLOROPHYLL A"
     },
     {
      "ligand_id": "PQN",
      "description": "PHYLLOQUINONE"
     },
     {
-     "ligand_id": "CLA",
-     "description": "CHLOROPHYLL A"
+     "ligand_id": "LHG",
+     "description": "1,2-DIPALMITOYL-PHOSPHATIDYL-GLYCEROLE"
+    },
+    {
+     "ligand_id": "BCR",
+     "description": "BETA-CAROTENE"
+    },
+    {
+     "ligand_id": "LMU",
+     "description": "DODECYL-ALPHA-D-MALTOSIDE"
+    },
+    {
+     "ligand_id": "DGD",
+     "description": "DIGALACTOSYL DIACYL GLYCEROL (DGDG)"
+    },
+    {
+     "ligand_id": "SF4",
+     "description": "IRON/SULFUR CLUSTER"
     }
    ],
    "primary_citation": {
