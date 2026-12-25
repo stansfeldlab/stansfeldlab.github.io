@@ -7588,6 +7588,69 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "22uh": {
+  "ref": {
+   "title": "Synechococcus elongatus PCC7942 SeOmp85",
+   "first_published": "2026-10-28",
+   "keywords": [
+    "Omp85",
+    "Toc75",
+    "Cyanobacteria",
+    "Synechococcus elongatus PCC7942",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Chen, Y.L.",
+    "Li, H.M."
+   ],
+   "resolution": 3.13,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q31PR1",
+       "key": "UniProt|Q31PR1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer envelope membrane protein"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure and function of cyanobacterial Omp85 reveal Toc159/Toc90 as a chloroplast protein import pore.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-026-78967-y",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 16,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "22uj": {
   "ref": {
    "title": "Cryo-EM structure of B0AT2 in apo state",
@@ -10530,6 +10593,100 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "24mo": {
+  "ref": {
+   "title": "Cryo-EM structure of AcrB in liposomes incubated with doxorubicin (class1-out)",
+   "first_published": "2026-10-28",
+   "keywords": [
+    "AcrB",
+    "Transport protein"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Akisada, S.",
+    "Yokoyama, K."
+   ],
+   "resolution": 2.8,
+   "entities": [
+    {
+     "chains": "A,B,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P31224",
+       "key": "UniProt|P31224"
+      }
+     ],
+     "type": "Protein",
+     "description": "Multidrug efflux pump subunit AcrB"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "DMU",
+     "description": "DECYL-BETA-D-MALTOPYRANOSIDE"
+    },
+    {
+     "ligand_id": "DM2",
+     "description": "DOXORUBICIN"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structural analysis of liposome-reconstituted AcrB in the presence of substrates.",
+    "journal": "J.Struct.Biol.",
+    "DOI": "10.1016/j.jsb.2026.108367",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "24pf": {
   "ref": {
    "title": "Cryo-EM structure of the AtMRS2-1 Mg2+ channel in the Mg2+-bound closed state",
@@ -10874,6 +11031,90 @@
    }
   ],
   "added": "2026-12-24",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "24uo": {
+  "ref": {
+   "title": "Cryo-EM structure of AcrB in liposomes incubated with doxorubicin (class2-out)",
+   "first_published": "2026-10-28",
+   "keywords": [
+    "AcrB",
+    "Transport protein"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Akisada, S.",
+    "Yokoyama, K."
+   ],
+   "resolution": 3.75,
+   "entities": [
+    {
+     "chains": "A,B,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P31224",
+       "key": "UniProt|P31224"
+      }
+     ],
+     "type": "Protein",
+     "description": "Multidrug efflux pump subunit AcrB"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structural analysis of liposome-reconstituted AcrB in the presence of substrates.",
+    "journal": "J.Struct.Biol.",
+    "DOI": "10.1016/j.jsb.2026.108367",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -11490,6 +11731,976 @@
    }
   ],
   "added": "2026-12-24",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "25yk": {
+  "ref": {
+   "title": "Cryo-EM structure of the Vo domain of V-ATPase from rat brain, state 1",
+   "first_published": "2026-10-28",
+   "keywords": [
+    "Rat V-ATPase",
+    "Concanamycin A",
+    "MOTOR PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Nishida, Y.",
+    "Sugawara, K.",
+    "Akisada, S.",
+    "Yokoyama, K."
+   ],
+   "resolution": 2.7,
+   "entities": [
+    {
+     "chains": "p",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q6AXS4",
+       "key": "UniProt|Q6AXS4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Renin receptor"
+    },
+    {
+     "chains": "g,h,i,j,k,l,m,n,o",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63081",
+       "key": "UniProt|P63081"
+      }
+     ],
+     "type": "Protein",
+     "description": "V-type proton ATPase 16 kDa proteolipid subunit c"
+    },
+    {
+     "chains": "e",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q5EB76",
+       "key": "UniProt|Q5EB76"
+      }
+     ],
+     "type": "Protein",
+     "description": "V-type proton ATPase subunit e 2"
+    },
+    {
+     "chains": "d",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q5M7T6",
+       "key": "UniProt|Q5M7T6"
+      }
+     ],
+     "type": "Protein",
+     "description": "V-type proton ATPase subunit"
+    },
+    {
+     "chains": "c",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A6KRR3",
+       "key": "UniProt|A6KRR3"
+      }
+     ],
+     "type": "Protein",
+     "description": "V-type proton ATPase subunit S1"
+    },
+    {
+     "chains": "b",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "B0K022",
+       "key": "UniProt|B0K022"
+      }
+     ],
+     "type": "Protein",
+     "description": "V-type proton ATPase 21 kDa proteolipid subunit c''"
+    },
+    {
+     "chains": "a",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0ABK0LQM6",
+       "key": "UniProt|A0ABK0LQM6"
+      }
+     ],
+     "type": "Protein",
+     "description": "V-type proton ATPase subunit a"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of the Vo domain of V-ATPase from rat brain, state 1",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "a"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "b"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "c"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "e"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "g"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "h"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "i"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "j"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "k"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "l"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "m"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "n"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "o"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "p"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "a",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "b",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "c",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "e",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "g",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "h",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "i",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "j",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "k",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "l",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "m",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "n",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "o",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "p",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "25ys": {
+  "ref": {
+   "title": "Cryo-EM structure of the Vo domain of Concanamycin A-bound V-ATPase on rat synaptic vesicles, state 3",
+   "first_published": "2026-10-28",
+   "keywords": [
+    "V-ATPase",
+    "synaptic vehicles",
+    "Concanamycin A",
+    "MOTOR PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Nishida, Y.",
+    "Yokoyama, K."
+   ],
+   "resolution": 3.0,
+   "entities": [
+    {
+     "chains": "a",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P25286",
+       "key": "UniProt|P25286"
+      }
+     ],
+     "type": "Protein",
+     "description": "V-type proton ATPase 116 kDa subunit a 1"
+    },
+    {
+     "chains": "H",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q6P503",
+       "key": "UniProt|Q6P503"
+      }
+     ],
+     "type": "Protein",
+     "description": "V-type proton ATPase subunit D"
+    },
+    {
+     "chains": "p",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q6AXS4",
+       "key": "UniProt|Q6AXS4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Renin receptor"
+    },
+    {
+     "chains": "h,i,j,k,l,m,n,o,r",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63081",
+       "key": "UniProt|P63081"
+      }
+     ],
+     "type": "Protein",
+     "description": "V-type proton ATPase 16 kDa proteolipid subunit c"
+    },
+    {
+     "chains": "f",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "D3ZIM6",
+       "key": "UniProt|D3ZIM6"
+      }
+     ],
+     "type": "Protein",
+     "description": "Ribonuclease K"
+    },
+    {
+     "chains": "e",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q5EB76",
+       "key": "UniProt|Q5EB76"
+      }
+     ],
+     "type": "Protein",
+     "description": "V-type proton ATPase subunit e 2"
+    },
+    {
+     "chains": "d",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q5M7T6",
+       "key": "UniProt|Q5M7T6"
+      }
+     ],
+     "type": "Protein",
+     "description": "V-type proton ATPase subunit"
+    },
+    {
+     "chains": "b",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "B0K022",
+       "key": "UniProt|B0K022"
+      }
+     ],
+     "type": "Protein",
+     "description": "V-type proton ATPase 21 kDa proteolipid subunit c''"
+    },
+    {
+     "chains": "P",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O54715",
+       "key": "UniProt|O54715"
+      }
+     ],
+     "type": "Protein",
+     "description": "V-type proton ATPase subunit S1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PC1",
+     "description": "1,2-DIACYL-SN-GLYCERO-3-PHOSPHOCHOLINE"
+    },
+    {
+     "ligand_id": "PTY",
+     "description": "PHOSPHATIDYLETHANOLAMINE"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "A1MGD",
+     "description": "concanamycin A"
+    },
+    {
+     "ligand_id": "WJP",
+     "description": "methyl (3R,6Z,10E,14E)-3,7,11,15,19-pentamethylicosa-6,10,14,18-tetraen-1-yl dihydrogen diphosphate"
+    },
+    {
+     "ligand_id": "LP3",
+     "description": "(7R)-4,7-DIHYDROXY-N,N,N-TRIMETHYL-10-OXO-3,5,9-TRIOXA-4-PHOSPHAHEPTACOSAN-1-AMINIUM 4-OXIDE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of the Vo domain of Concanamycin A-bound V-ATPase on rat synaptic vesicles, state 3",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "P"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "b"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "e"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "f"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "h"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "i"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "j"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "k"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "l"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "m"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "n"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "o"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "p"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "r"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "a"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "P",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "b",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "e",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "f",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "h",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "i",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "j",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "k",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "l",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "m",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "n",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "o",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "p",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "r",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "a",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "25yt": {
+  "ref": {
+   "title": "Cryo-EM structure of the Vo domain of Concanamycin A-bound V-ATPase from rat brain, state 1-1",
+   "first_published": "2026-10-28",
+   "keywords": [
+    "Rat V-ATPase",
+    "Concanamycin A",
+    "Vo",
+    "MOTOR PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Nishida, Y.",
+    "Akisada, S.",
+    "Yokoyama, K."
+   ],
+   "resolution": 3.05,
+   "entities": [
+    {
+     "chains": "p",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q6AXS4",
+       "key": "UniProt|Q6AXS4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Renin receptor"
+    },
+    {
+     "chains": "g,h,i,j,k,l,m,n,o",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63081",
+       "key": "UniProt|P63081"
+      }
+     ],
+     "type": "Protein",
+     "description": "V-type proton ATPase 16 kDa proteolipid subunit c"
+    },
+    {
+     "chains": "f",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "D3ZIM6",
+       "key": "UniProt|D3ZIM6"
+      }
+     ],
+     "type": "Protein",
+     "description": "Ribonuclease K"
+    },
+    {
+     "chains": "e",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q5EB76",
+       "key": "UniProt|Q5EB76"
+      }
+     ],
+     "type": "Protein",
+     "description": "V-type proton ATPase subunit e 2"
+    },
+    {
+     "chains": "d",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q5M7T6",
+       "key": "UniProt|Q5M7T6"
+      }
+     ],
+     "type": "Protein",
+     "description": "V-type proton ATPase subunit"
+    },
+    {
+     "chains": "P",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O54715",
+       "key": "UniProt|O54715"
+      }
+     ],
+     "type": "Protein",
+     "description": "V-type proton ATPase subunit S1"
+    },
+    {
+     "chains": "b",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "B0K022",
+       "key": "UniProt|B0K022"
+      }
+     ],
+     "type": "Protein",
+     "description": "V-type proton ATPase 21 kDa proteolipid subunit c''"
+    },
+    {
+     "chains": "a",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P25286",
+       "key": "UniProt|P25286"
+      }
+     ],
+     "type": "Protein",
+     "description": "V-type proton ATPase 116 kDa subunit a 1"
+    },
+    {
+     "chains": "L",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P50408",
+       "key": "UniProt|P50408"
+      }
+     ],
+     "type": "Protein",
+     "description": "V-type proton ATPase subunit F"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1MGD",
+     "description": "concanamycin A"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of the Vo domain of Concanamycin A-bound V-ATPase from rat brain, state 1-1",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "a"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "b"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "P"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "e"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "f"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "g"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "h"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "i"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "j"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "k"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "l"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "m"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "n"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "o"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "p"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "a",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "b",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "P",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "e",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "f",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "g",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "h",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "i",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "j",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "k",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "l",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "m",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "n",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "o",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "p",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -12763,6 +13974,630 @@
    }
   ],
   "added": "2026-12-23",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "27ck": {
+  "ref": {
+   "title": "Cryo-EM structure of the Vo domain of bafilomycin A1-bound V-ATPase from rat brain, state 1",
+   "first_published": "2026-10-28",
+   "keywords": [
+    "Rat V-ATPase",
+    "bafilomycin A1",
+    "MOTOR PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Nishida, Y.",
+    "Yokoyama, K."
+   ],
+   "resolution": 3.11,
+   "entities": [
+    {
+     "chains": "c",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O54715",
+       "key": "UniProt|O54715"
+      }
+     ],
+     "type": "Protein",
+     "description": "V-type proton ATPase subunit S1"
+    },
+    {
+     "chains": "d",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q5M7T6",
+       "key": "UniProt|Q5M7T6"
+      }
+     ],
+     "type": "Protein",
+     "description": "V-type proton ATPase subunit"
+    },
+    {
+     "chains": "e",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q5EB76",
+       "key": "UniProt|Q5EB76"
+      }
+     ],
+     "type": "Protein",
+     "description": "V-type proton ATPase subunit e 2"
+    },
+    {
+     "chains": "g,h,i,j,k,l,m,n,o",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63081",
+       "key": "UniProt|P63081"
+      }
+     ],
+     "type": "Protein",
+     "description": "V-type proton ATPase 16 kDa proteolipid subunit c"
+    },
+    {
+     "chains": "q",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q6AXS4",
+       "key": "UniProt|Q6AXS4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Renin receptor cytoplasmic fragment"
+    },
+    {
+     "chains": "a",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P25286",
+       "key": "UniProt|P25286"
+      }
+     ],
+     "type": "Protein",
+     "description": "V-type proton ATPase 116 kDa subunit a 1"
+    },
+    {
+     "chains": "b",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "B0K022",
+       "key": "UniProt|B0K022"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATPase, H+ transporting, V0 subunit B (Predicted), isoform CRA_a"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "WEV",
+     "description": "(5R)-2,4-dideoxy-1-C-{(2S,3R,4S)-3-hydroxy-4-[(2R,3S,4E,6E,9R,10S,11R,12E,14Z)-10-hydroxy-3,15-dimethoxy-7,9,11,13-tetramethyl-16-oxo-1-oxacyclohexadeca-4,6,12,14-tetraen-2-yl]pentan-2-yl}-4-methyl-5-propan-2-yl-alpha-D-threo-pentopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of the Vo domain of bafilomycin A1-bound V-ATPase from rat brain, state 1",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "b"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "c"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "e"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "g"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "h"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "i"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "j"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "k"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "l"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "m"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "n"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "o"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "q"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "a"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "b",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "c",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "e",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "g",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "h",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "i",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "j",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "k",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "l",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "m",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "n",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "o",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "q",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "a",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "27cl": {
+  "ref": {
+   "title": "Cryo-EM structure of the Vo domain of Concanamycin A-bound V-ATPase from rat brain, state 3-1",
+   "first_published": "2026-10-28",
+   "keywords": [
+    "Rat V-ATPase",
+    "Concanamycin A",
+    "Vo",
+    "MOTOR PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Nishida, Y.",
+    "Akisada, S.",
+    "Yokoyama, K."
+   ],
+   "resolution": 3.0,
+   "entities": [
+    {
+     "chains": "H",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q6P503",
+       "key": "UniProt|Q6P503"
+      }
+     ],
+     "type": "Protein",
+     "description": "V-type proton ATPase subunit D"
+    },
+    {
+     "chains": "a",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P25286",
+       "key": "UniProt|P25286"
+      }
+     ],
+     "type": "Protein",
+     "description": "V-type proton ATPase 116 kDa subunit a 1"
+    },
+    {
+     "chains": "p",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q6AXS4",
+       "key": "UniProt|Q6AXS4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Renin receptor"
+    },
+    {
+     "chains": "h,i,j,k,l,m,n,o,r",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63081",
+       "key": "UniProt|P63081"
+      }
+     ],
+     "type": "Protein",
+     "description": "V-type proton ATPase 16 kDa proteolipid subunit c"
+    },
+    {
+     "chains": "f",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "D3ZIM6",
+       "key": "UniProt|D3ZIM6"
+      }
+     ],
+     "type": "Protein",
+     "description": "Ribonuclease K"
+    },
+    {
+     "chains": "e",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q5EB76",
+       "key": "UniProt|Q5EB76"
+      }
+     ],
+     "type": "Protein",
+     "description": "V-type proton ATPase subunit e 2"
+    },
+    {
+     "chains": "d",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q5M7T6",
+       "key": "UniProt|Q5M7T6"
+      }
+     ],
+     "type": "Protein",
+     "description": "V-type proton ATPase subunit"
+    },
+    {
+     "chains": "b",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "B0K022",
+       "key": "UniProt|B0K022"
+      }
+     ],
+     "type": "Protein",
+     "description": "V-type proton ATPase 21 kDa proteolipid subunit c''"
+    },
+    {
+     "chains": "P",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O54715",
+       "key": "UniProt|O54715"
+      }
+     ],
+     "type": "Protein",
+     "description": "V-type proton ATPase subunit S1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1MGD",
+     "description": "concanamycin A"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of the Vo domain of Concanamycin A-bound V-ATPase from rat brain, state 3-1",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "P"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "b"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "e"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "f"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "h"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "i"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "j"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "k"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "l"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "m"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "n"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "o"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "p"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "r"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "a"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "P",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "b",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "e",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "f",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "h",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "i",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "j",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "k",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "l",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "m",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "n",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "o",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "p",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "r",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "a",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -14698,6 +16533,468 @@
     "chainID": "C",
     "type": "membrane spanning",
     "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "34bq": {
+  "ref": {
+   "title": "Cryo-EM structure of yeast EMC:Spf1 insertase:dislocase complex in digitonin",
+   "first_published": "2026-10-28",
+   "keywords": [
+    "ER membrane protein complex",
+    "protein translocation",
+    "protein folding",
+    "chaperone",
+    "membrane proteins",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Klose, C.J.",
+    "Prabu, J.R.",
+    "Schulman, B.A."
+   ],
+   "resolution": 4.2,
+   "entities": [
+    {
+     "chains": "I",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P39986",
+       "key": "UniProt|P39986"
+      }
+     ],
+     "type": "Protein",
+     "description": "Endoplasmic reticulum transmembrane helix translocase"
+    },
+    {
+     "chains": "H",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q12025",
+       "key": "UniProt|Q12025"
+      }
+     ],
+     "type": "Protein",
+     "description": "Endoplasmic reticulum membrane protein complex subunit 10"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P39543",
+       "key": "UniProt|P39543"
+      }
+     ],
+     "type": "Protein",
+     "description": "Protein SOP4"
+    },
+    {
+     "chains": "F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q12431",
+       "key": "UniProt|Q12431"
+      }
+     ],
+     "type": "Protein",
+     "description": "ER membrane protein complex subunit 6"
+    },
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P40540",
+       "key": "UniProt|P40540"
+      }
+     ],
+     "type": "Protein",
+     "description": "ER membrane protein complex subunit 5"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P53073",
+       "key": "UniProt|P53073"
+      }
+     ],
+     "type": "Protein",
+     "description": "ER membrane protein complex subunit 4"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P36039",
+       "key": "UniProt|P36039"
+      }
+     ],
+     "type": "Protein",
+     "description": "ER membrane protein complex subunit 3"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P47133",
+       "key": "UniProt|P47133"
+      }
+     ],
+     "type": "Protein",
+     "description": "ER membrane protein complex subunit 2"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P25574",
+       "key": "UniProt|P25574"
+      }
+     ],
+     "type": "Protein",
+     "description": "ER membrane protein complex subunit 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "AJP",
+     "description": "Digitonin"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of an endoplasmic reticulum EMC:Spf1 insertase-dislocase complex.",
+    "journal": "Nat.Struct.Mol.Biol.",
+    "DOI": "10.1038/s41594-026-01883-8",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "I"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "I",
+    "type": "membrane spanning",
+    "tm_alpha": 13,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "34br": {
+  "ref": {
+   "title": "Cryo-EM structure of yeast EMC:Spf1 insertase:dislocase complex in E1-ATP conformation in digitonin",
+   "first_published": "2026-10-28",
+   "keywords": [
+    "ER membrane protein complex",
+    "protein translocation",
+    "protein folding",
+    "chaperone",
+    "membrane proteins",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Klose, C.J.",
+    "Prabu, J.R.",
+    "Schulman, B.A."
+   ],
+   "resolution": 3.8,
+   "entities": [
+    {
+     "chains": "I",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P39986",
+       "key": "UniProt|P39986"
+      }
+     ],
+     "type": "Protein",
+     "description": "Endoplasmic reticulum transmembrane helix translocase"
+    },
+    {
+     "chains": "H",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q12025",
+       "key": "UniProt|Q12025"
+      }
+     ],
+     "type": "Protein",
+     "description": "Endoplasmic reticulum membrane protein complex subunit 10"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P39543",
+       "key": "UniProt|P39543"
+      }
+     ],
+     "type": "Protein",
+     "description": "Protein SOP4"
+    },
+    {
+     "chains": "F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q12431",
+       "key": "UniProt|Q12431"
+      }
+     ],
+     "type": "Protein",
+     "description": "ER membrane protein complex subunit 6"
+    },
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P40540",
+       "key": "UniProt|P40540"
+      }
+     ],
+     "type": "Protein",
+     "description": "ER membrane protein complex subunit 5"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P53073",
+       "key": "UniProt|P53073"
+      }
+     ],
+     "type": "Protein",
+     "description": "ER membrane protein complex subunit 4"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P36039",
+       "key": "UniProt|P36039"
+      }
+     ],
+     "type": "Protein",
+     "description": "ER membrane protein complex subunit 3"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P47133",
+       "key": "UniProt|P47133"
+      }
+     ],
+     "type": "Protein",
+     "description": "ER membrane protein complex subunit 2"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P25574",
+       "key": "UniProt|P25574"
+      }
+     ],
+     "type": "Protein",
+     "description": "ER membrane protein complex subunit 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "AJP",
+     "description": "Digitonin"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of an endoplasmic reticulum EMC:Spf1 insertase-dislocase complex.",
+    "journal": "Nat.Struct.Mol.Biol.",
+    "DOI": "10.1038/s41594-026-01883-8",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "I"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "I",
+    "type": "membrane spanning",
+    "tm_alpha": 13,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -19429,6 +21726,90 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "37ju": {
+  "ref": {
+   "title": "PTDSS2 structure in EDTA",
+   "first_published": "2026-10-28",
+   "keywords": [
+    "phosphatidylserine",
+    "enzyme",
+    "MEMBRANE PROTEIN",
+    "TRANSFERASE"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wang, L.",
+    "Zhou, M."
+   ],
+   "resolution": 2.8,
+   "entities": [
+    {
+     "chains": "A,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A3Q2IAQ2",
+       "key": "UniProt|A0A3Q2IAQ2"
+      }
+     ],
+     "type": "Protein",
+     "description": "Phosphatidylserine synthase"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "LBN",
+     "description": "1-palmitoyl-2-oleoyl-sn-glycero-3-phosphocholine"
+    }
+   ],
+   "primary_citation": {
+    "title": "Mechanisms of substrate recognition and catalysis in a mammalian phosphatidylserine synthase 2.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2607382123",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "37lu": {
   "ref": {
    "title": "NPC1-NPC2 complex with bis-sterol molecule JM046, pH 5.5",
@@ -20168,6 +22549,553 @@
     "type": "membrane spanning",
     "tm_alpha": 0,
     "tm_beta": 22,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "38ki": {
+  "ref": {
+   "title": "Cx46 Dual-Channel Assembly - Offset",
+   "first_published": "2026-10-28",
+   "keywords": [
+    "connexin",
+    "gap junction",
+    "lipids",
+    "large-pore ion channel",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Garrels, C.S.",
+    "Reichow, S.L."
+   ],
+   "resolution": 3.43,
+   "entities": [
+    {
+     "chains": "A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P41987",
+       "key": "UniProt|P41987"
+      }
+     ],
+     "type": "Protein",
+     "description": "Gap junction alpha-3 protein"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "MC3",
+     "description": "1,2-DIMYRISTOYL-RAC-GLYCERO-3-PHOSPHOCHOLINE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Lipids intercalate and mediate multi-channel assemblies of connexin-46/50 gap junctions.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-026-78903-0",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "I"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "J"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "K"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "L"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "G"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "H"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "M"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "N"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "O"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "P"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "Q"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "S"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "T"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "U"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "V"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "W"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "X"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "I",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "J",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "K",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "L",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "G",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "H",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "M",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "N",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "O",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "P",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "Q",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "S",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "T",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "U",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "V",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "W",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "X",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "38lk": {
+  "ref": {
+   "title": "Connexin-50 at 1.8 angstrom resolution",
+   "first_published": "2026-10-28",
+   "keywords": [
+    "connexin",
+    "gap junction",
+    "lipids",
+    "large-pore ion channel",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Myers, J.B.",
+    "Garrels, C.S.",
+    "Reichow, S.L."
+   ],
+   "resolution": 1.8,
+   "entities": [
+    {
+     "chains": "A,B,C,D,E,F,G,H,I,J,K,L",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P28236",
+       "key": "UniProt|P28236"
+      }
+     ],
+     "type": "Protein",
+     "description": "Gap junction alpha-8 protein"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "MC3",
+     "description": "1,2-DIMYRISTOYL-RAC-GLYCERO-3-PHOSPHOCHOLINE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Lipids intercalate and mediate multi-channel assemblies of connexin-46/50 gap junctions.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-026-78903-0",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "G"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "H"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "I"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "J"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "K"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "L"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "G",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "H",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "I",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "J",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "K",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "L",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
     "source": "screen"
    }
   ],
@@ -21290,6 +24218,120 @@
    }
   ],
   "added": "2026-12-24",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "43ef": {
+  "ref": {
+   "title": "Cryo-EM structure of Anopheles stephensi IR8a-IR75k receptor",
+   "first_published": "2026-10-28",
+   "keywords": [
+    "ion channel",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Xu, L.",
+    "Pan, X.J."
+   ],
+   "resolution": 3.16,
+   "entities": [
+    {
+     "chains": "C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A182XYX5",
+       "key": "UniProt|A0A182XYX5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Ionotropic glutamate receptor C-terminal domain-containing protein"
+    },
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A182YLZ0",
+       "key": "UniProt|A0A182YLZ0"
+      }
+     ],
+     "type": "Protein",
+     "description": "Ionotropic receptor coreceptor Ir8a"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of ligand recognition and gating in mosquito IRs.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-026-11239-3",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -30772,6 +33814,83 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9s15": {
+  "ref": {
+   "title": "MspA-M2 in a POPC nanodisc",
+   "first_published": "2026-10-07",
+   "keywords": [
+    "Nanopore",
+    "lipid",
+    "pore",
+    "octamer",
+    "channel",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Ashworth, M.",
+    "Bayfield, O.W.",
+    "Noble, O.W.",
+    "Plevin, M.J.",
+    "Antson, A.A."
+   ],
+   "resolution": 2.5,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0QR29",
+       "key": "UniProt|A0QR29"
+      }
+     ],
+     "type": "Protein",
+     "description": "Porin MspA"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "MYS",
+     "description": "PENTADECANE"
+    },
+    {
+     "ligand_id": "D12",
+     "description": "DODECANE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of a protein nanopore reveals lipid acyl chains as integral components.",
+    "journal": "Sci Adv",
+    "DOI": "10.1126/sciadv.aeg9162",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 2,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9sow": {
   "ref": {
    "title": "BepA-BamABCDE-OMP-Nb5 complex in open, substrate-engaged beta barrel conformation.",
@@ -33744,6 +36863,334 @@
    }
   ],
   "added": "2026-12-23",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9tyv": {
+  "ref": {
+   "title": "Cryo-EM structure of human TMEM45B with a bound GM3 (18:1;O2/24:1)",
+   "first_published": "2026-10-07",
+   "keywords": [
+    "orphan transmembrane protein",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Grieben, M.",
+    "Inderhees, J."
+   ],
+   "resolution": 2.82,
+   "entities": [
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q96B21",
+       "key": "UniProt|Q96B21"
+      }
+     ],
+     "type": "Protein",
+     "description": "Transmembrane protein 45B"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "A1KB5",
+     "description": "Neu5Ac-alpha2->3Gal-beta1->4Glc-beta1->1'Cer(d18:1/24:1"
+    },
+    {
+     "ligand_id": "UNX",
+     "description": "UNKNOWN ATOM OR ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of human TMEM45B with a bound GM3 (18:1;O2/24:1).",
+    "journal": "J.Struct.Biol.",
+    "DOI": "10.1016/j.jsb.2026.108376",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9u5e": {
+  "ref": {
+   "title": "cryo-EM structure of l-SPD bound D1R-Gs complex",
+   "first_published": "2026-10-07",
+   "keywords": [
+    "dopamine receptor",
+    "D1R",
+    "l-SPD",
+    "schizophrenia",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, X.Y.",
+    "Liu, H.",
+    "Zhuang, Y.W.",
+    "Xu, H.E."
+   ],
+   "resolution": 2.49,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P21728",
+       "key": "UniProt|P21728"
+      }
+     ],
+     "type": "Protein",
+     "description": "D(1A) dopamine receptor"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody35"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      },
+      {
+       "db": "UniProt",
+       "accession": "Q5JWF2",
+       "key": "UniProt|Q5JWF2"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short,Guanine nucleotide-binding protein G(s) subunit alpha isoforms XLas"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1EN9",
+     "description": "(13~{a}~{S})-3,9-dimethoxy-6,8,13,13~{a}-tetrahydro-5~{H}-isoquinolino[2,1-b]isoquinoline-2,10-diol"
+    }
+   ],
+   "primary_citation": {
+    "title": "cryo-EM structure of l-SPD binding to D2R",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9u5f": {
+  "ref": {
+   "title": "cryo-EM structure of l-SPD binding to D2R",
+   "first_published": "2026-10-07",
+   "keywords": [
+    "dopamine receptor",
+    "D1R",
+    "l-SPD",
+    "schizophrenia",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, X.Y.",
+    "Liu, H.",
+    "Zhuang, Y.W.",
+    "Xu, H.E."
+   ],
+   "resolution": 2.9,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABE7",
+       "key": "UniProt|P0ABE7"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P14416",
+       "key": "UniProt|P14416"
+      }
+     ],
+     "type": "Protein",
+     "description": "Isoform 2 of D(2) dopamine receptor,Soluble cytochrome b562"
+    },
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "heavy chain of Fab3089"
+    },
+    {
+     "chains": "L",
+     "refs": [],
+     "type": "Protein",
+     "description": "light chain of Fab3089"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "A1EN9",
+     "description": "(13~{a}~{S})-3,9-dimethoxy-6,8,13,13~{a}-tetrahydro-5~{H}-isoquinolino[2,1-b]isoquinoline-2,10-diol"
+    }
+   ],
+   "primary_citation": {
+    "title": "cryo-EM structure of l-SPD binding to D2R",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -48842,6 +52289,326 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9w8b": {
+  "ref": {
+   "title": "human VMAT2 in complex with lobeline",
+   "first_published": "2026-10-07",
+   "keywords": [
+    "transporter e with 5",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wu, D.",
+    "Jiang, D.H."
+   ],
+   "resolution": 3.03,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q05940",
+       "key": "UniProt|Q05940"
+      }
+     ],
+     "type": "Protein",
+     "description": "Synaptic vesicular amine transporter"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "L0B",
+     "description": "Alpha-Lobeline"
+    }
+   ],
+   "primary_citation": {
+    "title": "transporter e with 5",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9w8c": {
+  "ref": {
+   "title": "human VMAT2 in complex with MDA",
+   "first_published": "2026-10-07",
+   "keywords": [
+    "transporter D with 4",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wu, D.",
+    "Jiang, D.H."
+   ],
+   "resolution": 2.9,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q05940",
+       "key": "UniProt|Q05940"
+      }
+     ],
+     "type": "Protein",
+     "description": "Synaptic vesicular amine transporter"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1EV2",
+     "description": "Tenamfetamine "
+    }
+   ],
+   "primary_citation": {
+    "title": "transporter D with 4",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9w8d": {
+  "ref": {
+   "title": "human VMAT2 in complex with MDMA",
+   "first_published": "2026-10-07",
+   "keywords": [
+    "transporter C with 3",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wu, D.",
+    "Jiang, D.H."
+   ],
+   "resolution": 2.89,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q05940",
+       "key": "UniProt|Q05940"
+      }
+     ],
+     "type": "Protein",
+     "description": "Synaptic vesicular amine transporter"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "B41",
+     "description": "(2S)-1-(1,3-benzodioxol-5-yl)-N-methylpropan-2-amine"
+    }
+   ],
+   "primary_citation": {
+    "title": "transporter C with 3",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9w8e": {
+  "ref": {
+   "title": "human VMAT2 in complex with METH",
+   "first_published": "2026-10-07",
+   "keywords": [
+    "transporter B with 2",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wu, D.",
+    "Jiang, D.H."
+   ],
+   "resolution": 2.88,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q05940",
+       "key": "UniProt|Q05940"
+      }
+     ],
+     "type": "Protein",
+     "description": "Synaptic vesicular amine transporter"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "B40",
+     "description": "(2S)-N-methyl-1-phenylpropan-2-amine"
+    }
+   ],
+   "primary_citation": {
+    "title": "transporter B with 2",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9w8f": {
+  "ref": {
+   "title": "human VMAT2 in complex with AMPH",
+   "first_published": "2026-10-07",
+   "keywords": [
+    "transporter A with 1",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wu, D.",
+    "Jiang, D.H."
+   ],
+   "resolution": 2.97,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q05940",
+       "key": "UniProt|Q05940"
+      }
+     ],
+     "type": "Protein",
+     "description": "Synaptic vesicular amine transporter"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "1WE",
+     "description": "(2S)-1-phenylpropan-2-amine"
+    }
+   ],
+   "primary_citation": {
+    "title": "transporter A with 1",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9wvx": {
   "ref": {
    "title": "CryoEM structure of MRGPRX2 with peptide agonist DKD2",
@@ -49304,6 +53071,308 @@
     "chainID": "D",
     "type": "membrane spanning",
     "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9x1a": {
+  "ref": {
+   "title": "AF219-bound structure of P2X332",
+   "first_published": "2026-10-07",
+   "keywords": [
+    "P2X",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wang, C.",
+    "Yu, Y."
+   ],
+   "resolution": 2.87,
+   "entities": [
+    {
+     "chains": "B,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P56373",
+       "key": "UniProt|P56373"
+      }
+     ],
+     "type": "Protein",
+     "description": "P2X purinoceptor 3"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9UBL9",
+       "key": "UniProt|Q9UBL9"
+      }
+     ],
+     "type": "Protein",
+     "description": "P2X purinoceptor 2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "AF9",
+     "description": "5-[2,4-bis(azanyl)pyrimidin-5-yl]oxy-2-methoxy-4-propan-2-yl-benzenesulfonamide"
+    },
+    {
+     "ligand_id": "ATP",
+     "description": "ADENOSINE-5'-TRIPHOSPHATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure and gating mechanism of P2X2/P2X3 heteromer channels",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9x1b": {
+  "ref": {
+   "title": "ATP-bound structure of P2X322",
+   "first_published": "2026-10-07",
+   "keywords": [
+    "P2X",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wang, C.",
+    "Yu, Y."
+   ],
+   "resolution": 2.95,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P56373",
+       "key": "UniProt|P56373"
+      }
+     ],
+     "type": "Protein",
+     "description": "P2X purinoceptor 3"
+    },
+    {
+     "chains": "A,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9UBL9",
+       "key": "UniProt|Q9UBL9"
+      }
+     ],
+     "type": "Protein",
+     "description": "P2X purinoceptor 2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "ATP",
+     "description": "ADENOSINE-5'-TRIPHOSPHATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure and gating mechanism of P2X2/P2X3 heteromer channels",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9x1d": {
+  "ref": {
+   "title": "apo structure of P2X332",
+   "first_published": "2026-10-07",
+   "keywords": [
+    "P2X",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wang, C.",
+    "Yu, Y."
+   ],
+   "resolution": 3.3,
+   "entities": [
+    {
+     "chains": "B,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P56373",
+       "key": "UniProt|P56373"
+      }
+     ],
+     "type": "Protein",
+     "description": "P2X purinoceptor 3"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9UBL9",
+       "key": "UniProt|Q9UBL9"
+      }
+     ],
+     "type": "Protein",
+     "description": "P2X purinoceptor 2"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure and gating mechanism of P2X2/P2X3 heteromer channels",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -51541,6 +55610,1352 @@
    }
   ],
   "added": "2026-12-24",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9xk3": {
+  "ref": {
+   "title": "In situ C2S2M2L4-type PSII-LHCII supercomplex, core, protomer 1",
+   "first_published": "2026-10-07",
+   "keywords": [
+    "Photosystem II",
+    "C2S2M2L4-type",
+    "core",
+    "in situ",
+    "Oryza sativa",
+    "chloroplast",
+    "Photosynthesis"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Li, J.",
+    "Elias, E.",
+    "Zhang, K.",
+    "Croce, R.",
+    "Zhu, J."
+   ],
+   "resolution": 2.7,
+   "entities": [
+    {
+     "chains": "1J",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0C414",
+       "key": "UniProt|P0C414"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem II reaction center protein J"
+    },
+    {
+     "chains": "1I",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0C405",
+       "key": "UniProt|P0C405"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem II reaction center protein I"
+    },
+    {
+     "chains": "1H",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0C420",
+       "key": "UniProt|P0C420"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem II reaction center protein H"
+    },
+    {
+     "chains": "1F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0C399",
+       "key": "UniProt|P0C399"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome b559 subunit beta"
+    },
+    {
+     "chains": "1E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0C368",
+       "key": "UniProt|P0C368"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome b559 subunit alpha"
+    },
+    {
+     "chains": "1D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0C435",
+       "key": "UniProt|P0C435"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem II D2 protein"
+    },
+    {
+     "chains": "1C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0C365",
+       "key": "UniProt|P0C365"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem II CP43 reaction center protein"
+    },
+    {
+     "chains": "1Z",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0C429",
+       "key": "UniProt|P0C429"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem II reaction center protein Z"
+    },
+    {
+     "chains": "1Y",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q6ZJ41",
+       "key": "UniProt|Q6ZJ41"
+      }
+     ],
+     "type": "Protein",
+     "description": "Os08g0119800 protein"
+    },
+    {
+     "chains": "1B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0C362",
+       "key": "UniProt|P0C362"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem II CP47 reaction center protein"
+    },
+    {
+     "chains": "1X",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q7EXX2",
+       "key": "UniProt|Q7EXX2"
+      }
+     ],
+     "type": "Protein",
+     "description": "Os07g0673550 protein"
+    },
+    {
+     "chains": "1W",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q5ZBY9",
+       "key": "UniProt|Q5ZBY9"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem II reaction center W protein, chloroplastic"
+    },
+    {
+     "chains": "1V",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8H4P7",
+       "key": "UniProt|Q8H4P7"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem II 10 kDa polypeptide, chloroplastic"
+    },
+    {
+     "chains": "1U",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q0E032",
+       "key": "UniProt|Q0E032"
+      }
+     ],
+     "type": "Protein",
+     "description": "Os02g0581100 protein"
+    },
+    {
+     "chains": "1T",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0C427",
+       "key": "UniProt|P0C427"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem II reaction center protein T"
+    },
+    {
+     "chains": "1P",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8GTK4",
+       "key": "UniProt|Q8GTK4"
+      }
+     ],
+     "type": "Protein",
+     "description": "23 kDa subunit of oxygen evolving system of photosystem II"
+    },
+    {
+     "chains": "1O",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q943W1",
+       "key": "UniProt|Q943W1"
+      }
+     ],
+     "type": "Protein",
+     "description": "33 kDa subunit of oxygen evolving system of photosystem II"
+    },
+    {
+     "chains": "1M",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0C411",
+       "key": "UniProt|P0C411"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem II reaction center protein M"
+    },
+    {
+     "chains": "1L",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0C416",
+       "key": "UniProt|P0C416"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem II reaction center protein L"
+    },
+    {
+     "chains": "1K",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0C408",
+       "key": "UniProt|P0C408"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem II reaction center protein K"
+    },
+    {
+     "chains": "1A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0C432",
+       "key": "UniProt|P0C432"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem II protein D1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "FE2",
+     "description": "FE (II) ION"
+    },
+    {
+     "ligand_id": "PHO",
+     "description": "PHEOPHYTIN A"
+    },
+    {
+     "ligand_id": "BCR",
+     "description": "BETA-CAROTENE"
+    },
+    {
+     "ligand_id": "SQD",
+     "description": "1,2-DI-O-ACYL-3-O-[6-DEOXY-6-SULFO-ALPHA-D-GLUCOPYRANOSYL]-SN-GLYCEROL"
+    },
+    {
+     "ligand_id": "MGE",
+     "description": "(1S)-2-(ALPHA-L-ALLOPYRANOSYLOXY)-1-[(TRIDECANOYLOXY)METHYL]ETHYL PALMITATE"
+    },
+    {
+     "ligand_id": "DGD",
+     "description": "DIGALACTOSYL DIACYL GLYCEROL (DGDG)"
+    },
+    {
+     "ligand_id": "LNL",
+     "description": "ALPHA-LINOLENIC ACID"
+    },
+    {
+     "ligand_id": "BCT",
+     "description": "BICARBONATE ION"
+    },
+    {
+     "ligand_id": "3PH",
+     "description": "1,2-DIACYL-GLYCEROL-3-SN-PHOSPHATE"
+    },
+    {
+     "ligand_id": "HEM",
+     "description": "PROTOPORPHYRIN IX CONTAINING FE"
+    },
+    {
+     "ligand_id": "LHG",
+     "description": "1,2-DIPALMITOYL-PHOSPHATIDYL-GLYCEROLE"
+    },
+    {
+     "ligand_id": "PL9",
+     "description": "2,3-DIMETHYL-5-(3,7,11,15,19,23,27,31,35-NONAMETHYL-2,6,10,14,18,22,26,30,34-HEXATRIACONTANONAENYL-2,5-CYCLOHEXADIENE-1,4-DIONE-2,3-DIMETHYL-5-SOLANESYL-1,4-BENZOQUINONE"
+    },
+    {
+     "ligand_id": "OEX",
+     "description": "CA-MN4-O5 CLUSTER"
+    },
+    {
+     "ligand_id": "CLA",
+     "description": "CHLOROPHYLL A"
+    }
+   ],
+   "primary_citation": {
+    "title": "In situ structures of plant photosystem supercomplexes.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-026-10847-3",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "1A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "1B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "1E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "1F"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "1H"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "1I"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "1J"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "1K"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "1L"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "1T"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "1V"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "1W"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "1X"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "1Z"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "1A",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "1B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "1E",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "1F",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "1H",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "1I",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "1J",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "1K",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "1L",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "1T",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "1V",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "1W",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "1X",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "1Z",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9xk4": {
+  "ref": {
+   "title": "In situ C2S2M2L4-type PSII-LHCII supercomplex, core, protomer 2",
+   "first_published": "2026-10-07",
+   "keywords": [
+    "Photosystem II",
+    "C2S2M2L4-type",
+    "core",
+    "in situ",
+    "Oryza sativa",
+    "chloroplast",
+    "Photosynthesis"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Li, J.",
+    "Elias, E.",
+    "Zhang, K.",
+    "Croce, R.",
+    "Zhu, J."
+   ],
+   "resolution": 2.78,
+   "entities": [
+    {
+     "chains": "1j",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0C414",
+       "key": "UniProt|P0C414"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem II reaction center protein J"
+    },
+    {
+     "chains": "1i",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0C405",
+       "key": "UniProt|P0C405"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem II reaction center protein I"
+    },
+    {
+     "chains": "1h",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0C420",
+       "key": "UniProt|P0C420"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem II reaction center protein H"
+    },
+    {
+     "chains": "1f",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0C401",
+       "key": "UniProt|P0C401"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome b559 subunit beta"
+    },
+    {
+     "chains": "1e",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0C368",
+       "key": "UniProt|P0C368"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome b559 subunit alpha"
+    },
+    {
+     "chains": "1d",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0C435",
+       "key": "UniProt|P0C435"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem II D2 protein"
+    },
+    {
+     "chains": "1c",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0C365",
+       "key": "UniProt|P0C365"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem II CP43 reaction center protein"
+    },
+    {
+     "chains": "1z",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0C429",
+       "key": "UniProt|P0C429"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem II reaction center protein Z"
+    },
+    {
+     "chains": "1y",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q6ZJ41",
+       "key": "UniProt|Q6ZJ41"
+      }
+     ],
+     "type": "Protein",
+     "description": "Os08g0119800 protein"
+    },
+    {
+     "chains": "1b",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0C362",
+       "key": "UniProt|P0C362"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem II CP47 reaction center protein"
+    },
+    {
+     "chains": "1x",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q7EXX2",
+       "key": "UniProt|Q7EXX2"
+      }
+     ],
+     "type": "Protein",
+     "description": "Os07g0673550 protein"
+    },
+    {
+     "chains": "1w",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q5ZBY9",
+       "key": "UniProt|Q5ZBY9"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem II reaction center W protein, chloroplastic"
+    },
+    {
+     "chains": "1v",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8H4P7",
+       "key": "UniProt|Q8H4P7"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem II 10 kDa polypeptide, chloroplastic"
+    },
+    {
+     "chains": "1u",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q0E032",
+       "key": "UniProt|Q0E032"
+      }
+     ],
+     "type": "Protein",
+     "description": "Os02g0581100 protein"
+    },
+    {
+     "chains": "1t",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0C427",
+       "key": "UniProt|P0C427"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem II reaction center protein T"
+    },
+    {
+     "chains": "1p",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8GTK4",
+       "key": "UniProt|Q8GTK4"
+      }
+     ],
+     "type": "Protein",
+     "description": "23 kDa subunit of oxygen evolving system of photosystem II"
+    },
+    {
+     "chains": "1o",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q943W1",
+       "key": "UniProt|Q943W1"
+      }
+     ],
+     "type": "Protein",
+     "description": "33 kDa subunit of oxygen evolving system of photosystem II"
+    },
+    {
+     "chains": "1m",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0C411",
+       "key": "UniProt|P0C411"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem II reaction center protein M"
+    },
+    {
+     "chains": "1l",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0C416",
+       "key": "UniProt|P0C416"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem II reaction center protein L"
+    },
+    {
+     "chains": "1k",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0C408",
+       "key": "UniProt|P0C408"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem II reaction center protein K"
+    },
+    {
+     "chains": "1a",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0C434",
+       "key": "UniProt|P0C434"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem II protein D1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "FE2",
+     "description": "FE (II) ION"
+    },
+    {
+     "ligand_id": "PL9",
+     "description": "2,3-DIMETHYL-5-(3,7,11,15,19,23,27,31,35-NONAMETHYL-2,6,10,14,18,22,26,30,34-HEXATRIACONTANONAENYL-2,5-CYCLOHEXADIENE-1,4-DIONE-2,3-DIMETHYL-5-SOLANESYL-1,4-BENZOQUINONE"
+    },
+    {
+     "ligand_id": "DGD",
+     "description": "DIGALACTOSYL DIACYL GLYCEROL (DGDG)"
+    },
+    {
+     "ligand_id": "BCT",
+     "description": "BICARBONATE ION"
+    },
+    {
+     "ligand_id": "MGE",
+     "description": "(1S)-2-(ALPHA-L-ALLOPYRANOSYLOXY)-1-[(TRIDECANOYLOXY)METHYL]ETHYL PALMITATE"
+    },
+    {
+     "ligand_id": "HEM",
+     "description": "PROTOPORPHYRIN IX CONTAINING FE"
+    },
+    {
+     "ligand_id": "LNL",
+     "description": "ALPHA-LINOLENIC ACID"
+    },
+    {
+     "ligand_id": "SQD",
+     "description": "1,2-DI-O-ACYL-3-O-[6-DEOXY-6-SULFO-ALPHA-D-GLUCOPYRANOSYL]-SN-GLYCEROL"
+    },
+    {
+     "ligand_id": "BCR",
+     "description": "BETA-CAROTENE"
+    },
+    {
+     "ligand_id": "PHO",
+     "description": "PHEOPHYTIN A"
+    },
+    {
+     "ligand_id": "CLA",
+     "description": "CHLOROPHYLL A"
+    },
+    {
+     "ligand_id": "CL",
+     "description": "CHLORIDE ION"
+    },
+    {
+     "ligand_id": "OEX",
+     "description": "CA-MN4-O5 CLUSTER"
+    },
+    {
+     "ligand_id": "LHG",
+     "description": "1,2-DIPALMITOYL-PHOSPHATIDYL-GLYCEROLE"
+    }
+   ],
+   "primary_citation": {
+    "title": "In situ structures of plant photosystem supercomplexes.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-026-10847-3",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "1a"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "1b"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "1e"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "1f"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "1h"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "1i"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "1j"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "1l"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "1m"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "1t"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "1v"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "1w"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "1x"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "1y"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "1z"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "1a",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "1b",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "1e",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "1f",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "1h",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "1i",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "1j",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "1l",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "1m",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "1t",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "1v",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "1w",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "1x",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "1y",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "1z",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9xk6": {
+  "ref": {
+   "title": "In situ C2S2M2L4-type PSII-LHCII supercomplex, strongly bound (S-) LHCII trimer with CP26, protomer 1",
+   "first_published": "2026-10-07",
+   "keywords": [
+    "Photosystem II",
+    "C2S2M2L4-type",
+    "S-LHCII",
+    "CP26",
+    "in situ",
+    "Oryza sativa",
+    "chloroplast",
+    "PHOTOSYNTHESIS"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Li, J.",
+    "Elias, E.",
+    "Zhang, K.",
+    "Croce, R.",
+    "Zhu, J."
+   ],
+   "resolution": 3.27,
+   "entities": [
+    {
+     "chains": "1S",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q53N83",
+       "key": "UniProt|Q53N83"
+      }
+     ],
+     "type": "Protein",
+     "description": "Chlorophyll a-b binding protein, chloroplastic"
+    },
+    {
+     "chains": "00,1G,1N",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P12331",
+       "key": "UniProt|P12331"
+      }
+     ],
+     "type": "Protein",
+     "description": "Chlorophyll a-b binding protein 2, chloroplastic"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CLA",
+     "description": "CHLOROPHYLL A"
+    },
+    {
+     "ligand_id": "CHL",
+     "description": "CHLOROPHYLL B"
+    },
+    {
+     "ligand_id": "LUT",
+     "description": "(3R,3'R,6S)-4,5-DIDEHYDRO-5,6-DIHYDRO-BETA,BETA-CAROTENE-3,3'-DIOL"
+    },
+    {
+     "ligand_id": "VIV",
+     "description": "(2R)-2,5,7,8-TETRAMETHYL-2-[(4R,8R)-4,8,12-TRIMETHYLTRIDECYL]CHROMAN-6-OL"
+    },
+    {
+     "ligand_id": "XAT",
+     "description": "(3S,5R,6S,3'S,5'R,6'S)-5,6,5',6'-DIEPOXY-5,6,5',6'- TETRAHYDRO-BETA,BETA-CAROTENE-3,3'-DIOL"
+    },
+    {
+     "ligand_id": "DGD",
+     "description": "DIGALACTOSYL DIACYL GLYCEROL (DGDG)"
+    },
+    {
+     "ligand_id": "LHG",
+     "description": "1,2-DIPALMITOYL-PHOSPHATIDYL-GLYCEROLE"
+    }
+   ],
+   "primary_citation": {
+    "title": "In situ structures of plant photosystem supercomplexes.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-026-10847-3",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "00"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "1G"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "1N"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "1S"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "00",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "1G",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "1N",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "1S",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9xk7": {
+  "ref": {
+   "title": "In situ C2S2M2L4-type PSII-LHCII supercomplex, strongly bound (S-) LHCII trimer with CP26, protomer 2",
+   "first_published": "2026-10-07",
+   "keywords": [
+    "Photosystem II",
+    "C2S2M2L4-type",
+    "S-LHCII",
+    "CP26",
+    "in situ",
+    "Oryza sativa",
+    "chloroplast",
+    "PHOTOSYNTHESIS"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Li, J.",
+    "Elias, E.",
+    "Zhang, K.",
+    "Croce, R.",
+    "Zhu, J."
+   ],
+   "resolution": 3.25,
+   "entities": [
+    {
+     "chains": "1s",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q53N83",
+       "key": "UniProt|Q53N83"
+      }
+     ],
+     "type": "Protein",
+     "description": "Chlorophyll a-b binding protein, chloroplastic"
+    },
+    {
+     "chains": "09,1g,1n",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P12331",
+       "key": "UniProt|P12331"
+      }
+     ],
+     "type": "Protein",
+     "description": "Chlorophyll a-b binding protein 2, chloroplastic"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "XAT",
+     "description": "(3S,5R,6S,3'S,5'R,6'S)-5,6,5',6'-DIEPOXY-5,6,5',6'- TETRAHYDRO-BETA,BETA-CAROTENE-3,3'-DIOL"
+    },
+    {
+     "ligand_id": "LHG",
+     "description": "1,2-DIPALMITOYL-PHOSPHATIDYL-GLYCEROLE"
+    },
+    {
+     "ligand_id": "VIV",
+     "description": "(2R)-2,5,7,8-TETRAMETHYL-2-[(4R,8R)-4,8,12-TRIMETHYLTRIDECYL]CHROMAN-6-OL"
+    },
+    {
+     "ligand_id": "LUT",
+     "description": "(3R,3'R,6S)-4,5-DIDEHYDRO-5,6-DIHYDRO-BETA,BETA-CAROTENE-3,3'-DIOL"
+    },
+    {
+     "ligand_id": "CHL",
+     "description": "CHLOROPHYLL B"
+    },
+    {
+     "ligand_id": "CLA",
+     "description": "CHLOROPHYLL A"
+    }
+   ],
+   "primary_citation": {
+    "title": "In situ structures of plant photosystem supercomplexes.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-026-10847-3",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "09"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "1g"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "1n"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "1s"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "09",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "1g",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "1n",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "1s",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
