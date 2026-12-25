@@ -61,7 +61,7 @@ if __name__ == '__main__':
         entries = Path(sys.argv[1]).parent / 'entries'
         site = on_site(open(sys.argv[1]).read(), json.load(open(sys.argv[2])))
         site |= {p.stem[-4:] for p in entries.glob('pdb_0000*.json')}
-        new = sorted(in_bucket() - site)
+        new = sorted(in_bucket() - site - set(baseline_ref.not_listed(sys.argv[2])))
         # a folder without a validated DPPC system is still being uploaded, or was never published
         print(' '.join(c for c in new if baseline_ref.published(c)))
     else:

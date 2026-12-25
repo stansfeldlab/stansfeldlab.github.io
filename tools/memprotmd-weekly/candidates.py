@@ -36,6 +36,14 @@ def spans(record):
     return helix, beta
 
 
+def fragment(record):
+    """'needs review' only for part of a membrane span, on chains DeepTMHMM2 calls globular: 31AM's Abeta42 holds 8 of
+    the 21 residues of the amyloid precursor's helix, and MemPrO inserts the fibril's greasy surface all the same."""
+    weak = [c for c in record['chains'].values() if c['call'] == 'needs review']
+    return record['call'] == 'needs review' and bool(weak) and all(
+        (c.get('prediction') or {}).get('type') == 'Globular' for c in weak)
+
+
 def main(evidence, outdir):
     os.makedirs(outdir, exist_ok=True)
     rows, incomplete = [], []
@@ -49,9 +57,10 @@ def main(evidence, outdir):
         helix, beta = spans(r)
         residues = sum(c.get('observed_residues', 0) for c in r['chains'].values())
         rows.append(dict(pdb=r['pdb'].lower(), call=r['call'], barrel=int(beta > helix), helical_spans=helix,
-                         beta_spans=beta, residues=residues, oxford_queue=r['pipeline'], title=r['title']))
+                         beta_spans=beta, residues=residues, oxford_queue=r['pipeline'], title=r['title'],
+                         fragment=int(fragment(r))))
     for name, data, fields in (('candidates.tsv', rows, ['pdb', 'call', 'barrel', 'helical_spans', 'beta_spans',
-                                                          'residues', 'oxford_queue', 'title']),
+                                                          'residues', 'oxford_queue', 'title', 'fragment']),
                                ('incomplete.tsv', incomplete, ['pdb', 'call', 'error'])):
         with open(os.path.join(outdir, name), 'w', newline='') as f:
             w = csv.DictWriter(f, fieldnames=fields, delimiter='\t')
