@@ -80,8 +80,8 @@ def ccd2md_dataset(entry, name, build, ident, ccd2md_dir):
     records (build/)."""
     d = os.path.join(entry, name)
     result = json.load(open(os.path.join(build, 'result.json')))
-    for rel in ('command.txt', 'prepare.json', 'result.json', 'author-map.json', f'{ident}-author-map.tsv',
-                'source.tsv', 'sidecheck.json', 'neutralise.json', 'posecheck.json'):
+    for rel in ('command.txt', 'prepare.json', 'ready.json', 'result.json', 'author-map.json',
+                f'{ident}-author-map.tsv', 'source.tsv', 'sidecheck.json', 'neutralise.json', 'posecheck.json'):
         if os.path.isfile(os.path.join(build, rel)):
             copy(os.path.join(build, rel), os.path.join(d, 'build', rel.replace(f'{ident}-', '')))
     record = {'outcome': result.get('outcome'), 'problems': result.get('problems', []),
