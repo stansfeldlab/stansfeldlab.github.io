@@ -15,6 +15,7 @@ A run stopped by --minutes writes OUT/partial; the workflow then starts itself a
 
   python components.py SITE OUT [--force] [--limit=N] [--minutes=M] [--only=pdb_00001bl8,...]
 """
+import gzip
 import json
 import os
 import sys
@@ -30,6 +31,38 @@ from residues import fetch, FOLDER  # noqa: E402  (download with a short timeout
 import classify as C  # noqa: E402
 
 RCSB = 'https://files.rcsb.org/download/%s.cif'
+BUCKET = 'https://memprotmd-data.s3.eu-north-1.amazonaws.com/pdb/'
+BUILT = 'ccd2md/dppc'
+
+
+def built_system(pid):
+    """The entry's CCD2MD DPPC system as a PDB, with its beads named as the classifier expects (BB is the backbone,
+    PO4 the lipid phosphate). For an entry with no MemProtMD simulation yet, this is the frame its files are in."""
+    base = BUCKET + str(pid).lower() + '/'
+    root = fetch(base + 'metadata.json')
+    if not root:
+        return None
+    ref = (json.loads(root).get('datasets') or {}).get(BUILT)
+    if not ref:
+        return None
+    meta = fetch(base + ref['metadata'])
+    if not meta:
+        return None
+    meta = json.loads(meta)
+    path = (meta.get('viewer') or {}).get('path')
+    if not path or meta.get('status') != 'validated':
+        return None
+    raw = fetch(base + BUILT + '/' + path)
+    if not raw:
+        return None
+    if raw[:2] == b'\x1f\x8b':
+        raw = gzip.decompress(raw)
+    out = []
+    for line in raw.decode('utf-8', 'replace').splitlines():
+        if line.startswith(('ATOM', 'HETATM')) and line[12:16].strip() == 'BB':
+            line = line[:12] + ' CA ' + line[16:]
+        out.append(line)
+    return '\n'.join(out).encode()
 
 
 def code(pid):
@@ -40,8 +73,12 @@ def code(pid):
 def build(pid, folder):
     """One entry's overlay file contents, or (None, reason)."""
     snap = fetch(U.DATA + 'simulations/%s_default_dppc/files/structures/web_vis.pdb' % folder)
+    kind = 'snapshot'
     if not snap or b'ATOM' not in snap:
-        return None, 'no snapshot'
+        # an entry with no MemProtMD simulation yet (baseline, built by CCD2MD): its own built system is the frame
+        snap, kind = built_system(pid), 'built system'
+        if not snap or b'ATOM' not in snap:
+            return None, 'no snapshot and no built system'
     cif = fetch(RCSB % code(pid))
     if not cif:
         return None, 'no mmCIF at the PDB'
@@ -57,6 +94,7 @@ def build(pid, folder):
     if not out.get('transform'):
         return None, 'no usable fit to the snapshot'   # nothing to lay over it, so no button
     out['entry'] = pid
+    out['reference'] = kind
     return out, None
 
 
