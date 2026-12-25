@@ -54,6 +54,8 @@ from botocore.config import Config
 from botocore.exceptions import ClientError
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'memprotmd-layout'))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import boxcheck  # noqa: E402
 import layout  # noqa: E402
 
 BUCKET = 'memprotmd-data'
@@ -177,6 +179,16 @@ def check_pose(name, meta, review):
                            "'pose reviewed' in the review statement")
 
 
+def check_box(name, entry):
+    """Refuse a system whose protein is too near its own periodic copy (boxcheck.py)."""
+    structure = entry / name / 'structure.pdb'
+    if name.startswith('ccd2md/') and structure.is_file():
+        gap = boxcheck.image_gap(structure)
+        if gap is not None and gap < boxcheck.MIN_GAP:
+            raise RuntimeError(f'{name}: box too small, the protein is {gap:.1f} A from its periodic copy '
+                               f'(at least {boxcheck.MIN_GAP:.0f}); rebuild it')
+
+
 def validate(base, key, review, run, today):
     entry = base / 'pdb' / key
     root = json.loads((entry / 'metadata.json').read_text())
@@ -187,6 +199,7 @@ def validate(base, key, review, run, today):
         if meta['status'] != 'staged':
             continue
         check_pose(name, meta, review)
+        check_box(name, entry)
         meta.update(status='validated', validation='passed',
                     validation_record={'review': review, 'systems_run': run, 'date': today})
         meta_path.write_text(json.dumps(meta, indent=2) + '\n')
@@ -237,6 +250,7 @@ def add(s3, base, key, name, review, run, today):
     if meta['status'] != 'staged':
         raise RuntimeError(f'{name} is {meta["status"]} in this run, not staged')
     check_pose(name, meta, review)
+    check_box(name, entry)
     share_forcefield(s3, base, key, (name,))
     meta = json.loads(meta_path.read_text())
     meta.update(status='validated', validation='passed',
