@@ -33,7 +33,8 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: memprotmd-weekly
+  # per set of releases, so that past weeks can be screened side by side
+  group: memprotmd-weekly-${{ inputs.releases || 'scheduled' }}
   cancel-in-progress: false
 jobs:
   detect:
