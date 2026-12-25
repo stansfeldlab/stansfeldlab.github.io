@@ -34,11 +34,11 @@ on:
       cg2at_ref:
         description: cg2at-lite version from PyPI
         required: true
-        default: 0.9.6
-      mempro_ref:
-        description: MemPrO version from PyPI (0.9.7 or later; 0.9.6 builds KLA correctly)
-        required: true
         default: 0.9.7
+      mempro_ref:
+        description: MemPrO version from PyPI (0.9.8 or later fills the box edge with solvent correctly)
+        required: true
+        default: 0.9.8
       ready_source:
         description: "ready.pdb from: oxford (MemProtMD entries) or cif (new entries: from the deposited CIF, DPPC only)"
         required: true
