@@ -6253,6 +6253,85 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "22xr": {
+  "ref": {
+   "title": "structure of full permease",
+   "first_published": "2026-11-04",
+   "keywords": [
+    "complex",
+    "full length",
+    "nutrient",
+    "drug target",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "jinru, Z.",
+    "jinru, Z."
+   ],
+   "resolution": 2.88,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P00550",
+       "key": "UniProt|P00550"
+      }
+     ],
+     "type": "Protein",
+     "description": "PTS system mannitol-specific EIICBA component"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "MTL",
+     "description": "D-MANNITOL"
+    }
+   ],
+   "primary_citation": {
+    "title": "structure of full permease",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "23bc": {
   "ref": {
    "title": "Cryo-EM structure of 5-HT transporter",
@@ -17245,6 +17324,80 @@
    }
   ],
   "added": "2026-12-24",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9tgq": {
+  "ref": {
+   "title": "Cryo-EM structure of tail-engaged TamAB complex",
+   "first_published": "2026-11-11",
+   "keywords": [
+    "Escherichia coli K-12",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Dong, H.",
+    "Tang, X.",
+    "Luo, Q.",
+    "Zerang, Z."
+   ],
+   "resolution": 3.86,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P39321",
+       "key": "UniProt|P39321"
+      }
+     ],
+     "type": "Protein",
+     "description": "Translocation and assembly module subunit TamB"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ADE4",
+       "key": "UniProt|P0ADE4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Translocation and assembly module subunit TamA"
+    }
+   ],
+   "primary_citation": {
+    "title": "Mechanistic insights into TAM-mediated OMP assembly in Gram-negative bacteria.",
+    "journal": "Cell Rep",
+    "DOI": "10.1016/j.celrep.2026.117733",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 16,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
