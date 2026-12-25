@@ -13552,6 +13552,237 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "38fe": {
+  "ref": {
+   "title": "Bacteroides SusCD + Maltoheptaose - Closed w/ Plug Domain",
+   "first_published": "2026-11-04",
+   "keywords": [
+    "TBDT",
+    "Starch",
+    "Transport",
+    "Beta-Barrel",
+    "SusCD",
+    "Sus",
+    "PUL",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Cadigan, M.C.",
+    "Koropatkin, N.M."
+   ],
+   "resolution": 2.3,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8A1G1",
+       "key": "UniProt|Q8A1G1"
+      }
+     ],
+     "type": "Protein",
+     "description": "TonB-dependent receptor SusC"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8A1G2",
+       "key": "UniProt|Q8A1G2"
+      }
+     ],
+     "type": "Protein",
+     "description": "Starch-binding protein SusD"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "MN",
+     "description": "MANGANESE (II) ION"
+    },
+    {
+     "ligand_id": "KR0",
+     "description": "3-decanoyloxypropyl decanoate"
+    },
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural analyses of a heterodimeric SusCD complex captures intermediate states of maltooligosaccharide transport.",
+    "journal": "J.Biol.Chem.",
+    "DOI": "10.1016/j.jbc.2026.113672",
+    "year": "2026"
+   }
+  },
+  "chains": [],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "38fh": {
+  "ref": {
+   "title": "Bacteroides SusCD Unliganded - Closed w/o Plug",
+   "first_published": "2026-11-04",
+   "keywords": [
+    "TBDT",
+    "Starch",
+    "Transport",
+    "Beta-Barrel",
+    "SusCD",
+    "Sus",
+    "PUL",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Cadigan, M.C.",
+    "Koropatkin, N.M."
+   ],
+   "resolution": 3.1,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8A1G2",
+       "key": "UniProt|Q8A1G2"
+      }
+     ],
+     "type": "Protein",
+     "description": "Starch-binding protein SusD"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8A1G1",
+       "key": "UniProt|Q8A1G1"
+      }
+     ],
+     "type": "Protein",
+     "description": "TonB-dependent receptor SusC"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    },
+    {
+     "ligand_id": "MN",
+     "description": "MANGANESE (II) ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural analyses of a heterodimeric SusCD complex captures intermediate states of maltooligosaccharide transport.",
+    "journal": "J.Biol.Chem.",
+    "DOI": "10.1016/j.jbc.2026.113672",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 22,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "38fi": {
+  "ref": {
+   "title": "Bacteroides SusCD Unliganded - Open w/ Plug",
+   "first_published": "2026-11-04",
+   "keywords": [
+    "TBDT",
+    "Starch",
+    "Transport",
+    "Beta-Barrel",
+    "SusCD",
+    "Sus",
+    "PUL",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Cadigan, M.C.",
+    "Koropatkin, N.M."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8A1G1",
+       "key": "UniProt|Q8A1G1"
+      }
+     ],
+     "type": "Protein",
+     "description": "TonB-dependent receptor SusC"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural analyses of a heterodimeric SusCD complex captures intermediate states of maltooligosaccharide transport.",
+    "journal": "J.Biol.Chem.",
+    "DOI": "10.1016/j.jbc.2026.113672",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 22,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "39cz": {
   "ref": {
    "title": "Structure of PORCN and QI-2-2d complex",
@@ -14391,6 +14622,304 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "43yc": {
+  "ref": {
+   "title": "Cryo-EM structure of AGAP001487 in a nanodisc",
+   "first_published": "2026-11-11",
+   "keywords": [
+    "gap junction",
+    "innexin",
+    "channel",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Kawaguchi, S.",
+    "Hirano, H.",
+    "Watanabe, M.",
+    "Suzuki, S.",
+    "Nishikawa, K.",
+    "Fujiyoshi, Y.",
+    "Oshima, A."
+   ],
+   "resolution": 3.0,
+   "entities": [
+    {
+     "chains": "A,B,C,D,E,F,G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q7PXN1",
+       "key": "UniProt|Q7PXN1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Innexin shaking-B"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "LBN",
+     "description": "1-palmitoyl-2-oleoyl-sn-glycero-3-phosphocholine"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "N-terminal integrity governs heptamer assembly and maturation in a mosquito innexin hemichannel.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2627957123",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "G"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "G",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "43yg": {
+  "ref": {
+   "title": "Cryo-EM structure of an N-terminal deletion mutant of AGAP001487 in a nanodisc",
+   "first_published": "2026-11-11",
+   "keywords": [
+    "gap junction",
+    "innexin",
+    "channel",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Kawaguchi, S.",
+    "Hirano, H.",
+    "Watanabe, M.",
+    "Suzuki, S.",
+    "Nishikawa, K.",
+    "Fujiyoshi, Y.",
+    "Oshima, A."
+   ],
+   "resolution": 2.76,
+   "entities": [
+    {
+     "chains": "A,B,C,D,E,F,G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q7PXN1",
+       "key": "UniProt|Q7PXN1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Innexin shaking-B"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "LBN",
+     "description": "1-palmitoyl-2-oleoyl-sn-glycero-3-phosphocholine"
+    }
+   ],
+   "primary_citation": {
+    "title": "N-terminal integrity governs heptamer assembly and maturation in a mosquito innexin hemichannel.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2627957123",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "G"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "G",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "45dg": {
   "ref": {
    "title": "CysLT1R-miniGq-LTE4 complex",
@@ -15037,6 +15566,2048 @@
    }
   ],
   "added": "2026-12-24",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9oct": {
+  "ref": {
+   "title": "Cryo-EM structure of the cytochrome bc complex (CIII2) from Bacillus subtilis",
+   "first_published": "2026-11-04",
+   "keywords": [
+    "respiratory supercomplex",
+    "electron transfer",
+    "menaquinone binding",
+    "cytochrome c oxidase",
+    "QcrABC",
+    "CtaCDEF",
+    "ELECTRON TRANSPORT"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zong, Y.",
+    "Zheng, W.",
+    "Gu, M.",
+    "Zhang, K.",
+    "Zhu, J."
+   ],
+   "resolution": 2.6,
+   "entities": [
+    {
+     "chains": "I,i",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O34743",
+       "key": "UniProt|O34743"
+      }
+     ],
+     "type": "Protein",
+     "description": "YlbA"
+    },
+    {
+     "chains": "H,h",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "C0H453",
+       "key": "UniProt|C0H453"
+      }
+     ],
+     "type": "Protein",
+     "description": "YqzM"
+    },
+    {
+     "chains": "G,g",
+     "refs": [],
+     "type": "Protein",
+     "description": "QcrG"
+    },
+    {
+     "chains": "F,f",
+     "refs": [],
+     "type": "Protein",
+     "description": "QcrF"
+    },
+    {
+     "chains": "E,e",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P54502",
+       "key": "UniProt|P54502"
+      }
+     ],
+     "type": "Protein",
+     "description": "YqgY"
+    },
+    {
+     "chains": "D,d",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P54500",
+       "key": "UniProt|P54500"
+      }
+     ],
+     "type": "Protein",
+     "description": "YqgW"
+    },
+    {
+     "chains": "C,c",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P46913",
+       "key": "UniProt|P46913"
+      }
+     ],
+     "type": "Protein",
+     "description": "Menaquinol:cytochrome c reductase cytochrome c subunit"
+    },
+    {
+     "chains": "B,b",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P46912",
+       "key": "UniProt|P46912"
+      }
+     ],
+     "type": "Protein",
+     "description": "Menaquinol:cytochrome c reductase cytochrome b subunit"
+    },
+    {
+     "chains": "A,a",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P46911",
+       "key": "UniProt|P46911"
+      }
+     ],
+     "type": "Protein",
+     "description": "Menaquinol:cytochrome c reductase iron-sulfur subunit"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CDL",
+     "description": "CARDIOLIPIN"
+    },
+    {
+     "ligand_id": "PC1",
+     "description": "1,2-DIACYL-SN-GLYCERO-3-PHOSPHOCHOLINE"
+    },
+    {
+     "ligand_id": "PEE",
+     "description": "1,2-dioleoyl-sn-glycero-3-phosphoethanolamine"
+    },
+    {
+     "ligand_id": "MQ7",
+     "description": "MENAQUINONE-7"
+    },
+    {
+     "ligand_id": "HEM",
+     "description": "PROTOPORPHYRIN IX CONTAINING FE"
+    },
+    {
+     "ligand_id": "HEC",
+     "description": "HEME C"
+    },
+    {
+     "ligand_id": "FES",
+     "description": "FE2/S2 (INORGANIC) CLUSTER"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of the cytochrome bc complex (CIII2) from Bacillus subtilis",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "H"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "a"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "b"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "c"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "d"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "e"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "h"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "H",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "a",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "b",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "c",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "d",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "e",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "h",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9ocu": {
+  "ref": {
+   "title": "High-resolution cryo-EM structure of the cytochrome bc complex (CIII2) from Bacillus subtilis (composite)",
+   "first_published": "2026-11-04",
+   "keywords": [
+    "respiratory supercomplex",
+    "electron transfer",
+    "menaquinone binding",
+    "cytochrome c oxidase",
+    "QcrABC",
+    "CtaCDEF",
+    "ELECTRON TRANSPORT"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zong, Y.",
+    "Zheng, W.",
+    "Gu, M.",
+    "Zhang, K.",
+    "Zhu, J."
+   ],
+   "resolution": 2.7,
+   "entities": [
+    {
+     "chains": "I,i",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O34743",
+       "key": "UniProt|O34743"
+      }
+     ],
+     "type": "Protein",
+     "description": "YlbA"
+    },
+    {
+     "chains": "H,h",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "C0H453",
+       "key": "UniProt|C0H453"
+      }
+     ],
+     "type": "Protein",
+     "description": "YqzM"
+    },
+    {
+     "chains": "G,g",
+     "refs": [],
+     "type": "Protein",
+     "description": "QcrG"
+    },
+    {
+     "chains": "F,f",
+     "refs": [],
+     "type": "Protein",
+     "description": "QcrF"
+    },
+    {
+     "chains": "E,e",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P54502",
+       "key": "UniProt|P54502"
+      }
+     ],
+     "type": "Protein",
+     "description": "YqgY"
+    },
+    {
+     "chains": "D,d",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P54500",
+       "key": "UniProt|P54500"
+      }
+     ],
+     "type": "Protein",
+     "description": "YqgW"
+    },
+    {
+     "chains": "C,c",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P46913",
+       "key": "UniProt|P46913"
+      }
+     ],
+     "type": "Protein",
+     "description": "Menaquinol:cytochrome c reductase cytochrome c subunit"
+    },
+    {
+     "chains": "B,b",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P46912",
+       "key": "UniProt|P46912"
+      }
+     ],
+     "type": "Protein",
+     "description": "Menaquinol:cytochrome c reductase cytochrome b subunit"
+    },
+    {
+     "chains": "A,a",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P46911",
+       "key": "UniProt|P46911"
+      }
+     ],
+     "type": "Protein",
+     "description": "Menaquinol:cytochrome c reductase iron-sulfur subunit"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "FES",
+     "description": "FE2/S2 (INORGANIC) CLUSTER"
+    },
+    {
+     "ligand_id": "HEM",
+     "description": "PROTOPORPHYRIN IX CONTAINING FE"
+    },
+    {
+     "ligand_id": "PEE",
+     "description": "1,2-dioleoyl-sn-glycero-3-phosphoethanolamine"
+    },
+    {
+     "ligand_id": "PC1",
+     "description": "1,2-DIACYL-SN-GLYCERO-3-PHOSPHOCHOLINE"
+    },
+    {
+     "ligand_id": "CDL",
+     "description": "CARDIOLIPIN"
+    },
+    {
+     "ligand_id": "MQ7",
+     "description": "MENAQUINONE-7"
+    },
+    {
+     "ligand_id": "HEC",
+     "description": "HEME C"
+    }
+   ],
+   "primary_citation": {
+    "title": "High-resolutin cryo-EM structure of the cytochrome bc complex (CIII2) from Bacillus subtilis (composite)",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "H"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "a"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "b"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "c"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "d"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "e"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "h"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "H",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "a",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "b",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "c",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "d",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "e",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "h",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9ocy": {
+  "ref": {
+   "title": "Cryo-EM structure of the CIII2 with YlbA from Bacillus subtilis",
+   "first_published": "2026-11-04",
+   "keywords": [
+    "respiratory supercomplex",
+    "electron transfer",
+    "menaquinone binding",
+    "cytochrome c oxidase",
+    "QcrABC",
+    "CtaCDEF",
+    "ELECTRON TRANSPORT"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Gu, M.",
+    "Zheng, W.",
+    "Zong, Y.",
+    "Zhang, K.",
+    "Zhu, J."
+   ],
+   "resolution": 2.7,
+   "entities": [
+    {
+     "chains": "A,a",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P46911",
+       "key": "UniProt|P46911"
+      }
+     ],
+     "type": "Protein",
+     "description": "Menaquinol:cytochrome c reductase iron-sulfur subunit"
+    },
+    {
+     "chains": "I,i",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O34743",
+       "key": "UniProt|O34743"
+      }
+     ],
+     "type": "Protein",
+     "description": "YlbA"
+    },
+    {
+     "chains": "H,h",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "C0H453",
+       "key": "UniProt|C0H453"
+      }
+     ],
+     "type": "Protein",
+     "description": "YqzM"
+    },
+    {
+     "chains": "G,g",
+     "refs": [],
+     "type": "Protein",
+     "description": "QcrG"
+    },
+    {
+     "chains": "F,f",
+     "refs": [],
+     "type": "Protein",
+     "description": "QcrF"
+    },
+    {
+     "chains": "E,e",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P54502",
+       "key": "UniProt|P54502"
+      }
+     ],
+     "type": "Protein",
+     "description": "YqgY"
+    },
+    {
+     "chains": "D,d",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P54500",
+       "key": "UniProt|P54500"
+      }
+     ],
+     "type": "Protein",
+     "description": "YqgW"
+    },
+    {
+     "chains": "C,c",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P46913",
+       "key": "UniProt|P46913"
+      }
+     ],
+     "type": "Protein",
+     "description": "Menaquinol:cytochrome c reductase cytochrome c subunit"
+    },
+    {
+     "chains": "B,b",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P46912",
+       "key": "UniProt|P46912"
+      }
+     ],
+     "type": "Protein",
+     "description": "Menaquinol:cytochrome c reductase cytochrome b subunit"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CDL",
+     "description": "CARDIOLIPIN"
+    },
+    {
+     "ligand_id": "PC1",
+     "description": "1,2-DIACYL-SN-GLYCERO-3-PHOSPHOCHOLINE"
+    },
+    {
+     "ligand_id": "PEE",
+     "description": "1,2-dioleoyl-sn-glycero-3-phosphoethanolamine"
+    },
+    {
+     "ligand_id": "MQ7",
+     "description": "MENAQUINONE-7"
+    },
+    {
+     "ligand_id": "HEM",
+     "description": "PROTOPORPHYRIN IX CONTAINING FE"
+    },
+    {
+     "ligand_id": "HEC",
+     "description": "HEME C"
+    },
+    {
+     "ligand_id": "FES",
+     "description": "FE2/S2 (INORGANIC) CLUSTER"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of the CIII2 with YlbA from Bacillus subtilis",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "H"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "a"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "b"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "c"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "d"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "e"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "h"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "H",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "a",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "b",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "c",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "d",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "e",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "h",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9ocz": {
+  "ref": {
+   "title": "Cryo-EM structure of the CIII2 without YlbA from Bacillus subtilis",
+   "first_published": "2026-11-04",
+   "keywords": [
+    "respiratory supercomplex",
+    "electron transfer",
+    "menaquinone binding",
+    "cytochrome c oxidase",
+    "QcrABC",
+    "CtaCDEF",
+    "ELECTRON TRANSPORT"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zong, Y.",
+    "Zheng, W.",
+    "Gu, M.",
+    "Zhang, K.",
+    "Zhu, J."
+   ],
+   "resolution": 2.8,
+   "entities": [
+    {
+     "chains": "H,h",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "C0H453",
+       "key": "UniProt|C0H453"
+      }
+     ],
+     "type": "Protein",
+     "description": "YqzM"
+    },
+    {
+     "chains": "G,g",
+     "refs": [],
+     "type": "Protein",
+     "description": "QcrG"
+    },
+    {
+     "chains": "F,f",
+     "refs": [],
+     "type": "Protein",
+     "description": "QcrF"
+    },
+    {
+     "chains": "E,e",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P54502",
+       "key": "UniProt|P54502"
+      }
+     ],
+     "type": "Protein",
+     "description": "YqgY"
+    },
+    {
+     "chains": "D,d",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P54500",
+       "key": "UniProt|P54500"
+      }
+     ],
+     "type": "Protein",
+     "description": "YqgW"
+    },
+    {
+     "chains": "C,c",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P46913",
+       "key": "UniProt|P46913"
+      }
+     ],
+     "type": "Protein",
+     "description": "Menaquinol:cytochrome c reductase cytochrome c subunit"
+    },
+    {
+     "chains": "B,b",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P46912",
+       "key": "UniProt|P46912"
+      }
+     ],
+     "type": "Protein",
+     "description": "Menaquinol:cytochrome c reductase cytochrome b subunit"
+    },
+    {
+     "chains": "A,a",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P46911",
+       "key": "UniProt|P46911"
+      }
+     ],
+     "type": "Protein",
+     "description": "Menaquinol:cytochrome c reductase iron-sulfur subunit"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "FES",
+     "description": "FE2/S2 (INORGANIC) CLUSTER"
+    },
+    {
+     "ligand_id": "HEC",
+     "description": "HEME C"
+    },
+    {
+     "ligand_id": "HEM",
+     "description": "PROTOPORPHYRIN IX CONTAINING FE"
+    },
+    {
+     "ligand_id": "MQ7",
+     "description": "MENAQUINONE-7"
+    },
+    {
+     "ligand_id": "PEE",
+     "description": "1,2-dioleoyl-sn-glycero-3-phosphoethanolamine"
+    },
+    {
+     "ligand_id": "PC1",
+     "description": "1,2-DIACYL-SN-GLYCERO-3-PHOSPHOCHOLINE"
+    },
+    {
+     "ligand_id": "CDL",
+     "description": "CARDIOLIPIN"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of the CIII2 without YlbA from Bacillus subtilis",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "H"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "a"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "b"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "c"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "d"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "e"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "h"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "H",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "a",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "b",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "c",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "d",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "e",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "h",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9oy9": {
+  "ref": {
+   "title": "Structure of a red shifted PSI monomer from 6803",
+   "first_published": "2026-11-11",
+   "keywords": [
+    "photosystem I",
+    "red chlorophylls",
+    "cyanobacteria",
+    "membrane complex",
+    "lipids",
+    "PHOTOSYNTHESIS"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Mazor, Y.",
+    "Kahtun, H.",
+    "Asido, M.",
+    "Gorski, C.",
+    "Schlau-Cohen, G.S."
+   ],
+   "resolution": 1.76,
+   "entities": [
+    {
+     "chains": "K",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P72712",
+       "key": "UniProt|P72712"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem I reaction center subunit PsaK 1"
+    },
+    {
+     "chains": "J",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q55329",
+       "key": "UniProt|Q55329"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem I reaction center subunit IX"
+    },
+    {
+     "chains": "I",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q55330",
+       "key": "UniProt|Q55330"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem I reaction center subunit VIII"
+    },
+    {
+     "chains": "F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P29256",
+       "key": "UniProt|P29256"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem I reaction center subunit III"
+    },
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P12975",
+       "key": "UniProt|P12975"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem I reaction center subunit IV"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P19569",
+       "key": "UniProt|P19569"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem I reaction center subunit II"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P32422",
+       "key": "UniProt|P32422"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem I iron-sulfur center"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P29255",
+       "key": "UniProt|P29255"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem I P700 chlorophyll a apoprotein A2"
+    },
+    {
+     "chains": "M",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P72986",
+       "key": "UniProt|P72986"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem I reaction center subunit XII"
+    },
+    {
+     "chains": "L",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P37277",
+       "key": "UniProt|P37277"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem I reaction center subunit XI"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P29254",
+       "key": "UniProt|P29254"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem I P700 chlorophyll a apoprotein A1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ECH",
+     "description": "beta,beta-caroten-4-one"
+    },
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    },
+    {
+     "ligand_id": "LMT",
+     "description": "DODECYL-BETA-D-MALTOSIDE"
+    },
+    {
+     "ligand_id": "LMG",
+     "description": "1,2-DISTEAROYL-MONOGALACTOSYL-DIGLYCERIDE"
+    },
+    {
+     "ligand_id": "BCR",
+     "description": "BETA-CAROTENE"
+    },
+    {
+     "ligand_id": "SF4",
+     "description": "IRON/SULFUR CLUSTER"
+    },
+    {
+     "ligand_id": "PQN",
+     "description": "PHYLLOQUINONE"
+    },
+    {
+     "ligand_id": "CLA",
+     "description": "CHLOROPHYLL A"
+    },
+    {
+     "ligand_id": "CL0",
+     "description": "CHLOROPHYLL A ISOMER"
+    },
+    {
+     "ligand_id": "LHG",
+     "description": "1,2-DIPALMITOYL-PHOSPHATIDYL-GLYCEROLE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Red states modulate energy localization between the antenna and trap in PSI.",
+    "journal": "Biorxiv",
+    "DOI": "10.64898/2026.10.01.756128",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "I"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "J"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "K"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "L"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "M"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "I",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "J",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "K",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "L",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "M",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9oz3": {
+  "ref": {
+   "title": "Structure of a red shifted PSI monomer from 6803",
+   "first_published": "2026-11-11",
+   "keywords": [
+    "photosystem I",
+    "red chlorophylls",
+    "cyanobacteria",
+    "membrane complex",
+    "lipids",
+    "PHOTOSYNTHESIS"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Mazor, Y.",
+    "Kahtun, H.",
+    "Asido, M.",
+    "Gorski, C.",
+    "Schlau-Cohen, G.S."
+   ],
+   "resolution": 1.88,
+   "entities": [
+    {
+     "chains": "K,T,k",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P72712",
+       "key": "UniProt|P72712"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem I reaction center subunit PsaK 1"
+    },
+    {
+     "chains": "J,S,j",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q55329",
+       "key": "UniProt|Q55329"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem I reaction center subunit IX"
+    },
+    {
+     "chains": "I,R,i",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q55330",
+       "key": "UniProt|Q55330"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem I reaction center subunit VIII"
+    },
+    {
+     "chains": "F,Q,f",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P29256",
+       "key": "UniProt|P29256"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem I reaction center subunit III"
+    },
+    {
+     "chains": "E,O,e",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P12975",
+       "key": "UniProt|P12975"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem I reaction center subunit IV"
+    },
+    {
+     "chains": "D,P,d",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P19569",
+       "key": "UniProt|P19569"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem I reaction center subunit II"
+    },
+    {
+     "chains": "C,N,c",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P32422",
+       "key": "UniProt|P32422"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem I iron-sulfur center"
+    },
+    {
+     "chains": "B,H,b",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P29255",
+       "key": "UniProt|P29255"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem I P700 chlorophyll a apoprotein A2"
+    },
+    {
+     "chains": "M,V,m",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P72986",
+       "key": "UniProt|P72986"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem I reaction center subunit XII"
+    },
+    {
+     "chains": "L,U,l",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P37277",
+       "key": "UniProt|P37277"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem I reaction center subunit XI"
+    },
+    {
+     "chains": "A,G,a",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P29254",
+       "key": "UniProt|P29254"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem I P700 chlorophyll a apoprotein A1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "LHG",
+     "description": "1,2-DIPALMITOYL-PHOSPHATIDYL-GLYCEROLE"
+    },
+    {
+     "ligand_id": "CL0",
+     "description": "CHLOROPHYLL A ISOMER"
+    },
+    {
+     "ligand_id": "CLA",
+     "description": "CHLOROPHYLL A"
+    },
+    {
+     "ligand_id": "PQN",
+     "description": "PHYLLOQUINONE"
+    },
+    {
+     "ligand_id": "SF4",
+     "description": "IRON/SULFUR CLUSTER"
+    },
+    {
+     "ligand_id": "BCR",
+     "description": "BETA-CAROTENE"
+    },
+    {
+     "ligand_id": "LMG",
+     "description": "1,2-DISTEAROYL-MONOGALACTOSYL-DIGLYCERIDE"
+    },
+    {
+     "ligand_id": "LMT",
+     "description": "DODECYL-BETA-D-MALTOSIDE"
+    },
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    },
+    {
+     "ligand_id": "ECH",
+     "description": "beta,beta-caroten-4-one"
+    }
+   ],
+   "primary_citation": {
+    "title": "Red states modulate energy localization between the antenna and trap in PSI.",
+    "journal": "Biorxiv",
+    "DOI": "10.64898/2026.10.01.756128",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "G"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "H"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "I"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "J"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "K"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "L"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "M"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "Q"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "S"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "T"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "U"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "V"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "a"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "b"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "f"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "i"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "j"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "k"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "l"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "m"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "G",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "H",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "I",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "J",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "K",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "L",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "M",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "Q",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "S",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "T",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "U",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "V",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "a",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "b",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "f",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "i",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "j",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "k",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "l",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "m",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
