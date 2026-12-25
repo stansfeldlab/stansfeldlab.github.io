@@ -257,9 +257,10 @@ jobs:
           pip install --quiet --no-deps --force-reinstall "cg2at-lite==${CG2AT_REF}" "mempro==${MEMPRO_REF}"
           if [ -z "$STORAGE" ]; then pip install --quiet pdb2pqr gemmi; fi     # ready.pdb from the CIF
           rm -f ~/.ssh/ccd2at
-          python -I tools/memprotmd-systems/patch_cg2at_disulphides.py > disulphides.txt
+          python -I tools/memprotmd-systems/patch_cg2at_disulphides.py > patches.txt
+          python -I tools/memprotmd-systems/patch_insane_solvent.py >> patches.txt
           pip list 2>/dev/null | grep -iE '^(ccd2md|vermouth|mempro|memprod|cg2at-lite) ' | tee versions.txt
-          tee -a versions.txt < disulphides.txt
+          tee -a versions.txt < patches.txt
           gmx --version 2>/dev/null | grep -m1 'GROMACS version' | tee -a versions.txt
 
       - name: Fetch MemProtMD ready.pdb (or make it from the CIF) and the deposited entry, and prepare
