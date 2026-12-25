@@ -7259,6 +7259,86 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "22xs": {
+  "ref": {
+   "title": "structure of a permease",
+   "first_published": "2026-11-04",
+   "keywords": [
+    "complex",
+    "nutrient",
+    "membrane",
+    "drug target",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Jinru, Z.",
+    "Jinru, Z.",
+    "Jinru, Z."
+   ],
+   "resolution": 3.23,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P00550",
+       "key": "UniProt|P00550"
+      }
+     ],
+     "type": "Protein",
+     "description": "PTS system mannitol-specific EIICBA component"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "MTL",
+     "description": "D-MANNITOL"
+    }
+   ],
+   "primary_citation": {
+    "title": "structure of a permease",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "23bc": {
   "ref": {
    "title": "Cryo-EM structure of 5-HT transporter",
@@ -8094,6 +8174,84 @@
    }
   ],
   "added": "2026-12-24",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "23jl": {
+  "ref": {
+   "title": "Complex structure of a permease",
+   "first_published": "2026-11-04",
+   "keywords": [
+    "complex",
+    "small molecule",
+    "permease",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, J.",
+    "Zhang, J."
+   ],
+   "resolution": 3.16,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P00550",
+       "key": "UniProt|P00550"
+      }
+     ],
+     "type": "Protein",
+     "description": "PTS system mannitol-specific EIICBA component"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "44H",
+     "description": "D-Mannitol-1-phosphate"
+    }
+   ],
+   "primary_citation": {
+    "title": "Complex structure of a permease",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -12644,6 +12802,109 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "33wj": {
+  "ref": {
+   "title": "Structural and functional evaluation of the classical RND efflux pumps inhibitor PAbN, a systematic study.",
+   "first_published": "2026-11-11",
+   "keywords": [
+    "RND efflux pump",
+    "Pseudomonas aeruginosa",
+    "antibiotic resistance",
+    "efflux pump inhibitor (EPI)",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Wehbi, H.",
+    "Megret, M.",
+    "Phan, G.",
+    "Broutin, I."
+   ],
+   "resolution": 3.56,
+   "entities": [
+    {
+     "chains": "A,B,C,D,E,F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P52002",
+       "key": "UniProt|P52002"
+      }
+     ],
+     "type": "Protein",
+     "description": "Multidrug resistance protein MexB"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "LMT",
+     "description": "DODECYL-BETA-D-MALTOSIDE"
+    },
+    {
+     "ligand_id": "MC2",
+     "description": "N2-(L-PHENYLALANYL)-N1-(NAPHTHALENYL)-L-ARIGNINAMIDE"
+    },
+    {
+     "ligand_id": "ACT",
+     "description": "ACETATE ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Revisit of the admitted control RND efflux pumps' inhibitor PA beta N: use limitations, and structural revelation in complex with MexB.",
+    "journal": "Front Pharmacol",
+    "DOI": "10.3389/fphar.2026.1906963",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "34oa": {
   "ref": {
    "title": "Structure of the human apo B0AT1-collectrin complex",
@@ -15975,6 +16236,127 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "36xf": {
+  "ref": {
+   "title": "Cryo-EM structure of SLC6A19-ACE2 complex with CB3",
+   "first_published": "2026-11-11",
+   "keywords": [
+    "Membrane protein complex",
+    "neutral amino acid transport",
+    "sodium-dependent",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wasilko, D.J.",
+    "Lees, J.A.",
+    "Wu, H."
+   ],
+   "resolution": 3.01,
+   "entities": [
+    {
+     "chains": "B,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9BYF1",
+       "key": "UniProt|Q9BYF1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Angiotensin-converting enzyme 2"
+    },
+    {
+     "chains": "A,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q695T7",
+       "key": "UniProt|Q695T7"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium-dependent neutral amino acid transporter B(0)AT1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1DLX",
+     "description": "N-[4-chloro-2-(trifluoromethyl)phenyl]-5-methyl-1,2-oxazole-3-carboxamide"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure-Guided Discovery of Orally Bioavailable Allosteric SLC6A19 Inhibitors that Promote Urinary Amino Acid Excretion In Vivo.",
+    "journal": "J.Med.Chem.",
+    "DOI": "10.1021/acs.jmedchem.6c02154",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "36xh": {
   "ref": {
    "title": "Cryo-EM structure of SLC6A19-ACE2 complex with Compound 6",
@@ -16203,6 +16585,370 @@
     "chainID": "D",
     "type": "membrane spanning",
     "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "37bs": {
+  "ref": {
+   "title": "Bacillus subtilis GerAA(A318C):GerAB:GerAC(S56C) bound to L-alanine, in glyco-diosgenin",
+   "first_published": "2026-09-30",
+   "keywords": [
+    "channel",
+    "amino acid",
+    "LeuT",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Cofsky, J.C.",
+    "Kruse, A.C."
+   ],
+   "resolution": 2.02,
+   "entities": [
+    {
+     "chains": "C,G,K,O,S",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P07870",
+       "key": "UniProt|P07870"
+      }
+     ],
+     "type": "Protein",
+     "description": "Spore germination protein A3"
+    },
+    {
+     "chains": "B,F,J,N,R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P07869",
+       "key": "UniProt|P07869"
+      }
+     ],
+     "type": "Protein",
+     "description": "Spore germination protein A2"
+    },
+    {
+     "chains": "A,E,I,M,Q",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P07868",
+       "key": "UniProt|P07868"
+      }
+     ],
+     "type": "Protein",
+     "description": "Spore germination protein A1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "C14",
+     "description": "TETRADECANE"
+    },
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    },
+    {
+     "ligand_id": "ALA",
+     "description": "ALANINE"
+    },
+    {
+     "ligand_id": "DGA",
+     "description": "DIACYL GLYCEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Bacterial spore nutrient receptors repurpose an ancient transporter as a germination trigger switch",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "I"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "J"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "M"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "N"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "Q"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "I",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "J",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "M",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "N",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "Q",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "37lu": {
+  "ref": {
+   "title": "NPC1-NPC2 complex with bis-sterol molecule JM046, pH 5.5",
+   "first_published": "2026-09-30",
+   "keywords": [
+    "transporter",
+    "complex",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wu, X.",
+    "Yan, N."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P61916",
+       "key": "UniProt|P61916"
+      }
+     ],
+     "type": "Protein",
+     "description": "NPC intracellular cholesterol transporter 2"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O15118",
+       "key": "UniProt|O15118"
+      }
+     ],
+     "type": "Protein",
+     "description": "NPC intracellular cholesterol transporter 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Conformational switch of NPC1 epitomizes a lumen-to-membrane alternating access model for nonpolar substrates.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2620484123",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 13,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "37lv": {
+  "ref": {
+   "title": "NPC1 expressed from Sf9 and purified at pH 5.5",
+   "first_published": "2026-09-30",
+   "keywords": [
+    "transporter",
+    "viral entry",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wu, X.",
+    "Yan, N."
+   ],
+   "resolution": 3.1,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O15118",
+       "key": "UniProt|O15118"
+      }
+     ],
+     "type": "Protein",
+     "description": "NPC intracellular cholesterol transporter 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "POV",
+     "description": "(2S)-3-(hexadecanoyloxy)-2-[(9Z)-octadec-9-enoyloxy]propyl 2-(trimethylammonio)ethyl phosphate"
+    }
+   ],
+   "primary_citation": {
+    "title": "Conformational switch of NPC1 epitomizes a lumen-to-membrane alternating access model for nonpolar substrates.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2620484123",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 13,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -16696,6 +17442,89 @@
     "type": "membrane spanning",
     "tm_alpha": 0,
     "tm_beta": 22,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "38rh": {
+  "ref": {
+   "title": "Structure of the DAB1 Complex in State A",
+   "first_published": "2026-09-30",
+   "keywords": [
+    "transmembrane protein",
+    "carbonic anhydrase",
+    "CO2-concentrating mechanism",
+    "CO2 transporter",
+    "LYASE"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Phillips, N.R.",
+    "Oltrogge, L.M.",
+    "Remis, J.P.",
+    "Savage, D.F."
+   ],
+   "resolution": 2.29,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "D3SP02",
+       "key": "UniProt|D3SP02"
+      }
+     ],
+     "type": "Protein",
+     "description": "NADH/Ubiquinone/plastoquinone (Complex I)"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "D3SP01",
+       "key": "UniProt|D3SP01"
+      }
+     ],
+     "type": "Protein",
+     "description": "Probable inorganic carbon transporter subunit DabA"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ZN",
+     "description": "ZINC ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into the coupling mechanism of vectorial CO 2 uptake by DAB1.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2616712123",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 20,
+    "tm_beta": 0,
     "source": "screen"
    }
   ],
@@ -19075,6 +19904,607 @@
     "chainID": "B",
     "type": "membrane spanning",
     "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9nt7": {
+  "ref": {
+   "title": "Cryo-EM structure of cpd2-GLP-1(9-36)-GLP_1R-Gs complex",
+   "first_published": "2026-09-30",
+   "keywords": [
+    "cryo-EM",
+    "GPCR",
+    "GLP-1R",
+    "cpd2",
+    "positive allosteric modulator",
+    "MEMBRANE PROTEIN-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, X.",
+    "Belousoff, M.J.",
+    "Sexton, P.M.",
+    "Wootten, D."
+   ],
+   "resolution": 2.5,
+   "entities": [
+    {
+     "chains": "P",
+     "refs": [],
+     "type": "Protein",
+     "description": "GLP-1(9-36)NH2"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P43220",
+       "key": "UniProt|P43220"
+      }
+     ],
+     "type": "Protein",
+     "description": "Glucagon-like peptide 1 receptor"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nb35"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1B00",
+     "description": "N-tert-butyl-6,7-dichloro-3-(methanesulfonyl)quinoxalin-2-amine"
+    }
+   ],
+   "primary_citation": {
+    "title": "cryo-EM structure of cpd2-GLP-1(9-36)-GLP_1R-Gs complex",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9nt9": {
+  "ref": {
+   "title": "Cryo-EM structure of cpd2-GLP-1R-Gs complex",
+   "first_published": "2026-09-30",
+   "keywords": [
+    "cryo-EM",
+    "GPCR",
+    "GLP-1R",
+    "cpd2",
+    "ago-PAM",
+    "MEMBRANE PROTEIN-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, X.",
+    "Belousoff, M.J.",
+    "Sexton, P.M.",
+    "Wootten, D."
+   ],
+   "resolution": 2.2,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P43220",
+       "key": "UniProt|P43220"
+      }
+     ],
+     "type": "Protein",
+     "description": "Glucagon-like peptide 1 receptor"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nb35"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1B00",
+     "description": "N-tert-butyl-6,7-dichloro-3-(methanesulfonyl)quinoxalin-2-amine"
+    }
+   ],
+   "primary_citation": {
+    "title": "cryo-EM structure of cpd2-GLP-1R-Gs complex",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9ntu": {
+  "ref": {
+   "title": "Cryo-EM structure of BETP-GLP-1(9-36)-GLP-1R-Gs complex",
+   "first_published": "2026-09-30",
+   "keywords": [
+    "cryo-EM",
+    "GPCR",
+    "positive allosteric modulator",
+    "BETP",
+    "GLP-1R",
+    "MEMBRANE PROTEIN-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, X.",
+    "Belousoff, M.J.",
+    "Sexton, P.M.",
+    "Wootten, D."
+   ],
+   "resolution": 2.1,
+   "entities": [
+    {
+     "chains": "P",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P01274",
+       "key": "UniProt|P01274"
+      }
+     ],
+     "type": "Protein",
+     "description": "Glucagon-like peptide 1(7-36)"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P43220",
+       "key": "UniProt|P43220"
+      }
+     ],
+     "type": "Protein",
+     "description": "Glucagon-like peptide 1 receptor"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nb35"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1B06",
+     "description": "(4M)-4-[3-(benzyloxy)phenyl]-2-(ethanesulfinyl)-6-(trifluoromethyl)pyrimidine"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of BETP-GLP-1(9-36)-GLP-1R-Gs complex",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9ntv": {
+  "ref": {
+   "title": "Cryo-EM structure of cpd2-oxyntomodulin-GLP_1R-Gs complex",
+   "first_published": "2026-09-30",
+   "keywords": [
+    "cryo-EM",
+    "GLP-1R",
+    "cpd2",
+    "oxyntomodulin positive allosteric modulator",
+    "MEMBRANE PROTEIN-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, X.",
+    "Belousoff, M.J.",
+    "Sexton, P.M.",
+    "Wootten, D."
+   ],
+   "resolution": 2.2,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P43220",
+       "key": "UniProt|P43220"
+      }
+     ],
+     "type": "Protein",
+     "description": "Glucagon-like peptide 1 receptor"
+    },
+    {
+     "chains": "P",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P01274",
+       "key": "UniProt|P01274"
+      }
+     ],
+     "type": "Protein",
+     "description": "Oxyntomodulin"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nb35"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1B00",
+     "description": "N-tert-butyl-6,7-dichloro-3-(methanesulfonyl)quinoxalin-2-amine"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of cpd2-oxyntomodulin-GLP_1R-Gs complex",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9ntw": {
+  "ref": {
+   "title": "Cryo-EM structure of BETP-oxyntomodulin-GLP_1R-Gs complex",
+   "first_published": "2026-09-30",
+   "keywords": [
+    "cryo-EM",
+    "GLP-1R",
+    "BETP",
+    "oxyntomodulin",
+    "positive allosteric modulator",
+    "MEMBRANE PROTEIN-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, X.",
+    "Belousoff, M.J.",
+    "Sexton, P.M.",
+    "Wootten, D."
+   ],
+   "resolution": 2.4,
+   "entities": [
+    {
+     "chains": "P",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P01274",
+       "key": "UniProt|P01274"
+      }
+     ],
+     "type": "Protein",
+     "description": "Oxyntomodulin"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P43220",
+       "key": "UniProt|P43220"
+      }
+     ],
+     "type": "Protein",
+     "description": "Glucagon-like peptide 1 receptor"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nb35"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1B06",
+     "description": "(4M)-4-[3-(benzyloxy)phenyl]-2-(ethanesulfinyl)-6-(trifluoromethyl)pyrimidine"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of BETP-oxyntomodulin-GLP-1R-Gs complex",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -23187,6 +24617,300 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9p52": {
+  "ref": {
+   "title": "LptBFGCA from Escherichia coli",
+   "first_published": "2026-09-30",
+   "keywords": [
+    "Complex",
+    "Lipopolysaccharide",
+    "ABC",
+    "ATP binding cassette",
+    "transporter",
+    "LIPID TRANSPORT"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Taylor, R.J.",
+    "Pahil, K.S.",
+    "Walsh Jr., R.M.",
+    "Kahne, D.E."
+   ],
+   "resolution": 3.1,
+   "entities": [
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ADC6",
+       "key": "UniProt|P0ADC6"
+      }
+     ],
+     "type": "Protein",
+     "description": "Lipopolysaccharide export system permease protein LptG"
+    },
+    {
+     "chains": "F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0AF98",
+       "key": "UniProt|P0AF98"
+      }
+     ],
+     "type": "Protein",
+     "description": "Lipopolysaccharide export system permease protein LptF"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ADV1",
+       "key": "UniProt|P0ADV1"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P0ADV9",
+       "key": "UniProt|P0ADV9"
+      }
+     ],
+     "type": "Protein",
+     "description": "Lipopolysaccharide export system protein LptC,Lipopolysaccharide export system protein LptA"
+    },
+    {
+     "chains": "B,H",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A9V1",
+       "key": "UniProt|P0A9V1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Lipopolysaccharide export system ATP-binding protein LptB"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for regulating lipopolysaccharide transmembrane transport.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-026-11129-8",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "G"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "G",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9p7p": {
+  "ref": {
+   "title": "LPS transport bridge LptBFGCADE from Escherichia coli in complex with lipopolysaccharide",
+   "first_published": "2026-09-30",
+   "keywords": [
+    "Complex",
+    "Lipopolysaccharide",
+    "ABC",
+    "ATP binding cassette",
+    "transporter",
+    "bridge",
+    "intermembrane",
+    "LIPID TRANSPORT"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Taylor, R.J.",
+    "Pahil, K.S.",
+    "Walsh Jr., R.M.",
+    "Kahne, D.E."
+   ],
+   "resolution": 3.4,
+   "entities": [
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ADC6",
+       "key": "UniProt|P0ADC6"
+      }
+     ],
+     "type": "Protein",
+     "description": "Lipopolysaccharide export system permease protein LptG"
+    },
+    {
+     "chains": "F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0AF98",
+       "key": "UniProt|P0AF98"
+      }
+     ],
+     "type": "Protein",
+     "description": "Lipopolysaccharide export system permease protein LptF"
+    },
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ADC1",
+       "key": "UniProt|P0ADC1"
+      }
+     ],
+     "type": "Protein",
+     "description": "LPS-assembly lipoprotein LptE"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P31554",
+       "key": "UniProt|P31554"
+      }
+     ],
+     "type": "Protein",
+     "description": "LPS-assembly protein LptD"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ADV1",
+       "key": "UniProt|P0ADV1"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P0ADV9",
+       "key": "UniProt|P0ADV9"
+      }
+     ],
+     "type": "Protein",
+     "description": "Lipopolysaccharide export system protein LptC,Lipopolysaccharide export system protein LptA"
+    },
+    {
+     "chains": "B,H",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A9V1",
+       "key": "UniProt|P0A9V1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Lipopolysaccharide export system ATP-binding protein LptB"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "JSG",
+     "description": "(2~{R},4~{R},5~{R},6~{R})-6-[(1~{R})-1,2-bis(oxidanyl)ethyl]-2-[(2~{R},4~{R},5~{R},6~{R})-6-[(1~{R})-1,2-bis(oxidanyl)ethyl]-5-[(2~{S},3~{S},4~{R},5~{R},6~{R})-6-[(1~{S})-1,2-bis(oxidanyl)ethyl]-4-[(2~{R},3~{S},4~{R},5~{S},6~{R})-6-[(1~{S})-2-[(2~{S},3~{S},4~{S},5~{S},6~{R})-6-[(1~{S})-1,2-bis(oxidanyl)ethyl]-3,4,5-tris(oxidanyl)oxan-2-yl]oxy-1-oxidanyl-ethyl]-3,4-bis(oxidanyl)-5-phosphonooxy-oxan-2-yl]oxy-3-oxidanyl-5-phosphonooxy-oxan-2-yl]oxy-2-carboxy-2-[[(2~{R},3~{S},4~{R},5~{R},6~{R})-5-[[(3~{R})-3-dodecanoyloxytetradecanoyl]amino]-6-[[(2~{R},3~{S},4~{R},5~{R},6~{R})-3-oxidanyl-5-[[(3~{R})-3-oxidanyltetradecanoyl]amino]-4-[(3~{R})-3-oxidanyltetradecanoyl]oxy-6-phosphonooxy-oxan-2-yl]methoxy]-3-phosphonooxy-4-[(3~{R})-3-tetradecanoyloxytetradecanoyl]oxy-oxan-2-yl]methoxy]oxan-4-yl]oxy-4,5-bis(oxidanyl)oxane-2-carboxylic acid"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for regulating lipopolysaccharide transmembrane transport.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-026-11129-8",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "G"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 26,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "G",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9ptt": {
   "ref": {
    "title": "Protein Complex(local refinement)",
@@ -23879,6 +25603,315 @@
    }
   ],
   "added": "2026-12-22",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9qfp": {
+  "ref": {
+   "title": "Monomeric Photosystem I Cryo-EM structure at 1.8 A resolution",
+   "first_published": "2026-09-30",
+   "keywords": [
+    "Monomeric Photosystem I",
+    "mPSI",
+    "photosynthesis"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Gaullier, G.",
+    "Boyka, J.",
+    "Zouni, A.",
+    "Blikstad, C."
+   ],
+   "resolution": 1.74,
+   "entities": [
+    {
+     "chains": "K",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A425",
+       "key": "UniProt|P0A425"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem I reaction center subunit PsaK"
+    },
+    {
+     "chains": "J",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A429",
+       "key": "UniProt|P0A429"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem I reaction center subunit IX"
+    },
+    {
+     "chains": "I",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A427",
+       "key": "UniProt|P0A427"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem I reaction center subunit VIII"
+    },
+    {
+     "chains": "F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A401",
+       "key": "UniProt|P0A401"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem I reaction center subunit III"
+    },
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A423",
+       "key": "UniProt|P0A423"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem I reaction center subunit IV"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A420",
+       "key": "UniProt|P0A420"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem I reaction center subunit II"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A415",
+       "key": "UniProt|P0A415"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem I iron-sulfur center"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A407",
+       "key": "UniProt|P0A407"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem I P700 chlorophyll a apoprotein A2"
+    },
+    {
+     "chains": "X",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8DKP6",
+       "key": "UniProt|Q8DKP6"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem I 4.8K protein"
+    },
+    {
+     "chains": "M",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A403",
+       "key": "UniProt|P0A403"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem I reaction center subunit XII"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A405",
+       "key": "UniProt|P0A405"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem I P700 chlorophyll a apoprotein A1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CLA",
+     "description": "CHLOROPHYLL A"
+    },
+    {
+     "ligand_id": "PQN",
+     "description": "PHYLLOQUINONE"
+    },
+    {
+     "ligand_id": "BCR",
+     "description": "BETA-CAROTENE"
+    },
+    {
+     "ligand_id": "SF4",
+     "description": "IRON/SULFUR CLUSTER"
+    },
+    {
+     "ligand_id": "CL0",
+     "description": "CHLOROPHYLL A ISOMER"
+    },
+    {
+     "ligand_id": "LMG",
+     "description": "1,2-DISTEAROYL-MONOGALACTOSYL-DIGLYCERIDE"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "SQD",
+     "description": "1,2-DI-O-ACYL-3-O-[6-DEOXY-6-SULFO-ALPHA-D-GLUCOPYRANOSYL]-SN-GLYCEROL"
+    },
+    {
+     "ligand_id": "LHG",
+     "description": "1,2-DIPALMITOYL-PHOSPHATIDYL-GLYCEROLE"
+    },
+    {
+     "ligand_id": "LMT",
+     "description": "DODECYL-BETA-D-MALTOSIDE"
+    }
+   ],
+   "primary_citation": {
+    "title": "High-resolution structure of monomeric photosystem I from Thermosynechococcus vestitus.",
+    "journal": "Photosynth.Res.",
+    "DOI": "10.1007/s11120-026-01237-x",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "I"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "J"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "K"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "M"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "X"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "I",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "J",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "K",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "M",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "X",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -25805,6 +27838,463 @@
     "type": "membrane spanning",
     "tm_alpha": 4,
     "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9sow": {
+  "ref": {
+   "title": "BepA-BamABCDE-OMP-Nb5 complex in open, substrate-engaged beta barrel conformation.",
+   "first_published": "2026-09-30",
+   "keywords": [
+    "M48 metalloprotease family",
+    "outer membrane protein",
+    "beta-barrel assembly machinery",
+    "cell envelope",
+    "BepA",
+    "BAM",
+    "hybrid beta barrel.",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Nguyen, V.S.",
+    "Remaut, H.",
+    "Nguyen, P.C.",
+    "Voedts, H.",
+    "Collet, J.F."
+   ],
+   "resolution": 3.23,
+   "entities": [
+    {
+     "chains": "P",
+     "refs": [],
+     "type": "Protein",
+     "description": "Unknown beta-barrel substrate"
+    },
+    {
+     "chains": "H",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P66948",
+       "key": "UniProt|P66948"
+      }
+     ],
+     "type": "Protein",
+     "description": "Beta-barrel assembly-enhancing protease"
+    },
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A937",
+       "key": "UniProt|P0A937"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamE"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0AC02",
+       "key": "UniProt|P0AC02"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamD"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A903",
+       "key": "UniProt|P0A903"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamC"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P77774",
+       "key": "UniProt|P77774"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamB"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A940",
+       "key": "UniProt|P0A940"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamA"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ZN",
+     "description": "ZINC ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Stress-induced membrane insertion at the beta-barrel assembly machinery complex regulates BepA metalloprotease activity.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-026-77559-0",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 16,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9sox": {
+  "ref": {
+   "title": "BepA-BamABCDE-Nb32 complex in inward open conformation with lateral seam closed",
+   "first_published": "2026-09-30",
+   "keywords": [
+    "M48 metalloprotease family",
+    "outer membrane protein",
+    "beta-barrel assembly machinery",
+    "cell envelope",
+    "BepA",
+    "BAM",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Nguyen, V.S.",
+    "Remaut, H.",
+    "Nguyen, P.C.",
+    "Voedts, H.",
+    "Collet, J.F."
+   ],
+   "resolution": 6.4,
+   "entities": [
+    {
+     "chains": "H",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P66948",
+       "key": "UniProt|P66948"
+      }
+     ],
+     "type": "Protein",
+     "description": "Beta-barrel assembly-enhancing protease"
+    },
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A937",
+       "key": "UniProt|P0A937"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamE"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0AC02",
+       "key": "UniProt|P0AC02"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamD"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A903",
+       "key": "UniProt|P0A903"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamC"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P77774",
+       "key": "UniProt|P77774"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamB"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A940",
+       "key": "UniProt|P0A940"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamA"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ZN",
+     "description": "ZINC ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Stress-induced membrane insertion at the beta-barrel assembly machinery complex regulates BepA metalloprotease activity.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-026-77559-0",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 13,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9sp8": {
+  "ref": {
+   "title": "Cryo-EM structure of the Arabidopsis thaliana CAT4 transporter in the outward-open L-ornithine bound state",
+   "first_published": "2026-09-30",
+   "keywords": [
+    "membrane transporter",
+    "cationic amino acid",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Kolokouris, D.",
+    "Newstead, S."
+   ],
+   "resolution": 3.32,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8W4K3",
+       "key": "UniProt|Q8W4K3"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cationic amino acid transporter 4, vacuolar"
+    },
+    {
+     "chains": "B",
+     "refs": [],
+     "type": "Protein",
+     "description": "SybB5"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ORN",
+     "description": "L-ornithine"
+    },
+    {
+     "ligand_id": "AV0",
+     "description": "Lauryl Maltose Neopentyl Glycol"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "LBN",
+     "description": "1-palmitoyl-2-oleoyl-sn-glycero-3-phosphocholine"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for pH-responsive amino acid transport via SLC7A4.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-026-70956-5",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 14,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9spg": {
+  "ref": {
+   "title": "Native N.meningitidis PorB bound to the N-terminal domain of rmpM",
+   "first_published": "2026-09-30",
+   "keywords": [
+    "Beta-barrel",
+    "trimer",
+    "porin",
+    "outer membrane",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Fernandez-Martinez, D.",
+    "Dumenil, G."
+   ],
+   "resolution": 3.47,
+   "entities": [
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A9K2KNB1",
+       "key": "UniProt|A0A9K2KNB1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer-membrane protein class 4"
+    },
+    {
+     "chains": "A,B,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A9K2PSB6",
+       "key": "UniProt|A0A9K2PSB6"
+      }
+     ],
+     "type": "Protein",
+     "description": "Major outer membrane protein P.IB"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural organization of Neisseria meningitidis full length PilQ in the context of the bacterial envelope",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 16,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 16,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 16,
     "source": "screen"
    }
   ],
