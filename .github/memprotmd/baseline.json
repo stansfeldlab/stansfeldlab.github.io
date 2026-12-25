@@ -2855,6 +2855,130 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "11dc": {
+  "ref": {
+   "title": "Human Slo1-PenitremA complex under divalent chelated condition - gating-ring masked out",
+   "first_published": "2026-09-23",
+   "keywords": [
+    "BK",
+    "human BK",
+    "hSlo1",
+    "penitrem A",
+    "ion channel",
+    "MEMBRANE PROTEIN",
+    "MEMBRANE PROTEIN-TOXIN complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Chowdhury, S.",
+    "Pal, K.",
+    "Kallure, G.S."
+   ],
+   "resolution": 2.58,
+   "entities": [
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q12791",
+       "key": "UniProt|Q12791"
+      }
+     ],
+     "type": "Protein",
+     "description": "Isoform 5 of Calcium-activated potassium channel subunit alpha-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "K",
+     "description": "POTASSIUM ION"
+    },
+    {
+     "ligand_id": "LBN",
+     "description": "1-palmitoyl-2-oleoyl-sn-glycero-3-phosphocholine"
+    },
+    {
+     "ligand_id": "AJP",
+     "description": "Digitonin"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "A1C9J",
+     "description": "Penitrem A"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural underpinnings of human Slo1 inhibition by scorpion and fungal toxins.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2606537123",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "11dd": {
   "ref": {
    "title": "Human Slo1-Charybdotoxin complex under divalent chelated condition",
@@ -45471,6 +45595,668 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9skf": {
+  "ref": {
+   "title": "Model of M. pneumoniae 70S membrane complex",
+   "first_published": "2026-09-23",
+   "keywords": [
+    "70S",
+    "ribosome",
+    "membrane",
+    "TRANSLATION"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Dobbs, J.M.",
+    "Mahamid, J."
+   ],
+   "resolution": 8.6,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P75560",
+       "key": "UniProt|P75560"
+      }
+     ],
+     "type": "Protein",
+     "description": "Small ribosomal subunit protein uS2"
+    },
+    {
+     "chains": "8",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P75387",
+       "key": "UniProt|P75387"
+      }
+     ],
+     "type": "Protein",
+     "description": "SecDF"
+    },
+    {
+     "chains": "z",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P78015",
+       "key": "UniProt|P78015"
+      }
+     ],
+     "type": "Protein",
+     "description": "Large ribosomal subunit protein bL33A"
+    },
+    {
+     "chains": "y",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P75238",
+       "key": "UniProt|P75238"
+      }
+     ],
+     "type": "Protein",
+     "description": "Large ribosomal subunit protein bL32"
+    },
+    {
+     "chains": "x",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P78020",
+       "key": "UniProt|P78020"
+      }
+     ],
+     "type": "Protein",
+     "description": "Large ribosomal subunit protein bL31"
+    },
+    {
+     "chains": "w",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q50310",
+       "key": "UniProt|Q50310"
+      }
+     ],
+     "type": "Protein",
+     "description": "Large ribosomal subunit protein uL29"
+    },
+    {
+     "chains": "v",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P75171",
+       "key": "UniProt|P75171"
+      }
+     ],
+     "type": "Protein",
+     "description": "Large ribosomal subunit protein bL28"
+    },
+    {
+     "chains": "u",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P75458",
+       "key": "UniProt|P75458"
+      }
+     ],
+     "type": "Protein",
+     "description": "Large ribosomal subunit protein bL27"
+    },
+    {
+     "chains": "t",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q50307",
+       "key": "UniProt|Q50307"
+      }
+     ],
+     "type": "Protein",
+     "description": "50S ribosomal protein L24"
+    },
+    {
+     "chains": "s",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P75578",
+       "key": "UniProt|P75578"
+      }
+     ],
+     "type": "Protein",
+     "description": "Large ribosomal subunit protein uL23"
+    },
+    {
+     "chains": "r",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P75575",
+       "key": "UniProt|P75575"
+      }
+     ],
+     "type": "Protein",
+     "description": "Large ribosomal subunit protein uL22"
+    },
+    {
+     "chains": "q",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P78026",
+       "key": "UniProt|P78026"
+      }
+     ],
+     "type": "Protein",
+     "description": "Large ribosomal subunit protein bL21"
+    },
+    {
+     "chains": "p",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P78023",
+       "key": "UniProt|P78023"
+      }
+     ],
+     "type": "Protein",
+     "description": "Large ribosomal subunit protein bL20"
+    },
+    {
+     "chains": "o",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P75133",
+       "key": "UniProt|P75133"
+      }
+     ],
+     "type": "Protein",
+     "description": "Large ribosomal subunit protein bL19"
+    },
+    {
+     "chains": "n",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q50302",
+       "key": "UniProt|Q50302"
+      }
+     ],
+     "type": "Protein",
+     "description": "Large ribosomal subunit protein uL18"
+    },
+    {
+     "chains": "m",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q59547",
+       "key": "UniProt|Q59547"
+      }
+     ],
+     "type": "Protein",
+     "description": "Large ribosomal subunit protein bL17"
+    },
+    {
+     "chains": "l",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P41204",
+       "key": "UniProt|P41204"
+      }
+     ],
+     "type": "Protein",
+     "description": "Large ribosomal subunit protein uL16"
+    },
+    {
+     "chains": "k",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q50300",
+       "key": "UniProt|Q50300"
+      }
+     ],
+     "type": "Protein",
+     "description": "Large ribosomal subunit protein uL15"
+    },
+    {
+     "chains": "j",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q50308",
+       "key": "UniProt|Q50308"
+      }
+     ],
+     "type": "Protein",
+     "description": "50S ribosomal protein L14"
+    },
+    {
+     "chains": "i",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P75178",
+       "key": "UniProt|P75178"
+      }
+     ],
+     "type": "Protein",
+     "description": "Large ribosomal subunit protein uL13"
+    },
+    {
+     "chains": "h",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P75550",
+       "key": "UniProt|P75550"
+      }
+     ],
+     "type": "Protein",
+     "description": "Large ribosomal subunit protein uL11"
+    },
+    {
+     "chains": "f",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P75540",
+       "key": "UniProt|P75540"
+      }
+     ],
+     "type": "Protein",
+     "description": "Large ribosomal subunit protein bL9"
+    },
+    {
+     "chains": "e",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q50303",
+       "key": "UniProt|Q50303"
+      }
+     ],
+     "type": "Protein",
+     "description": "Large ribosomal subunit protein uL6"
+    },
+    {
+     "chains": "d",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q50306",
+       "key": "UniProt|Q50306"
+      }
+     ],
+     "type": "Protein",
+     "description": "Large ribosomal subunit protein uL5"
+    },
+    {
+     "chains": "c",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P75579",
+       "key": "UniProt|P75579"
+      }
+     ],
+     "type": "Protein",
+     "description": "Large ribosomal subunit protein uL4"
+    },
+    {
+     "chains": "b",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P75580",
+       "key": "UniProt|P75580"
+      }
+     ],
+     "type": "Protein",
+     "description": "Large ribosomal subunit protein uL3"
+    },
+    {
+     "chains": "a",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P75577",
+       "key": "UniProt|P75577"
+      }
+     ],
+     "type": "Protein",
+     "description": "Large ribosomal subunit protein uL2"
+    },
+    {
+     "chains": "V,W,X,Y",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P75239",
+       "key": "UniProt|P75239"
+      }
+     ],
+     "type": "Protein",
+     "description": "Large ribosomal subunit protein bL12"
+    },
+    {
+     "chains": "2",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P52864",
+       "key": "UniProt|P52864"
+      }
+     ],
+     "type": "Protein",
+     "description": "50S ribosomal protein L36"
+    },
+    {
+     "chains": "U",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P75240",
+       "key": "UniProt|P75240"
+      }
+     ],
+     "type": "Protein",
+     "description": "50S ribosomal protein L10"
+    },
+    {
+     "chains": "T",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P57079",
+       "key": "UniProt|P57079"
+      }
+     ],
+     "type": "Protein",
+     "description": "Small ribosomal subunit protein bS21"
+    },
+    {
+     "chains": "S",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P75237",
+       "key": "UniProt|P75237"
+      }
+     ],
+     "type": "Protein",
+     "description": "Small ribosomal subunit protein bS20"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P75576",
+       "key": "UniProt|P75576"
+      }
+     ],
+     "type": "Protein",
+     "description": "Small ribosomal subunit protein uS19"
+    },
+    {
+     "chains": "Q",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P75541",
+       "key": "UniProt|P75541"
+      }
+     ],
+     "type": "Protein",
+     "description": "Small ribosomal subunit protein bS18"
+    },
+    {
+     "chains": "P",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q50309",
+       "key": "UniProt|Q50309"
+      }
+     ],
+     "type": "Protein",
+     "description": "Small ribosomal subunit protein uS17"
+    },
+    {
+     "chains": "O",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P75131",
+       "key": "UniProt|P75131"
+      }
+     ],
+     "type": "Protein",
+     "description": "Small ribosomal subunit protein bS16"
+    },
+    {
+     "chains": "N",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P75173",
+       "key": "UniProt|P75173"
+      }
+     ],
+     "type": "Protein",
+     "description": "Small ribosomal subunit protein uS15"
+    },
+    {
+     "chains": "M",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q50305",
+       "key": "UniProt|Q50305"
+      }
+     ],
+     "type": "Protein",
+     "description": "Small ribosomal subunit protein uS14"
+    },
+    {
+     "chains": "L",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q50297",
+       "key": "UniProt|Q50297"
+      }
+     ],
+     "type": "Protein",
+     "description": "Small ribosomal subunit protein uS13"
+    },
+    {
+     "chains": "1",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P75447",
+       "key": "UniProt|P75447"
+      }
+     ],
+     "type": "Protein",
+     "description": "50S ribosomal protein L35"
+    },
+    {
+     "chains": "K",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P75546",
+       "key": "UniProt|P75546"
+      }
+     ],
+     "type": "Protein",
+     "description": "Small ribosomal subunit protein uS12"
+    },
+    {
+     "chains": "J",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q50296",
+       "key": "UniProt|Q50296"
+      }
+     ],
+     "type": "Protein",
+     "description": "Small ribosomal subunit protein uS11"
+    },
+    {
+     "chains": "I",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P75581",
+       "key": "UniProt|P75581"
+      }
+     ],
+     "type": "Protein",
+     "description": "Small ribosomal subunit protein uS10"
+    },
+    {
+     "chains": "H",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P75179",
+       "key": "UniProt|P75179"
+      }
+     ],
+     "type": "Protein",
+     "description": "Small ribosomal subunit protein uS9"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q50304",
+       "key": "UniProt|Q50304"
+      }
+     ],
+     "type": "Protein",
+     "description": "Small ribosomal subunit protein uS8"
+    },
+    {
+     "chains": "F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P75545",
+       "key": "UniProt|P75545"
+      }
+     ],
+     "type": "Protein",
+     "description": "Small ribosomal subunit protein uS7"
+    },
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P75543",
+       "key": "UniProt|P75543"
+      }
+     ],
+     "type": "Protein",
+     "description": "Small ribosomal subunit protein bS6"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q50301",
+       "key": "UniProt|Q50301"
+      }
+     ],
+     "type": "Protein",
+     "description": "Small ribosomal subunit protein uS5"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P46775",
+       "key": "UniProt|P46775"
+      }
+     ],
+     "type": "Protein",
+     "description": "Small ribosomal subunit protein uS4"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P41205",
+       "key": "UniProt|P41205"
+      }
+     ],
+     "type": "Protein",
+     "description": "Small ribosomal subunit protein uS3"
+    },
+    {
+     "chains": "0",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P78006",
+       "key": "UniProt|P78006"
+      }
+     ],
+     "type": "Protein",
+     "description": "Large ribosomal subunit protein bL34"
+    }
+   ],
+   "primary_citation": {
+    "title": "Single-cell visual proteomics of a minimal bacterium reveals structural coordination of gene expression machineries.",
+    "journal": "Cell",
+    "DOI": "10.1016/j.cell.2026.08.054",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "8"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "8",
+    "type": "membrane spanning",
+    "tm_alpha": 13,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9slc": {
   "ref": {
    "title": "Closed conformation dome complex including the Sec-translocon (SecYEG-SecA-SecDF) in untreated Mycoplasma pneumoniae cells",
@@ -65000,6 +65786,81 @@
     {
      "ligand_id": "TPF",
      "description": "2-(2,4-DIFLUOROPHENYL)-1,3-DI(1H-1,2,4-TRIAZOL-1-YL)PROPAN-2-OL"
+    },
+    {
+     "ligand_id": "ANP",
+     "description": "PHOSPHOAMINOPHOSPHONIC ACID-ADENYLATE ESTER"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures of Cdr1 reveal snapshots of substrate transport and diverse inhibitor recognition.",
+    "journal": "Sci Adv",
+    "DOI": "10.1126/sciadv.aef7706",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "Aa"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "Aa",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9vto": {
+  "ref": {
+   "title": "Structure of Cdr1 with AMPPNP/AMPPNP",
+   "first_published": "2026-09-30",
+   "keywords": [
+    "Candida albicans",
+    "Multidrug resistance",
+    "Substrate efflux cycle",
+    "Inhibitor",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wang, Z.",
+    "Yang, S.",
+    "Zhang, B.",
+    "Yu, X."
+   ],
+   "resolution": 2.41,
+   "entities": [
+    {
+     "chains": "Aa",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q5ANA3",
+       "key": "UniProt|Q5ANA3"
+      }
+     ],
+     "type": "Protein",
+     "description": "Pleiotropic ABC efflux transporter of multiple drugs CDR1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
     },
     {
      "ligand_id": "ANP",
