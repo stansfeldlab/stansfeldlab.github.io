@@ -146,23 +146,14 @@ def partners(cif, model):
 
 def assemble_copies(model, template, st):
     """The subunit of MODEL (one chain, cleaned) copied onto every chain of TEMPLATE that holds the same protein
-    (tools/memprotmd-assemble/from_template.py): for an entry deposited as one subunit of an oligomer."""
+    (tools/memprotmd-assemble/from_template.py): for an entry deposited as one subunit of an oligomer. The copies are
+    made in memory, so each residue keeps its label_seq and the chains are split at the real breaks below."""
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'memprotmd-assemble'))
     import from_template
-    work = tempfile.mkdtemp()
-    try:
-        one = gemmi.Structure()
-        one.cell, one.spacegroup_hm = st.cell, st.spacegroup_hm
-        one.add_model(model)
-        one.write_pdb(os.path.join(work, 'subunit.pdb'), gemmi.PdbWriteOptions(minimal=True))
-        report = from_template.build(template, os.path.join(work, 'subunit.pdb'), os.path.join(work, 'assembly.pdb'))
-        if report['call'] != 'ok':
-            raise ValueError('the assembly was not built: ' + '; '.join(report['reasons']))
-        built = gemmi.read_structure(os.path.join(work, 'assembly.pdb'))
-        built.setup_entities()
-        return built[0], report
-    finally:
-        shutil.rmtree(work, ignore_errors=True)
+    built, report = from_template.build_model(template, model)
+    if report['call'] != 'ok':
+        raise ValueError('the assembly was not built: ' + '; '.join(report['reasons']))
+    return built, report
 
 
 def structure_pdb(cif, out, which, assemble=None):
@@ -204,8 +195,13 @@ def split_at_gaps(model):
             if res.name not in STANDARD:
                 prev = None
                 continue
-            joined = prev is not None and res.label_seq is not None and prev.label_seq is not None and \
-                res.label_seq == prev.label_seq + 1 and prev.find_atom('C', '*') and res.find_atom('N', '*') and \
+            # label_seq numbers the entity's sequence; a model that has been through a PDB file has none, so the
+            # author numbering stands in, or every residue would become a chain of its own
+            nums = (res.label_seq, prev.label_seq) if prev is not None and res.label_seq is not None \
+                and prev.label_seq is not None else \
+                ((res.seqid.num, prev.seqid.num) if prev is not None else (None, None))
+            joined = prev is not None and nums[0] is not None and nums[0] == nums[1] + 1 and \
+                prev.find_atom('C', '*') and res.find_atom('N', '*') and \
                 prev.find_atom('C', '*').pos.dist(res.find_atom('N', '*').pos) <= 3.5
             if not joined:
                 segments.append([])
