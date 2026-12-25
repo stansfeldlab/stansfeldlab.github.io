@@ -93,7 +93,17 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -q -m "MemProtMD baseline entries: $IDS"
-          ok=; for i in 1 2 3; do git pull -q --rebase && git push -q && ok=1 && break; sleep 10; done
+          # another run can add entries in the meantime, which conflicts in baseline.json: add ours again to the new file
+          ev=(); [ -s "$RUNNER_TEMP/evidence" ] && ev=(--evidence "$(cat "$RUNNER_TEMP/evidence")")
+          ok=
+          for i in 1 2 3 4 5; do
+            if git push -q; then ok=1; break; fi
+            sleep $((i * 5)); git fetch -q origin main; git reset -q --hard FETCH_HEAD
+            python3 -I tools/memprotmd-weekly/baseline_ref.py .github/memprotmd/baseline.json $IDS "${ev[@]}"
+            git add .github/memprotmd/baseline.json
+            if git diff --cached --quiet; then echo "Already listed by another run."; ok=1; break; fi
+            git commit -q -m "MemProtMD baseline entries: $IDS"
+          done
           [ -n "$ok" ] || { echo "Could not push after three tries."; exit 1; }
           gh workflow run memprotmd-update.yml --ref main
           echo "Committed; MemProtMD update started." >> "$GITHUB_STEP_SUMMARY"

@@ -308,6 +308,17 @@ jobs:
                 head -c 1000000 trial.log > trial.head; { cat trial.head; echo; cat disk-full; } > trial.log; rm -f trial.head
                 return
               fi
+              # GROMACS has gone silent for hours where the same input then ran in minutes (28XZ): stop an mdrun that has
+              # run for 45 minutes with nothing written anywhere in the build in that time; build() retries once
+              pid=$(pgrep -x gmx | head -1 || true)
+              if [ -n "$pid" ] && [ "$(ps -o etimes= -p "$pid" | tr -dc 0-9 || echo 0)" -gt 2700 ] 2>/dev/null \
+                  && [ -z "$(find . -type f -mmin -45 -print -quit)" ]; then
+                echo "stalled: $(ps -o etime=,time=,stat=,args= -p "$pid")"
+                echo "GROMACS wrote nothing for 45 minutes and was stopped" > stalled      # first: build() looks for it
+                pkill -TERM -f ccd2at_hdf5 || true; sleep 5; pkill -KILL -x gmx || true; pkill -KILL -f ccd2at_hdf5 || true
+                cat stalled >> trial.log
+                return
+              fi
               [ $((n % 20)) = 0 ] || [ "$free" -lt 4000 ] || continue
               echo "disk: $free MB free after $((n / 2)) min; largest files:"
               find . -type f -size +20M -printf '%s %p\n' | sort -rn | head -8 | awk '{printf "  %d MB %s\n", $1/1e6, $2}'
@@ -330,12 +341,17 @@ jobs:
             for attempt in 1 2; do
               code=0
               watch_disk & watcher=$!
-              timeout 240m ccd2at_hdf5 "$ID-prepared.pdb" "$ID.pdb" $args > trial.log 2>&1 || code=$?
-              if [ -e disk-full ]; then wait "$watcher" || true; else kill "$watcher" 2>/dev/null || true; fi
+              left=$((285 * 60 - SECONDS)); [ "$left" -lt 14400 ] || left=14400      # within the job's 300 minutes
+              timeout "$left" ccd2at_hdf5 "$ID-prepared.pdb" "$ID.pdb" $args > trial.log 2>&1 || code=$?
+              if [ -e disk-full ] || [ -e stalled ]; then wait "$watcher" || true; else kill "$watcher" 2>/dev/null || true; fi
               grep -aE '^Disulphide bond in|cannot tell whether|Cannot find a match' trial.log | sort -u | head -40 || true
               if [ "$code" != 0 ] && [ "$attempt" = 1 ] && grep -q 'killed by signal 11' trial.log; then
                 echo "::warning::$ID $MEMBRANE: GROMACS segmentation fault; retrying once"
                 mv trial.log "trial-segfault-$(date +%s).log"; keep; continue
+              fi
+              if [ -e stalled ] && [ "$attempt" = 1 ] && [ "$SECONDS" -lt 10800 ]; then
+                echo "::warning::$ID $MEMBRANE: GROMACS stalled; retrying once"
+                mv trial.log "trial-stalled-$(date +%s).log"; keep; continue
               fi
               break
             done
