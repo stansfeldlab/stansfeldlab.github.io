@@ -8,12 +8,17 @@ on:
         description: "Narrow the sweep to these PDB codes (blank: every entry)"
         required: false
         default: ''
+      record:
+        description: Keep the result as a dated table in tools/memprotmd-assembly/findings/ on main
+        type: boolean
+        required: false
+        default: true
       limit:
         description: "Check at most this many entries (blank: all)"
         required: false
         default: ''
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: memprotmd-assembly-sweep
   cancel-in-progress: false
@@ -42,6 +47,20 @@ jobs:
           [[ "$LIMIT" =~ ^[0-9]*$ ]] || { echo "::error::limit must be a number"; exit 1; }
           python3 -I tools/memprotmd-assembly/sweep.py memprotmd/data/entries.tsv memprotmd/data/entries out \
             ${ONLY:+--only "$ONLY"} ${LIMIT:+--limit "$LIMIT"} | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Keep the result as a dated table
+        if: ${{ inputs.record && github.ref == 'refs/heads/main' }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 -I tools/memprotmd-assembly/record.py out/assembly_sweep.json tools/memprotmd-assembly/findings \
+            "$(date -u +%F)" | tee -a "$GITHUB_STEP_SUMMARY"
+          git add tools/memprotmd-assembly/findings
+          if git diff --cached --quiet; then echo "No change."; exit 0; fi
+          git commit -q -m "MemProtMD assembly sweep: $(date -u +%F)"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 10; done
+          echo "::error::could not push the table"; exit 1
+
       - uses: actions/upload-artifact@v4
         with:
           name: assembly-sweep
