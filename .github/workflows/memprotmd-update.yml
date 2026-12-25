@@ -101,7 +101,7 @@ jobs:
         run: |
           new=$(git diff --diff-filter=A --name-only HEAD^ HEAD -- memprotmd/data/entries/ | wc -l)
           [ "$new" -gt 0 ] || exit 0
-          gh workflow run memprotmd-orientation.yml --ref main -f shards=4 -f entries=pending -f mempro_ref=0.9.7 -f apply=true
+          gh workflow run memprotmd-orientation.yml --ref main -f shards=4 -f entries=pending -f mempro_ref=0.9.8 -f apply=true
 
       - name: Weekly release snapshot
         if: ${{ steps.update.outputs.cut_release == 'true' }}
