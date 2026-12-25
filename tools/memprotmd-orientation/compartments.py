@@ -16,7 +16,10 @@ Output: {"about": ..., "entries": {entry: [snapshot -z label, snapshot +z label,
 snapshot's own frame (before any flip), with '' for a side or name without evidence. The viewer turns the labels
 over with the structure.
 
-Usage: compartments.py ORIENTATION.jsonl ASSIGNMENTS.jsonl OUT.json
+Usage: compartments.py ORIENTATION.jsonl ASSIGNMENTS.jsonl OUT.json     (the whole file)
+       compartments.py --merge ORIENTATION.jsonl SITE.json              (a sweep over some entries, as
+           memprotmd-orientation.yml's 'apply' does: the locations come from orient.py's own record of UniProt, and
+           entries not in the sweep, or that could not be read this time, stay as they are)
 """
 import collections
 import json
@@ -66,6 +69,32 @@ def membrane(below, above, assignment):
     return below, above, ''
 
 
+def label(r, assignment):
+    """[snapshot -z label, snapshot +z label, membrane name], or None where UniProt did not decide."""
+    if r.get('source') != 'uniprot' or r.get('flip') is None:
+        return None
+    below, above, name = membrane(*sides(r), assignment)
+    if not (below or above):
+        return None
+    # into the snapshot's frame: an entry UniProt turns over has its 'below' compartment at the snapshot's +z
+    lower, upper = (above, below) if r['flip'] else (below, above)
+    return [lower, upper, name]
+
+
+def merge(rows, entries):
+    """The site's entries with those of the sweep brought up to date."""
+    entries = dict(entries)
+    for r in rows:
+        if r['flip'] is None and r['reason'].startswith(('error', 'no simulation snapshot')):
+            continue                     # not read this time: keep what there is, as to_site.py does
+        found = label(r, {'evidence': (r.get('uniprot') or {}).get('evidence') or []})
+        if found:
+            entries[r['entry']] = found
+        else:
+            entries.pop(r['entry'], None)
+    return dict(sorted(entries.items()))
+
+
 def main(orientation, assignments, out):
     assign = {}
     for line in open(assignments):
@@ -79,14 +108,9 @@ def main(orientation, assignments, out):
             rows[r['entry']] = r
     entries = {}
     for entry, r in sorted(rows.items()):
-        if r.get('source') != 'uniprot' or r.get('flip') is None:
-            continue
-        below, above, name = membrane(*sides(r), assign.get(entry))
-        if not (below or above):
-            continue
-        # into the snapshot's frame: an entry UniProt turns over has its 'below' compartment at the snapshot's +z
-        lower, upper = (above, below) if r['flip'] else (below, above)
-        entries[entry] = [lower, upper, name]
+        found = label(r, assign.get(entry))
+        if found:
+            entries[entry] = found
     json.dump({'about': "Compartments either side of the membrane, in each snapshot's own frame ([-z, +z, membrane]), "
                         "from the entry's UniProt topological domains (tools/memprotmd-orientation/compartments.py); "
                         "membrane names from the pair, and for a lumen from UniProt subcellular locations.",
@@ -98,4 +122,10 @@ def main(orientation, assignments, out):
 if __name__ == '__main__':
     if len(sys.argv) != 4:
         sys.exit(__doc__)
+    if sys.argv[1] == '--merge':
+        site = json.load(open(sys.argv[3]))
+        new = merge([json.loads(l) for l in open(sys.argv[2]) if l.strip()], site['entries'])
+        print(json.dumps({'labelled before': len(site['entries']), 'labelled now': len(new)}))
+        json.dump({**site, 'entries': new}, open(sys.argv[3], 'w'), separators=(',', ':'))
+        sys.exit()
     main(*sys.argv[1:])

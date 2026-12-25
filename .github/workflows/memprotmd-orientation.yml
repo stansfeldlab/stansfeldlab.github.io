@@ -3,7 +3,8 @@ name: MemProtMD orientation (auto-flip)
 # cytoplasmic side is at the bottom (tools/memprotmd-orientation/orient.py): UniProt topology first (MemPrO's
 # uniprot_side scoring), then MemPrO's sidedness rules when confident, otherwise no flip. Reads the snapshots, UniProt
 # and RCSB; writes the manifest artifact and, with 'apply' (as memprotmd-update.yml
-# asks for new baseline entries), merges it into memprotmd/data/orientation.json (to_site.py). Nothing goes to S3.
+# asks for new baseline entries), merges it into memprotmd/data/orientation.json (to_site.py) and
+# the viewer's compartment labels, memprotmd/data/compartments.json (compartments.py). Nothing goes to S3.
 on:
   workflow_dispatch:
     inputs:
@@ -169,7 +170,9 @@ jobs:
           for i in 1 2 3; do
             git fetch -q origin main && git reset -q --hard FETCH_HEAD
             python3 -I tools/memprotmd-orientation/to_site.py manifest/orientation.jsonl memprotmd/data/orientation.json | tee counts.json
-            git add memprotmd/data/orientation.json
+            # which compartment is on either side, for the 3D viewer's labels
+            python3 -I tools/memprotmd-orientation/compartments.py --merge manifest/orientation.jsonl memprotmd/data/compartments.json | tee -a counts.json
+            git add memprotmd/data/orientation.json memprotmd/data/compartments.json
             if git diff --cached --quiet; then echo "No change."; exit 0; fi
             git commit -q -m "MemProtMD orientation: new entries (run $GITHUB_RUN_ID)"
             git push -q origin HEAD:main && ok=1 && break
