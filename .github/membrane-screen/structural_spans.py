@@ -1,6 +1,10 @@
 """Measure uninterrupted DSSP helices and strands overlapping a proposed TM span."""
 import json
 import math
+import os
+import shutil
+import subprocess
+import tempfile
 from functools import lru_cache
 
 import gemmi
@@ -42,9 +46,26 @@ def dssp_runs(raw, pdb):
     return runs
 
 
+def local_dssp(raw, pdb):
+    """DSSP of an mmCIF run here (mkdssp 4.4 or later: $MKDSSP, or on the path); None if there is no mkdssp. Version
+    4.6.1 gave the same runs as PDBe's files for 8 of 8 entries compared."""
+    exe = os.environ.get("MKDSSP") or shutil.which("mkdssp")
+    if not exe:
+        return None
+    with tempfile.TemporaryDirectory() as d:
+        source, out = os.path.join(d, pdb.lower() + ".cif"), os.path.join(d, "out.cif")
+        with open(source, "wb") as f:
+            f.write(raw)
+        subprocess.run([exe, "--quiet", "--output-format", "mmcif", source, out], check=True, capture_output=True,
+                       timeout=900)
+        with open(out) as f:
+            return dssp_runs(f.read(), pdb)
+
+
 class GeometryCheck:
-    def __init__(self, download, cache):
+    def __init__(self, download, cache, structure_file=None):
         self.download = download
+        self.structure_file = structure_file
         self.cache = cache
         cache.mkdir(parents=True, exist_ok=True)
 
@@ -55,7 +76,14 @@ class GeometryCheck:
         try:
             if path.exists():
                 return json.loads(path.read_text()), None
-            runs = dssp_runs(self.download(url), pdb)
+            runs = None
+            if self.structure_file:
+                try:
+                    runs = local_dssp(self.structure_file(pdb), pdb)
+                except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
+                    print("Local DSSP failed for", pdb, exc, flush=True)
+            if runs is None:
+                runs = dssp_runs(self.download(url), pdb)
             tmp = path.with_suffix(".tmp")
             tmp.write_text(json.dumps(runs, separators=(",", ":")))
             tmp.replace(path)

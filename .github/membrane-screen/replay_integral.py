@@ -67,9 +67,20 @@ def external_reference_ids(resource):
     return ids
 
 
+def structure_file(pid):
+    """The entry's mmCIF with SIFTS mappings: wwPDB NextGen, or PDBe's updated file. The two gave the same chains,
+    observed residues and mappings for 9 of 9 entries compared; NextGen is served far faster."""
+    p = pid.lower()
+    try:
+        raw = download(f"https://files-nextgen.wwpdb.org/pdb_nextgen/data/entries/divided/{p[1:3]}/pdb_0000{p}/"
+                       f"pdb_0000{p}_xyz-enrich.cif.gz", 3)
+        return gzip.decompress(raw)
+    except (OSError, EOFError):         # HTTPError and a damaged gzip are OSErrors
+        return gzip.decompress(download(f"https://www.ebi.ac.uk/pdbe/entry-files/download/{p}_updated.cif.gz"))
+
+
 def structure(pid):
-    url = f"https://www.ebi.ac.uk/pdbe/entry-files/download/{pid.lower()}_updated.cif.gz"
-    block = gemmi.cif.read_string(gzip.decompress(download(url))).sole_block()
+    block = gemmi.cif.read_string(structure_file(pid)).sole_block()
     if block.find_value("_entry.id").upper() != pid.upper():
         raise ValueError("Wrong structure")
     assembly = set()
@@ -180,7 +191,7 @@ def main():
         directory.mkdir(parents=True, exist_ok=True)
         args.ids.write_text("".join(pid+"\n" for pid in release_ids(args.release)))
     ids = args.ids.read_text().split()
-    structures, errors = cached_many(ids, structure, args.cache / "structures", 3)
+    structures, errors = cached_many(ids, structure, args.cache / "structures", 6)
     accs = {acc for r in structures.values() for c in r["chains"].values() for acc in c["mapping"]}
     from bulk_uniprot import resolve
     features, failures, retired = resolve(accs, args.cache, cached_many, uniprot, args.require_bulk)
@@ -201,7 +212,7 @@ def main():
         if not path.exists():
             path.write_text(json.dumps(external_reference_ids(resource)))
         external[resource] = set(json.loads(path.read_text()))
-    geometry = GeometryCheck(download, args.cache / "dssp-v1")
+    geometry = GeometryCheck(download, args.cache / "dssp-v1", structure_file)
     pending = {}
     decisions_path = directory / "adjudications.tsv"
     decisions = {}

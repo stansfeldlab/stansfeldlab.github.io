@@ -62,12 +62,21 @@ jobs:
           for d in $r; do [[ "$d" =~ ^20[0-9]{2}-[01][0-9]-[0-3][0-9]$ ]] && date -u -d "$d" >/dev/null || { echo "::error::not a date: $d"; exit 1; }; done
           echo "releases=$r" >> "$GITHUB_OUTPUT"
           echo "Release dates: $r"
+      - name: Install DSSP
+        uses: mamba-org/setup-micromamba@f457c30a868e4760d3a6fcea5f25dc655b8edf39 # v3.2.1
+        with:
+          environment-name: dssp
+          create-args: dssp=4.6.1
+          init-shell: none
+          cache-environment: true
       - name: Membrane screen on each release
         env:
           RELEASES: ${{ steps.dates.outputs.releases }}
         working-directory: .github/membrane-screen
         run: |
           set -euo pipefail
+          export MKDSSP="$MAMBA_ROOT_PREFIX/envs/dssp/bin/mkdssp"
+          "$MKDSSP" --version
           python -m pip install --quiet gemmi==0.7.5
           dtm=0
           for d in $RELEASES; do
