@@ -14759,6 +14759,155 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "46cv": {
+  "ref": {
+   "title": "Cryo-EM structure of CAP14 filaments in complex with cGAMP",
+   "first_published": "2026-12-02",
+   "keywords": [
+    "cGAMP receptor",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wang, C."
+   ],
+   "resolution": 2.9,
+   "entities": [
+    {
+     "chains": "A,B,C,D,E,F,G,H",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0AAP4Q8A7",
+       "key": "UniProt|A0AAP4Q8A7"
+      }
+     ],
+     "type": "Protein",
+     "description": "SAVED domain-containing protein"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "1SY",
+     "description": "cGAMP"
+    }
+   ],
+   "primary_citation": {
+    "title": "Bacterial 2',3'-cGAMP signaling induces membrane splitting in antiphage CBASS immunity.",
+    "journal": "Mol.Cell",
+    "DOI": "10.1016/j.molcel.2026.10.014",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "G"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "H"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "G",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "H",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "46ec": {
   "ref": {
    "title": "Cryo-EM structure of the membrane protein CAP14 in the apo state",
@@ -32363,6 +32512,279 @@
    }
   ],
   "added": "2026-12-24",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9xnv": {
+  "ref": {
+   "title": "Cryo-EM structure of a PSI supercomplex in the leaves of Hevea brasiliensis",
+   "first_published": "2026-11-18",
+   "keywords": [
+    "Hevea brasiliensis",
+    "Photosystem I",
+    "Native structure",
+    "Photosynthesis"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wang, M.",
+    "Yang, Y.",
+    "Li, Z.H.",
+    "Wang, W.D.",
+    "Wang, X.C."
+   ],
+   "resolution": 2.75,
+   "entities": [
+    {
+     "chains": "L,l",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0ABQ9LPG4",
+       "key": "UniProt|A0ABQ9LPG4"
+      }
+     ],
+     "type": "Protein",
+     "description": "PsaL"
+    },
+    {
+     "chains": "I,i",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "F2X0C6",
+       "key": "UniProt|F2X0C6"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem I reaction center subunit VIII"
+    },
+    {
+     "chains": "H,h",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0ABQ9MJP4",
+       "key": "UniProt|A0ABQ9MJP4"
+      }
+     ],
+     "type": "Protein",
+     "description": "PsaH"
+    },
+    {
+     "chains": "E,e",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0ABQ9LS53",
+       "key": "UniProt|A0ABQ9LS53"
+      }
+     ],
+     "type": "Protein",
+     "description": "PsaE"
+    },
+    {
+     "chains": "D,d",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0ABQ9LXK2",
+       "key": "UniProt|A0ABQ9LXK2"
+      }
+     ],
+     "type": "Protein",
+     "description": "PsaD"
+    },
+    {
+     "chains": "C,c",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "F2X0G6",
+       "key": "UniProt|F2X0G6"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem I iron-sulfur center"
+    },
+    {
+     "chains": "B,b",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "F2X0B5",
+       "key": "UniProt|F2X0B5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem I P700 chlorophyll a apoprotein A2"
+    },
+    {
+     "chains": "A,a",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "F2X0B6",
+       "key": "UniProt|F2X0B6"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem I P700 chlorophyll a apoprotein A1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CLA",
+     "description": "CHLOROPHYLL A"
+    },
+    {
+     "ligand_id": "LMT",
+     "description": "DODECYL-BETA-D-MALTOSIDE"
+    },
+    {
+     "ligand_id": "DGD",
+     "description": "DIGALACTOSYL DIACYL GLYCEROL (DGDG)"
+    },
+    {
+     "ligand_id": "SF4",
+     "description": "IRON/SULFUR CLUSTER"
+    },
+    {
+     "ligand_id": "BCR",
+     "description": "BETA-CAROTENE"
+    },
+    {
+     "ligand_id": "LHG",
+     "description": "1,2-DIPALMITOYL-PHOSPHATIDYL-GLYCEROLE"
+    },
+    {
+     "ligand_id": "PQN",
+     "description": "PHYLLOQUINONE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of a PSI-dimer supercomplex in the leaves of Hevea brasiliensis",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "H"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "I"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "L"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "a"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "b"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "h"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "i"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "l"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "H",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "I",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "L",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "a",
+    "type": "membrane spanning",
+    "tm_alpha": 9,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "b",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "h",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "i",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "l",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
