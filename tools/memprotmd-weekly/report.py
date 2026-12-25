@@ -49,6 +49,10 @@ def main(candidates, incomplete, results, outdir, releases):
         why = title_hold(r['title'])
         if not why and r.get('fragment') == '1':
             why = 'only part of a membrane span in the structure, and predicted globular'
+        # the screen's weak calls that MemPrO passed, November-December 2026: 31AM (a fibril) +0.09 and 24HO (a phage
+        # baseplate) +0.23 per membrane residue; the membrane proteins 38AQ, 38FE, 45IA and 45IB -0.13 to -0.38
+        if not why and r['call'] == 'needs review' and float(r.get('energy_per_residue') or 0) >= 0:
+            why = 'weak evidence in the screen, and MemPrO energy not below zero'
         if why and r['decision'] == 'continue':
             r.update(decision='hold', reason=why)
         rows.append(r)
