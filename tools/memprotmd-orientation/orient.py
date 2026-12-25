@@ -216,6 +216,14 @@ def uniprot_chains(protein, xyz, records):
     return out, counts
 
 
+def membrane_evidence(records, chains):
+    """Lineage and subcellular locations of the proteins whose topology was scored, for the membrane's name
+    (compartments.py)."""
+    scored = {c['accession'] for c in chains if any(d['result'] in ('agree', 'conflict') for d in c['domains'])}
+    return [{'uniprot': a, 'lineage': (records[a].get('organism') or {}).get('lineage') or [],
+             'locations': physiological.locations(records[a])} for a in sorted(scored)]
+
+
 def orient(entry_path, storage):
     out = {'entry': os.path.basename(entry_path)[:-5], 'snapshot': SNAPSHOT.format(storage)}
     try:
@@ -241,7 +249,8 @@ def orient(entry_path, storage):
 
     records, rcsb_ok = accessions(entry_path)
     chains, counts = uniprot_chains(protein, xyz, records)
-    out['uniprot'] = {'accessions': sorted(records), 'rcsb_checked': rcsb_ok, 'counts': counts, 'chains': chains}
+    out['uniprot'] = {'accessions': sorted(records), 'rcsb_checked': rcsb_ok, 'counts': counts, 'chains': chains,
+                      'evidence': membrane_evidence(records, chains)}
     side, reasons, warning = membrane_side(xyz, [a[0] for a in protein], [a[1] for a in protein],
                                            [a[2] for a in protein], [a[3] for a in protein], HALF)
     out['rules'] = {'side': int(side), 'reasons': reasons, 'warning': warning}
