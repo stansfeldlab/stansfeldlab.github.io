@@ -1741,6 +1741,7 @@
   function flipWhy(pdb) {
     var a = autoFlip(pdb);
     return a === 'u' ? 'its UniProt topology puts the cytoplasmic side at the top of the simulation' :
+      a === 'h' ? 'it was turned over by hand, after someone looked at it' :
       a === 'r' ? "MemPrO's sidedness rules (positive-inside, or a barrel's C-terminal strand) put the cytoplasmic side at the top of the simulation" : '';
   }
   var FLIP_ICO = '<svg class="flip-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M15.5 8A6 6 0 0 0 4.6 6.2M4.5 12a6 6 0 0 0 10.9 1.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M4 2.8v3.8h3.8M16 17.2v-3.8h-3.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
