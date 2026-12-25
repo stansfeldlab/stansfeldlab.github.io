@@ -169,7 +169,8 @@ jobs:
           ok=
           for i in 1 2 3; do
             git fetch -q origin main && git reset -q --hard FETCH_HEAD
-            python3 -I tools/memprotmd-orientation/to_site.py manifest/orientation.jsonl memprotmd/data/orientation.json | tee counts.json
+            python3 -I tools/memprotmd-orientation/to_site.py manifest/orientation.jsonl memprotmd/data/orientation.json \
+              --overrides .github/memprotmd/orientation_overrides.json | tee counts.json
             # which compartment is on either side, for the 3D viewer's labels
             python3 -I tools/memprotmd-orientation/compartments.py --merge manifest/orientation.jsonl memprotmd/data/compartments.json | tee -a counts.json
             git add memprotmd/data/orientation.json memprotmd/data/compartments.json
