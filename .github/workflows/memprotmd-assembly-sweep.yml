@@ -1,0 +1,49 @@
+name: MemProtMD assembly sweep
+# Compares every entry's simulated chain count with the chains of its deposited biological assembly
+# (tools/memprotmd-assembly/sweep.py). Reads the RCSB PDB and this repository; publishes nothing.
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Narrow the sweep to these PDB codes (blank: every entry)"
+        required: false
+        default: ''
+      limit:
+        description: "Check at most this many entries (blank: all)"
+        required: false
+        default: ''
+permissions:
+  contents: read
+concurrency:
+  group: memprotmd-assembly-sweep
+  cancel-in-progress: false
+jobs:
+  sweep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            tools/memprotmd-assembly
+            memprotmd/data/entries
+            memprotmd/data/entries.tsv
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Sweep
+        env:
+          ONLY: ${{ inputs.only }}
+          LIMIT: ${{ inputs.limit }}
+        run: |
+          set -euo pipefail
+          [[ "$ONLY" =~ ^[0-9A-Za-z,\ ]*$ ]] || { echo "::error::only must be PDB codes"; exit 1; }
+          [[ "$LIMIT" =~ ^[0-9]*$ ]] || { echo "::error::limit must be a number"; exit 1; }
+          python3 -I tools/memprotmd-assembly/sweep.py memprotmd/data/entries.tsv memprotmd/data/entries out \
+            ${ONLY:+--only "$ONLY"} ${LIMIT:+--limit "$LIMIT"} | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: assembly-sweep
+          retention-days: 90
+          path: out
