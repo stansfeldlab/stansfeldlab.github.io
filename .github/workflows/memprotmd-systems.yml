@@ -257,7 +257,9 @@ jobs:
           pip install --quiet --no-deps --force-reinstall "cg2at-lite==${CG2AT_REF}" "mempro==${MEMPRO_REF}"
           if [ -z "$STORAGE" ]; then pip install --quiet pdb2pqr gemmi; fi     # ready.pdb from the CIF
           rm -f ~/.ssh/ccd2at
+          python -I tools/memprotmd-systems/patch_cg2at_disulphides.py > disulphides.txt
           pip list 2>/dev/null | grep -iE '^(ccd2md|vermouth|mempro|memprod|cg2at-lite) ' | tee versions.txt
+          tee -a versions.txt < disulphides.txt
           gmx --version 2>/dev/null | grep -m1 'GROMACS version' | tee -a versions.txt
 
       - name: Fetch MemProtMD ready.pdb (or make it from the CIF) and the deposited entry, and prepare
@@ -329,6 +331,7 @@ jobs:
               watch_disk & watcher=$!
               timeout 240m ccd2at_hdf5 "$ID-prepared.pdb" "$ID.pdb" $args > trial.log 2>&1 || code=$?
               if [ -e disk-full ]; then wait "$watcher" || true; else kill "$watcher" 2>/dev/null || true; fi
+              grep -aE '^Disulphide bond in|cannot tell whether|Cannot find a match' trial.log | sort -u | head -40 || true
               if [ "$code" != 0 ] && [ "$attempt" = 1 ] && grep -q 'killed by signal 11' trial.log; then
                 echo "::warning::$ID $MEMBRANE: GROMACS segmentation fault; retrying once"
                 mv trial.log "trial-segfault-$(date +%s).log"; keep; continue
