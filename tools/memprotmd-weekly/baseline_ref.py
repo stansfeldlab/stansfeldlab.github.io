@@ -127,6 +127,13 @@ def ref_for(code, evidence=None):
     return ref, chains
 
 
+def not_listed(baseline):
+    """{ID: reason} of the entries kept off the site by hand (not_listed.json, beside baseline.json): their files stay
+    in the bucket. Remove an ID from it to list the entry again."""
+    path = os.path.join(os.path.dirname(os.path.abspath(baseline)), 'not_listed.json')
+    return json.load(open(path)) if os.path.exists(path) else {}
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('baseline')
@@ -134,6 +141,7 @@ def main():
     ap.add_argument('--evidence')
     a = ap.parse_args()
     data = json.load(open(a.baseline)) if os.path.exists(a.baseline) else {}
+    left_out = not_listed(a.baseline)
     today = datetime.date.today().isoformat()
     added, refused = [], []
     for raw in a.ids:
@@ -142,6 +150,9 @@ def main():
                 continue
             if not re.fullmatch(r'[1-9][0-9a-z]{3}', code):
                 refused.append((code, 'not a PDB ID'))
+                continue
+            if code in left_out:
+                print(f'left out {code}: {left_out[code]}')
                 continue
             meta = published(code)
             if not meta:

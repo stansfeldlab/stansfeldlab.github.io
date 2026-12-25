@@ -47,6 +47,8 @@ def main(candidates, incomplete, results, outdir, releases):
             err = os.path.join(d, 'error.txt')
             r.update(decision='failed', reason=open(err).readline().strip() if os.path.isfile(err) else 'no result')
         why = title_hold(r['title'])
+        if not why and r.get('fragment') == '1':
+            why = 'only part of a membrane span in the structure, and predicted globular'
         if why and r['decision'] == 'continue':
             r.update(decision='hold', reason=why)
         rows.append(r)
