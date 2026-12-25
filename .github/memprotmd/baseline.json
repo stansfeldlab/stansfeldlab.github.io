@@ -10175,6 +10175,81 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "21mw": {
+  "ref": {
+   "title": "Human NHA1 in an inward-open conformation",
+   "first_published": "2026-09-30",
+   "keywords": [
+    "transporter",
+    "CPA",
+    "sodium",
+    "membrane protein",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Tang, B.",
+    "Dang, S."
+   ],
+   "resolution": 3.64,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q4ZJI4",
+       "key": "UniProt|Q4ZJI4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium/hydrogen exchanger 9B1"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of human Na + /H + exchanger NHA1 in an inward-open conformation.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-026-77811-7",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 13,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 13,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "21rx": {
   "ref": {
    "title": "insect ALKA channel",
@@ -10958,6 +11033,70 @@
    }
   ],
   "added": "2026-12-22",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "22fr": {
+  "ref": {
+   "title": "Structure of apo Cdr1",
+   "first_published": "2026-09-30",
+   "keywords": [
+    "Candida albicans",
+    "Multidrug resistance",
+    "Substrate efflux cycle",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wang, Z.",
+    "Yang, S.",
+    "Zhang, B.",
+    "Yu, X."
+   ],
+   "resolution": 2.74,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q5ANA3",
+       "key": "UniProt|Q5ANA3"
+      }
+     ],
+     "type": "Protein",
+     "description": "Pleiotropic ABC efflux transporter of multiple drugs CDR1"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures of Cdr1 reveal snapshots of substrate transport and diverse inhibitor recognition.",
+    "journal": "Sci Adv",
+    "DOI": "10.1126/sciadv.aef7706",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -17835,6 +17974,167 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "25wf": {
+  "ref": {
+   "title": "Cryo-EM structure of the human SAM50-engaged SAM complex",
+   "first_published": "2026-09-30",
+   "keywords": [
+    "SAM complex",
+    "SAM50-engaged.",
+    "TRANSLOCASE"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Yan, L.",
+    "Guan, Z.",
+    "Wang, Q.",
+    "Yin, P."
+   ],
+   "resolution": 3.7,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O75431",
+       "key": "UniProt|O75431"
+      }
+     ],
+     "type": "Protein",
+     "description": "Metaxin-2"
+    },
+    {
+     "chains": "A,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9Y512",
+       "key": "UniProt|Q9Y512"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sorting and assembly machinery component 50 homolog"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures of monomeric and dimeric human SAM complexes.",
+    "journal": "Cell Res.",
+    "DOI": "10.1038/s41422-026-01305-w",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 17,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 17,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "25wg": {
+  "ref": {
+   "title": "Cryo-EM structure of the human SAM complex",
+   "first_published": "2026-09-30",
+   "keywords": [
+    "SAM complex",
+    "TRANSLOCASE"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Yan, L.",
+    "Guan, Z.",
+    "Wang, Q.",
+    "Yin, P."
+   ],
+   "resolution": 3.4,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O75431",
+       "key": "UniProt|O75431"
+      }
+     ],
+     "type": "Protein",
+     "description": "Metaxin-2"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9Y512",
+       "key": "UniProt|Q9Y512"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sorting and assembly machinery component 50 homolog"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures of monomeric and dimeric human SAM complexes.",
+    "journal": "Cell Res.",
+    "DOI": "10.1038/s41422-026-01305-w",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 17,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "25yk": {
   "ref": {
    "title": "Cryo-EM structure of the Vo domain of V-ATPase from rat brain, state 1",
@@ -21413,6 +21713,202 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "28mc": {
+  "ref": {
+   "title": "Connexin 26 from L Paradoxa in GDN detergent - hemichannel focussed conformation 1",
+   "first_published": "2026-09-30",
+   "keywords": [
+    "Connexin",
+    "Gap Junction Channel",
+    "Ion Channel",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Brotherton, D.H.",
+    "Cameron, A.D."
+   ],
+   "resolution": 2.7,
+   "entities": [
+    {
+     "chains": "A,B,C,D,E,F,G,H,I,J,K,L",
+     "refs": [],
+     "type": "Protein",
+     "description": "Connexin 26"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "LMT",
+     "description": "DODECYL-BETA-D-MALTOSIDE"
+    },
+    {
+     "ligand_id": "PTY",
+     "description": "PHOSPHATIDYLETHANOLAMINE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure of Connexin 26 from L Paradoxa",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "G"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "H"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "I"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "J"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "K"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "L"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "G",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "H",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "I",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "J",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "K",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "L",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "28mf": {
   "ref": {
    "title": "Cryo-EM structure of Acinetobacter baylyi endogenous LolDF with lipoprotein",
@@ -23368,6 +23864,111 @@
   },
   "chains": [],
   "added": "2026-12-24",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "32fd": {
+  "ref": {
+   "title": "Cryo-EM structure of cariprazine-bound D3 dopamine receptor with mini-Go (alternative conformation)",
+   "first_published": "2026-09-30",
+   "keywords": [
+    "GPCR",
+    "agonist",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Yardeni, E.H.",
+    "Kiss, D.J.",
+    "Keseru, G.M.",
+    "Shalev-Benami, M."
+   ],
+   "resolution": 2.9,
+   "entities": [
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [],
+     "type": "Protein",
+     "description": "Engineered miniGo"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P35462",
+       "key": "UniProt|P35462"
+      }
+     ],
+     "type": "Protein",
+     "description": "D(3) dopamine receptor,Dopamine 3 Receptor"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "7RU",
+     "description": "3-[4-[2-[4-[2,3-bis(chloranyl)phenyl]piperazin-1-yl]ethyl]cyclohexyl]-1,1-dimethyl-urea"
+    }
+   ],
+   "primary_citation": {
+    "title": "The structure of the dopamine D 3 receptor bound to cariprazine reveals principles for partial agonists with designed pharmacology.",
+    "journal": "Sci Adv",
+    "DOI": "10.1126/sciadv.aef7411",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -30383,6 +30984,628 @@
     "chainID": "D",
     "type": "membrane spanning",
     "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "37bm": {
+  "ref": {
+   "title": "Bacillus subtilis GerAA:GerAB:GerAC, in glyco-diosgenin",
+   "first_published": "2026-09-30",
+   "keywords": [
+    "channel",
+    "amino acid",
+    "LeuT",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Cofsky, J.C.",
+    "Kruse, A.C."
+   ],
+   "resolution": 2.02,
+   "entities": [
+    {
+     "chains": "C,G,K,O,S",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P07870",
+       "key": "UniProt|P07870"
+      }
+     ],
+     "type": "Protein",
+     "description": "Spore germination protein A3"
+    },
+    {
+     "chains": "B,F,J,N,R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P07869",
+       "key": "UniProt|P07869"
+      }
+     ],
+     "type": "Protein",
+     "description": "Spore germination protein A2"
+    },
+    {
+     "chains": "A,E,I,M,Q",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P07868",
+       "key": "UniProt|P07868"
+      }
+     ],
+     "type": "Protein",
+     "description": "Spore germination protein A1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "DGA",
+     "description": "DIACYL GLYCEROL"
+    },
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    },
+    {
+     "ligand_id": "C14",
+     "description": "TETRADECANE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Bacterial spore nutrient receptors repurpose an ancient transporter as a germination trigger switch",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "I"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "J"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "M"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "N"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "Q"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "I",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "J",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "M",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "N",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "Q",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "37bp": {
+  "ref": {
+   "title": "Bacillus subtilis GerAA(A318C):GerAB:GerAC(P52C) bound to L-alanine, in glyco-diosgenin",
+   "first_published": "2026-09-30",
+   "keywords": [
+    "channel",
+    "amino acid",
+    "LeuT",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Cofsky, J.C.",
+    "Kruse, A.C."
+   ],
+   "resolution": 2.04,
+   "entities": [
+    {
+     "chains": "C,G,K,O,S",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P07870",
+       "key": "UniProt|P07870"
+      }
+     ],
+     "type": "Protein",
+     "description": "Spore germination protein A3"
+    },
+    {
+     "chains": "B,F,J,N,R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P07869",
+       "key": "UniProt|P07869"
+      }
+     ],
+     "type": "Protein",
+     "description": "Spore germination protein A2"
+    },
+    {
+     "chains": "A,E,I,M,Q",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P07868",
+       "key": "UniProt|P07868"
+      }
+     ],
+     "type": "Protein",
+     "description": "Spore germination protein A1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "C14",
+     "description": "TETRADECANE"
+    },
+    {
+     "ligand_id": "DGA",
+     "description": "DIACYL GLYCEROL"
+    },
+    {
+     "ligand_id": "ALA",
+     "description": "ALANINE"
+    },
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Bacterial spore nutrient receptors repurpose an ancient transporter as a germination trigger switch",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "I"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "J"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "M"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "N"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "Q"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "I",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "J",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "M",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "N",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "Q",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "37bq": {
+  "ref": {
+   "title": "Bacillus subtilis GerAA(A318C):GerAB:GerAC(S56C), in glyco-diosgenin",
+   "first_published": "2026-09-30",
+   "keywords": [
+    "channel",
+    "amino acid",
+    "LeuT",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Cofsky, J.C.",
+    "Kruse, A.C."
+   ],
+   "resolution": 2.02,
+   "entities": [
+    {
+     "chains": "C,G,K,O,S",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P07870",
+       "key": "UniProt|P07870"
+      }
+     ],
+     "type": "Protein",
+     "description": "Spore germination protein A3"
+    },
+    {
+     "chains": "B,F,J,N,R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P07869",
+       "key": "UniProt|P07869"
+      }
+     ],
+     "type": "Protein",
+     "description": "Spore germination protein A2"
+    },
+    {
+     "chains": "A,E,I,M,Q",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P07868",
+       "key": "UniProt|P07868"
+      }
+     ],
+     "type": "Protein",
+     "description": "Spore germination protein A1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "DGA",
+     "description": "DIACYL GLYCEROL"
+    },
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    },
+    {
+     "ligand_id": "C14",
+     "description": "TETRADECANE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Bacterial spore nutrient receptors repurpose an ancient transporter as a germination trigger switch",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "I"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "J"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "M"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "N"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "Q"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "I",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "J",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "M",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "N",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "Q",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -67870,6 +69093,129 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9xh2": {
+  "ref": {
+   "title": "Structure of the CX3CL1.44-US28-GqiN18-scFv16 in the E-state",
+   "first_published": "2026-09-23",
+   "keywords": [
+    "MEMBRANE PROTEIN",
+    "GPCR",
+    "intermediate state",
+    "GDP",
+    "engineered chemokine",
+    "HCMV",
+    "viral protein",
+    "viral-host interaction"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Jude, K.M.",
+    "Garcia, K.C.",
+    "Tsutsumi, N."
+   ],
+   "resolution": 2.6,
+   "entities": [
+    {
+     "chains": "L",
+     "refs": [],
+     "type": "Protein",
+     "description": "N-terminal fragment of the engineered fractalkine CX3CL1.44"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P69332",
+       "key": "UniProt|P69332"
+      }
+     ],
+     "type": "Protein",
+     "description": "G-protein coupled receptor homolog US28"
+    },
+    {
+     "chains": "D",
+     "refs": [],
+     "type": "Protein",
+     "description": "Antibody fragment scFv16"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P50148",
+       "key": "UniProt|P50148"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(q) subunit alpha"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "GDP",
+     "description": "GUANOSINE-5'-DIPHOSPHATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of a stepwise Gq activation by a chemokine receptor US28",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9xif": {
   "ref": {
    "title": "Cryo-EM structure of Csx27 from Porphyromonas gulae in apo state",
@@ -68120,6 +69466,125 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9xix": {
+  "ref": {
+   "title": "Structure of the CX3CL1.44-US28-GqiN18-scFv16 in the C-state",
+   "first_published": "2026-09-23",
+   "keywords": [
+    "MEMBRANE PROTEIN",
+    "GPCR",
+    "active state",
+    "GDP",
+    "engineered chemokine",
+    "HCMV",
+    "viral protein",
+    "viral-host interaction"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Jude, K.M.",
+    "Garcia, K.C.",
+    "Tsutsumi, N."
+   ],
+   "resolution": 2.58,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P69332",
+       "key": "UniProt|P69332"
+      }
+     ],
+     "type": "Protein",
+     "description": "G-protein coupled receptor homolog US28"
+    },
+    {
+     "chains": "L",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P78423",
+       "key": "UniProt|P78423"
+      }
+     ],
+     "type": "Protein",
+     "description": "Processed fractalkine"
+    },
+    {
+     "chains": "D",
+     "refs": [],
+     "type": "Protein",
+     "description": "Antibody fragment scFv16"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P50148",
+       "key": "UniProt|P50148"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1,Guanine nucleotide-binding protein G(q) subunit alpha"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of a stepwise Gq activation by a chemokine receptor US28",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9xiy": {
   "ref": {
    "title": "Structure of the CX3CL1.44-US28-GqiN18-scFv16 in the T2C-state",
@@ -68211,6 +69676,387 @@
    ],
    "primary_citation": {
     "title": "Structural basis of a stepwise Gq activation\nby a chemokine receptor US28",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9xj5": {
+  "ref": {
+   "title": "Structure of the CX3CL1.44-US28-GqiN18-scFv16 in the C-state, full chemokine domain modeled",
+   "first_published": "2026-09-23",
+   "keywords": [
+    "MEMBRANE PROTEIN",
+    "GPCR",
+    "active state",
+    "GDP",
+    "engineered chemokine",
+    "HCMV",
+    "viral protein",
+    "viral-host interaction"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Jude, K.M.",
+    "Garcia, K.C.",
+    "Tsutsumi, N."
+   ],
+   "resolution": 2.81,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P69332",
+       "key": "UniProt|P69332"
+      }
+     ],
+     "type": "Protein",
+     "description": "G-protein coupled receptor homolog US28"
+    },
+    {
+     "chains": "L",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P78423",
+       "key": "UniProt|P78423"
+      }
+     ],
+     "type": "Protein",
+     "description": "Processed fractalkine"
+    },
+    {
+     "chains": "D",
+     "refs": [],
+     "type": "Protein",
+     "description": "antibody fragment scFv16"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P50148",
+       "key": "UniProt|P50148"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1,Guanine nucleotide-binding protein G(q) subunit alpha"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of a stepwise Gq activation by a chemokine receptor US28",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9xj7": {
+  "ref": {
+   "title": "Structure of the CX3CL1.44-US28-GqiN18-scFv16 in the C'-state with AHD visible",
+   "first_published": "2026-09-23",
+   "keywords": [
+    "MEMBRANE PROTEIN",
+    "GPCR",
+    "active-like state",
+    "engineered chemokine",
+    "HCMV",
+    "viral protein",
+    "viral-host interaction"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Jude, K.M.",
+    "Garcia, K.C.",
+    "Tsutsumi, N."
+   ],
+   "resolution": 2.89,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P69332",
+       "key": "UniProt|P69332"
+      }
+     ],
+     "type": "Protein",
+     "description": "G-protein coupled receptor homolog US28"
+    },
+    {
+     "chains": "L",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P78423",
+       "key": "UniProt|P78423"
+      }
+     ],
+     "type": "Protein",
+     "description": "Processed fractalkine"
+    },
+    {
+     "chains": "D",
+     "refs": [],
+     "type": "Protein",
+     "description": "antibody fragment scFv16"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P50148",
+       "key": "UniProt|P50148"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1,Guanine nucleotide-binding protein G(q) subunit alpha"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of a stepwise Gq activation by a chemokine receptor US28",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9xjp": {
+  "ref": {
+   "title": "Structure of the CX3CL1.44-US28-GqiN18-scFv16 in the E-state, chemokine domain fully modeled",
+   "first_published": "2026-09-23",
+   "keywords": [
+    "MEMBRANE PROTEIN",
+    "GPCR",
+    "intermediate state",
+    "GDP",
+    "engineered chemokine",
+    "HCMV",
+    "viral protein",
+    "viral-host interaction"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Jude, K.M.",
+    "Garcia, K.C.",
+    "Tsutsumi, N."
+   ],
+   "resolution": 2.74,
+   "entities": [
+    {
+     "chains": "L",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P78423",
+       "key": "UniProt|P78423"
+      }
+     ],
+     "type": "Protein",
+     "description": "Processed fractalkine"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P69332",
+       "key": "UniProt|P69332"
+      }
+     ],
+     "type": "Protein",
+     "description": "G-protein coupled receptor homolog US28"
+    },
+    {
+     "chains": "D",
+     "refs": [],
+     "type": "Protein",
+     "description": "Antibody fragment scFv16"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P50148",
+       "key": "UniProt|P50148"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1,Guanine nucleotide-binding protein G(q) subunit alpha"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "GDP",
+     "description": "GUANOSINE-5'-DIPHOSPHATE"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of a stepwise Gq activation by a chemokine receptor US28",
     "journal": "To Be Published"
    },
    "sim_chains_meta": [
@@ -73569,6 +75415,229 @@
     "chainID": "D",
     "type": "membrane spanning",
     "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9ycx": {
+  "ref": {
+   "title": "Neurotensin Receptor 1 (NTSR1) bound to Octotensin in complex with Gi3 in the Non-Canonical Orientation",
+   "first_published": "2026-09-23",
+   "keywords": [
+    "Complex",
+    "Agonist",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Robertson, M.J."
+   ],
+   "resolution": 2.1,
+   "entities": [
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P08754",
+       "key": "UniProt|P08754"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-3"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P30989",
+       "key": "UniProt|P30989"
+      }
+     ],
+     "type": "Protein",
+     "description": "Neurotensin receptor type 1"
+    },
+    {
+     "chains": "L",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8I6S3",
+       "key": "UniProt|Q8I6S3"
+      }
+     ],
+     "type": "Protein",
+     "description": "Tachykinin-1"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    }
+   ],
+   "primary_citation": {
+    "title": "Prey-specific toxins provide broad venom activity in cephalopods",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9ycy": {
+  "ref": {
+   "title": "Neurotensin Receptor 1 (NTSR1) bound to Octotensin in complex with Gi3 in the Canonical Orientation",
+   "first_published": "2026-09-23",
+   "keywords": [
+    "Agonist",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Robertson, M.J."
+   ],
+   "resolution": 2.2,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "L",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8I6S3",
+       "key": "UniProt|Q8I6S3"
+      }
+     ],
+     "type": "Protein",
+     "description": "Tachykinin-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P08754",
+       "key": "UniProt|P08754"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-3"
+    },
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P30989",
+       "key": "UniProt|P30989"
+      }
+     ],
+     "type": "Protein",
+     "description": "Neurotensin receptor type 1"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    }
+   ],
+   "primary_citation": {
+    "title": "Prey-specific toxins provide broad venom activity in cephalopods",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
     "tm_beta": 0,
     "source": "screen"
    }
