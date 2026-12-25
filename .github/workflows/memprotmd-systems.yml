@@ -54,6 +54,10 @@ on:
         type: boolean
         required: false
         default: false
+      assemble_template:
+        description: "With cif: a template PDB ID whose chains the entry's single subunit is copied onto (SthK: 35vc), making the oligomer as a model"
+        required: false
+        default: ''
       weekly_run_id:
         description: "With cif: the MemProtMD weekly run whose accepted MemPrO poses the builds use (ccd2md -mpin); empty: MemPrO runs in each build"
         required: false
@@ -204,6 +208,7 @@ jobs:
       REF: ${{ inputs.ccd2md_ref }}
       CG2AT_REF: ${{ inputs.cg2at_ref }}
       MEMPRO_REF: ${{ inputs.mempro_ref }}
+      ASSEMBLE: ${{ inputs.assemble_template }}
       OMP_NUM_THREADS: 4
       PYTHONUNBUFFERED: 1
     steps:
@@ -224,6 +229,7 @@ jobs:
             tools/memprotmd-views
             tools/memprotmd-systems
             tools/memprotmd-ready
+            tools/memprotmd-assemble
 
       - uses: actions/download-artifact@v4
         with:
@@ -275,8 +281,18 @@ jobs:
             curl -fsSL --retry 6 --retry-all-errors --retry-delay 15 -o "$ID-ready.pdb" "$url"
           else
             url="tools/memprotmd-ready/from_cif.py $ID-deposited.cif"
-            python -I "$GITHUB_WORKSPACE/tools/memprotmd-ready/from_cif.py" "$ID-deposited.cif" "$ID-ready.pdb" ready.json --workdir ready-work > ready.log 2>&1 \
+            extra=()
+            if [ -n "$ASSEMBLE" ]; then     # the oligomer, built from a template: a model, not the deposited structure
+              [[ "$ASSEMBLE" =~ ^[1-9][0-9a-zA-Z]{3}$ ]] || { echo "::error::assemble_template must be a PDB ID"; exit 1; }
+              t="${ASSEMBLE^^}"
+              curl -fsSL --retry 6 --retry-all-errors --retry-delay 15 -o "$t-template.cif" "https://files.rcsb.org/download/$t.cif"
+              grep -qi "^_entry.id *$t\b" "$t-template.cif" || { echo "::error::$t.cif is not entry $t"; exit 1; }
+              extra=(--assemble "$t-template.cif")
+              url="$url --assemble $t"
+            fi
+            python -I "$GITHUB_WORKSPACE/tools/memprotmd-ready/from_cif.py" "$ID-deposited.cif" "$ID-ready.pdb" ready.json --workdir ready-work "${extra[@]}" > ready.log 2>&1 \
               || { tail -30 ready.log; echo "::error::$ID: ready.pdb could not be made from the CIF"; exit 1; }
+            [ -z "$ASSEMBLE" ] || python3 -c 'import json,sys; r=json.load(open("ready.json"))["built_from_template"]; print("assembly:", json.dumps({k: r[k] for k in ("chains","worst_rmsd_A","clashes","contact_fraction","ring_spread_A","call")}))'
             rm -rf ready-work
           fi
           grep -q '^ATOM  ' "$ID-ready.pdb" || { echo "::error::$url is not a PDB file"; exit 1; }

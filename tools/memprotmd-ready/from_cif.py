@@ -30,7 +30,12 @@ the minimisation would pull the ends together): each stretch of residues with no
 3.5 A and no residue other than the 20 standard amino acids (which the 'Protein' group drops) becomes its own chain,
 named so that neighbouring stretches always differ (pdb2gmx starts a new chain where the chain ID changes).
 
-Usage: from_cif.py ENTRY.cif READY.pdb READY.json [--structure auto|assembly|asu] [--workdir DIR]
+For an entry deposited as a single subunit of an oligomer (SthK: 35VD-35VL and 35VT, one chain of the tetramer from
+symmetry-expanded particles), --assemble TEMPLATE.cif puts copies of the cleaned subunit onto every chain of the
+template that holds the same protein (tools/memprotmd-assemble/from_template.py) before the clean-up below, so the
+copies are labelled, completed and minimised together. The result is a model, not the deposited structure.
+
+Usage: from_cif.py ENTRY.cif READY.pdb READY.json [--structure auto|assembly|asu] [--workdir DIR] [--assemble TEMPLATE.cif]
 """
 import argparse
 import json
@@ -139,7 +144,28 @@ def partners(cif, model):
     return removed
 
 
-def structure_pdb(cif, out, which):
+def assemble_copies(model, template, st):
+    """The subunit of MODEL (one chain, cleaned) copied onto every chain of TEMPLATE that holds the same protein
+    (tools/memprotmd-assemble/from_template.py): for an entry deposited as one subunit of an oligomer."""
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'memprotmd-assemble'))
+    import from_template
+    work = tempfile.mkdtemp()
+    try:
+        one = gemmi.Structure()
+        one.cell, one.spacegroup_hm = st.cell, st.spacegroup_hm
+        one.add_model(model)
+        one.write_pdb(os.path.join(work, 'subunit.pdb'), gemmi.PdbWriteOptions(minimal=True))
+        report = from_template.build(template, os.path.join(work, 'subunit.pdb'), os.path.join(work, 'assembly.pdb'))
+        if report['call'] != 'ok':
+            raise ValueError('the assembly was not built: ' + '; '.join(report['reasons']))
+        built = gemmi.read_structure(os.path.join(work, 'assembly.pdb'))
+        built.setup_entities()
+        return built[0], report
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
+
+
+def structure_pdb(cif, out, which, assemble=None):
     st = gemmi.read_structure(cif)
     st.setup_entities()
     st.remove_alternative_conformations()
@@ -156,12 +182,16 @@ def structure_pdb(cif, out, which):
     removed = partners(cif, model)
     chains = len(model)
     converted = standardise(model, parents(cif))
+    assembly_report = None
+    if assemble:
+        model, assembly_report = assemble_copies(model, assemble, st)
+        chains = len(model)
     model, nseg = split_at_gaps(model)
     new = gemmi.Structure()
     new.cell, new.spacegroup_hm = st.cell, st.spacegroup_hm
     new.add_model(model)
     new.write_pdb(out, gemmi.PdbWriteOptions(minimal=True))
-    return {'structure': which, 'assembly': name, 'chains': chains, 'segments': nseg, 'converted': converted, 'removed': removed,
+    return {'structure': which, 'assembly': name, 'chains': chains, 'built_from_template': assembly_report, 'segments': nseg, 'converted': converted, 'removed': removed,
             'cif_entry': st.name}
 
 
@@ -236,10 +266,10 @@ def pdb2pqr_in_groups(work, src, out):
     return len(groups)
 
 
-def make(cif, ready, which='auto', workdir=None):
+def make(cif, ready, which='auto', workdir=None, assemble=None):
     work = workdir or tempfile.mkdtemp(prefix='ready-')
     os.makedirs(work, exist_ok=True)
-    rec = structure_pdb(cif, os.path.join(work, 'input.pdb'), which)
+    rec = structure_pdb(cif, os.path.join(work, 'input.pdb'), which, assemble)
     gmx(['make_ndx', '-f', 'input.pdb', '-o', 'index.ndx'], stdin='q\n', cwd=work)
     gmx(['trjconv', '-f', 'input.pdb', '-s', 'input.pdb', '-n', 'index.ndx', '-o', 'protein-only.pdb'],
         stdin='Protein\n', cwd=work)
@@ -271,7 +301,9 @@ if __name__ == '__main__':
     ap.add_argument('record')
     ap.add_argument('--structure', choices=['auto', 'assembly', 'asu'], default='auto')
     ap.add_argument('--workdir')
+    ap.add_argument('--assemble', help="a template entry's CIF: build the oligomer by copying this entry's subunit "
+                                       'onto every chain of the template that holds the same protein')
     a = ap.parse_args()
-    rec = make(a.cif, a.ready, a.structure, a.workdir)
+    rec = make(a.cif, a.ready, a.structure, a.workdir, a.assemble)
     json.dump(rec, open(a.record, 'w'), indent=1)
     print(json.dumps(rec))
