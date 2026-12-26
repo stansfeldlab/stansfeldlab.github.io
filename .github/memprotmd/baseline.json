@@ -77888,6 +77888,116 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9xby": {
+  "ref": {
+   "title": "BAM-SurA complex (P1-visible)",
+   "first_published": "2026-09-16",
+   "keywords": [
+    "Outer membrane protein",
+    "Periplasmic chaperon",
+    "PROTEIN TRANSPORT"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Kohga, H.",
+    "Miyazaki, R.",
+    "Tsukazaki, T."
+   ],
+   "resolution": 3.9,
+   "entities": [
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A937",
+       "key": "UniProt|P0A937"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamE"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0AC04",
+       "key": "UniProt|P0AC04"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamD"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A903",
+       "key": "UniProt|P0A903"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamC"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P77774",
+       "key": "UniProt|P77774"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamB"
+    },
+    {
+     "chains": "A,F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A940",
+       "key": "UniProt|P0A940"
+      }
+     ],
+     "type": "Protein",
+     "description": "Chaperone SurA,Outer membrane protein assembly factor BamA"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures of the SurA-BAM complex reveal conformational changes in outer membrane protein assembly.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-026-76843-3",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 15,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-26",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9xco": {
   "ref": {
    "title": "Cryo-EM structure of HalT (C23A mutant), a peptidase-domain containing ABC Transporter, in an apo state",
@@ -78601,6 +78711,443 @@
    }
   ],
   "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9xfg": {
+  "ref": {
+   "title": "BAM-SurA complex (P2-visible 2)",
+   "first_published": "2026-09-16",
+   "keywords": [
+    "Outer membrane protein",
+    "Periplasmic chaperon",
+    "PROTEIN TRANSPORT"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Kohga, H.",
+    "Miyazaki, R.",
+    "Tsukazaki, T."
+   ],
+   "resolution": 3.7,
+   "entities": [
+    {
+     "chains": "F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABZ8",
+       "key": "UniProt|P0ABZ8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Chaperone SurA"
+    },
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A937",
+       "key": "UniProt|P0A937"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamE"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0AC04",
+       "key": "UniProt|P0AC04"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamD"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A903",
+       "key": "UniProt|P0A903"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamC"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P77774",
+       "key": "UniProt|P77774"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamB"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A940",
+       "key": "UniProt|P0A940"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamA"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures of the SurA-BAM complex reveal conformational changes in outer membrane protein assembly.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-026-76843-3",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 16,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-26",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9xfi": {
+  "ref": {
+   "title": "Cryo-EM structure of the Bavachalcone bound FFAR4-Giq complex",
+   "first_published": "2026-09-16",
+   "keywords": [
+    "Complex",
+    "Agonist",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhu, S.",
+    "Wang, Z."
+   ],
+   "resolution": 2.99,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P50148",
+       "key": "UniProt|P50148"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1,Guanine nucleotide-binding protein G(q) subunit alpha"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q5NUL3",
+       "key": "UniProt|Q5NUL3"
+      }
+     ],
+     "type": "Protein",
+     "description": "Free fatty acid receptor 4"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1EZZ",
+     "description": "(~{E})-3-(4-hydroxyphenyl)-1-[5-(3-methylbut-2-enyl)-2,4-bis(oxidanyl)phenyl]prop-2-en-1-one"
+    }
+   ],
+   "primary_citation": {
+    "title": "G alpha q activation of free fatty acid receptor 4 suppresses metabolic dysfunction by disrupting Nr1h3-PPAR gamma axis.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-026-75589-2",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-26",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9xfj": {
+  "ref": {
+   "title": "Cryo-EM structure of the Bavachalcone bound GPR120-Giq complex (local refinement)",
+   "first_published": "2026-09-16",
+   "keywords": [
+    "FFAR4",
+    "Agonist",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhu, S.",
+    "Wang, Z."
+   ],
+   "resolution": 3.25,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q5NUL3",
+       "key": "UniProt|Q5NUL3"
+      }
+     ],
+     "type": "Protein",
+     "description": "Free fatty acid receptor 4"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P50148",
+       "key": "UniProt|P50148"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1,Guanine nucleotide-binding protein G(q) subunit alpha"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1EZZ",
+     "description": "(~{E})-3-(4-hydroxyphenyl)-1-[5-(3-methylbut-2-enyl)-2,4-bis(oxidanyl)phenyl]prop-2-en-1-one"
+    }
+   ],
+   "primary_citation": {
+    "title": "G alpha q activation of free fatty acid receptor 4 suppresses metabolic dysfunction by disrupting Nr1h3-PPAR gamma axis.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-026-75589-2",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-26",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9xfo": {
+  "ref": {
+   "title": "BAM-SurA complex (P2-visible 1)",
+   "first_published": "2026-09-16",
+   "keywords": [
+    "Outer membrane protein",
+    "Periplasmic chaperon",
+    "PROTEIN TRANSPORT"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Kohga, H.",
+    "Miyazaki, R.",
+    "Nugraha, Y.",
+    "Tsukazaki, T."
+   ],
+   "resolution": 3.04,
+   "entities": [
+    {
+     "chains": "F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABZ8",
+       "key": "UniProt|P0ABZ8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Chaperone SurA"
+    },
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A937",
+       "key": "UniProt|P0A937"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamE"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0AC04",
+       "key": "UniProt|P0AC04"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamD"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A903",
+       "key": "UniProt|P0A903"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamC"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P77774",
+       "key": "UniProt|P77774"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamB"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A940",
+       "key": "UniProt|P0A940"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamA"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures of the SurA-BAM complex reveal conformational changes in outer membrane protein assembly.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-026-76843-3",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 16,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-26",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -84722,6 +85269,136 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9y4t": {
+  "ref": {
+   "title": "V-shaped (channel-formed), ATP-bound, VX809-bound conformation of wild-type human CFTR (composite map from PHENIX based on consensus and local refinement maps from cryoSPARC)",
+   "first_published": "2026-09-16",
+   "keywords": [
+    "cystic fibrosis",
+    "CFTR",
+    "nanobody",
+    "protein folding",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Hunt, J.F.",
+    "Paige, A.S.",
+    "Baranwal, J.",
+    "Cohen, B.M.",
+    "Goldberg, P.M.",
+    "Wang, C.",
+    "Loughlin, B.J.",
+    "Kappes, J.C.",
+    "Yang, Z.",
+    "Jiang, F.",
+    "Govaerts, C.",
+    "Overtus, M.",
+    "Rich, Z."
+   ],
+   "resolution": 3.14,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P13569",
+       "key": "UniProt|P13569"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cystic fibrosis transmembrane conductance regulator"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "AJP",
+     "description": "Digitonin"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "P5S",
+     "description": "O-[(R)-{[(2R)-2,3-bis(octadecanoyloxy)propyl]oxy}(hydroxy)phosphoryl]-L-serine"
+    },
+    {
+     "ligand_id": "PTY",
+     "description": "PHOSPHATIDYLETHANOLAMINE"
+    },
+    {
+     "ligand_id": "OLA",
+     "description": "OLEIC ACID"
+    },
+    {
+     "ligand_id": "MYS",
+     "description": "PENTADECANE"
+    },
+    {
+     "ligand_id": "PLM",
+     "description": "PALMITIC ACID"
+    },
+    {
+     "ligand_id": "D12",
+     "description": "DODECANE"
+    },
+    {
+     "ligand_id": "CPL",
+     "description": "1-PALMITOYL-2-LINOLEOYL-SN-GLYCERO-3-PHOSPHOCHOLINE"
+    },
+    {
+     "ligand_id": "OCT",
+     "description": "N-OCTANE"
+    },
+    {
+     "ligand_id": "HEX",
+     "description": "HEXANE"
+    },
+    {
+     "ligand_id": "ATP",
+     "description": "ADENOSINE-5'-TRIPHOSPHATE"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "VX8",
+     "description": "Lumacaftor"
+    }
+   ],
+   "primary_citation": {
+    "title": "Nanobody-Driven Stabilization Synergistically Rescues F508del-CFTR\nand Reveals an Alternative Active State of the Channel",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-26",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9y69": {
   "ref": {
    "title": "The cold-intermediate state (C2M, 4C), menthol-bound mouse TRPM8-I846V in complex with AITC and PIP2",
@@ -84936,6 +85613,610 @@
    }
   ],
   "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9y6p": {
+  "ref": {
+   "title": "Cryo-EM structure of PI(3,5)P2-bound full-length mouse TRPML2 channel in lipid nanodisc II",
+   "first_published": "2026-09-16",
+   "keywords": [
+    "Mucolipin-2",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Park, S.",
+    "Yang, J."
+   ],
+   "resolution": 3.88,
+   "entities": [
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8K595",
+       "key": "UniProt|Q8K595"
+      }
+     ],
+     "type": "Protein",
+     "description": "Mucolipin-2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "EUJ",
+     "description": "(2R)-3-{[(S)-hydroxy{[(1S,2R,3R,4S,5S,6R)-2,4,6-trihydroxy-3,5-bis(phosphonooxy)cyclohexyl]oxy}phosphoryl]oxy}propane-1,2-diyl dioctanoate"
+    }
+   ],
+   "primary_citation": {
+    "title": "Conformational landscape of synergistic activation of mouse TRPML2 channel",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-26",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9y70": {
+  "ref": {
+   "title": "Cryo-EM structure of ML-SA1-bound full-length mouse TRPML2 channel in lipid nanodisc, closed I",
+   "first_published": "2026-09-16",
+   "keywords": [
+    "Cation channel",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Park, S.",
+    "Yang, J."
+   ],
+   "resolution": 3.16,
+   "entities": [
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8K595",
+       "key": "UniProt|Q8K595"
+      }
+     ],
+     "type": "Protein",
+     "description": "Mucolipin-2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "AQV",
+     "description": "2-{2-oxo-2-[(4S)-2,2,4-trimethyl-3,4-dihydroquinolin-1(2H)-yl]ethyl}-1H-isoindole-1,3(2H)-dione"
+    }
+   ],
+   "primary_citation": {
+    "title": "Conformational landscape of synergistic activation of mouse TRPML2 channel",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-26",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9y71": {
+  "ref": {
+   "title": "Cryo-EM structure of ML-SA1-bound full-length mouse TRPML2 channel in lipid nanodisc, closed II",
+   "first_published": "2026-09-16",
+   "keywords": [
+    "Cation channel",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Park, S.",
+    "Yang, J."
+   ],
+   "resolution": 3.4,
+   "entities": [
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8K595",
+       "key": "UniProt|Q8K595"
+      }
+     ],
+     "type": "Protein",
+     "description": "Mucolipin-2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "AQV",
+     "description": "2-{2-oxo-2-[(4S)-2,2,4-trimethyl-3,4-dihydroquinolin-1(2H)-yl]ethyl}-1H-isoindole-1,3(2H)-dione"
+    }
+   ],
+   "primary_citation": {
+    "title": "Conformational landscape of synergistic activation of mouse TRPML2 channel",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-26",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9y73": {
+  "ref": {
+   "title": "Cryo-EM structure of ML-SA1-bound full-length mouse TRPML2 channel in lipid nanodisc, closed III",
+   "first_published": "2026-09-16",
+   "keywords": [
+    "Cation channel",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Park, S.",
+    "Yang, J."
+   ],
+   "resolution": 3.28,
+   "entities": [
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8K595",
+       "key": "UniProt|Q8K595"
+      }
+     ],
+     "type": "Protein",
+     "description": "Mucolipin-2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "AQV",
+     "description": "2-{2-oxo-2-[(4S)-2,2,4-trimethyl-3,4-dihydroquinolin-1(2H)-yl]ethyl}-1H-isoindole-1,3(2H)-dione"
+    }
+   ],
+   "primary_citation": {
+    "title": "Conformational landscape of synergistic activation of mouse TRPML2 channel",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-26",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9y75": {
+  "ref": {
+   "title": "Cryo-EM structure of ML-SA1-bound full-length mouse TRPML2 channel in lipid nanodisc, closed IV",
+   "first_published": "2026-09-16",
+   "keywords": [
+    "Cation channel",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Park, S.",
+    "Yang, J."
+   ],
+   "resolution": 3.47,
+   "entities": [
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8K595",
+       "key": "UniProt|Q8K595"
+      }
+     ],
+     "type": "Protein",
+     "description": "Mucolipin-2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "AQV",
+     "description": "2-{2-oxo-2-[(4S)-2,2,4-trimethyl-3,4-dihydroquinolin-1(2H)-yl]ethyl}-1H-isoindole-1,3(2H)-dione"
+    }
+   ],
+   "primary_citation": {
+    "title": "Conformational landscape of synergistic activation of mouse TRPML2 channel",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-26",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9y7o": {
+  "ref": {
+   "title": "Cryo-EM structure of PI(3,5)P2 and ML-SA1 bound full-length mouse TRPML2 channel in lipid nanodisc, closed I",
+   "first_published": "2026-09-16",
+   "keywords": [
+    "Cation channel",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Park, S.",
+    "Yang, J."
+   ],
+   "resolution": 3.01,
+   "entities": [
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8K595",
+       "key": "UniProt|Q8K595"
+      }
+     ],
+     "type": "Protein",
+     "description": "Mucolipin-2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "AQV",
+     "description": "2-{2-oxo-2-[(4S)-2,2,4-trimethyl-3,4-dihydroquinolin-1(2H)-yl]ethyl}-1H-isoindole-1,3(2H)-dione"
+    },
+    {
+     "ligand_id": "EUJ",
+     "description": "(2R)-3-{[(S)-hydroxy{[(1S,2R,3R,4S,5S,6R)-2,4,6-trihydroxy-3,5-bis(phosphonooxy)cyclohexyl]oxy}phosphoryl]oxy}propane-1,2-diyl dioctanoate"
+    }
+   ],
+   "primary_citation": {
+    "title": "Conformational landscape of synergistic activation of mouse TRPML2 channel",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-26",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
