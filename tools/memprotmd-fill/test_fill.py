@@ -10,11 +10,11 @@ class T(unittest.TestCase):
     def test_decide(self):
         self.assertEqual(decide([], False, 0, [], False)[0], 1)                 # the first batch goes alone
         self.assertEqual(decide(['in_progress'], False, 0, [], False)[0], 0)
-        self.assertEqual(decide([], False, 1, [], False)[0], 1)
-        self.assertEqual(decide(['in_progress'], False, 1, [], False)[0], 0)
+        self.assertEqual(decide([], False, 8, [], False)[0], 1)
+        self.assertEqual(decide([], False, 12, [], False)[0], 0)
         self.assertEqual(decide(['completed'], False, 0, [(27, 30)], False)[0], 2)
-        self.assertEqual(decide(['completed'], False, 1, [(27, 30)], False)[0], 1)
-        self.assertEqual(decide(['completed'], False, 6, [(27, 30)], False)[0], 0)
+        self.assertEqual(decide(['completed'], False, 5, [(27, 30)], False)[0], 1)
+        self.assertEqual(decide(['completed'], False, 20, [(27, 30)], False)[0], 0)
         self.assertEqual(decide(['completed'], True, 0, [(27, 30)], False)[0], 0)
         self.assertEqual(decide(['completed'], False, 0, [(3, 30)], False)[0], -1)
         self.assertEqual(decide(['completed'], False, 0, [(3, 30)], True)[0], 2)
