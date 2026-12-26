@@ -46,7 +46,7 @@ from align import tm_spans  # noqa: E402  (the site's own rules for membrane ele
 from residues import fetch  # noqa: E402
 import pore  # noqa: E402
 
-VERSION = 2   # 2: placement and pore
+VERSION = 2   # 2: placement and pore (its route for the 3D view, "way", was added without a new version)
 BUCKET = 'https://memprotmd-data.s3.eu-north-1.amazonaws.com/pdb/'
 BUILT = 'ccd2md/dppc'
 ONE = dict(ALA='A', ARG='R', ASN='N', ASP='D', CYS='C', GLN='Q', GLU='E', GLY='G', HIS='H', ILE='I', LEU='L', LYS='K', MET='M', PHE='F',
@@ -260,12 +260,18 @@ def way_through(prot, lip, mid, cid, num):
     if not w or w['min'] < WAY:
         return None
     d = np.linalg.norm(at - np.array(w['at']), axis=1)
+    # for the 3D view: spheres along the way, about 1 Å apart, in the frame of the system's own file
+    beads = [0]
+    for i in range(1, len(w['path'])):
+        if i == len(w['path']) - 1 or np.linalg.norm(np.subtract(w['path'][i], w['path'][beads[-1]])) >= 1:
+            beads.append(i)
     near = {}
     for i in np.argsort(d)[:200]:
         if d[i] < w['min'] + 2.0 + 1.0:
             near.setdefault((prot[owner[i]][0], num[owner[i]]), []).append(cid[owner[i]])
     return {'min': round(w['min'], 2), 'at': round(w['at'][2], 1), 'z0': w['z'][0], 'dz': round(w['z'][1] - w['z'][0], 3),
             'r': [None if v is None else round(v, 1) for v in w['r']],
+            'way': [[round(v, 1) for v in (w['path'][i][0], w['path'][i][1], w['path'][i][2] + mid, w['room'][i])] for i in beads],
             'line': ['%s %s' % (a.capitalize(), n) for a, n in list(near)[:8]]}
 
 
