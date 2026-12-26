@@ -33,6 +33,7 @@ import gzip
 import io
 import json
 import os
+import re
 import sys
 import tempfile
 from concurrent.futures import ProcessPoolExecutor
@@ -43,12 +44,16 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from align import tm_spans  # noqa: E402  (the site's own rules for membrane elements)
 from residues import fetch  # noqa: E402
+import pore  # noqa: E402
 
-VERSION = 1
+VERSION = 2   # 2: placement and pore
 BUCKET = 'https://memprotmd-data.s3.eu-north-1.amazonaws.com/pdb/'
 BUILT = 'ccd2md/dppc'
 ONE = dict(ALA='A', ARG='R', ASN='N', ASP='D', CYS='C', GLN='Q', GLU='E', GLY='G', HIS='H', ILE='I', LEU='L', LYS='K', MET='M', PHE='F',
            PRO='P', SER='S', THR='T', TRP='W', TYR='Y', VAL='V', HSD='H', HSE='H', HSP='H', CYX='C', MSE='M')
+# pigments: the built systems leave cofactors out, and the space these fill would look like a pore
+PIGMENTS = set('CLA CL0 CL7 CHL BCL BCB BPH BPB PHO BCR KC1 KC2 F6C G9R'.split())
+WAY = 1.15                 # Å: a way through narrower than this is not shown
 DIGITS = ''.join(chr(c) for c in range(35, 127) if c != 92)     # 91 characters that JSON leaves alone
 HEAD = set('N C11 C12 C13 C14 C15 P O11 O12 O13 O14'.split())
 GLYCEROL = set('C1 C2 C3 O21 O22 O31 O32 C21 C31'.split())
@@ -183,7 +188,7 @@ def copies(first):
     return out
 
 
-def table(system, author_map, full):
+def table(system, author_map, full, way=True):
     """The file for one entry, from its system as shown (PDB), build/author-map.tsv and the full system (PDB)."""
     prot, lip = read_system(system)
     names = list(csv.DictReader(io.StringIO(author_map), delimiter='\t'))
@@ -237,8 +242,64 @@ def table(system, author_map, full):
         else:
             order.append([n, j, 1, copy[n, k]])
         prev = (n, j, copy[n, k])
-    return {'v': VERSION, 'th': th, 'chains': chains, 'order': order}
+    out = {'v': VERSION, 'th': th, 'chains': chains, 'order': order}
+    if way:
+        found = way_through(prot, lip, mid, cid, num)
+        if found:
+            out['pore'] = found
+    return out
 
+
+def way_through(prot, lip, mid, cid, num):
+    """The widest way across the membrane through the protein (pore.py), if water could nearly pass: its radius at each
+    height, its narrowest point and the residues that line it there."""
+    at = np.array([(x[0], x[1], x[2] - mid) for _, a in prot for _, x in a])
+    owner = np.array([i for i, (_, a) in enumerate(prot) for _ in a])
+    w = pore.widest(at, [n.lstrip('0123456789')[0] for _, a in prot for n, _ in a],
+                    np.array([(x[0], x[1], x[2] - mid) for *_, x in lip]), [a[2][0] for a in lip], 19.0)
+    if not w or w['min'] < WAY:
+        return None
+    d = np.linalg.norm(at - np.array(w['at']), axis=1)
+    near = {}
+    for i in np.argsort(d)[:200]:
+        if d[i] < w['min'] + 2.0 + 1.0:
+            near.setdefault((prot[owner[i]][0], num[owner[i]]), []).append(cid[owner[i]])
+    return {'min': round(w['min'], 2), 'at': round(w['at'][2], 1), 'z0': w['z'][0], 'dz': round(w['z'][1] - w['z'][0], 3),
+            'r': [None if v is None else round(v, 1) for v in w['r']],
+            'line': ['%s %s' % (a.capitalize(), n) for a, n in list(near)[:8]]}
+
+
+def placement(info, pose, deformed):
+    """How the entry sits: MemPrO's energy per residue in the membrane, the tilt of its helices, and MemPrOD's
+    predicted thickness beside it."""
+    o = {}
+    m = re.search(r'Potential Energy \(rel\): (-?[\d.]+)', info or '')
+    if m:
+        o['energy'] = round(float(m[1]), 1)
+    if pose.get('membrane_residues'):
+        o['residues'] = pose['membrane_residues']
+    if (pose.get('helices') or 0) >= 2 and pose.get('helix_tilt_deg') is not None:
+        o['tilt'] = pose['helix_tilt_deg']
+    if deformed:
+        bead, ca = [], []
+        for l in deformed.splitlines():
+            if l.startswith(('ATOM', 'HETATM')):
+                if l[17:20] == 'DUM':
+                    bead.append((float(l[30:38]), float(l[38:46]), float(l[46:54])))
+                elif l[12:16].strip() in ('CA', 'BB'):
+                    ca.append((float(l[30:38]), float(l[38:46]), float(l[46:54])))
+        bead, ca = np.array(bead), np.array(ca)
+        if len(bead) > 50 and len(ca):
+            from scipy.spatial import cKDTree
+            mid = (np.percentile(bead[:, 2], 95) + np.percentile(bead[:, 2], 5)) / 2
+            inside = ca[np.abs(ca[:, 2] - mid) < 20]
+            up = bead[:, 2] > mid
+            if len(inside):
+                d, _ = cKDTree(inside[:, :2]).query(bead[:, :2])
+                ring = (d > 2) & (d < 5)
+                if (ring & up).sum() > 5 and (ring & ~up).sum() > 5:
+                    o['beside'] = round(float(np.median(bead[ring & up, 2]) - np.median(bead[ring & ~up, 2])), 1)
+    return o
 
 def get(url):
     raw = fetch(url)
@@ -246,7 +307,7 @@ def get(url):
 
 
 def work(args):
-    pid, have, path = args
+    pid, have, path, way = args
     base = BUCKET + pid + '/' + BUILT + '/'
     try:
         meta = json.loads(get(base + 'metadata.json') or b'{}')
@@ -259,13 +320,23 @@ def work(args):
         system, names, full = (get(base + f) for f in (view, 'build/author-map.tsv', meta.get('coordinate_target') or 'structure.pdb'))
         if not system or not names or not full:
             return pid, None, 'a file is missing'
-        out = table(system.decode('utf-8', 'replace'), names.decode(), full.decode('utf-8', 'replace'))
+        out = table(system.decode('utf-8', 'replace'), names.decode(), full.decode('utf-8', 'replace'), way)
+        text = lambda f: (get(BUCKET + pid + '/' + f) or b'').decode('utf-8', 'replace')
+        out['place'] = placement(text('mempro/info_rank_1.txt'), json.loads(text(BUILT + '/build/posecheck.json') or '{}'), text('memprod/web.pdb'))
         out['entry'] = pid
         with open(path, 'w') as f:
             json.dump(out, f, separators=(',', ':'))
         return pid, run, None
     except Exception as e:                    # one bad file must not stop the run
         return pid, None, '%s: %s' % (type(e).__name__, str(e)[:120])
+
+
+def no_pigments(site, pid):
+    try:
+        ref = json.load(open(os.path.join(site, 'data', 'entries', pid + '.json')))['ref']
+    except (OSError, KeyError, ValueError):
+        return True
+    return not PIGMENTS & {str(l.get('ligand_id')).upper() for l in ref.get('ligands') or []}
 
 
 def main(site, only=None, force=False):
@@ -277,7 +348,7 @@ def main(site, only=None, force=False):
     todo = [p for p in pending if not only or p in only]
     new, made, why = {p: r for p, r in old.items() if p in pending}, 0, {}
     with ProcessPoolExecutor(4) as ex:
-        for p, run, note in ex.map(work, [(p, None if force else old.get(p), os.path.join(base, p + '.json')) for p in todo], chunksize=2):
+        for p, run, note in ex.map(work, [(p, None if force else old.get(p), os.path.join(base, p + '.json'), no_pigments(site, p)) for p in todo], chunksize=2):
             if run:
                 new[p] = run
                 made += note is None
