@@ -19460,6 +19460,82 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "23qg": {
+  "ref": {
+   "title": "Cryo-EM structure of CCR8 in ligand free state resolved via the fusion-attachment-crosslinking strategy",
+   "first_published": "2026-12-02",
+   "keywords": [
+    "CCR8; Fusion-attachment-crosslinking strategy; Membrane protein",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Han, S.C.",
+    "Li, M.H."
+   ],
+   "resolution": 3.3,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [],
+     "type": "Protein",
+     "description": "GFP-clamp E186C"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A059PIQ0",
+       "key": "UniProt|A0A059PIQ0"
+      }
+     ],
+     "type": "Protein",
+     "description": "Green fluorescent protein"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P51685",
+       "key": "UniProt|P51685"
+      }
+     ],
+     "type": "Protein",
+     "description": "C-C chemokine receptor type 8"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure determination of GPCRs with disulfide-crosslinked fusion protein",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-26",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "23qz": {
   "ref": {
    "title": "Cryo-EM structure of STING-cGAMP-C92 complex",
@@ -99107,6 +99183,97 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9xtm": {
+  "ref": {
+   "title": "Cryo-EM structure of upacicalcet-bound active-state human extracellular calcium-sensing receptor",
+   "first_published": "2026-11-25",
+   "keywords": [
+    "membrane protein",
+    "complex",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zeng, X.",
+    "Liu, H.",
+    "Wang, X.",
+    "Gao, Y."
+   ],
+   "resolution": 2.4,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P41180",
+       "key": "UniProt|P41180"
+      }
+     ],
+     "type": "Protein",
+     "description": "Extracellular calcium-sensing receptor"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "PO4",
+     "description": "PHOSPHATE ION"
+    },
+    {
+     "ligand_id": "A1E1P",
+     "description": "Upacicalcet"
+    },
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of upacicalcet-bound active-state human extracellular calcium-sensing receptor",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-26",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9xvl": {
   "ref": {
    "title": "CryoEM structure of a transmembrane protein",
@@ -104744,6 +104911,411 @@
    }
   ],
   "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9z6g": {
+  "ref": {
+   "title": "Apo Structure of the Type III CRISPR-Associated, Membrane Pore-Forming Cap1 Effector",
+   "first_published": "2026-11-18",
+   "keywords": [
+    "CRISPR-Cas",
+    "antiphage",
+    "immune system",
+    "adaptive",
+    "cryo-EM",
+    "membrane pore",
+    "bacterial defense",
+    "cyclic oligo adenylates",
+    "RNA"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Majumder, P.",
+    "Patel, D.J."
+   ],
+   "resolution": 3.37,
+   "entities": [
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A1I5TJE5",
+       "key": "UniProt|A0A1I5TJE5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cap1 (CRISPR associated Pore I)"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cap1 forms a cyclic tetra-adenylate-induced membrane pore during the type III-A CRISPR-Cas immune response",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-26",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9z6h": {
+  "ref": {
+   "title": "Apo Structure of the Type III CRISPR-Associated, Membrane Pore-Forming Cap1 Effector (Y75 side chain flipped-into pore)",
+   "first_published": "2026-11-18",
+   "keywords": [
+    "CRISPR-Cas",
+    "antiphage",
+    "immune system",
+    "adaptive",
+    "cryo-EM",
+    "membrane pore",
+    "bacterial defense",
+    "cyclic oligo adenylates",
+    "RNA"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Majumder, P.",
+    "Patel, D.J."
+   ],
+   "resolution": 3.09,
+   "entities": [
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A1I5TJE5",
+       "key": "UniProt|A0A1I5TJE5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cap1 (CRISPR associated Pore I)"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cap1 forms a cyclic tetra-adenylate-induced membrane pore during the type III-A CRISPR-Cas immune response",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-26",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9z6j": {
+  "ref": {
+   "title": "cA4 signal molecule bound structure of Type III CRISPR-Associated, Membrane Pore-Forming Cap1 Effector.",
+   "first_published": "2026-11-18",
+   "keywords": [
+    "CRISPR-Cas",
+    "antiphage",
+    "immune system",
+    "adaptive",
+    "cryo-EM",
+    "membrane pore",
+    "bacterial defense",
+    "cyclic oligo adenylates",
+    "RNA"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Majumder, P.",
+    "Patel, D.J."
+   ],
+   "resolution": 2.9,
+   "entities": [
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A1I5TJE5",
+       "key": "UniProt|A0A1I5TJE5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cap1 (CRISPR associated Pore I)"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cap1 forms a cyclic tetra-adenylate-induced membrane pore during the type III-A CRISPR-Cas immune response",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-26",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9z6k": {
+  "ref": {
+   "title": "cA4 signal molecule bound structure of Type III CRISPR-Associated, Membrane Pore-Forming Cap1 Effector with DUF domain.",
+   "first_published": "2026-11-18",
+   "keywords": [
+    "CRISPR-Cas",
+    "antiphage",
+    "immune system",
+    "adaptive",
+    "cryo-EM",
+    "membrane pore",
+    "bacterial defense",
+    "cyclic oligo adenylates",
+    "RNA",
+    "DUF"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Majumder, P.",
+    "Patel, D.J."
+   ],
+   "resolution": 3.6,
+   "entities": [
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A1I5TJE5",
+       "key": "UniProt|A0A1I5TJE5"
+      }
+     ],
+     "type": "Protein",
+     "description": "apo Cap1 (CRISPR associated Pore I)"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cap1 forms a cyclic tetra-adenylate-induced membrane pore during the type III-A CRISPR-Cas immune response",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-26",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
