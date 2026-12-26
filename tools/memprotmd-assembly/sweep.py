@@ -34,11 +34,11 @@ QUERY = '''query($ids: [String!]!) { entries(entry_ids: $ids) {
   rcsb_id
   polymer_entities { rcsb_id
     rcsb_polymer_entity { pdbx_description }
-    rcsb_entity_source_organism { ncbi_scientific_name }
-    rcsb_polymer_entity_container_identifiers { uniprot_ids } }
+    entity_poly { rcsb_entity_polymer_type }
+    rcsb_polymer_entity_container_identifiers { uniprot_ids asym_ids } }
   assemblies { rcsb_id
-    rcsb_assembly_info { polymer_entity_instance_count }
-    polymer_entity_instances { rcsb_polymer_entity_instance_container_identifiers { entity_id } } } }
+    pdbx_struct_assembly { details }
+    pdbx_struct_assembly_gen { asym_id_list oper_expression } } }
 }'''
 BATCH = 40
 
@@ -60,36 +60,38 @@ def fetch(ids, attempts=5):
             time.sleep(3 * (attempt + 1))
 
 
-def expected(entry):
-    """(protein chains in assembly 1 that are not an antibody-type partner, what each entity is), or (None, kinds).
+def operators(expression):
+    """How many copies an oper_expression makes: '1' 1, '1,2,3' 3, '1-60' 60, '(1-60)(61-88)' 1680."""
+    groups = re.findall(r'\(([^)]*)\)', expression) or [expression]
+    n = 1
+    for g in groups:
+        k = 0
+        for part in g.split(','):
+            m = re.fullmatch(r'\s*(\d+)-(\d+)\s*', part)
+            k += int(m[2]) - int(m[1]) + 1 if m else 1
+        n *= k
+    return n
 
-    polymer_entity_instances lists the asymmetric unit's chains, while rcsb_assembly_info counts the assembly's, so
-    the assembly repeats the asymmetric unit assembly_count / asu_count times (1K4C: 12 chains for 3, so 4 copies of
-    one KcsA chain and two Fab chains). Where that is not a whole number the entities are not all repeated the same
-    way and the count is left out rather than guessed.
+
+def expected(entry):
+    """(protein chains in assembly 1 without antibody-type partners, who defined it), or (None, reason).
+
+    The RCSB returns an entry's assemblies in no fixed order, so assembly 1 is found by its name: taking the first one
+    listed gave 1PRC eight chains (assembly 2, crystal packing) for its four, and a different answer on another day.
     """
-    kinds = {}
+    protein, binder = set(), set()
     for e in entry.get('polymer_entities') or []:
-        eid = e['rcsb_id'].split('_')[-1]
-        desc = ((e.get('rcsb_polymer_entity') or {}).get('pdbx_description') or '')
-        accs = ((e.get('rcsb_polymer_entity_container_identifiers') or {}).get('uniprot_ids') or [])
-        kinds[eid] = {'description': desc, 'uniprot': accs, 'binder': bool(BINDER.search(desc))}
-    assemblies = entry.get('assemblies') or []
-    if not assemblies:
-        return None, kinds
-    first = assemblies[0]
-    asu = Counter()
-    for inst in first.get('polymer_entity_instances') or []:
-        eid = ((inst.get('rcsb_polymer_entity_instance_container_identifiers') or {}).get('entity_id'))
-        if eid:
-            asu[str(eid)] += 1
-    total = (first.get('rcsb_assembly_info') or {}).get('polymer_entity_instance_count')
-    if not asu or not total:
-        return None, kinds
-    copies, left = divmod(int(total), sum(asu.values()))
-    if left or copies < 1:
-        return None, kinds
-    return copies * sum(n for eid, n in asu.items() if not kinds.get(eid, {}).get('binder')), kinds
+        ids = (e.get('rcsb_polymer_entity_container_identifiers') or {}).get('asym_ids') or []
+        if (e.get('entity_poly') or {}).get('rcsb_entity_polymer_type', 'Protein') != 'Protein':
+            continue
+        name = (e.get('rcsb_polymer_entity') or {}).get('pdbx_description') or ''
+        (binder if BINDER.search(name) else protein).update(ids)
+    first = next((a for a in entry.get('assemblies') or [] if a['rcsb_id'].endswith('-1')), None)
+    if not first or not first.get('pdbx_struct_assembly_gen'):
+        return None, 'no assembly 1'
+    n = sum(operators(g['oper_expression']) * sum(1 for c in g['asym_id_list'] if c in protein)
+            for g in first['pdbx_struct_assembly_gen'])
+    return n, (first.get('pdbx_struct_assembly') or {}).get('details') or ''
 
 
 def main(table, entries_dir, out_dir, limit=None, only=None):
@@ -120,10 +122,11 @@ def main(table, entries_dir, out_dir, limit=None, only=None):
             if not e:
                 failed[r['pdb_code']] = 'not at the RCSB'
                 continue
-            want, kinds = expected(e)
+            want, defined = expected(e)
             simulated = int(r['n_chains'] or 0)
             out.append({'pdb': r['pdb_code'], 'simulated_chains': simulated, 'assembly_chains': want,
                         'residues': int(r['n_protein_residues'] or 0),
+                        'defined_by': defined,
                         'uniprot': ','.join(accessions.get(r['pdb_code'], ())),
                         'short_by': (want - simulated) if (want and simulated) else '',
                         'title': r['title'][:80]})
@@ -147,7 +150,7 @@ def main(table, entries_dir, out_dir, limit=None, only=None):
                 siblings.append({**m, 'factor': round(ratio), 'median_residues': int(med), 'entries_of_this_protein': len(members)})
     with open(os.path.join(out_dir, 'assembly_sweep.tsv'), 'w', newline='') as f:
         w = csv.DictWriter(f, fieldnames=['pdb', 'simulated_chains', 'assembly_chains', 'short_by', 'residues',
-                                          'uniprot', 'title'], delimiter='\t')
+                                          'defined_by', 'uniprot', 'title'], delimiter='\t')
         w.writeheader()
         w.writerows(out)
     json.dump({'checked': len(out), 'could_not_check': failed, 'short_of_the_deposited_assembly': short,

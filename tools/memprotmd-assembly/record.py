@@ -6,7 +6,8 @@ deposited with, sorted into what is worth rebuilding and what is not. Groups:
 
   rebuild        the deposited assembly has at most GROUP_SMALL chains and at least 2 are missing: AcrB simulated as
                  one chain of the trimer, KcsA as one of four
-  check first    exactly one chain missing, which is often a partner the builds drop on purpose
+  check first    exactly one chain missing, which is often a partner the builds drop on purpose, or an assembly that
+                 only software defined, which can be crystal packing
   too large      more than GROUP_SMALL chains in the assembly: virus capsids, filamentous phage, photosystem
                  supercomplexes, where simulating the whole assembly in one bilayer is not the point
   judgement      the entry matches its own deposition but is smaller than other structures of the same protein
@@ -23,8 +24,11 @@ GROUP_SMALL = 12
 
 
 def group(short, siblings):
-    rebuild = [r for r in short if (r['assembly_chains'] or 0) <= GROUP_SMALL and r['short_by'] >= 2]
-    check = [r for r in short if (r['assembly_chains'] or 0) <= GROUP_SMALL and r['short_by'] == 1]
+    def author(r):      # an assembly only software found can be crystal packing
+        return 'author' in r.get('defined_by', '')
+    small = [r for r in short if (r['assembly_chains'] or 0) <= GROUP_SMALL]
+    rebuild = [r for r in small if r['short_by'] >= 2 and author(r)]
+    check = [r for r in small if not (r['short_by'] >= 2 and author(r))]
     large = [r for r in short if (r['assembly_chains'] or 0) > GROUP_SMALL]
     return [('rebuild', rebuild), ('check first', check), ('too large', large), ('judgement', siblings)]
 
@@ -39,7 +43,7 @@ def main(path, outdir, date):
             rows.append({'group': name, 'pdb': r['pdb'], 'simulated_chains': r['simulated_chains'],
                          'assembly_chains': r.get('assembly_chains') or '',
                          'usual_for_this_protein': r.get('median_residues', ''), 'short_by': r.get('short_by', ''),
-                         'factor': r.get('factor', ''), 'uniprot': r['uniprot'], 'title': r['title']})
+                         'factor': r.get('factor', ''), 'defined_by': r.get('defined_by', ''), 'uniprot': r['uniprot'], 'title': r['title']})
     import csv
     with open(os.path.join(outdir, f'{date}-assembly-sweep.tsv'), 'w', newline='') as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]) if rows else ['group'], delimiter='\t')
@@ -51,7 +55,7 @@ def main(path, outdir, date):
            '| Group | Entries | What it means |', '|---|---|---|']
     meaning = {'rebuild': 'at most %d chains in the assembly and 2 or more missing: worth rebuilding from a template'
                           % GROUP_SMALL,
-               'check first': 'one chain missing, often a partner the builds drop on purpose',
+               'check first': 'one chain missing (often a partner the builds drop on purpose), or an assembly only software defined',
                'too large': 'capsids, filamentous phage, photosystem supercomplexes: not one bilayer',
                'judgement': "matches its own deposition but smaller than other structures of the same protein"}
     for name, members in groups:
