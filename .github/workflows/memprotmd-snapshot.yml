@@ -34,6 +34,7 @@ jobs:
             .github/memprotmd
             memprotmd/data/snapshot
             memprotmd/data/index.json
+            memprotmd/data/entries/*.json
           sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v6
         with: { python-version: '3.13' }

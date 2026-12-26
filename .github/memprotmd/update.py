@@ -959,7 +959,10 @@ def main(site, dry):
         code = str(code).lower()
         if code in ref_by or pdb_alias(code) in ref_by or not (b or {}).get('ref'):
             continue
-        ref_by[code], sim_by[code] = b['ref'], {'chains': b.get('chains') or []}   # chains: the screen's spans, for a provisional topology
+        # a provisional topology: the helices and strands counted in its built system (snapshot.py), as its page shows
+        # them, or the screen's spans until that has run
+        snap = load(os.path.join(site, 'data', 'snapshot', site_id(code) + '.json'), {})
+        ref_by[code], sim_by[code] = b['ref'], {'chains': [dict(c, count=c.get('copies') or 1) for c in snap.get('chains') or []] or b.get('chains') or []}
         base_ids.add(code)
     if base_ids:
         print('baseline: %d entries without a MemProtMD simulation' % len(base_ids))

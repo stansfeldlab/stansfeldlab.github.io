@@ -1417,9 +1417,10 @@
       [['Helix', 'var(--ss-helix)'], ['Strand', 'var(--ss-strand)'], ['Loop', 'var(--line)']].forEach(function (k, i) { h += '<rect x="' + (x + i * 70) + '" y="' + (y - 9) + '" width="14" height="10" rx="2" fill="' + hexOf(k[1]) + '"/><text x="' + (x + i * 70 + 19) + '" y="' + y + '" font-size="11">' + k[0] + '</text>'; });
       return h;
     }
-    h += '<text x="' + x + '" y="' + y + '" font-size="11">0%</text>';
-    for (var k = 0; k <= 20; k++) h += '<rect x="' + (x + 24 + k * 7) + '" y="' + (y - 9) + '" width="7.4" height="10" fill="' + hexOf(heatCss(k)) + '"/>';
-    return h + '<text x="' + (x + 24 + 21 * 7 + 5) + '" y="' + y + '" font-size="11">100%</text>' + (label ? '<text x="' + (x + 24 + 21 * 7 + 40) + '" y="' + y + '" font-size="11" fill="' + hexOf('var(--muted)') + '">' + esc(label) + '</text>' : '');
+    var P = PROPS[key], X = x + (P ? 64 : 24); if (P) label = '';
+    h += '<text x="' + x + '" y="' + y + '" font-size="11">' + (P ? P.ends[0] : '0%') + '</text>';
+    for (var k = 0; k <= 20; k++) h += '<rect x="' + (X + k * 7) + '" y="' + (y - 9) + '" width="7.4" height="10" fill="' + hexOf(P ? gradCol(key, k / 20) : heatCss(k)) + '"/>';
+    return h + '<text x="' + (X + 21 * 7 + 5) + '" y="' + y + '" font-size="11">' + (P ? P.ends[1] : '100%') + '</text>' + (label ? '<text x="' + (x + 24 + 21 * 7 + 40) + '" y="' + y + '" font-size="11" fill="' + hexOf('var(--muted)') + '">' + esc(label) + '</text>' : '');
   }
   /* SVG download: the plot with its title above and colour key below */
   function plotSvgFile(svg, meta) {
@@ -1444,9 +1445,9 @@
       [['Helix', 'var(--ss-helix)'], ['Strand', 'var(--ss-strand)'], ['Loop', 'var(--line)']].forEach(function (k, i) { var c = rgbOf(k[1]); doc.setFillColor(c[0], c[1], c[2]); doc.rect(x + i * 22, y - 2.6, 4.5, 3, 'F'); doc.text(k[0], x + i * 22 + 6, y); });
       return;
     }
-    doc.text('0%', x, y);
-    for (var k = 0; k <= 20; k++) { var c = rgbOf(heatCss(k)); doc.setFillColor(c[0], c[1], c[2]); doc.rect(x + 5 + k * 2, y - 2.6, 2.05, 3, 'F'); }
-    doc.text('100%', x + 5 + 21 * 2 + 1.5, y);
+    var P = PROPS[key]; doc.text(P ? P.ends[0] : '0%', x, y); if (P) { x += 10; label = ''; }
+    for (var k = 0; k <= 20; k++) { var c = rgbOf(P ? gradCol(key, k / 20) : heatCss(k)); doc.setFillColor(c[0], c[1], c[2]); doc.rect(x + 5 + k * 2, y - 2.6, 2.05, 3, 'F'); }
+    doc.text(P ? P.ends[1] : '100%', x + 5 + 21 * 2 + 1.5, y);
     if (label) { doc.setTextColor(mu[0], mu[1], mu[2]); doc.text(label, x + 5 + 21 * 2 + 10, y); }
     doc.setTextColor(0, 0, 0);
   }
@@ -1503,7 +1504,7 @@
   }
   function residuePdf(rows, meta) {
     return pdfLibs().then(function () {
-      var doc = newPdf(false), cols = [['Residue', 16], ['No.', 14], ['Structure', 18], ['Depth (Å)', 18]].concat(OVERLAYS.slice(1).map(function (o) { return [o[0], 18]; }));
+      var doc = newPdf(false), cols = [['Residue', 16], ['No.', 14], ['Structure', 18], ['Depth (Å)', 18]].concat(CONTACT_OV.map(function (o) { return [o[0], 18]; }));
       var per = 58, pages = Math.ceil(rows.length / per) || 1, line = rgbOf('var(--line)'), mu = rgbOf('var(--muted)');
       for (var p = 0; p < pages; p++) {
         if (p) doc.addPage();
@@ -1512,7 +1513,7 @@
         cols.forEach(function (c) { doc.text(c[0], x + (c === cols[0] ? 0 : c[1] - 2), y, { align: c === cols[0] ? 'left' : 'right' }); x += c[1]; });
         doc.setDrawColor(line[0], line[1], line[2]); doc.setLineWidth(0.2); doc.line(12, y + 1.5, x, y + 1.5); doc.setFont('Roboto', 'normal');
         rows.slice(p * per, p * per + per).forEach(function (r, k) {
-          var yy = y + 6 + k * 4.2, z = snZ(r), vals = [r.resName, r.resSeq, isHelix(r.DSSP) ? 'Helix' : isStrand(r.DSSP) ? 'Strand' : 'Loop', isFinite(z) ? z.toFixed(1) : ''].concat(OVERLAYS.slice(1).map(function (o) { var v = parseFloat(r[o[1]]); return isFinite(v) ? Math.round(v * 100) + '%' : ''; }));
+          var yy = y + 6 + k * 4.2, z = snZ(r), vals = [r.resName, r.resSeq, isHelix(r.DSSP) ? 'Helix' : isStrand(r.DSSP) ? 'Strand' : 'Loop', isFinite(z) ? z.toFixed(1) : ''].concat(CONTACT_OV.map(function (o) { var v = parseFloat(r[o[1]]); return isFinite(v) ? Math.round(v * 100) + '%' : ''; }));
           var xx = 12; cols.forEach(function (c, i) { doc.text(String(vals[i]), xx + (i ? c[1] - 2 : 0), yy, { align: i ? 'right' : 'left' }); xx += c[1]; });
           if (k % 5 === 4) { doc.setDrawColor(line[0], line[1], line[2]); doc.line(12, yy + 1.4, xx, yy + 1.4); }
         });
@@ -1855,7 +1856,7 @@
   /* ---------- 3D viewer (Mol*, loaded on demand) ---------- */
   var MOLSTAR = CFG.molstar || 'https://cdn.jsdelivr.net/npm/molstar@5.13.1/build/viewer/';
   var CHAIN_COLS = ['#1f499e', '#c8003f', '#0f8b7a', '#d48a00', '#6b4fbb', '#2f86c9', '#b5476b', '#5a7d1a'];
-  var MOL_COLOR = [['Structure', null], ['Subunit', 'subunit'], ['Lipids', 'lipids'], ['Head groups', 'head'], ['Tails', 'tail'], ['Solvent', 'solvent'], ['Upper leaflet', 'upper'], ['Lower leaflet', 'lower']];
+  var MOL_COLOR = [['Structure', null], ['Subunit', 'subunit'], ['Lipids', 'lipids'], ['Head groups', 'head'], ['Tails', 'tail'], ['Solvent', 'solvent'], ['Upper leaflet', 'upper'], ['Lower leaflet', 'lower'], ['Hydrophobicity', 'hydropathy'], ['Charge', 'charge']];
   var MOL_STYLE = ['Cartoon', 'Surface'];
   var MOL_MEM = ['Phosphates', 'Lipids', 'Hidden'];
   /* systems in the PDB-first layout (tools/memprotmd-layout), each with a slim Mol* file named in its
@@ -2138,6 +2139,11 @@
     if (g === 'subunit') return molSubunits(base);
     if (g in MOL.con) return Promise.resolve(MOL.con[g]);
     var m = MOL;
+    var prop = PROPS['prop:' + g];
+    if (prop) return chainData(base).then(function (d) {
+      if (!d || !d.csv || !d.csv.rows.length || d.csv.rows.length > 9999) throw new Error('none');
+      return URL.createObjectURL(new Blob([JSON.stringify(d.csv.rows.map(function (r, i) { return { auth_seq_id: i + 1, value: prop.of(r) }; }))], { type: 'application/json' }));
+    }).catch(function () { return null; }).then(function (u) { if (m === MOL) m.con[g] = u; else if (u) URL.revokeObjectURL(u); return u; });
     var csvs = PEND[m.pdb] ? SNAP_CSV : MOL_CSV;
     if (csvs[g]) {
       var col = csvs[g];
@@ -2640,10 +2646,11 @@
       copySiteCamera(pair,m.viewer,pair.viewer);
     } finally { pair.painting=false; }
   }
+  function conPal(g) { return PROPS['prop:' + g] ? PROPS['prop:' + g].cols : CON_PAL[g]; }
   function molTree(side) {
     var s = MOL.src, g = MOL_COLOR[MOL.color][1], cu = g && g !== 'subunit' && MOL.con[g], kids = [];
     var rep = { kind: 'representation', params: MOL.style ? { type: 'surface', surface_type: 'gaussian' } : { type: 'cartoon' }, children: [] };
-    if (cu) rep.children.push({ kind: 'color', params: { color: '#eef1f6' } }, { kind: 'color_from_uri', params: { uri: cu, format: 'json', schema: 'auth_residue', field_name: 'value', palette: { kind: 'continuous', colors: CON_PAL[g] } } });
+    if (cu) rep.children.push({ kind: 'color', params: { color: '#eef1f6' } }, { kind: 'color_from_uri', params: { uri: cu, format: 'json', schema: 'auth_residue', field_name: 'value', palette: { kind: 'continuous', colors: conPal(g) } } });
     else if (g !== 'subunit' && s.ss && (s.ss.h.length || s.ss.s.length)) {
       rep.children.push({ kind: 'color', params: { color: '#dfe4ec' } });
       if (s.ss.h.length) rep.children.push({ kind: 'color', params: { selector: s.ss.h, color: '#2f6fd0' } });
@@ -2772,6 +2779,7 @@
       if (g === 'subunit') t.push(subunitNote(MOL.src));
       else if (!g && hasSS(MOL.src.ss)) t.push('Helices in blue, strands in green.');
       else if (g && MOL.con[g] === null) t.push('This colouring is not available for this entry.');
+      else if (PROPS['prop:' + g]) t.push('Protein coloured by ' + PROPS['prop:' + g].text + '.');
       else if (g && PEND[MOL.pdb]) t.push('Protein coloured by how close each residue is to ' + ({ solvent: 'water', head: 'lipid head groups', tail: 'lipid tails', upper: 'the upper leaflet', lower: 'the lower leaflet' }[g] || 'lipid') + ' in the CCD2MD starting snapshot, pale to strong. It is one frame, not an average over a simulation.');
       else if (g) t.push('Protein coloured by the MemProtMD simulation\'s average occupancy within 6 Å, pale to strong.');
       if (cnote) t.push(cnote);
@@ -2783,6 +2791,7 @@
     if (MOL.src && MOL.src.rcsb) t.push('The simulation snapshot could not be loaded, so this is the deposited PDB structure without the bilayer.');
     if (g === 'subunit') t.push(subunitNote(MOL.src));
     else if (g && MOL.src && MOL.con[g] === null) t.push('Contact data for this entry could not be loaded.');
+    else if (PROPS['prop:' + g]) t.push('Coloured by ' + PROPS['prop:' + g].text + '.');
     else if (g) t.push('Coloured by average occupancy within 6 Å over the final 800 ns, pale to strong.');
     else if (MOL.src && !MOL.src.rcsb) t.push('Final atomistic snapshot: helices in blue, strands in green, and lipid phosphorus atoms in gold.');
     var d = MOL.exp && MOL.expData;
@@ -3139,6 +3148,7 @@
           }).join('') + '</div>' + (prof ? '<p class="small muted">Each icon shows where the chain\'s residues sit along the bilayer normal: all residues in white, helices in blue, strands in green. The shaded band is the bulk bilayer.</p>' : '') +
           (selc ? '<dl class="facts"><dt>Placement</dt><dd>' + esc(sentence(selc.type.toUpperCase())) + '</dd><dt>Membrane-spanning helices</dt><dd>' + selc.tm_alpha + '</dd><dt>Membrane-spanning strands</dt><dd>' + selc.tm_beta + '</dd>' + (snap ? '' : '<dt>Lipid-facing elements</dt><dd>' + (selc.tm_alpha_lipid + selc.tm_beta_lipid) + '</dd>') + '</dl>' +
             '<div id="chain-view" class="stack"><p class="muted">Loading the chain analysis…</p></div>' : '<p class="small muted">Choose a chain for its membrane placement, topology and contacts along its sequence.</p>')) + '</section>' +
+          (snap ? snapPlacement(snap) + snapPore(snap, fl) : '') +
           '<section class="panel stack" id="dyn" hidden><h2>Coarse-grained Molecular Dynamics Simulation</h2><div class="well herowell dyn-well"><img class="heroimg' + (fl ? ' flipped' : '') + '" src="' + (imgUrl('pdbhero', pdb) || PH) + '"' + fbAttr('pdbhero', pdb) + ' alt="" onerror="mpmFb(this)">' +
           '<button type="button" class="btn mol-open" id="dyn-open"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4v12l10-6z" fill="currentColor"/></svg>Play the simulation</button></div>' +
           '<div class="btns dyn-ctl" hidden><button type="button" class="btn ghost" id="dyn-play">Pause</button></div><p class="small muted dyn-status"></p></section>' +
@@ -3187,6 +3197,28 @@
   var AA_GROUPS = [['KR', '#2f6fd0', 'Positive'], ['H', '#5b9ae0', 'His'], ['DE', '#c43c4b', 'Negative'], ['AILV', null, 'Hydrophobic'],
     ['FWY', '#7a4fc4', 'Aromatic'], ['CM', '#c09000', 'Sulphur'], ['STNQ', '#17946b', 'Polar'], ['GP', '#e07b1a', 'Gly, Pro']];
   function aaCol(a, ink) { for (var k = 0; k < AA_GROUPS.length; k++) if (AA_GROUPS[k][0].indexOf(a) >= 0) return AA_GROUPS[k][1] || ink || 'var(--ink)'; return ink || 'var(--ink)'; }  var OVERLAYS = [['Secondary structure', null], ['Lipids', 'lipids'], ['Tails', 'group=Tail'], ['Heads', 'group=Head'], ['Solvent', 'group=Solvent'], ['Upper leaflet', 'leaflet=a'], ['Lower leaflet', 'leaflet=b']];
+  /* colourings that come from the sequence alone, for every entry: Kyte-Doolittle hydropathy, and formal charge with
+     histidine apart. "of" gives 0 to 1 along the colours; 0.5 is neutral */
+  var KD_HYD = { ILE: 4.5, VAL: 4.2, LEU: 3.8, PHE: 2.8, CYS: 2.5, MET: 1.9, ALA: 1.8, GLY: -0.4, THR: -0.7, SER: -0.8, TRP: -0.9, TYR: -1.3, PRO: -1.6, HIS: -3.2, GLU: -3.5, GLN: -3.5, ASP: -3.5, ASN: -3.5, LYS: -3.9, ARG: -4.5 };
+  var RES3 = { HSD: 'HIS', HSE: 'HIS', HSP: 'HIS', CYX: 'CYS', MSE: 'MET' };
+  function res3(r) { return RES3[r.resName] || r.resName; }
+  var PROPS = {
+    'prop:hydropathy': { cols: ['#2c7fb8', '#f7f7f5', '#c2660a'], ends: ['Hydrophilic', 'Hydrophobic'], text: 'hydrophobicity (Kyte–Doolittle scale)',
+      of: function (r) { var v = KD_HYD[res3(r)]; return v == null ? 0.5 : (v + 4.5) / 9; } },
+    'prop:charge': { cols: ['#c43c4b', '#f7f7f5', '#2f6fd0'], ends: ['Negative', 'Positive'], text: 'charge: Lys and Arg blue, Asp and Glu red, His pale blue',
+      of: function (r) { var a = res3(r); return a === 'LYS' || a === 'ARG' ? 1 : a === 'ASP' || a === 'GLU' ? 0 : a === 'HIS' ? 0.7 : 0.5; } }
+  };
+  OVERLAYS.push(['Hydrophobicity', 'prop:hydropathy'], ['Charge', 'prop:charge']);
+  var CONTACT_OV = OVERLAYS.filter(function (o) { return o[1] && !PROPS[o[1]]; });
+  function propCol(ov, r) { return gradCol(ov, r ? PROPS[ov].of(r) : 0.5); }
+  function gradCol(ov, v) {
+    var c = PROPS[ov].cols;
+    return 'color-mix(in oklab, ' + (v < 0.5 ? c[0] : c[2]) + ' ' + Math.round(Math.abs(v - 0.5) * 200) + '%, ' + c[1] + ')';
+  }
+  function ovKey(ov, ends) {
+    var P = PROPS[ov];
+    return '<div class="ct-key" aria-hidden="true"><span>' + (P ? P.ends[0] : ends[0]) + '</span><i class="seq-key"' + (P ? ' style="background:linear-gradient(to right,' + P.cols.join(',') + ')"' : '') + '></i><span>' + (P ? P.ends[1] : ends[1]) + '</span></div>';
+  }
   /* named apart from the lipid-contacts panel's BEADS further down, which would otherwise replace this list (var hoisting) */
   var SEQ_BEADS = ['Choline', 'Phosphate', 'Glycerol', 'Tail_1', 'Tail_2', 'Tail_3', 'Tail_4'];
   function loadYaml() {
@@ -3231,9 +3263,38 @@
       s.order.forEach(function (r) {
         for (var i = r[1]; i < r[1] + r[2]; i++) { var o = first[r[0]][i]; if (r[3] > 1) { o = Object.assign({}, o); o.chainInstance = String(r[3]); o.x = o.y = o.z = ''; } rows.push(o); }
       });
-      return { topo: null, snapshot: true, th: s.th, csv: { head: ['chainID', 'resName', 'resSeq', 'iCode', 'DSSP', 'x', 'y', 'z'].concat(SNAP_COLS.map(function (k) { return k[1]; })), rows: rows },
+      return { topo: null, snapshot: true, th: s.th, place: s.place, pore: s.pore, csv: { head: ['chainID', 'resName', 'resSeq', 'iCode', 'DSSP', 'x', 'y', 'z'].concat(SNAP_COLS.map(function (k) { return k[1]; })), rows: rows },
         chains: s.chains.map(function (c) { return { chainID: c.id, count: c.copies, type: c.type, tm_alpha: c.tm_alpha, tm_beta: c.tm_beta }; }) };
     }).catch(function () { return { topo: null, csv: null }; });
+  }
+  /* how an entry with no simulation sits in its membrane, and the way through it if there is one (snapshot.py) */
+  function snapPlacement(d) {
+    var p = d.place || {}, f = [], n = d.chains.reduce(function (a, c) { return a + (c.tm_alpha + c.tm_beta) * c.count; }, 0);
+    if (n) f.push(['Membrane crossings', n + ', in ' + d.chains.reduce(function (a, c) { return a + (c.tm_alpha + c.tm_beta ? c.count : 0); }, 0) + (d.chains.filter(function (c) { return c.tm_alpha + c.tm_beta; }).length === 1 && d.chains.filter(function (c) { return c.tm_alpha + c.tm_beta; })[0].count === 1 ? ' chain' : ' chains')]);
+    if (p.tilt != null) f.push(['Helix tilt', p.tilt.toFixed(1) + '° for the bundle as a whole']);
+    if (p.energy != null) f.push(['MemPrO energy', p.energy.toFixed(1).replace('-', '−') + (p.residues ? ' (' + (p.energy / p.residues).toFixed(2).replace('-', '−') + ' a residue in the membrane)' : '')]);
+    if (p.beside) f.push(['Predicted thickness', p.beside.toFixed(1) + ' Å beside the protein (MemPrOD)']);
+    if (!f.length) return '';
+    return '<section class="panel stack"><h2>Placement in the membrane</h2><dl class="facts">' + f.map(function (x) { return '<dt>' + x[0] + '</dt><dd>' + x[1] + '</dd>'; }).join('') + '</dl>' +
+      (p.energy > 0 ? '<p class="small"><b>Needs checking.</b> MemPrO’s energy is above zero, so it found no pose where this structure clearly prefers the membrane.</p>' : '') +
+      (p.beside ? '<p class="small muted">MemPrOD’s thickness is a prediction. Across 1,303 entries it ranks proteins much as the simulations do (rank correlation 0.66), but it understates how far they thin the membrane.</p>' : '') + '</section>';
+  }
+  function snapPore(d, fl) {
+    var P = d.pore; if (!P) return '';
+    var S = 6, H = 0, pts = P.r.map(function (r, i) { return r == null ? null : [r, (P.z0 + i * P.dz) * (fl ? -1 : 1)]; }).filter(Boolean).sort(function (a, b) { return b[1] - a[1]; });
+    var zm = 21, mx = Math.min(16, Math.max(5, Math.max.apply(null, pts.map(function (q) { return q[0]; })))), cx = 60 + mx * S, W = cx + mx * S + 190; H = 2 * zm * S + 34;
+    function X(r) { return (cx + Math.max(-mx, Math.min(mx, r)) * S).toFixed(1); } function Y(z) { return (14 + (zm - z) * S).toFixed(1); }
+    var at = P.at * (fl ? -1 : 1), t = d.th.bulk_thickness / 2;
+    var h = '<svg class="pore" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="Radius of the way through the protein at each depth in the membrane">' +
+      '<rect x="44" y="' + Y(Math.min(zm, t)) + '" width="' + (2 * mx * S + 32) + '" height="' + (2 * Math.min(zm, t) * S).toFixed(1) + '" fill="var(--tint)"/>' +
+      '<path d="M' + pts.map(function (q) { return X(-q[0]) + ',' + Y(q[1]); }).join(' L') + ' L' + pts.slice().reverse().map(function (q) { return X(q[0]) + ',' + Y(q[1]); }).join(' L') + ' Z" fill="var(--surface)" stroke="var(--ss-helix)" stroke-width="2"/>' +
+      '<g font-size="11" fill="var(--muted)">' + [-20, -10, 0, 10, 20].map(function (z) { return '<text x="38" y="' + (+Y(z) + 4) + '" text-anchor="end">' + (z > 0 ? '+' : z < 0 ? '−' : '') + Math.abs(z) + '</text>'; }).join('') +
+      '<line x1="' + X(-5) + '" x2="' + X(5) + '" y1="' + (H - 12) + '" y2="' + (H - 12) + '" stroke="currentColor"/><text x="' + cx + '" y="' + (H - 1) + '" text-anchor="middle">10 Å</text></g>' +
+      '<line x1="' + X(P.min) + '" x2="' + (cx + mx * S + 24) + '" y1="' + Y(at) + '" y2="' + Y(at) + '" stroke="var(--heat-pos)" stroke-dasharray="3 3"/><g font-size="12" fill="var(--ink)"><text x="' + (cx + mx * S + 28) + '" y="' + (+Y(at) + 4) + '" font-weight="700">' + P.min.toFixed(1) + ' Å radius</text>' +
+      '<text x="' + (cx + mx * S + 28) + '" y="' + (+Y(at) + 20) + '" fill="var(--muted)">narrowest point</text></g></svg>';
+    return '<section class="panel stack"><h2>Way through the protein</h2><p>The widest way from one side of the membrane to the other narrows to a radius of <b>' + P.min.toFixed(1) + ' Å</b>, ' +
+      (Math.abs(at) < 1 ? 'at the membrane’s centre' : Math.abs(at).toFixed(0) + ' Å ' + (at > 0 ? 'above' : 'below') + ' the membrane’s centre') + (P.min < 1.4 ? ', slightly too narrow for water (1.4 Å)' : ', wide enough for water (1.4 Å)') + '. Residues there: ' + esc(P.line.join(', ')) + '.</p><div class="scroll">' + h + '</div>' +
+      '<p class="small muted">Depth in Å from the membrane’s centre, up the page. Measured in the starting snapshot with no ligands or cofactors, so a space that one of them fills can look like a pore. The method matches HOLE to within a few hundredths of an ångström on open channels.</p></section>';
   }
   /* the density of each chain's residues across the bilayer, as the simulations' records hold it */
   function snapProf(d) {
@@ -3414,7 +3475,7 @@
        contact averaged over about a helical turn (five residues), its fill each residue's own contact; loops thicken
        and redden where they touch. The shapes below stay on top, invisible, for hover and selection. */
     if (ov) {
-      var vOf = function (i) { return rows[i] ? Math.max(0, Math.min(1, parseFloat(rows[i][ov]) || 0)) : 0; };
+      var prop = PROPS[ov], vOf = function (i) { return prop ? 0.45 : rows[i] ? Math.max(0, Math.min(1, parseFloat(rows[i][ov]) || 0)) : 0; };
       var outl = '', fill = '';
       shapes.forEach(function (sh) {
         var k = sh.k, el = k === 'helix' || k === 'strand', col = k === 'helix' ? 'var(--ss-helix)' : 'var(--ss-strand)';
@@ -3425,7 +3486,8 @@
           var v = (vOf(i) + vOf(r2[j + 1])) / 2, t = 0, n = 0;
           for (var q = -2; q <= 2; q++) if (r2[j + q] != null) { t += vOf(r2[j + q]); n++; }
           var seg = 'x1="' + X(p0[0]) + '" y1="' + Y(p0[1]) + '" x2="' + X(p1[0]) + '" y2="' + Y(p1[1]) + '"', heat = 'color-mix(in oklab, var(--heat-pos) ' + Math.round(v * 100) + '%, ';
-          if (el) { var w = 4 + 10 * t / n; outl += '<line class="topo-tube" ' + seg + ' style="stroke:' + col + ';stroke-width:' + (w + 3).toFixed(1) + '"/>'; fill += '<line class="topo-tube" ' + seg + ' style="stroke:' + heat + 'var(--surface));stroke-width:' + w.toFixed(1) + '"/>'; last = [p0, p1, w]; }
+          if (prop) { var pc = propCol(ov, rows[i]), pw = el ? 8.5 : 3; outl += '<line class="topo-tube" ' + seg + ' style="stroke:' + (el ? col : 'var(--muted)') + ';stroke-width:' + (pw + (el ? 3 : 1.2)).toFixed(1) + '"/>'; fill += '<line class="topo-tube" ' + seg + ' style="stroke:' + pc + ';stroke-width:' + pw + '"/>'; if (el) last = [p0, p1, pw]; }
+          else if (el) { var w = 4 + 10 * t / n; outl += '<line class="topo-tube" ' + seg + ' style="stroke:' + col + ';stroke-width:' + (w + 3).toFixed(1) + '"/>'; fill += '<line class="topo-tube" ' + seg + ' style="stroke:' + heat + 'var(--surface));stroke-width:' + w.toFixed(1) + '"/>'; last = [p0, p1, w]; }
           else if (v > 0.02) fill += '<line class="topo-tube" ' + seg + ' style="stroke:' + heat + 'var(--muted));stroke-width:' + (1.5 + 3.5 * v).toFixed(1) + '"/>';
         }
         /* a strand ends in an arrowhead */
@@ -3533,6 +3595,7 @@
   }
   function resFill(r, ov) {
     if (!ov) return isHelix(r.DSSP) ? ['var(--ss-helix)', 1] : isStrand(r.DSSP) ? ['var(--ss-strand)', 1] : ['var(--surface)', 0];
+    if (PROPS[ov]) return [propCol(ov, r), Math.abs(PROPS[ov].of(r) - 0.5) > 0.36 ? 1 : 0];
     var v = Math.min(1, Math.max(0, parseFloat(r[ov]) || 0)), t = v;
     return v < 0.005 ? ['var(--surface)', 0] : ['color-mix(in oklab, var(--heat-pos) ' + Math.round(t * 100) + '%, var(--surface))', t > 0.62 ? 1 : 0];
   }
@@ -3558,7 +3621,7 @@
     var ss = isHelix(r.DSSP) ? 'Helix' : isStrand(r.DSSP) ? 'Strand' : 'Loop', z = snZ(r);
     var h = '<b>' + esc(r.resName) + ' ' + esc(r.resSeq) + '</b> <span class="muted">' + ss + (t ? ' · ' + t : '') + (isFinite(z) ? ' · ' + (z > 0 ? '+' : '') + z.toFixed(1) + ' Å' : '') + '</span>';
     if (near) h += '<p class="rc-other">Closeness in the starting snapshot: full within 4 Å of lipid or 3 Å of water</p>';
-    h += OVERLAYS.slice(1).map(function (o) {
+    h += CONTACT_OV.map(function (o) {
       var v = Math.round(100 * Math.min(1, Math.max(0, parseFloat(r[o[1]]) || 0)));
       return '<div class="rc-row"><span>' + o[0] + '</span><i><b style="width:' + v + '%"></b></i><span>' + (near ? '' : v + '%') + '</span></div>';
     }).join('');
@@ -3863,7 +3926,7 @@
           (VIEWS.length ? '<h3>Chain ' + esc(chain) + '</h3>' + (VIEWS.length > 1 ? '<div class="seg" role="group" aria-label="View">' + VIEWS.map(function (v) { return '<button type="button" data-cvv="' + v[0] + '" aria-pressed="' + (v[0] === cv.view) + '">' + v[1] + '</button>'; }).join('') + '</div>' : '') +
             '<p class="small muted">' + BLURB[cv.view] + '</p>' +
             '<div class="seg" role="group" aria-label="Overlay">' + OVERLAYS.map(function (o, i) { return '<button type="button" data-ov="' + i + '" aria-pressed="' + (i === cv.ov) + '">' + o[0] + '</button>'; }).join('') + '</div>' +
-            (cv.view !== 'topo' && ovk ? '<div class="ct-key" aria-hidden="true"><span>' + KEY[0] + '</span><i class="seq-key"></i><span>' + KEY[1] + '</span></div>' : '') +
+            (ovk && (cv.view !== 'topo' || PROPS[ovk]) ? ovKey(ovk, KEY) : '') +
             '<div class="topo-box scroll">' + (cv.view === 'snake' ? snakeSvg(rows, th, ovk, cv.sel) : cv.view === 'wheel' ? wheelSvg(rows, ovk, cv.sel, th) : topoSvg(ct, rows, th, ovk, cv.sel)) + '</div>' : '') +
           '<p class="small" id="cv-sel">' + selText() + '</p>' +
           (rows.length ? '<h3>Sequence view</h3><p class="small muted">' + (d.snapshot ? 'How close each residue is to lipid (strong within 4 Å, pale beyond 8 Å) and water (3 Å, 6 Å) in the starting snapshot, averaged over identical chains.' : 'Contacts along the sequence, as the share of the simulation each residue spends within 6 Å of each group: pale is rarely, strong is always.') + ' Helices are blue, strands green. Click a residue to select it; shift-click to extend the selection.</p><div class="ct-key" aria-hidden="true"><span>' + (d.snapshot ? 'far' : '0%') + '</span><i class="seq-key"></i><span>' + (d.snapshot ? 'close' : '100%') + '</span></div>' + seqSvgs(rows, tracks, cv.sel) : '');
@@ -3872,8 +3935,8 @@
         var svgEl = host.querySelector('.topo-box svg'), zc = host.querySelector('.zoom-ctl');
         if (svgEl && zc) {
           var vname = { topo: 'Topology', snake: 'Snake plot', wheel: 'Top view' }[cv.view], oname = OVERLAYS[cv.ov][0];
-          var meta = { title: PID(pdb) + ' chain ' + chain + ' \u00b7 ' + vname, sub: (ovk ? 'Coloured by ' + (d.snapshot ? 'closeness to ' + oname.toLowerCase() : oname.toLowerCase() + ' contact') : 'Coloured by secondary structure') + (cv.view === 'wheel' ? ' \u00b7 viewed from the upper leaflet' : '') + (d.snapshot ? ' \u00b7 CCD2MD starting snapshot in a DPPC bilayer, not a simulation' : ' \u00b7 MemProtMD coarse-grained simulation in a DPPC bilayer'),
-            url: 'stansfeldlab.github.io/memprotmd/#/ref/PDB/' + pdb + '/chain/' + chain, file: pdb + '_' + chain + '_' + slug(vname) + '_' + slug(oname), key: ovk ? 'heat' : (cv.view === 'topo' ? null : 'ss'), keyLabel: ovk ? oname + (d.snapshot ? ' closeness' : ' contact') : '', read: cv.view === 'topo' ? 0.2 : 0.16 };
+          var meta = { title: PID(pdb) + ' chain ' + chain + ' \u00b7 ' + vname, sub: (PROPS[ovk] ? 'Coloured by ' + PROPS[ovk].text : ovk ? 'Coloured by ' + (d.snapshot ? 'closeness to ' + oname.toLowerCase() : oname.toLowerCase() + ' contact') : 'Coloured by secondary structure') + (cv.view === 'wheel' ? ' \u00b7 viewed from the upper leaflet' : '') + (d.snapshot ? ' \u00b7 CCD2MD starting snapshot in a DPPC bilayer, not a simulation' : ' \u00b7 MemProtMD coarse-grained simulation in a DPPC bilayer'),
+            url: 'stansfeldlab.github.io/memprotmd/#/ref/PDB/' + pdb + '/chain/' + chain, file: pdb + '_' + chain + '_' + slug(vname) + '_' + slug(oname), key: PROPS[ovk] ? ovk : ovk ? 'heat' : (cv.view === 'topo' ? null : 'ss'), keyLabel: PROPS[ovk] ? oname : ovk ? oname + (d.snapshot ? ' closeness' : ' contact') : '', read: cv.view === 'topo' ? 0.2 : 0.16 };
           var lay = plotLayout(svgEl, true, meta.read), tmeta = { title: PID(pdb) + ' chain ' + chain + ' residues', sub: d.snapshot ? 'Every residue of the chain in the CCD2MD starting snapshot. Columns show closeness: 100% within 4 Å of lipid (3 Å of water), 0% beyond 8 Å (6 Å)' : 'Every residue of the chain in the simulation', url: meta.url, file: pdb + '_' + chain + '_residues' };
           var items = [['Plot as SVG', function () { plotSvgFile(svgEl, meta); }], ['Plot as PDF, one A4 page', function () { return plotPdfFile(svgEl, meta, false); }]];
           if (lay.n > 1) items.push(['Plot as PDF, ' + lay.n + ' A4 pages at a readable size', function () { return plotPdfFile(svgEl, meta, true); }]);
@@ -4738,8 +4801,8 @@
           var zc = box.previousElementSibling;
           if (svgEl && zc && zc.classList.contains('zoom-ctl')) {
             var vname = { topo: 'Topology', snake: 'Snake plot', wheel: 'Top view' }[st.view], oname = OVERLAYS[st.ov][0], ovk = OVERLAYS[st.ov][1];
-            var meta = { title: PID(P[i]) + ' chain ' + st.ch[i] + ' \u00b7 ' + vname, sub: (ovk ? 'Coloured by ' + oname.toLowerCase() + ' contact' : 'Coloured by secondary structure') + (st.view === 'wheel' ? ' \u00b7 viewed from the upper leaflet' : '') + ' \u00b7 MemProtMD coarse-grained simulation in a DPPC bilayer',
-              url: 'stansfeldlab.github.io/memprotmd/#/ref/PDB/' + P[i] + '/chain/' + st.ch[i], file: P[i] + '_' + st.ch[i] + '_' + slug(vname) + '_' + slug(oname), key: ovk ? 'heat' : (st.view === 'topo' ? null : 'ss'), keyLabel: ovk ? oname + ' contact' : '', read: st.view === 'topo' ? 0.2 : 0.16 };
+            var meta = { title: PID(P[i]) + ' chain ' + st.ch[i] + ' \u00b7 ' + vname, sub: (PROPS[ovk] ? 'Coloured by ' + PROPS[ovk].text : ovk ? 'Coloured by ' + oname.toLowerCase() + ' contact' : 'Coloured by secondary structure') + (st.view === 'wheel' ? ' \u00b7 viewed from the upper leaflet' : '') + ' \u00b7 MemProtMD coarse-grained simulation in a DPPC bilayer',
+              url: 'stansfeldlab.github.io/memprotmd/#/ref/PDB/' + P[i] + '/chain/' + st.ch[i], file: P[i] + '_' + st.ch[i] + '_' + slug(vname) + '_' + slug(oname), key: PROPS[ovk] ? ovk : ovk ? 'heat' : (st.view === 'topo' ? null : 'ss'), keyLabel: PROPS[ovk] ? oname : ovk ? oname + ' contact' : '', read: st.view === 'topo' ? 0.2 : 0.16 };
             var lay = plotLayout(svgEl, true, meta.read), items = [['Plot as SVG', function () { plotSvgFile(svgEl, meta); }], ['Plot as PDF, one A4 page', function () { return plotPdfFile(svgEl, meta, false); }]];
             if (lay.n > 1) items.push(['Plot as PDF, ' + lay.n + ' A4 pages at a readable size', function () { return plotPdfFile(svgEl, meta, true); }]);
             var w = document.createElement('div'); w.innerHTML = dlMenu(items); zc.insertBefore(w.firstChild, zc.firstChild); dlWire(zc, items);
@@ -4763,7 +4826,7 @@
           (pair() ? alignPanel(pair(), st) : '') +
           '<section class="panel stack"><h2>Plots</h2>' + (function () { var v = views(); return v.length > 1 ? '<div class="seg" role="group" aria-label="View">' + v.map(function (x) { return '<button type="button" data-cmpv="' + x[0] + '" aria-pressed="' + (x[0] === st.view) + '">' + x[1] + '</button>'; }).join('') + '</div>' : ''; })() +
           '<div class="seg" role="group" aria-label="Overlay">' + OVERLAYS.map(function (o, k) { return '<button type="button" data-cmpo="' + k + '" aria-pressed="' + (k === st.ov) + '">' + o[0] + '</button>'; }).join('') + '</div>' +
-          (st.view !== 'topo' && OVERLAYS[st.ov][1] ? '<div class="ct-key" aria-hidden="true"><span>0%</span><i class="seq-key"></i><span>100%</span></div>' : '') + plot(0) + plot(1) + '</section></div>';
+          (OVERLAYS[st.ov][1] && (st.view !== 'topo' || PROPS[OVERLAYS[st.ov][1]]) ? ovKey(OVERLAYS[st.ov][1], ['0%', '100%']) : '') + plot(0) + plot(1) + '</section></div>';
         if (pair()) alignWire(pair(), st, function () { var y = window.scrollY; paint(); window.scrollTo(0, y); });
         wirePlots();
         var lc = host.querySelector('.cmp-chart');
