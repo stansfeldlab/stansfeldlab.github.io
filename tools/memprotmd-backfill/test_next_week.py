@@ -1,6 +1,8 @@
 import unittest
 
-from next_week import choose, tried, wednesdays
+import datetime
+
+from next_week import choose, running, tried, wednesdays
 
 
 class T(unittest.TestCase):
@@ -15,6 +17,14 @@ class T(unittest.TestCase):
                 ['in_progress', '', 'MemProtMD weekly: 2026-07-08']]
         self.assertEqual(tried(runs), {'2026-07-29': ['success'], '2026-07-22': ['failure'],
                                        '2026-07-15': ['failure'], '2026-07-08': ['in_progress']})
+
+    def test_a_hung_screen_stops_holding_the_backfill_up(self):
+        now = datetime.datetime(2026, 12, 26, 17, 0, tzinfo=datetime.timezone.utc)
+        fresh, hung = '2026-12-26T16:30:00Z', '2026-12-26T12:00:00Z'
+        self.assertTrue(running([('in_progress', fresh)], now))
+        self.assertFalse(running([('in_progress', hung)], now))
+        self.assertFalse(running([('completed', fresh)], now))
+        self.assertTrue(running([('in_progress', hung), ('queued', fresh)], now))
 
     def test_choose(self):
         dates = ['2026-07-29', '2026-07-22', '2026-07-15']

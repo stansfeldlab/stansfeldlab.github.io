@@ -10,7 +10,9 @@ Which weeks are done is read from the runs themselves: a "MemProtMD weekly" run'
 machine part-way through.
 
 Nothing is started while
-  * a weekly run is going: one screen at a time, so the builds of one week finish before the next arrives;
+  * a weekly run is going: one screen at a time, so the builds of one week finish before the next arrives. A run
+    stuck for more than STALE hours (MemPrO occasionally hangs on one structure) is not counted, or one hung screen
+    would stop the backfill for good;
   * builds elsewhere leave less than ROOM of GitHub's machines free: the Wednesday pipeline and the CCD2MD fill
     (tools/memprotmd-fill) come first.
 
@@ -26,6 +28,7 @@ import subprocess
 LAST = datetime.date(2026, 7, 29)      # the Wednesday before the weekly pipeline's own coverage
 FIRST = datetime.date(2020, 1, 1)      # the 2020s: where the membrane protein structures are
 ROOM = 6                               # machines that must be free
+STALE = 4                              # hours after which a running screen no longer holds the backfill up
 RETRIES = 2
 TITLE = 'MemProtMD weekly'
 
@@ -54,6 +57,14 @@ def tried(runs):
     return out
 
 
+def running(runs, now):
+    """Is a weekly screen going, not counting one that has hung?"""
+    for status, started in runs:
+        if status != 'completed' and (now - datetime.datetime.fromisoformat(started)).total_seconds() < STALE * 3600:
+            return True
+    return False
+
+
 def choose(dates, done, busy, free, weeks):
     if busy:
         return [], 'a weekly screen is already running'
@@ -72,8 +83,8 @@ def choose(dates, done, busy, free, weeks):
 
 def main(out, first, weeks):
     runs = api('actions/workflows/memprotmd-weekly.yml/runs?per_page=100',
-               '.workflow_runs[]|[.status,(.conclusion//""),.display_title]|@tsv')
-    busy = any(r[0] != 'completed' for r in runs)
+               '.workflow_runs[]|[.status,(.conclusion//""),.display_title,.run_started_at]|@tsv')
+    busy = running([(r[0], r[3]) for r in runs], datetime.datetime.now(datetime.timezone.utc))
     builds = api('actions/workflows/memprotmd-systems.yml/runs?per_page=30',
                  '.workflow_runs[]|select(.status!="completed")|[.id]|@tsv')
     used = 0
