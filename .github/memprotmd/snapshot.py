@@ -1,0 +1,300 @@
+#!/usr/bin/env python3
+"""Topology, snake plots and top views for entries with no MemProtMD simulation yet, from their CCD2MD DPPC system.
+
+The site draws those plots from a per-residue table of secondary structure, position and lipid contact. An entry
+waiting for its simulation (index.json "pending") has no such table, so this makes a stand-in from the one frame of
+its built system (ccd2md/dppc in the bucket, the file the 3D view shows, so heights and which way up agree with it):
+
+  memprotmd/data/snapshot/<entry>.json   per chain: residue names and numbers, DSSP, CA position (z from the bilayer
+                                         centre) and closeness to lipid and water; the bilayer's thickness
+  memprotmd/data/snapshot/index.json     the entries that have one, with the build each came from
+
+Closeness to lipid is 1 within 4 Å of a lipid's heavy atoms, 0 beyond 8 Å and linear between; to water, 1 within 3 Å
+and 0 beyond 6 Å, from the full system (structure.pdb), as the 3D view's file has no water. Both are averaged over
+chains with the same sequence. It is not a share of simulation time, and the lipids have hardly relaxed, so the site labels it as the
+starting snapshot, and the Statistics page and alignments do not read these files.
+
+Checked on 56 entries that also have a 1 µs simulation (26 December 2026): 770 of the 775 membrane-spanning segments
+found, residue depths within 2.5 Å (median), 86% agreement on which residues in the membrane face lipid, and 81% on
+which residues face solvent (77% of those in the membrane; about 65% would agree by chance).
+
+To keep the files small, a chain's columns are packed (app.js snapData unpacks them): "res" one-letter names; "num"
+runs of residue numbers, "31:78,79A"; "xyz" two characters a value (see pack()); closeness one letter a residue, "A" (0)
+to "U" (1) in 21 levels. "order" lists the system's residues in file order as [chain, first residue, count, copy], which
+is how the 3D view's files number them.
+
+An entry's file is made again when its build changes, and removed once its simulation is on the site.
+
+  python snapshot.py SITE [--only=pdb_000022re,...] [--force]
+"""
+import collections
+import csv
+import gzip
+import io
+import json
+import os
+import sys
+import tempfile
+from concurrent.futures import ProcessPoolExecutor
+
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from align import tm_spans  # noqa: E402  (the site's own rules for membrane elements)
+from residues import fetch  # noqa: E402
+
+VERSION = 1
+BUCKET = 'https://memprotmd-data.s3.eu-north-1.amazonaws.com/pdb/'
+BUILT = 'ccd2md/dppc'
+ONE = dict(ALA='A', ARG='R', ASN='N', ASP='D', CYS='C', GLN='Q', GLU='E', GLY='G', HIS='H', ILE='I', LEU='L', LYS='K', MET='M', PHE='F',
+           PRO='P', SER='S', THR='T', TRP='W', TYR='Y', VAL='V', HSD='H', HSE='H', HSP='H', CYX='C', MSE='M')
+DIGITS = ''.join(chr(c) for c in range(35, 127) if c != 92)     # 91 characters that JSON leaves alone
+HEAD = set('N C11 C12 C13 C14 C15 P O11 O12 O13 O14'.split())
+GLYCEROL = set('C1 C2 C3 O21 O22 O31 O32 C21 C31'.split())
+LIPID, WATER = (4.0, 8.0), (3.0, 6.0)       # Å: full closeness within the first, none beyond the second
+SAME = 0.95                # of residues shared, for two chains to count as copies
+
+
+def read_system(text):
+    """(residues, lipids): [(name, [(atom, xyz)])] and [(lipid, part, atom, xyz)], heavy atoms only."""
+    prot, lip, cur, last, n = [], [], None, None, -1
+    for l in text.splitlines():
+        if not l.startswith('ATOM'):
+            continue
+        res, atom = l[17:21].strip(), l[12:16].strip()
+        if atom.lstrip('0123456789')[:1] == 'H':
+            continue
+        xyz = (float(l[30:38]), float(l[38:46]), float(l[46:54]))
+        if res in ONE:
+            key = (l[21:27], res)
+            if key != cur or atom == 'N':     # the backbone N opens every residue
+                prot.append((res, []))
+                cur = key
+            prot[-1][1].append((atom, xyz))
+        elif res == 'DPPC':
+            if l[21:27] != last or atom == 'N':
+                n, last = n + 1, l[21:27]
+            lip.append((n, 'head' if atom in HEAD else 'glycerol' if atom in GLYCEROL else 'tail', atom, xyz))
+    return prot, lip
+
+
+def bilayer(lip):
+    """Centre and phosphate-to-phosphate thickness, and which lipids are in the upper leaflet."""
+    owner = np.array([a[0] for a in lip])
+    z = np.array([a[3][2] for a in lip])
+    n = owner.max() + 1
+    tail = np.array([a[1] == 'tail' for a in lip])
+    mean = np.bincount(owner[tail], z[tail], n) / np.maximum(1, np.bincount(owner[tail], minlength=n))
+    p = np.full(n, np.nan)
+    for i, _, atom, xyz in lip:
+        if atom == 'P':
+            p[i] = xyz[2]
+    if np.isnan(p).any():
+        raise ValueError('a lipid has no phosphorus')
+    up = p > mean
+    hi, lo = float(np.median(p[up])), float(np.median(p[~up]))
+    if not 25 < hi - lo < 55:
+        raise ValueError('bilayer thickness %.1f Å' % (hi - lo))
+    return (hi + lo) / 2, hi - lo, up[owner]
+
+
+def near(prot, xyz, limits, box=None):
+    """Each residue's closeness (0 to 1) to a set of atoms, from its nearest heavy atom."""
+    from scipy.spatial import cKDTree
+    full, none = limits
+    atoms = np.array([x for _, at in prot for _, x in at])
+    owner = np.array([i for i, (_, at) in enumerate(prot) for _ in at])
+    if box is not None:
+        atoms, xyz = np.mod(atoms, box), np.mod(xyz, box)
+    d, _ = cKDTree(xyz, boxsize=box).query(atoms, distance_upper_bound=none)
+    best = np.full(len(prot), none)
+    np.minimum.at(best, owner, np.minimum(d, none))
+    return np.clip((none - best) / (none - full), 0, 1)
+
+
+def lipids_near(prot, lip, upper):
+    xyz = np.array([a[3] for a in lip])
+    part = np.array([a[1] for a in lip])
+    return {k: near(prot, xyz[m], LIPID) for k, m in (('lipids', part != ''), ('tail', part == 'tail'), ('head', part == 'head'),
+                                                     ('upper', upper), ('lower', ~upper))}
+
+
+def water_near(full, names):
+    """Closeness to water in the full system, whose residues must be those of the 3D view's file."""
+    prot, _ = read_system(full)
+    if [p[0] for p in prot] != names:
+        raise ValueError('the full system lists other residues')
+    box = next(np.array([float(l[a:a + 9]) for a in (6, 15, 24)]) for l in full.splitlines() if l.startswith('CRYST1'))
+    water = np.array([(float(l[30:38]), float(l[38:46]), float(l[46:54])) for l in full.splitlines()
+                      if l[17:20] == 'SOL' and l[12:16].strip().startswith('O')])
+    if not len(water):
+        raise ValueError('no water in the full system')
+    return near(prot, water, WATER, box)
+
+
+def pack(values):
+    """Å to the nearest 0.1 as two characters each, from -414.0; the last pair stands for a missing value."""
+    out = []
+    for v in values:
+        n = 91 * 91 - 1 if v is None else int(round(v * 10)) + 4140
+        if not 0 <= n < 91 * 91 or (v is not None and n == 91 * 91 - 1):
+            raise ValueError('a coordinate is out of range: %s' % v)
+        out.append(DIGITS[n // 91] + DIGITS[n % 91])
+    return ''.join(out)
+
+
+def runs(nums):
+    out = []
+    for n in nums:
+        if out and n.lstrip('-').isdigit() and out[-1][1] is not None and int(n) == out[-1][1] + 1:
+            out[-1][1] = int(n)
+        else:
+            out.append([n, int(n) if n.lstrip('-').isdigit() else None])
+    return ','.join(a if b is None or str(b) == a else '%s:%d' % (a, b) for a, b in out)
+
+
+def dssp(prot, chain):
+    import mdtraj
+    with tempfile.TemporaryDirectory() as tmp:
+        path, n, prev = os.path.join(tmp, 'p.pdb'), 0, None
+        with open(path, 'w') as f:
+            for i, (res, at) in enumerate(prot):
+                if prev is not None and chain[i] != prev:
+                    f.write('TER\n')
+                prev = chain[i]
+                for a, x in at:
+                    n += 1
+                    f.write('ATOM  %5d %-4s %3s %s%4d    %8.3f%8.3f%8.3f  1.00  0.00           %s\n' % (
+                        n % 100000, ' ' + a if len(a) < 4 else a, res[:3], chr(65 + chain[i] % 26), i % 10000, *x, a[0]))
+            f.write('END\n')
+        s = mdtraj.compute_dssp(mdtraj.load(path, standard_names=False), simplified=False)[0]
+    if len(s) != len(prot):
+        raise ValueError('DSSP gave %d residues for %d' % (len(s), len(prot)))
+    return [c if len(c) == 1 else ' ' for c in s]
+
+
+def copies(first):
+    """Chains with the same sequence and numbering: {chain: the first such chain}."""
+    out = {}
+    for c, keys in first.items():
+        out[c] = next((o for o in dict.fromkeys(out.values())
+                       if len(keys & first[o]) >= SAME * max(len(keys), len(first[o]))), c)
+    return out
+
+
+def table(system, author_map, full):
+    """The file for one entry, from its system as shown (PDB), build/author-map.tsv and the full system (PDB)."""
+    prot, lip = read_system(system)
+    names = list(csv.DictReader(io.StringIO(author_map), delimiter='\t'))
+    if not prot or not lip:
+        raise ValueError('no protein or no DPPC')
+    if len(prot) != len(names):
+        raise ValueError('%d residues, %d in the author map' % (len(prot), len(names)))
+    mid, thick, upper = bilayer(lip)
+    chain = [int(m['output_chain']) for m in names]
+    ss, close = dssp(prot, chain), lipids_near(prot, lip, upper)
+    close['solvent'] = water_near(full, [p[0] for p in prot])
+    cid = [m['auth_asym_id'] or '?' for m in names]
+    num = [m['auth_seq_id'] + (m['pdbx_PDB_ins_code'] or '').strip('?. ') for m in names]
+    first = collections.defaultdict(set)
+    for c, k, (res, _) in zip(cid, num, prot):
+        first[c].add((k, res))
+    same, total = copies(first), collections.defaultdict(list)
+    for i, (c, k) in enumerate(zip(cid, num)):
+        total[same[c], k].append(i)
+    th = {'bulk_mid': 0, 'annular_mid': 0, 'bulk_thickness': round(thick, 1), 'annular_thickness': round(thick, 1), 'snapshot': True}
+    chains, place, order = [], {}, []
+    names = list(dict.fromkeys(cid))
+    centre = np.mean([x for _, at in prot for a, x in at if a == 'CA'], axis=0)
+    for n, c in enumerate(names):
+        at = []
+        for i in range(len(prot)):
+            if cid[i] == c and (n, num[i]) not in place:       # symmetry copies share a chain's name: the first is drawn
+                place[n, num[i]] = len(at)
+                at.append(i)
+        ca = [dict(prot[i][1]).get('CA') for i in at]
+        rows = [{'dssp': ss[i], 'z': None if p is None else p[2] - mid} for i, p in zip(at, ca)]
+        kinds = [s[3] for s in tm_spans(rows, th)]       # T helix, h half helix, B strand
+        helices, strands = kinds.count('T'), kinds.count('B')
+        o = {'id': c, 'copies': round(cid.count(c) / len(at)), 'tm_alpha': helices, 'tm_beta': strands,
+             'res': ''.join(ONE[prot[i][0]] for i in at), 'num': runs([num[i] for i in at]), 'ss': ''.join(ss[i] for i in at),
+             'xyz': pack([None if p is None else v for p in ca for v in ((None,) * 3 if p is None else (p[0] - centre[0], p[1] - centre[1], p[2] - mid))])}
+        level = {}
+        for k, v in close.items():
+            level[k] = [int(round(20 * float(np.mean(v[total[same[c], num[i]]])))) for i in at]
+            o[k] = ''.join(chr(65 + x) for x in level[k])
+        o['type'] = ('membrane spanning' if helices + strands else 'membrane embedded' if kinds
+                     else 'touching' if max(level['lipids']) > 10 else 'no membrane')
+        chains.append(o)
+    copy, prev = collections.Counter(), None
+    for i, (c, k) in enumerate(zip(cid, num)):
+        n = names.index(c)
+        j = place[n, k]
+        copy[n, k] += 1
+        if prev == (n, j - 1, copy[n, k]):
+            order[-1][2] += 1
+        else:
+            order.append([n, j, 1, copy[n, k]])
+        prev = (n, j, copy[n, k])
+    return {'v': VERSION, 'th': th, 'chains': chains, 'order': order}
+
+
+def get(url):
+    raw = fetch(url)
+    return gzip.decompress(raw) if raw and raw[:2] == b'\x1f\x8b' else raw
+
+
+def work(args):
+    pid, have, path = args
+    base = BUCKET + pid + '/' + BUILT + '/'
+    try:
+        meta = json.loads(get(base + 'metadata.json') or b'{}')
+        if meta.get('status') != 'validated':
+            return pid, None, 'no validated CCD2MD DPPC system'
+        view = (meta.get('viewer') or {}).get('path')
+        run = '%s|%s' % (VERSION, next((f['sha256'][:16] for f in meta.get('files', []) if f['path'] == view), (meta.get('build') or {}).get('run')))
+        if run == have:
+            return pid, run, 'same'
+        system, names, full = (get(base + f) for f in (view, 'build/author-map.tsv', meta.get('coordinate_target') or 'structure.pdb'))
+        if not system or not names or not full:
+            return pid, None, 'a file is missing'
+        out = table(system.decode('utf-8', 'replace'), names.decode(), full.decode('utf-8', 'replace'))
+        out['entry'] = pid
+        with open(path, 'w') as f:
+            json.dump(out, f, separators=(',', ':'))
+        return pid, run, None
+    except Exception as e:                    # one bad file must not stop the run
+        return pid, None, '%s: %s' % (type(e).__name__, str(e)[:120])
+
+
+def main(site, only=None, force=False):
+    pending = json.load(open(os.path.join(site, 'data', 'index.json'))).get('pending') or []
+    base = os.path.join(site, 'data', 'snapshot')
+    os.makedirs(base, exist_ok=True)
+    index = os.path.join(base, 'index.json')
+    old = json.load(open(index))['entries'] if os.path.exists(index) else {}
+    todo = [p for p in pending if not only or p in only]
+    new, made, why = {p: r for p, r in old.items() if p in pending}, 0, {}
+    with ProcessPoolExecutor(4) as ex:
+        for p, run, note in ex.map(work, [(p, None if force else old.get(p), os.path.join(base, p + '.json')) for p in todo], chunksize=2):
+            if run:
+                new[p] = run
+                made += note is None
+            else:
+                why[p] = note
+    for name in os.listdir(base):             # its simulation has arrived, or it was taken off the site
+        if name.startswith('pdb_') and name[:-5] not in new:
+            os.remove(os.path.join(base, name))
+    with open(index, 'w') as f:
+        json.dump({'version': VERSION, 'entries': dict(sorted(new.items()))}, f, separators=(',', ':'))
+    print('Snapshot tables: %d made, %d in all, of %d entries without a simulation' % (made, len(new), len(pending)))
+    for p, n in why.items():
+        print('  not made: %s  %s' % (p, n))
+    return 0 if len(why) <= max(5, len(todo) // 10) else 1
+
+
+if __name__ == '__main__':
+    a = [x for x in sys.argv[1:] if not x.startswith('--')]
+    opt = dict(x[2:].split('=', 1) if '=' in x else (x[2:], '1') for x in sys.argv[1:] if x.startswith('--'))
+    sys.exit(main(a[0], set(opt['only'].split(',')) if 'only' in opt else None, 'force' in opt))

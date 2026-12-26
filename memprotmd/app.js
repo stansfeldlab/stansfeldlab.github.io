@@ -1692,7 +1692,7 @@
         function next() {
           var p = queue.shift(); if (!p) return Promise.resolve();
           return chainData(simBase(p)).then(function (d) {
-            if (d && d.csv) { if (!head) head = d.csv.head.filter(function (h) { return h && h !== 'lipids'; }); d.csv.rows.forEach(function (r) { rows.push([p].concat(head.map(function (h) { return csvCell(r[h]); })).join(',')); }); } else failed++;
+            if (d && d.csv && !d.snapshot) { if (!head) head = d.csv.head.filter(function (h) { return h && h !== 'lipids'; }); d.csv.rows.forEach(function (r) { rows.push([p].concat(head.map(function (h) { return csvCell(r[h]); })).join(',')); }); } else failed++;
           }).catch(function () { failed++; }).then(function () { done++; msg.textContent = 'Fetched ' + done + ' of ' + mem.length + ' entries…'; return next(); });
         }
         Promise.all([next(), next(), next(), next()]).then(function () {
@@ -2107,6 +2107,8 @@
     }).catch(function () { return { url: 'https://models.rcsb.org/' + pdbCode(pdb) + '.bcif', format: 'bcif', rcsb: true, chains: null }; });
   }
   /* lipids and the two leaflets come from the per-residue file (by chain and residue); heads, tails and solvent from the contact PDB files */
+  /* an entry with no simulation yet takes every colouring from its snapshot table */
+  var SNAP_CSV = { lipids: 'lipids', head: 'group=Head', tail: 'group=Tail', solvent: 'group=Solvent', upper: 'leaflet=a', lower: 'leaflet=b' };
   var MOL_CSV = { lipids: 'lipids', upper: 'leaflet=a', lower: 'leaflet=b' };
   /* the protein's chain IDs in the order the file lists them, for colouring by subunit */
   function protChains(t) {
@@ -2136,14 +2138,15 @@
     if (g === 'subunit') return molSubunits(base);
     if (g in MOL.con) return Promise.resolve(MOL.con[g]);
     var m = MOL;
-    if (MOL_CSV[g]) {
-      var col = MOL_CSV[g];
-      if (m.pdb && isFlip(m.pdb) && g !== 'lipids') col = g === 'upper' ? 'leaflet=b' : 'leaflet=a';   /* the entry is shown turned over */
+    var csvs = PEND[m.pdb] ? SNAP_CSV : MOL_CSV;
+    if (csvs[g]) {
+      var col = csvs[g];
+      if (m.pdb && isFlip(m.pdb) && (g === 'upper' || g === 'lower')) col = g === 'upper' ? 'leaflet=b' : 'leaflet=a';   /* the entry is shown turned over */
       return chainData(base).then(function (d) {
         if (!d || !d.csv) throw new Error('none');
         /* the 3D files number every residue of every chain in one run from 1, in the per-residue file's order */
         var rows = d.csv.rows.map(function (r, i) { return { auth_seq_id: i + 1, value: Math.max(0, Math.min(1, parseFloat(r[col]) || 0)) }; });
-        if (!rows.length) throw new Error('empty');
+        if (!rows.length || (d.snapshot && rows.length > 9999)) throw new Error('empty');   /* a PDB file's residue numbers start again after 9999 */
         return URL.createObjectURL(new Blob([JSON.stringify(rows)], { type: 'application/json' }));
       }).catch(function () { return null; }).then(function (u) { if (m === MOL) m.con[g] = u; else if (u) URL.revokeObjectURL(u); return u; });
     }
@@ -2653,7 +2656,7 @@
       rep.children.push({ kind: 'color', params: { color: CHAIN_COLS[0] } });
       if (ch && ch.length > 1) ch.forEach(function (id, i) { rep.children.push({ kind: 'color', params: { selector: { auth_asym_id: id }, color: CHAIN_COLS[i % CHAIN_COLS.length] } }); });
     }
-    if (MOL.sel && MOL.sel.chain) rep.children.push({ kind: 'color', params: { selector: { auth_asym_id: MOL.sel.chain, beg_auth_seq_id: MOL.sel.a, end_auth_seq_id: MOL.sel.b }, color: '#f08c00' } });
+    if (MOL.sel && MOL.sel.chain) rep.children.push({ kind: 'color', params: { selector: MOL.sel.runs || { auth_asym_id: MOL.sel.chain, beg_auth_seq_id: MOL.sel.a, end_auth_seq_id: MOL.sel.b }, color: '#f08c00' } });
     var prot = { kind: 'component', params: { selector: 'protein' }, children: [rep] };
     if (isFlip(MOL.pdb)) kids.push({ kind: 'transform', params: { rotation: [-1, 0, 0, 0, 1, 0, 0, 0, -1] } });
     if (!s.rcsb) prot.children.push({ kind: 'focus', params: { direction: [0, 1, 0], up: [0, 0, 1], radius_factor: 1.15 } });
@@ -2768,6 +2771,8 @@
       if (sd.status !== 'validated') t.push('Preview: not yet validated.');
       if (g === 'subunit') t.push(subunitNote(MOL.src));
       else if (!g && hasSS(MOL.src.ss)) t.push('Helices in blue, strands in green.');
+      else if (g && MOL.con[g] === null) t.push('This colouring is not available for this entry.');
+      else if (g && PEND[MOL.pdb]) t.push('Protein coloured by how close each residue is to ' + ({ solvent: 'water', head: 'lipid head groups', tail: 'lipid tails', upper: 'the upper leaflet', lower: 'the lower leaflet' }[g] || 'lipid') + ' in the CCD2MD starting snapshot, pale to strong. It is one frame, not an average over a simulation.');
       else if (g) t.push('Protein coloured by the MemProtMD simulation\'s average occupancy within 6 Å, pale to strong.');
       if (cnote) t.push(cnote);
       n.textContent = t.join(' ');
@@ -2844,7 +2849,7 @@
     if (vars) MOL.ccdv = vars.indexOf(MOL.sys);
     c.innerHTML = '<div class="molbar">' + (sy ? '<div class="molrow"><span class="eyebrow">System</span>' + seg3('sysBtn', sb.map(function (b) { return b.label; }), 'System') + '</div>' +
       (vars ? '<div class="molrow"><span class="eyebrow">CCD2MD</span>' + seg3('ccdv', vars.map(function (s) { return MOL.systems[s - 1].label; }), 'CCD2MD membrane') + '</div>' : '') : '') +
-      (rc ? '' : '<div class="molrow"><span class="eyebrow">Colour by</span>' + seg3('color', MOL_COLOR.slice(0, PEND[MOL.pdb] ? 2 : MOL_COLOR.length).map(function (x) { return x[0]; }), 'Colour by') + '</div>') +
+      (rc ? '' : '<div class="molrow"><span class="eyebrow">Colour by</span>' + seg3('color', MOL_COLOR.map(function (x) { return x[0]; }), 'Colour by') + '</div>') +
       '<div class="molrow"><span class="eyebrow">Protein</span>' + seg3('style', MOL_STYLE, 'Protein style') + '</div>' +
       (rc ? '' : '<div class="molrow"><span class="eyebrow">' + (alt && MOL.src && MOL.src.sys && MOL.src.sys.membrane ? 'Membrane' : 'Bilayer') + '</span>' + seg3('mem', alt && MOL.src && MOL.src.sys && MOL.src.sys.membrane ? ['Shown', 'Hidden'] : MOL_MEM, 'Bilayer') + '</div>') +
       '<div class="molrow"><span class="eyebrow">Camera</span>' + seg3('cam', ['Orthographic', 'Perspective'], 'Camera') + '</div>' +
@@ -3101,9 +3106,10 @@
         l = l.filter(function (c, i) { return !(l[i + 1] && l[i + 1].title === c.title); });   /* a system named after its only family shows once */
         return '<span class="eyebrow">' + esc(DBNAMES[d]) + '</span><div class="chips">' + l.map(function (c) { return '<a class="chip" href="' + refHref(c.db, c.acc) + '"><span>' + ttl(c.title) + '</span><b>' + num(c.n) + '</b></a>'; }).join('') + '</div>';
       }).join('');
-      var ch = s.chains || [], selc = ch.filter(function (c) { return c.chainID === chainSel; })[0];
+      var snap = pend && st.snap, ch = (snap ? snap.chains : s.chains) || [], selc = ch.filter(function (c) { return c.chainID === chainSel; })[0];
       var contactImgs = []; CONTACTS.forEach(function (cn) { REPS.forEach(function (rp) { contactImgs.push([cn[0] + ', ' + rp[0].toLowerCase(), 'front-contacts-' + cn[1] + '-' + rp[1]]); }); });
-      var fl = isFlip(pdb), th = fl ? flipTh(s.thinning) : s.thinning, prof = st.rec && st.rec.prof ? (fl ? flipProf(st.rec.prof) : st.rec.prof) : null;
+      var th0 = snap ? snap.th : s.thinning, prof0 = snap ? st.snapProf : st.rec && st.rec.prof;
+      var fl = isFlip(pdb), th = fl ? flipTh(th0) : th0, prof = prof0 ? (fl ? flipProf(prof0) : prof0) : null;
       var h = '<div class="stack-lg"><div class="cols entry"><div class="herocol"><div class="well herowell" id="mol-host"><img class="heroimg' + (fl ? ' flipped' : '') + '" src="' + (imgUrl('pdbhero', pdb) || PH) + '"' + fbAttr('pdbhero', pdb) + ' alt="' + esc(PID(pdb)) + ' in its simulated bilayer" onerror="mpmFb(this)">' +
           '<button type="button" class="btn mol-open" id="mol-open"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 17 6v8l-7 4-7-4V6z M10 2v8m0 0 7-4m-7 4-7-4m7 4v8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>3D view</button></div><div id="mol-ctrl"></div></div>' +
         '<div class="stack"><div class="pagehead">' + crumbs([['Home', href('home')], ['Structures', refHref('mpm', 'membrane_proteins')], [PID(pdb), null]]) +
@@ -3126,12 +3132,12 @@
           view('Lipid contacts', contactImgs, st.contact * 2 + st.rep, 'con', 'fade', '<div class="btns">' + seg('contact', CONTACTS.map(function (c) { return c[0]; }), st.contact, 'Contact group') + seg('rep', REPS.map(function (c) { return c[0]; }), st.rep, 'Representation') + '</div>', 'Average occupancy of the chosen group within 6 Å of the protein over the final 800 ns.') + '</div></div>'
           : '<p class="small muted">Rendered images load from file storage, which this preview cannot reach.</p>') +
           '</section>') +
-        '<section class="panel stack"><h2>Polypeptide chains</h2>' + (!st.tried ? '<p class="muted">Loading…</p>' : !ch.length ? '<p class="muted">' + (pend ? 'The chain analysis comes from the MemProtMD simulation, which is pending for this entry.' : 'No chain analysis is recorded for this entry.') + '</p>' :
+        '<section class="panel stack"><h2>Polypeptide chains</h2>' + (snap ? '<p class="small muted"><span class="tag">From the starting snapshot</span> Worked out from the single frame of the CCD2MD system, as the simulation is pending. The full analysis will replace it.</p>' : '') + (!st.tried ? '<p class="muted">Loading…</p>' : !ch.length ? '<p class="muted">' + (pend ? 'The chain analysis is not ready for this entry yet.' : 'No chain analysis is recorded for this entry.') + '</p>' :
           '<div class="chainpick">' + ch.map(function (c) {
             var tm = c.tm_alpha ? c.tm_alpha + ' TM helices' : c.tm_beta ? c.tm_beta + ' TM strands' : c.type;
             return '<a href="' + href('ref/PDB/' + pdb + '/chain/' + c.chainID) + '"' + (c.chainID === chainSel ? ' aria-current="true"' : '') + '>' + (prof && prof.c[c.chainID] ? '<span class="chainsvg">' + violin(prof, c.chainID, th) + '</span>' : '') + '<span>Chain ' + esc(c.chainID) + '<small>' + esc(tm) + '</small></span></a>';
-          }).join('') + '</div>' + (st.rec && st.rec.prof ? '<p class="small muted">Each icon shows where the chain\'s residues sit along the bilayer normal: all residues in white, helices in blue, strands in green. The shaded band is the bulk bilayer.</p>' : '') +
-          (selc ? '<dl class="facts"><dt>Placement</dt><dd>' + esc(sentence(selc.type.toUpperCase())) + '</dd><dt>Membrane-spanning helices</dt><dd>' + selc.tm_alpha + '</dd><dt>Membrane-spanning strands</dt><dd>' + selc.tm_beta + '</dd><dt>Lipid-facing elements</dt><dd>' + (selc.tm_alpha_lipid + selc.tm_beta_lipid) + '</dd></dl>' +
+          }).join('') + '</div>' + (prof ? '<p class="small muted">Each icon shows where the chain\'s residues sit along the bilayer normal: all residues in white, helices in blue, strands in green. The shaded band is the bulk bilayer.</p>' : '') +
+          (selc ? '<dl class="facts"><dt>Placement</dt><dd>' + esc(sentence(selc.type.toUpperCase())) + '</dd><dt>Membrane-spanning helices</dt><dd>' + selc.tm_alpha + '</dd><dt>Membrane-spanning strands</dt><dd>' + selc.tm_beta + '</dd>' + (snap ? '' : '<dt>Lipid-facing elements</dt><dd>' + (selc.tm_alpha_lipid + selc.tm_beta_lipid) + '</dd>') + '</dl>' +
             '<div id="chain-view" class="stack"><p class="muted">Loading the chain analysis…</p></div>' : '<p class="small muted">Choose a chain for its membrane placement, topology and contacts along its sequence.</p>')) + '</section>' +
           '<section class="panel stack" id="dyn" hidden><h2>Coarse-grained Molecular Dynamics Simulation</h2><div class="well herowell dyn-well"><img class="heroimg' + (fl ? ' flipped' : '') + '" src="' + (imgUrl('pdbhero', pdb) || PH) + '"' + fbAttr('pdbhero', pdb) + ' alt="" onerror="mpmFb(this)">' +
           '<button type="button" class="btn mol-open" id="dyn-open"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4v12l10-6z" fill="currentColor"/></svg>Play the simulation</button></div>' +
@@ -3168,6 +3174,7 @@
     render();
     var jobs = [];
     jobs.push(getJSON('data/entries/' + pdb + '.json').then(function (j) { st.rec = j; }).catch(function () {}));
+    if (pend) jobs.push(chainData(base).then(function (d) { if (d && d.csv) { st.snap = d; st.snapProf = snapProf(d); } }));
     Promise.all(jobs).then(function () { st.tried = true; if (route.current.indexOf('ref/PDB/' + pdb) === 0) keep(); });
   }
 
@@ -3200,7 +3207,47 @@
     return { head: head, rows: lines.slice(1).map(function (l) { var f = l.split(','), o = {}; head.forEach(function (h, i) { o[h] = f[i]; });
       o.lipids = lip.length ? String(Math.max.apply(null, lip.map(function (h) { return parseFloat(o[h]) || 0; }))) : String(Math.max(parseFloat(o['group=Tail']) || 0, parseFloat(o['group=Head']) || 0)); return o; }) };
   }
+  /* an entry with no simulation yet: the same table from the one frame of its CCD2MD system
+     (data/snapshot/, from .github/memprotmd/snapshot.py). Contact columns hold closeness to lipid there, not time */
+  var SNAP_COLS = [['lipids', 'near_lipid', 'lipids'], ['group=Tail', 'near_tails', 'tail'], ['group=Head', 'near_heads', 'head'], ['group=Solvent', 'near_water', 'solvent'],
+    ['leaflet=a', 'near_upper_leaflet', 'upper'], ['leaflet=b', 'near_lower_leaflet', 'lower']];
+  var SNAP_TRACKS = [['Upper leaflet', ['leaflet=a']], ['Lipid heads', ['group=Head']], ['Lipid tails', ['group=Tail']], ['Lower leaflet', ['leaflet=b']], ['Water', ['group=Solvent']]];
+  var AA3 = { A: 'ALA', R: 'ARG', N: 'ASN', D: 'ASP', C: 'CYS', Q: 'GLN', E: 'GLU', G: 'GLY', H: 'HIS', I: 'ILE', L: 'LEU', K: 'LYS', M: 'MET', F: 'PHE', P: 'PRO', S: 'SER', T: 'THR', W: 'TRP', Y: 'TYR', V: 'VAL' };
+  function snapUnpack(c) {
+    var num = [];
+    c.num.split(',').forEach(function (t) { var p = t.split(':'); if (p.length < 2) num.push(t); else for (var n = +p[0]; n <= +p[1]; n++) num.push(String(n)); });
+    function digit(i) { var k = c.xyz.charCodeAt(i); return k - 35 - (k > 92 ? 1 : 0); }
+    return num.map(function (n, i) {
+      var o = { chainID: c.id, chainInstance: '1', resName: AA3[c.res[i]] || 'UNK', resSeq: String(parseInt(n, 10)), iCode: n.replace(/^-?\d+/, ''), DSSP: c.ss[i].trim() };
+      ['x', 'y', 'z'].forEach(function (k, j) { var v = 91 * digit(6 * i + 2 * j) + digit(6 * i + 2 * j + 1); o[k] = v === 8280 ? '' : ((v - 4140) / 10).toFixed(1); });
+      SNAP_COLS.forEach(function (k) { o[k[0]] = o[k[1]] = String((c[k[2]].charCodeAt(i) - 65) / 20); });
+      return o;
+    });
+  }
+  function snapData(pdb) {
+    return getJSON('data/snapshot/' + pdb + '.json').then(function (s) {
+      /* every residue of every copy, in the order the 3D files number them; only a chain's first copy has positions */
+      var rows = [], first = s.chains.map(snapUnpack);
+      s.order.forEach(function (r) {
+        for (var i = r[1]; i < r[1] + r[2]; i++) { var o = first[r[0]][i]; if (r[3] > 1) { o = Object.assign({}, o); o.chainInstance = String(r[3]); o.x = o.y = o.z = ''; } rows.push(o); }
+      });
+      return { topo: null, snapshot: true, th: s.th, csv: { head: ['chainID', 'resName', 'resSeq', 'iCode', 'DSSP', 'x', 'y', 'z'].concat(SNAP_COLS.map(function (k) { return k[1]; })), rows: rows },
+        chains: s.chains.map(function (c) { return { chainID: c.id, count: c.copies, type: c.type, tm_alpha: c.tm_alpha, tm_beta: c.tm_beta }; }) };
+    }).catch(function () { return { topo: null, csv: null }; });
+  }
+  /* the density of each chain's residues across the bilayer, as the simulations' records hold it */
+  function snapProf(d) {
+    var lo = -100, w = 5, n = 40, c = {};
+    d.chains.forEach(function (ch) {
+      var v = [0, 1, 2].map(function () { return Array(n).fill(0); }), rows = chainRows(d.csv.rows, ch.chainID);
+      rows.forEach(function (r) { var i = Math.floor((parseFloat(r.z) - lo) / w); if (!(i >= 0 && i < n)) return; v[0][i] += 1 / rows.length; if (isHelix(r.DSSP)) v[1][i] += 1 / rows.length; else if (isStrand(r.DSSP)) v[2][i] += 1 / rows.length; });
+      c[ch.chainID] = v;
+    });
+    return { lo: lo, w: w, c: c };
+  }
   function chainData(base) {
+    var own = /\/pdb\/(pdb_\w+)\/memprotmd\/dppc\/$/.exec(base);
+    if (own && PEND[own[1]]) return CHAIN_DATA[base] || (CHAIN_DATA[base] = snapData(own[1]));
     /* the topology is worked out in the browser from the per-residue table, for every entry */
     if (!CHAIN_DATA[base]) CHAIN_DATA[base] = fetchText(base + 'contacts/by_resid_postprocess.csv').then(parseCsv).catch(function () { return null; }).then(function (csv) {
       return { topo: null, csv: csv };
@@ -3351,7 +3398,7 @@
       }
       return d;
     }
-    var bh = th && th.bulk_thickness ? +th.bulk_thickness / 2 : null, thin = bh != null && th.annular_thickness ? 2 * half - 2 * bh : null;
+    var bh = th && th.bulk_thickness ? +th.bulk_thickness / 2 : null, thin = bh != null && th.annular_thickness && !th.snapshot ? 2 * half - 2 * bh : null;
     var W = Math.max(L + xo * S + R, thin != null ? L + 330 : 0), H = T + (zmax - zmin) * S + 10 + (thin != null ? 16 : 0), up = am + half, lo = am - half;
     var h = '<svg class="topo" viewBox="0 0 ' + W.toFixed(0) + ' ' + H.toFixed(0) + '" width="' + W.toFixed(0) + '" height="' + H.toFixed(0) + '" role="img" aria-label="Topology of the chain relative to the bilayer">' +
       '<defs><marker id="topo-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--ss-strand)"/></marker></defs>' +
@@ -3506,13 +3553,14 @@
     if (other.length) h += '<p class="rc-other">' + other.map(function (k) { return k + ' ' + by[k] + '%'; }).join(' · ') + '</p>';
     return h;
   }
-  function resCard(r, tm) {
+  function resCard(r, tm, near) {
     var i = r._i, t = null; tm.forEach(function (s) { if (i >= s.a && i <= s.b) t = s.half ? 'half helix ' + s.lbl.slice(2) : s.lbl; });
     var ss = isHelix(r.DSSP) ? 'Helix' : isStrand(r.DSSP) ? 'Strand' : 'Loop', z = snZ(r);
     var h = '<b>' + esc(r.resName) + ' ' + esc(r.resSeq) + '</b> <span class="muted">' + ss + (t ? ' · ' + t : '') + (isFinite(z) ? ' · ' + (z > 0 ? '+' : '') + z.toFixed(1) + ' Å' : '') + '</span>';
+    if (near) h += '<p class="rc-other">Closeness in the starting snapshot: full within 4 Å of lipid or 3 Å of water</p>';
     h += OVERLAYS.slice(1).map(function (o) {
       var v = Math.round(100 * Math.min(1, Math.max(0, parseFloat(r[o[1]]) || 0)));
-      return '<div class="rc-row"><span>' + o[0] + '</span><i><b style="width:' + v + '%"></b></i><span>' + v + '%</span></div>';
+      return '<div class="rc-row"><span>' + o[0] + '</span><i><b style="width:' + v + '%"></b></i><span>' + (near ? '' : v + '%') + '</span></div>';
     }).join('');
     return h;
   }
@@ -3667,7 +3715,8 @@
       '<text class="sn-side" x="' + (x0 + 6) + '" y="' + (Yz(half) - 6) + '">Upper leaflet</text><text class="sn-side" x="' + (x0 + 6) + '" y="' + (Yz(-half) + 14) + '">Lower leaflet</text>' +
       '<g class="sn-dim"><line x1="' + ax + '" x2="' + ax + '" y1="' + (Yz(half) + 3) + '" y2="' + (Yz(-half) - 3) + '"/><path d="M' + (ax - 3.5) + ',' + (Yz(half) + 8) + ' L' + ax + ',' + (Yz(half) + 2) + ' L' + (ax + 3.5) + ',' + (Yz(half) + 8) + ' M' + (ax - 3.5) + ',' + (Yz(-half) - 8) + ' L' + ax + ',' + (Yz(-half) - 2) + ' L' + (ax + 3.5) + ',' + (Yz(-half) - 8) + '"/>' +
       '<text x="' + (ax + 7) + '" y="' + (Yz(0) - 2) + '">' + bulkT.toFixed(1) + ' \u00c5</text><text class="sub" x="' + (ax + 7) + '" y="' + (Yz(0) + 10) + '">bulk</text></g>';
-    if (th && th.annular_thickness) {
+    if (th && th.snapshot) h += '<text class="sn-side" x="' + (x0 + 6) + '" y="__CY__">Bilayer ' + bulkT.toFixed(1) + ' \u00c5 thick in the starting snapshot, before the lipids relax</text>';
+    else if (th && th.annular_thickness) {
       var d = annT - bulkT, bx = pR - 10;
       h += '<g class="sn-dim"><line x1="' + bx + '" x2="' + bx + '" y1="' + (Yz(am + ah) + 3) + '" y2="' + (Yz(am - ah) - 3) + '"/><path d="M' + (bx - 3.5) + ',' + (Yz(am + ah) + 8) + ' L' + bx + ',' + (Yz(am + ah) + 2) + ' L' + (bx + 3.5) + ',' + (Yz(am + ah) + 8) + ' M' + (bx - 3.5) + ',' + (Yz(am - ah) - 8) + ' L' + bx + ',' + (Yz(am - ah) - 2) + ' L' + (bx + 3.5) + ',' + (Yz(am - ah) - 8) + '"/>' +
         '<text x="' + (bx + 7) + '" y="' + (Yz(am) - 8) + '">' + annT.toFixed(1) + ' \u00c5</text><text class="sub" x="' + (bx + 7) + '" y="' + (Yz(am) + 4) + '">at protein</text><text class="sub" x="' + (bx + 7) + '" y="' + (Yz(am) + 16) + '">' + (d >= 0 ? '+' : '\u2212') + Math.abs(d).toFixed(1) + ' \u00c5</text></g>';
@@ -3790,7 +3839,7 @@
       if (ct && !ct.shifted) { var off = d.csv && rows.length ? d.csv.rows.indexOf(rows[0]) : 0; ct.shifted = true; if (off > 0) (ct.segments || []).forEach(function (sg) { (sg.elements || []).forEach(function (el) { el.resIdxs = (el.resIdxs || []).map(function (i) { return i - off; }); }); }); }
       if (!ct && rows.length) { try { ct = topoBuild(rows, th && th.bulk_mid != null ? +th.bulk_mid : 0); if (!ct.segments.length) ct = null; } catch (e) { ct = null; } }
       if (!ct && !rows.length) { host.innerHTML = '<p class="small muted">The analysis files for this chain could not be loaded from file storage.</p>'; return; }
-      var tracks = d.csv ? seqTracks(d.csv.head) : [];
+      var tracks = d.snapshot ? SNAP_TRACKS : d.csv ? seqTracks(d.csv.head) : [];
       function selText() {
         if (!cv.sel) return 'Click a helix or strand, or a residue in the sequence, to select it.';
         var a = rows[cv.sel[0]] || {}, b = rows[cv.sel[1]] || {};
@@ -3803,24 +3852,29 @@
         snake: 'Each residue of the chain, with the transmembrane helices unrolled as helical nets and strands as zig-zags (residues facing the lipids on the right), at their depth in the bilayer. TM helices cross the core; half helices (HH, such as pore or re-entrant helices) dip into it from one side and stop. Loops are drawn on the side they leave the membrane; long ones are shortened. Choose an overlay to colour residues by how much of the simulation they spend in contact: pale is rarely, strong is always.',
         wheel: 'Looking down on the membrane from the upper leaflet. Each transmembrane helix is a helical wheel, outside in from its first residue, placed where the helix sits and turned to the way its residues face in the simulation. Wheels are nudged apart where helices sit too close to show without overlapping. Strands are drawn where they sit in a slice through the middle of the membrane, so residues facing the lipids and the barrel interior alternate. Choose an overlay to colour residues by contact.'
       };
+      if (d.snapshot) {
+        BLURB.topo = 'Helices (blue) and strands (green) of at least five residues, arranged relative to the bilayer (shaded). Choose an overlay to colour each residue by how close it is to lipid or water.';
+        BLURB.snake = BLURB.snake.replace(/Choose an overlay.*$/, 'Choose an overlay to colour residues by how close they are to lipid or water.');
+        BLURB.wheel = BLURB.wheel.replace('face in the simulation', 'face in the snapshot').replace('by contact.', 'by how close they are to lipid or water.');
+      }
       function paint() {
-        var ovk = OVERLAYS[cv.ov][1];
+        var ovk = OVERLAYS[cv.ov][1], KEY = !d.snapshot ? ['0%', '100%'] : ovk === 'group=Solvent' ? ['6 Å or more', '3 Å or less'] : ['8 Å or more', '4 Å or less'];
         host.innerHTML =
           (VIEWS.length ? '<h3>Chain ' + esc(chain) + '</h3>' + (VIEWS.length > 1 ? '<div class="seg" role="group" aria-label="View">' + VIEWS.map(function (v) { return '<button type="button" data-cvv="' + v[0] + '" aria-pressed="' + (v[0] === cv.view) + '">' + v[1] + '</button>'; }).join('') + '</div>' : '') +
             '<p class="small muted">' + BLURB[cv.view] + '</p>' +
             '<div class="seg" role="group" aria-label="Overlay">' + OVERLAYS.map(function (o, i) { return '<button type="button" data-ov="' + i + '" aria-pressed="' + (i === cv.ov) + '">' + o[0] + '</button>'; }).join('') + '</div>' +
-            (cv.view !== 'topo' && ovk ? '<div class="ct-key" aria-hidden="true"><span>0%</span><i class="seq-key"></i><span>100%</span></div>' : '') +
+            (cv.view !== 'topo' && ovk ? '<div class="ct-key" aria-hidden="true"><span>' + KEY[0] + '</span><i class="seq-key"></i><span>' + KEY[1] + '</span></div>' : '') +
             '<div class="topo-box scroll">' + (cv.view === 'snake' ? snakeSvg(rows, th, ovk, cv.sel) : cv.view === 'wheel' ? wheelSvg(rows, ovk, cv.sel, th) : topoSvg(ct, rows, th, ovk, cv.sel)) + '</div>' : '') +
           '<p class="small" id="cv-sel">' + selText() + '</p>' +
-          (rows.length ? '<h3>Sequence view</h3><p class="small muted">Contacts along the sequence, as the share of the simulation each residue spends within 6 Å of each group: pale is rarely, strong is always. Helices are blue, strands green. Click a residue to select it; shift-click to extend the selection.</p><div class="ct-key" aria-hidden="true"><span>0%</span><i class="seq-key"></i><span>100%</span></div>' + seqSvgs(rows, tracks, cv.sel) : '');
+          (rows.length ? '<h3>Sequence view</h3><p class="small muted">' + (d.snapshot ? 'How close each residue is to lipid (strong within 4 Å, pale beyond 8 Å) and water (3 Å, 6 Å) in the starting snapshot, averaged over identical chains.' : 'Contacts along the sequence, as the share of the simulation each residue spends within 6 Å of each group: pale is rarely, strong is always.') + ' Helices are blue, strands green. Click a residue to select it; shift-click to extend the selection.</p><div class="ct-key" aria-hidden="true"><span>' + (d.snapshot ? 'far' : '0%') + '</span><i class="seq-key"></i><span>' + (d.snapshot ? 'close' : '100%') + '</span></div>' + seqSvgs(rows, tracks, cv.sel) : '');
         wire();
         cv.zoom = cv.zoom || {}; zoomBox(host.querySelector('.topo-box'), cv.zoom[cv.view] || (cv.zoom[cv.view] = {}));
         var svgEl = host.querySelector('.topo-box svg'), zc = host.querySelector('.zoom-ctl');
         if (svgEl && zc) {
           var vname = { topo: 'Topology', snake: 'Snake plot', wheel: 'Top view' }[cv.view], oname = OVERLAYS[cv.ov][0];
-          var meta = { title: PID(pdb) + ' chain ' + chain + ' \u00b7 ' + vname, sub: (ovk ? 'Coloured by ' + oname.toLowerCase() + ' contact' : 'Coloured by secondary structure') + (cv.view === 'wheel' ? ' \u00b7 viewed from the upper leaflet' : '') + ' \u00b7 MemProtMD coarse-grained simulation in a DPPC bilayer',
-            url: 'stansfeldlab.github.io/memprotmd/#/ref/PDB/' + pdb + '/chain/' + chain, file: pdb + '_' + chain + '_' + slug(vname) + '_' + slug(oname), key: ovk ? 'heat' : (cv.view === 'topo' ? null : 'ss'), keyLabel: ovk ? oname + ' contact' : '', read: cv.view === 'topo' ? 0.2 : 0.16 };
-          var lay = plotLayout(svgEl, true, meta.read), tmeta = { title: PID(pdb) + ' chain ' + chain + ' residues', sub: 'Every residue of the chain in the simulation', url: meta.url, file: pdb + '_' + chain + '_residues' };
+          var meta = { title: PID(pdb) + ' chain ' + chain + ' \u00b7 ' + vname, sub: (ovk ? 'Coloured by ' + (d.snapshot ? 'closeness to ' + oname.toLowerCase() : oname.toLowerCase() + ' contact') : 'Coloured by secondary structure') + (cv.view === 'wheel' ? ' \u00b7 viewed from the upper leaflet' : '') + (d.snapshot ? ' \u00b7 CCD2MD starting snapshot in a DPPC bilayer, not a simulation' : ' \u00b7 MemProtMD coarse-grained simulation in a DPPC bilayer'),
+            url: 'stansfeldlab.github.io/memprotmd/#/ref/PDB/' + pdb + '/chain/' + chain, file: pdb + '_' + chain + '_' + slug(vname) + '_' + slug(oname), key: ovk ? 'heat' : (cv.view === 'topo' ? null : 'ss'), keyLabel: ovk ? oname + (d.snapshot ? ' closeness' : ' contact') : '', read: cv.view === 'topo' ? 0.2 : 0.16 };
+          var lay = plotLayout(svgEl, true, meta.read), tmeta = { title: PID(pdb) + ' chain ' + chain + ' residues', sub: d.snapshot ? 'Every residue of the chain in the CCD2MD starting snapshot. Columns show closeness: 100% within 4 Å of lipid (3 Å of water), 0% beyond 8 Å (6 Å)' : 'Every residue of the chain in the simulation', url: meta.url, file: pdb + '_' + chain + '_residues' };
           var items = [['Plot as SVG', function () { plotSvgFile(svgEl, meta); }], ['Plot as PDF, one A4 page', function () { return plotPdfFile(svgEl, meta, false); }]];
           if (lay.n > 1) items.push(['Plot as PDF, ' + lay.n + ' A4 pages at a readable size', function () { return plotPdfFile(svgEl, meta, true); }]);
           if (rows.length && d.csv) items.push(null, ['Residues as CSV (every column)', function () { residueCsv(rows, d.csv.head, tmeta.file); }], ['Residues as PDF table', function () { return residuePdf(rows, tmeta); }]);
@@ -3831,6 +3885,12 @@
         cv.sel = a == null ? null : [Math.min(a, b), Math.max(a, b)];
         var ra = cv.sel && rows[cv.sel[0]], rb = cv.sel && rows[cv.sel[1]];
         MOL.sel = cv.sel && ra && rb ? { chain: chain, a: +ra.resSeq, b: +rb.resSeq } : null;
+        if (MOL.sel && d.snapshot) {   /* its 3D files number residues in one run, and a chain broken by a gap need not be listed together */
+          var at = [], sel = [];
+          d.csv.rows.forEach(function (r, i) { if (r.chainID === chain && r.chainInstance === '1') at.push(i + 1); });
+          at.slice(cv.sel[0], cv.sel[1] + 1).forEach(function (n) { var l = sel[sel.length - 1]; if (l && l.end_auth_seq_id === n - 1) l.end_auth_seq_id = n; else sel.push({ beg_auth_seq_id: n, end_auth_seq_id: n }); });
+          MOL.sel.runs = sel;
+        }
         if (MOL.viewer && MOL.pdb === pdb) molPaint(base);
         var y = window.scrollY; paint(); window.scrollTo(0, y);
       }
@@ -3843,7 +3903,7 @@
         var spans = tmSpans(rows, th);
         function show(e) {
           var seq = e.classList.contains('seq-hit'), i = seq ? +e.getAttribute('data-i') : +e.getAttribute('data-res').split('-')[0], c = (seq ? e : e.querySelector('circle')).getBoundingClientRect();
-          rows[i]._i = i; pop.innerHTML = resCard(rows[i], spans) + (seq ? seqCard(rows[i], tracks) : ''); pop.hidden = false;
+          rows[i]._i = i; pop.innerHTML = resCard(rows[i], spans, d.snapshot) + (seq && !d.snapshot ? seqCard(rows[i], tracks) : ''); pop.hidden = false;
           var w = pop.offsetWidth, hh = pop.offsetHeight, x = c.left + c.width / 2 - w / 2, y = c.top - hh - 8;
           if (y < 8) y = c.bottom + 8;
           pop.style.left = Math.max(8, Math.min(x, innerWidth - w - 8)) + 'px'; pop.style.top = y + 'px';
@@ -4604,8 +4664,8 @@
       var rec = res.slice(0, 2), dat = res.slice(2), host = document.getElementById('cmp-body');
       if (!host || route.current !== 'compare/' + a + '/' + b) return;
       function obj(v) { if (v && typeof v === 'object') return v; try { return JSON.parse(String(v).replace(/'/g, '"').replace(/\bTrue\b/g, 'true').replace(/\bFalse\b/g, 'false').replace(/\bNone\b/g, 'null')); } catch (e) { return {}; } }
-      var sims = rec.map(function (r) { return (r && r.sim) || {}; }), th = sims.map(function (s) { return obj(s.thinning); }), val = sims.map(function (s) { return obj(s.sim_validate); });
-      var chainsOf = sims.map(function (s) { var c = obj(s.chains); return Array.isArray(c) ? c : []; });
+      var sims = rec.map(function (r) { return (r && r.sim) || {}; }), th = sims.map(function (s, i) { return dat[i] && dat[i].snapshot ? dat[i].th : obj(s.thinning); }), val = sims.map(function (s) { return obj(s.sim_validate); });
+      var chainsOf = sims.map(function (s, i) { var c = dat[i] && dat[i].snapshot ? dat[i].chains : null; if (c) return c; c = obj(s.chains); return Array.isArray(c) ? c : []; });
       function chainIds(i) { var d = dat[i]; if (!d || !d.csv) return []; var seen = {}, out = []; d.csv.rows.forEach(function (r) { if (!seen[r.chainID]) { seen[r.chainID] = 1; out.push(r.chainID); } }); return out; }
       var ids = [chainIds(0), chainIds(1)];
       [0, 1].forEach(function (i) { var m = chainsOf[i].filter(function (c) { return c.type === 'membrane spanning'; })[0]; st.ch[i] = m && ids[i].indexOf(m.chainID) >= 0 ? m.chainID : ids[i][0] || null; });
@@ -4618,7 +4678,7 @@
       function f1(v) { return v == null || isNaN(v) ? '–' : (+v).toFixed(1); }
       function metricsTable() {
         var R = [['Released', function (i) { return esc(byId[P[i]][5] || '–'); }], ['Method', function (i) { return esc(byId[P[i]][3] || '–'); }], ['Resolution (Å)', function (i) { return byId[P[i]][4] ? byId[P[i]][4] : '–'; }],
-          ['Bilayer thickness next to the protein (Å)', function (i) { return f1(th[i].annular_thickness); }], ['Bilayer thickness away from it (Å)', function (i) { return f1(th[i].bulk_thickness); }],
+          ['Bilayer thickness next to the protein (Å)', function (i) { return th[i].snapshot ? '–' : f1(th[i].annular_thickness); }], ['Bilayer thickness away from it (Å)', function (i) { return th[i].snapshot ? '–' : f1(th[i].bulk_thickness); }],
           ['Thickness change (Å)', function (i) { return f1(th[i].thickness_diff); }], ['Membrane-spanning helices', function (i) { return tm(i, 'tm_alpha'); }], ['Membrane-spanning strands', function (i) { return tm(i, 'tm_beta'); }],
           ['Chosen chain: TM helices, half helices, TM strands', function (i) { var rr = rowsOf(i); if (!rr.length) return '–'; var sp = tmSpans(rr, thOf(i)); return esc(st.ch[i]) + ': ' + sp.filter(function (t) { return t.k === 'H' && !t.half; }).length + ', ' + sp.filter(function (t) { return t.half; }).length + ', ' + sp.filter(function (t) { return t.k === 'E'; }).length; }],
           ['Sequence identity of the chosen chains', function (i) { var pr = pair(); return pr ? Math.round(100 * pr.same / Math.max(1, pr.both)) + '% over ' + num(pr.both) + ' residues' : '–'; }],
@@ -4647,7 +4707,7 @@
           ticks.map(function (t) { return '<text class="xtick" x="' + X(t[0]).toFixed(1) + '" y="' + (H - 10) + '" text-anchor="middle">' + t[1] + '</text>'; }).join('') +
           '<path class="cmp-a" d="' + line(A, 0) + '"/><path class="cmp-b" d="' + line(Bv, 1) + '"/></svg></div>' +
           '<div class="legend"><span><i class="cmp-ka"></i>' + PID(a) + ' chain ' + esc(st.ch[0]) + (st.flip[0] ? ' (flipped)' : '') + '</span><span><i class="cmp-kb"></i>' + PID(b) + ' chain ' + esc(st.ch[1]) + (st.flip[1] ? ' (flipped)' : '') + '</span></div>' +
-          '<p class="small muted">' + m[1] + ': ' + m[2] + (pr.weak ? '. The two sequences share too little to align, so each chain is spread over the full width, numbered by ' + PID(a) + ' chain ' + esc(st.ch[0]) + '.</p>' : '. Residues are placed along the sequence alignment below (' + Math.round(100 * pr.same / Math.max(1, pr.both)) + '% identical over ' + num(pr.both) + ' aligned residues), numbered by ' + PID(a) + ' chain ' + esc(st.ch[0]) + '; gaps break the lines.</p>');
+          '<p class="small muted">' + (dat[0].snapshot || dat[1].snapshot ? (isZ ? '' : 'For ' + P.filter(function (p, i) { return dat[i].snapshot; }).map(PID).join(' and ') + ', which has no simulation yet, values are closeness in the starting snapshot and cannot be compared with contact times. ') : '') + m[1] + ': ' + m[2] + (pr.weak ? '. The two sequences share too little to align, so each chain is spread over the full width, numbered by ' + PID(a) + ' chain ' + esc(st.ch[0]) + '.</p>' : '. Residues are placed along the sequence alignment below (' + Math.round(100 * pr.same / Math.max(1, pr.both)) + '% identical over ' + num(pr.both) + ' aligned residues), numbered by ' + PID(a) + ' chain ' + esc(st.ch[0]) + '; gaps break the lines.</p>');
       }
       /* the two chosen chains aligned by sequence, once per choice of chains and flips */
       function pair() {
@@ -4665,7 +4725,7 @@
         var rows = rowsOf(i), thi = thOf(i), ovk = OVERLAYS[st.ov][1], svg = '';
         if (st.view === 'topo') { var ct = null; try { ct = rows.length ? topoBuild(rows, thi && thi.bulk_mid != null ? +thi.bulk_mid : 0) : null; } catch (e) { ct = null; } if (ct && ct.segments && ct.segments.length) svg = topoSvg(ct, rows, thi, ovk, null); }
         else if (rows.length && tmSpans(rows, thi).some(function (t) { return !t.half; })) svg = st.view === 'snake' ? snakeSvg(rows, thi, ovk, null) : wheelSvg(rows, ovk, null, thi);
-        return '<h3>' + PID(P[i]) + ' chain ' + esc(st.ch[i]) + (st.flip[i] ? ' <span class="small muted">(flipped)</span>' : '') + '</h3>' + (svg ? '<div class="topo-box scroll" data-cmpbox="' + i + '">' + svg + '</div>' : '<p class="small muted">No ' + (st.view === 'topo' ? 'topology' : 'membrane-spanning elements') + ' for this chain.</p>');
+        return '<h3>' + PID(P[i]) + ' chain ' + esc(st.ch[i]) + (dat[i] && dat[i].snapshot ? ' <span class="small muted">(starting snapshot: colours show closeness, not contact over time)</span>' : '') + (st.flip[i] ? ' <span class="small muted">(flipped)</span>' : '') + '</h3>' + (svg ? '<div class="topo-box scroll" data-cmpbox="' + i + '">' + svg + '</div>' : '<p class="small muted">No ' + (st.view === 'topo' ? 'topology' : 'membrane-spanning elements') + ' for this chain.</p>');
       }
       /* each plot: zoom, a download menu and residue cards */
       function wirePlots() {
@@ -4687,7 +4747,7 @@
           Array.prototype.forEach.call(box.querySelectorAll('.sn-r'), function (e) {
             e.addEventListener('mouseenter', function () {
               var k = +e.getAttribute('data-res').split('-')[0], c = e.querySelector('circle').getBoundingClientRect(); rows[k]._i = k;
-              pop.innerHTML = resCard(rows[k], spans); pop.hidden = false;
+              pop.innerHTML = resCard(rows[k], spans, dat[i] && dat[i].snapshot); pop.hidden = false;
               var pw = pop.offsetWidth, ph = pop.offsetHeight, x = c.left + c.width / 2 - pw / 2, y = c.top - ph - 8; if (y < 8) y = c.bottom + 8;
               pop.style.left = Math.max(8, Math.min(x, innerWidth - pw - 8)) + 'px'; pop.style.top = y + 'px';
             });
