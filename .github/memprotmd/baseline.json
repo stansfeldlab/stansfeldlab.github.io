@@ -30354,28 +30354,28 @@
    ],
    "ligands": [
     {
-     "ligand_id": "HEC",
-     "description": "HEME C"
-    },
-    {
-     "ligand_id": "UQ1",
-     "description": "UBIQUINONE-1"
-    },
-    {
-     "ligand_id": "U10",
-     "description": "UBIQUINONE-10"
-    },
-    {
-     "ligand_id": "HEM",
-     "description": "PROTOPORPHYRIN IX CONTAINING FE"
+     "ligand_id": "FES",
+     "description": "FE2/S2 (INORGANIC) CLUSTER"
     },
     {
      "ligand_id": "LMT",
      "description": "DODECYL-BETA-D-MALTOSIDE"
     },
     {
-     "ligand_id": "FES",
-     "description": "FE2/S2 (INORGANIC) CLUSTER"
+     "ligand_id": "HEM",
+     "description": "PROTOPORPHYRIN IX CONTAINING FE"
+    },
+    {
+     "ligand_id": "UQ1",
+     "description": "UBIQUINONE-1"
+    },
+    {
+     "ligand_id": "HEC",
+     "description": "HEME C"
+    },
+    {
+     "ligand_id": "U10",
+     "description": "UBIQUINONE-10"
     }
    ],
    "primary_citation": {
@@ -36732,6 +36732,18 @@
    "resolution": 3.0,
    "entities": [
     {
+     "chains": "B,D,F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P11574",
+       "key": "UniProt|P11574"
+      }
+     ],
+     "type": "Protein",
+     "description": "V-type proton ATPase subunit B1"
+    },
+    {
      "chains": "d",
      "refs": [
       {
@@ -36898,28 +36910,16 @@
      ],
      "type": "Protein",
      "description": "V-type proton ATPase subunit e2"
-    },
-    {
-     "chains": "B,D,F",
-     "refs": [
-      {
-       "db": "UniProt",
-       "accession": "P11574",
-       "key": "UniProt|P11574"
-      }
-     ],
-     "type": "Protein",
-     "description": "V-type proton ATPase subunit B1"
     }
    ],
    "ligands": [
     {
-     "ligand_id": "MG",
-     "description": "MAGNESIUM ION"
-    },
-    {
      "ligand_id": "ADP",
      "description": "ADENOSINE-5'-DIPHOSPHATE"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
     }
    ],
    "primary_citation": {
@@ -37128,88 +37128,16 @@
    "resolution": 3.0,
    "entities": [
     {
-     "chains": "d",
+     "chains": "B,D,F",
      "refs": [
       {
        "db": "UniProt",
-       "accession": "Q9LJI5",
-       "key": "UniProt|Q9LJI5"
+       "accession": "P11574",
+       "key": "UniProt|P11574"
       }
      ],
      "type": "Protein",
-     "description": "V-type proton ATPase subunit d1"
-    },
-    {
-     "chains": "c",
-     "refs": [
-      {
-       "db": "UniProt",
-       "accession": "Q9SZY7",
-       "key": "UniProt|Q9SZY7"
-      }
-     ],
-     "type": "Protein",
-     "description": "V-type proton ATPase subunit c''1"
-    },
-    {
-     "chains": "b",
-     "refs": [
-      {
-       "db": "UniProt",
-       "accession": "Q93WB8",
-       "key": "UniProt|Q93WB8"
-      }
-     ],
-     "type": "Protein",
-     "description": "V-type proton ATPase subunit AP1 fragment"
-    },
-    {
-     "chains": "P",
-     "refs": [
-      {
-       "db": "UniProt",
-       "accession": "Q9LX65",
-       "key": "UniProt|Q9LX65"
-      }
-     ],
-     "type": "Protein",
-     "description": "V-type proton ATPase subunit H"
-    },
-    {
-     "chains": "N",
-     "refs": [
-      {
-       "db": "UniProt",
-       "accession": "Q9ZQX4",
-       "key": "UniProt|Q9ZQX4"
-      }
-     ],
-     "type": "Protein",
-     "description": "V-type proton ATPase subunit F"
-    },
-    {
-     "chains": "M",
-     "refs": [
-      {
-       "db": "UniProt",
-       "accession": "Q9XGM1",
-       "key": "UniProt|Q9XGM1"
-      }
-     ],
-     "type": "Protein",
-     "description": "V-type proton ATPase subunit D"
-    },
-    {
-     "chains": "H,J,L",
-     "refs": [
-      {
-       "db": "UniProt",
-       "accession": "O82628",
-       "key": "UniProt|O82628"
-      }
-     ],
-     "type": "Protein",
-     "description": "V-type proton ATPase subunit G1"
+     "description": "V-type proton ATPase subunit B1"
     },
     {
      "chains": "G,I,K",
@@ -37224,64 +37152,88 @@
      "description": "V-type proton ATPase subunit E1"
     },
     {
-     "chains": "A,C,E",
+     "chains": "H,J,L",
      "refs": [
       {
        "db": "UniProt",
-       "accession": "O23654",
-       "key": "UniProt|O23654"
+       "accession": "O82628",
+       "key": "UniProt|O82628"
       }
      ],
      "type": "Protein",
-     "description": "V-type proton ATPase catalytic subunit A"
+     "description": "V-type proton ATPase subunit G1"
     },
     {
-     "chains": "a",
+     "chains": "M",
      "refs": [
       {
        "db": "UniProt",
-       "accession": "Q8W4S4",
-       "key": "UniProt|Q8W4S4"
+       "accession": "Q9XGM1",
+       "key": "UniProt|Q9XGM1"
       }
      ],
      "type": "Protein",
-     "description": "V-type proton ATPase subunit a3"
+     "description": "V-type proton ATPase subunit D"
     },
     {
-     "chains": "O",
+     "chains": "N",
      "refs": [
       {
        "db": "UniProt",
-       "accession": "Q9SDS7",
-       "key": "UniProt|Q9SDS7"
+       "accession": "Q9ZQX4",
+       "key": "UniProt|Q9ZQX4"
       }
      ],
      "type": "Protein",
-     "description": "V-type proton ATPase subunit C"
+     "description": "V-type proton ATPase subunit F"
     },
     {
-     "chains": "r",
+     "chains": "P",
      "refs": [
       {
        "db": "UniProt",
-       "accession": "Q9ZSJ7",
-       "key": "UniProt|Q9ZSJ7"
+       "accession": "Q9LX65",
+       "key": "UniProt|Q9LX65"
       }
      ],
      "type": "Protein",
-     "description": "V-type proton ATPase subunit AP2 fragment"
+     "description": "V-type proton ATPase subunit H"
     },
     {
-     "chains": "g,h,i,j,k,l,m,n,o",
+     "chains": "b",
      "refs": [
       {
        "db": "UniProt",
-       "accession": "P0DH92",
-       "key": "UniProt|P0DH92"
+       "accession": "Q93WB8",
+       "key": "UniProt|Q93WB8"
       }
      ],
      "type": "Protein",
-     "description": "V-type proton ATPase subunit c1"
+     "description": "V-type proton ATPase subunit AP1 fragment"
+    },
+    {
+     "chains": "c",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9SZY7",
+       "key": "UniProt|Q9SZY7"
+      }
+     ],
+     "type": "Protein",
+     "description": "V-type proton ATPase subunit c''1"
+    },
+    {
+     "chains": "d",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9LJI5",
+       "key": "UniProt|Q9LJI5"
+      }
+     ],
+     "type": "Protein",
+     "description": "V-type proton ATPase subunit d1"
     },
     {
      "chains": "e",
@@ -37296,26 +37248,74 @@
      "description": "V-type proton ATPase subunit e2"
     },
     {
-     "chains": "B,D,F",
+     "chains": "g,h,i,j,k,l,m,n,o",
      "refs": [
       {
        "db": "UniProt",
-       "accession": "P11574",
-       "key": "UniProt|P11574"
+       "accession": "P0DH92",
+       "key": "UniProt|P0DH92"
       }
      ],
      "type": "Protein",
-     "description": "V-type proton ATPase subunit B1"
+     "description": "V-type proton ATPase subunit c1"
+    },
+    {
+     "chains": "r",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9ZSJ7",
+       "key": "UniProt|Q9ZSJ7"
+      }
+     ],
+     "type": "Protein",
+     "description": "V-type proton ATPase subunit AP2 fragment"
+    },
+    {
+     "chains": "O",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9SDS7",
+       "key": "UniProt|Q9SDS7"
+      }
+     ],
+     "type": "Protein",
+     "description": "V-type proton ATPase subunit C"
+    },
+    {
+     "chains": "a",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8W4S4",
+       "key": "UniProt|Q8W4S4"
+      }
+     ],
+     "type": "Protein",
+     "description": "V-type proton ATPase subunit a3"
+    },
+    {
+     "chains": "A,C,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O23654",
+       "key": "UniProt|O23654"
+      }
+     ],
+     "type": "Protein",
+     "description": "V-type proton ATPase catalytic subunit A"
     }
    ],
    "ligands": [
     {
-     "ligand_id": "MG",
-     "description": "MAGNESIUM ION"
-    },
-    {
      "ligand_id": "ADP",
      "description": "ADENOSINE-5'-DIPHOSPHATE"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
     }
    ],
    "primary_citation": {
@@ -43132,16 +43132,16 @@
    ],
    "ligands": [
     {
-     "ligand_id": "LBN",
-     "description": "1-palmitoyl-2-oleoyl-sn-glycero-3-phosphocholine"
+     "ligand_id": "Y01",
+     "description": "CHOLESTEROL HEMISUCCINATE"
     },
     {
      "ligand_id": "K",
      "description": "POTASSIUM ION"
     },
     {
-     "ligand_id": "Y01",
-     "description": "CHOLESTEROL HEMISUCCINATE"
+     "ligand_id": "LBN",
+     "description": "1-palmitoyl-2-oleoyl-sn-glycero-3-phosphocholine"
     }
    ],
    "primary_citation": {
@@ -43216,16 +43216,16 @@
    ],
    "ligands": [
     {
-     "ligand_id": "LBN",
-     "description": "1-palmitoyl-2-oleoyl-sn-glycero-3-phosphocholine"
+     "ligand_id": "Y01",
+     "description": "CHOLESTEROL HEMISUCCINATE"
     },
     {
      "ligand_id": "K",
      "description": "POTASSIUM ION"
     },
     {
-     "ligand_id": "Y01",
-     "description": "CHOLESTEROL HEMISUCCINATE"
+     "ligand_id": "LBN",
+     "description": "1-palmitoyl-2-oleoyl-sn-glycero-3-phosphocholine"
     }
    ],
    "primary_citation": {
@@ -46087,12 +46087,12 @@
    ],
    "ligands": [
     {
-     "ligand_id": "A1BWG",
-     "description": "(3P,8S)-3-(2,3-difluoro-4-methoxyphenyl)-2,5-dimethyl-7-(trifluoromethyl)pyrazolo[1,5-a]pyrimidine"
-    },
-    {
      "ligand_id": "E7P",
      "description": "(2S)-2-amino-4-phosphonobutanoic acid"
+    },
+    {
+     "ligand_id": "A1BWG",
+     "description": "(3P,8S)-3-(2,3-difluoro-4-methoxyphenyl)-2,5-dimethyl-7-(trifluoromethyl)pyrazolo[1,5-a]pyrimidine"
     }
    ],
    "primary_citation": {
@@ -46172,12 +46172,12 @@
    ],
    "ligands": [
     {
-     "ligand_id": "A1BWG",
-     "description": "(3P,8S)-3-(2,3-difluoro-4-methoxyphenyl)-2,5-dimethyl-7-(trifluoromethyl)pyrazolo[1,5-a]pyrimidine"
-    },
-    {
      "ligand_id": "E7P",
      "description": "(2S)-2-amino-4-phosphonobutanoic acid"
+    },
+    {
+     "ligand_id": "A1BWG",
+     "description": "(3P,8S)-3-(2,3-difluoro-4-methoxyphenyl)-2,5-dimethyl-7-(trifluoromethyl)pyrazolo[1,5-a]pyrimidine"
     }
    ],
    "primary_citation": {
@@ -62049,6 +62049,42 @@
    "resolution": 2.85,
    "entities": [
     {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P35462",
+       "key": "UniProt|P35462"
+      }
+     ],
+     "type": "Protein",
+     "description": "D(3) dopamine receptor,Lgbit"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P09471",
+       "key": "UniProt|P09471"
+      }
+     ],
+     "type": "Protein",
+     "description": "Engineered miniGo,Guanine nucleotide-binding protein G(o) subunit alpha,Guanine nucleotide-binding protein G(o) subunit alpha"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
      "chains": "C",
      "refs": [
       {
@@ -62065,42 +62101,6 @@
      "refs": [],
      "type": "Protein",
      "description": "scFv16"
-    },
-    {
-     "chains": "B",
-     "refs": [
-      {
-       "db": "UniProt",
-       "accession": "P62873",
-       "key": "UniProt|P62873"
-      }
-     ],
-     "type": "Protein",
-     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
-    },
-    {
-     "chains": "A",
-     "refs": [
-      {
-       "db": "UniProt",
-       "accession": "P09471",
-       "key": "UniProt|P09471"
-      }
-     ],
-     "type": "Protein",
-     "description": "Engineered miniGo,Guanine nucleotide-binding protein G(o) subunit alpha,Guanine nucleotide-binding protein G(o) subunit alpha"
-    },
-    {
-     "chains": "R",
-     "refs": [
-      {
-       "db": "UniProt",
-       "accession": "P35462",
-       "key": "UniProt|P35462"
-      }
-     ],
-     "type": "Protein",
-     "description": "D(3) dopamine receptor,Lgbit"
     }
    ],
    "ligands": [
@@ -94721,16 +94721,16 @@
    ],
    "ligands": [
     {
+     "ligand_id": "ACH",
+     "description": "ACETYLCHOLINE"
+    },
+    {
      "ligand_id": "NAG",
      "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
     },
     {
      "ligand_id": "RFX",
      "description": "(3R)-N-methyl-3-phenyl-3-[4-(trifluoromethyl)phenoxy]propan-1-amine"
-    },
-    {
-     "ligand_id": "ACH",
-     "description": "ACETYLCHOLINE"
     }
    ],
    "primary_citation": {
@@ -94985,18 +94985,6 @@
    "resolution": 2.36,
    "entities": [
     {
-     "chains": "E",
-     "refs": [
-      {
-       "db": "UniProt",
-       "accession": "P11230",
-       "key": "UniProt|P11230"
-      }
-     ],
-     "type": "Protein",
-     "description": "Acetylcholine receptor subunit beta"
-    },
-    {
      "chains": "B",
      "refs": [
       {
@@ -95021,6 +95009,18 @@
      "description": "Acetylcholine receptor subunit delta"
     },
     {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P11230",
+       "key": "UniProt|P11230"
+      }
+     ],
+     "type": "Protein",
+     "description": "Acetylcholine receptor subunit beta"
+    },
+    {
      "chains": "A,C",
      "refs": [
       {
@@ -95035,16 +95035,16 @@
    ],
    "ligands": [
     {
-     "ligand_id": "A1D9Y",
-     "description": "(2~{S})-2-[(~{S})-(2-ethoxyphenoxy)-phenyl-methyl]morpholine"
-    },
-    {
      "ligand_id": "ACH",
      "description": "ACETYLCHOLINE"
     },
     {
      "ligand_id": "NAG",
      "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "A1D9Y",
+     "description": "(2~{S})-2-[(~{S})-(2-ethoxyphenoxy)-phenyl-methyl]morpholine"
     }
    ],
    "primary_citation": {
@@ -95194,12 +95194,326 @@
    ],
    "ligands": [
     {
+     "ligand_id": "ACH",
+     "description": "ACETYLCHOLINE"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Correcting congenital myasthenia-associated acetylcholine receptor defects.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-026-10706-1",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-26",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9yex": {
+  "ref": {
+   "title": "Human muscle nAChR SCCMS bV266M ACh, Quinidine bound",
+   "first_published": "2026-08-05",
+   "keywords": [
+    "human muscle",
+    "nicotinic acetylcholine receptor",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Li, H.",
+    "Hibbs, R.E."
+   ],
+   "resolution": 2.47,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q04844",
+       "key": "UniProt|Q04844"
+      }
+     ],
+     "type": "Protein",
+     "description": "Acetylcholine receptor subunit epsilon"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q07001",
+       "key": "UniProt|Q07001"
+      }
+     ],
+     "type": "Protein",
+     "description": "Acetylcholine receptor subunit delta"
+    },
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P11230",
+       "key": "UniProt|P11230"
+      }
+     ],
+     "type": "Protein",
+     "description": "Acetylcholine receptor subunit beta"
+    },
+    {
+     "chains": "A,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P02708",
+       "key": "UniProt|P02708"
+      }
+     ],
+     "type": "Protein",
+     "description": "Acetylcholine receptor subunit alpha"
+    }
+   ],
+   "ligands": [
+    {
      "ligand_id": "NAG",
      "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
     },
     {
+     "ligand_id": "QDN",
+     "description": "Quinidine"
+    },
+    {
      "ligand_id": "ACH",
      "description": "ACETYLCHOLINE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Correcting congenital myasthenia-associated acetylcholine receptor defects.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-026-10706-1",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-26",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9yf0": {
+  "ref": {
+   "title": "Human muscle nAChR SCCMS aV249F ACh, Fluoxetine bound",
+   "first_published": "2026-08-05",
+   "keywords": [
+    "human muscle",
+    "nicotinic acetylcholine receptor",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Li, H.",
+    "Hibbs, R.E."
+   ],
+   "resolution": 2.79,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q04844",
+       "key": "UniProt|Q04844"
+      }
+     ],
+     "type": "Protein",
+     "description": "Acetylcholine receptor subunit epsilon"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q07001",
+       "key": "UniProt|Q07001"
+      }
+     ],
+     "type": "Protein",
+     "description": "Acetylcholine receptor subunit delta"
+    },
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P11230",
+       "key": "UniProt|P11230"
+      }
+     ],
+     "type": "Protein",
+     "description": "Acetylcholine receptor subunit beta"
+    },
+    {
+     "chains": "A,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P02708",
+       "key": "UniProt|P02708"
+      }
+     ],
+     "type": "Protein",
+     "description": "Acetylcholine receptor subunit alpha"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ACH",
+     "description": "ACETYLCHOLINE"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
     }
    ],
    "primary_citation": {
@@ -101553,6 +101867,110 @@
    }
   ],
   "added": "2026-12-24",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9zs7": {
+  "ref": {
+   "title": "CryoEM structure of Shaker ILT (V369I,I372L,S376T)",
+   "first_published": "2026-08-05",
+   "keywords": [
+    "potassium ion channel",
+    "Triple mutation",
+    "Intermediate VSD",
+    "Closed state pore",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Agrawal, R.",
+    "Perozo, E.",
+    "Roux, B."
+   ],
+   "resolution": 3.4,
+   "entities": [
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P08510",
+       "key": "UniProt|P08510"
+      }
+     ],
+     "type": "Protein",
+     "description": "Potassium voltage-gated channel protein Shaker"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "K",
+     "description": "POTASSIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "CryoEM structure of Shaker ILT mutant",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-26",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
