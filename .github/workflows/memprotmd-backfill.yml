@@ -1,0 +1,47 @@
+name: MemProtMD backfill
+# Screens past release weeks, newest first, so that membrane proteins the old pipeline missed are built and
+# published (tools/memprotmd-backfill/next_week.py chooses the week and says when to wait). One week at a time,
+# behind the Wednesday pipeline and the CCD2MD fill. To pause it, disable this workflow on its Actions page.
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+    inputs:
+      first:
+        description: Stop at this release date (default 2020-01-01)
+        required: false
+        default: ''
+      weeks:
+        description: Weeks to start at once (default 1)
+        required: false
+        default: ''
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: memprotmd-backfill
+  cancel-in-progress: false
+jobs:
+  pick:
+    if: github.ref == 'refs/heads/main' && github.repository == 'stansfeldlab/stansfeldlab.github.io'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: tools/memprotmd-backfill
+          sparse-checkout-cone-mode: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          FIRST: ${{ inputs.first }}
+          WEEKS: ${{ inputs.weeks }}
+        run: |
+          set -euo pipefail
+          [[ "$FIRST" =~ ^(2[0-9]{3}-[0-1][0-9]-[0-3][0-9])?$ ]] || { echo "::error::first must be a date"; exit 1; }
+          [[ "$WEEKS" =~ ^[0-9]*$ ]] || { echo "::error::weeks must be a number"; exit 1; }
+          python3 -I tools/memprotmd-backfill/next_week.py weeks.txt ${FIRST:+--first "$FIRST"} ${WEEKS:+--weeks "$WEEKS"} \
+            | tee -a "$GITHUB_STEP_SUMMARY"
+          [ -s weeks.txt ] || exit 0
+          dates=$(paste -sd' ' weeks.txt)
+          gh workflow run memprotmd-weekly.yml -R "$GITHUB_REPOSITORY" --ref main -f releases="$dates" -F build=true
+          echo "Screening $dates" | tee -a "$GITHUB_STEP_SUMMARY"

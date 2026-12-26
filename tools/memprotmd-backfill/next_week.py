@@ -1,0 +1,96 @@
+#!/usr/bin/env python3
+"""Choose the next past release date to screen (memprotmd-backfill.yml runs this on a timer).
+
+The weekly pipeline covers 2026-08-05 onwards. This works backwards from the Wednesday before it, so that the years
+with the most membrane proteins are done first, and stops at FIRST. Each week is screened with build=true, so the
+entries that pass are built and published without anyone starting them.
+
+Which weeks are done is read from the runs themselves: a "MemProtMD weekly" run's name carries its release dates
+(weekly.yml's run-name). A week whose run failed is screened again, up to RETRIES times, as a run can lose its
+machine part-way through.
+
+Nothing is started while
+  * a weekly run is going: one screen at a time, so the builds of one week finish before the next arrives;
+  * builds elsewhere leave less than ROOM of GitHub's machines free: the Wednesday pipeline and the CCD2MD fill
+    (tools/memprotmd-fill) come first.
+
+Usage: next_week.py OUT.txt [--first YYYY-MM-DD] [--weeks N]        (GH_TOKEN and GITHUB_REPOSITORY set)
+Writes the dates to screen to OUT.txt (empty if none), and a line saying why to stdout.
+"""
+import argparse
+import datetime
+import os
+import re
+import subprocess
+
+LAST = datetime.date(2026, 7, 29)      # the Wednesday before the weekly pipeline's own coverage
+FIRST = datetime.date(2020, 1, 1)      # the 2020s: where the membrane protein structures are
+ROOM = 6                               # machines that must be free
+RETRIES = 2
+TITLE = 'MemProtMD weekly'
+
+
+def api(path, jq):
+    out = subprocess.run(['gh', 'api', '--paginate', f"repos/{os.environ['GITHUB_REPOSITORY']}/{path}", '--jq', jq],
+                         capture_output=True, text=True, check=True).stdout
+    return [line.split('\t') for line in out.splitlines()]
+
+
+def wednesdays(first, last):
+    """The release Wednesdays from last back to first, newest first."""
+    d, out = last, []
+    while d >= first:
+        out.append(d.isoformat())
+        d -= datetime.timedelta(7)
+    return out
+
+
+def tried(runs):
+    """{date: [conclusions, newest first]} from the weekly runs' names."""
+    out = {}
+    for run in runs:
+        for d in re.findall(r'\d{4}-\d{2}-\d{2}', run[2]):
+            out.setdefault(d, []).append(run[1] or run[0])
+    return out
+
+
+def choose(dates, done, busy, free, weeks):
+    if busy:
+        return [], 'a weekly screen is already running'
+    if free < ROOM:
+        return [], f'{free} machines free, waiting for {ROOM}'
+    out = []
+    for d in dates:
+        got = done.get(d, [])
+        if any(c in ('success', 'in_progress', 'queued') for c in got) or len(got) >= RETRIES:
+            continue
+        out.append(d)
+        if len(out) >= weeks:
+            break
+    return out, f'{len(out)} week(s) to screen' if out else 'every week is screened'
+
+
+def main(out, first, weeks):
+    runs = api('actions/workflows/memprotmd-weekly.yml/runs?per_page=100',
+               '.workflow_runs[]|[.status,(.conclusion//""),.display_title]|@tsv')
+    busy = any(r[0] != 'completed' for r in runs)
+    builds = api('actions/workflows/memprotmd-systems.yml/runs?per_page=30',
+                 '.workflow_runs[]|select(.status!="completed")|[.id]|@tsv')
+    used = 0
+    for b in builds:
+        jobs = api(f'actions/runs/{b[0]}/jobs?per_page=100', '.jobs[]|[.name,.status]|@tsv')
+        used += sum(j[1] != 'completed' for j in jobs if j[0].startswith('build ')) or 7
+    dates = wednesdays(datetime.date.fromisoformat(first), LAST)
+    picked, why = choose(dates, tried(runs), busy, 20 - used, weeks)
+    done = sum(1 for d in dates if any(c == 'success' for c in tried(runs).get(d, [])))
+    open(out, 'w').write('\n'.join(picked))
+    print(f'{why}. {done} of {len(dates)} weeks from {first} to {LAST} screened; {used} machines busy with builds.')
+
+
+if __name__ == '__main__':
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('out')
+    ap.add_argument('--first', default=FIRST.isoformat())
+    ap.add_argument('--weeks', type=int, default=1)
+    a = ap.parse_args()
+    main(a.out, a.first, a.weeks)

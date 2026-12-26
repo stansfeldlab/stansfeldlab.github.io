@@ -1,4 +1,5 @@
 name: MemProtMD weekly new membrane proteins
+run-name: "MemProtMD weekly: ${{ inputs.releases || 'the latest Wednesday' }}"
 # The weekly pipeline: detection, the MemPrO insertion check, and CCD2MD DPPC builds of the entries that pass.
 # Entries whose builds pass the fit and pose checks are then published and listed on the site automatically.
 #   detect   the membrane screen (.github/membrane-screen/replay_integral.py --release) on each release date, with
