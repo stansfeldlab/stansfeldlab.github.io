@@ -6,15 +6,16 @@ is in the name of a "MemProtMD fill" run, so a missed or cancelled tick loses no
 tried and not published are counted in the summary, for a second pass once the reasons are known.
 
 Nothing is started while
-  * the weekly pipeline, or any other systems build, is running or queued: new structures come first;
-  * two fill batches are already going (one until the first batch has finished);
+  * the weekly pipeline is running or queued: new structures come first;
+  * two batches are already going (one until the first has finished), counting any other systems build as one;
   * fewer than half of the builds of the last two finished batches succeeded: that is a fault, not bad luck. The run
     then fails, and stays stopped until it is started by hand with 'resume'.
 
 Newest releases first. Left out: entries listed as CCD2MD-only (baseline.json) or taken off the site (not_listed.json),
 and those the newest assembly sweep puts under 'rebuild' or 'too large', whose MemProtMD protein is only part of the
-deposited assembly: published systems are never overwritten, so those wait for the right assembly. Entries over
-LARGE residues go last.
+deposited assembly, and those in hold.json: published systems are never overwritten, so they wait for the right
+assembly. Entries over LARGE residues go last, after the sweep's 'check first' and 'judgement' groups, which leaves time
+for someone to look at those.
 
 Usage: fill.py ENTRIES.tsv SITE_CONFIG_DIR FINDINGS_DIR OUT.json [--resume]     (GH_TOKEN and GITHUB_REPOSITORY set)
 """
@@ -47,28 +48,33 @@ def candidates(table, config, findings):
     for r in csv.DictReader(open(newest), delimiter='\t'):
         if r['group'] in ('rebuild', 'too large'):
             skip.setdefault(r['pdb'].lower(), 'part of its assembly')
+    for e, why in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'hold.json'))).items():
+        skip.setdefault(e, 'on hold')
+    doubtful = {r['pdb'].lower() for r in csv.DictReader(open(newest), delimiter='\t')
+                if r['group'] in ('check first', 'judgement')}
     rows, left = [], {}
     for r in csv.DictReader(open(table), delimiter='\t'):
         e = r['pdb_code'].lower()
         if e in skip:
             left[skip[e]] = left.get(skip[e], 0) + 1
         else:
-            rows.append((int(r['n_protein_residues'] or 0) > LARGE, r['released'] or '', e))
+            rows.append((2 if int(r['n_protein_residues'] or 0) > LARGE else e in doubtful, r['released'] or '', e))
     rows.sort(key=lambda x: x[2])
     rows.sort(key=lambda x: x[1], reverse=True)
     rows.sort(key=lambda x: x[0])
     return [e for _, _, e in rows], left
 
 
-def decide(fill_runs, other_active, rates, resume):
-    """(number of batches to start, why). fill_runs are the statuses of the fill runs, newest first."""
+def decide(fill_runs, weekly, others, rates, resume):
+    """(number of batches to start, why). fill_runs are the statuses of the fill runs, newest first; others is
+    the number of systems runs going that are not fill batches."""
     active = sum(s != 'completed' for s in fill_runs)
-    if other_active:
-        return 0, 'waiting for the weekly pipeline or another build'
+    if weekly:
+        return 0, 'waiting for the weekly pipeline'
     if len(rates) >= 1 and sum(ok for ok, _ in rates) * 2 < sum(n for _, n in rates) and not resume:
         return -1, 'stopped: fewer than half of the last builds succeeded'
     lanes = LANES if active < len(fill_runs) else 1
-    return max(0, lanes - active), f'{active} of {lanes} batches running'
+    return max(0, lanes - active - others), f'{active} of {lanes} batches running, {others} other builds'
 
 
 def api(path, jq):
@@ -106,14 +112,15 @@ def main(table, config, findings, out, resume):
     runs.sort(key=lambda r: r[2], reverse=True)
     fills = [r for r in runs if r[3].startswith(TITLE)]
     weekly = api('actions/workflows/memprotmd-weekly.yml/runs?per_page=10&created=%3E' + START, '.workflow_runs[]|[.id,.status]|@tsv')
-    other = [r for r in runs if r[1] != 'completed' and not r[3].startswith(TITLE)] + [r for r in weekly if r[1] != 'completed']
+    others = sum(r[1] != 'completed' and not r[3].startswith(TITLE) for r in runs)
+    busy = any(r[1] != 'completed' for r in weekly)
     rates = []
     for r in [r for r in fills if r[1] == 'completed'][:2]:
         jobs = [j for j in api(f'actions/runs/{r[0]}/jobs?per_page=100', '.jobs[]|[.name,.conclusion]|@tsv')
                 if j[0].startswith('build (')]
         if jobs:
             rates.append((sum(j[1] == 'success' for j in jobs), len(jobs)))
-    n, why = decide([r[1] for r in fills], other, rates, resume)
+    n, why = decide([r[1] for r in fills], busy, others, rates, resume)
     todo, left = candidates(table, config, findings)
     tried = {e for r in fills for e in re.findall(r'\b[1-9][0-9a-z]{3}\b', r[3][len(TITLE):])}
     waiting = [e for e in todo if e not in tried]
