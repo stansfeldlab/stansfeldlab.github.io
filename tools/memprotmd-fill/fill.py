@@ -74,7 +74,10 @@ def decide(fill_runs, weekly, others, rates, resume):
     if len(rates) >= 1 and sum(ok for ok, _ in rates) * 2 < sum(n for _, n in rates) and not resume:
         return -1, 'stopped: fewer than half of the last builds succeeded'
     lanes = LANES if active < len(fill_runs) else 1
-    return max(0, lanes - active - others), f'{active} of {lanes} batches running, {others} other builds'
+    room = lanes - active - others
+    if active == 0 and others == 1:      # one build with a few entries left must not hold everything up
+        room = max(room, 1)
+    return max(0, room), f'{active} of {lanes} batches running, {others} other builds'
 
 
 def api(path, jq):
