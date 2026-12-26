@@ -44419,6 +44419,98 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "45im": {
+  "ref": {
+   "title": "Cryo-EM structure of the outwardly rectifying potassium channel TOK1 from Saccharomyces cerevisiae in a lipid nanodisc",
+   "first_published": "2026-09-16",
+   "keywords": [
+    "ion channel",
+    "K2P",
+    "two-pore-domain potassiumu channel",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Sano, F.K.",
+    "Yamaguchi, K.",
+    "Hashimoto, K.",
+    "Sawada, K.",
+    "Hirano, H.",
+    "Itoh, Y.",
+    "Kise, Y.",
+    "Nureki, O."
+   ],
+   "resolution": 2.6,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P40310",
+       "key": "UniProt|P40310"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outward-rectifier potassium channel TOK1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "K",
+     "description": "POTASSIUM ION"
+    },
+    {
+     "ligand_id": "LBN",
+     "description": "1-palmitoyl-2-oleoyl-sn-glycero-3-phosphocholine"
+    },
+    {
+     "ligand_id": "Y01",
+     "description": "CHOLESTEROL HEMISUCCINATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of lipid-mediated gating in a two-pore domain potassium channel TOK1",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-26",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "45io": {
   "ref": {
    "title": "Cryo-EM structure of the T641E mutant of the outwardly rectifying potassium channel TOK1 from Saccharomyces cerevisiae",
