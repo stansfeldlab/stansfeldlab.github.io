@@ -1,0 +1,20 @@
+name: zz select check (temporary, read only)
+on:
+  push:
+    branches: [select-check]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  look:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - run: pip install -q numpy scipy
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          g() { gh run download $1 -R "$GITHUB_REPOSITORY" -n build-$2-dppc -D b/$2 || true; }
+          g 51921759729 37bo; g 51921745181 45im; g 51912797054 36qx; g 51912786480 9xqv; g 51912806042 9smd
+          python3 zz/look.py
