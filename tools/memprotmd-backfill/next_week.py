@@ -30,6 +30,7 @@ FIRST = datetime.date(2020, 1, 1)      # the 2020s: where the membrane protein s
 ROOM = 6                               # machines that must be free
 STALE = 4                              # hours after which a running screen no longer holds the backfill up
 RETRIES = 2
+FILL_SLOTS, SLOTS = 7, 10             # max-parallel of a fill run and of any other in memprotmd-systems.yml
 TITLE = 'MemProtMD weekly'
 
 
@@ -55,6 +56,12 @@ def tried(runs):
         for d in re.findall(r'\d{4}-\d{2}-\d{2}', run[2]):
             out.setdefault(d, []).append(run[1] or run[0])
     return out
+
+
+def machines(title, unfinished):
+    """Machines one build run can hold: its queued builds wait for its own max-parallel, not for a machine."""
+    cap = FILL_SLOTS if title.startswith('MemProtMD fill') else SLOTS
+    return min(unfinished or cap, cap)          # no build listed yet: it is still planning
 
 
 def running(runs, now):
@@ -86,11 +93,13 @@ def main(out, first, weeks):
                '.workflow_runs[]|[.status,(.conclusion//""),.display_title,.run_started_at]|@tsv')
     busy = running([(r[0], r[3]) for r in runs], datetime.datetime.now(datetime.timezone.utc))
     builds = api('actions/workflows/memprotmd-systems.yml/runs?per_page=30',
-                 '.workflow_runs[]|select(.status!="completed")|[.id]|@tsv')
+                 '.workflow_runs[]|select(.status!="completed")|[.id,.display_title]|@tsv')
     used = 0
     for b in builds:
         jobs = api(f'actions/runs/{b[0]}/jobs?per_page=100', '.jobs[]|[.name,.status]|@tsv')
-        used += sum(j[1] != 'completed' for j in jobs if j[0].startswith('build ')) or 7
+        mine = [j for j in jobs if j[0].startswith('build ')]
+        left = sum(j[1] != 'completed' for j in mine)
+        used += machines(b[1], left) if left or not mine else 0     # all built: only assembling or publishing
     dates = wednesdays(datetime.date.fromisoformat(first), LAST)
     picked, why = choose(dates, tried(runs), busy, 20 - used, weeks)
     done = sum(1 for d in dates if any(c == 'success' for c in tried(runs).get(d, [])))

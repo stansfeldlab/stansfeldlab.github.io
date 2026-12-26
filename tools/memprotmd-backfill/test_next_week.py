@@ -2,7 +2,7 @@ import unittest
 
 import datetime
 
-from next_week import choose, running, tried, wednesdays
+from next_week import ROOM, choose, machines, running, tried, wednesdays
 
 
 class T(unittest.TestCase):
@@ -25,6 +25,13 @@ class T(unittest.TestCase):
         self.assertFalse(running([('in_progress', hung)], now))
         self.assertFalse(running([('completed', fresh)], now))
         self.assertTrue(running([('in_progress', hung), ('queued', fresh)], now))
+
+    def test_two_full_fill_batches_leave_room_for_a_screen(self):
+        self.assertEqual(machines('MemProtMD fill: 9m1u', 20), 7)
+        self.assertEqual(machines('MemProtMD fill: 9m1u', 3), 3)
+        self.assertEqual(machines('MemProtMD fill: 9m1u', 0), 7)
+        self.assertEqual(machines('MemProtMD systems: 9s16', 40), 10)
+        self.assertGreaterEqual(20 - 2 * machines('MemProtMD fill: x', 20), ROOM)
 
     def test_choose(self):
         dates = ['2026-07-29', '2026-07-22', '2026-07-15']
