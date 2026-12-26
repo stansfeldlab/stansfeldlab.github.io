@@ -1,6 +1,6 @@
 name: MemProtMD backfill
 # Screens past release weeks, newest first, so that membrane proteins the old pipeline missed are built and
-# published (tools/memprotmd-backfill/next_week.py chooses the week and says when to wait). One week at a time,
+# published (tools/memprotmd-backfill/next_week.py chooses the week and says when to wait). A few weeks at a time,
 # behind the Wednesday pipeline and the CCD2MD fill. To pause it, disable this workflow on its Actions page.
 on:
   schedule:
