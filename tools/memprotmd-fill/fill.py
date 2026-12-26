@@ -7,7 +7,8 @@ tried and not published are counted in the summary, for a second pass once the r
 
 Nothing is started while
   * the weekly pipeline is running or queued: new structures come first;
-  * two batches are already going (one until the first has finished), counting any other systems build as one;
+  * two batches are already going (one until the first has finished), or other builds leave no room for another:
+    a batch builds SLOTS entries at a time, and all builds together keep to MACHINES of GitHub's 20;
   * fewer than half of the builds of the last two finished batches succeeded: that is a fault, not bad luck. The run
     then fails, and stays stopped until it is started by hand with 'resume'.
 
@@ -32,6 +33,8 @@ import urllib.request
 START = '2026-12-26'
 BATCH = 20
 LANES = 2
+SLOTS = 7            # as max-parallel for a fill run in memprotmd-systems.yml
+MACHINES = 18
 LARGE = 4000
 BUCKET = 'https://memprotmd-data.s3.eu-north-1.amazonaws.com/pdb/pdb_0000%s/metadata.json'
 TITLE = 'MemProtMD fill: '
@@ -67,16 +70,14 @@ def candidates(table, config, findings):
 
 def decide(fill_runs, weekly, others, rates, resume):
     """(number of batches to start, why). fill_runs are the statuses of the fill runs, newest first; others is
-    the number of systems runs going that are not fill batches."""
+    the number of builds going or waiting outside the fill batches."""
     active = sum(s != 'completed' for s in fill_runs)
     if weekly:
         return 0, 'waiting for the weekly pipeline'
     if len(rates) >= 1 and sum(ok for ok, _ in rates) * 2 < sum(n for _, n in rates) and not resume:
         return -1, 'stopped: fewer than half of the last builds succeeded'
     lanes = LANES if active < len(fill_runs) else 1
-    room = lanes - active - others
-    if active == 0 and others == 1:      # one build with a few entries left must not hold everything up
-        room = max(room, 1)
+    room = min(lanes, (MACHINES - others) // SLOTS) - active
     return max(0, room), f'{active} of {lanes} batches running, {others} other builds'
 
 
@@ -115,7 +116,12 @@ def main(table, config, findings, out, resume):
     runs.sort(key=lambda r: r[2], reverse=True)
     fills = [r for r in runs if r[3].startswith(TITLE)]
     weekly = api('actions/workflows/memprotmd-weekly.yml/runs?per_page=10&created=%3E' + START, '.workflow_runs[]|[.id,.status]|@tsv')
-    others = sum(r[1] != 'completed' and not r[3].startswith(TITLE) for r in runs)
+    others = 0
+    for r in runs:
+        if r[1] != 'completed' and not r[3].startswith(TITLE):
+            jobs = [j for j in api(f'actions/runs/{r[0]}/jobs?per_page=100', '.jobs[]|[.name,.status]|@tsv')
+                    if j[0].startswith('build ')]
+            others += sum(j[1] != 'completed' for j in jobs) if jobs else SLOTS      # not planned yet: assume a full one
     busy = any(r[1] != 'completed' for r in weekly)
     rates = []
     for r in [r for r in fills if r[1] == 'completed'][:2]:
