@@ -52,7 +52,7 @@ def enclosed(prot, gx, gy, z):
 
 def widest(prot, prot_el, lip, lip_el, half):
     """prot, lip: heavy atoms, with z from the bilayer centre. Returns None when nothing connects the two sides, else
-    {'min': radius, 'at': (x, y, z), 'z': heights, 'r': radii, 'path': points}."""
+    {'min': radius, 'at': (x, y, z), 'z': heights, 'r': radii, 'path': points, 'room': the radius at each}."""
     inside = prot[np.abs(prot[:, 2]) < half + 3]
     if len(inside) < 100:
         return None
@@ -121,4 +121,4 @@ def widest(prot, prot_el, lip, lip_el, half):
             xyzp, r = xyzp + shift[best], room.max(1)
     k = int(np.argmin(r))
     prof = [float(r[path[:, 2] == z].min()) if (path[:, 2] == z).any() else None for z in range(len(gz))]
-    return {'min': float(r[k]), 'at': xyzp[k].tolist(), 'z': gz.round(2).tolist(), 'r': prof, 'path': xyzp.round(1).tolist()}
+    return {'min': float(r[k]), 'at': xyzp[k].tolist(), 'z': gz.round(2).tolist(), 'r': prof, 'path': xyzp.round(1).tolist(), 'room': r.round(2).tolist()}

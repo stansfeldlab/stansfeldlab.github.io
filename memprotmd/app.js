@@ -2012,7 +2012,7 @@
   }
   var CON_PAL = { head: ['#eef1f6', '#f2b552', '#c8003f'], tail: ['#eef1f6', '#7fcfc0', '#0b6e60'], solvent: ['#eef1f6', '#8fb0f2', '#17397b'], lipids: ['#eef1f6', '#e58a8f', '#b2182b'], upper: ['#eef1f6', '#e0a3d8', '#7b2a8c'], lower: ['#eef1f6', '#a3c9e0', '#1c5a7d'] };
   var AA = ' ALA ARG ASN ASP CYS GLN GLU GLY HIS HSD HSE HSP ILE LEU LYS MET PHE PRO SER THR TRP TYR VAL ';
-  function molFresh() { return { pdb: null, open: false, viewer: null, el: null, src: null, con: {}, color: 0, style: 0, mem: 0, cam: +(sessGet('mol-cam') || 0), busy: false, again: false, first: true, note: '', sel: null, exp: 0, expData: null, expHide: null, expOK: false, sys: 0, systems: [], srcMain: null }; }
+  function molFresh() { return { pdb: null, open: false, viewer: null, el: null, src: null, con: {}, color: 0, style: 0, mem: 0, cam: +(sessGet('mol-cam') || 0), busy: false, again: false, first: true, note: '', sel: null, exp: 0, expData: null, expHide: null, expOK: false, sys: 0, systems: [], srcMain: null, pore: 0, poreData: null }; }
   /* orthographic by default, as molecular graphics usually are; perspective on request */
   function molCam() { try { MOL.viewer.plugin.canvas3d.setProps({ camera: { mode: MOL.cam ? 'perspective' : 'orthographic' } }); } catch (e) {} }
   var MOL = molFresh();
@@ -2646,6 +2646,16 @@
       copySiteCamera(pair,m.viewer,pair.viewer);
     } finally { pair.painting=false; }
   }
+  /* the way through the protein as spheres, in HOLE's three bands (its blue and green are the helices and strands here): too narrow for water, for about one water, wider */
+  var PORE_COL = [[1.15, '#d1202f', 'narrower than water'], [2.3, '#f2790f', 'about one water wide'], [Infinity, '#b02a9c', 'wider']];
+  function poreScene() {
+    var P = MOL.poreData, fl = isFlip(MOL.pdb); if (!P || !P.way || !MOL.pore || (MOL.src && MOL.src.rcsb) || MOL.site) return [];
+    return PORE_COL.map(function (c, i) {
+      var of = P.way.filter(function (q) { return q[3] < c[0] && (!i || q[3] >= PORE_COL[i - 1][0]); });
+      return of.length ? { kind: 'primitives', params: { color: c[1], opacity: 1 }, children: of.map(function (q) {
+        return { kind: 'primitive', params: { kind: 'ellipsoid', center: fl ? [-q[0], q[1], -q[2]] : [q[0], q[1], q[2]], radius: Math.max(0.2, q[3]), tooltip: 'Radius ' + q[3].toFixed(1) + ' Å' } }; }) } : null;
+    }).filter(Boolean);
+  }
   function conPal(g) { return PROPS['prop:' + g] ? PROPS['prop:' + g].cols : CON_PAL[g]; }
   function molTree(side) {
     var s = MOL.src, g = MOL_COLOR[MOL.color][1], cu = g && g !== 'subunit' && MOL.con[g], kids = [];
@@ -2663,6 +2673,7 @@
       rep.children.push({ kind: 'color', params: { color: CHAIN_COLS[0] } });
       if (ch && ch.length > 1) ch.forEach(function (id, i) { rep.children.push({ kind: 'color', params: { selector: { auth_asym_id: id }, color: CHAIN_COLS[i % CHAIN_COLS.length] } }); });
     }
+    if (poreScene().length) rep.children.push({ kind: 'opacity', params: { opacity: 0.45 } });   /* so the way through shows inside */
     if (MOL.sel && MOL.sel.chain) rep.children.push({ kind: 'color', params: { selector: MOL.sel.runs || { auth_asym_id: MOL.sel.chain, beg_auth_seq_id: MOL.sel.a, end_auth_seq_id: MOL.sel.b }, color: '#f08c00' } });
     var prot = { kind: 'component', params: { selector: 'protein' }, children: [rep] };
     if (isFlip(MOL.pdb)) kids.push({ kind: 'transform', params: { rotation: [-1, 0, 0, 0, 1, 0, 0, 0, -1] } });
@@ -2686,6 +2697,7 @@
     }
     var top = [{ kind: 'canvas', params: { background_color: '#ffffff' } },
       { kind: 'download', params: { url: s.url }, children: [{ kind: 'parse', params: { format: s.format }, children: [{ kind: 'structure', params: { type: 'model' }, children: kids }] }] }];
+    top = top.concat(poreScene());
     var cmp = sceneCompartments(s, MOL.pdb);
     if (cmp && !MOL.site) {
       /* centred over the protein, just beyond it or the head groups, whichever is further out; turned over with
@@ -2784,6 +2796,7 @@
       else if (g) t.push('Protein coloured by the MemProtMD simulation\'s average occupancy within 6 Å, pale to strong.');
       if (cnote) t.push(cnote);
       n.textContent = t.join(' ');
+      if (poreScene().length) n.insertAdjacentHTML('beforeend', ' <span class="hlegend lipid-key" aria-label="Colours of the way through the protein">' + PORE_COL.map(function (c) { return '<span class="key"><i style="--sc:' + c[1] + '"></i>' + c[2].charAt(0).toUpperCase() + c[2].slice(1) + '</span>'; }).join('') + '</span>');
       if (g === 'subunit') n.insertAdjacentHTML('beforeend', subunitKey(MOL.src));
       if (sd.lipids && sd.lipids.length > 1 && MOL.mem < 2) n.insertAdjacentHTML('beforeend', lipidKey(sd));
       return;
@@ -2861,6 +2874,7 @@
       (rc ? '' : '<div class="molrow"><span class="eyebrow">Colour by</span>' + seg3('color', MOL_COLOR.map(function (x) { return x[0]; }), 'Colour by') + '</div>') +
       '<div class="molrow"><span class="eyebrow">Protein</span>' + seg3('style', MOL_STYLE, 'Protein style') + '</div>' +
       (rc ? '' : '<div class="molrow"><span class="eyebrow">' + (alt && MOL.src && MOL.src.sys && MOL.src.sys.membrane ? 'Membrane' : 'Bilayer') + '</span>' + seg3('mem', alt && MOL.src && MOL.src.sys && MOL.src.sys.membrane ? ['Shown', 'Hidden'] : MOL_MEM, 'Bilayer') + '</div>') +
+      (MOL.poreData && MOL.poreData.way && !rc ? '<div class="molrow"><span class="eyebrow">Way through</span>' + seg3('pore', ['Hidden', 'Shown'], 'Way through the protein') + '</div>' : '') +
       '<div class="molrow"><span class="eyebrow">Camera</span>' + seg3('cam', ['Orthographic', 'Perspective'], 'Camera') + '</div>' +
       (MOL.expOK && !rc ? '<div class="molrow"><span class="eyebrow">Experimental</span>' + seg3('exp', ['Off', 'On'], 'Experimental structure') + '</div>' + expChips() : '') +
       '<p class="small muted" id="mol-note"></p><div class="btns"><button type="button" class="btn ghost" id="mol-close">Back to image</button></div></div>';
@@ -3040,6 +3054,8 @@
     m.el = document.createElement('div'); m.el.className = 'molview';
     m.el.innerHTML = '<div class="mol-canvas" role="img" aria-label="Interactive 3D view of ' + esc(PID(pdb)) + ' in its simulated bilayer"></div><div class="mol-status">Loading the 3D viewer…</div>';
     molMount(pdb, base);
+    if (molOpen.pore) { m.pore = 1; molOpen.pore = 0; }
+    if (PEND[pdb]) chainData(base).then(function (d) { if (m !== MOL || !d || !d.pore || !d.pore.way) return; m.poreData = d.pore; if (m.src) molControls(base); if (m.viewer && m.pore) molPaint(base); });
     expIndex().then(function (have) { if (m === MOL && have[pdb]) { m.expOK = true; if (m.src) molControls(base); } });
     Promise.all([loadMolstar(), PEND[pdb] ? pendingSource(m, pdb) : molSource(pdb, base), loadCompartments()]).then(function (r) {
       if (m !== MOL) { if (r[1].blob) URL.revokeObjectURL(r[1].url); return; }
@@ -3163,6 +3179,12 @@
       molMount(pdb, base, Object.keys(s.composition || {}), ch.map(function (c) { return c.chainID; }));
       mddbCount(pdb); wireCite(pdb, cit);
       if (selc) chainView(pdb, base, chainSel, th, st);
+      var p3 = document.getElementById('pore-3d');
+      if (p3) p3.addEventListener('click', function () {
+        if (MOL.open && MOL.pdb === pdb) { MOL.pore = 1; molControls(base); if (MOL.viewer) molPaint(base); }
+        else { molOpen.pore = 1; molOpen(pdb, base); }
+        var mh = document.getElementById('mol-host'); if (mh) mh.scrollIntoView({ block: 'center' });
+      });
       var fb = document.getElementById('flip');
       if (fb) fb.addEventListener('click', function () {
         if (st.flipping) return; st.flipping = true;
@@ -3293,7 +3315,7 @@
       '<line x1="' + X(P.min) + '" x2="' + (cx + mx * S + 24) + '" y1="' + Y(at) + '" y2="' + Y(at) + '" stroke="var(--heat-pos)" stroke-dasharray="3 3"/><g font-size="12" fill="var(--ink)"><text x="' + (cx + mx * S + 28) + '" y="' + (+Y(at) + 4) + '" font-weight="700">' + P.min.toFixed(1) + ' Å radius</text>' +
       '<text x="' + (cx + mx * S + 28) + '" y="' + (+Y(at) + 20) + '" fill="var(--muted)">narrowest point</text></g></svg>';
     return '<section class="panel stack"><h2>Way through the protein</h2><p>The widest way from one side of the membrane to the other narrows to a radius of <b>' + P.min.toFixed(1) + ' Å</b>, ' +
-      (Math.abs(at) < 1 ? 'at the membrane’s centre' : Math.abs(at).toFixed(0) + ' Å ' + (at > 0 ? 'above' : 'below') + ' the membrane’s centre') + (P.min < 1.4 ? ', slightly too narrow for water (1.4 Å)' : ', wide enough for water (1.4 Å)') + '. Residues there: ' + esc(P.line.join(', ')) + '.</p><div class="scroll">' + h + '</div>' +
+      (Math.abs(at) < 1 ? 'at the membrane’s centre' : Math.abs(at).toFixed(0) + ' Å ' + (at > 0 ? 'above' : 'below') + ' the membrane’s centre') + (P.min < 1.4 ? ', slightly too narrow for water (1.4 Å)' : ', wide enough for water (1.4 Å)') + '. Residues there: ' + esc(P.line.join(', ')) + '.</p>' + (P.way ? '<div class="btns"><button type="button" class="btn ghost" id="pore-3d">Show in 3D</button></div>' : '') + '<div class="scroll">' + h + '</div>' +
       '<p class="small muted">Depth in Å from the membrane’s centre, up the page. Measured in the starting snapshot with no ligands or cofactors, so a space that one of them fills can look like a pore. The method matches HOLE to within a few hundredths of an ångström on open channels.</p></section>';
   }
   /* the density of each chain's residues across the bilayer, as the simulations' records hold it */

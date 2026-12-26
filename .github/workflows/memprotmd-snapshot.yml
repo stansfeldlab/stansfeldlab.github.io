@@ -12,6 +12,10 @@ on:
         description: Make every entry's table again, not only the new and rebuilt ones
         type: boolean
         default: false
+      only:
+        description: Only these entries, comma separated (e.g. pdb_000026io,pdb_00009pn8)
+        type: string
+        default: ''
 
 permissions:
   contents: write
@@ -40,7 +44,12 @@ jobs:
         with: { python-version: '3.13' }
       - run: pip install -q numpy==2.5.3 scipy==1.18.1 mdtraj==1.11.2 pyyaml==6.0.3
       - name: Build
-        run: python .github/memprotmd/snapshot.py memprotmd ${{ inputs.force && '--force' || '' }} | tee -a "$GITHUB_STEP_SUMMARY"
+        env:
+          FORCE: ${{ inputs.force && '--force' || '' }}
+          ONLY: ${{ inputs.only }}
+        run: |
+          [[ "$ONLY" =~ ^[0-9a-z_,]*$ ]] || { echo "::error::only must be entry IDs"; exit 2; }
+          python .github/memprotmd/snapshot.py memprotmd $FORCE ${ONLY:+"--only=$ONLY"} | tee -a "$GITHUB_STEP_SUMMARY"
         shell: bash
       - name: Commit
         env: { GH_TOKEN: '${{ github.token }}' }
