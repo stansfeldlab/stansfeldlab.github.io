@@ -19,7 +19,7 @@ name: MemProtMD systems
 # with weekly_run_id a build uses the pose that run accepted (ccd2md -mpin) instead of searching again. Every build's
 # pose is then checked (tools/memprotmd-systems/posecheck.py): one that MemPrO found here is rebuilt once if it is
 # off, keeping the better of the two; one still off is assembled but held (publish.py wants it reviewed by eye).
-run-name: "MemProtMD systems: ${{ inputs.pdb_ids }}"
+run-name: "${{ inputs.fill && 'MemProtMD fill' || 'MemProtMD systems' }}: ${{ inputs.pdb_ids }}"
 on:
   workflow_dispatch:
     inputs:
@@ -50,7 +50,12 @@ on:
         required: false
         default: ''
       publish:
-        description: "With cif: publish the entries that pass the fit and pose checks when the builds finish, without a review by eye"
+        description: "Publish the entries that pass the fit and pose checks when the builds finish, without a review by eye"
+        type: boolean
+        required: false
+        default: false
+      fill:
+        description: "Started by memprotmd-fill.yml: named so that it can find its runs, and at most 7 builds at a time"
         type: boolean
         required: false
         default: false
@@ -192,7 +197,7 @@ jobs:
     timeout-minutes: 300
     strategy:
       fail-fast: false
-      max-parallel: 10
+      max-parallel: ${{ inputs.fill && 7 || 10 }}
       matrix:
         include: ${{ fromJSON(needs.plan.outputs.builds) }}
     defaults:
@@ -577,7 +582,7 @@ jobs:
 
   publish:
     needs: [plan, assemble]
-    if: ${{ !cancelled() && inputs.publish && inputs.ready_source == 'cif' && github.ref == 'refs/heads/main' && needs.plan.result == 'success' }}
+    if: ${{ !cancelled() && inputs.publish && github.ref == 'refs/heads/main' && needs.plan.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
