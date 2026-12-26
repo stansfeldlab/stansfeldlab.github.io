@@ -1449,6 +1449,85 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "10up": {
+  "ref": {
+   "title": "Structure of human TM6SF1",
+   "first_published": "2026-09-09",
+   "keywords": [
+    "Cholesterol",
+    "mTORC1 activity",
+    "LIPID BINDING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Hong, S.",
+    "Li, X."
+   ],
+   "resolution": 2.86,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9BZW5",
+       "key": "UniProt|Q9BZW5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Transmembrane 6 superfamily member 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure and function of TM6SF1 reveals role in mTORC1 signaling.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2622424123",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 9,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 9,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-26",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "10uz": {
   "ref": {
    "title": "relaxin-2-bound RXFP1",
@@ -2312,6 +2391,328 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "11ah": {
+  "ref": {
+   "title": "Cryo-EM structure of a bovine CLC-K S68N/R355K chloride channel",
+   "first_published": "2026-09-09",
+   "keywords": [
+    "chloride channel",
+    "membrane protein",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Chien, C.-T.",
+    "Chiu, W.",
+    "Maduke, M."
+   ],
+   "resolution": 3.6,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "E1B792",
+       "key": "UniProt|E1B792"
+      }
+     ],
+     "type": "Protein",
+     "description": "Chloride voltage-gated channel Ka"
+    }
+   ],
+   "primary_citation": {
+    "title": "Mechanism of gating and isoform-specific inhibition in renal CLC chloride channels.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2605886123",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-26",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "11ai": {
+  "ref": {
+   "title": "Cryo-EM structure of a bovine CLC-K S68N/R355K chloride channel with inhibitor M-BIM1",
+   "first_published": "2026-09-09",
+   "keywords": [
+    "chloride channel",
+    "membrane protein",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Chien, C.-T.",
+    "Chiu, W.",
+    "Maduke, M."
+   ],
+   "resolution": 2.8,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "E1B792",
+       "key": "UniProt|E1B792"
+      }
+     ],
+     "type": "Protein",
+     "description": "Chloride voltage-gated channel Ka"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1C8M",
+     "description": "(1M)-6-chloro-1-(2-chlorophenyl)-1H-1,3-benzimidazole-2-sulfonic acid"
+    },
+    {
+     "ligand_id": "CL",
+     "description": "CHLORIDE ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Mechanism of gating and isoform-specific inhibition in renal CLC chloride channels.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2605886123",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-26",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "11ak": {
+  "ref": {
+   "title": "Cryo-EM structure of a bovine CLC-K S68N/R355K chloride channel with inhibitor M-BIM15",
+   "first_published": "2026-09-09",
+   "keywords": [
+    "chloride channel",
+    "membrane protein",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Chien, C.-T.",
+    "Chiu, W.",
+    "Maduke, M."
+   ],
+   "resolution": 3.0,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "E1B792",
+       "key": "UniProt|E1B792"
+      }
+     ],
+     "type": "Protein",
+     "description": "Chloride voltage-gated channel Ka"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1C8L",
+     "description": "(1M)-6-chloro-1-(3-chloro[1,1'-biphenyl]-4-yl)-1H-1,3-benzimidazole-2-sulfonic acid"
+    },
+    {
+     "ligand_id": "CL",
+     "description": "CHLORIDE ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Mechanism of gating and isoform-specific inhibition in renal CLC chloride channels.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2605886123",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 9,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 9,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-26",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "11am": {
+  "ref": {
+   "title": "Cryo-EM structure of a bovine CLC-K S68N/R355K chloride channel with 100 mM Ca2+",
+   "first_published": "2026-09-09",
+   "keywords": [
+    "chloride channel",
+    "membrane protein",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Chien, C.-T.",
+    "Chiu, W.",
+    "Maduke, M."
+   ],
+   "resolution": 3.4,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "E1B792",
+       "key": "UniProt|E1B792"
+      }
+     ],
+     "type": "Protein",
+     "description": "Chloride voltage-gated channel Ka"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CL",
+     "description": "CHLORIDE ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Mechanism of gating and isoform-specific inhibition in renal CLC chloride channels.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2605886123",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-26",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "11bb": {
   "ref": {
    "title": "Lipid droplet biogenesis by the lipid droplet assembly complex",
@@ -2632,6 +3033,78 @@
    }
   ],
   "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "11br": {
+  "ref": {
+   "title": "Structure of cholesterol binding deficient human TM6SF1",
+   "first_published": "2026-09-09",
+   "keywords": [
+    "Cholesterol binding protein",
+    "LIPID BINDING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Hong, S.",
+    "Li, X."
+   ],
+   "resolution": 3.37,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9BZW5",
+       "key": "UniProt|Q9BZW5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Transmembrane 6 superfamily member 1"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure and function of TM6SF1 reveals role in mTORC1 signaling.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2622424123",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 9,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 9,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-26",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -3520,6 +3993,174 @@
    }
   ],
   "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "11eu": {
+  "ref": {
+   "title": "Cryo-EM structure of a bovine CLC-K S68N/R355K chloride channel with inhibitor P-BIM1",
+   "first_published": "2026-09-09",
+   "keywords": [
+    "chloride channel",
+    "membrane protein",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Chien, C.-T.",
+    "Chiu, W.",
+    "Maduke, M."
+   ],
+   "resolution": 2.8,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "E1B792",
+       "key": "UniProt|E1B792"
+      }
+     ],
+     "type": "Protein",
+     "description": "Chloride voltage-gated channel Ka"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1C8M",
+     "description": "(1M)-6-chloro-1-(2-chlorophenyl)-1H-1,3-benzimidazole-2-sulfonic acid"
+    },
+    {
+     "ligand_id": "CL",
+     "description": "CHLORIDE ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Mechanism of gating and isoform-specific inhibition in renal CLC chloride channels.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2605886123",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-26",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "11ev": {
+  "ref": {
+   "title": "Cryo-EM structure of a bovine CLC-K S68N/R355K chloride channel with inhibitor P-BIM15",
+   "first_published": "2026-09-09",
+   "keywords": [
+    "chloride channel",
+    "membrane protein",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Chien, C.-T.",
+    "Chiu, W.",
+    "Maduke, M."
+   ],
+   "resolution": 3.0,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "E1B792",
+       "key": "UniProt|E1B792"
+      }
+     ],
+     "type": "Protein",
+     "description": "Chloride voltage-gated channel Ka"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1C8L",
+     "description": "(1M)-6-chloro-1-(3-chloro[1,1'-biphenyl]-4-yl)-1H-1,3-benzimidazole-2-sulfonic acid"
+    },
+    {
+     "ligand_id": "CL",
+     "description": "CHLORIDE ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Mechanism of gating and isoform-specific inhibition in renal CLC chloride channels.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2605886123",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 9,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 9,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-26",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -11394,6 +12035,81 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "21ty": {
+  "ref": {
+   "title": "Cryo-EM structure of Free fatty acid receptor 2 (FFA2)-ARK1 with GLPG0974",
+   "first_published": "2026-09-09",
+   "keywords": [
+    "GPCR",
+    "FFA2",
+    "Free fatty acid receptor 2",
+    "GLPG0974",
+    "ARK1",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Kojima, A.",
+    "Kawakami, K.",
+    "Narita, T.",
+    "Kugawa, M.",
+    "Hayashi, K.",
+    "Fukuda, M.",
+    "Kato, H.E."
+   ],
+   "resolution": 2.93,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O15552",
+       "key": "UniProt|O15552"
+      }
+     ],
+     "type": "Protein",
+     "description": "Free fatty acid receptor 2,human free fatty acid receptor 2 (FFA2) fused with de novo designed ARK1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1LYD",
+     "description": "GLPG-0974"
+    }
+   ],
+   "primary_citation": {
+    "title": "Universal pipeline for high-resolution GPCR structure determination.",
+    "journal": "Nat.Struct.Mol.Biol.",
+    "DOI": "10.1038/s41594-026-01869-6",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-26",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "21wy": {
   "ref": {
    "title": "resting conformation of PSCC1",
@@ -12192,6 +12908,240 @@
    }
   ],
   "added": "2026-12-22",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "22jx": {
+  "ref": {
+   "title": "Cryo-EM structure of the mGlu5-beta-arrestin 1 complex",
+   "first_published": "2026-09-09",
+   "keywords": [
+    "GPCR",
+    "Metabotropic glutamate receptor",
+    "beta-arrestin",
+    "MEMBRANE PROTEIN",
+    "MEMBRANE PROTEIN-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Lin, S.",
+    "Zhang, C.",
+    "Wei, J.",
+    "Chen, K.",
+    "Feng, Y.",
+    "Wang, Z.",
+    "Chu, X.",
+    "Yi, C.",
+    "Ma, L.",
+    "Han, S.",
+    "Zhao, Q.",
+    "Wu, B."
+   ],
+   "resolution": 3.7,
+   "entities": [
+    {
+     "chains": "E,G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P01652",
+       "key": "UniProt|P01652"
+      }
+     ],
+     "type": "Protein",
+     "description": "scFv30"
+    },
+    {
+     "chains": "C,D,F,H",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P49407",
+       "key": "UniProt|P49407"
+      }
+     ],
+     "type": "Protein",
+     "description": "beta-arrestin 1"
+    },
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P41594",
+       "key": "UniProt|P41594"
+      }
+     ],
+     "type": "Protein",
+     "description": "Metabotropic glutamate receptor 5"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "GLU",
+     "description": "GLUTAMIC ACID"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Subtype-dependent arrestin engagement of the metabotropic glutamate receptors",
+    "journal": "To be published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-26",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "22jz": {
+  "ref": {
+   "title": "Cryo-EM structure of the mGlu7-beta-arrestin 1 complex",
+   "first_published": "2026-09-09",
+   "keywords": [
+    "GPCR",
+    "Metabotropic glutamate receptor",
+    "beta-arrestin",
+    "MEMBRANE PROTEIN/IMMUNE SYSTEM",
+    "MEMBRANE PROTEIN-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Lin, S.",
+    "Zhang, C.",
+    "Wei, J.",
+    "Chen, K.",
+    "Feng, Y.",
+    "Wang, Z.",
+    "Chu, X.",
+    "Yi, C.",
+    "Ma, L.",
+    "Han, S.",
+    "Zhao, Q.",
+    "Wu, B."
+   ],
+   "resolution": 3.4,
+   "entities": [
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P01652",
+       "key": "UniProt|P01652"
+      }
+     ],
+     "type": "Protein",
+     "description": "scFv30"
+    },
+    {
+     "chains": "C,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P49407",
+       "key": "UniProt|P49407"
+      }
+     ],
+     "type": "Protein",
+     "description": "beta-arrestin 1"
+    },
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q14831",
+       "key": "UniProt|Q14831"
+      }
+     ],
+     "type": "Protein",
+     "description": "Isoform 4 of Metabotropic glutamate receptor 7"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "GLU",
+     "description": "GLUTAMIC ACID"
+    }
+   ],
+   "primary_citation": {
+    "title": "Subtype-dependent arrestin engagement of the metabotropic glutamate receptors",
+    "journal": "To be published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-26",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -17437,6 +18387,192 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "23gf": {
+  "ref": {
+   "title": "The atomic coordinate of GPI-MT-I complex with Gpi14 D38A mutation",
+   "first_published": "2026-09-09",
+   "keywords": [
+    "membrane protein",
+    "glycosyltransferase",
+    "TRANSFERASE"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Liu, J.",
+    "Yang, Y.Z.",
+    "Zhang, M.",
+    "Yu, H.J."
+   ],
+   "resolution": 3.3,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P47088",
+       "key": "UniProt|P47088"
+      }
+     ],
+     "type": "Protein",
+     "description": "GPI mannosyltransferase 1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P25580",
+       "key": "UniProt|P25580"
+      }
+     ],
+     "type": "Protein",
+     "description": "Protein PBN1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1E5V",
+     "description": "[(2~{R})-3-[[(1~{S},2~{R},3~{R},4~{S},5~{S},6~{R})-2-decanoyloxy-3,4,5,6-tetrakis(oxidanyl)cyclohexyl]oxy-oxidanyl-phosphoryl]oxy-2-undecanoyloxy-propyl] dodecanoate"
+    },
+    {
+     "ligand_id": "MJC",
+     "description": "dolichyl phosphate mannose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure of a membrane-bound glycosyltransferase",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-26",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "23gx": {
+  "ref": {
+   "title": "The atomic coordinate of GPI-MT-I complex",
+   "first_published": "2026-09-09",
+   "keywords": [
+    "membrane protein",
+    "glycosyltransferase",
+    "TRANSFERASE"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Liu, J.",
+    "Yang, Y.Z.",
+    "Zhang, M.",
+    "Yu, H.J."
+   ],
+   "resolution": 3.9,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P47088",
+       "key": "UniProt|P47088"
+      }
+     ],
+     "type": "Protein",
+     "description": "GPI mannosyltransferase 1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P25580",
+       "key": "UniProt|P25580"
+      }
+     ],
+     "type": "Protein",
+     "description": "Protein PBN1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "MJC",
+     "description": "dolichyl phosphate mannose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure of a membrane-bound glycosyltransferase",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-26",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "23jl": {
   "ref": {
    "title": "Complex structure of a permease",
@@ -21386,6 +22522,80 @@
    }
   ],
   "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "25vk": {
+  "ref": {
+   "title": "Bacteroides thetaiotaomicron CcsBA mutant W703C",
+   "first_published": "2026-09-09",
+   "keywords": [
+    "cytochrome c maturation",
+    "heme lyase",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Seifermann, J.",
+    "Ilcu, L.",
+    "Moog, C.",
+    "Zhang, L.",
+    "Einsle, O."
+   ],
+   "resolution": 2.91,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q89ZE7",
+       "key": "UniProt|Q89ZE7"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c biogenesis protein (CcsA)"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PTY",
+     "description": "PHOSPHATIDYLETHANOLAMINE"
+    },
+    {
+     "ligand_id": "HEM",
+     "description": "PROTOPORPHYRIN IX CONTAINING FE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Heme handling in the system II heme lyase CcsBA from Bacteroides thetaiotaomicron.",
+    "journal": "J.Biol.Inorg.Chem.",
+    "DOI": "10.1007/s00775-026-02171-y",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 13,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-26",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -28070,6 +29280,1009 @@
    }
   ],
   "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "29tc": {
+  "ref": {
+   "title": "Cryo-EM structure of homo-hexameric hLRRC8A double mutation I2C/L402W",
+   "first_published": "2026-09-09",
+   "keywords": [
+    "Volume-regulated anion channel subunit LRRC8A",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Bertelli, S.",
+    "Wang, L.",
+    "Klussendorf, M.",
+    "Pusch, M.",
+    "Dutzler, R.",
+    "Stauber, T."
+   ],
+   "resolution": 2.54,
+   "entities": [
+    {
+     "chains": "A,B,C,D,E,F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8IWT6",
+       "key": "UniProt|Q8IWT6"
+      }
+     ],
+     "type": "Protein",
+     "description": "Volume-regulated anion channel subunit LRRC8A"
+    }
+   ],
+   "primary_citation": {
+    "title": "The intracellular subdomain of the volume-regulated anion channel subunit LRRC8A is a hotspot of channel activation.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-026-77507-y",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-26",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "29xz": {
+  "ref": {
+   "title": "Cryo-EM structure of Rhodobacter capsulatus cytochrome bc1 dimer at 2.16 A resolution with water molecules and quinone in the quinone reduction site",
+   "first_published": "2026-09-09",
+   "keywords": [
+    "oxidoreductuse",
+    "proton pumping",
+    "quinol oxidation",
+    "respiration",
+    "ELECTRON TRANSPORT"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Pietras, R.",
+    "Mielecki, B.",
+    "Wojcik-Augustyn, A.",
+    "Sarewicz, M.",
+    "Jaciuk, M.",
+    "Koziej, L.",
+    "Glatt, S.",
+    "Osyczka, A."
+   ],
+   "resolution": 2.16,
+   "entities": [
+    {
+     "chains": "C,F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "D5ANZ4",
+       "key": "UniProt|D5ANZ4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c1"
+    },
+    {
+     "chains": "B,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "D5ANZ3",
+       "key": "UniProt|D5ANZ3"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome b"
+    },
+    {
+     "chains": "A,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "D5ANZ2",
+       "key": "UniProt|D5ANZ2"
+      }
+     ],
+     "type": "Protein",
+     "description": "Ubiquinol-cytochrome c reductase iron-sulfur subunit"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "FES",
+     "description": "FE2/S2 (INORGANIC) CLUSTER"
+    },
+    {
+     "ligand_id": "UMQ",
+     "description": "UNDECYL-MALTOSIDE"
+    },
+    {
+     "ligand_id": "UQ1",
+     "description": "UBIQUINONE-1"
+    },
+    {
+     "ligand_id": "HEC",
+     "description": "HEME C"
+    },
+    {
+     "ligand_id": "HEM",
+     "description": "PROTOPORPHYRIN IX CONTAINING FE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Distinct ubiquinone binding at the oxidation and reduction sites of cytochrome bc 1.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2618242123",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-26",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "29ya": {
+  "ref": {
+   "title": "Cryo-EM structure of Rhodobacter capsulatus cytochrome bc1 dimer with one Rieske protein in the c position and one in the b position and quinone in the quinone oxidation site",
+   "first_published": "2026-09-09",
+   "keywords": [
+    "oxidoreductuse",
+    "proton pumping",
+    "quinol oxidation",
+    "respiration",
+    "ELECTRON TRANSPORT"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Pietras, R.",
+    "Mielecki, B.",
+    "Wojcik-Augustyn, A.",
+    "Sarewicz, M.",
+    "Jaciuk, M.",
+    "Koziej, L.",
+    "Glatt, S.",
+    "Osyczka, A."
+   ],
+   "resolution": 2.69,
+   "entities": [
+    {
+     "chains": "C,F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "D5ANZ4",
+       "key": "UniProt|D5ANZ4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c1"
+    },
+    {
+     "chains": "B,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "D5ANZ3",
+       "key": "UniProt|D5ANZ3"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome b"
+    },
+    {
+     "chains": "A,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "D5ANZ2",
+       "key": "UniProt|D5ANZ2"
+      }
+     ],
+     "type": "Protein",
+     "description": "Ubiquinol-cytochrome c reductase iron-sulfur subunit"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "U10",
+     "description": "UBIQUINONE-10"
+    },
+    {
+     "ligand_id": "HEC",
+     "description": "HEME C"
+    },
+    {
+     "ligand_id": "UQ1",
+     "description": "UBIQUINONE-1"
+    },
+    {
+     "ligand_id": "HEM",
+     "description": "PROTOPORPHYRIN IX CONTAINING FE"
+    },
+    {
+     "ligand_id": "UMQ",
+     "description": "UNDECYL-MALTOSIDE"
+    },
+    {
+     "ligand_id": "FES",
+     "description": "FE2/S2 (INORGANIC) CLUSTER"
+    }
+   ],
+   "primary_citation": {
+    "title": "Distinct ubiquinone binding at the oxidation and reduction sites of cytochrome bc 1.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2618242123",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-26",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "29yb": {
+  "ref": {
+   "title": "Cryo-EM structure of Rhodobacter capsulatus cytochrome bc1 dimer with both Rieske proteins in the b position",
+   "first_published": "2026-09-09",
+   "keywords": [
+    "oxidoreductuse",
+    "proton pumping",
+    "quinol oxidation",
+    "respiration",
+    "ELECTRON TRANSPORT"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Pietras, R.",
+    "Mielecki, B.",
+    "Wojcik-Augustyn, A.",
+    "Sarewicz, M.",
+    "Jaciuk, M.",
+    "Koziej, L.",
+    "Glatt, S.",
+    "Osyczka, A."
+   ],
+   "resolution": 2.74,
+   "entities": [
+    {
+     "chains": "C,F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "D5ANZ4",
+       "key": "UniProt|D5ANZ4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c1"
+    },
+    {
+     "chains": "B,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "D5ANZ3",
+       "key": "UniProt|D5ANZ3"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome b"
+    },
+    {
+     "chains": "A,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "D5ANZ2",
+       "key": "UniProt|D5ANZ2"
+      }
+     ],
+     "type": "Protein",
+     "description": "Ubiquinol-cytochrome c reductase iron-sulfur subunit"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "FES",
+     "description": "FE2/S2 (INORGANIC) CLUSTER"
+    },
+    {
+     "ligand_id": "UMQ",
+     "description": "UNDECYL-MALTOSIDE"
+    },
+    {
+     "ligand_id": "HEM",
+     "description": "PROTOPORPHYRIN IX CONTAINING FE"
+    },
+    {
+     "ligand_id": "UQ1",
+     "description": "UBIQUINONE-1"
+    },
+    {
+     "ligand_id": "HEC",
+     "description": "HEME C"
+    }
+   ],
+   "primary_citation": {
+    "title": "Distinct ubiquinone binding at the oxidation and reduction sites of cytochrome bc 1.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2618242123",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-26",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "29yc": {
+  "ref": {
+   "title": "Cryo-EM structure of Rhodobacter capsulatus cytochrome bc1 dimer with both Rieske proteins in the c position",
+   "first_published": "2026-09-09",
+   "keywords": [
+    "oxidoreductuse",
+    "proton pumping",
+    "quinol oxidation",
+    "respiration",
+    "ELECTRON TRANSPORT"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Pietras, R.",
+    "Mielecki, B.",
+    "Wojcik-Augustyn, A.",
+    "Sarewicz, M.",
+    "Jaciuk, M.",
+    "Koziej, L.",
+    "Glatt, S.",
+    "Osyczka, A."
+   ],
+   "resolution": 2.43,
+   "entities": [
+    {
+     "chains": "C,F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "D5ANZ4",
+       "key": "UniProt|D5ANZ4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c1"
+    },
+    {
+     "chains": "B,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "D5ANZ3",
+       "key": "UniProt|D5ANZ3"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome b"
+    },
+    {
+     "chains": "A,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "D5ANZ2",
+       "key": "UniProt|D5ANZ2"
+      }
+     ],
+     "type": "Protein",
+     "description": "Ubiquinol-cytochrome c reductase iron-sulfur subunit"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "UMQ",
+     "description": "UNDECYL-MALTOSIDE"
+    },
+    {
+     "ligand_id": "HEM",
+     "description": "PROTOPORPHYRIN IX CONTAINING FE"
+    },
+    {
+     "ligand_id": "UQ1",
+     "description": "UBIQUINONE-1"
+    },
+    {
+     "ligand_id": "HEC",
+     "description": "HEME C"
+    },
+    {
+     "ligand_id": "FES",
+     "description": "FE2/S2 (INORGANIC) CLUSTER"
+    }
+   ],
+   "primary_citation": {
+    "title": "Distinct ubiquinone binding at the oxidation and reduction sites of cytochrome bc 1.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2618242123",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-26",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "29yd": {
+  "ref": {
+   "title": "Cryo-EM structure of Rhodobacter capsulatus cytochrome bc1 dimer with one Rieske protein in the c position and one in an intermediate position",
+   "first_published": "2026-09-09",
+   "keywords": [
+    "oxidoreductuse",
+    "proton pumping",
+    "quinol oxidation",
+    "respiration",
+    "ELECTRON TRANSPORT"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Pietras, R.",
+    "Mielecki, B.",
+    "Wojcik-Augustyn, A.",
+    "Sarewicz, M.",
+    "Jaciuk, M.",
+    "Koziej, L.",
+    "Glatt, S.",
+    "Osyczka, A."
+   ],
+   "resolution": 2.73,
+   "entities": [
+    {
+     "chains": "C,F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "D5ANZ4",
+       "key": "UniProt|D5ANZ4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c1"
+    },
+    {
+     "chains": "B,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "D5ANZ3",
+       "key": "UniProt|D5ANZ3"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome b"
+    },
+    {
+     "chains": "A,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "D5ANZ2",
+       "key": "UniProt|D5ANZ2"
+      }
+     ],
+     "type": "Protein",
+     "description": "Ubiquinol-cytochrome c reductase iron-sulfur subunit"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "FES",
+     "description": "FE2/S2 (INORGANIC) CLUSTER"
+    },
+    {
+     "ligand_id": "UQ1",
+     "description": "UBIQUINONE-1"
+    },
+    {
+     "ligand_id": "HEC",
+     "description": "HEME C"
+    },
+    {
+     "ligand_id": "HEM",
+     "description": "PROTOPORPHYRIN IX CONTAINING FE"
+    },
+    {
+     "ligand_id": "UMQ",
+     "description": "UNDECYL-MALTOSIDE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Distinct ubiquinone binding at the oxidation and reduction sites of cytochrome bc 1.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2618242123",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-26",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
