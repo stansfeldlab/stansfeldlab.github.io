@@ -1,0 +1,21 @@
+name: zz select check
+on:
+  push:
+    branches: [select-check]
+permissions:
+  contents: read
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            zz
+            .github/memprotmd
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v6
+        with: { python-version: '3.13' }
+      - run: pip install -q numpy scipy pyyaml
+      - run: python zz/ref.py
