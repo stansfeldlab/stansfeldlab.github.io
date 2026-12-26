@@ -1,0 +1,6 @@
+; CCD2MD em.mdp with bonds in place of the Martini constraints, which LINCS cannot satisfy from a bad start (9SMD)
+define     = -DFLEXIBLE
+integrator = steep
+nsteps     = 10000
+emtol      = 500
+emstep     = 0.001

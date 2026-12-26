@@ -359,6 +359,8 @@ jobs:
                       # same input then ran (1QD6, CG2AT's water minimisation): retry that once, from scratch
             args="$mem $1 -St -mdef -rCGeq"
             echo "ccd2at_hdf5 $ID-prepared.pdb $ID.pdb $args" >> command.txt
+            # a coarse-grained start that crashes or never ends is tried once more with a shorter time step
+            gentle="-CGEM -f $GITHUB_WORKSPACE/tools/memprotmd-systems/mdp/cg-em-gentle.mdp -CGeq -f $GITHUB_WORKSPACE/tools/memprotmd-systems/mdp/cg-equil-gentle.mdp"
             for attempt in 1 2; do
               code=0
               watch_disk & watcher=$!
@@ -371,11 +373,18 @@ jobs:
                 mv trial.log "trial-segfault-$(date +%s).log"; keep; continue
               fi
               if [ -e stalled ] && [ "$attempt" = 1 ] && [ "$SECONDS" -lt 10800 ]; then
-                echo "::warning::$ID $MEMBRANE: GROMACS stalled; retrying once"
-                mv trial.log "trial-stalled-$(date +%s).log"; keep; continue
+                echo "::warning::$ID $MEMBRANE: GROMACS stalled; retrying once, gently"
+                mv trial.log "trial-stalled-$(date +%s).log"; keep; args="$args $gentle"; continue
               fi
+              if [ "$code" != 0 ] && [ "$attempt" = 1 ] && [ "$SECONDS" -lt 10800 ] && grep -q 'tpr file would not run' trial.log \
+                  && grep -qE "make_gmx\(.*'(CGEM|CGeq_lip)'" trial.log; then
+                echo "::warning::$ID $MEMBRANE: the coarse-grained start crashed; retrying once, gently"
+                mv trial.log "trial-crashed-$(date +%s).log"; keep; args="$args $gentle"; continue
+              fi
+              [ "$attempt" = 1 ] || sed -i "\$s|\$|   # second attempt:${args##*-rCGeq}|" command.txt 2>/dev/null || true
               break
             done
+            [ "$code" = 0 ] || grep -anE -A7 '^ERROR [0-9]+|^WARNING [0-9]+' trial.log | head -40 || true
             return "$code"
           }
           : > command.txt
