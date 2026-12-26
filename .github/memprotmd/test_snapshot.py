@@ -1,0 +1,78 @@
+"""Tests for snapshot.py: python3 -m unittest .github/memprotmd/test_snapshot.py (needs numpy, scipy, mdtraj)."""
+import json
+import math
+import os
+import re
+import subprocess
+import sys
+import unittest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import snapshot as S  # noqa: E402
+
+
+def atom(name, res, n, x, y, z, chain=' '):
+    return 'ATOM  %5d %-4s %-4s%s%4d    %8.3f%8.3f%8.3f  1.00  0.00' % (1, name if len(name) > 3 else ' ' + name, res, chain, n, x, y, z)
+
+
+def system(water=False):
+    """Two copies of one 30-residue helix (chain A twice), upright in a flat bilayer."""
+    out, n = ['CRYST1  100.000  100.000  120.000  90.00  90.00  90.00'], 0
+    for cx in (30, 60):
+        for i in range(30):
+            n += 1
+            for name, r, a, dz in (('N', 1.55, -28, -0.9), ('CA', 2.3, 0, 0), ('C', 1.65, 27, 1.1), ('O', 1.95, 32, 2.3)):
+                t = math.radians(100 * i + a)
+                out.append(atom(name, 'LEU', n, cx + r * math.cos(t), 45 + r * math.sin(t), 38.5 + 1.5 * i + dz))
+    for x in range(5, 100, 8):
+        for y in range(5, 100, 8):
+            if min(math.hypot(x - 30, y - 45), math.hypot(x - 60, y - 45)) < 6:
+                continue
+            for s in (1, -1):
+                n += 1
+                for name, h in (('N', 24), ('P', 20), ('C2', 16), ('C25', 10), ('C216', 3)):
+                    out.append(atom(name, 'DPPC', n % 10000, x, y, 60 + s * h))
+    if water:
+        out += [atom('OW', 'SOL', 1, x, y, z) for x in range(2, 100, 4) for y in range(2, 100, 4) for z in (2, 30, 90, 118)]
+    return '\n'.join(out)
+
+
+NAMES = 'output_chain\toutput_resid\tauth_asym_id\tauth_seq_id\tpdbx_PDB_ins_code\n' + ''.join(
+    '%d\t%d\tA\t%d\t\n' % (c, i, i - 2) for c in (0, 1) for i in range(30))
+
+
+class T(unittest.TestCase):
+    def test_runs(self):
+        self.assertEqual(S.runs(['-2', '-1', '0', '1', '5', '6', '6A', '7']), '-2:1,5:6,6A,7')
+
+    def test_table(self):
+        o = S.table(system(), NAMES, system(True))
+        self.assertEqual(o['order'], [[0, 0, 30, 1], [0, 0, 30, 2]])
+        c = o['chains'][0]
+        self.assertEqual((len(o['chains']), c['copies'], c['tm_alpha'], c['type'], c['num']), (1, 2, 1, 'membrane spanning', '-2:27'))
+        self.assertEqual(o['th']['bulk_thickness'], 40)
+        self.assertGreater(ord(c['tail'][15]), ord(c['tail'][0]))
+        self.assertEqual(c['solvent'][15], 'A')           # no water in the middle of the membrane
+        self.unpack(o)
+
+    def test_out_of_range(self):
+        with self.assertRaises(ValueError):
+            S.pack([500.0])
+
+    def unpack(self, o):
+        """The page reads back what was packed."""
+        js = open(os.path.join(HERE, '..', '..', 'memprotmd', 'app.js'), encoding='utf-8').read()
+        a, b = js.index('  var SNAP_COLS = ['), js.index('  function snapData(')
+        o['chains'][0]['xyz'] = S.pack([1.5, -20.0, 0.0, None, None, None] + [-414.0, 413.9, 0.1] * 28)
+        run = subprocess.run(['node', '-e', js[a:b] + ';console.log(JSON.stringify(snapUnpack(%s)))' % json.dumps(o['chains'][0])],
+                             capture_output=True, text=True, check=True)
+        rows = json.loads(run.stdout)
+        self.assertEqual([rows[0][k] for k in ('resName', 'resSeq', 'x', 'y', 'z')], ['LEU', '-2', '1.5', '-20.0', '0.0'])
+        self.assertEqual([rows[1][k] for k in 'xyz'], ['', '', ''])
+        self.assertEqual([rows[29][k] for k in ('resSeq', 'x', 'y', 'z')], ['27', '-414.0', '413.9', '0.1'])
+        self.assertEqual(rows[15]['group=Tail'], rows[15]['near_tails'])
+
+
+if __name__ == '__main__':
+    unittest.main()
