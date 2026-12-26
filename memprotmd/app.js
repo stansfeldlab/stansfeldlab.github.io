@@ -4253,12 +4253,12 @@
   function highlight(aa) {
     each('[data-aa]', function (e) { e.classList.toggle('hl', !!aa && e.getAttribute('data-aa') === aa); e.classList.toggle('dim', !!aa && e.getAttribute('data-aa') !== aa && e.hasAttribute('data-line')); });
   }
-  function growth() {
+  function growth(only) {
     var GROUPS = [['all', 'All structures'], ['xray', 'X-ray'], ['em', 'Cryo-EM'], ['nmr', 'NMR'], ['other', 'Other']];
     var y0 = 9999, y1 = 0, per = {};
     GROUPS.forEach(function (g) { per[g[0]] = {}; });
     DB.pdb.forEach(function (r) {
-      if (!r[5]) return; var y = +String(r[5]).slice(0, 4); if (!y) return; y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+      if (!r[5] || (only && !only(r))) return; var y = +String(r[5]).slice(0, 4); if (!y) return; y0 = Math.min(y0, y); y1 = Math.max(y1, y);
       var m = String(r[3] || ''), k = /X-RAY/.test(m) ? 'xray' : /ELECTRON MICROSCOPY/.test(m) ? 'em' : /NMR/.test(m) ? 'nmr' : 'other';
       per.all[y] = (per.all[y] || 0) + 1; per[k][y] = (per[k][y] || 0) + 1;
     });
@@ -4331,13 +4331,15 @@
     }
     return { html: html, wire: wire };
   }
-  var COUNTS = [['structures', 'Structures'], ['uniprot', 'Proteins'], ['pfam', 'Pfam families']];
+  var COUNTS = [['structures', 'Structures'], ['sims', 'With a simulation'], ['uniprot', 'Proteins'], ['pfam', 'Pfam families']];
   var COUNT_NOTE = {
-    structures: 'Structures in MemProtMD by the year they were released in the PDB.',
+    structures: 'Structures in MemProtMD by the year they were released in the PDB, including those built with CCD2MD whose simulation has not been run yet.',
+    sims: 'Structures with a MemProtMD simulation, by the year they were released in the PDB. The amino acid statistics further down come from these.',
     uniprot: 'Distinct proteins (UniProt accessions of the chains in the membrane), each counted in the year its first structure was released and under that structure\'s method.',
     pfam: 'Distinct Pfam families with a structure in MemProtMD, each counted in the year its first structure was released and under that structure\'s method. Pfam assignments come from MemProtMD and the RCSB PDB.'
   };
   function growthOf(key, gj) {
+    if (key === 'sims') return growth(function (r) { return !PEND[r[0]]; });
     if (key === 'structures' || !gj || !gj[key]) return growth();
     var base = growth(), years = [], data = { per: {}, cum: {} };
     for (var y = gj.years[0]; y <= gj.years[1]; y++) years.push(y);
@@ -4350,7 +4352,8 @@
       /* the contact tables and depth profiles of every simulation, from the site's own residue build (residues.py) */
       var d = res[0], gj = res[1], bd = d.detail;
       if (route.current !== 'stats') return;
-      var GC = growthChart(growth()), counts = gj ? COUNTS : COUNTS.slice(0, 1);
+      var GC = growthChart(growth(), { noun: 'Structures', note: COUNT_NOTE.structures });
+      var counts = gj ? COUNTS : COUNTS.slice(0, 2), pending = DB.pdb.filter(function (r) { return PEND[r[0]]; }).length;
       var W = 300, H = 170, L = 34, R = 8, T = 8, B = 26, x0 = d.bins[0][0], x1 = d.bins[d.bins.length - 1][1];
       var total = 0; d.groups.forEach(function (g) { Object.keys(g.counts).forEach(function (k) { total += g.counts[k]; }); });
       function series(mode) {
@@ -4380,7 +4383,7 @@
       }).join('');
       show('stats', '<div class="stack-lg"><div class="pagehead"><h1>MemProtMD findings</h1><p class="muted" style="max-width:46rem">Ensemble analysis across every simulation in the database.</p></div>' +
         '<section class="panel stack"><div class="head-row" style="margin:0"><h2>Growth of the database</h2>' + (counts.length > 1 ? '<div class="seg" role="group" aria-label="What to count">' + counts.map(function (c, i) { return '<button type="button" data-count="' + c[0] + '" aria-pressed="' + (i === 0) + '">' + c[1] + '</button>'; }).join('') + '</div>' : '') + '</div>' +
-        '<div class="figures"><div><b>' + num(DB.pdb.length) + '</b><span>structures</span></div>' + (gj ? '<div><b>' + num(gj.uniprot.total) + '</b><span>distinct proteins</span></div><div><b>' + num(gj.pfam.total) + '</b><span>Pfam families</span></div>' : '') + '</div>' +
+        '<div class="figures"><div><b>' + num(DB.pdb.length) + '</b><span>structures</span></div><div><b>' + num(DB.pdb.length - pending) + '</b><span>with a simulation</span></div>' + (gj ? '<div><b>' + num(gj.uniprot.total) + '</b><span>distinct proteins</span></div><div><b>' + num(gj.pfam.total) + '</b><span>Pfam families</span></div>' : '') + '</div>' +
         '<div id="growth-box">' + GC.html + '</div></section>' +
         '<section class="panel stack"><h2>Amino acid interactions</h2><p class="small muted" style="max-width:46rem">How often each amino acid touches solvent, lipid head groups and lipid tails, relative to glycine (0) and scaled so the amino acid with most contact in each row is 100. Teal cells mean more contact than glycine, purple cells less. Select a row to sort the amino acids by it; select it again to reverse. Point at an amino acid in a table or chart to highlight it everywhere on the page.</p>' +
         '<div class="ct-key" aria-hidden="true"><span>Less contact than glycine</span><i></i><span>More</span></div>' +
