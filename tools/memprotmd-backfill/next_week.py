@@ -10,9 +10,8 @@ Which weeks are done is read from the runs themselves: a "MemProtMD weekly" run'
 machine part-way through.
 
 Nothing is started while
-  * a weekly run is going: one screen at a time, so the builds of one week finish before the next arrives. A run
-    stuck for more than STALE hours (MemPrO occasionally hangs on one structure) is not counted, or one hung screen
-    would stop the backfill for good;
+  * SCREENS weekly runs are going. A run stuck for more than STALE hours (MemPrO occasionally hangs on one structure)
+    is not counted, or hung screens would stop the backfill for good;
   * builds elsewhere leave less than ROOM of GitHub's machines free: the Wednesday pipeline and the CCD2MD fill
     (tools/memprotmd-fill) come first.
 
@@ -30,6 +29,7 @@ FIRST = datetime.date(2020, 1, 1)      # the 2020s: where the membrane protein s
 ROOM = 6                               # machines that must be free
 STALE = 4                              # hours after which a running screen no longer holds the backfill up
 RETRIES = 2
+SCREENS = 3                            # weeks under way at once: most of a week is spent waiting for one slow structure
 FILL_SLOTS, SLOTS = 7, 10             # max-parallel of a fill run and of any other in memprotmd-systems.yml
 TITLE = 'MemProtMD weekly'
 
@@ -65,16 +65,14 @@ def machines(title, unfinished):
 
 
 def running(runs, now):
-    """Is a weekly screen going, not counting one that has hung?"""
-    for status, started in runs:
-        if status != 'completed' and (now - datetime.datetime.fromisoformat(started)).total_seconds() < STALE * 3600:
-            return True
-    return False
+    """How many weekly screens are going, not counting any that has hung."""
+    return sum(status != 'completed' and (now - datetime.datetime.fromisoformat(started)).total_seconds() < STALE * 3600
+               for status, started in runs)
 
 
 def choose(dates, done, busy, free, weeks):
-    if busy:
-        return [], 'a weekly screen is already running'
+    if busy >= SCREENS:
+        return [], f'{busy} weekly screens are already running'
     if free < ROOM:
         return [], f'{free} machines free, waiting for {ROOM}'
     out = []
