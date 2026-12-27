@@ -23,8 +23,9 @@ def one(p):
     seq=[r[0] for r in R]; k0=1
     for k in range(min(24,n//15),1,-1):
         if n%k==0 and all(seq[i]==seq[i-n//k] for i in range(n//k,n)): k0=k;break
+    T=[i for i,r in enumerate(R) if 'H3' in r[3] or 'HN3' in r[3] or ('H1' in r[3] and 'H2' in r[3])]; E=[i+1 for i,r in enumerate(R) if {'OXT','OC2','OT2','O2'}&set(r[3])]
     ids=''.join(sorted({r[1] for r in R})).strip()
-    return p,'n=%d chains=%s repeat=%d atoms=%s breaks=%s'%(n,ids or '-',k0,','.join(sorted(ats)[:6]),br[:40])
+    return p,'n=%d chains=%s repeat=%d atoms=%s breaks=%s'%(n,ids or '-',k0,','.join(sorted(ats)[:6]),br[:12])+' nter=%s cter=%s'%(T[:40],E[:40])
 ids=open('zz/ids.txt').read().split()
 with ThreadPoolExecutor(8) as ex:
     for p,s in ex.map(one,ids): print('RR',p[-4:],s,flush=True)
