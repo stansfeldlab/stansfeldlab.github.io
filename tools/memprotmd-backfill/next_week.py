@@ -59,6 +59,15 @@ def tried(runs):
     return out
 
 
+def settle(run, api=api):
+    """A run that failed after its report was written lost single structures only: the week itself is done."""
+    if run[1] == 'failure':
+        jobs = api(f'actions/runs/{run[4]}/jobs?per_page=100', '.jobs[]|select(.name=="report")|[.conclusion//""]|@tsv')
+        if jobs and jobs[0][0] == 'success':
+            return [run[0], 'success', *run[2:]]
+    return run
+
+
 def machines(unfinished):
     """Machines one build run can hold: its queued builds wait for its own max-parallel, not for a machine."""
     return min(unfinished or SLOTS, SLOTS)          # no build listed yet: it is still planning
@@ -88,7 +97,8 @@ def choose(dates, done, busy, free, weeks):
 
 def main(out, first, weeks):
     runs = api('actions/workflows/memprotmd-weekly.yml/runs?per_page=100',
-               '.workflow_runs[]|[.status,(.conclusion//""),.display_title,.run_started_at]|@tsv')
+               '.workflow_runs[]|[.status,(.conclusion//""),.display_title,.run_started_at,.id]|@tsv')
+    runs = [settle(r) for r in runs]
     busy = running([(r[0], r[3]) for r in runs], datetime.datetime.now(datetime.timezone.utc))
     builds = api('actions/workflows/memprotmd-systems.yml/runs?per_page=30',
                  '.workflow_runs[]|select(.status!="completed")|[.id,.display_title]|@tsv')
