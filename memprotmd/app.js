@@ -2080,10 +2080,22 @@
     var s = strayLipids(t), seen = {}; s.all.forEach(function (r) { seen[r.n] = (seen[r.n] || 0) + 1; });
     return s.out.map(function (r) { return r.n; }).filter(function (n) { return seen[n] === 1 && /^\d+$/.test(n); });
   }
+  /* the colourings count the protein's residues in one run from 1. In some snapshots the numbers start again part-way:
+     number those in one run too */
+  function oneRun(t) {
+    var n = 0, at = null, bad = false, L = t.split('\n');
+    var out = L.map(function (l) {
+      if (l.slice(0, 4) !== 'ATOM' || !(AA1[l.substr(17, 3)] || /^(HI[DEP]|HS[DEP]|CY[MX]|ASH|GLH|LYN|LSN|MSE)$/.test(l.substr(17, 3)))) return l;
+      var k = l.substr(17, 10); if (k !== at) { at = k; n++; }
+      if (parseInt(l.substr(22, 4), 10) !== n) bad = true;
+      return l.slice(0, 22) + ('   ' + n).slice(-4) + ' ' + l.slice(27);
+    });
+    return bad && n <= 9999 ? out.join('\n') : t;
+  }
   function molSource(pdb, base) {
     return fetchText(base + 'structures/web_vis.pdb').then(function (t) {
       if (!/\n(ATOM|HETATM)/.test('\n' + t)) throw new Error('empty');
-      t = dropStray(t);
+      t = oneRun(dropStray(t));
       /* some snapshots leave the chain ID blank; Mol* then cannot match their HELIX and SHEET records to the
          protein and draws helices as thin coils, so give the protein and those records chain A */
       if (/\nATOM  .{15} /.test('\n' + t)) t = t.split('\n').map(function (l) {
@@ -2124,9 +2136,10 @@
   /* subunits as runs of the 3D file's residues (numbered 1.. in the per-residue table's order), one per chain
      of the table: the old snapshots often give every chain the same ID, the table keeps them apart */
   function noTable(d) { return !d || !d.csv || !d.csv.rows.length; }
-  /* these files can lack chain names: copies of one chain show as a sequence that repeats exactly */
+  /* these files can lack chain names, or give every chain the same one: copies of one chain then show as a sequence
+     that repeats exactly */
   function named(f) {
-    if (f.some(function (r) { return r.chainID; })) return f;
+    if (f.some(function (r) { return r.chainID !== f[0].chainID; })) return f;
     var n = f.length;
     for (var k = Math.min(24, Math.floor(n / 15)); k > 1; k--) {
       if (n % k) continue;
@@ -2140,8 +2153,14 @@
     if ('subunit' in MOL.con) return Promise.resolve(MOL.con.subunit);
     var m = MOL;
     return chainData(base).then(function (d) {
-      return noTable(d) ? groupFile(base, 'head').then(function (f) { return f.every(function (r, i) { return r.auth_seq_id === i + 1; }) ? named(f) : []; }) : d.csv.rows;
+      if (!noTable(d)) return d.csv.rows;
+      /* data/subunits.json: their chains, matched to the deposited sequences (tools/memprotmd-subunits) */
+      return getJSON('data/subunits.json').catch(function () { return {}; }).then(function (S) {
+        if (S[m.pdb]) return { runs: S[m.pdb].map(function (u) { return { id: u[0], beg: u[1], end: u[2] }; }) };
+        return groupFile(base, 'head').then(function (f) { return f.every(function (r, i) { return r.auth_seq_id === i + 1; }) ? named(f) : []; });
+      });
     }).then(function (rows) {
+      if (rows.runs) { m.oneChain = rows.runs.length < 2; return m.oneChain ? null : rows.runs; }
       var runs = [];
       rows.forEach(function (r, i) {
         var k = (r.chainID || '') + (r.chainInstance && r.chainInstance !== '1' ? ' (' + r.chainInstance + ')' : ''), last = runs[runs.length - 1];
@@ -2183,14 +2202,15 @@
   /* the simulation's contacts with one group, one value a residue, with its name and chain */
   function groupFile(base, g) {
     return fetchText(base + 'structures/group_' + g + '.contacts.pdb').then(function (t) {
-      var rows = [], at = {};
+      var rows = [], at = null;
       pdbLines(t, function (l) {
-        var n = parseInt(l.substr(22, 4), 10), b = parseFloat(l.substr(60, 6)), k = l.charAt(21) + n;
+        var n = parseInt(l.substr(22, 4), 10), b = parseFloat(l.substr(60, 6)), k = l.substr(17, 10), last = rows[rows.length - 1];
         if (isNaN(n) || isNaN(b)) return;
-        if (k in at) { if (b > rows[at[k]].value) rows[at[k]].value = b; return; }
-        at[k] = rows.length; rows.push({ auth_seq_id: n, value: b, resName: l.substr(17, 3), chainID: l.charAt(21).trim() });
+        if (k === at) { if (b > last.value) last.value = b; return; }
+        at = k; rows.push({ auth_seq_id: n, value: b, resName: l.substr(17, 3), chainID: l.charAt(21).trim() });
       });
       if (!rows.length) throw new Error('empty');
+      if (rows.length <= 9999 && rows.some(function (r, i) { return r.auth_seq_id !== i + 1; })) rows.forEach(function (r, i) { r.auth_seq_id = i + 1; });   /* as oneRun does for the 3D file */
       return rows;
     });
   }
@@ -2857,7 +2877,7 @@
   function subunitNote(src) {
     var n = subunitList(src).length;
     return n > 1 ? 'Protein coloured by subunit: ' + n + ' chains' + (n > CHAIN_COLS.length ? ', colours repeating after ' + CHAIN_COLS.length : '') + '.'
-      : MOL.noTable ? 'Protein coloured by subunit: no separate chains could be told apart in this entry’s files.' : 'Protein coloured by subunit: this structure has one chain.';
+      : MOL.noTable && !MOL.oneChain ? 'Protein coloured by subunit: no separate chains could be told apart in this entry’s files.' : 'Protein coloured by subunit: this structure has one chain.';
   }
   function subunitKey(src) {
     var ch = subunitList(src);
