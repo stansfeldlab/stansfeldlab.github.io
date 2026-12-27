@@ -71549,6 +71549,160 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9nu4": {
+  "ref": {
+   "title": "Structure of MurJ in complex with single gene lysis protein from phage M",
+   "first_published": "2026-02-11",
+   "keywords": [
+    "lipid II flippase",
+    "phage single gene lysis proteins",
+    "peptidoglycan biosynthesis",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Li, Y.E.",
+    "Clemons, W.M."
+   ],
+   "resolution": 3.6,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "K7QK87",
+       "key": "UniProt|K7QK87"
+      }
+     ],
+     "type": "Protein",
+     "description": "Lysis protein"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0AF16",
+       "key": "UniProt|P0AF16"
+      }
+     ],
+     "type": "Protein",
+     "description": "Lipid II flippase MurJ"
+    }
+   ],
+   "primary_citation": {
+    "title": "Convergent MurJ flippase inhibition by phage lysis proteins.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-026-10163-w",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 14,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9nu8": {
+  "ref": {
+   "title": "Structure of MurJ in complex with single gene lysis protein from phage Changjiang3",
+   "first_published": "2026-02-11",
+   "keywords": [
+    "lipid II flippase",
+    "phage single gene lysis proteins",
+    "peptidoglycan biosynthesis",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Li, Y.E.",
+    "Clemons, W.M."
+   ],
+   "resolution": 3.6,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [],
+     "type": "Protein",
+     "description": "Lysis protein"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0AF16",
+       "key": "UniProt|P0AF16"
+      }
+     ],
+     "type": "Protein",
+     "description": "Lipid II flippase MurJ"
+    }
+   ],
+   "primary_citation": {
+    "title": "Convergent MurJ flippase inhibition by phage lysis proteins.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-026-10163-w",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 14,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9o1i": {
   "ref": {
    "title": "TMEM16F in liposomes in the absence of Ca2+ (contracted state)",
@@ -85232,6 +85386,146 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9qc1": {
+  "ref": {
+   "title": "Crystal structure of the neurotensin receptor 1 in complex with the small-molecule full agonist cp28a",
+   "first_published": "2026-02-11",
+   "keywords": [
+    "G protein-coupled receptor",
+    "neurotensin receptor",
+    "full agonist",
+    "small-molecule complex",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Deluigi, M.",
+    "Hilge, M.",
+    "Plueckthun, A."
+   ],
+   "resolution": 3.124,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P20789",
+       "key": "UniProt|P20789"
+      }
+     ],
+     "type": "Protein",
+     "description": "Neurotensin receptor type 1, DARPin fusion"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1I5G",
+     "description": "(2~{S})-4-methyl-2-[[3-(5-methylthiophen-2-yl)-5-(5-thiophen-3-yl-1,2,3,4-tetrazol-1-yl)phenyl]carbonylamino]pentanoic acid"
+    }
+   ],
+   "primary_citation": {
+    "title": "Docking of virtual libraries identifies small-molecule agonists of neurotensin receptors with analgesic activity.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-026-74990-1",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9qd4": {
+  "ref": {
+   "title": "Crystal structure of the neurotensin receptor 1 in complex with the small-molecule full agonist cp30a",
+   "first_published": "2026-02-11",
+   "keywords": [
+    "G protein-coupled receptor",
+    "neurotensin receptor",
+    "full agonist",
+    "small-molecule complex",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Deluigi, M.",
+    "Hilge, M.",
+    "Plueckthun, A."
+   ],
+   "resolution": 3.112,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P20789",
+       "key": "UniProt|P20789"
+      }
+     ],
+     "type": "Protein",
+     "description": "Neurotensin receptor type 1, DARPin fusion"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1I5W",
+     "description": "(2~{S})-4-methyl-2-[[3-[5-(2-methylphenyl)-1,2,3,4-tetrazol-1-yl]-5-(5-methylthiophen-2-yl)phenyl]carbonylamino]pentanoic acid"
+    }
+   ],
+   "primary_citation": {
+    "title": "Docking of virtual libraries identifies small-molecule agonists of neurotensin receptors with analgesic activity.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-026-74990-1",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9qdl": {
   "ref": {
    "title": "CRYO-EM STRUCTURE OF THE YEAST RESPIRATORY COMPLEX II",
@@ -85332,6 +85626,149 @@
     {
      "ligand_id": "A1J2J",
      "description": "Ubiquinone-6"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of bixafen-bound S. cerevisiae complex II unravels SDHI specificity against pathogenic fungi.",
+    "journal": "Commun Biol",
+    "DOI": "10.1038/s42003-026-09617-8",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9qdm": {
+  "ref": {
+   "title": "CRYO-EM STRUCTURE OF THE YEAST RESPIRATORY COMPLEX II WITH THE INHIBITOR BIXAFEN",
+   "first_published": "2026-02-11",
+   "keywords": [
+    "COMPLEX II",
+    "MEMBRANE PROTEIN",
+    "OXIDOREDUCTASE",
+    "OXIDOREDUCTASE INHIBITOR COMPLEX",
+    "BIXAFEN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Pinotsis, N.",
+    "Marechal, A.",
+    "Berry, E.A.",
+    "Shu, C."
+   ],
+   "resolution": 3.0,
+   "entities": [
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P37298",
+       "key": "UniProt|P37298"
+      }
+     ],
+     "type": "Protein",
+     "description": "Succinate dehydrogenase [ubiquinone] cytochrome b small subunit, mitochondrial"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P33421",
+       "key": "UniProt|P33421"
+      }
+     ],
+     "type": "Protein",
+     "description": "Succinate dehydrogenase [ubiquinone] cytochrome b subunit, mitochondrial"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P21801",
+       "key": "UniProt|P21801"
+      }
+     ],
+     "type": "Protein",
+     "description": "Succinate dehydrogenase [ubiquinone] iron-sulfur subunit, mitochondrial"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q00711",
+       "key": "UniProt|Q00711"
+      }
+     ],
+     "type": "Protein",
+     "description": "Succinate dehydrogenase [ubiquinone] flavoprotein subunit, mitochondrial"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "FES",
+     "description": "FE2/S2 (INORGANIC) CLUSTER"
+    },
+    {
+     "ligand_id": "SF4",
+     "description": "IRON/SULFUR CLUSTER"
+    },
+    {
+     "ligand_id": "F3S",
+     "description": "FE3-S4 CLUSTER"
+    },
+    {
+     "ligand_id": "3PE",
+     "description": "1,2-Distearoyl-sn-glycerophosphoethanolamine"
+    },
+    {
+     "ligand_id": "K",
+     "description": "POTASSIUM ION"
+    },
+    {
+     "ligand_id": "FAD",
+     "description": "FLAVIN-ADENINE DINUCLEOTIDE"
+    },
+    {
+     "ligand_id": "A1I6X",
+     "description": "bixafen"
     }
    ],
    "primary_citation": {
@@ -86381,6 +86818,154 @@
     "chainID": "B",
     "type": "membrane spanning",
     "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9r07": {
+  "ref": {
+   "title": "Cryo-EM structure of rat SLCO2A1 bound to zafirlukast.",
+   "first_published": "2026-02-11",
+   "keywords": [
+    "OATP2A1",
+    "plasma membrane localised",
+    "prostaglandin transporter",
+    "PGT",
+    "major facilitator superfamily.",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Joshi, C.",
+    "Newstead, S."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q00910",
+       "key": "UniProt|Q00910"
+      }
+     ],
+     "type": "Protein",
+     "description": "Solute carrier organic anion transporter family member 2A1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "Y01",
+     "description": "CHOLESTEROL HEMISUCCINATE"
+    },
+    {
+     "ligand_id": "ZLK",
+     "description": "zafirlukast"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for prostaglandin and drug transport via SLCO2A1.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-026-70227-3",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9r0a": {
+  "ref": {
+   "title": "Cryo-EM structure of rat SLCO2A1 bound to fentiazac.",
+   "first_published": "2026-02-11",
+   "keywords": [
+    "OATP2A1",
+    "plasma membrane localised",
+    "prostaglandin transporter",
+    "PGT",
+    "major facilitator superfamily.",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Joshi, C.",
+    "Newstead, S."
+   ],
+   "resolution": 3.1,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q00910",
+       "key": "UniProt|Q00910"
+      }
+     ],
+     "type": "Protein",
+     "description": "Solute carrier organic anion transporter family member 2A1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "AV0",
+     "description": "Lauryl Maltose Neopentyl Glycol"
+    },
+    {
+     "ligand_id": "A1JBL",
+     "description": "2-[4-(4-chlorophenyl)-2-phenyl-1,3-thiazol-5-yl]ethanoic acid"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for prostaglandin and drug transport via SLCO2A1.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-026-70227-3",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -102963,6 +103548,251 @@
    }
   ],
   "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9sho": {
+  "ref": {
+   "title": "Structure of the honeybee GABAA RDL receptor with GABA",
+   "first_published": "2026-02-11",
+   "keywords": [
+    "GABAA receptor",
+    "insect",
+    "neurotransmission",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Laboure, T.",
+    "Nury, H."
+   ],
+   "resolution": 2.56,
+   "entities": [
+    {
+     "chains": "A,B,C,D,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A8U0Y4W2",
+       "key": "UniProt|A0A8U0Y4W2"
+      }
+     ],
+     "type": "Protein",
+     "description": "Gamma-aminobutyric acid receptor subunit beta"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ABU",
+     "description": "GAMMA-AMINO-BUTANOIC ACID"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structures of the honeybee GABA A RDL receptor illuminate allosteric modulation.",
+    "journal": "Neuron",
+    "DOI": "10.1016/j.neuron.2025.12.013",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9siq": {
+  "ref": {
+   "title": "Structure of the honeybee GABAA RDL receptor with Chrodrimanin B",
+   "first_published": "2026-02-11",
+   "keywords": [
+    "GABAA receptor",
+    "insect",
+    "neurotransmission",
+    "insecticides",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Laboure, T.",
+    "Nury, H."
+   ],
+   "resolution": 2.96,
+   "entities": [
+    {
+     "chains": "A,B,C,D,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A8U0Y4W2",
+       "key": "UniProt|A0A8U0Y4W2"
+      }
+     ],
+     "type": "Protein",
+     "description": "Gamma-aminobutyric acid receptor subunit beta"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "PT5",
+     "description": "[(2R)-1-octadecanoyloxy-3-[oxidanyl-[(1R,2R,3S,4R,5R,6S)-2,3,6-tris(oxidanyl)-4,5-diphosphonooxy-cyclohexyl]oxy-phospho\nryl]oxy-propan-2-yl] (8Z)-icosa-5,8,11,14-tetraenoate"
+    },
+    {
+     "ligand_id": "A1JN7",
+     "description": "Chrodrimanin B"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structures of the honeybee GABA A RDL receptor illuminate allosteric modulation.",
+    "journal": "Neuron",
+    "DOI": "10.1016/j.neuron.2025.12.013",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
