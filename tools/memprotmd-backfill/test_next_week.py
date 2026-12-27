@@ -2,7 +2,7 @@ import unittest
 
 import datetime
 
-from next_week import ROOM, choose, machines, running, tried, wednesdays, settle
+from next_week import ROOM, SCREENS, choose, machines, running, tried, wednesdays, settle
 
 
 class T(unittest.TestCase):
@@ -45,8 +45,8 @@ class T(unittest.TestCase):
         self.assertEqual(choose(dates, done, 0, 20, 1)[0], ['2026-07-22'])       # one failure: tried again
         self.assertEqual(choose(dates, done, 0, 20, 2)[0], ['2026-07-22', '2026-07-15'])
         self.assertEqual(choose(dates, {**done, '2026-07-22': ['failure', 'failure']}, 0, 20, 1)[0], ['2026-07-15'])
-        self.assertEqual(choose(dates, done, 3, 20, 1)[0], [])                       # enough screens are running
-        self.assertEqual(choose(dates, done, 0, 3, 1)[0], [])                    # the machines are busy
+        self.assertEqual(choose(dates, done, SCREENS, 20, 1)[0], [])                       # enough screens are running
+        self.assertEqual(choose(dates, done, 0, ROOM - 1, 1)[0], [])                    # the machines are busy
         self.assertEqual(choose(dates, {d: ['success'] for d in dates}, 0, 20, 1), ([], 'every week is screened'))
 
 
