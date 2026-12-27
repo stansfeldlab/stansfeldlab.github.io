@@ -227,6 +227,7 @@ jobs:
         env:
           CHUNK: ${{ matrix.chunk }}
           PATIENT: ${{ inputs.patient }}
+          HOLD_OVER: ${{ github.event_name == 'workflow_dispatch' && !inputs.patient && '2000' || '' }}     # residues in the assembly
         run: |
           set -uo pipefail
           mkdir -p results
@@ -300,7 +301,6 @@ jobs:
           PATIENT: ${{ inputs.patient && true || false }}
           PAST: ${{ github.event_name == 'workflow_dispatch' && !inputs.patient }}
           RELEASES: ${{ inputs.releases }}
-          LARGE: 2000            # residues: up to here builds take under half an hour, and give 40% more systems per machine-hour
           LIST: 247              # the issue that lists them
         run: |
           set -euo pipefail
@@ -312,17 +312,14 @@ jobs:
             if [ "$code" = 200 ]; then echo "$id is already published"; else echo "$id" >> new.txt; fi
           done
           touch new.txt; mv new.txt ids.txt
-          # the screen counts one copy of each chain, so an assembly can still turn out larger here
-          # past weeks leave the larger ones for a local build or a second pass; the week's own new releases are built at any size
+          # past weeks: the screen counts one copy of each chain, so mempro_one.sh also holds assemblies over the limit,
+          # before martinize2. They are listed with those held after the screen (job 'held')
           if [ "$PAST" = true ]; then
-            awk -F'\t' -v m="$LARGE" 'NR==1{for(i=1;i<=NF;i++)if($i=="built_residues")c=i} NR>1&&c&&$c+0>m{print $1"\t"$c}' weekly/insertion.tsv \
-              | awk -F'\t' 'NR==FNR{k[$1];next} $1 in k' ids.txt - > large.tsv
-            if [ -s large.tsv ]; then
-              { echo "Release $RELEASES (weekly run $GITHUB_RUN_ID):"; echo; awk -F'\t' '{print "- "toupper($1)": "$2" residues"}' large.tsv; } > large.md
+            awk -F'\t' 'NR==1{for(i=1;i<=NF;i++)if($i=="reason")c=i;next} c&&$c~/^held: /{n=$c; gsub(/[^0-9 ]/,"",n); split(n,a," "); print "- "toupper($1)": "a[1]" residues"}' weekly/insertion.tsv > large.txt
+            if [ -s large.txt ]; then
+              { echo "Release $RELEASES, assemblies held before MemPrO, so not yet known to be integral (weekly run $GITHUB_RUN_ID):"; echo; cat large.txt; } > large.md
               cat large.md >> "$GITHUB_STEP_SUMMARY"
               gh issue comment "$LIST" --body-file large.md || echo "::warning::the list could not be added to issue $LIST"
-              cut -f1 large.tsv | grep -vFxf - ids.txt > rest.txt || true
-              mv rest.txt ids.txt
             fi
           fi
           [ -s ids.txt ] || { echo "No 'continue' entries to build." >> "$GITHUB_STEP_SUMMARY"; exit 0; }

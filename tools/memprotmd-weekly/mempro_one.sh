@@ -17,6 +17,7 @@ python -I "$TOOLS/ccd2md-test/prepare_ready.py" ready.pdb prepared.pdb prepare.j
 # minutes by size: the 318 structures timed to 27 December 2026 took about 3 per 1,000 residues (rank correlation 0.93),
 # martinize2 included, all within this; others ran on for hours. PATIENT=true, a second pass, allows three times as long
 n=$(grep -c '^ATOM.\{9\}CA ' prepared.pdb); limit=$((8 + n * 12 / 1000)); [ "${PATIENT:-}" != true ] || limit=$((limit * 3))
+[ -z "${HOLD_OVER:-}" ] || [ "$n" -le "$HOLD_OVER" ] || fail "held: $n residues, over $HOLD_OVER"
 cp "$ID.cif" ready.pdb ready.json prepared.pdb "$OUT/"
 code=0; timeout -k 60 "${limit}m" martinize2 -f prepared.pdb -o cg.top -x cg.pdb -ignh -elastic -ef 500 -eu 1.0 -el 0.5 -ea 0 -ep 0 -dssp \
   -p backbone >> log.txt 2>&1 || code=$?
