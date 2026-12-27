@@ -18,22 +18,18 @@ def walk(p):
         if not m: return out
         tok=m[1].replace('&amp;','&')
 P=['pdb/pdb_0000%d%s'%(a,b) for a in range(1,10) for b in '0123456789abcdefghijklmnopqrstuvwxyz']
-seen={}; dup=collections.Counter(); names=collections.Counter(); size=collections.Counter(); num=collections.Counter(); sample=collections.defaultdict(list); T=0
+E=collections.defaultdict(lambda:collections.defaultdict(int)); old=collections.defaultdict(set); when={}
 with ThreadPoolExecutor(16) as ex:
     for L in ex.map(walk,P):
-        for ds,f,e,s,k in L:
-            T+=s
-            g=re.sub(r'[1-9][0-9a-z]{3}(?=[_.-])','ID',f); size[ds,g]+=s; num[ds,g]+=1
-            if len(sample[ds,g])<400: sample[ds,g].append(k)
-            if (e,s) in seen: dup[ds]+=s; names[ds,g]+=s
-            else: seen[e,s]=1
-print('RR total %.1f duplicate %.1f'%(T/1e9,sum(dup.values())/1e9),{k:round(v/1e9,1) for k,v in dup.items()})
-for (d,g),v in names.most_common(14): print('RR dup',d,g,'%.2f GB'%(v/1e9))
-import random; random.seed(1)
-for (d,g),v in size.most_common(22):
-    r=None
-    if not g.endswith(('jpg','jpeg','zip','gz','png')):
-        a=b=0
-        for k in random.sample(sample[d,g],min(12,len(sample[d,g]))): x=get(H+k,True); a+=len(x); b+=len(gzip.compress(x,6))
-        r=round(b/a,2)
-    print('RR big',d,g,num[d,g],'%.1f GB'%(v/1e9),'gzip',r)
+        for ds,f,e,sz,k in L:
+            p=k.split('/')[1]; E[p][ds]+=sz
+            if f=='ffbonded.itp': old[ds].add(p)
+import statistics as st
+sim={p for p,v in E.items() if v.get('memprotmd/dppc',0)>1e6}
+for ds in('ccd2md/dppc','ccd2md/physiological'):
+    for nm,cond in(('old style',lambda p:p in old[ds]),('new style',lambda p:p not in old[ds])):
+        for w,c2 in(('simulated',lambda p:p in sim),('not simulated',lambda p:p not in sim)):
+            v=[x[ds]/1e6 for p,x in E.items() if x.get(ds,0)>2e5 and cond(p) and c2(p)]
+            if v: print('RR',ds,nm,w,len(v),'mean %.1f MB median %.1f total %.1f GB'%(st.mean(v),st.median(v),sum(v)/1e3))
+v=[(x.get('mempro',0)+x.get('memprod',0)+x.get('input',0)+x.get('entry',0))/1e6 for p,x in E.items() if p not in sim]; print('RR other per new entry %.1f MB'%st.mean(v),len(v),'sim',len(sim),'both',sum(1 for p in sim if E[p].get('ccd2md/dppc',0)>2e5))
+v=[(x.get('mempro',0)+x.get('memprod',0))/1e6 for p,x in E.items() if p in sim and x.get('ccd2md/dppc',0)>2e5]; print('RR mempro+d per sim entry %.1f'%st.mean(v))
