@@ -2123,12 +2123,27 @@
   }
   /* subunits as runs of the 3D file's residues (numbered 1.. in the per-residue table's order), one per chain
      of the table: the old snapshots often give every chain the same ID, the table keeps them apart */
+  function noTable(d) { return !d || !d.csv || !d.csv.rows.length; }
+  /* these files can lack chain names: copies of one chain show as a sequence that repeats exactly */
+  function named(f) {
+    if (f.some(function (r) { return r.chainID; })) return f;
+    var n = f.length;
+    for (var k = Math.min(24, Math.floor(n / 15)); k > 1; k--) {
+      if (n % k) continue;
+      var L = n / k, same = true;
+      for (var i = L; i < n && same; i++) same = f[i].resName === f[i - L].resName;
+      if (same) return f.map(function (r, i) { return Object.assign({}, r, { chainID: String(Math.floor(i / L) + 1) }); });
+    }
+    return f;
+  }
   function molSubunits(base) {
     if ('subunit' in MOL.con) return Promise.resolve(MOL.con.subunit);
     var m = MOL;
     return chainData(base).then(function (d) {
+      return noTable(d) ? groupFile(base, 'head').then(function (f) { return f.every(function (r, i) { return r.auth_seq_id === i + 1; }) ? named(f) : []; }) : d.csv.rows;
+    }).then(function (rows) {
       var runs = [];
-      (d && d.csv ? d.csv.rows : []).forEach(function (r, i) {
+      rows.forEach(function (r, i) {
         var k = (r.chainID || '') + (r.chainInstance && r.chainInstance !== '1' ? ' (' + r.chainInstance + ')' : ''), last = runs[runs.length - 1];
         if (last && last.id === k) last.end = i + 1; else runs.push({ id: k, beg: i + 1, end: i + 1 });
       });
@@ -2141,32 +2156,52 @@
     var m = MOL;
     var prop = PROPS['prop:' + g];
     if (prop) return chainData(base).then(function (d) {
-      if (!d || !d.csv || !d.csv.rows.length || d.csv.rows.length > 9999) throw new Error('none');
-      return URL.createObjectURL(new Blob([JSON.stringify(d.csv.rows.map(function (r, i) { return { auth_seq_id: i + 1, value: prop.of(r) }; }))], { type: 'application/json' }));
+      if (noTable(d)) return fromGroups(base, g);
+      if (d.csv.rows.length > 9999) throw new Error('none');
+      return d.csv.rows.map(function (r, i) { return { auth_seq_id: i + 1, value: prop.of(r) }; });
+    }).then(function (rows) {
+      return URL.createObjectURL(new Blob([JSON.stringify(rows)], { type: 'application/json' }));
     }).catch(function () { return null; }).then(function (u) { if (m === MOL) m.con[g] = u; else if (u) URL.revokeObjectURL(u); return u; });
     var csvs = PEND[m.pdb] ? SNAP_CSV : MOL_CSV;
     if (csvs[g]) {
       var col = csvs[g];
       if (m.pdb && isFlip(m.pdb) && (g === 'upper' || g === 'lower')) col = g === 'upper' ? 'leaflet=b' : 'leaflet=a';   /* the entry is shown turned over */
       return chainData(base).then(function (d) {
-        if (!d || !d.csv) throw new Error('none');
+        if (noTable(d)) return fromGroups(base, g);
         /* the 3D files number every residue of every chain in one run from 1, in the per-residue file's order */
         var rows = d.csv.rows.map(function (r, i) { return { auth_seq_id: i + 1, value: Math.max(0, Math.min(1, parseFloat(r[col]) || 0)) }; });
         if (!rows.length || (d.snapshot && rows.length > 9999)) throw new Error('empty');   /* a PDB file's residue numbers start again after 9999 */
+        return rows;
+      }).then(function (rows) {
         return URL.createObjectURL(new Blob([JSON.stringify(rows)], { type: 'application/json' }));
       }).catch(function () { return null; }).then(function (u) { if (m === MOL) m.con[g] = u; else if (u) URL.revokeObjectURL(u); return u; });
     }
+    return groupFile(base, g).then(function (rows) {
+      return URL.createObjectURL(new Blob([JSON.stringify(rows)], { type: 'application/json' }));
+    }).catch(function () { return null; }).then(function (u) { if (m === MOL) m.con[g] = u; else if (u) URL.revokeObjectURL(u); return u; });
+  }
+  /* the simulation's contacts with one group, one value a residue, with its name and chain */
+  function groupFile(base, g) {
     return fetchText(base + 'structures/group_' + g + '.contacts.pdb').then(function (t) {
       var rows = [], at = {};
       pdbLines(t, function (l) {
-        var r = parseInt(l.substr(22, 4), 10), b = parseFloat(l.substr(60, 6)), k = 'r' + r;
-        if (isNaN(r) || isNaN(b)) return;
+        var n = parseInt(l.substr(22, 4), 10), b = parseFloat(l.substr(60, 6)), k = l.charAt(21) + n;
+        if (isNaN(n) || isNaN(b)) return;
         if (k in at) { if (b > rows[at[k]].value) rows[at[k]].value = b; return; }
-        at[k] = rows.length; rows.push({ auth_seq_id: r, value: b });
+        at[k] = rows.length; rows.push({ auth_seq_id: n, value: b, resName: l.substr(17, 3), chainID: l.charAt(21).trim() });
       });
       if (!rows.length) throw new Error('empty');
-      return URL.createObjectURL(new Blob([JSON.stringify(rows)], { type: 'application/json' }));
-    }).catch(function () { return null; }).then(function (u) { if (m === MOL) m.con[g] = u; else if (u) URL.revokeObjectURL(u); return u; });
+      return rows;
+    });
+  }
+  /* for an entry whose per-residue table was never made: the same colourings from those files. Lipid is the larger of
+     its head-group and tail contacts; which leaflet it was cannot be told */
+  function fromGroups(base, g) {
+    return Promise.all([groupFile(base, 'head'), groupFile(base, 'tail')]).then(function (f) {
+      if (f[0].length !== f[1].length) throw new Error('the files differ');
+      var prop = PROPS['prop:' + g]; if (!prop && g !== 'lipids') throw new Error('none');
+      return f[0].map(function (r, i) { return { auth_seq_id: r.auth_seq_id, value: prop ? prop.of(r) : Math.max(r.value, f[1][i].value) }; });
+    });
   }
   /* ---------- the deposited structure laid over the snapshot ----------
      data/components/<entry>.json, built weekly by .github/memprotmd/components.py: biological assembly 1 (or the
@@ -2822,7 +2857,7 @@
   function subunitNote(src) {
     var n = subunitList(src).length;
     return n > 1 ? 'Protein coloured by subunit: ' + n + ' chains' + (n > CHAIN_COLS.length ? ', colours repeating after ' + CHAIN_COLS.length : '') + '.'
-      : 'Protein coloured by subunit: this structure has one chain.';
+      : MOL.noTable ? 'Protein coloured by subunit: no separate chains could be told apart in this entry’s files.' : 'Protein coloured by subunit: this structure has one chain.';
   }
   function subunitKey(src) {
     var ch = subunitList(src);
@@ -2871,7 +2906,8 @@
     if (vars) MOL.ccdv = vars.indexOf(MOL.sys);
     c.innerHTML = '<div class="molbar">' + (sy ? '<div class="molrow"><span class="eyebrow">System</span>' + seg3('sysBtn', sb.map(function (b) { return b.label; }), 'System') + '</div>' +
       (vars ? '<div class="molrow"><span class="eyebrow">CCD2MD</span>' + seg3('ccdv', vars.map(function (s) { return MOL.systems[s - 1].label; }), 'CCD2MD membrane') + '</div>' : '') : '') +
-      (rc ? '' : '<div class="molrow"><span class="eyebrow">Colour by</span>' + seg3('color', MOL_COLOR.map(function (x) { return x[0]; }), 'Colour by') + '</div>') +
+      (rc ? '' : '<div class="molrow"><span class="eyebrow">Colour by</span>' + seg3('color', MOL_COLOR.map(function (x) { return x[0]; }), 'Colour by').replace(MOL.noTable ? /<button[^>]*data-i="[67]"[^>]*>[^<]*<\/button>/g : /$^/, '') +   /* the leaflets need the per-residue table */
+        '</div>') +
       '<div class="molrow"><span class="eyebrow">Protein</span>' + seg3('style', MOL_STYLE, 'Protein style') + '</div>' +
       (rc ? '' : '<div class="molrow"><span class="eyebrow">' + (alt && MOL.src && MOL.src.sys && MOL.src.sys.membrane ? 'Membrane' : 'Bilayer') + '</span>' + seg3('mem', alt && MOL.src && MOL.src.sys && MOL.src.sys.membrane ? ['Shown', 'Hidden'] : MOL_MEM, 'Bilayer') + '</div>') +
       (MOL.poreData && MOL.poreData.way && !rc ? '<div class="molrow"><span class="eyebrow">Permeation path</span>' + seg3('pore', ['Hidden', 'Shown'], 'Permeation path') + '</div>' : '') +
@@ -3055,6 +3091,7 @@
     m.el.innerHTML = '<div class="mol-canvas" role="img" aria-label="Interactive 3D view of ' + esc(PID(pdb)) + ' in its simulated bilayer"></div><div class="mol-status">Loading the 3D viewer…</div>';
     molMount(pdb, base);
     if (molOpen.pore) { m.pore = 1; molOpen.pore = 0; }
+    chainData(base).then(function (d) { if (m === MOL && noTable(d)) { m.noTable = true; if (m.src) molControls(base); } });
     if (PEND[pdb]) chainData(base).then(function (d) { if (m !== MOL || !d || !d.pore || !d.pore.way) return; m.poreData = d.pore; if (m.src) molControls(base); if (m.viewer && m.pore) molPaint(base); });
     expIndex().then(function (have) { if (m === MOL && have[pdb]) { m.expOK = true; if (m.src) molControls(base); } });
     Promise.all([loadMolstar(), PEND[pdb] ? pendingSource(m, pdb) : molSource(pdb, base), loadCompartments()]).then(function (r) {
