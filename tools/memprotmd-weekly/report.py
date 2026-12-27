@@ -38,6 +38,9 @@ def main(candidates, incomplete, results, outdir, releases):
             r.update(decision=ins['call'], reason=ins['reason'], setting=ins['setting'],
                      membrane_residues=ins['membrane_residues'], energy=ins['potential_energy'],
                      energy_per_residue=ins['energy_per_membrane_residue'], crossings=ins['crossings'])
+        ready = os.path.join(d, 'prepared.pdb')
+        if os.path.isfile(ready):      # the assembly that is built
+            r['built_residues'] = sum(line[:4] == 'ATOM' and line[12:16] == ' CA ' for line in open(ready))
         sd = os.path.join(d, 'sidedness.json')
         if os.path.isfile(sd):
             s = json.load(open(sd))
@@ -57,7 +60,7 @@ def main(candidates, incomplete, results, outdir, releases):
             r.update(decision='hold', reason=why)
         rows.append(r)
     fields = ['pdb', 'call', 'decision', 'reason', 'barrel', 'setting', 'membrane_residues', 'energy',
-              'energy_per_residue', 'crossings', 'sidedness', 'sidedness_review', 'oxford_queue', 'title']
+              'energy_per_residue', 'crossings', 'sidedness', 'sidedness_review', 'built_residues', 'oxford_queue', 'title']
     with open(os.path.join(outdir, 'insertion.tsv'), 'w', newline='') as f:
         w = csv.DictWriter(f, fieldnames=fields, delimiter='\t', extrasaction='ignore')
         w.writeheader()

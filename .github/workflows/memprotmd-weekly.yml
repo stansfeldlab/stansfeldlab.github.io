@@ -254,6 +254,7 @@ jobs:
     permissions:
       actions: write
       contents: read
+      issues: write      # the list of large entries
     steps:
       - uses: actions/download-artifact@v4
         with:
@@ -265,10 +266,26 @@ jobs:
           GH_REPO: ${{ github.repository }}
           REF: ${{ github.ref_name }}
           PATIENT: ${{ inputs.patient && true || false }}
+          PAST: ${{ github.event_name == 'workflow_dispatch' && !inputs.patient }}
+          RELEASES: ${{ inputs.releases }}
+          LARGE: 7000            # residues; over this a build takes about 2.5 hours
+          LIST: 247              # the issue that lists them
         run: |
           set -euo pipefail
           grep -E '^[1-9][0-9a-z]{3}$' weekly/continue.txt > ids.txt || true
           { echo "### CCD2MD DPPC builds"; echo; } >> "$GITHUB_STEP_SUMMARY"
+          # past weeks leave the largest for a local build or a second pass; the week's own new releases are built at any size
+          if [ "$PAST" = true ]; then
+            awk -F'\t' -v m="$LARGE" 'NR==1{for(i=1;i<=NF;i++)if($i=="built_residues")c=i} NR>1&&c&&$c+0>m{print $1"\t"$c}' weekly/insertion.tsv \
+              | awk -F'\t' 'NR==FNR{k[$1];next} $1 in k' ids.txt - > large.tsv
+            if [ -s large.tsv ]; then
+              { echo "Release $RELEASES (weekly run $GITHUB_RUN_ID):"; echo; awk -F'\t' '{print "- "toupper($1)": "$2" residues"}' large.tsv; } > large.md
+              cat large.md >> "$GITHUB_STEP_SUMMARY"
+              gh issue comment "$LIST" --body-file large.md || echo "::warning::the list could not be added to issue $LIST"
+              cut -f1 large.tsv | grep -vFxf - ids.txt > rest.txt || true
+              mv rest.txt ids.txt
+            fi
+          fi
           [ -s ids.txt ] || { echo "No 'continue' entries to build." >> "$GITHUB_STEP_SUMMARY"; exit 0; }
           # beta-barrels by the screen's spans (insertion.tsv 'barrel'): their builds run MemPrO with -mt 24, as here
           awk -F'\t' 'NR==1{for(i=1;i<=NF;i++)if($i=="barrel")c=i} NR>1&&c&&$c==1{print $1}' weekly/insertion.tsv \
