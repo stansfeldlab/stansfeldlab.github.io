@@ -11,20 +11,28 @@ def one3(r):
     if r in X: return X[r]
     q=gemmi.find_tabulated_residue(r); c=q.one_letter_code.upper() if q else 'X'
     return c if c.strip() else 'X'
-def fit(seg,seq,lo):
-    """first place at or after lo where the segment lies, allowing one difference in ten"""
-    n=len(seg); bad=max(0,n//10)
-    i=seq.find(seg,lo)
-    if i>=0: return i
-    if n<8: return -1
-    for i in range(lo,len(seq)-n+1):
-        m=0
-        for a,b in zip(seg,seq[i:i+n]):
-            if a!=b and a!='X' and b!='X':
-                m+=1
-                if m>bad: break
-        else: return i
-    return -1
+K=6
+def fit(q,seq):
+    """(first, last+1) of the stretch of the chain's full sequence the segment covers, allowing gaps and mutations; or None.
+    Positions of shared six-residue words, kept in increasing order; at least half of the segment must be covered"""
+    n=len(q)
+    if n<K+4:
+        i=seq.find(q); return (i,i+n,1.0) if i>=0 else None
+    at={}
+    for i in range(len(seq)-K+1): at.setdefault(seq[i:i+K],[]).append(i)
+    hits=[(i,h) for i in range(n-K+1) for h in at.get(q[i:i+K],())]
+    if not hits: return None
+    # longest increasing chain, favouring the same diagonal
+    from collections import Counter
+    d=Counter(h-i for i,h in hits); cov=set(); lo=None; keep=[]
+    for diag,c in d.most_common(12):
+        pts=[(i,h) for i,h in hits if h-i==diag]
+        if keep and not all((i<a)==(h<b) for i,h in (pts[0],pts[-1]) for a,b in keep[:1]+keep[-1:]) : continue
+        new={x for i,_ in pts for x in range(i,i+K)}
+        if len(new-cov)<K: continue
+        cov|=new; keep=sorted(keep+pts)
+    if len(cov)<0.5*n: return None
+    return max(0,min(h-i for i,h in keep[:1])), min(len(seq),keep[-1][1]+n-keep[-1][0]), len(cov)/n
 def chains(p):
     d=gemmi.cif.read_string(get('https://files.rcsb.org/download/%s.cif'%p[-4:].upper())).sole_block()
     st=gemmi.make_structure_from_block(d); st.setup_entities(); ent={}
@@ -52,23 +60,30 @@ def one(p):
     st=sorted(st); seg=[(a,b) for a,b in zip(st,st[1:]+[n])]; s=''.join(one3(r[0]) for r in R)
     try: ch=chains(p)
     except Exception as e: return p,'CIFERR '+repr(e)[:90]
-    used=[0]*len(ch); cur=None; pos=0; out=[]; miss=0
+    copies=[]      # [chain index, covered set, row]
+    out=[]; miss=0; used=[0]*len(ch); cur=None
     for a,b in seg:
-        q=s[a:b]
-        if cur is not None:
-            i=fit(q,ch[cur][1],pos)
-            if i>=0: out[-1][2]=b; pos=i+len(q); continue
-        best=None
-        for j in sorted(range(len(ch)),key=lambda j:(used[j],j)):
-            i=fit(q,ch[j][1],0)
-            if i>=0: best=(j,i); break
-        if best is None or (b-a<8 and cur is not None and False):
-            miss+=b-a
-            if out: out[-1][2]=b
-            else: out.append(['?',a+1,b])
-            continue
-        cur,i=best; used[cur]+=1; pos=i+len(q); out.append([ch[cur][0]+('' if used[cur]==1 else '-%d'%used[cur]),a+1,b])
-    return p,'n=%d run=%d miss=%d dep=%d got=%d %s'%(n,run,miss,len(ch),len(out),json.dumps(out,separators=(',',':')))
+        q=s[a:b]; f=[fit(q,c[1]) for c in ch]
+        def free(c):
+            g=f[c[0]]; 
+            return g and sum(x in c[1] for x in range(g[0],g[1]))<=0.2*(b-a)
+        top=max([g[2] for g in f if g] or [0])
+        if cur is not None and (b-a<K+4 or not top):
+            g=f[cur[0]]
+            if not top: miss+=b-a
+            if g: cur[1].update(range(g[0],g[1]))
+            cur[2][2]=b; continue
+        if cur is not None and free(cur) and f[cur[0]][2]>=top-0.15:
+            g=f[cur[0]]; cur[1].update(range(g[0],g[1])); cur[2][2]=b; continue
+        c=[j for j in range(len(ch)) if f[j] and f[j][2]>=top-0.05]
+        if not c:
+            miss+=b-a; row=['?',a+1,b]; out.append(row); cur=None; continue
+        j=min(c,key=lambda j:(used[j],j)); used[j]+=1
+        row=[ch[j][0]+('' if used[j]==1 else '-%d'%used[j]),a+1,b]; out.append(row); cur=[j,set(range(f[j][0],f[j][1])),row]
+    rep=1
+    for k in range(min(60,n//15),1,-1):
+        if n%k==0 and all(R[i][0]==R[i-n//k][0] for i in range(n//k,n)): rep=k; break
+    return p,'n=%d run=%d miss=%d rep=%d dep=%d got=%d %s'%(n,run,miss,rep,len(ch),len(out),json.dumps(out,separators=(',',':')))
 ids=open('zz/ids.txt').read().split()
 with ThreadPoolExecutor(4) as ex:
     for p,s in ex.map(one,ids): print('RR',p[-4:],s,flush=True)
