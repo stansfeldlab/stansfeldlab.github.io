@@ -153,7 +153,7 @@ jobs:
     needs: detect
     if: needs.detect.outputs.chunks != '[]'
     runs-on: ubuntu-latest
-    timeout-minutes: ${{ inputs.patient && 330 || 150 }}
+    timeout-minutes: ${{ inputs.patient && 330 || 135 }}
     continue-on-error: true      # an entry whose machine is lost is listed as failed; the week is not screened again for it
     strategy:
       fail-fast: false
@@ -198,8 +198,8 @@ jobs:
         run: |
           set -uo pipefail
           mkdir -p results
-          n=$(wc -w <<< "$CHUNK"); limit=$([ "$n" = 1 ] && echo 90m || echo 45m)
-          # by 27 December 2026 no structure that MemPrO finished had taken over 83 minutes, and eight had run to 280
+          n=$(wc -w <<< "$CHUNK"); limit=$([ "$n" = 1 ] && echo 75m || echo 40m)
+          # by 27 December 2026 only one structure that MemPrO finished had taken over 75 minutes, and eight had run to 280
           if [ "$PATIENT" = true ]; then limit=$([ "$n" = 1 ] && echo 280m || echo 90m); fi
           for item in $CHUNK; do
             id=${item%%:*}; barrel=${item##*:}
