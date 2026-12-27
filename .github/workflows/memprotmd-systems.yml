@@ -67,6 +67,11 @@ on:
         description: "With cif: the MemProtMD weekly run whose accepted MemPrO poses the builds use (ccd2md -mpin); empty: MemPrO runs in each build"
         required: false
         default: ''
+      patient:
+        description: "Second pass: up to 285 minutes a build, for entries that ran out of the usual 90"
+        type: boolean
+        required: false
+        default: false
 permissions:
   contents: read
   actions: read
@@ -194,7 +199,7 @@ jobs:
   build:
     needs: plan
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: ${{ inputs.patient && 300 || 120 }}
     strategy:
       fail-fast: false
       max-parallel: ${{ inputs.fill && 7 || 10 }}
@@ -306,6 +311,9 @@ jobs:
           python -I "$GITHUB_WORKSPACE/tools/ccd2md-test/prepare_ready.py" "$ID-ready.pdb" "$ID-prepared.pdb" prepare.json "$ID"
 
       - name: Run CCD2MD
+        env:
+          # minutes. Of 566 builds that succeeded by 27 December 2026, 98% took under 90; the rest wait for a second pass
+          LIMIT: ${{ inputs.patient && 285 || 90 }}
         run: |
           set -uo pipefail
           cd "work/$ID"
@@ -330,12 +338,12 @@ jobs:
                 return
               fi
               # GROMACS has gone silent for hours where the same input then ran in minutes (28XZ): stop an mdrun that has
-              # run for 45 minutes with nothing written anywhere in the build in that time; build() retries once
+              # run for 25 minutes with nothing written anywhere in the build in that time; build() retries once
               pid=$(pgrep -x gmx | head -1 || true)
-              if [ -n "$pid" ] && [ "$(ps -o etimes= -p "$pid" | tr -dc 0-9 || echo 0)" -gt 2700 ] 2>/dev/null \
-                  && [ -z "$(find . -type f -mmin -45 -print -quit)" ]; then
+              if [ -n "$pid" ] && [ "$(ps -o etimes= -p "$pid" | tr -dc 0-9 || echo 0)" -gt 1500 ] 2>/dev/null \
+                  && [ -z "$(find . -type f -mmin -25 -print -quit)" ]; then
                 echo "stalled: $(ps -o etime=,time=,stat=,args= -p "$pid")"
-                echo "GROMACS wrote nothing for 45 minutes and was stopped" > stalled      # first: build() looks for it
+                echo "GROMACS wrote nothing for 25 minutes and was stopped" > stalled      # first: build() looks for it
                 pkill -TERM -f ccd2at_hdf5 || true; sleep 5; pkill -KILL -x gmx || true; pkill -KILL -f ccd2at_hdf5 || true
                 cat stalled >> trial.log
                 return
@@ -362,15 +370,16 @@ jobs:
             for attempt in 1 2; do
               code=0
               watch_disk & watcher=$!
-              left=$((285 * 60 - SECONDS)); [ "$left" -lt 14400 ] || left=14400      # within the job's 300 minutes
-              timeout "$left" ccd2at_hdf5 "$ID-prepared.pdb" "$ID.pdb" $args > trial.log 2>&1 || code=$?
+              left=$((LIMIT * 60 - SECONDS)); [ "$left" -lt 14400 ] || left=14400; [ "$left" -gt 1 ] || left=1
+              timeout -k 60 "$left" ccd2at_hdf5 "$ID-prepared.pdb" "$ID.pdb" $args > trial.log 2>&1 || code=$?
+              [ "$SECONDS" -lt $((LIMIT * 60 - 5)) ] || echo "::error::$ID $MEMBRANE: ran out of time ($LIMIT minutes); left for a second pass"
               if [ -e disk-full ] || [ -e stalled ]; then wait "$watcher" || true; else kill "$watcher" 2>/dev/null || true; fi
               grep -aE '^Disulphide bond in|cannot tell whether|Cannot find a match' trial.log | sort -u | head -40 || true
               if [ "$code" != 0 ] && [ "$attempt" = 1 ] && grep -q 'killed by signal 11' trial.log; then
                 echo "::warning::$ID $MEMBRANE: GROMACS segmentation fault; retrying once"
                 mv trial.log "trial-segfault-$(date +%s).log"; keep; continue
               fi
-              if [ -e stalled ] && [ "$attempt" = 1 ] && [ "$SECONDS" -lt 10800 ]; then
+              if [ -e stalled ] && [ "$attempt" = 1 ] && [ "$SECONDS" -lt $((LIMIT * 40)) ]; then
                 echo "::warning::$ID $MEMBRANE: GROMACS stalled; retrying once"
                 mv trial.log "trial-stalled-$(date +%s).log"; keep; continue
               fi
@@ -425,7 +434,7 @@ jobs:
           if [ "$code" = 0 ] && [ -s "$ID.pdb" ]; then
             pose posecheck.json || code=$?
             if [ "$code" = 0 ] && [ "$(jq -r .ok posecheck.json)" = false ] && [ -z "$given$EXPECT_FLIP" ] \
-                && [ "$(wc -l < command.txt)" = 1 ] && [ "$SECONDS" -lt 7200 ]; then
+                && [ "$(wc -l < command.txt)" = 1 ] && [ "$SECONDS" -lt $((LIMIT * 30)) ]; then
               echo "::warning::$ID $MEMBRANE: $(jq -r '.reasons | join("; ")' posecheck.json); rebuilding once"
               cp posecheck.json posecheck-1.json; mv trial.log trial-pose.log
               rm -rf ../first; cp -a . ../first; keep
