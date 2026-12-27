@@ -20,7 +20,11 @@ martinize2 -f prepared.pdb -o cg.top -x cg.pdb -ignh -elastic -ef 500 -eu 1.0 -e
 res=$(python -c "from ccd2md.FuncConv_hdf5 import ptm_residues; print(','.join(ptm_residues('cg.pdb')))" 2>>log.txt) || fail "ptm residues"
 export PATH_TO_MARTINI=$(python -c "import ccd2md.FuncConv_hdf5 as f; print(f.newmartini)")
 if [ "$BARREL" = 1 ]; then thick=(-mt 24); setting="beta-barrel: -mt 24"; else thick=(); setting="default thickness"; fi
-mempro -f cg.pdb -res "$res" -o mp "${thick[@]}" >> log.txt 2>&1 || fail "mempro"
+# minutes by size: the 318 structures timed to 27 December 2026 took about 3 per 1,000 residues (rank correlation 0.93),
+# all within this; others ran on for hours. PATIENT=true, a second pass, allows three times as long
+n=$(grep -c '^ATOM.\{9\}CA ' prepared.pdb); limit=$((8 + n * 12 / 1000)); [ "${PATIENT:-}" != true ] || limit=$((limit * 3))
+code=0; timeout -k 60 "${limit}m" mempro -f cg.pdb -res "$res" -o mp "${thick[@]}" >> log.txt 2>&1 || code=$?
+case $code in 0) ;; 124|137) fail "mempro: timeout ($limit minutes, $n residues)";; *) fail "mempro";; esac
 [ -s mp/Rank_1/info_rank_1.txt ] || fail "mempro: no info_rank_1.txt"
 # which way up: UniProt's topology, else MemPrO's own call (sidedness.py); the pose kept is the one the build uses
 python -I "$TOOLS/memprotmd-weekly/sidedness.py" "$ID.cif" mp/Rank_1/oriented_rank_1.pdb mp/Rank_1/info_rank_1.txt \
