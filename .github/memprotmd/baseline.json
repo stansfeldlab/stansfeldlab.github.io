@@ -86371,6 +86371,128 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9rki": {
+  "ref": {
+   "title": "Mixed model refinement of beta-2 Adrenergic receptor with photoazolol in dark state and Light state, 17 nanoseconds after light activation, recorded at LCLS",
+   "first_published": "2026-04-22",
+   "keywords": [
+    "GPCR",
+    "7TM",
+    "Beta 2",
+    "ADRENERGIC",
+    "LIPIDIC CUBIC PHASE",
+    "LIPIDIC",
+    "MEMBRANE PROTEIN",
+    "PHOTO-SWITCHABLE COMPOUNDS",
+    "PHOTOAZOLOL-1",
+    "TIME RESOLVE CRYSTALLOGRAPHY"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Bertrand, Q.",
+    "Stipp, R.",
+    "Glover, H.",
+    "Stierli, F.",
+    "Siedel, H.P.",
+    "Mous, S.",
+    "Kepa, M.",
+    "Weinert, T.",
+    "Standfuss, J."
+   ],
+   "resolution": 2.6,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P00720",
+       "key": "UniProt|P00720"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P07550",
+       "key": "UniProt|P07550"
+      }
+     ],
+     "type": "Protein",
+     "description": "Beta-2 adrenergic receptor,Endolysin"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PLM",
+     "description": "PALMITIC ACID"
+    },
+    {
+     "ligand_id": "12P",
+     "description": "DODECAETHYLENE GLYCOL"
+    },
+    {
+     "ligand_id": "EDO",
+     "description": "1,2-ETHANEDIOL"
+    },
+    {
+     "ligand_id": "1PE",
+     "description": "PENTAETHYLENE GLYCOL"
+    },
+    {
+     "ligand_id": "A1JHU",
+     "description": "~{N}-[4-[(~{E})-[2-[(2~{S})-2-oxidanyl-3-(propan-2-ylamino)propoxy]phenyl]diazenyl]phenyl]ethanamide"
+    },
+    {
+     "ligand_id": "GOL",
+     "description": "GLYCEROL"
+    },
+    {
+     "ligand_id": "OLC",
+     "description": "(2R)-2,3-dihydroxypropyl (9Z)-octadec-9-enoate"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "ACM",
+     "description": "ACETAMIDE"
+    },
+    {
+     "ligand_id": "SO4",
+     "description": "SULFATE ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural Mechanism of an Efficacy Photoswitch Targeting the beta 2 -adrenergic Receptor.",
+    "journal": "Angew.Chem.Int.Ed.Engl.",
+    "DOI": "10.1002/anie.202517995",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9rnj": {
   "ref": {
    "title": "Cryo-EM structure of the human potassium chloride cotransporter T906A/T1007A phospho-knockout mutants KCC2b bound ATP in LMNG (outward-facing state, dimer)",
@@ -88730,6 +88852,227 @@
     "type": "membrane spanning",
     "tm_alpha": 0,
     "tm_beta": 22,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9rzv": {
+  "ref": {
+   "title": "E. coli cytochrome bd-I dimer bound to menaquinone",
+   "first_published": "2026-04-22",
+   "keywords": [
+    "Oxireductase",
+    "Complex",
+    "Quinone",
+    "Substrate",
+    "membrane protein",
+    "Escherichia coli",
+    "OXIDOREDUCTASE"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "van der Velden, T.T.",
+    "Kayastha, K.",
+    "Bruenle, S.",
+    "Jeuken, L.J.C."
+   ],
+   "resolution": 2.23,
+   "entities": [
+    {
+     "chains": "X,x",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P56100",
+       "key": "UniProt|P56100"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome bd-I ubiquinol oxidase subunit X"
+    },
+    {
+     "chains": "H,h",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A5A618",
+       "key": "UniProt|A5A618"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome bd-I ubiquinol oxidase CydH (Uncharacterized protein YnhF)"
+    },
+    {
+     "chains": "B,b",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABK2",
+       "key": "UniProt|P0ABK2"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome bd-I ubiquinol oxidase subunit 2"
+    },
+    {
+     "chains": "A,a",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABJ9",
+       "key": "UniProt|P0ABJ9"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome bd-I ubiquinol oxidase subunit 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "HEM",
+     "description": "PROTOPORPHYRIN IX CONTAINING FE"
+    },
+    {
+     "ligand_id": "A1JN4",
+     "description": "TRANS-HEME D HYDROXYCHLORIN GAMMA-SPIROLACTONE"
+    },
+    {
+     "ligand_id": "MQ9",
+     "description": "MENAQUINONE-9"
+    },
+    {
+     "ligand_id": "LPP",
+     "description": "2-(HEXADECANOYLOXY)-1-[(PHOSPHONOOXY)METHYL]ETHYL HEXADECANOATE"
+    },
+    {
+     "ligand_id": "UQ8",
+     "description": "Ubiquinone-8"
+    },
+    {
+     "ligand_id": "OXY",
+     "description": "OXYGEN MOLECULE"
+    },
+    {
+     "ligand_id": "POV",
+     "description": "(2S)-3-(hexadecanoyloxy)-2-[(9Z)-octadec-9-enoyloxy]propyl 2-(trimethylammonio)ethyl phosphate"
+    },
+    {
+     "ligand_id": "PGT",
+     "description": "(1S)-2-{[{[(2R)-2,3-DIHYDROXYPROPYL]OXY}(HYDROXY)PHOSPHORYL]OXY}-1-[(PALMITOYLOXY)METHYL]ETHYL STEARATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Visualizing the mechanism of quinol oxidation and inhibition of a bd -type oxidase using cryo-EM.",
+    "journal": "Sci Adv",
+    "DOI": "10.1126/sciadv.aec9946",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "H"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "X"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "a"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "b"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "h"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "x"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 9,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "H",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "X",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "a",
+    "type": "membrane spanning",
+    "tm_alpha": 9,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "b",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "h",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "x",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
     "source": "screen"
    }
   ],
@@ -93299,6 +93642,1122 @@
     "chainID": "B",
     "type": "membrane spanning",
     "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9se4": {
+  "ref": {
+   "title": "E. coli cytochrome bd-I monomer",
+   "first_published": "2026-04-22",
+   "keywords": [
+    "Respiration",
+    "Complex",
+    "Cytochrome",
+    "OXIDOREDUCTASE"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "van der Velden, T.T.",
+    "Kayastha, K.",
+    "Bruenle, S.",
+    "Jeuken, L.J.C."
+   ],
+   "resolution": 2.5,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABJ9",
+       "key": "UniProt|P0ABJ9"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome bd-I ubiquinol oxidase subunit 1"
+    },
+    {
+     "chains": "X",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P56100",
+       "key": "UniProt|P56100"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome bd-I ubiquinol oxidase subunit X"
+    },
+    {
+     "chains": "H",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A5A618",
+       "key": "UniProt|A5A618"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome bd-I ubiquinol oxidase CydH (Uncharacterized protein YnhF)"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABK2",
+       "key": "UniProt|P0ABK2"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome bd-I ubiquinol oxidase subunit 2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1JN4",
+     "description": "TRANS-HEME D HYDROXYCHLORIN GAMMA-SPIROLACTONE"
+    },
+    {
+     "ligand_id": "HEM",
+     "description": "PROTOPORPHYRIN IX CONTAINING FE"
+    },
+    {
+     "ligand_id": "LPP",
+     "description": "2-(HEXADECANOYLOXY)-1-[(PHOSPHONOOXY)METHYL]ETHYL HEXADECANOATE"
+    },
+    {
+     "ligand_id": "UQ8",
+     "description": "Ubiquinone-8"
+    },
+    {
+     "ligand_id": "OXY",
+     "description": "OXYGEN MOLECULE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Visualizing the mechanism of quinol oxidation and inhibition of a bd -type oxidase using cryo-EM.",
+    "journal": "Sci Adv",
+    "DOI": "10.1126/sciadv.aec9946",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "H"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "X"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 9,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "H",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "X",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9sej": {
+  "ref": {
+   "title": "E.coli cytochrome bd-I dimer bound to Aurachin D",
+   "first_published": "2026-04-22",
+   "keywords": [
+    "Respiration",
+    "Complex",
+    "Cytochrome",
+    "OXIDOREDUCTASE"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "van der Velden, T.T.",
+    "Kayastha, K.",
+    "Bruenle, S.",
+    "Jeuken, L.J.C."
+   ],
+   "resolution": 2.47,
+   "entities": [
+    {
+     "chains": "X,x",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P56100",
+       "key": "UniProt|P56100"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome bd-I ubiquinol oxidase subunit X"
+    },
+    {
+     "chains": "H,h",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A5A618",
+       "key": "UniProt|A5A618"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome bd-I ubiquinol oxidase CydH (Uncharacterized protein YnhF)"
+    },
+    {
+     "chains": "B,b",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABK2",
+       "key": "UniProt|P0ABK2"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome bd-I ubiquinol oxidase subunit 2"
+    },
+    {
+     "chains": "A,a",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABJ9",
+       "key": "UniProt|P0ABJ9"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome bd-I ubiquinol oxidase subunit 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "LPP",
+     "description": "2-(HEXADECANOYLOXY)-1-[(PHOSPHONOOXY)METHYL]ETHYL HEXADECANOATE"
+    },
+    {
+     "ligand_id": "UQ8",
+     "description": "Ubiquinone-8"
+    },
+    {
+     "ligand_id": "0NI",
+     "description": "Aurachin D"
+    },
+    {
+     "ligand_id": "OXY",
+     "description": "OXYGEN MOLECULE"
+    },
+    {
+     "ligand_id": "A1JN4",
+     "description": "TRANS-HEME D HYDROXYCHLORIN GAMMA-SPIROLACTONE"
+    },
+    {
+     "ligand_id": "PGT",
+     "description": "(1S)-2-{[{[(2R)-2,3-DIHYDROXYPROPYL]OXY}(HYDROXY)PHOSPHORYL]OXY}-1-[(PALMITOYLOXY)METHYL]ETHYL STEARATE"
+    },
+    {
+     "ligand_id": "POV",
+     "description": "(2S)-3-(hexadecanoyloxy)-2-[(9Z)-octadec-9-enoyloxy]propyl 2-(trimethylammonio)ethyl phosphate"
+    },
+    {
+     "ligand_id": "HEM",
+     "description": "PROTOPORPHYRIN IX CONTAINING FE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Visualizing the mechanism of quinol oxidation and inhibition of a bd -type oxidase using cryo-EM.",
+    "journal": "Sci Adv",
+    "DOI": "10.1126/sciadv.aec9946",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "H"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "X"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "a"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "b"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "h"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "x"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 9,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "H",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "X",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "a",
+    "type": "membrane spanning",
+    "tm_alpha": 9,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "b",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "h",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "x",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9sff": {
+  "ref": {
+   "title": "E. coli cytochrome bd-I monomer",
+   "first_published": "2026-04-22",
+   "keywords": [
+    "Membrane protein",
+    "Complex",
+    "Oxireductase",
+    "OXIDOREDUCTASE"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "van der Velden, T.T.",
+    "Kayastha, K.",
+    "Bruenle, S.",
+    "Jeuken, L.J.C."
+   ],
+   "resolution": 2.38,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABJ9",
+       "key": "UniProt|P0ABJ9"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome bd-I ubiquinol oxidase subunit 1"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABK2",
+       "key": "UniProt|P0ABK2"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome bd-I ubiquinol oxidase subunit 2"
+    },
+    {
+     "chains": "H",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A5A618",
+       "key": "UniProt|A5A618"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome bd-I ubiquinol oxidase CydH (Uncharacterized protein YnhF)"
+    },
+    {
+     "chains": "X",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P56100",
+       "key": "UniProt|P56100"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome bd-I ubiquinol oxidase subunit X"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "LPP",
+     "description": "2-(HEXADECANOYLOXY)-1-[(PHOSPHONOOXY)METHYL]ETHYL HEXADECANOATE"
+    },
+    {
+     "ligand_id": "POV",
+     "description": "(2S)-3-(hexadecanoyloxy)-2-[(9Z)-octadec-9-enoyloxy]propyl 2-(trimethylammonio)ethyl phosphate"
+    },
+    {
+     "ligand_id": "OXY",
+     "description": "OXYGEN MOLECULE"
+    },
+    {
+     "ligand_id": "HEM",
+     "description": "PROTOPORPHYRIN IX CONTAINING FE"
+    },
+    {
+     "ligand_id": "A1JN4",
+     "description": "TRANS-HEME D HYDROXYCHLORIN GAMMA-SPIROLACTONE"
+    },
+    {
+     "ligand_id": "MQ9",
+     "description": "MENAQUINONE-9"
+    }
+   ],
+   "primary_citation": {
+    "title": "Visualizing the mechanism of quinol oxidation and inhibition of a bd -type oxidase using cryo-EM.",
+    "journal": "Sci Adv",
+    "DOI": "10.1126/sciadv.aec9946",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "H"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "X"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 9,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "H",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "X",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9sfh": {
+  "ref": {
+   "title": "E.coli cytochrome bd-I monomer",
+   "first_published": "2026-04-22",
+   "keywords": [
+    "Respiration",
+    "Complex",
+    "Cytochrome",
+    "OXIDOREDUCTASE"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "van der Velden, T.T.",
+    "Kayastha, K.",
+    "Bruenle, S.",
+    "Jeuken, L.J.C."
+   ],
+   "resolution": 2.49,
+   "entities": [
+    {
+     "chains": "X",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P56100",
+       "key": "UniProt|P56100"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome bd-I ubiquinol oxidase subunit X"
+    },
+    {
+     "chains": "H",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A5A618",
+       "key": "UniProt|A5A618"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome bd-I ubiquinol oxidase CydH (Uncharacterized protein YnhF)"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABK2",
+       "key": "UniProt|P0ABK2"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome bd-I ubiquinol oxidase subunit 2"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABJ9",
+       "key": "UniProt|P0ABJ9"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome bd-I ubiquinol oxidase subunit 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1JN4",
+     "description": "TRANS-HEME D HYDROXYCHLORIN GAMMA-SPIROLACTONE"
+    },
+    {
+     "ligand_id": "HEM",
+     "description": "PROTOPORPHYRIN IX CONTAINING FE"
+    },
+    {
+     "ligand_id": "LPP",
+     "description": "2-(HEXADECANOYLOXY)-1-[(PHOSPHONOOXY)METHYL]ETHYL HEXADECANOATE"
+    },
+    {
+     "ligand_id": "OXY",
+     "description": "OXYGEN MOLECULE"
+    },
+    {
+     "ligand_id": "UQ8",
+     "description": "Ubiquinone-8"
+    }
+   ],
+   "primary_citation": {
+    "title": "Visualizing the mechanism of quinol oxidation and inhibition of a bd -type oxidase using cryo-EM.",
+    "journal": "Sci Adv",
+    "DOI": "10.1126/sciadv.aec9946",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "H"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "X"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 9,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "H",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "X",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9sfj": {
+  "ref": {
+   "title": "E.coli cytochrome bd-I dimer in the MK bound open and closed state",
+   "first_published": "2026-04-22",
+   "keywords": [
+    "Respiration",
+    "Complex",
+    "Cytochrome",
+    "OXIDOREDUCTASE"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "van der Velden, T.T.",
+    "Kaystha, K.",
+    "Bruenle, S.",
+    "Jeuken, L.J.C."
+   ],
+   "resolution": 2.52,
+   "entities": [
+    {
+     "chains": "X,x",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P56100",
+       "key": "UniProt|P56100"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome bd-I ubiquinol oxidase subunit X"
+    },
+    {
+     "chains": "H,h",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A5A618",
+       "key": "UniProt|A5A618"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome bd-I ubiquinol oxidase CydH (Uncharacterized protein YnhF)"
+    },
+    {
+     "chains": "B,b",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABK2",
+       "key": "UniProt|P0ABK2"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome bd-I ubiquinol oxidase subunit 2"
+    },
+    {
+     "chains": "A,a",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABJ9",
+       "key": "UniProt|P0ABJ9"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome bd-I ubiquinol oxidase subunit 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "HEM",
+     "description": "PROTOPORPHYRIN IX CONTAINING FE"
+    },
+    {
+     "ligand_id": "A1JN4",
+     "description": "TRANS-HEME D HYDROXYCHLORIN GAMMA-SPIROLACTONE"
+    },
+    {
+     "ligand_id": "LPP",
+     "description": "2-(HEXADECANOYLOXY)-1-[(PHOSPHONOOXY)METHYL]ETHYL HEXADECANOATE"
+    },
+    {
+     "ligand_id": "UQ8",
+     "description": "Ubiquinone-8"
+    },
+    {
+     "ligand_id": "MQ8",
+     "description": "MENAQUINONE 8"
+    },
+    {
+     "ligand_id": "OXY",
+     "description": "OXYGEN MOLECULE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Visualizing the mechanism of quinol oxidation and inhibition of a bd -type oxidase using cryo-EM.",
+    "journal": "Sci Adv",
+    "DOI": "10.1126/sciadv.aec9946",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "H"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "X"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "a"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "b"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "h"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "x"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 9,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "H",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "X",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "a",
+    "type": "membrane spanning",
+    "tm_alpha": 9,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "b",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "h",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "x",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9sfv": {
+  "ref": {
+   "title": "E.coli cytochrome bd-I dimer in the apo and MK bound closed state",
+   "first_published": "2026-04-22",
+   "keywords": [
+    "Respiration",
+    "Complex",
+    "Cytochrome",
+    "OXIDOREDUCTASE"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "van der Velden, T.T.",
+    "Kayastha, K.",
+    "Bruenle, S.",
+    "Jeuken, L.J.C."
+   ],
+   "resolution": 2.61,
+   "entities": [
+    {
+     "chains": "A,a",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABJ9",
+       "key": "UniProt|P0ABJ9"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome bd-I ubiquinol oxidase subunit 1"
+    },
+    {
+     "chains": "X,x",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P56100",
+       "key": "UniProt|P56100"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome bd-I ubiquinol oxidase subunit X"
+    },
+    {
+     "chains": "H,h",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A5A618",
+       "key": "UniProt|A5A618"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome bd-I ubiquinol oxidase CydH (Uncharacterized protein YnhF)"
+    },
+    {
+     "chains": "B,b",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABK2",
+       "key": "UniProt|P0ABK2"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome bd-I ubiquinol oxidase subunit 2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "MQ8",
+     "description": "MENAQUINONE 8"
+    },
+    {
+     "ligand_id": "A1JN4",
+     "description": "TRANS-HEME D HYDROXYCHLORIN GAMMA-SPIROLACTONE"
+    },
+    {
+     "ligand_id": "OXY",
+     "description": "OXYGEN MOLECULE"
+    },
+    {
+     "ligand_id": "HEM",
+     "description": "PROTOPORPHYRIN IX CONTAINING FE"
+    },
+    {
+     "ligand_id": "UQ8",
+     "description": "Ubiquinone-8"
+    },
+    {
+     "ligand_id": "LPP",
+     "description": "2-(HEXADECANOYLOXY)-1-[(PHOSPHONOOXY)METHYL]ETHYL HEXADECANOATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Visualizing the mechanism of quinol oxidation and inhibition of a bd -type oxidase using cryo-EM.",
+    "journal": "Sci Adv",
+    "DOI": "10.1126/sciadv.aec9946",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "H"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "X"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "a"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "b"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "h"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "x"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "H",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "X",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "a",
+    "type": "membrane spanning",
+    "tm_alpha": 9,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "b",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "h",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "x",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 9,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -105760,6 +107219,80 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9uif": {
+  "ref": {
+   "title": "transporter complex",
+   "first_published": "2026-04-22",
+   "keywords": [
+    "complex",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Jiang, D.H.",
+    "Yan, R."
+   ],
+   "resolution": 3.27,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q944G5",
+       "key": "UniProt|Q944G5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Protein NRT1/ PTR FAMILY 2.10"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "POV",
+     "description": "(2S)-3-(hexadecanoyloxy)-2-[(9Z)-octadec-9-enoyloxy]propyl 2-(trimethylammonio)ethyl phosphate"
+    },
+    {
+     "ligand_id": "A1EP2",
+     "description": "[(2~{S},3~{R},4~{S},5~{S},6~{R})-6-(hydroxymethyl)-3,4,5-tris(oxidanyl)oxan-2-yl] (1~{Z})-5-methylsulfanyl-~{N}-sulfooxy-pentanimidothioate"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of glucosinolate recognition and transport by plant GTR1.",
+    "journal": "Cell Discov",
+    "DOI": "10.1038/s41421-026-00884-7",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9uip": {
   "ref": {
    "title": "Cryo-EM structure of the human NK1 tachykinin receptor bound to the antagonist aprepitant resolved via the fusion/crosslinking strategy",
@@ -105842,6 +107375,80 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9uit": {
+  "ref": {
+   "title": "transporter",
+   "first_published": "2026-04-22",
+   "keywords": [
+    "Complex",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Jiang, D.H.",
+    "Yan, R."
+   ],
+   "resolution": 3.14,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q944G5",
+       "key": "UniProt|Q944G5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Protein NRT1/ PTR FAMILY 2.10"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1EPL",
+     "description": "[(2~{S},3~{R},4~{S},5~{S},6~{R})-6-(hydroxymethyl)-3,4,5-tris(oxidanyl)oxan-2-yl] 2-(1~{H}-indol-3-yl)-~{N}-sulfooxy-ethanimidothioate"
+    },
+    {
+     "ligand_id": "POV",
+     "description": "(2S)-3-(hexadecanoyloxy)-2-[(9Z)-octadec-9-enoyloxy]propyl 2-(trimethylammonio)ethyl phosphate"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of glucosinolate recognition and transport by plant GTR1.",
+    "journal": "Cell Discov",
+    "DOI": "10.1038/s41421-026-00884-7",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9ujm": {
   "ref": {
    "title": "Structure of a membrane protein",
@@ -105891,6 +107498,101 @@
   "chains": [
    {
     "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9uk2": {
+  "ref": {
+   "title": "Human OXGR1-miniGq complex (conformation 1)",
+   "first_published": "2026-04-22",
+   "keywords": [
+    "GPCR Complex",
+    "SIGNALING PROTEIN/IMMUNE SYSTEM",
+    "SIGNALING PROTEIN-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wang, C.",
+    "Liu, H."
+   ],
+   "resolution": 2.9,
+   "entities": [
+    {
+     "chains": "E",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFV16"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "B",
+     "refs": [],
+     "type": "Protein",
+     "description": "mini Gq"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q96P68",
+       "key": "UniProt|Q96P68"
+      }
+     ],
+     "type": "Protein",
+     "description": "2-oxoglutarate receptor 1"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of the a GPCR complex",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 7,
     "tm_beta": 0,
@@ -129531,6 +131233,332 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9w0q": {
+  "ref": {
+   "title": "Cryo-EM structure of T2R14 in complex with tangeretin and heterotrimeric G protein",
+   "first_published": "2026-04-22",
+   "keywords": [
+    "G protein-coupled receptor",
+    "Bitter taste receptor 14",
+    "ligand binding",
+    "signal transduction",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Tan, Q.",
+    "Yu, Y.",
+    "Han, X.",
+    "Zhao, Q.",
+    "Wu, B."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9NYV8",
+       "key": "UniProt|Q9NYV8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Soluble cytochrome b562,Taste receptor type 2 member 14"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1EUI",
+     "description": "5,6,7,8-tetramethoxy-2-(4-methoxyphenyl)chromen-4-one"
+    }
+   ],
+   "primary_citation": {
+    "title": "Ligand binding modes of the bitter taste receptor T2R14 and T2R46.",
+    "journal": "Nat.Struct.Mol.Biol.",
+    "DOI": "10.1038/s41594-026-01786-8",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9w0s": {
+  "ref": {
+   "title": "CryoEM structure of T2R46 in complex with Arteminisin and heterotrimeric G protein complex",
+   "first_published": "2026-04-22",
+   "keywords": [
+    "G protein-coupled receptor",
+    "Bitter taste receptor 14",
+    "Bitter taste receptor 46",
+    "ligand binding",
+    "signal transduction",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Tan, Q.",
+    "Yu, Y.",
+    "Han, X.",
+    "Zhao, Q.",
+    "Wu, B."
+   ],
+   "resolution": 3.3,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59540",
+       "key": "UniProt|P59540"
+      }
+     ],
+     "type": "Protein",
+     "description": "Taste receptor type 2 member 46"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1EUW",
+     "description": "Artemisinin"
+    }
+   ],
+   "primary_citation": {
+    "title": "Ligand binding modes of the bitter taste receptor T2R14 and T2R46.",
+    "journal": "Nat.Struct.Mol.Biol.",
+    "DOI": "10.1038/s41594-026-01786-8",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9w0u": {
+  "ref": {
+   "title": "CryoEM structure of the T2R46 in complex with tangeretin and heterotrimeric G protein complex",
+   "first_published": "2026-04-22",
+   "keywords": [
+    "G protein-coupled receptor",
+    "Bitter taste receptor 14",
+    "Bitter taste receptor 46",
+    "ligand binding",
+    "signal transduction",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Tan, Q.",
+    "Yu, Y.",
+    "Han, X.",
+    "Zhao, Q.",
+    "Wu, B."
+   ],
+   "resolution": 2.9,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59540",
+       "key": "UniProt|P59540"
+      }
+     ],
+     "type": "Protein",
+     "description": "Taste receptor type 2 member 46"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1EUI",
+     "description": "5,6,7,8-tetramethoxy-2-(4-methoxyphenyl)chromen-4-one"
+    }
+   ],
+   "primary_citation": {
+    "title": "Ligand binding modes of the bitter taste receptor T2R14 and T2R46.",
+    "journal": "Nat.Struct.Mol.Biol.",
+    "DOI": "10.1038/s41594-026-01786-8",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9w2d": {
   "ref": {
    "title": "Tspan7 tetramer in retraction fiber",
@@ -132889,6 +134917,100 @@
    }
   ],
   "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9wf2": {
+  "ref": {
+   "title": "Cryo-EM structure of GGCX-BGP complex",
+   "first_published": "2026-04-22",
+   "keywords": [
+    "Vitamin K-dependent gamma-carboxylase",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Qian, H.W.",
+    "Zhang, W.J."
+   ],
+   "resolution": 2.94,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P38435",
+       "key": "UniProt|P38435"
+      }
+     ],
+     "type": "Protein",
+     "description": "Vitamin K-dependent gamma-carboxylase"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P02818",
+       "key": "UniProt|P02818"
+      }
+     ],
+     "type": "Protein",
+     "description": "Osteocalcin"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "A1AT1",
+     "description": "(1aR,7aS)-1a-methyl-7a-[(2E,6E,10E)-3,7,11,15-tetramethylhexadeca-2,6,10,14-tetraen-1-yl]-1a,7a-dihydronaphtho[2,3-b]oxirene-2,7-dione"
+    },
+    {
+     "ligand_id": "MX7",
+     "description": "(2R)-3-(phosphonooxy)propane-1,2-diyl (9Z,9'Z)bis-octadec-9-enoate"
+    },
+    {
+     "ligand_id": "POV",
+     "description": "(2S)-3-(hexadecanoyloxy)-2-[(9Z)-octadec-9-enoyloxy]propyl 2-(trimethylammonio)ethyl phosphate"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for the carboxylation and epoxidation of human gamma-glutamyl carboxylase.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-026-71212-6",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 9,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -137877,6 +139999,96 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9wxr": {
+  "ref": {
+   "title": "sensory rhodopsin I with its cognate transducer HtrI",
+   "first_published": "2026-04-22",
+   "keywords": [
+    "sensory rhodopsin",
+    "transducer",
+    "HAMP domain",
+    "phototaxis",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Lim, G.Z.",
+    "Lin, Y.E.",
+    "Wu, Y.M.",
+    "Chen, P.C.",
+    "Fu, H.Y.",
+    "Yang, C.S."
+   ],
+   "resolution": 4.9,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A2H4ZVF9",
+       "key": "UniProt|A0A2H4ZVF9"
+      },
+      {
+       "db": "UniProt",
+       "accession": "A0A2H4ZVH1",
+       "key": "UniProt|A0A2H4ZVH1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Rhodopsin,Chemotaxis protein"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "RET",
+     "description": "RETINAL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of the SRI-HtrI complex reveals the cytoplasmic coupling in an archaeal phototaxis system.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-026-72092-6",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9wyl": {
   "ref": {
    "title": "CryoEM structure of quinol dependent Nitric Oxide Reductase with BRIL",
@@ -142344,6 +144556,78 @@
     "chainID": "R",
     "type": "membrane spanning",
     "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9xea": {
+  "ref": {
+   "title": "Structure of the transmembrane domain dimer of human IL-7R V253G mutant",
+   "first_published": "2026-04-22",
+   "keywords": [
+    "IL-7R",
+    "V253G mutation",
+    "transmembrane domain dimer",
+    "IMMUNE SYSTEM"
+   ],
+   "experimental_method": "SOLUTION NMR",
+   "primary_authors": [
+    "Wang, Q.",
+    "Cai, T.",
+    "Chou, J.J."
+   ],
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P16871",
+       "key": "UniProt|P16871"
+      }
+     ],
+     "type": "Protein",
+     "description": "Interleukin-7 receptor subunit alpha"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure of the transmembrane domain dimer of the IL-7R V253G mutant",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -167661,6 +169945,72 @@
    }
   ],
   "added": "2026-12-26",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9ztc": {
+  "ref": {
+   "title": "Beta-1,3-glucan synthase Fks1 S643P from Saccharomyces Cerevisiae",
+   "first_published": "2026-04-22",
+   "keywords": [
+    "Enzyme",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Ren, Z.",
+    "Lee, S.Y."
+   ],
+   "resolution": 3.5,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P38631",
+       "key": "UniProt|P38631"
+      }
+     ],
+     "type": "Protein",
+     "description": "1,3-beta-glucan synthase component FKS1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "Y01",
+     "description": "CHOLESTEROL HEMISUCCINATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of fungal beta-1,3-glucan synthase inhibition by caspofungin.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-026-10409-7",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 13,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
