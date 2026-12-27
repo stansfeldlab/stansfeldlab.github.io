@@ -85963,6 +85963,159 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9oo7": {
+  "ref": {
+   "title": "Human PORCN bound to inhibitor ETC159",
+   "first_published": "2025-12-10",
+   "keywords": [
+    "transmembrane protein",
+    "MBOAT",
+    "acylase",
+    "Wnt acylase",
+    "enzyme",
+    "ER",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Black, K.A.",
+    "Venugopal, H.",
+    "Glukhova, A."
+   ],
+   "resolution": 2.61,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9H237",
+       "key": "UniProt|Q9H237"
+      }
+     ],
+     "type": "Protein",
+     "description": "Isoform 3 of Protein-serine O-palmitoleoyltransferase porcupine,Green fluorescent protein"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1CC6",
+     "description": "2-(1,3-dimethyl-2,6-dioxo-1,2,3,6-tetrahydro-7H-purin-7-yl)-N-(6-phenylpyridazin-3-yl)acetamide"
+    },
+    {
+     "ligand_id": "ZN",
+     "description": "ZINC ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for Porcupine inhibition.",
+    "journal": "Commun Chem",
+    "DOI": "10.1038/s42004-025-01726-5",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9oo8": {
+  "ref": {
+   "title": "Apo Human PORCN",
+   "first_published": "2025-12-10",
+   "keywords": [
+    "transmembrane protein",
+    "MBOAT",
+    "acylase",
+    "Wnt acylase",
+    "enzyme",
+    "ER",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Black, K.A.",
+    "Venugopal, H.",
+    "Glukhova, A."
+   ],
+   "resolution": 3.32,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P42212",
+       "key": "UniProt|P42212"
+      },
+      {
+       "db": "UniProt",
+       "accession": "Q9H237",
+       "key": "UniProt|Q9H237"
+      }
+     ],
+     "type": "Protein",
+     "description": "Isoform 3 of Protein-serine O-palmitoleoyltransferase porcupine,Green fluorescent protein"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ZN",
+     "description": "ZINC ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for Porcupine inhibition.",
+    "journal": "Commun Chem",
+    "DOI": "10.1038/s42004-025-01726-5",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9oxl": {
   "ref": {
    "title": "SthK closed state at low temperature, cAMP-bound in the presence of DOPE",
@@ -93528,6 +93681,79 @@
     "chainID": "D",
     "type": "membrane spanning",
     "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9prs": {
+  "ref": {
+   "title": "Cryo-EM structure of human SV2A in complex with Levetiracetam and UCB1244283",
+   "first_published": "2025-12-10",
+   "keywords": [
+    "SLC transporter",
+    "SLC22 family",
+    "MEMBRANE PROTEIN",
+    "inhibitor"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Pidathala, S.",
+    "Dai, Y.",
+    "Lee, C.H."
+   ],
+   "resolution": 3.03,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q7L0J3",
+       "key": "UniProt|Q7L0J3"
+      }
+     ],
+     "type": "Protein",
+     "description": "Synaptic vesicle glycoprotein 2A"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1B1J",
+     "description": "(3R)-4-(3,5-dimethylphenyl)-N-(2-methoxyphenyl)-3-methylbutanamide"
+    },
+    {
+     "ligand_id": "UKX",
+     "description": "(2S)-2-(2-oxidanylidenepyrrolidin-1-yl)butanamide"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural pharmacology of SV2A reveals an allosteric modulation mechanism in the major facilitator superfamily.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-025-65781-1",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -107200,6 +107426,494 @@
     "type": "membrane spanning",
     "tm_alpha": 3,
     "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9rpr": {
+  "ref": {
+   "title": "Cryo-EM structure of LptDEM complex containing Shigella flexneri LptE and endogenous E. coli LptD and LptM",
+   "first_published": "2025-12-10",
+   "keywords": [
+    "lipopolysaccharide transport",
+    "outer membrane protein complex",
+    "beta-barrel",
+    "lipoprotein",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Dunbar, E.",
+    "Basle, A.",
+    "van den Berg, B."
+   ],
+   "resolution": 2.78,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ADN6",
+       "key": "UniProt|P0ADN6"
+      }
+     ],
+     "type": "Protein",
+     "description": "LPS-assembly lipoprotein LptM"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P31554",
+       "key": "UniProt|P31554"
+      }
+     ],
+     "type": "Protein",
+     "description": "LPS-assembly protein LptD"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q83LX4",
+       "key": "UniProt|Q83LX4"
+      }
+     ],
+     "type": "Protein",
+     "description": "LPS-assembly lipoprotein LptE"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PXS",
+     "description": "(2S)-propane-1,2-diyl dihexadecanoate"
+    },
+    {
+     "ligand_id": "PLM",
+     "description": "PALMITIC ACID"
+    }
+   ],
+   "primary_citation": {
+    "title": "Small siphophage binding to an open state of the LptDE outer membrane lipopolysaccharide translocon.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2516650122",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 26,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9rps": {
+  "ref": {
+   "title": "Cryo-EM structure of Shigella flexneri LptDE in complex with RTP45 superinfection exclusion protein from RTP bacteriophage and endogenous LptM",
+   "first_published": "2025-12-10",
+   "keywords": [
+    "lipopolysaccharide transport",
+    "outer membrane complex",
+    "beta-barrel",
+    "superinfection exclusion",
+    "bacteriophage",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Dunbar, E.",
+    "Basle, A.",
+    "van den Berg, B."
+   ],
+   "resolution": 3.01,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ADN6",
+       "key": "UniProt|P0ADN6"
+      }
+     ],
+     "type": "Protein",
+     "description": "LPS-assembly lipoprotein LptM"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q333D9",
+       "key": "UniProt|Q333D9"
+      }
+     ],
+     "type": "Protein",
+     "description": "Phage lipoprotein"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q83LX4",
+       "key": "UniProt|Q83LX4"
+      }
+     ],
+     "type": "Protein",
+     "description": "LPS-assembly lipoprotein LptE"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q83SQ0",
+       "key": "UniProt|Q83SQ0"
+      }
+     ],
+     "type": "Protein",
+     "description": "LPS-assembly protein LptD"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PXS",
+     "description": "(2S)-propane-1,2-diyl dihexadecanoate"
+    },
+    {
+     "ligand_id": "PLM",
+     "description": "PALMITIC ACID"
+    }
+   ],
+   "primary_citation": {
+    "title": "Small siphophage binding to an open state of the LptDE outer membrane lipopolysaccharide translocon.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2516650122",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 26,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9rpt": {
+  "ref": {
+   "title": "Cryo-EM structure of the open state of Shigella flexneri LptDE bound by the RBP of Oekolampad phage",
+   "first_published": "2025-12-10",
+   "keywords": [
+    "lipopolysaccharide transport",
+    "receptor-binding protein",
+    "outer membrane complex",
+    "beta-barrel",
+    "bacteriophage",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Dunbar, E.",
+    "Basle, A.",
+    "van den Berg, B."
+   ],
+   "resolution": 2.81,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0AAE8B389",
+       "key": "UniProt|A0AAE8B389"
+      }
+     ],
+     "type": "Protein",
+     "description": "Tail fiber protein"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q83LX4",
+       "key": "UniProt|Q83LX4"
+      }
+     ],
+     "type": "Protein",
+     "description": "LPS-assembly lipoprotein LptE"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q83SQ0",
+       "key": "UniProt|Q83SQ0"
+      }
+     ],
+     "type": "Protein",
+     "description": "LPS-assembly protein LptD"
+    }
+   ],
+   "primary_citation": {
+    "title": "Small siphophage binding to an open state of the LptDE outer membrane lipopolysaccharide translocon.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2516650122",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 26,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9rpw": {
+  "ref": {
+   "title": "Cryo-EM structure of Shigella flexneri LptDE dimer: closed-state unbound and open-state bound by Oekolampad phage RBP",
+   "first_published": "2025-12-10",
+   "keywords": [
+    "lipopolysaccharide transport",
+    "receptor-binding protein",
+    "outer membrane protein complex",
+    "beta-barrel",
+    "bacteriophage",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Dunbar, E.",
+    "Basle, A.",
+    "van den Berg, B."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0AAE8B389",
+       "key": "UniProt|A0AAE8B389"
+      }
+     ],
+     "type": "Protein",
+     "description": "Tail fiber protein"
+    },
+    {
+     "chains": "B,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q83LX4",
+       "key": "UniProt|Q83LX4"
+      }
+     ],
+     "type": "Protein",
+     "description": "LPS-assembly lipoprotein LptE"
+    },
+    {
+     "chains": "A,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q83SQ0",
+       "key": "UniProt|Q83SQ0"
+      }
+     ],
+     "type": "Protein",
+     "description": "LPS-assembly protein LptD"
+    }
+   ],
+   "primary_citation": {
+    "title": "Small siphophage binding to an open state of the LptDE outer membrane lipopolysaccharide translocon.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2516650122",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 26,
+    "source": "screen"
+   },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 26,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9rqi": {
+  "ref": {
+   "title": "Cryo-EM structure of Shigella flexneri LptDE bound by phage RBP reveals N-terminal strand insertion into lateral gate",
+   "first_published": "2025-12-10",
+   "keywords": [
+    "lipopolysaccharide transport",
+    "receptor-binding protein",
+    "outer membrane complex",
+    "beta-barrel",
+    "bacteriophage",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Dunbar, E.",
+    "Basle, A.",
+    "van den Berg, B."
+   ],
+   "resolution": 2.76,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0AAE8B389",
+       "key": "UniProt|A0AAE8B389"
+      }
+     ],
+     "type": "Protein",
+     "description": "Tail fiber protein"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q83LX4",
+       "key": "UniProt|Q83LX4"
+      }
+     ],
+     "type": "Protein",
+     "description": "LPS-assembly lipoprotein LptE"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q83SQ0",
+       "key": "UniProt|Q83SQ0"
+      }
+     ],
+     "type": "Protein",
+     "description": "LPS-assembly protein LptD"
+    }
+   ],
+   "primary_citation": {
+    "title": "Small siphophage binding to an open state of the LptDE outer membrane lipopolysaccharide translocon.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2516650122",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 25,
     "source": "screen"
    }
   ],
@@ -126239,6 +126953,176 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9u80": {
+  "ref": {
+   "title": "Cryo-EM structure of conivaptan-bound human vasopressin V2 receptor complex with Fab",
+   "first_published": "2025-12-10",
+   "keywords": [
+    "GPCR",
+    "vasopressin V2 receptor",
+    "antagonist",
+    "conivaptan",
+    "MEMBRANE PROTEIN/IMMUNE SYSTEM",
+    "MEMBRANE PROTEIN-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Jiang, Y.",
+    "You, C.Z.",
+    "Zhang, T.W.",
+    "Xu, Y.W.",
+    "Tan, Y.X."
+   ],
+   "resolution": 2.94,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P30518",
+       "key": "UniProt|P30518"
+      }
+     ],
+     "type": "Protein",
+     "description": "Vasopressin V2 receptor,Soluble cytochrome b562"
+    },
+    {
+     "chains": "L",
+     "refs": [],
+     "type": "Protein",
+     "description": "anti-BRIL Fab light chain"
+    },
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "anti-BRIL Fab heavy chain"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1ECE",
+     "description": "Conivaptan"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into antagonist recognition by the vasopressin V2 receptor.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-025-64735-x",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9u81": {
+  "ref": {
+   "title": "Cryo-EM structure of tolvaptan-bound human vasopressin V2 receptor complex with Fab",
+   "first_published": "2025-12-10",
+   "keywords": [
+    "GPCR",
+    "vasopressin V2 receptor",
+    "antagonist",
+    "tolvaptan",
+    "MEMBRANE PROTEIN/IMMUNE SYSTEM",
+    "MEMBRANE PROTEIN-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Jiang, Y.",
+    "You, C.Z.",
+    "Zhang, T.W.",
+    "Xu, Y.W.",
+    "Tan, Y.X."
+   ],
+   "resolution": 3.08,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P30518",
+       "key": "UniProt|P30518"
+      }
+     ],
+     "type": "Protein",
+     "description": "Vasopressin V2 receptor,Soluble cytochrome b562"
+    },
+    {
+     "chains": "L",
+     "refs": [],
+     "type": "Protein",
+     "description": "anti-BRIL Fab light chain"
+    },
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "anti-BRIL Fab heavy chain"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1ECF",
+     "description": "Tolvaptan"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into antagonist recognition by the vasopressin V2 receptor.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-025-64735-x",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9u8b": {
   "ref": {
    "title": "Structure of THIK1 complexed with C101248",
@@ -127898,6 +128782,145 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9unv": {
+  "ref": {
+   "title": "Cryo-EM structure of human organic solute transporter Ost-alpha/beta bound with TLCA",
+   "first_published": "2025-12-10",
+   "keywords": [
+    "Complex",
+    "bile acids",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Yang, X.",
+    "Xu, E."
+   ],
+   "resolution": 3.12,
+   "entities": [
+    {
+     "chains": "B,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q86UW2",
+       "key": "UniProt|Q86UW2"
+      }
+     ],
+     "type": "Protein",
+     "description": "Organic solute transporter subunit beta"
+    },
+    {
+     "chains": "A,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q86UW1",
+       "key": "UniProt|Q86UW1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Organic solute transporter subunit alpha"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "76F",
+     "description": "(7E,21R,24S)-27-amino-24-hydroxy-18,24-dioxo-19,23,25-trioxa-24lambda~5~-phosphaheptacos-7-en-21-yl (9Z,12E)-octadeca-9,12-dienoate"
+    },
+    {
+     "ligand_id": "A1EPX",
+     "description": "Taurolithocholic Acid"
+    },
+    {
+     "ligand_id": "PLM",
+     "description": "PALMITIC ACID"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "LPE",
+     "description": "1-O-OCTADECYL-SN-GLYCERO-3-PHOSPHOCHOLINE"
+    },
+    {
+     "ligand_id": "P0E",
+     "description": "PHOSPHATIDYL ETHANOL"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structures of Ost alpha / beta reveal a unique fold and bile acid transport mechanism.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-025-10029-7",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -182288,6 +183311,335 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9ydp": {
+  "ref": {
+   "title": "Human delta opioid receptor complex with mini-Gi and agonist DADLE",
+   "first_published": "2025-12-10",
+   "keywords": [
+    "GPCR",
+    "opioid receptor",
+    "ligand binding",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Mobbs, J.I.",
+    "Venugopal, H.",
+    "Thal, D.M."
+   ],
+   "resolution": 1.95,
+   "entities": [
+    {
+     "chains": "P",
+     "refs": [],
+     "type": "Protein",
+     "description": "DADLE"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P41143",
+       "key": "UniProt|P41143"
+      }
+     ],
+     "type": "Protein",
+     "description": "Delta-type opioid receptor"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "nanobody 35"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms XLas"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure-guided allosteric modulation of the delta opioid receptor.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-026-76730-x",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9ydq": {
+  "ref": {
+   "title": "Human delta opioid receptor complex with mini-Gi and agonist DADLE and allosteric modulator MIPS3614",
+   "first_published": "2025-12-10",
+   "keywords": [
+    "GPCR",
+    "opioid receptor",
+    "ligand binding",
+    "allosteric modulation",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Mobbs, J.I.",
+    "Venugopal, H.",
+    "Thal, D.M."
+   ],
+   "resolution": 1.94,
+   "entities": [
+    {
+     "chains": "P",
+     "refs": [],
+     "type": "Protein",
+     "description": "DADLE"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A6D2YBI2",
+       "key": "UniProt|A0A6D2YBI2"
+      }
+     ],
+     "type": "Protein",
+     "description": "OPRD1 isoform 1"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "nanobody 35"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms XLas"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1CVG",
+     "description": "(8aR,9S,10R)-9-{4-[(2-cyclopropylphenyl)methoxy]phenyl}-6,6-dimethyl-6,7,8a,9-tetrahydrotetrazolo[5,1-b]quinazolin-8(5H)-one"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure-guided allosteric modulation of the delta opioid receptor.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-026-76730-x",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9ydr": {
+  "ref": {
+   "title": "Human delta opioid receptor complex with mini-Gi and agonist DADLE and allosteric modulator MIPS3983",
+   "first_published": "2025-12-10",
+   "keywords": [
+    "GPCR",
+    "opioid receptor",
+    "ligand binding",
+    "allosteric modulation",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Mobbs, J.I.",
+    "Venugopal, H.",
+    "Thal, D.M."
+   ],
+   "resolution": 2.14,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A6D2YBI2",
+       "key": "UniProt|A0A6D2YBI2"
+      }
+     ],
+     "type": "Protein",
+     "description": "OPRD1 isoform 1"
+    },
+    {
+     "chains": "P",
+     "refs": [],
+     "type": "Protein",
+     "description": "DADLE"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody 35"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms XLas"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1CU8",
+     "description": "ethyl 3-[(8aS,9S,10S)-9-{4-[(2-cyclopropylphenyl)methoxy]phenyl}-6,6-dimethyl-8-oxo-7,8,8a,9-tetrahydrotetrazolo[5,1-b]quinazolin-4(6H)-yl]propanoate"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure-guided allosteric modulation of the delta opioid receptor.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-026-76730-x",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9ye6": {
   "ref": {
    "title": "Human muscle nAChR FCCMS eP121L ACh-bound",
@@ -186938,6 +188290,95 @@
     "chainID": "D",
     "type": "membrane spanning",
     "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9yq5": {
+  "ref": {
+   "title": "Chlorella virus hyaluronan synthase bound to an inserted UDP-GlcA",
+   "first_published": "2025-12-10",
+   "keywords": [
+    "Glycosyltransferase",
+    "Membrane Protein",
+    "Hyaluronan Synthase",
+    "Substrate",
+    "TRANSFERASE-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Stephens, Z.",
+    "Zimmer, J."
+   ],
+   "resolution": 2.8,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [],
+     "type": "Protein",
+     "description": "nanobody Nb881"
+    },
+    {
+     "chains": "B",
+     "refs": [],
+     "type": "Protein",
+     "description": "nanobody Nb872"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "M1H2Q1",
+       "key": "UniProt|M1H2Q1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Hyaluronan synthase"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "MN",
+     "description": "MANGANESE (II) ION"
+    },
+    {
+     "ligand_id": "Y01",
+     "description": "CHOLESTEROL HEMISUCCINATE"
+    },
+    {
+     "ligand_id": "UGA",
+     "description": "URIDINE-5'-DIPHOSPHATE-GLUCURONIC ACID"
+    }
+   ],
+   "primary_citation": {
+    "title": "Insights into substrate binding and utilization by hyaluronan synthase.",
+    "journal": "Biorxiv",
+    "DOI": "10.1101/2025.10.17.683186",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
     "tm_beta": 0,
     "source": "screen"
    }
