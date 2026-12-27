@@ -1,4 +1,4 @@
-"""The widest way through a membrane protein, from one side of the bilayer to the other, and its radius along the way.
+"""The permeation path: the widest way through a membrane protein, from one side of the bilayer to the other, and its radius along the way.
 
 On a grid across the membrane, each point's clearance is its distance to the nearest heavy atom of protein or lipid
 less that atom's radius. Points count only where protein surrounds them in the plane of the membrane, so a gap
@@ -50,8 +50,12 @@ def enclosed(prot, gx, gy, z):
     return n >= ENCLOSED
 
 
-def widest(prot, prot_el, lip, lip_el, half):
-    """prot, lip: heavy atoms, with z from the bilayer centre. Returns None when nothing connects the two sides, else
+LOWEST = -1.0            # Å: how far atoms may overlap the middle of a shut path before it counts as no path
+
+
+def widest(prot, prot_el, lip, lip_el, half, axis=None, reach=8.0):
+    """prot, lip: heavy atoms, with z from the bilayer centre. With axis (x, y), only points within
+    reach of it count, for the shut pore of a ring of subunits. Returns None when nothing connects the two sides, else
     {'min': radius, 'at': (x, y, z), 'z': heights, 'r': radii, 'path': points, 'room': the radius at each}."""
     inside = prot[np.abs(prot[:, 2]) < half + 3]
     if len(inside) < 100:
@@ -59,6 +63,8 @@ def widest(prot, prot_el, lip, lip_el, half):
     lo, hi = inside.min(0) - 2, inside.max(0) + 2
     gx, gy, gz = np.arange(lo[0], hi[0], STEP), np.arange(lo[1], hi[1], STEP), np.arange(-half, half + STEP / 2, STEP)
     mask = np.stack([enclosed(inside, gx, gy, z) for z in gz], axis=2)
+    if axis is not None:
+        mask &= (np.hypot(gx[:, None] - axis[0], gy[None, :] - axis[1]) < reach)[:, :, None]
     if not mask.any():
         return None
     P = np.argwhere(mask)
@@ -75,7 +81,7 @@ def widest(prot, prot_el, lip, lip_el, half):
         ends = np.intersect1d(np.unique(lab[:, :, 0]), np.unique(lab[:, :, -1]))
         ends = ends[ends > 0]
         return np.isin(lab, ends) if len(ends) else None
-    a, b = 0.0, MAX_RADIUS
+    a, b = LOWEST, MAX_RADIUS
     if joined(a) is None:
         return None
     while b - a > 0.02:

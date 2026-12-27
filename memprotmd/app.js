@@ -2646,7 +2646,7 @@
       copySiteCamera(pair,m.viewer,pair.viewer);
     } finally { pair.painting=false; }
   }
-  /* the way through the protein as spheres, in HOLE's three bands (its blue and green are the helices and strands here): too narrow for water, for about one water, wider */
+  /* the permeation path as spheres, in HOLE's three bands (its blue and green are the helices and strands here): too narrow for water, for about one water, wider */
   var PORE_COL = [[1.15, '#d1202f', 'narrower than water'], [2.3, '#f2790f', 'about one water wide'], [Infinity, '#b02a9c', 'wider']];
   function poreScene() {
     var P = MOL.poreData, fl = isFlip(MOL.pdb); if (!P || !P.way || !MOL.pore || (MOL.src && MOL.src.rcsb) || MOL.site) return [];
@@ -2673,7 +2673,7 @@
       rep.children.push({ kind: 'color', params: { color: CHAIN_COLS[0] } });
       if (ch && ch.length > 1) ch.forEach(function (id, i) { rep.children.push({ kind: 'color', params: { selector: { auth_asym_id: id }, color: CHAIN_COLS[i % CHAIN_COLS.length] } }); });
     }
-    if (poreScene().length) rep.children.push({ kind: 'opacity', params: { opacity: 0.45 } });   /* so the way through shows inside */
+    if (poreScene().length) rep.children.push({ kind: 'opacity', params: { opacity: 0.45 } });   /* so the path shows inside */
     if (MOL.sel && MOL.sel.chain) rep.children.push({ kind: 'color', params: { selector: MOL.sel.runs || { auth_asym_id: MOL.sel.chain, beg_auth_seq_id: MOL.sel.a, end_auth_seq_id: MOL.sel.b }, color: '#f08c00' } });
     var prot = { kind: 'component', params: { selector: 'protein' }, children: [rep] };
     if (isFlip(MOL.pdb)) kids.push({ kind: 'transform', params: { rotation: [-1, 0, 0, 0, 1, 0, 0, 0, -1] } });
@@ -2796,7 +2796,7 @@
       else if (g) t.push('Protein coloured by the MemProtMD simulation\'s average occupancy within 6 Å, pale to strong.');
       if (cnote) t.push(cnote);
       n.textContent = t.join(' ');
-      if (poreScene().length) n.insertAdjacentHTML('beforeend', ' <span class="hlegend lipid-key" aria-label="Colours of the way through the protein">' + PORE_COL.map(function (c) { return '<span class="key"><i style="--sc:' + c[1] + '"></i>' + c[2].charAt(0).toUpperCase() + c[2].slice(1) + '</span>'; }).join('') + '</span>');
+      if (poreScene().length) n.insertAdjacentHTML('beforeend', ' <span class="hlegend lipid-key" aria-label="Colours of the permeation path">' + PORE_COL.map(function (c) { return '<span class="key"><i style="--sc:' + c[1] + '"></i>' + c[2].charAt(0).toUpperCase() + c[2].slice(1) + '</span>'; }).join('') + '</span>');
       if (g === 'subunit') n.insertAdjacentHTML('beforeend', subunitKey(MOL.src));
       if (sd.lipids && sd.lipids.length > 1 && MOL.mem < 2) n.insertAdjacentHTML('beforeend', lipidKey(sd));
       return;
@@ -2874,7 +2874,7 @@
       (rc ? '' : '<div class="molrow"><span class="eyebrow">Colour by</span>' + seg3('color', MOL_COLOR.map(function (x) { return x[0]; }), 'Colour by') + '</div>') +
       '<div class="molrow"><span class="eyebrow">Protein</span>' + seg3('style', MOL_STYLE, 'Protein style') + '</div>' +
       (rc ? '' : '<div class="molrow"><span class="eyebrow">' + (alt && MOL.src && MOL.src.sys && MOL.src.sys.membrane ? 'Membrane' : 'Bilayer') + '</span>' + seg3('mem', alt && MOL.src && MOL.src.sys && MOL.src.sys.membrane ? ['Shown', 'Hidden'] : MOL_MEM, 'Bilayer') + '</div>') +
-      (MOL.poreData && MOL.poreData.way && !rc ? '<div class="molrow"><span class="eyebrow">Way through</span>' + seg3('pore', ['Hidden', 'Shown'], 'Way through the protein') + '</div>' : '') +
+      (MOL.poreData && MOL.poreData.way && !rc ? '<div class="molrow"><span class="eyebrow">Permeation path</span>' + seg3('pore', ['Hidden', 'Shown'], 'Permeation path') + '</div>' : '') +
       '<div class="molrow"><span class="eyebrow">Camera</span>' + seg3('cam', ['Orthographic', 'Perspective'], 'Camera') + '</div>' +
       (MOL.expOK && !rc ? '<div class="molrow"><span class="eyebrow">Experimental</span>' + seg3('exp', ['Off', 'On'], 'Experimental structure') + '</div>' + expChips() : '') +
       '<p class="small muted" id="mol-note"></p><div class="btns"><button type="button" class="btn ghost" id="mol-close">Back to image</button></div></div>';
@@ -3289,7 +3289,7 @@
         chains: s.chains.map(function (c) { return { chainID: c.id, count: c.copies, type: c.type, tm_alpha: c.tm_alpha, tm_beta: c.tm_beta }; }) };
     }).catch(function () { return { topo: null, csv: null }; });
   }
-  /* how an entry with no simulation sits in its membrane, and the way through it if there is one (snapshot.py) */
+  /* how an entry with no simulation sits in its membrane, and its permeation path if there is one (snapshot.py) */
   function snapPlacement(d) {
     var p = d.place || {}, f = [], n = d.chains.reduce(function (a, c) { return a + (c.tm_alpha + c.tm_beta) * c.count; }, 0);
     if (n) f.push(['Membrane crossings', n + ', in ' + d.chains.reduce(function (a, c) { return a + (c.tm_alpha + c.tm_beta ? c.count : 0); }, 0) + (d.chains.filter(function (c) { return c.tm_alpha + c.tm_beta; }).length === 1 && d.chains.filter(function (c) { return c.tm_alpha + c.tm_beta; })[0].count === 1 ? ' chain' : ' chains')]);
@@ -3307,16 +3307,20 @@
     var zm = 21, mx = Math.min(16, Math.max(5, Math.max.apply(null, pts.map(function (q) { return q[0]; })))), cx = 60 + mx * S, W = cx + mx * S + 190; H = 2 * zm * S + 34;
     function X(r) { return (cx + Math.max(-mx, Math.min(mx, r)) * S).toFixed(1); } function Y(z) { return (14 + (zm - z) * S).toFixed(1); }
     var at = P.at * (fl ? -1 : 1), t = d.th.bulk_thickness / 2;
-    var h = '<svg class="pore" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="Radius of the way through the protein at each depth in the membrane">' +
+    var h = '<svg class="pore" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="Radius of the permeation path at each depth in the membrane">' +
       '<rect x="44" y="' + Y(Math.min(zm, t)) + '" width="' + (2 * mx * S + 32) + '" height="' + (2 * Math.min(zm, t) * S).toFixed(1) + '" fill="var(--tint)"/>' +
       '<path d="M' + pts.map(function (q) { return X(-q[0]) + ',' + Y(q[1]); }).join(' L') + ' L' + pts.slice().reverse().map(function (q) { return X(q[0]) + ',' + Y(q[1]); }).join(' L') + ' Z" fill="var(--surface)" stroke="var(--ss-helix)" stroke-width="2"/>' +
       '<g font-size="11" fill="var(--muted)">' + [-20, -10, 0, 10, 20].map(function (z) { return '<text x="38" y="' + (+Y(z) + 4) + '" text-anchor="end">' + (z > 0 ? '+' : z < 0 ? '−' : '') + Math.abs(z) + '</text>'; }).join('') +
       '<line x1="' + X(-5) + '" x2="' + X(5) + '" y1="' + (H - 12) + '" y2="' + (H - 12) + '" stroke="currentColor"/><text x="' + cx + '" y="' + (H - 1) + '" text-anchor="middle">10 Å</text></g>' +
       '<line x1="' + X(P.min) + '" x2="' + (cx + mx * S + 24) + '" y1="' + Y(at) + '" y2="' + Y(at) + '" stroke="var(--heat-pos)" stroke-dasharray="3 3"/><g font-size="12" fill="var(--ink)"><text x="' + (cx + mx * S + 28) + '" y="' + (+Y(at) + 4) + '" font-weight="700">' + P.min.toFixed(1) + ' Å radius</text>' +
       '<text x="' + (cx + mx * S + 28) + '" y="' + (+Y(at) + 20) + '" fill="var(--muted)">narrowest point</text></g></svg>';
-    return '<section class="panel stack"><h2>Way through the protein</h2><p>The widest way from one side of the membrane to the other narrows to a radius of <b>' + P.min.toFixed(1) + ' Å</b>, ' +
-      (Math.abs(at) < 1 ? 'at the membrane’s centre' : Math.abs(at).toFixed(0) + ' Å ' + (at > 0 ? 'above' : 'below') + ' the membrane’s centre') + (P.min < 1.4 ? ', slightly too narrow for water (1.4 Å)' : ', wide enough for water (1.4 Å)') + '. Residues there: ' + esc(P.line.join(', ')) + '.</p>' + (P.way ? '<div class="btns"><button type="button" class="btn ghost" id="pore-3d">Show in 3D</button></div>' : '') + '<div class="scroll">' + h + '</div>' +
-      '<p class="small muted">Depth in Å from the membrane’s centre, up the page. Measured in the starting snapshot with no ligands or cofactors, so a space that one of them fills can look like a pore. The method matches HOLE to within a few hundredths of an ångström on open channels.</p></section>';
+    function where(z) { return Math.abs(z) < 1 ? 'at the membrane’s centre' : Math.abs(z).toFixed(0) + ' Å ' + (z > 0 ? 'above' : 'below') + ' the membrane’s centre'; }
+    var F = P.filter, size = P.min < 0.05 ? 'closes completely ' + where(at) : 'narrows to a radius of <b>' + P.min.toFixed(1) + ' Å</b>, ' + where(at);
+    return '<section class="panel stack"><div class="head-row" style="margin:0"><h2>Permeation path</h2>' + (P.closed ? '<span class="tag">Closed</span>' : '') + '</div><p>The widest path from one side of the membrane to the other ' + size +
+      (P.closed ? ': too narrow for water (1.4 Å), so the channel looks closed in this structure' : P.min < 1.4 ? ', slightly too narrow for water (1.4 Å)' : ', wide enough for water (1.4 Å)') + '. Residues there: ' + esc(P.line.join(', ')) + '.</p>' +
+      (F ? '<p>Its selectivity filter, ' + where(F.at * (fl ? -1 : 1)) + ', has a radius of ' + F.min.toFixed(1) + ' Å. Ions shed water to pass a filter, so it is not counted when judging whether the channel is open.</p>' : '') +
+      (P.way ? '<div class="btns"><button type="button" class="btn ghost" id="pore-3d">Show in 3D</button></div>' : '') + '<div class="scroll">' + h + '</div>' +
+      '<p class="small muted">Depth in Å from the membrane’s centre, up the page. Measured in the starting snapshot with no ligands, ions or cofactors, so a space that one of them fills can look open. Side chains are as built, and a water-repelling stretch can stop water even where it would fit. The method matches HOLE to within a few hundredths of an ångström on most open channels.</p></section>';
   }
   /* the density of each chain's residues across the bilayer, as the simulations' records hold it */
   function snapProf(d) {

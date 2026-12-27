@@ -46,14 +46,14 @@ from align import tm_spans  # noqa: E402  (the site's own rules for membrane ele
 from residues import fetch  # noqa: E402
 import pore  # noqa: E402
 
-VERSION = 2   # 2: placement and pore (its route for the 3D view, "way", was added without a new version)
+VERSION = 3   # 3: channels whose permeation path is shut; 2: placement and permeation path
 BUCKET = 'https://memprotmd-data.s3.eu-north-1.amazonaws.com/pdb/'
 BUILT = 'ccd2md/dppc'
 ONE = dict(ALA='A', ARG='R', ASN='N', ASP='D', CYS='C', GLN='Q', GLU='E', GLY='G', HIS='H', ILE='I', LEU='L', LYS='K', MET='M', PHE='F',
            PRO='P', SER='S', THR='T', TRP='W', TYR='Y', VAL='V', HSD='H', HSE='H', HSP='H', CYX='C', MSE='M')
 # pigments: the built systems leave cofactors out, and the space these fill would look like a pore
 PIGMENTS = set('CLA CL0 CL7 CHL BCL BCB BPH BPB PHO BCR KC1 KC2 F6C G9R'.split())
-WAY = 1.15                 # Å: a way through narrower than this is not shown
+WAY = 1.15                 # Å: narrower than this, a permeation path is shut, and shown only for a channel
 DIGITS = ''.join(chr(c) for c in range(35, 127) if c != 92)     # 91 characters that JSON leaves alone
 HEAD = set('N C11 C12 C13 C14 C15 P O11 O12 O13 O14'.split())
 GLYCEROL = set('C1 C2 C3 O21 O22 O31 O32 C21 C31'.split())
@@ -188,7 +188,7 @@ def copies(first):
     return out
 
 
-def table(system, author_map, full, way=True):
+def table(system, author_map, full, way=True, channel=False):
     """The file for one entry, from its system as shown (PDB), build/author-map.tsv and the full system (PDB)."""
     prot, lip = read_system(system)
     names = list(csv.DictReader(io.StringIO(author_map), delimiter='\t'))
@@ -244,35 +244,108 @@ def table(system, author_map, full, way=True):
         prev = (n, j, copy[n, k])
     out = {'v': VERSION, 'th': th, 'chains': chains, 'order': order}
     if way:
-        found = way_through(prot, lip, mid, cid, num)
+        found = way_through(prot, lip, mid, cid, num, same, {c['id'] for c in chains if c['tm_alpha'] + c['tm_beta']}, channel)
         if found:
             out['pore'] = found
     return out
 
 
-def way_through(prot, lip, mid, cid, num):
-    """The widest way across the membrane through the protein (pore.py), if water could nearly pass: its radius at each
-    height, its narrowest point and the residues that line it there."""
+def way_through(prot, lip, mid, cid, num, same, tm, channel):
+    """The permeation path (pore.py): its radius at each height, its narrowest point and the residues that line it
+    there. For any protein when water could nearly pass; for a channel (is_channel) also when it is shut. A selectivity
+    filter can be narrower than water even when the channel is open, so it is reported apart and does not decide
+    whether the channel is shut."""
     at = np.array([(x[0], x[1], x[2] - mid) for _, a in prot for _, x in a])
     owner = np.array([i for i, (_, a) in enumerate(prot) for _ in a])
-    w = pore.widest(at, [n.lstrip('0123456789')[0] for _, a in prot for n, _ in a],
-                    np.array([(x[0], x[1], x[2] - mid) for *_, x in lip]), [a[2][0] for a in lip], 19.0)
-    if not w or w['min'] < WAY:
+    parts = (at, [n.lstrip('0123456789')[0] for _, a in prot for n, _ in a],
+             np.array([(x[0], x[1], x[2] - mid) for *_, x in lip]), [a[2][0] for a in lip], 19.0)
+    w = pore.widest(*parts)
+    if channel and (not w or w['min'] < WAY):
+        w = pore.widest(*parts, axis=ring(prot, mid, cid, same, tm))
+    if not w:
         return None
-    d = np.linalg.norm(at - np.array(w['at']), axis=1)
+    way, room = np.array(w['path']), np.array(w['room'])
+    out, use = {}, np.ones(len(way), bool)
+    if channel:
+        z = filter_heights(prot, mid, cid)
+        inside = np.zeros(len(way), bool) if z is None else (way[:, 2] > z[0] - 1.5) & (way[:, 2] < z[1] + 1.5)
+        if inside.any() and not inside.all():
+            k = int(np.argmin(np.where(inside, room, np.inf)))
+            out['filter'] = {'min': round(max(0.0, float(room[k])), 2), 'at': round(float(way[k, 2]), 1)}
+            use = ~inside
+    k = int(np.argmin(np.where(use, room, np.inf)))
+    least = float(room[k])
+    if least < WAY:
+        if not channel:
+            return None
+        out['closed'] = True
+    d = np.linalg.norm(at - way[k], axis=1)
     # for the 3D view: spheres along the way, about 1 Å apart, in the frame of the system's own file
     beads = [0]
-    for i in range(1, len(w['path'])):
-        if i == len(w['path']) - 1 or np.linalg.norm(np.subtract(w['path'][i], w['path'][beads[-1]])) >= 1:
+    for i in range(1, len(way)):
+        if i == len(way) - 1 or np.linalg.norm(way[i] - way[beads[-1]]) >= 1:
             beads.append(i)
-    near = {}
+    lining = {}
     for i in np.argsort(d)[:200]:
-        if d[i] < w['min'] + 2.0 + 1.0:
-            near.setdefault((prot[owner[i]][0], num[owner[i]]), []).append(cid[owner[i]])
-    return {'min': round(w['min'], 2), 'at': round(w['at'][2], 1), 'z0': w['z'][0], 'dz': round(w['z'][1] - w['z'][0], 3),
-            'r': [None if v is None else round(v, 1) for v in w['r']],
-            'way': [[round(v, 1) for v in (w['path'][i][0], w['path'][i][1], w['path'][i][2] + mid, w['room'][i])] for i in beads],
-            'line': ['%s %s' % (a.capitalize(), n) for a, n in list(near)[:8]]}
+        if d[i] < max(0, least) + 3.0:
+            lining.setdefault((prot[owner[i]][0], num[owner[i]]), 1)
+    out.update({'min': round(max(0.0, least), 2), 'at': round(float(way[k, 2]), 1), 'z0': w['z'][0], 'dz': round(w['z'][1] - w['z'][0], 3),
+                'r': [None if v is None else round(max(0.0, v), 1) for v in w['r']],
+                'way': [[round(float(v), 1) for v in (way[i][0], way[i][1], way[i][2] + mid, max(0, room[i]))] for i in beads],
+                'line': ['%s %s' % (a.capitalize(), n) for a, n in list(lining)[:8]]})
+    return out
+
+
+def ring(prot, mid, cid, same, tm):
+    """The middle of a ring of three or more subunits in the membrane: copies of one chain, or else all of its three
+    to seven membrane-spanning chains. None for anything else."""
+    unit, k, prev = [], -1, None          # one number per chain copy, as copies can share a name
+    for i, (_, a) in enumerate(prot):
+        n = dict(a).get('N')
+        k += cid[i] != prev or (n is not None and i > 0 and dict(prot[i - 1][1]).get('C') is not None and
+                                np.linalg.norm(np.subtract(n, dict(prot[i - 1][1])['C'])) > 40)
+        prev = cid[i]
+        unit.append(k)
+    where = collections.defaultdict(list)
+    for i, (_, a) in enumerate(prot):
+        ca = dict(a).get('CA')
+        if ca is not None and abs(ca[2] - mid) < 15 and cid[i] in tm:
+            where[same[cid[i]], cid[i], unit[i]].append(ca[:2])
+    centre = {}
+    for (s, c, _), v in where.items():
+        centre.setdefault((s, c), []).append(np.mean(v, axis=0))
+    groups = collections.defaultdict(list)
+    for (s, c), v in centre.items():
+        groups[s] += v
+    best = max(groups.values(), key=len, default=[])
+    every = [x for v in groups.values() for x in v]
+    use = best if len(best) >= 3 else every if 3 <= len(every) <= 7 else None
+    return None if use is None else np.mean(use, axis=0)
+
+
+def filter_heights(prot, mid, cid):
+    """The heights spanned by the selectivity filter of a potassium channel or an ionotropic glutamate receptor, from
+    its signature sequence; else None."""
+    z = []
+    for m in re.finditer('T[VITLM]G[YFL]G|[QR]QG[CA]D', ''.join(ONE[a] for a, _ in prot)):
+        if cid[m.start()] == cid[m.end() - 1]:
+            z += [dict(prot[i][1])['CA'][2] - mid for i in range(m.start(), m.end()) if 'CA' in dict(prot[i][1])]
+    z = [v for v in z if abs(v) < 22]
+    return (min(z), max(z)) if z else None
+
+
+CHANNEL = re.compile(r'\bchannels?\b|aquaporin|aquaglyceroporin|\w*porin\b|connexin|innexin|pannexin|calcium homeostasis modulator|ryanodine receptor|'
+                     r'acetylcholine receptor subunit|\bnachr\b|gamma-aminobutyric acid (type a )?receptor|gaba\(?a\)?r?\b|glycine receptor|glutamate receptor|'
+                     r'\bp2x|purinoceptor|bestrophin|otopetrin|piezo|mechanosensitive|volume-regulated|\bryr\d|\btrp[acmvp]', re.I)
+NOT_CHANNEL = re.compile(r'metabotropic|muscarinic|channel(ing|ling| blocker| inhibitor)|atpase|g protein|g-protein', re.I)
+
+
+def is_channel(ref):
+    """Whether the entry's title or its membrane chains' names say it is a channel."""
+    chains = {c.get('chainID') for c in ref.get('sim_chains_meta') or []}
+    names = [e.get('description') or '' for e in ref.get('entities') or [] if not chains or chains & set(str(e.get('chains') or '').split(','))]
+    text = ' | '.join([ref.get('title') or ''] + names)
+    return bool(CHANNEL.search(text)) and not NOT_CHANNEL.search(text)
 
 
 def placement(info, pose, deformed):
@@ -313,7 +386,7 @@ def get(url):
 
 
 def work(args):
-    pid, have, path, way = args
+    pid, have, path, (way, channel) = args
     base = BUCKET + pid + '/' + BUILT + '/'
     try:
         meta = json.loads(get(base + 'metadata.json') or b'{}')
@@ -326,7 +399,7 @@ def work(args):
         system, names, full = (get(base + f) for f in (view, 'build/author-map.tsv', meta.get('coordinate_target') or 'structure.pdb'))
         if not system or not names or not full:
             return pid, None, 'a file is missing'
-        out = table(system.decode('utf-8', 'replace'), names.decode(), full.decode('utf-8', 'replace'), way)
+        out = table(system.decode('utf-8', 'replace'), names.decode(), full.decode('utf-8', 'replace'), way, channel)
         text = lambda f: (get(BUCKET + pid + '/' + f) or b'').decode('utf-8', 'replace')
         out['place'] = placement(text('mempro/info_rank_1.txt'), json.loads(text(BUILT + '/build/posecheck.json') or '{}'), text('memprod/web.pdb'))
         out['entry'] = pid
@@ -337,12 +410,13 @@ def work(args):
         return pid, None, '%s: %s' % (type(e).__name__, str(e)[:120])
 
 
-def no_pigments(site, pid):
+def path_rules(site, pid):
+    """Whether to look for a permeation path (not where pigments are left out), and whether the entry is a channel."""
     try:
         ref = json.load(open(os.path.join(site, 'data', 'entries', pid + '.json')))['ref']
     except (OSError, KeyError, ValueError):
-        return True
-    return not PIGMENTS & {str(l.get('ligand_id')).upper() for l in ref.get('ligands') or []}
+        return True, False
+    return not PIGMENTS & {str(l.get('ligand_id')).upper() for l in ref.get('ligands') or []}, is_channel(ref)
 
 
 def main(site, only=None, force=False):
@@ -354,7 +428,7 @@ def main(site, only=None, force=False):
     todo = [p for p in pending if not only or p in only]
     new, made, why = {p: r for p, r in old.items() if p in pending}, 0, {}
     with ProcessPoolExecutor(4) as ex:
-        for p, run, note in ex.map(work, [(p, None if force else old.get(p), os.path.join(base, p + '.json'), no_pigments(site, p)) for p in todo], chunksize=2):
+        for p, run, note in ex.map(work, [(p, None if force else old.get(p), os.path.join(base, p + '.json'), path_rules(site, p)) for p in todo], chunksize=2):
             if run:
                 new[p] = run
                 made += note is None

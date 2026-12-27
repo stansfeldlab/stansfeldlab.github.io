@@ -56,6 +56,13 @@ class T(unittest.TestCase):
         self.assertEqual(c['solvent'][15], 'A')           # no water in the middle of the membrane
         self.unpack(o)
 
+    def test_channels(self):
+        chain = lambda title, name='': {'title': title, 'entities': [{'chains': 'A', 'description': name}], 'sim_chains_meta': [{'chainID': 'A'}]}
+        for yes in (chain('RyR2 in the closed state', 'Ryanodine receptor 2'), chain('NavAb', 'Voltage-gated sodium channel'), chain('OmpF porin')):
+            self.assertTrue(S.is_channel(yes), yes)
+        for no in (chain('GLP-1 receptor', 'G protein-coupled receptor'), chain('mGlu2', 'Metabotropic glutamate receptor 2'), chain('LAT1')):
+            self.assertFalse(S.is_channel(no), no)
+
     def test_out_of_range(self):
         with self.assertRaises(ValueError):
             S.pack([500.0])
