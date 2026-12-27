@@ -5,14 +5,9 @@ on:
 permissions:
   contents: read
 jobs:
-  pose:
+  look:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
-    strategy:
-      fail-fast: false
-      max-parallel: 6
-      matrix:
-        id: ["1kqf", "1kqg", "1pw4", "1siw", "1y4z", "1y5l", "1y5n", "2wu2", "3ir5", "3p4q", "3tx3", "4b7o", "4k3c", "5c78", "5heo", "5heu", "5jgp", "5t3r", "6hjx", "6ooq", "6oqr", "6oz6", "6r2q", "6vs2", "7bh1", "7l6u", "7ni2", "8f6j"]
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v5
         with:
@@ -20,7 +15,5 @@ jobs:
             zz
             .github/memprotmd
           sparse-checkout-cone-mode: false
-      - uses: actions/setup-python@v6
-        with: { python-version: '3.12' }
-      - run: pip install -q mempro==0.9.8 numpy scipy pyyaml
-      - run: python3 zz/pose.py ${{ matrix.id }}
+      - run: pip install -q --break-system-packages numpy pyyaml
+      - run: python3 zz/shift.py
