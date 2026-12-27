@@ -11962,6 +11962,110 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "20yc": {
+  "ref": {
+   "title": "Cryo-EM structure of GPR174-Gi complex",
+   "first_published": "2026-04-15",
+   "keywords": [
+    "Complex",
+    "selectivity",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Dong, Y.-J.",
+    "Xi, K.",
+    "Zhang, Y.-Z.",
+    "Xue, J.-H.",
+    "Shen, D.-D.",
+    "Zang, S.-K.",
+    "Zhao, R.-Z.",
+    "Qi, H.",
+    "Mao, C.-Y.",
+    "Wang, W.-W.",
+    "Zhang, Y."
+   ],
+   "resolution": 3.4,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9BXC1",
+       "key": "UniProt|Q9BXC1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Probable G-protein coupled receptor 174"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    }
+   ],
+   "primary_citation": {
+    "title": "Hydration network drives activation and G protein selectivity in GPR174",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "20zc": {
   "ref": {
    "title": "Cryo-EM structure of human Neurotensin Receptor 1 (hNTSR1)-Gi1 (delipidated) complex in nucleotide-free C state",
@@ -64302,6 +64406,160 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9l1d": {
+  "ref": {
+   "title": "Structure of piperidine-4-sulfonic acid-bound human Taurine Transporter in the inward-open conformation",
+   "first_published": "2026-04-15",
+   "keywords": [
+    "cancer",
+    "piperidine-4-sulfonic acid",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wu, J.X.",
+    "Qi, Y."
+   ],
+   "resolution": 3.24,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P31641",
+       "key": "UniProt|P31641"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium- and chloride-dependent taurine transporter"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1EBD",
+     "description": "piperidine-4-sulfonic acid"
+    },
+    {
+     "ligand_id": "Y01",
+     "description": "CHOLESTEROL HEMISUCCINATE"
+    },
+    {
+     "ligand_id": "CL",
+     "description": "CHLORIDE ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural mechanism of substrate binding and inhibition of human taurine transporter.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-026-70772-x",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9l1e": {
+  "ref": {
+   "title": "Structure of piperidine-4-sulfonic acid-bound human Taurine Transporter in the inward-occluded conformation",
+   "first_published": "2026-04-15",
+   "keywords": [
+    "cancer",
+    "piperidine-4-sulfonic acid",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wu, J.X.",
+    "Qi, Y."
+   ],
+   "resolution": 2.82,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P31641",
+       "key": "UniProt|P31641"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium- and chloride-dependent taurine transporter"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    },
+    {
+     "ligand_id": "CL",
+     "description": "CHLORIDE ION"
+    },
+    {
+     "ligand_id": "A1EBD",
+     "description": "piperidine-4-sulfonic acid"
+    },
+    {
+     "ligand_id": "Y01",
+     "description": "CHOLESTEROL HEMISUCCINATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural mechanism of substrate binding and inhibition of human taurine transporter.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-026-70772-x",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9l38": {
   "ref": {
    "title": "Structure of ENBT1 in the apo state",
@@ -67254,6 +67512,87 @@
    }
   ],
   "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9o1i": {
+  "ref": {
+   "title": "TMEM16F in liposomes in the absence of Ca2+ (contracted state)",
+   "first_published": "2026-04-15",
+   "keywords": [
+    "membrane protein",
+    "lipid scramblase",
+    "TMEM16",
+    "liposome",
+    "LIPID TRANSPORT"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Feng, Z.",
+    "Accardi, A."
+   ],
+   "resolution": 2.49,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q6P9J9",
+       "key": "UniProt|Q6P9J9"
+      }
+     ],
+     "type": "Protein",
+     "description": "Anoctamin-6"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PGW",
+     "description": "(1R)-2-{[(S)-{[(2S)-2,3-dihydroxypropyl]oxy}(hydroxy)phosphoryl]oxy}-1-[(hexadecanoyloxy)methyl]ethyl\n(9Z)-octadec-9-enoate"
+    }
+   ],
+   "primary_citation": {
+    "title": "Calcium dependent activation of the TMEM16F scramblase and ion channel.",
+    "journal": "Nat.Struct.Mol.Biol.",
+    "DOI": "10.1038/s41594-026-01789-5",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -92400,6 +92739,91 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9sdl": {
+  "ref": {
+   "title": "Cryo-EM structure of PfHT1 bound to 2,5-anhydro-D-mannitol",
+   "first_published": "2026-04-15",
+   "keywords": [
+    "Sugar transporter",
+    "Plasmodium falciparum hexose transporter 1",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Gulati, A.",
+    "Suades, A.",
+    "Drew, D."
+   ],
+   "resolution": 2.42,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O97467",
+       "key": "UniProt|O97467"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P42212",
+       "key": "UniProt|P42212"
+      }
+     ],
+     "type": "Protein",
+     "description": "Hexose transporter 1,Green fluorescent protein"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1IVP",
+     "description": "2.5-anhydro-D-mannitol"
+    }
+   ],
+   "primary_citation": {
+    "title": "A two-step mechanism for sugar translocation.",
+    "journal": "Nat.Struct.Mol.Biol.",
+    "DOI": "10.1038/s41594-026-01784-w",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9sh2": {
   "ref": {
    "title": "Neisseria meningitidis Native PilQ tetradecamer",
@@ -104374,6 +104798,70 @@
    }
   ],
   "added": "2026-12-26",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9ugl": {
+  "ref": {
+   "title": "Cryo-EM structure of 5-HT2CR.",
+   "first_published": "2026-04-15",
+   "keywords": [
+    "5HTR",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Parajulee, A.",
+    "Kim, K."
+   ],
+   "resolution": 2.65,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P28335",
+       "key": "UniProt|P28335"
+      }
+     ],
+     "type": "Protein",
+     "description": "5-hydroxytryptamine receptor 2C"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1L83",
+     "description": "SB-242084"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure of membrane protein",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -121731,6 +122219,217 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9v8w": {
+  "ref": {
+   "title": "membrane protein S6A8 with RGX",
+   "first_published": "2026-04-15",
+   "keywords": [
+    "membrane protein S6A8",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, S.S."
+   ],
+   "resolution": 2.75,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P48029",
+       "key": "UniProt|P48029"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium- and chloride-dependent creatine transporter 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    },
+    {
+     "ligand_id": "CL",
+     "description": "CHLORIDE ION"
+    },
+    {
+     "ligand_id": "A1D9S",
+     "description": "3-carbamimidamidopropanoic acid"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into the substrate uptake and inhibition of the human creatine transporter (hCRT).",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2426135122",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9v8x": {
+  "ref": {
+   "title": "membrane protein S6A8 with Crea",
+   "first_published": "2026-04-15",
+   "keywords": [
+    "membrane protein S6A8 with Crea",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, S.S."
+   ],
+   "resolution": 2.85,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P48029",
+       "key": "UniProt|P48029"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium- and chloride-dependent creatine transporter 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    },
+    {
+     "ligand_id": "CL",
+     "description": "CHLORIDE ION"
+    },
+    {
+     "ligand_id": "CRN",
+     "description": "N-[(E)-AMINO(IMINO)METHYL]-N-METHYLGLYCINE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into the substrate uptake and inhibition of the human creatine transporter (hCRT).",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2426135122",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9v8y": {
+  "ref": {
+   "title": "membrane protein S6A8 apo",
+   "first_published": "2026-04-15",
+   "keywords": [
+    "membrane protein S6A8 apo",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, S.S."
+   ],
+   "resolution": 3.28,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P48029",
+       "key": "UniProt|P48029"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium- and chloride-dependent creatine transporter 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CL",
+     "description": "CHLORIDE ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into the substrate uptake and inhibition of the human creatine transporter (hCRT).",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2426135122",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9vat": {
   "ref": {
    "title": "Cryo-EM structure of human Neurotensin Receptor 1 (hNTSR1)-Go complex in nucleotide-free C state",
@@ -132337,6 +133036,97 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9wmi": {
+  "ref": {
+   "title": "PsdAB dimer(LMNG)",
+   "first_published": "2026-04-15",
+   "keywords": [
+    "ABC transpoter",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "He, Y.T.",
+    "Fan, W.J.",
+    "Luo, M."
+   ],
+   "resolution": 3.9,
+   "entities": [
+    {
+     "chains": "E,F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O06981",
+       "key": "UniProt|O06981"
+      }
+     ],
+     "type": "Protein",
+     "description": "Lantibiotic ABC transporter permease PsdB"
+    },
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O06980",
+       "key": "UniProt|O06980"
+      }
+     ],
+     "type": "Protein",
+     "description": "Lantibiotic ABC transporter ATP-binding protein PsdA"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ADP",
+     "description": "ADENOSINE-5'-DIPHOSPHATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of the Nisin resistance pump PsdAB reveals an unusual ABC transporter architecture.",
+    "journal": "Structure",
+    "DOI": "10.1016/j.str.2025.11.013",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9wnd": {
   "ref": {
    "title": "5HT2AR-miniGq heterotrimer in complex with a psychedelic psilocin",
@@ -137317,6 +138107,186 @@
    }
   ],
   "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9x3y": {
+  "ref": {
+   "title": "NPFF bound Mas1 Receptor",
+   "first_published": "2026-04-15",
+   "keywords": [
+    "GPCR",
+    "Agonist",
+    "Orphan Receptor",
+    "PEPTIDE BINDING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, Y.M.",
+    "Liu, H.",
+    "Xu, H.E."
+   ],
+   "resolution": 2.77,
+   "entities": [
+    {
+     "chains": "L",
+     "refs": [],
+     "type": "Protein",
+     "description": "NPFF"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P04201",
+       "key": "UniProt|P04201"
+      }
+     ],
+     "type": "Protein",
+     "description": "Proto-oncogene Mas"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insight into ligand binding and activation of the orphan GPCR Mas1.",
+    "journal": "Embo J.",
+    "DOI": "10.1038/s44318-026-00764-6",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9x3z": {
+  "ref": {
+   "title": "NPFF bound Mas1 Receptor Complex",
+   "first_published": "2026-04-15",
+   "keywords": [
+    "GPCR",
+    "Agonist",
+    "Orphan Receptor",
+    "PEPTIDE BINDING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, Y.M.",
+    "Liu, H.",
+    "Xu, H.E."
+   ],
+   "resolution": 2.54,
+   "entities": [
+    {
+     "chains": "L",
+     "refs": [],
+     "type": "Protein",
+     "description": "NPFF"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "ScFv16"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A5A9NRD5",
+       "key": "UniProt|A0A5A9NRD5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Chimeric Gi protein"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P04201",
+       "key": "UniProt|P04201"
+      }
+     ],
+     "type": "Protein",
+     "description": "Proto-oncogene Mas"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insight into ligand binding and activation of the orphan GPCR Mas1.",
+    "journal": "Embo J.",
+    "DOI": "10.1038/s44318-026-00764-6",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -148251,6 +149221,123 @@
    }
   ],
   "added": "2026-12-24",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9xxt": {
+  "ref": {
+   "title": "Cryo-EM structure of lysophosphatidylserine (18:0)-bound GPR174-Gs complex",
+   "first_published": "2026-04-15",
+   "keywords": [
+    "Complex",
+    "selectivity",
+    "water cavity",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Dong, Y.-J.",
+    "Xi, K.",
+    "Zhang, Y.-Z.",
+    "Xue, J.-H.",
+    "Shen, D.-D.",
+    "Zang, S.-K.",
+    "Zhao, R.-Z.",
+    "Qi, H.",
+    "Mao, C.-Y.",
+    "Wang, W.-W.",
+    "Zhang, Y."
+   ],
+   "resolution": 2.0,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody35"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      }
+     ],
+     "type": "Protein",
+     "description": "Isoform Gnas-2 of Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9BXC1",
+       "key": "UniProt|Q9BXC1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Probable G-protein coupled receptor 174"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1E1Q",
+     "description": "(2~{S})-2-azanyl-3-[[(2~{R})-3-octadecanoyloxy-2-oxidanyl-propoxy]-oxidanyl-phosphoryl]oxy-propanoic acid"
+    }
+   ],
+   "primary_citation": {
+    "title": "Hydration network drives activation and G protein selectivity in GPR174",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
