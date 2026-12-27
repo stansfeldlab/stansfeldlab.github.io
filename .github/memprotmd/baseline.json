@@ -100037,6 +100037,224 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9xdq": {
+  "ref": {
+   "title": "Cryo-EM structure of BMS986187 bound DOR-Gi complex",
+   "first_published": "2026-07-08",
+   "keywords": [
+    "Complex",
+    "PAM",
+    "Agonist",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhao, C.",
+    "Fu, H.",
+    "Tian, X.W.",
+    "Cheng, L.",
+    "Yan, W.",
+    "Shao, Z.H."
+   ],
+   "resolution": 2.79,
+   "entities": [
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P04899",
+       "key": "UniProt|P04899"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-2"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P41143",
+       "key": "UniProt|P41143"
+      }
+     ],
+     "type": "Protein",
+     "description": "Soluble cytochrome b562,Delta-type opioid receptor,Soluble cytochrome b562,Delta-type opioid receptor,Oplophorus-luciferin 2-monooxygenase catalytic subunit"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1D6B",
+     "description": "3,3,6,6-tetramethyl-9-[4-[(2-methylphenyl)methoxy]phenyl]-4,5,7,9-tetrahydro-2~{H}-xanthene-1,8-dione"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular mechanism of allosteric modulation of opioid receptors.",
+    "journal": "Signal Transduct Target Ther",
+    "DOI": "10.1038/s41392-026-02759-5",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9xdr": {
+  "ref": {
+   "title": "Cryo-EM structure of asimadoline-BMS-986187-bound KOR-Gi1 complex",
+   "first_published": "2026-07-08",
+   "keywords": [
+    "Complex",
+    "Agonist",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhao, C.",
+    "Fu, H.",
+    "Tian, X.W.",
+    "Cheng, L.",
+    "Shao, Z.H."
+   ],
+   "resolution": 2.58,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P41145",
+       "key": "UniProt|P41145"
+      }
+     ],
+     "type": "Protein",
+     "description": "Soluble cytochrome b562,Kappa-type opioid receptor,Soluble cytochrome b562,Kappa-type opioid receptor,Oplophorus-luciferin 2-monooxygenase catalytic subunit"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63097",
+       "key": "UniProt|P63097"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1E0F",
+     "description": "Asimadoline"
+    },
+    {
+     "ligand_id": "A1D6B",
+     "description": "3,3,6,6-tetramethyl-9-[4-[(2-methylphenyl)methoxy]phenyl]-4,5,7,9-tetrahydro-2~{H}-xanthene-1,8-dione"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular mechanism of allosteric modulation of opioid receptors.",
+    "journal": "Signal Transduct Target Ther",
+    "DOI": "10.1038/s41392-026-02759-5",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9xeb": {
   "ref": {
    "title": "Cryo-EM structure of Saccharomyces cerevisiae Mitochondrial Respiratory Complex II in YF241131B-bound state",
@@ -100164,6 +100382,120 @@
    }
   ],
   "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9xf4": {
+  "ref": {
+   "title": "Cryo-EM structure of Leu-enkephalin-BMS-986187-bound DOR-Gi2 complex",
+   "first_published": "2026-07-08",
+   "keywords": [
+    "Complex",
+    "PAM",
+    "Agonist",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhao, C.",
+    "Fu, H.",
+    "Tian, X.W.",
+    "Cheng, L.",
+    "Yan, W.",
+    "Shao, Z.H."
+   ],
+   "resolution": 3.05,
+   "entities": [
+    {
+     "chains": "L",
+     "refs": [],
+     "type": "Protein",
+     "description": "TYR-GLY-GLY-PHE-LEU"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P04899",
+       "key": "UniProt|P04899"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-2"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P41143",
+       "key": "UniProt|P41143"
+      }
+     ],
+     "type": "Protein",
+     "description": "Soluble cytochrome b562,Delta-type opioid receptor,Oplophorus-luciferin 2-monooxygenase catalytic subunit"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1D6B",
+     "description": "3,3,6,6-tetramethyl-9-[4-[(2-methylphenyl)methoxy]phenyl]-4,5,7,9-tetrahydro-2~{H}-xanthene-1,8-dione"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular mechanism of allosteric modulation of opioid receptors.",
+    "journal": "Signal Transduct Target Ther",
+    "DOI": "10.1038/s41392-026-02759-5",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
