@@ -14,15 +14,16 @@ fail() { echo "$1" > "$OUT/error.txt"; tail -30 log.txt >> "$OUT/error.txt" 2>/d
 curl -fsSL --retry 5 --retry-all-errors -o "$ID.cif" "https://files.rcsb.org/download/${ID^^}.cif" || fail "download"
 python -I "$TOOLS/memprotmd-ready/from_cif.py" "$ID.cif" ready.pdb ready.json --workdir rw >> log.txt 2>&1 || fail "ready.pdb"
 python -I "$TOOLS/ccd2md-test/prepare_ready.py" ready.pdb prepared.pdb prepare.json "$ID" >> log.txt 2>&1 || fail "prepare"
+# minutes by size: the 318 structures timed to 27 December 2026 took about 3 per 1,000 residues (rank correlation 0.93),
+# martinize2 included, all within this; others ran on for hours. PATIENT=true, a second pass, allows three times as long
+n=$(grep -c '^ATOM.\{9\}CA ' prepared.pdb); limit=$((8 + n * 12 / 1000)); [ "${PATIENT:-}" != true ] || limit=$((limit * 3))
 cp "$ID.cif" ready.pdb ready.json prepared.pdb "$OUT/"
-martinize2 -f prepared.pdb -o cg.top -x cg.pdb -ignh -elastic -ef 500 -eu 1.0 -el 0.5 -ea 0 -ep 0 -dssp \
-  -p backbone >> log.txt 2>&1 || fail "martinize2"
+code=0; timeout -k 60 "${limit}m" martinize2 -f prepared.pdb -o cg.top -x cg.pdb -ignh -elastic -ef 500 -eu 1.0 -el 0.5 -ea 0 -ep 0 -dssp \
+  -p backbone >> log.txt 2>&1 || code=$?
+case $code in 0) ;; 124|137) fail "martinize2: timeout ($limit minutes, $n residues)";; *) fail "martinize2";; esac
 res=$(python -c "from ccd2md.FuncConv_hdf5 import ptm_residues; print(','.join(ptm_residues('cg.pdb')))" 2>>log.txt) || fail "ptm residues"
 export PATH_TO_MARTINI=$(python -c "import ccd2md.FuncConv_hdf5 as f; print(f.newmartini)")
 if [ "$BARREL" = 1 ]; then thick=(-mt 24); setting="beta-barrel: -mt 24"; else thick=(); setting="default thickness"; fi
-# minutes by size: the 318 structures timed to 27 December 2026 took about 3 per 1,000 residues (rank correlation 0.93),
-# all within this; others ran on for hours. PATIENT=true, a second pass, allows three times as long
-n=$(grep -c '^ATOM.\{9\}CA ' prepared.pdb); limit=$((8 + n * 12 / 1000)); [ "${PATIENT:-}" != true ] || limit=$((limit * 3))
 code=0; timeout -k 60 "${limit}m" mempro -f cg.pdb -res "$res" -o mp "${thick[@]}" >> log.txt 2>&1 || code=$?
 case $code in 0) ;; 124|137) fail "mempro: timeout ($limit minutes, $n residues)";; *) fail "mempro";; esac
 [ -s mp/Rank_1/info_rank_1.txt ] || fail "mempro: no info_rank_1.txt"

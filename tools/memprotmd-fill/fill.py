@@ -16,8 +16,8 @@ Nothing is started while
 Newest releases first. Left out: entries listed as CCD2MD-only (baseline.json) or taken off the site (not_listed.json),
 and those the newest assembly sweep puts under 'rebuild' or 'too large', whose MemProtMD protein is only part of the
 deposited assembly, and those in hold.json: published systems are never overwritten, so they wait for the right
-assembly. Entries over LARGE residues go last, after the sweep's 'check first' and 'judgement' groups, which leaves time
-for someone to look at those.
+assembly. So are entries over LARGE residues, for a local build or a later pass. The sweep's 'check first' and 'judgement'
+groups go last, which leaves time for someone to look at those.
 
 Usage: fill.py ENTRIES.tsv SITE_CONFIG_DIR FINDINGS_DIR OUT.json [--resume]     (GH_TOKEN and GITHUB_REPOSITORY set)
 """
@@ -62,8 +62,10 @@ def candidates(table, config, findings):
         e = r['pdb_code'].lower()
         if e in skip:
             left[skip[e]] = left.get(skip[e], 0) + 1
+        elif int(r['n_protein_residues'] or 0) > LARGE:
+            left['over %d residues' % LARGE] = left.get('over %d residues' % LARGE, 0) + 1
         else:
-            rows.append((2 if int(r['n_protein_residues'] or 0) > LARGE else e in doubtful, r['released'] or '', e))
+            rows.append((e in doubtful, r['released'] or '', e))
     rows.sort(key=lambda x: x[2])
     rows.sort(key=lambda x: x[1], reverse=True)
     rows.sort(key=lambda x: x[0])
