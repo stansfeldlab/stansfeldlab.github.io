@@ -119780,6 +119780,85 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9uc4": {
+  "ref": {
+   "title": "Crystal structure of voltage-gated sodium channel NavAb N49K/S178T/T206A mutant",
+   "first_published": "2026-02-18",
+   "keywords": [
+    "ion channel",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Irie, K.",
+    "Maeda, Y.",
+    "Kojima, K."
+   ],
+   "resolution": 3.4,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A8EVM5",
+       "key": "UniProt|A8EVM5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Ion transport protein"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    },
+    {
+     "ligand_id": "PX4",
+     "description": "1,2-DIMYRISTOYL-SN-GLYCERO-3-PHOSPHOCHOLINE"
+    },
+    {
+     "ligand_id": "LMT",
+     "description": "DODECYL-BETA-D-MALTOSIDE"
+    },
+    {
+     "ligand_id": "1N7",
+     "description": "CHAPSO"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure-function analysis of the lithium-ion selectivity of the voltage-gated sodium channel.",
+    "journal": "J.Gen.Physiol.",
+    "DOI": "10.1085/jgp.202513855",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9ugl": {
   "ref": {
    "title": "Cryo-EM structure of 5-HT2CR.",
@@ -119831,6 +119910,97 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9ugo": {
+  "ref": {
+   "title": "Cryo-EM structure of the HBsAg dimer and Complex with Fab",
+   "first_published": "2026-02-18",
+   "keywords": [
+    "HBV antigen",
+    "dimer",
+    "Fab",
+    "complex",
+    "VIRAL PROTEIN/IMMUNE SYSTEM",
+    "VIRAL PROTEIN-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Liu, Y.",
+    "Liao, M.",
+    "Liu, Z.",
+    "Ju, B.",
+    "Zhang, Z."
+   ],
+   "resolution": 4.0,
+   "entities": [
+    {
+     "chains": "C,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "B8QJB4",
+       "key": "UniProt|B8QJB4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Middle S protein"
+    },
+    {
+     "chains": "B,F",
+     "refs": [],
+     "type": "Protein",
+     "description": "Fab heavy chain"
+    },
+    {
+     "chains": "A,D",
+     "refs": [],
+     "type": "Protein",
+     "description": "Fab light chain"
+    }
+   ],
+   "primary_citation": {
+    "title": "Characterisation of plasmablast-derived HBsAg-specific antibody and its structural basis for binding to native HBsAg dimer.",
+    "journal": "Gut",
+    "DOI": "10.1136/gutjnl-2025-336641",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -156011,6 +156181,369 @@
     "chainID": "B",
     "type": "membrane spanning",
     "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9wzs": {
+  "ref": {
+   "title": "Cryo-EM structure of Fks2 in complex with enfumafungin",
+   "first_published": "2026-02-18",
+   "keywords": [
+    "Complex",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Bai, L.",
+    "Wang, L.X."
+   ],
+   "resolution": 3.32,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P40989",
+       "key": "UniProt|P40989"
+      }
+     ],
+     "type": "Protein",
+     "description": "1,3-beta-glucan synthase component GSC2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "POV",
+     "description": "(2S)-3-(hexadecanoyloxy)-2-[(9Z)-octadec-9-enoyloxy]propyl 2-(trimethylammonio)ethyl phosphate"
+    },
+    {
+     "ligand_id": "A1E06",
+     "description": "Enfumafungin"
+    },
+    {
+     "ligand_id": "ERG",
+     "description": "ERGOSTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Inhibition mechanism of the fungal beta-1,3-glucan synthases by triterpenoid antifungal drugs.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-026-69114-8",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9wzu": {
+  "ref": {
+   "title": "Cryo-EM structure of Fks1 in complex with enfumafungin",
+   "first_published": "2026-02-18",
+   "keywords": [
+    "enfumafungin",
+    "1",
+    "3-beta-glucan synthase component FKS1",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Bai, L.",
+    "Wang, L.X."
+   ],
+   "resolution": 2.97,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P38631",
+       "key": "UniProt|P38631"
+      }
+     ],
+     "type": "Protein",
+     "description": "1,3-beta-glucan synthase component FKS1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ERG",
+     "description": "ERGOSTEROL"
+    },
+    {
+     "ligand_id": "A1E06",
+     "description": "Enfumafungin"
+    },
+    {
+     "ligand_id": "POV",
+     "description": "(2S)-3-(hexadecanoyloxy)-2-[(9Z)-octadec-9-enoyloxy]propyl 2-(trimethylammonio)ethyl phosphate"
+    }
+   ],
+   "primary_citation": {
+    "title": "Inhibition mechanism of the fungal beta-1,3-glucan synthases by triterpenoid antifungal drugs.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-026-69114-8",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 13,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9wzv": {
+  "ref": {
+   "title": "Cryo-EM structure of Fks1 with intact active site",
+   "first_published": "2026-02-18",
+   "keywords": [
+    "enfumafungin",
+    "1",
+    "3-beta-glucan synthase component FKS1",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Bai, L.",
+    "Wang, L.X."
+   ],
+   "resolution": 3.35,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P38631",
+       "key": "UniProt|P38631"
+      }
+     ],
+     "type": "Protein",
+     "description": "1,3-beta-glucan synthase component FKS1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ERG",
+     "description": "ERGOSTEROL"
+    },
+    {
+     "ligand_id": "A1E06",
+     "description": "Enfumafungin"
+    },
+    {
+     "ligand_id": "POV",
+     "description": "(2S)-3-(hexadecanoyloxy)-2-[(9Z)-octadec-9-enoyloxy]propyl 2-(trimethylammonio)ethyl phosphate"
+    }
+   ],
+   "primary_citation": {
+    "title": "Inhibition mechanism of the fungal beta-1,3-glucan synthases by triterpenoid antifungal drugs.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-026-69114-8",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 13,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9wzx": {
+  "ref": {
+   "title": "Cryo-EM structure of Fks1 in open state",
+   "first_published": "2026-02-18",
+   "keywords": [
+    "1",
+    "3-beta-glucan synthase component FKS1",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Bai, L.",
+    "You, Z.L."
+   ],
+   "resolution": 3.72,
+   "entities": [
+    {
+     "chains": "F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P38631",
+       "key": "UniProt|P38631"
+      }
+     ],
+     "type": "Protein",
+     "description": "1,3-beta-glucan synthase component FKS1"
+    }
+   ],
+   "primary_citation": {
+    "title": "Inhibition mechanism of the fungal beta-1,3-glucan synthases by triterpenoid antifungal drugs.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-026-69114-8",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 13,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9x04": {
+  "ref": {
+   "title": "Cryo-EM structure of Fks2 with intact active site",
+   "first_published": "2026-02-18",
+   "keywords": [
+    "enfumafungin",
+    "1",
+    "3-beta-glucan synthase component GSC2",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wang, L.X.",
+    "Bai, L."
+   ],
+   "resolution": 3.41,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P40989",
+       "key": "UniProt|P40989"
+      }
+     ],
+     "type": "Protein",
+     "description": "1,3-beta-glucan synthase component GSC2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ERG",
+     "description": "ERGOSTEROL"
+    },
+    {
+     "ligand_id": "A1E06",
+     "description": "Enfumafungin"
+    },
+    {
+     "ligand_id": "POV",
+     "description": "(2S)-3-(hexadecanoyloxy)-2-[(9Z)-octadec-9-enoyloxy]propyl 2-(trimethylammonio)ethyl phosphate"
+    }
+   ],
+   "primary_citation": {
+    "title": "Inhibition mechanism of the fungal beta-1,3-glucan synthases by triterpenoid antifungal drugs.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-026-69114-8",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
     "tm_beta": 0,
     "source": "screen"
    }
