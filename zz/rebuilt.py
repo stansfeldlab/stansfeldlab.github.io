@@ -1,5 +1,32 @@
-import json,gzip,sys
-import numpy as np
-sys.path.insert(0,'.github/memprotmd'); import snapshot as S
-B='art/out/pdb/pdb_00005c78/ccd2md/dppc/'; print('RR',open(B+'build/posecheck.json').read().replace('\n','')[:700])
-t=open(B+'web.pdb','rb').read(); t=(gzip.decompress(t) if t[:2]==b'\x1f\x8b' else t).decode(); p,l=S.read_system(t); z=np.array([x[2] for _,_,n,x in l if n=='P']); ca=np.array([dict(a)['CA'][2] for _,a in p if 'CA' in dict(a)]); print('RR P z hist',np.histogram(z,bins=12)[0].tolist(),np.histogram(z,bins=12)[1].round().tolist(),'CA z',ca.min(),ca.max())
+import urllib.request,json,gzip,math,sys
+from concurrent.futures import ThreadPoolExecutor
+B='https://memprotmd-data.s3.eu-north-1.amazonaws.com/pdb/%s/memprotmd/dppc/structures/'
+def get(u):
+    r=urllib.request.urlopen(u,timeout=90); b=r.read()
+    return (gzip.decompress(b) if b[:2]==b'\x1f\x8b' else b).decode()
+def one(p):
+    try: t=get(B%p+'group_head.contacts.pdb')
+    except Exception as e: return p,'ERR '+str(e)[:60]
+    R=[];last=None;ats=set()
+    for l in t.splitlines():
+        if l[:4]!='ATOM': continue
+        k=(l[21],l[22:27])
+        if k!=last: R.append([l[17:20],l[21],int(l[22:26]),{}]); last=k
+        a=l[12:16].strip(); ats.add(a); R[-1][3][a]=(float(l[30:38]),float(l[38:46]),float(l[46:54]))
+    n=len(R); br=[]
+    for i in range(1,n):
+        a,b=R[i-1][3],R[i][3]
+        if 'C' in a and 'N' in b: d=math.dist(a['C'],b['N']); lim=2.5
+        else:
+            x=a.get('CA') or a.get('BB') or next(iter(a.values())); y=b.get('CA') or b.get('BB') or next(iter(b.values())); d=math.dist(x,y); lim=6
+        if d>lim: br.append((i,round(d,1)))
+    seq=[r[0] for r in R]; k0=1
+    for k in range(min(24,n//15),1,-1):
+        if n%k==0 and all(seq[i]==seq[i-n//k] for i in range(n//k,n)): k0=k;break
+    ids=''.join(sorted({r[1] for r in R})).strip()
+    return p,'n=%d chains=%s repeat=%d atoms=%s breaks=%s'%(n,ids or '-',k0,','.join(sorted(ats)[:6]),br[:40])
+ids=open('zz/ids.txt').read().split()
+with ThreadPoolExecutor(8) as ex:
+    for p,s in ex.map(one,ids): print('RR',p[-4:],s,flush=True)
+try: print('HEAD',get(B%'pdb_00009zez'+'group_head.contacts.pdb')[:900])
+except Exception as e: print(e)
