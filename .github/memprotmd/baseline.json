@@ -63681,12 +63681,6 @@
      "description": "Green fluorescent protein,Gamma-aminobutyric acid receptor subunit alpha-5"
     },
     {
-     "chains": "P",
-     "refs": [],
-     "type": "Protein",
-     "description": "Megabody 25"
-    },
-    {
      "chains": "B,C,E",
      "refs": [
       {
@@ -63702,6 +63696,12 @@
      ],
      "type": "Protein",
      "description": "Gamma-aminobutyric acid receptor subunit beta-3,Green fluorescent protein"
+    },
+    {
+     "chains": "P",
+     "refs": [],
+     "type": "Protein",
+     "description": "Megabody 25"
     }
    ],
    "ligands": [
@@ -63968,12 +63968,12 @@
      "description": "CHOLESTEROL"
     },
     {
-     "ligand_id": "T7M",
-     "description": "(2R)-1-(heptadecanoyloxy)-3-{[(R)-hydroxy{[(1R,2R,3R,4R,5S,6R)-2,3,5,6-tetrahydroxy-4-(phosphonooxy)cyclohexyl]oxy}phosphoryl]oxy}propan-2-yl (5Z,8Z,11Z,14Z)-icosa-5,8,11,14-tetraenoate"
-    },
-    {
      "ligand_id": "A1IYG",
      "description": "6-[3-[[(3~{S})-1-(2-thiophen-3-ylphenyl)pyrrolidin-3-yl]amino]propoxy]-4~{H}-1,4-benzoxazin-3-one"
+    },
+    {
+     "ligand_id": "T7M",
+     "description": "(2R)-1-(heptadecanoyloxy)-3-{[(R)-hydroxy{[(1R,2R,3R,4R,5S,6R)-2,3,5,6-tetrahydroxy-4-(phosphonooxy)cyclohexyl]oxy}phosphoryl]oxy}propan-2-yl (5Z,8Z,11Z,14Z)-icosa-5,8,11,14-tetraenoate"
     }
    ],
    "primary_citation": {
@@ -66439,18 +66439,6 @@
    "resolution": 3.18,
    "entities": [
     {
-     "chains": "a,b",
-     "refs": [
-      {
-       "db": "UniProt",
-       "accession": "P20963",
-       "key": "UniProt|P20963"
-      }
-     ],
-     "type": "Protein",
-     "description": "T-cell surface glycoprotein CD3 zeta chain"
-    },
-    {
      "chains": "d",
      "refs": [
       {
@@ -66463,16 +66451,28 @@
      "description": "T-cell surface glycoprotein CD3 delta chain"
     },
     {
-     "chains": "e,f",
-     "refs": [
-      {
-       "db": "UniProt",
-       "accession": "P07766",
-       "key": "UniProt|P07766"
-      }
-     ],
+     "chains": "L,T",
+     "refs": [],
      "type": "Protein",
-     "description": "T-cell surface glycoprotein CD3 epsilon chain"
+     "description": "OKT3-L"
+    },
+    {
+     "chains": "H,S",
+     "refs": [],
+     "type": "Protein",
+     "description": "OKT3-H"
+    },
+    {
+     "chains": "n",
+     "refs": [],
+     "type": "Protein",
+     "description": "CD3-b"
+    },
+    {
+     "chains": "m",
+     "refs": [],
+     "type": "Protein",
+     "description": "CD3-a"
     },
     {
      "chains": "g",
@@ -66487,28 +66487,28 @@
      "description": "T-cell surface glycoprotein CD3 gamma chain"
     },
     {
-     "chains": "n",
-     "refs": [],
+     "chains": "e,f",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P07766",
+       "key": "UniProt|P07766"
+      }
+     ],
      "type": "Protein",
-     "description": "CD3-b"
+     "description": "T-cell surface glycoprotein CD3 epsilon chain"
     },
     {
-     "chains": "H,S",
-     "refs": [],
+     "chains": "a,b",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P20963",
+       "key": "UniProt|P20963"
+      }
+     ],
      "type": "Protein",
-     "description": "OKT3-H"
-    },
-    {
-     "chains": "L,T",
-     "refs": [],
-     "type": "Protein",
-     "description": "OKT3-L"
-    },
-    {
-     "chains": "m",
-     "refs": [],
-     "type": "Protein",
-     "description": "CD3-a"
+     "description": "T-cell surface glycoprotein CD3 zeta chain"
     }
    ],
    "ligands": [
@@ -71339,34 +71339,16 @@
    "resolution": 2.84,
    "entities": [
     {
-     "chains": "S",
-     "refs": [],
-     "type": "Protein",
-     "description": "ScFv16"
-    },
-    {
-     "chains": "R",
+     "chains": "B",
      "refs": [
       {
        "db": "UniProt",
-       "accession": "P28223",
-       "key": "UniProt|P28223"
+       "accession": "P62873",
+       "key": "UniProt|P62873"
       }
      ],
      "type": "Protein",
-     "description": "5-hydroxytryptamine receptor 2A"
-    },
-    {
-     "chains": "A",
-     "refs": [
-      {
-       "db": "UniProt",
-       "accession": "P63096",
-       "key": "UniProt|P63096"
-      }
-     ],
-     "type": "Protein",
-     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
     },
     {
      "chains": "C",
@@ -71381,26 +71363,44 @@
      "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
     },
     {
-     "chains": "B",
+     "chains": "A",
      "refs": [
       {
        "db": "UniProt",
-       "accession": "P62873",
-       "key": "UniProt|P62873"
+       "accession": "P63096",
+       "key": "UniProt|P63096"
       }
      ],
      "type": "Protein",
-     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P28223",
+       "key": "UniProt|P28223"
+      }
+     ],
+     "type": "Protein",
+     "description": "5-hydroxytryptamine receptor 2A"
+    },
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "ScFv16"
     }
    ],
    "ligands": [
     {
-     "ligand_id": "A1EK5",
-     "description": "(2~{R})-1-(4-iodanyl-2,5-dimethoxy-phenyl)propan-2-amine"
-    },
-    {
      "ligand_id": "CLR",
      "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "A1EK5",
+     "description": "(2~{R})-1-(4-iodanyl-2,5-dimethoxy-phenyl)propan-2-amine"
     }
    ],
    "primary_citation": {
@@ -71452,16 +71452,16 @@
    "resolution": 2.76,
    "entities": [
     {
-     "chains": "C",
+     "chains": "R",
      "refs": [
       {
        "db": "UniProt",
-       "accession": "P59768",
-       "key": "UniProt|P59768"
+       "accession": "P28223",
+       "key": "UniProt|P28223"
       }
      ],
      "type": "Protein",
-     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+     "description": "5-hydroxytryptamine receptor 2A"
     },
     {
      "chains": "A",
@@ -71486,16 +71486,16 @@
      "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1,Guanine nucleotide-binding protein G(s) subunit alpha isoforms short,Guanine nucleotide-binding protein G(q) subunit alpha"
     },
     {
-     "chains": "R",
+     "chains": "C",
      "refs": [
       {
        "db": "UniProt",
-       "accession": "P28223",
-       "key": "UniProt|P28223"
+       "accession": "P59768",
+       "key": "UniProt|P59768"
       }
      ],
      "type": "Protein",
-     "description": "5-hydroxytryptamine receptor 2A"
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
     },
     {
      "chains": "B",
@@ -71569,16 +71569,16 @@
    "resolution": 3.27,
    "entities": [
     {
-     "chains": "B",
+     "chains": "R",
      "refs": [
       {
        "db": "UniProt",
-       "accession": "P62873",
-       "key": "UniProt|P62873"
+       "accession": "P28223",
+       "key": "UniProt|P28223"
       }
      ],
      "type": "Protein",
-     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+     "description": "5-hydroxytryptamine receptor 2A"
     },
     {
      "chains": "A",
@@ -71603,18 +71603,6 @@
      "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1,Guanine nucleotide-binding protein G(s) subunit alpha isoforms short,Guanine nucleotide-binding protein G(q) subunit alpha"
     },
     {
-     "chains": "R",
-     "refs": [
-      {
-       "db": "UniProt",
-       "accession": "P28223",
-       "key": "UniProt|P28223"
-      }
-     ],
-     "type": "Protein",
-     "description": "5-hydroxytryptamine receptor 2A"
-    },
-    {
      "chains": "C",
      "refs": [
       {
@@ -71625,6 +71613,18 @@
      ],
      "type": "Protein",
      "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
     }
    ],
    "ligands": [
@@ -71682,16 +71682,16 @@
    "resolution": 2.98,
    "entities": [
     {
-     "chains": "R",
+     "chains": "B",
      "refs": [
       {
        "db": "UniProt",
-       "accession": "P28223",
-       "key": "UniProt|P28223"
+       "accession": "P62873",
+       "key": "UniProt|P62873"
       }
      ],
      "type": "Protein",
-     "description": "5-hydroxytryptamine receptor 2A"
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
     },
     {
      "chains": "A",
@@ -71716,6 +71716,18 @@
      "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1,Guanine nucleotide-binding protein G(s) subunit alpha isoforms short,Guanine nucleotide-binding protein G(q) subunit alpha"
     },
     {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P28223",
+       "key": "UniProt|P28223"
+      }
+     ],
+     "type": "Protein",
+     "description": "5-hydroxytryptamine receptor 2A"
+    },
+    {
      "chains": "C",
      "refs": [
       {
@@ -71726,28 +71738,16 @@
      ],
      "type": "Protein",
      "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
-    },
-    {
-     "chains": "B",
-     "refs": [
-      {
-       "db": "UniProt",
-       "accession": "P62873",
-       "key": "UniProt|P62873"
-      }
-     ],
-     "type": "Protein",
-     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
     }
    ],
    "ligands": [
     {
-     "ligand_id": "A1ELA",
-     "description": "(2~{R})-1-(4-iodanyl-2,5-dimethoxy-phenyl)-~{N}-[(2-methoxyphenyl)methyl]propan-2-amine"
-    },
-    {
      "ligand_id": "CLR",
      "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "A1ELA",
+     "description": "(2~{R})-1-(4-iodanyl-2,5-dimethoxy-phenyl)-~{N}-[(2-methoxyphenyl)methyl]propan-2-amine"
     }
    ],
    "primary_citation": {
@@ -80046,18 +80046,6 @@
      "description": "TonB-dependent receptor"
     },
     {
-     "chains": "B,D",
-     "refs": [
-      {
-       "db": "UniProt",
-       "accession": "P06702",
-       "key": "UniProt|P06702"
-      }
-     ],
-     "type": "Protein",
-     "description": "Protein S100-A9"
-    },
-    {
      "chains": "A,C",
      "refs": [
       {
@@ -80068,6 +80056,18 @@
      ],
      "type": "Protein",
      "description": "Protein S100-A8"
+    },
+    {
+     "chains": "B,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P06702",
+       "key": "UniProt|P06702"
+      }
+     ],
+     "type": "Protein",
+     "description": "Protein S100-A9"
     }
    ],
    "ligands": [
@@ -104173,18 +104173,6 @@
    "resolution": 3.09,
    "entities": [
     {
-     "chains": "E",
-     "refs": [
-      {
-       "db": "UniProt",
-       "accession": "P75958",
-       "key": "UniProt|P75958"
-      }
-     ],
-     "type": "Protein",
-     "description": "Lipoprotein-releasing system transmembrane protein LolE"
-    },
-    {
      "chains": "D,F",
      "refs": [
       {
@@ -104209,6 +104197,18 @@
      "description": "Outer-membrane lipoprotein LolB"
     },
     {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P75958",
+       "key": "UniProt|P75958"
+      }
+     ],
+     "type": "Protein",
+     "description": "Lipoprotein-releasing system transmembrane protein LolE"
+    },
+    {
      "chains": "C",
      "refs": [
       {
@@ -104223,12 +104223,12 @@
    ],
    "ligands": [
     {
-     "ligand_id": "PLM",
-     "description": "PALMITIC ACID"
-    },
-    {
      "ligand_id": "Z41",
      "description": "(2S)-3-hydroxypropane-1,2-diyl dihexadecanoate"
+    },
+    {
+     "ligand_id": "PLM",
+     "description": "PALMITIC ACID"
     }
    ],
    "primary_citation": {
@@ -149046,6 +149046,170 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9vks": {
+  "ref": {
+   "title": "Cryo-EM structure of F-ATP synthase c-ring from Mycobacteroides abscessus (Backbone)",
+   "first_published": "2026-01-14",
+   "keywords": [
+    "Hydrolase",
+    "ATP synthase",
+    "membrane protein",
+    "mycobacterium abscessus",
+    "mycobacterial",
+    "c-ring",
+    "nontuberculous mycobacteria"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Fong, T.C.",
+    "Saw, W.-G.",
+    "Mathiyazakan, V.",
+    "Wong, C.F.",
+    "Grueber, G."
+   ],
+   "resolution": 5.61,
+   "entities": [
+    {
+     "chains": "A,B,C,D,E,F,G,H,I",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "B1MLV7",
+       "key": "UniProt|B1MLV7"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP synthase subunit c"
+    }
+   ],
+   "primary_citation": {
+    "title": "The Mycobacterium abscessus F-ATP synthase structure reveals mechanistic elements enabling rational drug design to combat NTM lung disease.",
+    "journal": "Structure",
+    "DOI": "10.1016/j.str.2025.12.005",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "G"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "H"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "I"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "G",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "H",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "I",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9vl3": {
   "ref": {
    "title": "Cryo-EM structure of human lipid phosphate phosphatase 1 complexed with PO4 in nanodiscs",
@@ -152510,6 +152674,120 @@
    }
   ],
   "added": "2026-12-23",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9vvo": {
+  "ref": {
+   "title": "cryo-EM structure of gastric proton pump bound to YK01",
+   "first_published": "2026-01-14",
+   "keywords": [
+    "P-type ATPase",
+    "transporters",
+    "gastric",
+    "P-CABs",
+    "proton pump",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Saito, H.",
+    "Abe, K."
+   ],
+   "resolution": 2.66,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A8D1T4M7",
+       "key": "UniProt|A0A8D1T4M7"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium/potassium-transporting ATPase subunit alpha"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P18434",
+       "key": "UniProt|P18434"
+      }
+     ],
+     "type": "Protein",
+     "description": "Potassium-transporting ATPase subunit beta"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PCW",
+     "description": "1,2-DIOLEOYL-SN-GLYCERO-3-PHOSPHOCHOLINE"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "A1MA7",
+     "description": "YK01-b"
+    },
+    {
+     "ligand_id": "BEF",
+     "description": "BERYLLIUM TRIFLUORIDE ION"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Design, synthesis, and structural analysis of an inhibitor of the gastric proton pump with a diaza-tricyclic skeleton.",
+    "journal": "Org.Biomol.Chem.",
+    "DOI": "10.1039/d5ob01828e",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -186881,6 +187159,92 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9z0e": {
+  "ref": {
+   "title": "Structure of disulfide-crosslinked S. cerevisiae Hrd1 dimer bound to one copy of Hrd3 in MSP1D1 nanodisc",
+   "first_published": "2026-01-14",
+   "keywords": [
+    "MEMBRANE PROTEIN",
+    "Hrd1 ubiquitin ligase",
+    "Hrd3",
+    "MSP1D1 nanodisc"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Pisa, R.",
+    "Rapoport, T.A."
+   ],
+   "resolution": 3.7,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q05787",
+       "key": "UniProt|Q05787"
+      }
+     ],
+     "type": "Protein",
+     "description": "ERAD-associated E3 ubiquitin-protein ligase component HRD3"
+    },
+    {
+     "chains": "B,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q08109",
+       "key": "UniProt|Q08109"
+      }
+     ],
+     "type": "Protein",
+     "description": "ERAD-associated E3 ubiquitin-protein ligase HRD1"
+    }
+   ],
+   "primary_citation": {
+    "title": "Lipid bilayer thinning near a ubiquitin ligase selects ER membrane proteins for degradation",
+    "journal": "bioarchive",
+    "DOI": "10.1101/2025.10.31.685944",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9z1w": {
   "ref": {
    "title": "Cryo-EM structure of human TRPM4 channel in complex with calcium and TPPO at 37 degrees Celsius (consensus)",
@@ -196712,6 +197076,248 @@
    }
   ],
   "added": "2026-12-24",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9zpo": {
+  "ref": {
+   "title": "Cryo-EM structure of KCa3.1_I/calmodulin channel in complex with SKA31.",
+   "first_published": "2026-01-14",
+   "keywords": [
+    "Intermediate conductance calcium-activated potassium channel",
+    "Ion channel",
+    "Calmodulin binding protein",
+    "TRANSPORT PROTEIN",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Nam, Y.W.",
+    "Zhang, M."
+   ],
+   "resolution": 3.67,
+   "entities": [
+    {
+     "chains": "E,F,G,H",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0DP23",
+       "key": "UniProt|P0DP23"
+      }
+     ],
+     "type": "Protein",
+     "description": "Calmodulin-1"
+    },
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O15554",
+       "key": "UniProt|O15554"
+      }
+     ],
+     "type": "Protein",
+     "description": "Intermediate conductance calcium-activated potassium channel protein 4"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1C3Q",
+     "description": "naphtho[1,2-d][1,3]thiazol-2-amine"
+    },
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for the subtype-selective activation of K Ca 3.1 channels.",
+    "journal": "Structure",
+    "DOI": "10.1016/j.str.2026.04.010",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9zpz": {
+  "ref": {
+   "title": "CNGA1 channel intermediate state in nanodisc with brain PIP2 cGMP-bound",
+   "first_published": "2026-01-14",
+   "keywords": [
+    "Cyclic nucleotide-gated channel",
+    "Rod photoreceptor",
+    "CNGA1",
+    "Ion channel",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Park, T.",
+    "Nimigean, C.M."
+   ],
+   "resolution": 2.64,
+   "entities": [
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P29973",
+       "key": "UniProt|P29973"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cyclic nucleotide-gated channel alpha-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PCG",
+     "description": "CYCLIC GUANOSINE MONOPHOSPHATE"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "PCW",
+     "description": "1,2-DIOLEOYL-SN-GLYCERO-3-PHOSPHOCHOLINE"
+    },
+    {
+     "ligand_id": "PT5",
+     "description": "[(2R)-1-octadecanoyloxy-3-[oxidanyl-[(1R,2R,3S,4R,5R,6S)-2,3,6-tris(oxidanyl)-4,5-diphosphonooxy-cyclohexyl]oxy-phospho\nryl]oxy-propan-2-yl] (8Z)-icosa-5,8,11,14-tetraenoate"
+    },
+    {
+     "ligand_id": "K",
+     "description": "POTASSIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "PIP2 Binding at Allosteric Site Blocks Activation in Human Rod CNG Channels.",
+    "journal": "Biorxiv",
+    "DOI": "10.64898/2025.12.19.695557",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
