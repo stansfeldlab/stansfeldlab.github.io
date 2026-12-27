@@ -37,7 +37,7 @@ LANES = 2
 SLOTS = 7            # as max-parallel for a fill run in memprotmd-systems.yml
 MACHINES = 18
 WEEKLY_FROM = '2026-08-05'
-LARGE = 4000
+LARGE = 2000
 BUCKET = 'https://memprotmd-data.s3.eu-north-1.amazonaws.com/pdb/pdb_0000%s/metadata.json'
 TITLE = 'MemProtMD fill: '
 
