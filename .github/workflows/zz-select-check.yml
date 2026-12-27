@@ -4,17 +4,18 @@ on:
     branches: [select-check]
 permissions:
   contents: read
+  actions: read
 jobs:
   look:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
         with:
           sparse-checkout: |
             zz
             .github/memprotmd
-            memprotmd/data/index.json
           sparse-checkout-cone-mode: false
       - run: pip install -q --break-system-packages numpy scipy pyyaml
-      - run: python3 zz/local.py
+      - env: { GH_TOKEN: '${{ github.token }}' }
+        run: gh run download 52077342537 -R $GITHUB_REPOSITORY -n systems -D art && python3 zz/rebuilt.py
