@@ -13091,6 +13091,115 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "21ag": {
+  "ref": {
+   "title": "LY334370-bound serotonin 1F (5-HT1F) receptor-miniGoA protein complex",
+   "first_published": "2026-04-08",
+   "keywords": [
+    "MEMBRANE PROTEIN/IMMUNE SYSTEM",
+    "MEMBRANE PROTEIN-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Cao, C.",
+    "Ji, Z.",
+    "Wang, Y."
+   ],
+   "resolution": 3.13,
+   "entities": [
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P30939",
+       "key": "UniProt|P30939"
+      }
+     ],
+     "type": "Protein",
+     "description": "5-hydroxytryptamine receptor 1F"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P09471",
+       "key": "UniProt|P09471"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(o) subunit alpha"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1E2G",
+     "description": "4-fluoranyl-~{N}-[3-(1-methylpiperidin-4-yl)-1~{H}-indol-5-yl]benzamide"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of LY334370 recognition and selectivity at the 5-HT 1F receptor.",
+    "journal": "Biochem.Biophys.Res.Commun.",
+    "DOI": "10.1016/j.bbrc.2026.153313",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "21de": {
   "ref": {
    "title": "MsSzR methanogenic Schizorhodopsin",
@@ -35385,6 +35494,80 @@
     "tm_beta": 0,
     "source": "screen"
    },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "28vj": {
+  "ref": {
+   "title": "NorA bound to miniprotein I-23",
+   "first_published": "2026-04-08",
+   "keywords": [
+    "Multidrug efflux transporter",
+    "efflux pump inhibitor",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Lamon, G.",
+    "Mishra, P.",
+    "Chazin-Gray, A.",
+    "Baker, D.",
+    "Traaseth, N.J."
+   ],
+   "resolution": 2.79,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABE7",
+       "key": "UniProt|P0ABE7"
+      },
+      {
+       "db": "UniProt",
+       "accession": "Q5HHX4",
+       "key": "UniProt|Q5HHX4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Quinolone resistance protein NorA,Soluble cytochrome b562"
+    },
+    {
+     "chains": "A",
+     "refs": [],
+     "type": "Protein",
+     "description": "I23 miniprotein"
+    }
+   ],
+   "primary_citation": {
+    "title": "To Be Published",
+    "journal": "To Be Published",
+    "DOI": "10.1038/s41467-026-79374-z"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
    {
     "chainID": "B",
     "type": "membrane spanning",
@@ -63566,6 +63749,129 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9jb7": {
+  "ref": {
+   "title": "Multidrug resistance-associated protein 2 in complex with SN-38G",
+   "first_published": "2026-04-08",
+   "keywords": [
+    "ATP-binding cassette transporter",
+    "MEMBRANE PROTEIN",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Yun, C.H.",
+    "Zhao, P."
+   ],
+   "resolution": 3.55,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q92887",
+       "key": "UniProt|Q92887"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding cassette sub-family C member 2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1EIW",
+     "description": "SN38 glucuronide"
+    }
+   ],
+   "primary_citation": {
+    "title": "Multidrug resistance-associated protein 2 in complex with SN-38G",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 15,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9jkh": {
+  "ref": {
+   "title": "SLC6A3 apo",
+   "first_published": "2026-04-08",
+   "keywords": [
+    "membrane protein"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, S.S."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q01959",
+       "key": "UniProt|Q01959"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium-dependent dopamine transporter"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular basis for the dopamine reuptake and inhibition mechanism of human dopamine transporter.",
+    "journal": "Structure",
+    "DOI": "10.1016/j.str.2026.05.005",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9k6x": {
   "ref": {
    "title": "Structural and functional basis of antinociceptive action of conotoxin AoIA at the noradrenaline transporter",
@@ -66073,6 +66379,112 @@
    }
   ],
   "added": "2026-12-26",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9mzr": {
+  "ref": {
+   "title": "cryoEM structure of GluK2 LBD-TMD bound to BPAM344 and glutamate in the non-active state",
+   "first_published": "2026-04-08",
+   "keywords": [
+    "Synapse",
+    "glutamate",
+    "cryoEM",
+    "STRUCTURAL PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhou, C.",
+    "Tajima, N."
+   ],
+   "resolution": 3.93,
+   "entities": [
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P42260",
+       "key": "UniProt|P42260"
+      }
+     ],
+     "type": "Protein",
+     "description": "Glutamate receptor ionotropic, kainate 2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "GLU",
+     "description": "GLUTAMIC ACID"
+    },
+    {
+     "ligand_id": "2J9",
+     "description": "4-cyclopropyl-7-fluoro-3,4-dihydro-2H-1,2,4-benzothiadiazine 1,1-dioxide"
+    }
+   ],
+   "primary_citation": {
+    "title": "cryoEM structure of GluK2 LBD-TMD bound to BPAM344 and glutamate in the non-active state",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -72909,6 +73321,82 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9p24": {
+  "ref": {
+   "title": "Structure of human cardiac sodium channel Nav1.5 in intermediate open state",
+   "first_published": "2026-04-08",
+   "keywords": [
+    "Voltage gated sodium channel",
+    "Nav1.5",
+    "Ion Transport",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Biswas, R.",
+    "Chinthalapudi, K."
+   ],
+   "resolution": 3.48,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q14524",
+       "key": "UniProt|Q14524"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium channel protein type 5 subunit alpha"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "9Z9",
+     "description": "(3beta,14beta,17beta,25R)-3-[4-methoxy-3-(methoxymethyl)butoxy]spirost-5-en"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural and functional mechanisms underlying activation gate dynamics and IFM motif accessibility in human Na v 1.5.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-026-69672-x",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 24,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -97066,6 +97554,74 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9sqh": {
+  "ref": {
+   "title": "Cryo-EM structure of the Arabidopsis thaliana CAT4 transporter in the outward-open apo state (without synthetic nanobody)",
+   "first_published": "2026-04-08",
+   "keywords": [
+    "cationic amino acid transporter",
+    "APC fold",
+    "LeuT fold",
+    "cholesterol",
+    "outward-open state",
+    "cationic amino acids",
+    "SLC7",
+    "MEMBRANE PROTEIN",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Kolokouris, D.",
+    "Zeng, Y.C.",
+    "Newstead, S."
+   ],
+   "resolution": 4.23,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8W4K3",
+       "key": "UniProt|Q8W4K3"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cationic amino acid transporter 4, vacuolar"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for pH-responsive amino acid transport via SLC7A4.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-026-70956-5",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9st9": {
   "ref": {
    "title": "CryoEM structure of native quinol dependent Nitric Oxide Reductase at pH 6.5",
@@ -104798,6 +105354,182 @@
    }
   ],
   "added": "2026-12-26",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9ua0": {
+  "ref": {
+   "title": "Cryo-EM structure of cyanobacterial bicarbonate transporter CmpBCD in the presence of nitrate",
+   "first_published": "2026-04-08",
+   "keywords": [
+    "ABC transporter",
+    "bicarbonate importer",
+    "membrane transporter",
+    "nitrate binding",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Li, Q.Y.",
+    "Li, B.",
+    "Zhou, C.Z.",
+    "Jiang, Y.L."
+   ],
+   "resolution": 3.39,
+   "entities": [
+    {
+     "chains": "D",
+     "refs": [],
+     "type": "Protein",
+     "description": "CmpD"
+    },
+    {
+     "chains": "C",
+     "refs": [],
+     "type": "Protein",
+     "description": "CmpC"
+    },
+    {
+     "chains": "A,B",
+     "refs": [],
+     "type": "Protein",
+     "description": "CmpB"
+    }
+   ],
+   "primary_citation": {
+    "title": "The molecular mechanism of the cyanobacterial bicarbonate importer CmpABCD activated by the intracellular nitrate.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-026-72153-w",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9ua1": {
+  "ref": {
+   "title": "Cryo-EM structure of cyanobacterial bicarbonate transporter CmpBCD in complex with ATP",
+   "first_published": "2026-04-08",
+   "keywords": [
+    "ABC transporter",
+    "bicarbonate importer",
+    "membrane transporter",
+    "nitrate binding",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Li, Q.Y.",
+    "Li, B.",
+    "Zhou, C.Z.",
+    "Jiang, Y.L."
+   ],
+   "resolution": 3.15,
+   "entities": [
+    {
+     "chains": "D",
+     "refs": [],
+     "type": "Protein",
+     "description": "CmpD"
+    },
+    {
+     "chains": "C",
+     "refs": [],
+     "type": "Protein",
+     "description": "CmpC"
+    },
+    {
+     "chains": "A,B",
+     "refs": [],
+     "type": "Protein",
+     "description": "CmpB"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ATP",
+     "description": "ADENOSINE-5'-TRIPHOSPHATE"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "The molecular mechanism of the cyanobacterial bicarbonate importer CmpABCD activated by the intracellular nitrate.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-026-72153-w",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -129629,6 +130361,162 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9w3z": {
+  "ref": {
+   "title": "Cryo-EM structure of the 4:4 Lac1-Lip1 complex",
+   "first_published": "2026-04-08",
+   "keywords": [
+    "Complex",
+    "Transferase"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Xie, T.",
+    "Gong, X."
+   ],
+   "resolution": 3.36,
+   "entities": [
+    {
+     "chains": "B,D,F,H",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q03579",
+       "key": "UniProt|Q03579"
+      }
+     ],
+     "type": "Protein",
+     "description": "Ceramide synthase subunit LIP1"
+    },
+    {
+     "chains": "A,C,E,G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P28496",
+       "key": "UniProt|P28496"
+      }
+     ],
+     "type": "Protein",
+     "description": "Ceramide synthase LAC1"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural and functional dissection of a higher-order oligomerization interface in yeast ceramide synthase.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-026-71272-8",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "G"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "H"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "G",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "H",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
     "tm_beta": 0,
     "source": "screen"
    }
