@@ -1,0 +1,13 @@
+preset	organisms	upper	lower	status	entries_27dec2026	note
+gram_negative_inner	diderm bacteria	POPE:75 POPG:20 CARD:5	same	in use	1289	SOURCES in physiological.py
+gram_negative_outer	diderm bacteria	KLA:1	POPE:75 POPG:20 CARD:5	in use	551	SOURCES in physiological.py
+mammalian_plasma	mammals	POPC:35 SSM1:25 CHL1:40	POPE:25 POPC:17 POPS:15 POP2:3 CHL1:40	proposed	3887	PIP2 has no source; cholesterol's split between leaflets is disputed
+er	animals	POPC:55 POPE:20 POPI:10 POPS:7 CHL1:8	same	proposed	459 with Golgi	
+golgi	animals	as er	as er	proposed, approximate	with er	short of cholesterol and SM for trans-Golgi proteins
+mitochondrial_inner	animals	POPC:43 POPE:43 CARD:14	same	proposed	198	
+mitochondrial_outer	animals, fungi	POPC:46 POPE:35 POPI:14 CARD:5	same	proposed, new	95	yeast measurement, scaled to 100; no rule assigns this membrane yet
+bacillus_plasma	Bacillus	POPG:70 POPE:25 CARD:5	same	proposed, new	part of 371 Gram-positive	growing cells; changes with growth phase
+staphylococcus_plasma	Staphylococcus	-	-	pending	part of 371 Gram-positive	needs lysyl-PG
+other Gram-positive	Streptomyces, mycobacteria and others	-	-	pending	part of 371 Gram-positive	own lipids; no source yet
+yeast_plasma	yeasts	-	-	pending	not counted	needs ergosterol and inositol sphingolipids (IPC, MIPC, M(IP)2C)
+other animals, plants, algae, archaea	-	-	-	pending	see issue 255	no source yet
