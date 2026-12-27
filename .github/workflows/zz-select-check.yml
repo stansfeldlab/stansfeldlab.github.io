@@ -22,4 +22,4 @@ jobs:
           sparse-checkout-cone-mode: false
       - run: pip install -q --break-system-packages numpy scipy pyyaml
       - env: { GH_TOKEN: '${{ github.token }}', K: '${{ matrix.k }}' }
-        run: python3 zz/look.py
+        run: python3 zz/cterm.py
