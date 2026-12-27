@@ -1,16 +1,16 @@
-import json,collections,re
-R=[json.loads(l) for l in open('art/physiological-assignments.jsonl') if l.strip()]
-C=collections.defaultdict(collections.Counter); org=collections.defaultdict(collections.Counter)
-for r in R:
-    if r['preset'] or r.get('draft_preset'): continue
-    ev=[e for e in r['evidence'] if 'reason' in e]
-    if not ev: C['no evidence'][r['reason']]+=1; continue
-    lin={x for e in ev for x in e.get('lineage') or []}
-    k='Archaea' if 'Archaea' in lin else 'Viruses' if 'Viruses' in lin else 'Bacteria' if 'Bacteria' in lin and 'Eukaryota' not in lin else 'Metazoa' if 'Metazoa' in lin else 'other Eukaryota' if 'Eukaryota' in lin else '?'
-    ls={re.sub(r'\s+',' ',l) for e in ev for l in e.get('locations') or [] if 'membrane' in l.lower()} or {'(none)'}
-    for l in ls: C[k][l]+=1
-    C[k]['TOTAL']+=1
-    for o in {(e.get('organism') or '?').split(' (')[0] for e in ev}: org[k][o]+=1
-    if any('thylakoid' in l.lower() for l in ls): org['thylakoid '+k][sorted((e.get('organism') or '?').split(' (')[0] for e in ev)[0]]+=1
-for k in C: print('RR',k,C[k].most_common(26))
-for k in org: print('RR org',k,org[k].most_common(22))
+import urllib.request,re,collections,time,json
+from concurrent.futures import ThreadPoolExecutor
+B='https://memprotmd-data.s3.eu-north-1.amazonaws.com/'
+def get(u):
+    for w in(1,4,9):
+        try: return urllib.request.urlopen(u,timeout=60).read().decode()
+        except urllib.error.HTTPError as e:
+            if e.code<500: return 'HTTP %d %s'%(e.code,e.read()[:200])
+        except Exception as e: last=str(e)
+        time.sleep(w)
+    return 'ERR '+last
+print('RR list',get(B+'?list-type=2&max-keys=3')[:600])
+for p in('pdb/pdb_00009zez/','pdb/pdb_00007in1/'): print('RR sub',get(B+'?list-type=2&prefix='+p+'&max-keys=5')[:300])
+for p in('pdb_00007in1','pdb_000010ac'):
+    m=json.loads(get(B+'pdb/'+p+'/metadata.json')); print('RR meta',p,json.dumps(m)[:900]); 
+    print('RR ds',get(B+'pdb/'+p+'/ccd2md/dppc/metadata.json')[:1800].replace('\n',' '))
