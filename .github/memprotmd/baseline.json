@@ -28693,6 +28693,102 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "27tm": {
+  "ref": {
+   "title": "GRM1-Acc State Conformation 2",
+   "first_published": "2026-06-24",
+   "keywords": [
+    "Receptor",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Lu, Y.",
+    "Wen, T.L.",
+    "Shen, Y.Q.",
+    "Yang, X."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "X,Y",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q13255",
+       "key": "UniProt|Q13255"
+      }
+     ],
+     "type": "Protein",
+     "description": "Metabotropic glutamate receptor 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1EX5",
+     "description": "N-[4-(trifluoromethyl)-1,3-oxazol-2-yl]-9H-xanthene-9-carboxamide"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "CL",
+     "description": "CHLORIDE ION"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "GGL",
+     "description": "GAMMA-L-GLUTAMIC ACID"
+    }
+   ],
+   "primary_citation": {
+    "title": "G protein selectivity in group I metabotropic glutamate receptors.",
+    "journal": "Sci Adv",
+    "DOI": "10.1126/sciadv.aee0044",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "X"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "Y"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "X",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "Y",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "28fb": {
   "ref": {
    "title": "Refined structure of human Frizzled5 by fiducial-assisted cryo-EM and focused RBMC",
@@ -32895,6 +32991,112 @@
    }
   ],
   "added": "2026-12-24",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "30kh": {
+  "ref": {
+   "title": "Structure of human Trpm4 in native lipid vesicles at 8 degrees celsius",
+   "first_published": "2026-06-24",
+   "keywords": [
+    "ion channel",
+    "TRP",
+    "transmembrane protein",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Schneiter, D.",
+    "Ekundayo, B.",
+    "Stahlberg, H.",
+    "Abriel, H."
+   ],
+   "resolution": 3.7,
+   "entities": [
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8TD43",
+       "key": "UniProt|Q8TD43"
+      }
+     ],
+     "type": "Protein",
+     "description": "Transient receptor potential cation channel subfamily M member 4"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Temperature-dependent ligand relocation reveals plasticity of TRPM4 inhibition.",
+    "journal": "Biorxiv",
+    "DOI": "10.64898/2026.05.13.724805",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -46572,6 +46774,194 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9hn1": {
+  "ref": {
+   "title": "OmpK35 in complex with bacteriocin KlebG",
+   "first_published": "2026-06-24",
+   "keywords": [
+    "Outer membrane protein",
+    "bacteriocin",
+    "complex",
+    "receptor",
+    "toxin",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Webby, M.N.",
+    "Kleanthous, C.",
+    "Sun, A.",
+    "Housden, N.G."
+   ],
+   "resolution": 3.4,
+   "entities": [
+    {
+     "chains": "D",
+     "refs": [],
+     "type": "Protein",
+     "description": "KlebG"
+    },
+    {
+     "chains": "A,B,C",
+     "refs": [],
+     "type": "Protein",
+     "description": "OmpK35"
+    }
+   ],
+   "primary_citation": {
+    "title": "to be determined at a later date",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 16,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 16,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 16,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9hn2": {
+  "ref": {
+   "title": "OmpK35 in complex with bacteriocin KlebG",
+   "first_published": "2026-06-24",
+   "keywords": [
+    "Outer membrane protein",
+    "bacteriocin",
+    "complex",
+    "receptor",
+    "toxin",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Webby, M.N.",
+    "Kleanthous, C.",
+    "Sun, A.",
+    "Housden, N.G."
+   ],
+   "resolution": 3.5,
+   "entities": [
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P09883",
+       "key": "UniProt|P09883"
+      }
+     ],
+     "type": "Protein",
+     "description": "Klebicin G"
+    },
+    {
+     "chains": "A,B,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "D6PM14",
+       "key": "UniProt|D6PM14"
+      }
+     ],
+     "type": "Protein",
+     "description": "OmpK35 porin"
+    }
+   ],
+   "primary_citation": {
+    "title": "OmpK35 in complex with bacteriocin KlebG",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 16,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 16,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 16,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9i4y": {
   "ref": {
    "title": "Toxoplasma gondii cytochrome c oxidase from the respiratory supercomplex III2-IV",
@@ -48157,6 +48547,69 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9l38": {
+  "ref": {
+   "title": "Structure of ENBT1 in the apo state",
+   "first_published": "2026-06-24",
+   "keywords": [
+    "ENBT1",
+    "SLC43A3",
+    "amino acid transporter",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Yin, Y.X.",
+    "Ding, D.",
+    "Lu, Y.S."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8NBI5",
+       "key": "UniProt|Q8NBI5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Equilibrative nucleobase transporter 1"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structures of the neutral amino acid transporter LAT4 provide insights into antitumor effects of its inhibitor tubeimoside-1.",
+    "journal": "Embo J.",
+    "DOI": "10.1038/s44318-026-00786-0",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9ltt": {
   "ref": {
    "title": "Cryo-EM structure of Rhizobium etli MprF complexed with Lys-N-tRNA(Lys)",
@@ -48405,6 +48858,126 @@
    }
   ],
   "added": "2026-12-26",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9mak": {
+  "ref": {
+   "title": "Cryo-EM structure of heteromeric Kir4.1/5.1 potassium channel in complex with Ehop-016",
+   "first_published": "2026-06-24",
+   "keywords": [
+    "kir4.1",
+    "kir5.1",
+    "membrane protein",
+    "EHop-016",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Ning, Y.",
+    "Ge, J.",
+    "Yu, J."
+   ],
+   "resolution": 3.37,
+   "entities": [
+    {
+     "chains": "B,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P78508",
+       "key": "UniProt|P78508"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-sensitive inward rectifier potassium channel 10"
+    },
+    {
+     "chains": "A,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9NPI9",
+       "key": "UniProt|Q9NPI9"
+      }
+     ],
+     "type": "Protein",
+     "description": "Inward rectifier potassium channel 16"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1EM5",
+     "description": "~{N}4-(9-ethylcarbazol-3-yl)-~{N}2-(3-morpholin-4-ylpropyl)pyrimidine-2,4-diamine"
+    },
+    {
+     "ligand_id": "K",
+     "description": "POTASSIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "CryoEM structure of a transmembrane protein",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -56190,6 +56763,153 @@
    }
   ],
   "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9phf": {
+  "ref": {
+   "title": "Vpb4Aa2 pore complex in C7 symmetry",
+   "first_published": "2026-06-24",
+   "keywords": [
+    "Vpb4",
+    "Vip4",
+    "bacterial toxin",
+    "pore-forming toxin",
+    "translocase",
+    "insecticidal",
+    "TOXIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wirawan, R.",
+    "Spicer, B.A.",
+    "Lupton, C.J.",
+    "Venugopal, H.",
+    "Berry, C.",
+    "Dunstone, M.A."
+   ],
+   "resolution": 2.2,
+   "entities": [
+    {
+     "chains": "A,B,C,D,E,F,G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "V9I0N3",
+       "key": "UniProt|V9I0N3"
+      }
+     ],
+     "type": "Protein",
+     "description": "Vip4"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for independent pore function of Vpb4 from Bacillus thuringiensis.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-026-74567-y",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "F"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "G"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 2,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 2,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 2,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 2,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 2,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 2,
+    "source": "screen"
+   },
+   {
+    "chainID": "G",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 2,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -93556,6 +94276,642 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9vi1": {
+  "ref": {
+   "title": "Structure of the Choline Transporter BetT under Acidic Conditions",
+   "first_published": "2026-06-24",
+   "keywords": [
+    "Membrane protein; Choline transporter; Trimer organization; LeuT fold",
+    "CHOLINE-BINDING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Shi, D.J.",
+    "Cheng, X.Q.",
+    "Jiang, W.X.",
+    "Xing, Q."
+   ],
+   "resolution": 3.33,
+   "entities": [
+    {
+     "chains": "A,B,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABC9",
+       "key": "UniProt|P0ABC9"
+      }
+     ],
+     "type": "Protein",
+     "description": "High-affinity choline transport protein"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural and Mechanistic insight into\nOsmosensation and Osmoregulation by the\nBacterial Choline Transporter BetT",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9vjn": {
+  "ref": {
+   "title": "Cryo-EM structure of TRP melastatin channel in the closed state",
+   "first_published": "2026-06-24",
+   "keywords": [
+    "TRP",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Kim, S.-H.",
+    "Park, H.",
+    "Lee, H.H."
+   ],
+   "resolution": 3.43,
+   "entities": [
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8R4D5",
+       "key": "UniProt|Q8R4D5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Transient receptor potential cation channel subfamily M member 8"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "Y01",
+     "description": "CHOLESTEROL HEMISUCCINATE"
+    },
+    {
+     "ligand_id": "POV",
+     "description": "(2S)-3-(hexadecanoyloxy)-2-[(9Z)-octadec-9-enoyloxy]propyl 2-(trimethylammonio)ethyl phosphate"
+    }
+   ],
+   "primary_citation": {
+    "title": "Symmetry-driven gating of TRPM8 by PIP 2 and menthol.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-026-75793-0",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9vjo": {
+  "ref": {
+   "title": "Cryo-EM structure of TRP melastatin channel in the intermediate 1 state",
+   "first_published": "2026-06-24",
+   "keywords": [
+    "TRP",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Kim, S.-H.",
+    "Park, H.",
+    "Lee, H.H."
+   ],
+   "resolution": 2.82,
+   "entities": [
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8R4D5",
+       "key": "UniProt|Q8R4D5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Transient receptor potential cation channel subfamily M member 8"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    },
+    {
+     "ligand_id": "PIO",
+     "description": "[(2R)-2-octanoyloxy-3-[oxidanyl-[(1R,2R,3S,4R,5R,6S)-2,3,6-tris(oxidanyl)-4,5-diphosphonooxy-cyclohexyl]oxy-phosphoryl]oxy-propyl] octanoate"
+    }
+   ],
+   "primary_citation": {
+    "title": "Symmetry-driven gating of TRPM8 by PIP 2 and menthol.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-026-75793-0",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9vjp": {
+  "ref": {
+   "title": "Cryo-EM structure of TRP melastatin channel in the intermediate 2 state",
+   "first_published": "2026-06-24",
+   "keywords": [
+    "TRP",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Kim, S.-H.",
+    "Park, H.",
+    "Lee, H.H."
+   ],
+   "resolution": 3.29,
+   "entities": [
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8R4D5",
+       "key": "UniProt|Q8R4D5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Transient receptor potential cation channel subfamily M member 8"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    },
+    {
+     "ligand_id": "PIO",
+     "description": "[(2R)-2-octanoyloxy-3-[oxidanyl-[(1R,2R,3S,4R,5R,6S)-2,3,6-tris(oxidanyl)-4,5-diphosphonooxy-cyclohexyl]oxy-phosphoryl]oxy-propyl] octanoate"
+    }
+   ],
+   "primary_citation": {
+    "title": "Symmetry-driven gating of TRPM8 by PIP 2 and menthol.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-026-75793-0",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9vjr": {
+  "ref": {
+   "title": "Cryo-EM structure of TRP melastatin channel with icilin",
+   "first_published": "2026-06-24",
+   "keywords": [
+    "TRP",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Kim, S.-H.",
+    "Park, H.",
+    "Lee, H.H."
+   ],
+   "resolution": 3.1,
+   "entities": [
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8R4D5",
+       "key": "UniProt|Q8R4D5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Transient receptor potential cation channel subfamily M member 8"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "KX7",
+     "description": "Icilin"
+    },
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    },
+    {
+     "ligand_id": "PIO",
+     "description": "[(2R)-2-octanoyloxy-3-[oxidanyl-[(1R,2R,3S,4R,5R,6S)-2,3,6-tris(oxidanyl)-4,5-diphosphonooxy-cyclohexyl]oxy-phosphoryl]oxy-propyl] octanoate"
+    }
+   ],
+   "primary_citation": {
+    "title": "Symmetry-driven gating of TRPM8 by PIP 2 and menthol.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-026-75793-0",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9vjt": {
+  "ref": {
+   "title": "Cryo-EM structure of MST-OR complex",
+   "first_published": "2026-06-24",
+   "keywords": [
+    "Complex",
+    "Agonist",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhao, C.",
+    "Fu, H.",
+    "Tian, X.W.",
+    "Cheng, L.",
+    "Yan, W.",
+    "Shao, Z.H."
+   ],
+   "resolution": 2.97,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P35372",
+       "key": "UniProt|P35372"
+      },
+      {
+       "db": "UniProt",
+       "accession": "Q9GV45",
+       "key": "UniProt|Q9GV45"
+      }
+     ],
+     "type": "Protein",
+     "description": "Mu-type opioid receptor,Oplophorus-luciferin 2-monooxygenase catalytic subunit"
+    },
+    {
+     "chains": "E",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1ESG",
+     "description": "Levomethadone"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of human receptor R2",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9vpm": {
   "ref": {
    "title": "AMG986-bound APLNR dimer in active state 2a in complex with Gi-protein",
@@ -96807,6 +98163,227 @@
    }
   ],
   "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9w8j": {
+  "ref": {
+   "title": "Transport and inhibition mechanisms of human glycine transporter 2",
+   "first_published": "2026-06-24",
+   "keywords": [
+    "GlyT2",
+    "membrane transport protein",
+    "Opiranserin",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wu, J.X.",
+    "Yu, Y.Z.",
+    "Ji, W.M."
+   ],
+   "resolution": 2.73,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9Y345",
+       "key": "UniProt|Q9Y345"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium- and chloride-dependent glycine transporter 2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1EF3",
+     "description": "4-butoxy-~{N}-[[4-(dimethylamino)oxan-4-yl]methyl]-3,5-dimethoxy-benzamide"
+    },
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    },
+    {
+     "ligand_id": "CL",
+     "description": "CHLORIDE ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Transport and inhibition mechanisms of human glycine transporter 2.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-026-71935-6",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9w8q": {
+  "ref": {
+   "title": "Transport and inhibition mechanisms of human glycine transporter 2",
+   "first_published": "2026-06-24",
+   "keywords": [
+    "GlyT2",
+    "membrane transport protein",
+    "Opiranserin",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wu, J.X.",
+    "Ji, W.M.",
+    "Yu, Y.Z."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9Y345",
+       "key": "UniProt|Q9Y345"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium- and chloride-dependent glycine transporter 2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1EF1",
+     "description": "~{N}-[[1-(dimethylamino)cyclopentyl]methyl]-3,5-dimethoxy-4-phenylmethoxy-benzamide"
+    }
+   ],
+   "primary_citation": {
+    "title": "Transport and inhibition mechanisms of human glycine transporter 2.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-026-71935-6",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9wc6": {
+  "ref": {
+   "title": "The structure of glycine transport 2 in complex with glycine",
+   "first_published": "2026-06-24",
+   "keywords": [
+    "Glycine transport 2",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wu, J.X.",
+    "jI, W.M.",
+    "Yu, Y.Z."
+   ],
+   "resolution": 3.1,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9Y345",
+       "key": "UniProt|Q9Y345"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium- and chloride-dependent glycine transporter 2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CL",
+     "description": "CHLORIDE ION"
+    },
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    },
+    {
+     "ligand_id": "GLY",
+     "description": "GLYCINE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Transport and inhibition mechanisms of human glycine transporter 2.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-026-71935-6",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -121236,6 +122813,439 @@
    }
   ],
   "added": "2026-12-24",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9zjt": {
+  "ref": {
+   "title": "PSI-IsiA Complex from Anabaena 7120",
+   "first_published": "2026-06-24",
+   "keywords": [
+    "Iron Stress Chlorophyll Photosystem I Complex",
+    "Photosynthesis",
+    "light harvesting"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Mazor, Y.M.",
+    "Maqdisi, R.M.",
+    "Gorski, C.G.",
+    "Pakrasi, H.P.",
+    "Biswas, S.B.",
+    "Niedzwiedzki, D.N."
+   ],
+   "resolution": 2.22,
+   "entities": [
+    {
+     "chains": "M",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8YNB0",
+       "key": "UniProt|Q8YNB0"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem I reaction center subunit XII"
+    },
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P58575",
+       "key": "UniProt|P58575"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem I reaction center subunit IV"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P58573",
+       "key": "UniProt|P58573"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem I reaction center subunit II"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A410",
+       "key": "UniProt|P0A410"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem I iron-sulfur center"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P58565",
+       "key": "UniProt|P58565"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem I P700 chlorophyll a apoprotein A2 1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P58576",
+       "key": "UniProt|P58576"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem I P700 chlorophyll a apoprotein A1"
+    },
+    {
+     "chains": "4,5,6,7",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8YQ35",
+       "key": "UniProt|Q8YQ35"
+      }
+     ],
+     "type": "Protein",
+     "description": "Iron stress-induced chlorophyll-binding protein"
+    },
+    {
+     "chains": "3",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A1Z4KKX7",
+       "key": "UniProt|A0A1Z4KKX7"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem II CP43 protein PsbC homolog"
+    },
+    {
+     "chains": "2",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A1Z4KKX9",
+       "key": "UniProt|A0A1Z4KKX9"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem II CP43 protein PsbC homolog"
+    },
+    {
+     "chains": "X",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P58566",
+       "key": "UniProt|P58566"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem I 4.8 kDa protein"
+    },
+    {
+     "chains": "K",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0ABR6S7R8",
+       "key": "UniProt|A0ABR6S7R8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem I reaction center subunit PsaK"
+    },
+    {
+     "chains": "J",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P58568",
+       "key": "UniProt|P58568"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem I reaction center subunit IX"
+    },
+    {
+     "chains": "I",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P58560",
+       "key": "UniProt|P58560"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem I reaction center subunit VIII"
+    },
+    {
+     "chains": "F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P58564",
+       "key": "UniProt|P58564"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem I reaction center subunit III"
+    },
+    {
+     "chains": "1",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A1Z4KKX8",
+       "key": "UniProt|A0A1Z4KKX8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosystem I reaction center subunit XI"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CLA",
+     "description": "CHLOROPHYLL A"
+    },
+    {
+     "ligand_id": "LUT",
+     "description": "(3R,3'R,6S)-4,5-DIDEHYDRO-5,6-DIHYDRO-BETA,BETA-CAROTENE-3,3'-DIOL"
+    },
+    {
+     "ligand_id": "BCR",
+     "description": "BETA-CAROTENE"
+    },
+    {
+     "ligand_id": "LMG",
+     "description": "1,2-DISTEAROYL-MONOGALACTOSYL-DIGLYCERIDE"
+    },
+    {
+     "ligand_id": "LMU",
+     "description": "DODECYL-ALPHA-D-MALTOSIDE"
+    },
+    {
+     "ligand_id": "LHG",
+     "description": "1,2-DIPALMITOYL-PHOSPHATIDYL-GLYCEROLE"
+    },
+    {
+     "ligand_id": "PQN",
+     "description": "PHYLLOQUINONE"
+    },
+    {
+     "ligand_id": "LMT",
+     "description": "DODECYL-BETA-D-MALTOSIDE"
+    },
+    {
+     "ligand_id": "CL0",
+     "description": "CHLOROPHYLL A ISOMER"
+    },
+    {
+     "ligand_id": "ECH",
+     "description": "beta,beta-caroten-4-one"
+    },
+    {
+     "ligand_id": "SF4",
+     "description": "IRON/SULFUR CLUSTER"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure of the PSI-IsiA supercomplex from Anabaena sp. PCC 7120 at 2.2 Angstroms Resolution.",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "1"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "2"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "3"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "4"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "5"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "6"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "7"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "I"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "J"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "K"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "X"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "1",
+    "type": "membrane spanning",
+    "tm_alpha": 9,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "2",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "3",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "4",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "5",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "6",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "7",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "I",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "J",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "K",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "X",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
