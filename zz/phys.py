@@ -1,15 +1,16 @@
-import json,collections
+import json,collections,re
 R=[json.loads(l) for l in open('art/physiological-assignments.jsonl') if l.strip()]
-print('RR n',len(R)); print('RR assigned',dict(collections.Counter(r['preset'] for r in R if r['preset'])))
-print('RR draft',dict(collections.Counter(r.get('draft_preset') for r in R if r.get('draft_preset'))))
-for k,v in collections.Counter(r['reason'] for r in R if not r['preset'] and not r.get('draft_preset')).most_common(30): print('RR why',v,k)
-sp=collections.Counter()
+C=collections.defaultdict(collections.Counter); org=collections.defaultdict(collections.Counter)
 for r in R:
-    if r.get('draft_preset')=='gram_positive_plasma': sp.update({(e.get('organism') or '?').split(' (')[0] for e in r['evidence'] if e.get('preset')})
-print('RR gp',sp.most_common(15))
-om=collections.Counter(); fu=collections.Counter()
-for r in R:
-    for e in r['evidence']:
-        l=[x.lower() for x in e.get('locations') or []]
-        if any('mitochondrion outer' in x for x in l): om[(e.get('lineage') and ('Metazoa' in e['lineage'] and 'animal' or 'other'))]+=1; break
-print('RR omm',dict(om))
+    if r['preset'] or r.get('draft_preset'): continue
+    ev=[e for e in r['evidence'] if 'reason' in e]
+    if not ev: C['no evidence'][r['reason']]+=1; continue
+    lin={x for e in ev for x in e.get('lineage') or []}
+    k='Archaea' if 'Archaea' in lin else 'Viruses' if 'Viruses' in lin else 'Bacteria' if 'Bacteria' in lin and 'Eukaryota' not in lin else 'Metazoa' if 'Metazoa' in lin else 'other Eukaryota' if 'Eukaryota' in lin else '?'
+    ls={re.sub(r'\s+',' ',l) for e in ev for l in e.get('locations') or [] if 'membrane' in l.lower()} or {'(none)'}
+    for l in ls: C[k][l]+=1
+    C[k]['TOTAL']+=1
+    for o in {(e.get('organism') or '?').split(' (')[0] for e in ev}: org[k][o]+=1
+    if any('thylakoid' in l.lower() for l in ls): org['thylakoid '+k][sorted((e.get('organism') or '?').split(' (')[0] for e in ev)[0]]+=1
+for k in C: print('RR',k,C[k].most_common(26))
+for k in org: print('RR org',k,org[k].most_common(22))
