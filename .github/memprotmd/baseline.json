@@ -13605,6 +13605,110 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "22gl": {
+  "ref": {
+   "title": "C5a bound C5aR1 in complex with beta-arrestin1",
+   "first_published": "2026-07-22",
+   "keywords": [
+    "C5aR2",
+    "GPCR",
+    "membrane protein",
+    "active",
+    "arrestin",
+    "C5a-desArg",
+    "MEMBRANE PROTEIN/IMMUNE SYSTEM",
+    "MEMBRANE PROTEIN-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Qin, J.",
+    "Cai, C.",
+    "Shan, M.",
+    "Zhang, Y."
+   ],
+   "resolution": 3.3,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P17870",
+       "key": "UniProt|P17870"
+      }
+     ],
+     "type": "Protein",
+     "description": "Beta-arrestin-1"
+    },
+    {
+     "chains": "L",
+     "refs": [],
+     "type": "Protein",
+     "description": "Fab30 light chain"
+    },
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "Fab30 heavy chain"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P21730",
+       "key": "UniProt|P21730"
+      }
+     ],
+     "type": "Protein",
+     "description": "C5a anaphylatoxin chemotactic receptor 1"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P01031",
+       "key": "UniProt|P01031"
+      }
+     ],
+     "type": "Protein",
+     "description": "C5a anaphylatoxin"
+    }
+   ],
+   "primary_citation": {
+    "title": "Atypical signaling, ligand recognition and selective agonist discovery of complement receptor C5aR2.",
+    "journal": "Cell Res.",
+    "DOI": "10.1038/s41422-026-01273-1",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "22gn": {
   "ref": {
    "title": "Btcap14 in apo state",
@@ -28451,6 +28555,134 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "28jl": {
+  "ref": {
+   "title": "Lid-engaged Complex: BAM bound BepA with lid engaged in membrane",
+   "first_published": "2026-07-22",
+   "keywords": [
+    "Metalloprotease",
+    "Outer membrane protein",
+    "Complex",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Fenn, K.L.",
+    "Ranson, N.A."
+   ],
+   "resolution": 3.6,
+   "entities": [
+    {
+     "chains": "F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P66948",
+       "key": "UniProt|P66948"
+      }
+     ],
+     "type": "Protein",
+     "description": "Beta-barrel assembly-enhancing protease"
+    },
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A937",
+       "key": "UniProt|P0A937"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamE"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0AC02",
+       "key": "UniProt|P0AC02"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamD"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A903",
+       "key": "UniProt|P0A903"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamC"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P77774",
+       "key": "UniProt|P77774"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamB"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A940",
+       "key": "UniProt|P0A940"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamA"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ZN",
+     "description": "ZINC ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "BAM-BepA complexes in outer membrane protein quality control.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-026-75227-x",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 14,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "28mc": {
   "ref": {
    "title": "Connexin 26 from L Paradoxa in GDN detergent - hemichannel focussed conformation 1",
@@ -32266,6 +32498,116 @@
    }
   ],
   "added": "2026-12-24",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "30tw": {
+  "ref": {
+   "title": "Crystal structure of Sphingobium lactosutens styrene-oxide isomerase with unknown ligand",
+   "first_published": "2026-07-22",
+   "keywords": [
+    "integral membrane protein",
+    "heme",
+    "LCP",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Bloch, Y.",
+    "Kovalev, K."
+   ],
+   "resolution": 1.696,
+   "entities": [
+    {
+     "chains": "A,B,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "T0HHY7",
+       "key": "UniProt|T0HHY7"
+      }
+     ],
+     "type": "Protein",
+     "description": "Styrene-oxide isomerase"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "LFA",
+     "description": "EICOSANE"
+    },
+    {
+     "ligand_id": "OLC",
+     "description": "(2R)-2,3-dihydroxypropyl (9Z)-octadec-9-enoate"
+    },
+    {
+     "ligand_id": "OLB",
+     "description": "(2S)-2,3-dihydroxypropyl (9Z)-octadec-9-enoate"
+    },
+    {
+     "ligand_id": "HEM",
+     "description": "PROTOPORPHYRIN IX CONTAINING FE"
+    },
+    {
+     "ligand_id": "SO4",
+     "description": "SULFATE ION"
+    },
+    {
+     "ligand_id": "CL",
+     "description": "CHLORIDE ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Crystal structure of Sphingobium lactosutens styrene-oxide isomerase",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -54934,6 +55276,142 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9pea": {
+  "ref": {
+   "title": "Cryo-EM structure of full-length human TRPV1 in complex with analgesic MSP20",
+   "first_published": "2026-07-22",
+   "keywords": [
+    "transient receptor potential V family member 1",
+    "TRP",
+    "channel",
+    "TRPV1",
+    "TRP channels",
+    "analgesic",
+    "MSP20",
+    "pain",
+    "analgesia",
+    "MEMBRANE PROTEIN",
+    "agonist",
+    "synthesis",
+    "vanilliod"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Neuberger, A.",
+    "Talyzina, I.A.",
+    "Romeo, I.",
+    "Aiello, F.",
+    "Maramai, S.",
+    "Alcaro, S.",
+    "Artese, A.",
+    "Brizzi, A.",
+    "Sobolevsky, A.I."
+   ],
+   "resolution": 2.6,
+   "entities": [
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8NER1",
+       "key": "UniProt|Q8NER1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Transient receptor potential cation channel subfamily V member 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1CHV",
+     "description": "3-(1-benzothiophen-2-yl)-N-[(4-hydroxy-3-methoxyphenyl)methyl]propanamide"
+    },
+    {
+     "ligand_id": "POV",
+     "description": "(2S)-3-(hexadecanoyloxy)-2-[(9Z)-octadec-9-enoyloxy]propyl 2-(trimethylammonio)ethyl phosphate"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "TRD",
+     "description": "TRIDECANE"
+    },
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Design, synthesis and structural mechanism of action of TRPV1 agonist MSP20 with long-lasting analgesic effect.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-026-74972-3",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9pew": {
   "ref": {
    "title": "Porcine ATP synthase with inhibitory protein IF1, DP-state",
@@ -55480,6 +55958,118 @@
   },
   "chains": [],
   "added": "2026-12-26",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9pt4": {
+  "ref": {
+   "title": "Cryo-EM structure of GPR84-Gi complex bound to OX04529",
+   "first_published": "2026-07-22",
+   "keywords": [
+    "GPCR",
+    "agonist",
+    "Membrane protein",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, X.",
+    "Zhang, C."
+   ],
+   "resolution": 3.03,
+   "entities": [
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9NQS5",
+       "key": "UniProt|Q9NQS5"
+      }
+     ],
+     "type": "Protein",
+     "description": "G-protein coupled receptor 84"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1CKT",
+     "description": "5-[3-[4-chloranyl-3-(trifluoromethyl)phenyl]propyl]-1-oxidanyl-pyridin-3-ol"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of GPR84-Gi complex bound to OX04529",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -92319,6 +92909,156 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9vwr": {
+  "ref": {
+   "title": "Cryo-EM structure of human noradrenaline transporter in complex with tesofensine",
+   "first_published": "2026-07-22",
+   "keywords": [
+    "Cryo-EM structure of human noradrenaline transporter in complex with tesofensine",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhao, Y.",
+    "Li, Y.",
+    "Meng, Y."
+   ],
+   "resolution": 2.9,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P23975",
+       "key": "UniProt|P23975"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium-dependent noradrenaline transporter"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1EA1",
+     "description": "Tesofensine"
+    },
+    {
+     "ligand_id": "CL",
+     "description": "CHLORIDE ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for pharmacotherapeutic action of triple reuptake inhibitors.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-025-66670-3",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9vws": {
+  "ref": {
+   "title": "Cryo-EM structure of human serotonin transporter in complex with tesofensine",
+   "first_published": "2026-07-22",
+   "keywords": [
+    "Cryo-EM structure of human serotonin transporter in complex with tesofensine",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhao, Y.",
+    "Li, Y.",
+    "Meng, Y."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P31645",
+       "key": "UniProt|P31645"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium-dependent serotonin transporter"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "Y01",
+     "description": "CHOLESTEROL HEMISUCCINATE"
+    },
+    {
+     "ligand_id": "A1EA1",
+     "description": "Tesofensine"
+    },
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    },
+    {
+     "ligand_id": "CL",
+     "description": "CHLORIDE ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for pharmacotherapeutic action of triple reuptake inhibitors.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-025-66670-3",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9vz2": {
   "ref": {
    "title": "7482-bound TAAR1-Gs protein complex",
@@ -92521,6 +93261,92 @@
    }
   ],
   "added": "2026-12-26",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9w37": {
+  "ref": {
+   "title": "Cryo-EM structure of vanadate-trapped LolDF in Acinetobacter baumannii",
+   "first_published": "2026-07-22",
+   "keywords": [
+    "Acinetobacter baumannii",
+    "LolFD",
+    "Nanodisc",
+    "vanadata-trapped",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, S.",
+    "Li, Y.",
+    "Liao, M."
+   ],
+   "resolution": 3.6,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [],
+     "type": "Protein",
+     "description": "LolF"
+    },
+    {
+     "chains": "C,D",
+     "refs": [],
+     "type": "Protein",
+     "description": "LolD"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "AOV",
+     "description": "ADP ORTHOVANADATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure and druggable conformation of the homodimeric lipoprotein transporter of Acinetobacter baumannii.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-026-72778-x",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -111469,6 +112295,129 @@
    }
   ],
   "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9yws": {
+  "ref": {
+   "title": "Human Sec61 complex bound to coibamide A",
+   "first_published": "2026-07-22",
+   "keywords": [
+    "Sec61",
+    "Coibamide",
+    "Endoplasmic reticulum",
+    "depsipeptide",
+    "PROTEIN TRANSPORT"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Park, E.",
+    "Wang, L."
+   ],
+   "resolution": 3.1,
+   "entities": [
+    {
+     "chains": "D",
+     "refs": [],
+     "type": "Protein",
+     "description": "Coibamide A"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P61619",
+       "key": "UniProt|P61619"
+      }
+     ],
+     "type": "Protein",
+     "description": "Protein transport protein Sec61 subunit alpha isoform 1"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P60468",
+       "key": "UniProt|P60468"
+      }
+     ],
+     "type": "Protein",
+     "description": "Protein transport protein Sec61 subunit beta"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P60059",
+       "key": "UniProt|P60059"
+      }
+     ],
+     "type": "Protein",
+     "description": "Protein transport protein Sec61 subunit gamma"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure-based design of Sec61 translocon targeting prodrugs minimize off-target toxicity.",
+    "journal": "Cell Chem Biol",
+    "DOI": "10.1016/j.chembiol.2026.05.006",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
