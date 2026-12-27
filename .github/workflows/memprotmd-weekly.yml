@@ -274,6 +274,12 @@ jobs:
           set -euo pipefail
           grep -E '^[1-9][0-9a-z]{3}$' weekly/continue.txt > ids.txt || true
           { echo "### CCD2MD DPPC builds"; echo; } >> "$GITHUB_STEP_SUMMARY"
+          # an entry published since the screen began (a week screened twice) is not built again
+          for id in $(cat ids.txt); do
+            code=$(curl -sI -o /dev/null -w '%{http_code}' --retry 4 "https://memprotmd-data.s3.eu-north-1.amazonaws.com/pdb/pdb_0000$id/metadata.json" || true)
+            if [ "$code" = 200 ]; then echo "$id is already published"; else echo "$id" >> new.txt; fi
+          done
+          touch new.txt; mv new.txt ids.txt
           # past weeks leave the larger ones for a local build or a second pass; the week's own new releases are built at any size
           if [ "$PAST" = true ]; then
             awk -F'\t' -v m="$LARGE" 'NR==1{for(i=1;i<=NF;i++)if($i=="built_residues")c=i} NR>1&&c&&$c+0>m{print $1"\t"$c}' weekly/insertion.tsv \
