@@ -36,7 +36,10 @@ import os
 import re
 import sys
 import tempfile
-from concurrent.futures import ProcessPoolExecutor
+import time
+import urllib.error
+import urllib.request
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 
 import numpy as np
 
@@ -419,6 +422,45 @@ def path_rules(site, pid):
     return not PIGMENTS & {str(l.get('ligand_id')).upper() for l in ref.get('ligands') or []}, is_channel(ref)
 
 
+def has_static(pid):
+    """Whether a simulated entry also has a CCD2MD system on the site; None if the bucket did not answer."""
+    for wait in (1, 4, 10):
+        try:
+            with urllib.request.urlopen(BUCKET + pid + '/metadata.json', timeout=30) as f:
+                return any(k.startswith('ccd2md/') and d.get('status') == 'validated' for k, d in (json.load(f).get('datasets') or {}).items())
+        except urllib.error.HTTPError as e:
+            if e.code in (403, 404):
+                return False
+        except (OSError, ValueError):
+            pass
+        time.sleep(wait)
+    return None
+
+
+def write_filters(site, base, pending, new):
+    """filters.json, for the search page: simulated entries that also have a CCD2MD system, and the permeation paths."""
+    path, old = os.path.join(base, 'filters.json'), {}
+    if os.path.exists(path):
+        old = json.load(open(path))
+    ids, waiting = [r[0] for r in json.load(open(os.path.join(site, 'data', 'index.json')))['pdb']], set(pending)
+    both = set(old.get('both') or []) & (set(ids) - waiting)
+    ask = [p for p in ids if p not in waiting and p not in both]
+    with ThreadPoolExecutor(12) as ex:
+        both |= {p for p, yes in zip(ask, ex.map(has_static, ask)) if yes}
+    pore = {'wide': [], 'narrow': [], 'closed': []}
+    for p in sorted(new):
+        try:
+            o = json.load(open(os.path.join(base, p + '.json'))).get('pore')
+        except (OSError, ValueError):
+            continue
+        if o:
+            pore['closed' if o.get('closed') else 'wide' if o['min'] >= 1.4 else 'narrow'].append(p)
+    with open(path, 'w') as f:
+        json.dump({'both': sorted(both), 'pore': pore}, f, separators=(',', ':'))
+    print('Search filters: %d simulated entries also have a CCD2MD system; permeation paths: %s'
+          % (len(both), ', '.join('%d %s' % (len(v), k) for k, v in pore.items())))
+
+
 def main(site, only=None, force=False):
     pending = json.load(open(os.path.join(site, 'data', 'index.json'))).get('pending') or []
     base = os.path.join(site, 'data', 'snapshot')
@@ -439,6 +481,7 @@ def main(site, only=None, force=False):
             os.remove(os.path.join(base, name))
     with open(index, 'w') as f:
         json.dump({'version': VERSION, 'entries': dict(sorted(new.items()))}, f, separators=(',', ':'))
+    write_filters(site, base, pending, new)
     print('Snapshot tables: %d made, %d in all, of %d entries without a simulation' % (made, len(new), len(pending)))
     for p, n in why.items():
         print('  not made: %s  %s' % (p, n))
