@@ -94,6 +94,7 @@ jobs:
             tools/memprotmd-orientation
             memprotmd/data/entries
             memprotmd/data/index.json
+            memprotmd/data/entries.tsv
           sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v5
         with:
@@ -139,7 +140,7 @@ jobs:
             done
           fi
           IDS="$ids" python3 -I - <<'EOF'
-          import json, os, sys
+          import csv, json, os, sys
           sys.path[:0] = ['tools/memprotmd-views', 'tools/memprotmd-systems', 'tools/memprotmd-ready',
                           'tools/memprotmd-orientation']
           import physiological, sweep, membrane_args, orient
@@ -150,6 +151,16 @@ jobs:
           barrels |= set(os.environ['BARREL_IDS'].replace(',', ' ').lower().split())
           # strands per barrel, from the groups 'beta-N' (none for a new entry): the crossing check asks for half
           strands = {k[8:]: g[0][5:] for g in groups if g[0].startswith('beta-') for k in g[-1].split()}
+          # which way up, by hand, where UniProt does not say; and entries sharing a UniProt protein (kincheck.py),
+          # leaving out those listed by hand, whose published builds are the wrong way up until they are replaced
+          sides = json.load(open('tools/memprotmd-systems/sides.json'))['entries']
+          proteins = {r['pdb_id'][8:]: set(r['uniprot'].split('; ')) - {''} for r in
+                      csv.DictReader(open('memprotmd/data/entries.tsv'), delimiter='\t')}
+          outer = {l.split('\t')[0] for l in open('tools/memprotmd-systems/lists/physiological.tsv') if 'gram_negative_outer' in l}
+          def kin(i):
+              own = proteins.get(i, set())
+              near = [(len(own & p), k) for k, p in proteins.items() if k in outer - {i} - set(sides) and own & p]
+              return ' '.join(k for _, k in sorted(near, key=lambda x: (-x[0], x[1]))[:12])
           builds, rows = [], []
           for i in os.environ['IDS'].split():
               mp = '-mt 24' if i in barrels else ''
@@ -172,7 +183,7 @@ jobs:
               side = ''
               if a['status'] == 'assigned':
                   membrane_args.leaflet_args(a['preset'])       # only presets with a verified source
-                  flip = ''
+                  flip = related = ''
                   upper, lower = physiological.PRESETS[a['preset']]
                   if upper != lower:
                       # asymmetric: which way up matters; UniProt topology decides where it can (orient.py)
@@ -180,10 +191,15 @@ jobs:
                       json.dump(o, open(f'plan/{i}-orientation.json', 'w'), indent=1)
                       if o.get('source') == 'uniprot':
                           flip = 'true' if o['flip'] else 'false'
-                      side = (f"UniProt: snapshot {'upside down' if o['flip'] else 'right way up'}" if flip
+                      by_hand = not flip and i in sides
+                      if by_hand:
+                          flip = 'true' if sides[i]['flip'] else 'false'
+                      related = kin(i)
+                      side = (f"by hand (sides.json): {sides[i]['why']}" if by_hand else
+                              f"UniProt: snapshot {'upside down' if o['flip'] else 'right way up'}" if flip
                               else f"no UniProt decision; MemPrO's rules ({o.get('reason', '')[:80]})")
                   builds.append({'id': i, 'storage': storage[i], 'membrane': a['preset'], 'expect_flip': flip,
-                                 'mempro': mp, 'strands': ns})
+                                 'mempro': mp, 'strands': ns, 'kin': related})
               rows.append(f"| {i.upper()} | {a['preset'] or 'pending'} | {a['reason']} | {side} | {'beta-barrel: MemPrO -mt 24' if mp else ''} |")
           with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
               f.write('builds=' + json.dumps(builds) + '\n')
@@ -213,6 +229,7 @@ jobs:
       STORAGE: ${{ matrix.storage }}
       MEMBRANE: ${{ matrix.membrane }}
       EXPECT_FLIP: ${{ matrix.expect_flip }}
+      KIN: ${{ matrix.kin }}
       MEMPRO_EXTRA: ${{ matrix.mempro }}
       BARREL_STRANDS: ${{ matrix.strands }}
       REF: ${{ inputs.ccd2md_ref }}
@@ -423,6 +440,12 @@ jobs:
             fi
             last=$(ls sidecheck-*.json | sort | tail -1)
             jq --arg f "$last" '. + {rebuilt: ($f == "sidecheck-2.json")}' "$last" > sidecheck.json
+          fi
+          # and against the published builds of the same protein: one the other way up is held (select_entries.py)
+          if [ "$code" = 0 ] && [ -n "$KIN" ] && [ -s "$ID.pdb" ]; then
+            python -I "$GITHUB_WORKSPACE/tools/memprotmd-systems/kincheck.py" "$ID.pdb" kincheck.json $KIN \
+              || echo "::warning::$ID $MEMBRANE: not compared with related builds"
+            [ "$(jq -r .ok kincheck.json 2>/dev/null)" != false ] || echo "::warning::$ID $MEMBRANE: the other way up to related builds; held for review"
           fi
           # the system kept, after any rebuild, must cross its membrane
           if [ "$code" = 0 ] && [ -n "$MEMPRO_EXTRA" ] && [ -s "$ID.pdb" ]; then

@@ -1,0 +1,61 @@
+{
+ "about": "Which way up an outer-membrane entry's MemProtMD snapshot is, where UniProt does not decide it: 'flip' true when the periplasmic side is at +z in the snapshot (as in sidecheck.py). Read by memprotmd-systems.yml. These entries were first built with the LPS on the periplasmic side (27 December 2026, issue 262).",
+ "entries": {
+  "1bh3": {
+   "flip": true,
+   "why": "by its relatives 1PRN 2PRN 5PRN 6PRN 7PRN 8PRN; first built lying on its side"
+  },
+  "2y0h": {
+   "flip": false,
+   "why": "opposite way up to the other builds of the same protein: 3T0S"
+  },
+  "2y0l": {
+   "flip": false,
+   "why": "opposite way up to the other builds of the same protein: 3T20"
+  },
+  "2ynk": {
+   "flip": false,
+   "why": "the last strand of the barrel ended on the LPS side"
+  },
+  "3por": {
+   "flip": false,
+   "why": "opposite way up to the other builds of the same protein: 2POR"
+  },
+  "4d5d": {
+   "flip": false,
+   "why": "opposite way up to the other builds of the same protein: 4D51 4D5B 4V3G 4V3H"
+  },
+  "6y47": {
+   "flip": false,
+   "why": "opposite way up to the other builds of the same protein: 5M9B 5NC3 5NC4 5NR2 5OUT 6I2J 6Q5E 6R1F"
+  },
+  "7tt6": {
+   "flip": true,
+   "why": "POTRA domains of BamA on the LPS side"
+  },
+  "8us2": {
+   "flip": false,
+   "why": "POTRA domains of TamA, and the end of its last strand, on the LPS side"
+  },
+  "9fwb": {
+   "flip": false,
+   "why": "chaperone and FimA on the LPS side; opposite to 9FW9"
+  },
+  "9fwz": {
+   "flip": false,
+   "why": "chaperone and FimA on the LPS side; opposite to 9FW9"
+  },
+  "9fy9": {
+   "flip": false,
+   "why": "opposite to 9FW9; the pilus tip is on both sides, so less certain"
+  },
+  "9i93": {
+   "flip": false,
+   "why": "opposite way up to the other builds of the same protein: 4Q35 9I94 9I98"
+  },
+  "9p1u": {
+   "flip": false,
+   "why": "BAM lipoproteins and POTRA domains at -z; reported by Phill Stansfeld"
+  }
+ }
+}
