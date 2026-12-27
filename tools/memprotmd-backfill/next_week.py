@@ -26,10 +26,10 @@ import subprocess
 
 LAST = datetime.date(2026, 7, 29)      # the Wednesday before the weekly pipeline's own coverage
 FIRST = datetime.date(2020, 1, 1)      # the 2020s: where the membrane protein structures are
-ROOM = 6                               # machines that must be free
+ROOM = 2                               # free machines to start a screen: its first half hour or more needs only one
 STALE = 4                              # hours after which a running screen no longer holds the backfill up
 RETRIES = 2
-SCREENS = 3                            # weeks under way at once: most of a week is spent waiting for one slow structure
+SCREENS = 5                            # weeks under way at once, so that builds do not run dry while weeks are screened
 SLOTS = 10                             # max-parallel of a build run in memprotmd-systems.yml
 FILL = 'MemProtMD fill'
 TITLE = 'MemProtMD weekly'

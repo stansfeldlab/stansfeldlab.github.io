@@ -4,7 +4,7 @@ name: MemProtMD backfill
 # behind the Wednesday pipeline and alongside the CCD2MD fill. To pause it, disable this workflow on its Actions page.
 on:
   schedule:
-    - cron: '7,37 * * * *'
+    - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
     inputs:
       first:
