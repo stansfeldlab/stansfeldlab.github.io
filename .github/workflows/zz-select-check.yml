@@ -15,5 +15,5 @@ jobs:
             zz
             .github/memprotmd
           sparse-checkout-cone-mode: false
-      - run: pip install -q --break-system-packages numpy pyyaml
+      - run: pip install -q --break-system-packages numpy scipy pyyaml
       - run: python3 zz/shift.py
