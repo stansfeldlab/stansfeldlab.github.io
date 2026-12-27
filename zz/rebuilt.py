@@ -55,13 +55,19 @@ def residues(p,f):
         nm=l[17:21].strip(); k=(l[21],l[22:27],nm)
         if k!=last:
             last=k; ok=len(nm)>=3 and (one3(nm)!='X') and nm not in('DPPC','POPC')
-            if ok: R.append([nm,int(l[22:26]),set()])
+            if ok: R.append([nm,int(l[22:26]),set(),{}])
             elif R: non+=1
             if non>40: break
-        if ok: R[-1][2].add(l[12:16].strip())
+        if ok:
+            a=l[12:16].strip(); R[-1][2].add(a)
+            if a in('C','N'): R[-1][3][a]=(float(l[30:38]),float(l[38:46]),float(l[46:54]))
     return R
 def one(p):
-    try: R=residues(p,'at.pdb'); W=residues(p,'web_vis.pdb')
+    try:
+        for t in range(3):
+            try: R=residues(p,'at.pdb'); W=residues(p,'web_vis.pdb'); break
+            except Exception:
+                if t==2: raise
     except Exception as e: return p,'FILEERR '+repr(e)[:90]
     n=len(R); same=len(W)==n and all(one3(a[0])==one3(b[0]) for a,b in zip(R,W)); run=int(same and all(r[1]==i+1 for i,r in enumerate(W)))
     if not run:
@@ -69,6 +75,7 @@ def one(p):
         why=' WHY at=%d web=%d same=%s first=%s'%(n,len(W),same,(k,[w[:2] for w in W[max(0,(k or 0)-1):(k or 0)+2]]))
     else: why=''
     st={0}|{i for i,r in enumerate(R) if 'H3' in r[2] or ('H1' in r[2] and 'H2' in r[2])}|{i+1 for i,r in enumerate(R) if {'OXT','OC2','OT2','O2'}&r[2] and i+1<n}
+    st|={i for i in range(1,n) if 'C' in R[i-1][3] and 'N' in R[i][3] and 2.5<math.dist(R[i-1][3]['C'],R[i][3]['N'])}
     st=sorted(st); seg=[(a,b) for a,b in zip(st,st[1:]+[n])]; s=''.join(one3(r[0]) for r in R)
     try: ch=chains(p)
     except Exception as e: return p,'CIFERR '+repr(e)[:90]
@@ -100,5 +107,5 @@ def one(p):
         c=names.pop(); out=[[c if x==0 else '%s-%d'%(c,x+1),x*n//rep+1,(x+1)*n//rep] for x in range(rep)]
     return p,'n=%d run=%d miss=%d rep=%d dep=%d got=%d %s'%(n,run,miss,rep,len(ch),len(out),json.dumps(out,separators=(',',':'))+why)
 ids=open('zz/ids.txt').read().split()
-with ThreadPoolExecutor(4) as ex:
+with ThreadPoolExecutor(3) as ex:
     for p,s in ex.map(one,ids): print('RR',p[-4:],s,flush=True)
