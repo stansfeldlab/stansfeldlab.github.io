@@ -6,7 +6,8 @@ is in the name of a "MemProtMD fill" run, so a missed or cancelled tick loses no
 tried and not published are counted in the summary, for a second pass once the reasons are known.
 
 Nothing is started while
-  * the weekly pipeline is running or queued: new structures come first;
+  * the pipeline for the latest Wednesday is running or queued: new structures come first. While past weeks are being
+    screened (tools/memprotmd-backfill) the two share the machines: one batch goes alongside, whatever they build;
   * two batches are already going (one until the first has finished), or other builds leave no room for another:
     a batch builds SLOTS entries at a time, and all builds together keep to MACHINES of GitHub's 20;
   * fewer than half of the builds of the last two finished batches succeeded: that is a fault, not bad luck. The run
@@ -35,6 +36,7 @@ BATCH = 20
 LANES = 2
 SLOTS = 7            # as max-parallel for a fill run in memprotmd-systems.yml
 MACHINES = 18
+WEEKLY_FROM = '2026-08-05'
 LARGE = 4000
 BUCKET = 'https://memprotmd-data.s3.eu-north-1.amazonaws.com/pdb/pdb_0000%s/metadata.json'
 TITLE = 'MemProtMD fill: '
@@ -68,17 +70,23 @@ def candidates(table, config, findings):
     return [e for _, _, e in rows], left
 
 
-def decide(fill_runs, weekly, others, rates, resume):
+def decide(fill_runs, weekly, others, rates, resume, past=False):
     """(number of batches to start, why). fill_runs are the statuses of the fill runs, newest first; others is
-    the number of builds going or waiting outside the fill batches."""
+    the number of builds going or waiting outside the fill batches; past: a past week is being screened."""
     active = sum(s != 'completed' for s in fill_runs)
     if weekly:
         return 0, 'waiting for the weekly pipeline'
     if len(rates) >= 1 and sum(ok for ok, _ in rates) * 2 < sum(n for _, n in rates) and not resume:
         return -1, 'stopped: fewer than half of the last builds succeeded'
-    lanes = LANES if active < len(fill_runs) else 1
-    room = min(lanes, (MACHINES - others) // SLOTS) - active
+    lanes = LANES if active < len(fill_runs) and not past else 1
+    room = (1 if past else min(lanes, (MACHINES - others) // SLOTS)) - active
     return max(0, room), f'{active} of {lanes} batches running, {others} other builds'
+
+
+def is_past(title):
+    """Whether a weekly run is the backfill's: its name gives only release dates before the weekly pipeline's own."""
+    dates = re.findall(r'\d{4}-\d{2}-\d{2}', title)
+    return bool(dates) and max(dates) < WEEKLY_FROM
 
 
 def api(path, jq):
@@ -115,21 +123,23 @@ def main(table, config, findings, out, resume):
                     '.workflow_runs[]|[.id,.status,.created_at,.display_title]|@tsv')
     runs.sort(key=lambda r: r[2], reverse=True)
     fills = [r for r in runs if r[3].startswith(TITLE)]
-    weekly = api('actions/workflows/memprotmd-weekly.yml/runs?per_page=10&created=%3E' + START, '.workflow_runs[]|[.id,.status]|@tsv')
+    weekly = api('actions/workflows/memprotmd-weekly.yml/runs?per_page=10&created=%3E' + START, '.workflow_runs[]|[.id,.status,.display_title]|@tsv')
     others = 0
     for r in runs:
         if r[1] != 'completed' and not r[3].startswith(TITLE):
             jobs = [j for j in api(f'actions/runs/{r[0]}/jobs?per_page=100', '.jobs[]|[.name,.status]|@tsv')
                     if j[0].startswith('build ')]
             others += sum(j[1] != 'completed' for j in jobs) if jobs else SLOTS      # not planned yet: assume a full one
-    busy = any(r[1] != 'completed' for r in weekly)
+    going = [r[2] for r in weekly if r[1] != 'completed']
+    past = [t for t in going if is_past(t)]
+    busy = len(going) > len(past)
     rates = []
     for r in [r for r in fills if r[1] == 'completed'][:2]:
         jobs = [j for j in api(f'actions/runs/{r[0]}/jobs?per_page=100', '.jobs[]|[.name,.conclusion]|@tsv')
                 if j[0].startswith('build (')]
         if jobs:
             rates.append((sum(j[1] == 'success' for j in jobs), len(jobs)))
-    n, why = decide([r[1] for r in fills], busy, others, rates, resume)
+    n, why = decide([r[1] for r in fills], busy, others, rates, resume, bool(past))
     todo, left = candidates(table, config, findings)
     tried = {e for r in fills for e in re.findall(r'\b[1-9][0-9a-z]{3}\b', r[3][len(TITLE):])}
     waiting = [e for e in todo if e not in tried]

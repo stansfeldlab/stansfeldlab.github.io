@@ -3,10 +3,18 @@ import os
 import tempfile
 import unittest
 
-from fill import candidates, decide, months
+from fill import candidates, decide, months, is_past
 
 
 class T(unittest.TestCase):
+    def test_shares_with_past_weeks_only(self):
+        self.assertTrue(is_past('MemProtMD weekly: 2026-05-20'))
+        self.assertFalse(is_past('MemProtMD weekly: the latest Wednesday'))
+        self.assertFalse(is_past('MemProtMD weekly: 2026-12-23'))
+        self.assertEqual(decide(['completed'], False, 30, [(27, 30)], False, past=True)[0], 1)
+        self.assertEqual(decide(['in_progress', 'completed'], False, 30, [(27, 30)], False, past=True)[0], 0)
+        self.assertEqual(decide(['completed'], True, 0, [(27, 30)], False, past=True)[0], 0)       # new structures first
+
     def test_decide(self):
         self.assertEqual(decide([], False, 0, [], False)[0], 1)                 # the first batch goes alone
         self.assertEqual(decide(['in_progress'], False, 0, [], False)[0], 0)

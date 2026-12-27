@@ -26,12 +26,11 @@ class T(unittest.TestCase):
         self.assertEqual(running([('completed', fresh)], now), 0)
         self.assertEqual(running([('in_progress', hung), ('queued', fresh)], now), 1)
 
-    def test_two_full_fill_batches_leave_room_for_a_screen(self):
-        self.assertEqual(machines('MemProtMD fill: 9m1u', 20), 7)
-        self.assertEqual(machines('MemProtMD fill: 9m1u', 3), 3)
-        self.assertEqual(machines('MemProtMD fill: 9m1u', 0), 7)
-        self.assertEqual(machines('MemProtMD systems: 9s16', 40), 10)
-        self.assertGreaterEqual(20 - 2 * machines('MemProtMD fill: x', 20), ROOM)
+    def test_machines(self):
+        self.assertEqual(machines(40), 10)
+        self.assertEqual(machines(3), 3)
+        self.assertEqual(machines(0), 10)
+        self.assertGreaterEqual(20 - machines(40), ROOM)          # one run of builds leaves room for a screen
 
     def test_choose(self):
         dates = ['2026-07-29', '2026-07-22', '2026-07-15']
