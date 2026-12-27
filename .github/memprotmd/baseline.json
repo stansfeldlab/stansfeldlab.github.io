@@ -91332,6 +91332,381 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9rgn": {
+  "ref": {
+   "title": "SsCl at pH 6.5 + IVM - Partially opened",
+   "first_published": "2026-03-18",
+   "keywords": [
+    "Ion channel",
+    "pLGIC",
+    "pH-sensitive channel",
+    "Ivermectin",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Kleiz-Ferreira, J.",
+    "Brams, M.",
+    "Harrison, P.J.",
+    "Gallagher, C.",
+    "Nys, M.",
+    "Donze, Y.",
+    "Quigley, A.",
+    "Bertrand, D.",
+    "Ulens, C."
+   ],
+   "resolution": 3.1,
+   "entities": [
+    {
+     "chains": "A,B,C,D,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A8SDP7",
+       "key": "UniProt|A8SDP7"
+      }
+     ],
+     "type": "Protein",
+     "description": "pH gated chloride channel"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "IVM",
+     "description": "(2aE,4E,5'S,6S,6'R,7S,8E,11R,13R,15S,17aR,20R,20aR,20bS)-6'-[(2S)-butan-2-yl]-20,20b-dihydroxy-5',6,8,19-tetramethyl-17\n-oxo-3',4',5',6,6',10,11,14,15,17,17a,20,20a,20b-tetradecahydro-2H,7H-spiro[11,15-methanofuro[4,3,2-pq][2,6]benzodioxacy\nclooctadecine-13,2'-pyran]-7-yl 2,6-dideoxy-4-O-(2,6-dideoxy-3-O-methyl-alpha-L-arabino-hexopyranosyl)-3-O-methyl-alpha-L-arabino-hexopyranoside"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure of a pH-sensitive pentameric ligand-gated ion channel from the Sarcoptes scabies mite.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-026-70575-0",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9rgo": {
+  "ref": {
+   "title": "SsCl at pH 9 - Desensitized",
+   "first_published": "2026-03-18",
+   "keywords": [
+    "Ion channel",
+    "pLGIC",
+    "pH-sensitive channel",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Kleiz-Ferreira, J.",
+    "Brams, M.",
+    "Harrison, P.J.",
+    "Gallagher, C.",
+    "Nys, M.",
+    "Donze, Y.",
+    "Quigley, A.",
+    "Bertrand, D.",
+    "Ulens, C."
+   ],
+   "resolution": 3.14,
+   "entities": [
+    {
+     "chains": "A,B,C,D,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A8SDP7",
+       "key": "UniProt|A8SDP7"
+      }
+     ],
+     "type": "Protein",
+     "description": "pH gated chloride channel"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CL",
+     "description": "CHLORIDE ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure of a pH-sensitive pentameric ligand-gated ion channel from the Sarcoptes scabies mite.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-026-70575-0",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9rgp": {
+  "ref": {
+   "title": "SsCl at pH 9 + IVM - Opened",
+   "first_published": "2026-03-18",
+   "keywords": [
+    "Ion channel",
+    "pLGIC",
+    "pH-sensitive channel",
+    "Ivermectin",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Kleiz-Ferreira, J.",
+    "Brams, M.",
+    "Harrison, P.J.",
+    "Gallagher, C.",
+    "Nys, M.",
+    "Donze, Y.",
+    "Quigley, A.",
+    "Bertrand, D.",
+    "Ulens, C."
+   ],
+   "resolution": 3.65,
+   "entities": [
+    {
+     "chains": "A,B,C,D,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A8SDP7",
+       "key": "UniProt|A8SDP7"
+      }
+     ],
+     "type": "Protein",
+     "description": "pH gated chloride channel"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "IVM",
+     "description": "(2aE,4E,5'S,6S,6'R,7S,8E,11R,13R,15S,17aR,20R,20aR,20bS)-6'-[(2S)-butan-2-yl]-20,20b-dihydroxy-5',6,8,19-tetramethyl-17\n-oxo-3',4',5',6,6',10,11,14,15,17,17a,20,20a,20b-tetradecahydro-2H,7H-spiro[11,15-methanofuro[4,3,2-pq][2,6]benzodioxacy\nclooctadecine-13,2'-pyran]-7-yl 2,6-dideoxy-4-O-(2,6-dideoxy-3-O-methyl-alpha-L-arabino-hexopyranosyl)-3-O-methyl-alpha-L-arabino-hexopyranoside"
+    },
+    {
+     "ligand_id": "CL",
+     "description": "CHLORIDE ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure of a pH-sensitive pentameric ligand-gated ion channel from the Sarcoptes scabies mite.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-026-70575-0",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9rh7": {
   "ref": {
    "title": "Cryo-EM structure of the inward-facing apo NhaA with flexible N-terminus at pH 6.3",
@@ -92154,6 +92529,159 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9rl5": {
+  "ref": {
+   "title": "a5b3 GABAAR bound to Topiramate, GABA, and Mb25 in a desensitized state in saposin nanodiscs",
+   "first_published": "2026-03-18",
+   "keywords": [
+    "GABAA receptor",
+    "pentameric ligand gated ion channel",
+    "ion channel",
+    "anticonvulsant",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Cowgirl, J.",
+    "Lindahl, E.",
+    "Howard, R.J."
+   ],
+   "resolution": 3.1,
+   "entities": [
+    {
+     "chains": "P",
+     "refs": [],
+     "type": "Protein",
+     "description": "Megabody 25"
+    },
+    {
+     "chains": "B,C,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P28472",
+       "key": "UniProt|P28472"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P42212",
+       "key": "UniProt|P42212"
+      }
+     ],
+     "type": "Protein",
+     "description": "Gamma-aminobutyric acid receptor subunit beta-3,Green fluorescent protein"
+    },
+    {
+     "chains": "A,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P31644",
+       "key": "UniProt|P31644"
+      }
+     ],
+     "type": "Protein",
+     "description": "Green fluorescent protein,Gamma-aminobutyric acid receptor subunit alpha-5,Gamma-aminobutyric acid receptor subunit alpha-5"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ABU",
+     "description": "GAMMA-AMINO-BUTANOIC ACID"
+    },
+    {
+     "ligand_id": "TOR",
+     "description": "[(3aS,5aR,8aR,8bS)-2,2,7,7-tetramethyltetrahydro-3aH-bis[1,3]dioxolo[4,5-b:4',5'-d]pyran-3a-yl]methyl sulfamate"
+    },
+    {
+     "ligand_id": "EPE",
+     "description": "4-(2-HYDROXYETHYL)-1-PIPERAZINE ETHANESULFONIC ACID"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for activation and potentiation in a human alpha 5 beta 3 GABA A receptor.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-026-74279-3",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -94303,6 +94831,166 @@
    }
   ],
   "added": "2026-12-26",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9rpb": {
+  "ref": {
+   "title": "a5b3 GABAAR bound to GABA, and Mb25 in a desensitized state in saposin nanodiscs, topiramate-free",
+   "first_published": "2026-03-18",
+   "keywords": [
+    "GABAA receptor",
+    "ion channel",
+    "pentameric ligand gated ion channel",
+    "a5 GABA receptor",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Cowgill, J.",
+    "Lindahl, E.",
+    "Howard, R.J."
+   ],
+   "resolution": 3.1,
+   "entities": [
+    {
+     "chains": "P",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "B5Z8H1",
+       "key": "UniProt|B5Z8H1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein"
+    },
+    {
+     "chains": "B,C,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P28472",
+       "key": "UniProt|P28472"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P42212",
+       "key": "UniProt|P42212"
+      }
+     ],
+     "type": "Protein",
+     "description": "Gamma-aminobutyric acid receptor subunit beta-3,Green fluorescent protein"
+    },
+    {
+     "chains": "A,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P31644",
+       "key": "UniProt|P31644"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P42212",
+       "key": "UniProt|P42212"
+      }
+     ],
+     "type": "Protein",
+     "description": "Green fluorescent protein,Gamma-aminobutyric acid receptor subunit alpha-5"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ABU",
+     "description": "GAMMA-AMINO-BUTANOIC ACID"
+    },
+    {
+     "ligand_id": "EPE",
+     "description": "4-(2-HYDROXYETHYL)-1-PIPERAZINE ETHANESULFONIC ACID"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for activation and potentiation in a human alpha 5 beta 3 GABA A receptor.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-026-74279-3",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -98706,6 +99394,414 @@
     "chainID": "F",
     "type": "membrane spanning",
     "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9s6r": {
+  "ref": {
+   "title": "Ternary cryo-EM structure of yeast ALG3 with Dol25-PP-GlcNAc2Man5, Dol25-P-Man, and Fab",
+   "first_published": "2026-03-18",
+   "keywords": [
+    "Mannosyltransferase",
+    "ternary complex",
+    "N-linked glycosylation",
+    "TRANSFERASE"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Alexander, J.A.N.",
+    "Chen, S.Y.",
+    "Mukherjee, S.",
+    "de Capitani, M.",
+    "Irobalieva, R.N.",
+    "Rossi, L.",
+    "Agrawal, P.",
+    "Kowal, J.",
+    "Meirelles, M.A.",
+    "Aebi, M.",
+    "Reymond, J.L.",
+    "Kossiakoff, A.A.",
+    "Riniker, S.",
+    "Locher, K.P."
+   ],
+   "resolution": 3.08,
+   "entities": [
+    {
+     "chains": "L",
+     "refs": [],
+     "type": "Protein",
+     "description": "Sc-16 Fab light chain"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P38179",
+       "key": "UniProt|P38179"
+      }
+     ],
+     "type": "Protein",
+     "description": "Dol-P-Man:Man(5)GlcNAc(2)-PP-Dol alpha-1,3-mannosyltransferase"
+    },
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "Sc-16 Fab heavy chain"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1JMA",
+     "description": "[(2~{R},3~{R},4~{R},5~{S},6~{R})-3-acetamido-5-[(2~{S},3~{R},4~{R},5~{S},6~{R})-3-acetamido-6-(hydroxymethyl)-5-[(2~{S},3~{S},4~{S},5~{R},6~{R})-4-[(2~{R},3~{S},4~{S},5~{S},6~{R})-6-(hydroxymethyl)-3-[(2~{S},3~{S},4~{S},5~{S},6~{R})-6-(hydroxymethyl)-3,4,5-tris(oxidanyl)oxan-2-yl]oxy-4,5-bis(oxidanyl)oxan-2-yl]oxy-6-[[(2~{S},3~{S},4~{S},5~{S},6~{R})-6-(hydroxymethyl)-3,4,5-tris(oxidanyl)oxan-2-yl]oxymethyl]-3,5-bis(oxidanyl)oxan-2-yl]oxy-4-oxidanyl-oxan-2-yl]oxy-6-(hydroxymethyl)-4-oxidanyl-oxan-2-yl] [oxidanyl-[(3~{S},6~{Z},10~{E},14~{E})-3,7,11,15,19-pentamethylicosa-6,10,14,18-tetraenoxy]phosphoryl] hydrogen phosphate"
+    },
+    {
+     "ligand_id": "Y01",
+     "description": "CHOLESTEROL HEMISUCCINATE"
+    },
+    {
+     "ligand_id": "IZY",
+     "description": "Dolichol monophosphate beta-D-Mannose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structures of ALG3/9/12 reveal the assembly logic of the N-glycan oligomannose core.",
+    "journal": "Nat.Chem.Biol.",
+    "DOI": "10.1038/s41589-026-02164-7",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9s6s": {
+  "ref": {
+   "title": "Ternary cryo-EM structure of human ALG9 with Dol25-PP-GlcNAc2Man6, Dol25-P-Man and Fab",
+   "first_published": "2026-03-18",
+   "keywords": [
+    "Mannosyltransferase",
+    "ternary complex",
+    "N-linked glycosylation",
+    "TRANSFERASE"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Alexander, J.A.N.",
+    "Chen, S.Y.",
+    "Mukherjee, S.",
+    "de Capitani, M.",
+    "Irobalieva, R.N.",
+    "Rossi, L.",
+    "Agrawal, P.",
+    "Kowal, J.",
+    "Meirelles, M.A.",
+    "Aebi, M.",
+    "Reymond, J.L.",
+    "Kossiakoff, A.A.",
+    "Riniker, S.",
+    "Locher, K.P."
+   ],
+   "resolution": 2.89,
+   "entities": [
+    {
+     "chains": "L",
+     "refs": [],
+     "type": "Protein",
+     "description": "Hs9-8 Fab light chain"
+    },
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "Hs9-8 Fab heavy chain"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9H6U8",
+       "key": "UniProt|Q9H6U8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Alpha-1,2-mannosyltransferase ALG9"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1JMT",
+     "description": "[(3S,6Z,10E,14E)-3,7,11,15,19-pentamethylicosa-6,10,14,18-tetraenyl] dihydrogen phosphate"
+    },
+    {
+     "ligand_id": "Y01",
+     "description": "CHOLESTEROL HEMISUCCINATE"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structures of ALG3/9/12 reveal the assembly logic of the N-glycan oligomannose core.",
+    "journal": "Nat.Chem.Biol.",
+    "DOI": "10.1038/s41589-026-02164-7",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9s6t": {
+  "ref": {
+   "title": "Ternary cryo-EM structure of chicken ALG12 with Dol25-PP-GlcNAc2Man7, Dol25-P-Man, and Fab",
+   "first_published": "2026-03-18",
+   "keywords": [
+    "Mannosyltransferase",
+    "ternary complex",
+    "N-linked glycosylation",
+    "TRANSFERASE"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Alexander, J.A.N.",
+    "Chen, S.Y.",
+    "Mukherjee, S.",
+    "de Capitani, M.",
+    "Irobalieva, R.N.",
+    "Rossi, L.",
+    "Agrawal, P.",
+    "Kowal, J.",
+    "Meirelles, M.A.",
+    "Aebi, M.",
+    "Reymond, J.L.",
+    "Kossiakoff, A.A.",
+    "Riniker, S.",
+    "Locher, K.P."
+   ],
+   "resolution": 2.42,
+   "entities": [
+    {
+     "chains": "L",
+     "refs": [],
+     "type": "Protein",
+     "description": "Gg12-11 Fab light chain"
+    },
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "Gg12-11 Fab heavy chain"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "F1P077",
+       "key": "UniProt|F1P077"
+      }
+     ],
+     "type": "Protein",
+     "description": "Mannosyltransferase"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "AV0",
+     "description": "Lauryl Maltose Neopentyl Glycol"
+    },
+    {
+     "ligand_id": "Y01",
+     "description": "CHOLESTEROL HEMISUCCINATE"
+    },
+    {
+     "ligand_id": "A1JMC",
+     "description": "[(2~{R},3~{R},4~{R},5~{S},6~{R})-3-acetamido-5-[(2~{S},3~{R},4~{R},5~{S},6~{R})-3-acetamido-6-(hydroxymethyl)-5-[(2~{S},3~{S},4~{S},5~{R},6~{R})-4-[(2~{R},3~{S},4~{S},5~{S},6~{R})-6-(hydroxymethyl)-3-[(2~{R},3~{S},4~{S},5~{S},6~{R})-6-(hydroxymethyl)-3-[(2~{R},3~{S},4~{S},5~{S},6~{R})-6-(hydroxymethyl)-3,4,5-tris(oxidanyl)oxan-2-yl]oxy-4,5-bis(oxidanyl)oxan-2-yl]oxy-4,5-bis(oxidanyl)oxan-2-yl]oxy-6-[[(2~{S},3~{S},4~{S},5~{R},6~{R})-6-(hydroxymethyl)-4-[(2~{R},3~{S},4~{S},5~{S},6~{R})-6-(hydroxymethyl)-3-[(2~{R},3~{S},4~{S},5~{S},6~{R})-6-(hydroxymethyl)-3,4,5-tris(oxidanyl)oxan-2-yl]oxy-4,5-bis(oxidanyl)oxan-2-yl]oxy-3,5-bis(oxidanyl)oxan-2-yl]oxymethyl]-3,5-bis(oxidanyl)oxan-2-yl]oxy-4-oxidanyl-oxan-2-yl]oxy-6-(hydroxymethyl)-4-oxidanyl-oxan-2-yl] [oxidanyl-[(3~{S},6~{Z},10~{E},14~{E})-3,7,11,15,19-pentamethylicosa-6,10,14,18-tetraenoxy]phosphoryl] hydrogen phosphate"
+    },
+    {
+     "ligand_id": "A1JMT",
+     "description": "[(3S,6Z,10E,14E)-3,7,11,15,19-pentamethylicosa-6,10,14,18-tetraenyl] dihydrogen phosphate"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structures of ALG3/9/12 reveal the assembly logic of the N-glycan oligomannose core.",
+    "journal": "Nat.Chem.Biol.",
+    "DOI": "10.1038/s41589-026-02164-7",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9s6u": {
+  "ref": {
+   "title": "Ternary cryo-EM structure of human ALG9 with Dol25-PP-GlcNAc2Man8, Dol25-P-Man and Fab",
+   "first_published": "2026-03-18",
+   "keywords": [
+    "Mannosyltransferase",
+    "ternary complex",
+    "N-linked glycosylation",
+    "TRANSFERASE"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Alexander, J.A.N.",
+    "Chen, S.Y.",
+    "Mukherjee, S.",
+    "de Capitani, M.",
+    "Irobalieva, R.N.",
+    "Rossi, L.",
+    "Agrawal, P.",
+    "Kowal, J.",
+    "Meirelles, M.A.",
+    "Aebi, M.",
+    "Reymond, J.L.",
+    "Kossiakoff, A.A.",
+    "Riniker, S.",
+    "Locher, K.P."
+   ],
+   "resolution": 2.95,
+   "entities": [
+    {
+     "chains": "L",
+     "refs": [],
+     "type": "Protein",
+     "description": "Hs9-8 Fab light chain"
+    },
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "Hs9-8 Fab heavy chain"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9H6U8",
+       "key": "UniProt|Q9H6U8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Alpha-1,2-mannosyltransferase ALG9"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "Y01",
+     "description": "CHOLESTEROL HEMISUCCINATE"
+    },
+    {
+     "ligand_id": "A1JMB",
+     "description": "[(2~{R},3~{R},4~{R},5~{S},6~{R})-3-acetamido-5-[(2~{S},3~{R},4~{R},5~{S},6~{R})-3-acetamido-6-(hydroxymethyl)-5-[(2~{S},3~{S},4~{S},5~{R},6~{R})-4-[(2~{R},3~{S},4~{S},5~{S},6~{R})-6-(hydroxymethyl)-3-[(2~{S},3~{S},4~{S},5~{S},6~{R})-6-(hydroxymethyl)-3,4,5-tris(oxidanyl)oxan-2-yl]oxy-4,5-bis(oxidanyl)oxan-2-yl]oxy-6-[[(2~{S},3~{S},4~{S},5~{R},6~{R})-4-[(2~{R},3~{S},4~{S},5~{S},6~{R})-6-(hydroxymethyl)-3-[(2~{S},3~{S},4~{S},5~{S},6~{R})-6-(hydroxymethyl)-3,4,5-tris(oxidanyl)oxan-2-yl]oxy-4,5-bis(oxidanyl)oxan-2-yl]oxy-6-[[(2~{S},3~{S},4~{S},5~{S},6~{R})-6-(hydroxymethyl)-3,4,5-tris(oxidanyl)oxan-2-yl]oxymethyl]-3,5-bis(oxidanyl)oxan-2-yl]oxymethyl]-3,5-bis(oxidanyl)oxan-2-yl]oxy-4-oxidanyl-oxan-2-yl]oxy-6-(hydroxymethyl)-4-oxidanyl-oxan-2-yl] [oxidanyl-[(3~{S},6~{Z},10~{E},14~{E})-3,7,11,15,19-pentamethylicosa-6,10,14,18-tetraenoxy]phosphoryl] hydrogen phosphate"
+    },
+    {
+     "ligand_id": "A1JMT",
+     "description": "[(3S,6Z,10E,14E)-3,7,11,15,19-pentamethylicosa-6,10,14,18-tetraenyl] dihydrogen phosphate"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structures of ALG3/9/12 reveal the assembly logic of the N-glycan oligomannose core.",
+    "journal": "Nat.Chem.Biol.",
+    "DOI": "10.1038/s41589-026-02164-7",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -134926,6 +136022,339 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9vmn": {
+  "ref": {
+   "title": "Cryo-EM structure of the a-KG-OXGR1-Gq complex",
+   "first_published": "2026-03-18",
+   "keywords": [
+    "OXGR1",
+    "Gq",
+    "a-KG",
+    "MEMBRANE PROTEIN",
+    "MEMBRANE PROTEIN-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Tang, X.J.",
+    "Sun, J.P.",
+    "Guo, L.L.",
+    "Li, J.",
+    "Deng, Z.L.",
+    "Xiao, W.Q.",
+    "Zhu, Y.",
+    "Zhu, K.K."
+   ],
+   "resolution": 2.6,
+   "entities": [
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q96P68",
+       "key": "UniProt|Q96P68"
+      }
+     ],
+     "type": "Protein",
+     "description": "2-oxoglutarate receptor 1"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(q) subunit alpha isoforms short"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "AKG",
+     "description": "2-OXOGLUTARIC ACID"
+    }
+   ],
+   "primary_citation": {
+    "title": "Metabolite-gated vascular contractility switch: OXGR1 activation mechanism enables agonist therapy for rosacea erythema.",
+    "journal": "Cell",
+    "DOI": "10.1016/j.cell.2026.01.036",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9vmo": {
+  "ref": {
+   "title": "Cryo-EM structure of the ITA-OXGR1-Gq complex",
+   "first_published": "2026-03-18",
+   "keywords": [
+    "OXGR1",
+    "Gq",
+    "ITA",
+    "MEMBRANE PROTEIN",
+    "MEMBRANE PROTEIN-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Tang, X.J.",
+    "Sun, J.P.",
+    "Guo, L.L.",
+    "Li, J.",
+    "Deng, Z.L.",
+    "Xiao, W.Q.",
+    "Zhu, Y.",
+    "Zhu, K.K."
+   ],
+   "resolution": 2.4,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(q) subunit alpha isoforms short"
+    },
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q96P68",
+       "key": "UniProt|Q96P68"
+      }
+     ],
+     "type": "Protein",
+     "description": "2-oxoglutarate receptor 1"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ITN",
+     "description": "2-methylidenebutanedioic acid"
+    }
+   ],
+   "primary_citation": {
+    "title": "Metabolite-gated vascular contractility switch: OXGR1 activation mechanism enables agonist therapy for rosacea erythema.",
+    "journal": "Cell",
+    "DOI": "10.1016/j.cell.2026.01.036",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9vmp": {
+  "ref": {
+   "title": "Cryo-EM structure of the A-1-OXGR1-Gq complex",
+   "first_published": "2026-03-18",
+   "keywords": [
+    "OXGR1",
+    "Gq",
+    "A-1",
+    "MEMBRANE PROTEIN/IMMUNE SYSTEM",
+    "MEMBRANE PROTEIN-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Tang, X.J.",
+    "Sun, J.P.",
+    "Guo, L.L.",
+    "Li, J.",
+    "Deng, Z.L.",
+    "Xiao, W.Q.",
+    "Zhu, Y.",
+    "Zhu, K.K."
+   ],
+   "resolution": 2.6,
+   "entities": [
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q96P68",
+       "key": "UniProt|Q96P68"
+      }
+     ],
+     "type": "Protein",
+     "description": "2-oxoglutarate receptor 1"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(q) subunit alpha isoforms short"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1E2R",
+     "description": "methyl N-[(3S)-1,1-bis(oxidanylidene)-2,3-dihydrothiophen-3-yl]carbamate"
+    }
+   ],
+   "primary_citation": {
+    "title": "Metabolite-gated vascular contractility switch: OXGR1 activation mechanism enables agonist therapy for rosacea erythema.",
+    "journal": "Cell",
+    "DOI": "10.1016/j.cell.2026.01.036",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9vna": {
   "ref": {
    "title": "Cryo-EM structure of TRP melastatin channel in the desensitized state, with CHS",
@@ -135242,6 +136671,111 @@
     "chainID": "B",
     "type": "membrane spanning",
     "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9vo2": {
+  "ref": {
+   "title": "Cryo-EM structure of the OXGR1(CA)-Gq complex",
+   "first_published": "2026-03-18",
+   "keywords": [
+    "OXGR1",
+    "Gq",
+    "constitutive active",
+    "MEMBRANE PROTEIN",
+    "MEMBRANE PROTEIN-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Tang, X.J.",
+    "Sun, J.P.",
+    "Guo, L.L.",
+    "Li, J.",
+    "Deng, Z.L.",
+    "Xiao, W.Q.",
+    "Zhu, Y.",
+    "Zhu, K.K."
+   ],
+   "resolution": 2.7,
+   "entities": [
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q96P68",
+       "key": "UniProt|Q96P68"
+      }
+     ],
+     "type": "Protein",
+     "description": "2-oxoglutarate receptor 1"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(q) subunit alpha isoforms short"
+    }
+   ],
+   "primary_citation": {
+    "title": "Metabolite-gated vascular contractility switch: OXGR1 activation mechanism enables agonist therapy for rosacea erythema.",
+    "journal": "Cell",
+    "DOI": "10.1016/j.cell.2026.01.036",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -141579,6 +143113,75 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 9,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9wfa": {
+  "ref": {
+   "title": "Cryo-EM structure of psXR",
+   "first_published": "2026-03-18",
+   "keywords": [
+    "rhodopsin",
+    "inward proton pump",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Murakoshi, S.",
+    "Marin, M.C.",
+    "Tanaka, T.",
+    "Shihoya, W.",
+    "Beja, O.",
+    "Nureki, O."
+   ],
+   "resolution": 2.64,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [],
+     "type": "Protein",
+     "description": "psXR"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "LUT",
+     "description": "(3R,3'R,6S)-4,5-DIDEHYDRO-5,6-DIHYDRO-BETA,BETA-CAROTENE-3,3'-DIOL"
+    },
+    {
+     "ligand_id": "RET",
+     "description": "RETINAL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Light-harvesting by antenna-containing xanthorhodopsin from an Antarctic Pseudanabaenaceae cyanobacterium.",
+    "journal": "Commun Biol",
+    "DOI": "10.1038/s42003-025-09294-z",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -158166,6 +159769,111 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9xro": {
+  "ref": {
+   "title": "LolCDE in complex with SMT-738_3",
+   "first_published": "2026-03-18",
+   "keywords": [
+    "Bacterial lipoprotein transporter",
+    "LolCDE inhibitor",
+    "Cryo-EM",
+    "Allosteric conformational change",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Dong, C.J.",
+    "Li, H.T."
+   ],
+   "resolution": 2.88,
+   "entities": [
+    {
+     "chains": "F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P75957",
+       "key": "UniProt|P75957"
+      }
+     ],
+     "type": "Protein",
+     "description": "Lipoprotein-releasing system ATP-binding protein LolD"
+    },
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P75958",
+       "key": "UniProt|P75958"
+      }
+     ],
+     "type": "Protein",
+     "description": "Lipoprotein-releasing system transmembrane protein LolE"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ADC3",
+       "key": "UniProt|P0ADC3"
+      }
+     ],
+     "type": "Protein",
+     "description": "Lipoprotein-releasing system transmembrane protein LolC"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1ER4",
+     "description": "2-azanyl-1-[6-[2-azanyl-5-(3-methylpyridin-4-yl)-1H-imidazol-4-yl]-2,3-dihydro-1,4-benzoxazin-4-yl]-2-methyl-propan-1-one"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular mechanism of action of small molecule SMT-738 on bacterial lipoprotein transporter LolCDE.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-026-69411-2",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9xrv": {
   "ref": {
    "title": "Cryo-EM structure of the inward-open glucosinolate transporter AtGTR1/NPF2.10 from Arabidopsis thaliana at pH 8",
@@ -160904,6 +162612,627 @@
    }
   ],
   "added": "2026-12-26",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9y7p": {
+  "ref": {
+   "title": "Homomeric Glycine Receptor alpha2 with 1 mM Glycine in a Desensitized State",
+   "first_published": "2026-03-18",
+   "keywords": [
+    "homopentamer",
+    "ion channel",
+    "ligand gated ion channel",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Klemm, E.",
+    "Gibbs, E.",
+    "Chakrapani, S."
+   ],
+   "resolution": 2.5,
+   "entities": [
+    {
+     "chains": "A,B,C,D,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P23416",
+       "key": "UniProt|P23416"
+      }
+     ],
+     "type": "Protein",
+     "description": "Glycine receptor subunit alpha-2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PX4",
+     "description": "1,2-DIMYRISTOYL-SN-GLYCERO-3-PHOSPHOCHOLINE"
+    },
+    {
+     "ligand_id": "GLY",
+     "description": "GLYCINE"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Human GlyR alpha 2 pore dynamics in gating and inhibition.",
+    "journal": "Structure",
+    "DOI": "10.1016/j.str.2026.02.013",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9y7w": {
+  "ref": {
+   "title": "Homomeric Glycine Receptor alpha2 with 1 mM Glycine in an Open State",
+   "first_published": "2026-03-18",
+   "keywords": [
+    "homopentamer",
+    "ion channel",
+    "ligand gated ion channel",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Klemm, E.",
+    "Gibbs, E.",
+    "Chakrapani, S."
+   ],
+   "resolution": 3.19,
+   "entities": [
+    {
+     "chains": "A,B,C,D,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P23416",
+       "key": "UniProt|P23416"
+      }
+     ],
+     "type": "Protein",
+     "description": "Glycine receptor subunit alpha-2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "GLY",
+     "description": "GLYCINE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Human GlyR alpha 2 pore dynamics in gating and inhibition.",
+    "journal": "Structure",
+    "DOI": "10.1016/j.str.2026.02.013",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9y7x": {
+  "ref": {
+   "title": "Homomeric Glycine Receptor alpha2 with 0.1 mM Glycine in an Open State",
+   "first_published": "2026-03-18",
+   "keywords": [
+    "homopentamer",
+    "ion channel",
+    "ligand gated ion channel",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Klemm, E.",
+    "Gibbs, E.",
+    "Chakrapani, S."
+   ],
+   "resolution": 3.55,
+   "entities": [
+    {
+     "chains": "A,B,C,D,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P23416",
+       "key": "UniProt|P23416"
+      }
+     ],
+     "type": "Protein",
+     "description": "Glycine receptor subunit alpha-2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "GLY",
+     "description": "GLYCINE"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Human GlyR alpha 2 pore dynamics in gating and inhibition.",
+    "journal": "Structure",
+    "DOI": "10.1016/j.str.2026.02.013",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9y7z": {
+  "ref": {
+   "title": "Homomeric Glycine Receptor alpha2 with 0.1 mM Glycine in a Desensitized State",
+   "first_published": "2026-03-18",
+   "keywords": [
+    "homopentamer",
+    "ion channel",
+    "ligand gated ion channel",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Klemm, E.",
+    "Gibbs, E.",
+    "Chakrapani, S."
+   ],
+   "resolution": 2.78,
+   "entities": [
+    {
+     "chains": "A,B,C,D,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P23416",
+       "key": "UniProt|P23416"
+      }
+     ],
+     "type": "Protein",
+     "description": "Glycine receptor subunit alpha-2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "GLY",
+     "description": "GLYCINE"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "PX4",
+     "description": "1,2-DIMYRISTOYL-SN-GLYCERO-3-PHOSPHOCHOLINE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Human GlyR alpha 2 pore dynamics in gating and inhibition.",
+    "journal": "Structure",
+    "DOI": "10.1016/j.str.2026.02.013",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9y80": {
+  "ref": {
+   "title": "Homomeric Glycine Receptor alpha2 with PTX in a Desensitized State",
+   "first_published": "2026-03-18",
+   "keywords": [
+    "homopentamer",
+    "ion channel",
+    "ligand gated ion channel",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Klemm, E.",
+    "Gibbs, E.",
+    "Chakrapani, S."
+   ],
+   "resolution": 3.55,
+   "entities": [
+    {
+     "chains": "A,B,C,D,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P23416",
+       "key": "UniProt|P23416"
+      }
+     ],
+     "type": "Protein",
+     "description": "Glycine receptor subunit alpha-2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PX4",
+     "description": "1,2-DIMYRISTOYL-SN-GLYCERO-3-PHOSPHOCHOLINE"
+    },
+    {
+     "ligand_id": "RI5",
+     "description": "(1aR,2aR,3S,6R,6aS,8aS,8bR,9R)-2a-hydroxy-8b-methyl-9-(prop-1-en-2-yl)hexahydro-3,6-methano-1,5,7-trioxacyclopenta[ij]c\nyclopropa[a]azulene-4,8(3H)-dione"
+    },
+    {
+     "ligand_id": "GLY",
+     "description": "GLYCINE"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Human GlyR alpha 2 pore dynamics in gating and inhibition.",
+    "journal": "Structure",
+    "DOI": "10.1016/j.str.2026.02.013",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
