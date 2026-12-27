@@ -71,6 +71,22 @@ jobs:
           create-args: dssp=4.6.1
           init-shell: none
           cache-environment: true
+      # kept between runs, as DeepTMHMM2 otherwise downloads its weights each time, and one busy server lost whole weeks
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/deeptmhmm2
+          key: deeptmhmm2-526f6c60f93c
+      - name: DeepTMHMM2 weights
+        run: |
+          set -euo pipefail
+          mkdir -p ~/.cache/deeptmhmm2 && cd ~/.cache/deeptmhmm2
+          for f in {topology,memtype}_{0..4}.ckpt; do
+            [ -s "$f" ] && continue
+            curl -fsSL --retry 8 --retry-all-errors --retry-max-time 900 -o "$f.part" \
+              "https://raw.githubusercontent.com/fteufel/DeepTMHMM2/526f6c60f93c0868c7315413da8e669d12373cc3/checkpoints/$f"
+            mv "$f.part" "$f"
+          done
+          ls -l
       - name: Membrane screen on each release
         env:
           RELEASES: ${{ steps.dates.outputs.releases }}

@@ -12,8 +12,8 @@ machine part-way through.
 Nothing is started while
   * SCREENS weekly runs are going. A run stuck for more than STALE hours (MemPrO occasionally hangs on one structure)
     is not counted, or hung screens would stop the backfill for good;
-  * builds elsewhere leave less than ROOM of GitHub's machines free: the Wednesday pipeline and the CCD2MD fill
-    (tools/memprotmd-fill) come first.
+  * builds of new entries leave less than ROOM of GitHub's machines free. The CCD2MD fill (tools/memprotmd-fill) is
+    not counted: it keeps to one batch while past weeks are screened, so the two share the machines.
 
 Usage: next_week.py OUT.txt [--first YYYY-MM-DD] [--weeks N]        (GH_TOKEN and GITHUB_REPOSITORY set)
 Writes the dates to screen to OUT.txt (empty if none), and a line saying why to stdout.
@@ -30,7 +30,8 @@ ROOM = 6                               # machines that must be free
 STALE = 4                              # hours after which a running screen no longer holds the backfill up
 RETRIES = 2
 SCREENS = 3                            # weeks under way at once: most of a week is spent waiting for one slow structure
-FILL_SLOTS, SLOTS = 7, 10             # max-parallel of a fill run and of any other in memprotmd-systems.yml
+SLOTS = 10                             # max-parallel of a build run in memprotmd-systems.yml
+FILL = 'MemProtMD fill'
 TITLE = 'MemProtMD weekly'
 
 
@@ -58,10 +59,9 @@ def tried(runs):
     return out
 
 
-def machines(title, unfinished):
+def machines(unfinished):
     """Machines one build run can hold: its queued builds wait for its own max-parallel, not for a machine."""
-    cap = FILL_SLOTS if title.startswith('MemProtMD fill') else SLOTS
-    return min(unfinished or cap, cap)          # no build listed yet: it is still planning
+    return min(unfinished or SLOTS, SLOTS)          # no build listed yet: it is still planning
 
 
 def running(runs, now):
@@ -94,15 +94,17 @@ def main(out, first, weeks):
                  '.workflow_runs[]|select(.status!="completed")|[.id,.display_title]|@tsv')
     used = 0
     for b in builds:
+        if b[1].startswith(FILL):
+            continue
         jobs = api(f'actions/runs/{b[0]}/jobs?per_page=100', '.jobs[]|[.name,.status]|@tsv')
         mine = [j for j in jobs if j[0].startswith('build ')]
         left = sum(j[1] != 'completed' for j in mine)
-        used += machines(b[1], left) if left or not mine else 0     # all built: only assembling or publishing
+        used += machines(left) if left or not mine else 0     # all built: only assembling or publishing
     dates = wednesdays(datetime.date.fromisoformat(first), LAST)
     picked, why = choose(dates, tried(runs), busy, 20 - used, weeks)
     done = sum(1 for d in dates if any(c == 'success' for c in tried(runs).get(d, [])))
     open(out, 'w').write('\n'.join(picked))
-    print(f'{why}. {done} of {len(dates)} weeks from {first} to {LAST} screened; {used} machines busy with builds.')
+    print(f'{why}. {done} of {len(dates)} weeks from {first} to {LAST} screened; {used} machines busy with builds of new entries.')
 
 
 if __name__ == '__main__':
