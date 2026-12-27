@@ -2,7 +2,7 @@ import unittest
 
 import datetime
 
-from next_week import ROOM, choose, machines, running, tried, wednesdays
+from next_week import ROOM, choose, machines, running, tried, wednesdays, settle
 
 
 class T(unittest.TestCase):
@@ -31,6 +31,12 @@ class T(unittest.TestCase):
         self.assertEqual(machines(3), 3)
         self.assertEqual(machines(0), 10)
         self.assertGreaterEqual(20 - machines(40), ROOM)          # one run of builds leaves room for a screen
+
+    def test_a_reported_week_is_done(self):
+        run = ['completed', 'failure', 'MemProtMD weekly: 2026-05-27', '', '1']
+        self.assertEqual(settle(run, lambda *a: [['success']])[1], 'success')
+        self.assertEqual(settle(run, lambda *a: [['skipped']])[1], 'failure')
+        self.assertEqual(settle(run, lambda *a: [])[1], 'failure')
 
     def test_choose(self):
         dates = ['2026-07-29', '2026-07-22', '2026-07-15']
