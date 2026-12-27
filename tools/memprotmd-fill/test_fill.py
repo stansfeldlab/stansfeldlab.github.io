@@ -35,7 +35,7 @@ class T(unittest.TestCase):
         open(d + '/2026-12-26-assembly-sweep.tsv', 'w').write('group\tpdb\nrebuild\t2W0F\ncheck first\t1ABC\n')
         open(d + '/e.tsv', 'w').write('pdb_code\treleased\tn_protein_residues\n9NEW\t2026-01-01\t1\n31AM\t2026-01-01\t1\n'
                                       '2W0F\t2005-01-01\t1\n1ABC\t2000-01-01\t300\n9OLD\t2020-01-01\t300\n7BIG\t2024-01-01\t9000\n')
-        self.assertEqual(candidates(d + '/e.tsv', d, d)[0], ['9old', '1abc', '7big'])
+        self.assertEqual(candidates(d + '/e.tsv', d, d)[0], ['9old', '1abc'])      # 7big waits for a later pass
         self.assertIn('6by2', json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'hold.json'))))
 
     def test_months(self):

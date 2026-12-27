@@ -52,6 +52,7 @@ jobs:
     timeout-minutes: 350
     outputs:
       chunks: ${{ steps.plan.outputs.chunks }}
+      held: ${{ steps.plan.outputs.held }}
       releases: ${{ steps.dates.outputs.releases }}
     steps:
       - uses: actions/checkout@v5
@@ -128,12 +129,22 @@ jobs:
         id: plan
         env:
           ONLY: ${{ inputs.only }}
+          PAST: ${{ github.event_name == 'workflow_dispatch' && !inputs.patient }}
+          LARGE: 2000            # residues
         run: |
           set -euo pipefail
           python -I tools/memprotmd-weekly/candidates.py weekly/screen/chain_evidence.jsonl weekly
           if [ -n "$ONLY" ]; then
             awk -F'\t' -v only="$ONLY" 'BEGIN{n=split(tolower(only),a," "); for(i=1;i<=n;i++)k[a[i]]} NR==1||($1 in k)' weekly/candidates.tsv > only.tsv
             mv only.tsv weekly/candidates.tsv
+          fi
+          # past weeks: larger structures are held here, before MemPrO and everything after it, and listed (job 'held').
+          # New Wednesday releases go through at any size
+          if [ "$PAST" = true ]; then
+            awk -F'\t' -v m="$LARGE" 'NR==1{for(i=1;i<=NF;i++)if($i=="residues")c=i; print > "keep.tsv"; next} $c+0>m{print $1" "$c; next} {print > "keep.tsv"}' weekly/candidates.tsv > held.txt
+            mv keep.tsv weekly/candidates.tsv
+            cp held.txt weekly/held.txt
+            echo "held=$(paste -sd';' held.txt)" >> "$GITHUB_OUTPUT"
           fi
           # chunks of 3 entries, each "id:barrel id:barrel ..."; an entry over 5,000 residues has a chunk of its own
           # (and the longer time limit: the complex I supercomplexes of 2026-12-16 took over 45 min in martinize2)
@@ -149,6 +160,27 @@ jobs:
           name: screen
           path: weekly
           retention-days: 90
+  held:
+    needs: detect
+    if: needs.detect.outputs.held != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - name: List the structures held back
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          HELD: ${{ needs.detect.outputs.held }}
+          RELEASES: ${{ inputs.releases }}
+          LIST: 247
+        run: |
+          set -euo pipefail
+          { echo "Release $RELEASES, held before MemPrO, so not yet known to be integral (weekly run $GITHUB_RUN_ID):"; echo
+            tr ';' '\n' <<< "$HELD" | awk 'NF{print "- "toupper($1)": "$2" residues"}'; } > held.md
+          cat held.md >> "$GITHUB_STEP_SUMMARY"
+          gh issue comment "$LIST" --body-file held.md
   mempro:
     needs: detect
     if: needs.detect.outputs.chunks != '[]'
@@ -280,6 +312,7 @@ jobs:
             if [ "$code" = 200 ]; then echo "$id is already published"; else echo "$id" >> new.txt; fi
           done
           touch new.txt; mv new.txt ids.txt
+          # the screen counts one copy of each chain, so an assembly can still turn out larger here
           # past weeks leave the larger ones for a local build or a second pass; the week's own new releases are built at any size
           if [ "$PAST" = true ]; then
             awk -F'\t' -v m="$LARGE" 'NR==1{for(i=1;i<=NF;i++)if($i=="built_residues")c=i} NR>1&&c&&$c+0>m{print $1"\t"$c}' weekly/insertion.tsv \
