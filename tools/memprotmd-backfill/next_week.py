@@ -60,8 +60,8 @@ def tried(runs):
 
 
 def settle(run, api=api):
-    """A run that failed after its report was written lost single structures only: the week itself is done."""
-    if run[1] == 'failure':
+    """A run that failed or was cancelled but wrote its report lost single structures only: the week itself is done."""
+    if run[1] in ('failure', 'cancelled'):
         jobs = api(f'actions/runs/{run[4]}/jobs?per_page=100', '.jobs[]|select(.name=="report")|[.conclusion//""]|@tsv')
         if jobs and jobs[0][0] == 'success':
             return [run[0], 'success', *run[2:]]

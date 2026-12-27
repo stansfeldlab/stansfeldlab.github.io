@@ -35,6 +35,7 @@ class T(unittest.TestCase):
     def test_a_reported_week_is_done(self):
         run = ['completed', 'failure', 'MemProtMD weekly: 2026-05-27', '', '1']
         self.assertEqual(settle(run, lambda *a: [['success']])[1], 'success')
+        self.assertEqual(settle([run[0], 'cancelled', *run[2:]], lambda *a: [['success']])[1], 'success')
         self.assertEqual(settle(run, lambda *a: [['skipped']])[1], 'failure')
         self.assertEqual(settle(run, lambda *a: [])[1], 'failure')
 
