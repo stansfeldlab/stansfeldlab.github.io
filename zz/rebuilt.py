@@ -44,18 +44,30 @@ def chains(p):
         for s in c.subchains():
             if s.subchain_id() in ent: out.append((c.name,ent[s.subchain_id()]))
     return out
+LIP=re.compile('PC|PE|PG|SOL|HOH|TIP|WAT|NA|CL|CHOL|ION|W$')
+def residues(p,f):
+    R=[];last=None;non=0
+    with urllib.request.urlopen(B%p+'memprotmd/dppc/structures/'+f,timeout=180) as r:
+        raw=r.read()
+    if raw[:2]==b'\x1f\x8b': raw=gzip.decompress(raw)
+    for l in raw.decode().splitlines():
+        if l[:4]!='ATOM' and l[:6]!='HETATM': continue
+        nm=l[17:21].strip(); k=(l[21],l[22:27],nm)
+        if k!=last:
+            last=k; ok=len(nm)>=3 and (one3(nm)!='X') and nm not in('DPPC','POPC')
+            if ok: R.append([nm,int(l[22:26]),set()])
+            elif R: non+=1
+            if non>40: break
+        if ok: R[-1][2].add(l[12:16].strip())
+    return R
 def one(p):
-    try: t=get(B%p+'memprotmd/dppc/structures/group_head.contacts.pdb')
-    except Exception as e:
-        try: m=json.loads(get(B%p+'metadata.json')); return p,'NOFILE '+json.dumps(m)[:600]
-        except Exception as e2: return p,'NOFILE '+str(e2)[:60]
-    R=[];last=None
-    for l in t.splitlines():
-        if l[:4]!='ATOM': continue
-        k=(l[21],l[22:27])
-        if k!=last: R.append([l[17:21].strip(),int(l[22:26]),set()]); last=k
-        R[-1][2].add(l[12:16].strip())
-    n=len(R); run=all(r[1]==(i+1) for i,r in enumerate(R))
+    try: R=residues(p,'at.pdb'); W=residues(p,'web_vis.pdb')
+    except Exception as e: return p,'FILEERR '+repr(e)[:90]
+    n=len(R); same=len(W)==n and all(one3(a[0])==one3(b[0]) for a,b in zip(R,W)); run=int(same and all(r[1]==i+1 for i,r in enumerate(W)))
+    if not run:
+        k=next((i for i,r in enumerate(W) if r[1]!=i+1),None)
+        why=' WHY at=%d web=%d same=%s first=%s'%(n,len(W),same,(k,[w[:2] for w in W[max(0,(k or 0)-1):(k or 0)+2]]))
+    else: why=''
     st={0}|{i for i,r in enumerate(R) if 'H3' in r[2] or ('H1' in r[2] and 'H2' in r[2])}|{i+1 for i,r in enumerate(R) if {'OXT','OC2','OT2','O2'}&r[2] and i+1<n}
     st=sorted(st); seg=[(a,b) for a,b in zip(st,st[1:]+[n])]; s=''.join(one3(r[0]) for r in R)
     try: ch=chains(p)
@@ -83,7 +95,10 @@ def one(p):
     rep=1
     for k in range(min(60,n//15),1,-1):
         if n%k==0 and all(R[i][0]==R[i-n//k][0] for i in range(n//k,n)): rep=k; break
-    return p,'n=%d run=%d miss=%d rep=%d dep=%d got=%d %s'%(n,run,miss,rep,len(ch),len(out),json.dumps(out,separators=(',',':')))
+    names={r[0].split('-')[0] for r in out}
+    if rep>1 and len(out)%rep and len(names)==1:
+        c=names.pop(); out=[[c if x==0 else '%s-%d'%(c,x+1),x*n//rep+1,(x+1)*n//rep] for x in range(rep)]
+    return p,'n=%d run=%d miss=%d rep=%d dep=%d got=%d %s'%(n,run,miss,rep,len(ch),len(out),json.dumps(out,separators=(',',':'))+why)
 ids=open('zz/ids.txt').read().split()
 with ThreadPoolExecutor(4) as ex:
     for p,s in ex.map(one,ids): print('RR',p[-4:],s,flush=True)
