@@ -36,7 +36,7 @@ on:
         required: false
         default: ''
       patient:
-        description: "Second pass: up to 280 minutes a structure in MemPrO and 285 in a build, for entries that ran out of time"
+        description: "Second pass: three times the usual limits, for entries that ran out of time"
         type: boolean
         required: false
         default: false
@@ -153,7 +153,7 @@ jobs:
     needs: detect
     if: needs.detect.outputs.chunks != '[]'
     runs-on: ubuntu-latest
-    timeout-minutes: ${{ inputs.patient && 330 || 135 }}
+    timeout-minutes: 330
     continue-on-error: true      # an entry whose machine is lost is listed as failed; the week is not screened again for it
     strategy:
       fail-fast: false
@@ -198,14 +198,12 @@ jobs:
         run: |
           set -uo pipefail
           mkdir -p results
-          n=$(wc -w <<< "$CHUNK"); limit=$([ "$n" = 1 ] && echo 75m || echo 40m)
-          # by 27 December 2026 only one structure that MemPrO finished had taken over 75 minutes, and eight had run to 280
-          if [ "$PATIENT" = true ]; then limit=$([ "$n" = 1 ] && echo 280m || echo 90m); fi
+          n=$(wc -w <<< "$CHUNK"); limit=$([ "$n" = 1 ] && echo 300m || echo 100m)    # MemPrO's own limit is by size: mempro_one.sh
           for item in $CHUNK; do
             id=${item%%:*}; barrel=${item##*:}
             [[ "$id" =~ ^[0-9][0-9a-z]{3}$ && "$barrel" =~ ^[01]$ ]] || { echo "::error::bad item $item"; continue; }
             timeout -k 60 "$limit" tools/memprotmd-weekly/mempro_one.sh "$id" "$barrel" "$PWD/results" "$PWD/tools" \
-              || echo "timeout ($limit)" > "results/$id/error.txt"
+              || { mkdir -p "results/$id"; echo "timeout ($limit)" > "results/$id/error.txt"; }
             echo "$id: $(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["call"])' "results/$id/insertion.json" 2>/dev/null || head -1 "results/$id/error.txt")"
           done
       - name: Artifact name

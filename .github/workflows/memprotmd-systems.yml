@@ -68,7 +68,7 @@ on:
         required: false
         default: ''
       patient:
-        description: "Second pass: up to 285 minutes a build, for entries that ran out of the usual 90"
+        description: "Second pass: three times the usual limit, for entries that ran out of time"
         type: boolean
         required: false
         default: false
@@ -199,7 +199,7 @@ jobs:
   build:
     needs: plan
     runs-on: ubuntu-latest
-    timeout-minutes: ${{ inputs.patient && 300 || 75 }}
+    timeout-minutes: 300
     strategy:
       fail-fast: false
       max-parallel: ${{ inputs.fill && 7 || 10 }}
@@ -313,12 +313,15 @@ jobs:
 
       - name: Run CCD2MD
         env:
-          # minutes. By the 591 builds to 27 December 2026, stopping at about 45 in all gives the most systems for the
-          # machine time: 93% of those that succeeded had finished; the rest wait for a second pass
-          LIMIT: ${{ inputs.patient && 285 || 42 }}
+          PATIENT: ${{ inputs.patient }}
         run: |
           set -uo pipefail
           cd "work/$ID"
+          # The minutes one attempt may take, from the protein's size: 591 builds to 27 December 2026 took about 6 minutes
+          # and 12 more per 1,000 residues (rank correlation 0.87), and 98% of those that succeeded were within this limit
+          LIMIT=$((10 + $(jq -r .residues prepare.json) / 50)); [ "$PATIENT" != true ] || LIMIT=$((LIMIT * 3))
+          [ "$LIMIT" -lt 280 ] || LIMIT=280
+          echo "$ID: $(jq -r .residues prepare.json) residues, at most $LIMIT minutes an attempt"
           mem="-mem $(python -I "$GITHUB_WORKSPACE/tools/memprotmd-systems/membrane_args.py" "$MEMBRANE")"
           keep() { find . -mindepth 1 -maxdepth 1 ! -name "$ID-ready.pdb" ! -name "$ID-prepared.pdb" ! -name "$ID-deposited.cif" \
                      ! -name source.tsv ! -name prepare.json ! -name command.txt ! -name 'trial-*.log' ! -name 'sidecheck-*.json' \
@@ -372,16 +375,16 @@ jobs:
             for attempt in 1 2; do
               code=0
               watch_disk & watcher=$!
-              left=$((LIMIT * 60 - SECONDS)); [ "$left" -lt 14400 ] || left=14400; [ "$left" -gt 1 ] || left=1
+              began=$SECONDS; left=$((285 * 60 - SECONDS)); [ "$left" -lt $((LIMIT * 60)) ] || left=$((LIMIT * 60)); [ "$left" -gt 1 ] || left=1
               timeout -k 60 "$left" ccd2at_hdf5 "$ID-prepared.pdb" "$ID.pdb" $args > trial.log 2>&1 || code=$?
-              [ "$SECONDS" -lt $((LIMIT * 60 - 5)) ] || echo "::error::$ID $MEMBRANE: ran out of time ($LIMIT minutes); left for a second pass"
+              [ $((SECONDS - began)) -lt "$left" ] || echo "::error::$ID $MEMBRANE: ran out of time ($LIMIT minutes); left for a second pass"
               if [ -e disk-full ] || [ -e stalled ]; then wait "$watcher" || true; else kill "$watcher" 2>/dev/null || true; fi
               grep -aE '^Disulphide bond in|cannot tell whether|Cannot find a match' trial.log | sort -u | head -40 || true
               if [ "$code" != 0 ] && [ "$attempt" = 1 ] && grep -q 'killed by signal 11' trial.log; then
                 echo "::warning::$ID $MEMBRANE: GROMACS segmentation fault; retrying once"
                 mv trial.log "trial-segfault-$(date +%s).log"; keep; continue
               fi
-              if [ -e stalled ] && [ "$attempt" = 1 ] && [ "$SECONDS" -lt $((LIMIT * 40)) ]; then
+              if [ -e stalled ] && [ "$attempt" = 1 ] && [ "$SECONDS" -lt $(((285 - LIMIT) * 60)) ]; then
                 echo "::warning::$ID $MEMBRANE: GROMACS stalled; retrying once"
                 mv trial.log "trial-stalled-$(date +%s).log"; keep; continue
               fi
@@ -436,7 +439,7 @@ jobs:
           if [ "$code" = 0 ] && [ -s "$ID.pdb" ]; then
             pose posecheck.json || code=$?
             if [ "$code" = 0 ] && [ "$(jq -r .ok posecheck.json)" = false ] && [ -z "$given$EXPECT_FLIP" ] \
-                && [ "$(wc -l < command.txt)" = 1 ] && [ "$SECONDS" -lt $((LIMIT * 30)) ]; then
+                && [ "$(wc -l < command.txt)" = 1 ] && [ "$SECONDS" -lt $(((285 - LIMIT) * 60)) ]; then
               echo "::warning::$ID $MEMBRANE: $(jq -r '.reasons | join("; ")' posecheck.json); rebuilding once"
               cp posecheck.json posecheck-1.json; mv trial.log trial-pose.log
               rm -rf ../first; cp -a . ../first; keep
