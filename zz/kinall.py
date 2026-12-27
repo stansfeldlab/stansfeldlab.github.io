@@ -11,7 +11,7 @@ def g(i):
         open('w/%s.pdb'%i,'w').write(t); return i,s
     except Exception as e: return i,None
 def pair(a):
-    i,j=a; nz,m=S.normal_z('w/%s.pdb'%i,'w/%s.pdb'%j); n=min(len(S.ca('w/%s.pdb'%i)[0]),len(S.ca('w/%s.pdb'%j)[0]))
+    i,j=a; nz,m=K.chain_normal('w/%s.pdb'%i,'w/%s.pdb'%j); n=min(len(S.ca('w/%s.pdb'%i)[0]),len(S.ca('w/%s.pdb'%j)[0]))
     return i,j,nz,m,n
 if __name__=='__main__':
     with ThreadPoolExecutor(16) as ex: side={i:s for i,s in ex.map(g,ids) if s}
