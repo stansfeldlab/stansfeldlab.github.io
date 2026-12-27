@@ -30,6 +30,7 @@ BUCKET = 'https://memprotmd-data.s3.eu-north-1.amazonaws.com/pdb/pdb_0000%s/ccd2
 BREAK = 12.0        # A between consecutive CA: another chain, or a long gap
 PIECE = 40          # residues, at least, in a piece
 FIT = 3.0           # A, CA RMSD of a piece
+LEAFLETS = 20       # A between the leaflets' phosphates along z, at least
 SHARED = 60         # residues fitted, at least
 
 
@@ -39,15 +40,15 @@ def median(v):
 
 
 def lps_side(text):
-    """+1 when the LPS (KLA) is above the phospholipid leaflet, -1 below, None without LPS."""
+    """+1 when the LPS (KLA) is above the phospholipid leaflet, -1 below, None when it cannot be told."""
     lps, other = [], []
     for l in text.splitlines():
         if l.startswith(('ATOM', 'HETATM')) and l[17:20] not in sidecheck.AA:
-            if l[17:20] == 'KLA':
-                lps.append(float(l[46:54]))
-            elif l[12:16].strip()[:1] == 'P':
-                other.append(float(l[46:54]))
-    return (1 if median(lps) > median(other) else -1) if lps and other else None
+            if l[12:16].strip()[:1] == 'P':
+                (lps if l[17:20] == 'KLA' else other).append(float(l[46:54]))
+    if not lps or not other or abs(median(lps) - median(other)) < LEAFLETS:
+        return None             # no LPS, or the two leaflets are not one above the other: a barrel on its side
+    return 1 if median(lps) > median(other) else -1
 
 
 def chain_normal(built, other):

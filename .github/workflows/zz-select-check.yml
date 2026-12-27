@@ -20,6 +20,6 @@ jobs:
             zz
             .github/memprotmd
           sparse-checkout-cone-mode: false
-      - run: pip install -q --break-system-packages numpy scipy pyyaml
+      - run: pip install -q --break-system-packages numpy scipy pyyaml matplotlib
       - env: { GH_TOKEN: '${{ github.token }}', K: '${{ matrix.k }}' }
-        run: python3 zz/vec.py
+        run: python3 zz/pic.py 52180719663:9p1u,6y47,3por,2y0h,2y0l,7tt6,8us2,9fwb,9fwz,9fy9 52186107632:1bh3,4d5d,9i93,2ynk,6i97,9co2
