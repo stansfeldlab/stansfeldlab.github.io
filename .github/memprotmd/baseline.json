@@ -5172,6 +5172,88 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "11th": {
+  "ref": {
+   "title": "Structure of human CCR4 in complex with FLX475",
+   "first_published": "2026-04-01",
+   "keywords": [
+    "G protein coupled receptor",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Qi, X.",
+    "Zhou, N.",
+    "Wang, R."
+   ],
+   "resolution": 3.5,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABE7",
+       "key": "UniProt|P0ABE7"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P51679",
+       "key": "UniProt|P51679"
+      }
+     ],
+     "type": "Protein",
+     "description": "C-C chemokine receptor type 4,Soluble cytochrome b562"
+    },
+    {
+     "chains": "L",
+     "refs": [],
+     "type": "Protein",
+     "description": "Anti-BRIL Fab light chain"
+    },
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "Anti-BRIL Fab heavy chain"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1DAP",
+     "description": "2-[(3R)-3-(1-{1-[(1R)-1-(2,4-dichlorophenyl)ethyl]-3-(trifluoromethyl)-1H-pyrazolo[3,4-b]pyrazin-6-yl}azetidin-3-yl)piperidin-1-yl]ethan-1-ol"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure of human CCR4 in complex with FLX475",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "11uf": {
   "ref": {
    "title": "GluA2-y5-CNIH1 open state + RR2b + Glu (LBD-TMD)",
@@ -13340,6 +13422,100 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "21dx": {
+  "ref": {
+   "title": "Cryo-EM structure of the human P2X3 receptor in the ATP-bound, desensitized state",
+   "first_published": "2026-04-01",
+   "keywords": [
+    "P2X3",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Hattori, M.",
+    "Zhao, Z."
+   ],
+   "resolution": 2.95,
+   "entities": [
+    {
+     "chains": "A,B,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P56373",
+       "key": "UniProt|P56373"
+      }
+     ],
+     "type": "Protein",
+     "description": "P2X purinoceptor 3"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "ATP",
+     "description": "ADENOSINE-5'-TRIPHOSPHATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure of the human P2X3 receptor reveals the basis for subtype-selective inhibition by sivopixant.",
+    "journal": "Plos Biol.",
+    "DOI": "10.1371/journal.pbio.3003777",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "21ff": {
   "ref": {
    "title": "Cryo-EM structure of DddT in closed substrate-free conformation",
@@ -13390,6 +13566,104 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "21fg": {
+  "ref": {
+   "title": "Cryo-EM structure of the human P2X3 receptor in the ATP- and sivopixant-bound closed state",
+   "first_published": "2026-04-01",
+   "keywords": [
+    "P2X3",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Hattori, M.",
+    "Zhao, Z."
+   ],
+   "resolution": 3.34,
+   "entities": [
+    {
+     "chains": "A,B,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P56373",
+       "key": "UniProt|P56373"
+      }
+     ],
+     "type": "Protein",
+     "description": "P2X purinoceptor 3"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1E2N",
+     "description": "Sivopixant"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "ATP",
+     "description": "ADENOSINE-5'-TRIPHOSPHATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure of the human P2X3 receptor reveals the basis for subtype-selective inhibition by sivopixant.",
+    "journal": "Plos Biol.",
+    "DOI": "10.1371/journal.pbio.3003777",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -64146,6 +64420,144 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9jc0": {
+  "ref": {
+   "title": "Multidrug resistance-associated protein 2 in complex with MK-571 and ATP",
+   "first_published": "2026-04-01",
+   "keywords": [
+    "ATP-binding cassette transporter",
+    "MEMBRANE PROTEIN",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Yun, C.H.",
+    "Zhao, P."
+   ],
+   "resolution": 3.52,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q92887",
+       "key": "UniProt|Q92887"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding cassette sub-family C member 2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ATP",
+     "description": "ADENOSINE-5'-TRIPHOSPHATE"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "A1E61",
+     "description": "Verlukast"
+    }
+   ],
+   "primary_citation": {
+    "title": "Multidrug resistance-associated protein 2 in complex with MK-571 and ATP",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 17,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9jcs": {
+  "ref": {
+   "title": "Multidrug resistance-associated protein 2 in complex with MK-571",
+   "first_published": "2026-04-01",
+   "keywords": [
+    "ATP-binding cassette transporter",
+    "TRANSPORT PROTEIN",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Yun, C.H.",
+    "Zhao, P."
+   ],
+   "resolution": 3.47,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q92887",
+       "key": "UniProt|Q92887"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding cassette sub-family C member 2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1EIX",
+     "description": "3-[(~{S})-[3-[(~{E})-2-(7-chloranylquinolin-2-yl)ethenyl]phenyl]-[3-(dimethylamino)-3-oxidanylidene-propyl]sulfanyl-methyl]sulfanylpropanoic acid"
+    }
+   ],
+   "primary_citation": {
+    "title": "Multidrug resistance-associated protein 2 in complex with MK-571",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 17,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9jkh": {
   "ref": {
    "title": "SLC6A3 apo",
@@ -64191,6 +64603,75 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9jn1": {
+  "ref": {
+   "title": "apo Multidrug resistance-associated protein 2 in complex with AMP-PNP in rest state",
+   "first_published": "2026-04-01",
+   "keywords": [
+    "ATP-binding cassette transporter",
+    "MEMBRANE PROTEIN",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Chen, D.D.",
+    "Zhao, P."
+   ],
+   "resolution": 3.56,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q92887",
+       "key": "UniProt|Q92887"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding cassette sub-family C member 2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "ANP",
+     "description": "PHOSPHOAMINOPHOSPHONIC ACID-ADENYLATE ESTER"
+    }
+   ],
+   "primary_citation": {
+    "title": "apo hMRP2/AMP-PNP in rest state",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 17,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -71260,6 +71741,117 @@
     "chainID": "B",
     "type": "membrane spanning",
     "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9o36": {
+  "ref": {
+   "title": "CryoEM structure of mu-opioid receptor - Gi protein complex bound to fluornitrazene (FNZ)",
+   "first_published": "2026-04-01",
+   "keywords": [
+    "Complex",
+    "Receptor",
+    "Agonist",
+    "MOR",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Robertson, M.J.",
+    "Skiniotis, G."
+   ],
+   "resolution": 2.3,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P42866",
+       "key": "UniProt|P42866"
+      }
+     ],
+     "type": "Protein",
+     "description": "Mu-type opioid receptor"
+    },
+    {
+     "chains": "E",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1B79",
+     "description": "N,N-diethyl-2-(2-{[4-(2-fluoroethoxy)phenyl]methyl}-5-nitro-1H-1,3-benzimidazol-1-yl)ethan-1-amine"
+    }
+   ],
+   "primary_citation": {
+    "title": "A μ-opioid receptor superagonist analgesic with minimal adverse effects.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-026-10299-9",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -113656,6 +114248,172 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9u8b": {
+  "ref": {
+   "title": "Structure of THIK1 complexed with C101248",
+   "first_published": "2026-04-01",
+   "keywords": [
+    "Complex",
+    "ion channel",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Dai, Z.",
+    "Yin, Y.X."
+   ],
+   "resolution": 3.21,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9HB14",
+       "key": "UniProt|Q9HB14"
+      }
+     ],
+     "type": "Protein",
+     "description": "Potassium channel subfamily K member 13"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1ENQ",
+     "description": "4-[1-(pyridin-4-ylmethyl)benzimidazol-2-yl]-1,2,5-oxadiazol-3-amine"
+    },
+    {
+     "ligand_id": "ACD",
+     "description": "ARACHIDONIC ACID"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cholesterol binding stabilizes the activated state of THIK-1 and promotes atherosclerosis.",
+    "journal": "Embo Rep.",
+    "DOI": "10.1038/s44319-026-00921-2",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9u9z": {
+  "ref": {
+   "title": "Cryo-EM structure of cyanobacterial bicarbonate transporter CmpBCD",
+   "first_published": "2026-04-01",
+   "keywords": [
+    "ABC transporter",
+    "bicarbonate importer",
+    "membrane transporter",
+    "nitrate binding",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Li, Q.Y.",
+    "Li, B.",
+    "Zhou, C.Z.",
+    "Jiang, Y.L."
+   ],
+   "resolution": 3.4,
+   "entities": [
+    {
+     "chains": "D",
+     "refs": [],
+     "type": "Protein",
+     "description": "CmpD"
+    },
+    {
+     "chains": "C",
+     "refs": [],
+     "type": "Protein",
+     "description": "CmpC"
+    },
+    {
+     "chains": "A,B",
+     "refs": [],
+     "type": "Protein",
+     "description": "CmpB"
+    }
+   ],
+   "primary_citation": {
+    "title": "The molecular mechanism of the cyanobacterial bicarbonate importer CmpABCD activated by the intracellular nitrate.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-026-72153-w",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9ua0": {
   "ref": {
    "title": "Cryo-EM structure of cyanobacterial bicarbonate transporter CmpBCD in the presence of nitrate",
@@ -131523,6 +132281,81 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9v3s": {
+  "ref": {
+   "title": "Nav1.5 in complex with quinidine-azo",
+   "first_published": "2026-04-01",
+   "keywords": [
+    "Voltage-gated sodium channe Nav1.5",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Huang, Z.",
+    "Li, Z.",
+    "Liu, S."
+   ],
+   "resolution": 3.0,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q14524",
+       "key": "UniProt|Q14524"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium channel protein type 5 subunit alpha"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    },
+    {
+     "ligand_id": "A1EQU",
+     "description": "(~{S})-[(1~{S},2~{R},4~{S},5~{R})-5-ethenyl-1-azabicyclo[2.2.2]octan-2-yl]-[6-methoxy-3-[4-(2-phenylhydrazinyl)phenyl]quinolin-4-yl]methanol"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Optical control of the cardiac rhythm with photoswitchable Na V 1.5 channel blockers.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-026-70305-6",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 24,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9v3t": {
   "ref": {
    "title": "Apo SLC36A1",
@@ -140163,6 +140996,389 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9w2z": {
+  "ref": {
+   "title": "Cryo-EM structure of complex IV on the bovine heart submitochondrial particles, IV-A",
+   "first_published": "2026-04-01",
+   "keywords": [
+    "respiratory chain complex",
+    "supercomplex",
+    "submitochondrial particles",
+    "MOTOR PROTEIN",
+    "OXIDOREDUCTASE"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Nakano, A.",
+    "Masuya, T.",
+    "Akisada, S.",
+    "Ishikawa-Fukuda, M.",
+    "Mitsuoka, K.",
+    "Miyoshi, H.",
+    "Murai, M.",
+    "Yokoyama, K."
+   ],
+   "resolution": 2.61,
+   "entities": [
+    {
+     "chains": "I",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P04038",
+       "key": "UniProt|P04038"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 6C"
+    },
+    {
+     "chains": "H",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P00429",
+       "key": "UniProt|P00429"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 6B1"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P07471",
+       "key": "UniProt|P07471"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 6A2, mitochondrial"
+    },
+    {
+     "chains": "F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P00428",
+       "key": "UniProt|P00428"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 5B, mitochondrial"
+    },
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P00426",
+       "key": "UniProt|P00426"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 5A, mitochondrial"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P00423",
+       "key": "UniProt|P00423"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 4 isoform 1, mitochondrial"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P00415",
+       "key": "UniProt|P00415"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 3"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P68553",
+       "key": "UniProt|P68553"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 2"
+    },
+    {
+     "chains": "N",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q01321",
+       "key": "UniProt|Q01321"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit NDUFA4"
+    },
+    {
+     "chains": "M",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P10175",
+       "key": "UniProt|P10175"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 8B, mitochondrial"
+    },
+    {
+     "chains": "L",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P00430",
+       "key": "UniProt|P00430"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 7C, mitochondrial"
+    },
+    {
+     "chains": "K",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P13183",
+       "key": "UniProt|P13183"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 7B, mitochondrial"
+    },
+    {
+     "chains": "J",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P07470",
+       "key": "UniProt|P07470"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 7A1, mitochondrial"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P00396",
+       "key": "UniProt|P00396"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "HEA",
+     "description": "HEME-A"
+    },
+    {
+     "ligand_id": "CU",
+     "description": "COPPER (II) ION"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "PGV",
+     "description": "(1R)-2-{[{[(2S)-2,3-DIHYDROXYPROPYL]OXY}(HYDROXY)PHOSPHORYL]OXY}-1-[(PALMITOYLOXY)METHYL]ETHYL (11E)-OCTADEC-11-ENOATE"
+    },
+    {
+     "ligand_id": "CUA",
+     "description": "DINUCLEAR COPPER ION"
+    },
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    },
+    {
+     "ligand_id": "ZN",
+     "description": "ZINC ION"
+    },
+    {
+     "ligand_id": "PEK",
+     "description": "(1S)-2-{[(2-AMINOETHOXY)(HYDROXY)PHOSPHORYL]OXY}-1-[(STEAROYLOXY)METHYL]ETHYL (5E,8E,11E,14E)-ICOSA-5,8,11,14-TETRAENOATE"
+    },
+    {
+     "ligand_id": "PER",
+     "description": "PEROXIDE ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structures of respiratory supercomplexes and ATP synthase oligomers in mammalian mitochondrial inner membrane.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-026-70578-x",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "G"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "I"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "J"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "K"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "L"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "M"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "N"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "G",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "I",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "J",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "K",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "L",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "M",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "N",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9w35": {
   "ref": {
    "title": "Cryo-EM structure of four abaucin-bound LolDF in Acinetobacter baumannii",
@@ -143126,6 +144342,194 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9wf3": {
+  "ref": {
+   "title": "Cryo-EM structure of GGCX-FIX complex",
+   "first_published": "2026-04-01",
+   "keywords": [
+    "Vitamin K-dependent gamma-carboxylase binding to its substrate",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Qian, H.W.",
+    "Zhang, W.J."
+   ],
+   "resolution": 2.65,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P00740",
+       "key": "UniProt|P00740"
+      }
+     ],
+     "type": "Protein",
+     "description": "Coagulation factor IX"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P38435",
+       "key": "UniProt|P38435"
+      }
+     ],
+     "type": "Protein",
+     "description": "Vitamin K-dependent gamma-carboxylase"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "POV",
+     "description": "(2S)-3-(hexadecanoyloxy)-2-[(9Z)-octadec-9-enoyloxy]propyl 2-(trimethylammonio)ethyl phosphate"
+    },
+    {
+     "ligand_id": "MX7",
+     "description": "(2R)-3-(phosphonooxy)propane-1,2-diyl (9Z,9'Z)bis-octadec-9-enoate"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "A1AT1",
+     "description": "(1aR,7aS)-1a-methyl-7a-[(2E,6E,10E)-3,7,11,15-tetramethylhexadeca-2,6,10,14-tetraen-1-yl]-1a,7a-dihydronaphtho[2,3-b]oxirene-2,7-dione"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for the carboxylation and epoxidation of human gamma-glutamyl carboxylase.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-026-71212-6",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 9,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9wf9": {
+  "ref": {
+   "title": "Cryo-EM structure of GGCX-FX complex",
+   "first_published": "2026-04-01",
+   "keywords": [
+    "Vitamin K-dependent gamma-carboxylase binding to its substrate",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Qian, H.W.",
+    "Zhang, W.J."
+   ],
+   "resolution": 2.83,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P38435",
+       "key": "UniProt|P38435"
+      }
+     ],
+     "type": "Protein",
+     "description": "Vitamin K-dependent gamma-carboxylase"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P00742",
+       "key": "UniProt|P00742"
+      }
+     ],
+     "type": "Protein",
+     "description": "Coagulation factor X"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1AT1",
+     "description": "(1aR,7aS)-1a-methyl-7a-[(2E,6E,10E)-3,7,11,15-tetramethylhexadeca-2,6,10,14-tetraen-1-yl]-1a,7a-dihydronaphtho[2,3-b]oxirene-2,7-dione"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "MX7",
+     "description": "(2R)-3-(phosphonooxy)propane-1,2-diyl (9Z,9'Z)bis-octadec-9-enoate"
+    },
+    {
+     "ligand_id": "POV",
+     "description": "(2S)-3-(hexadecanoyloxy)-2-[(9Z)-octadec-9-enoyloxy]propyl 2-(trimethylammonio)ethyl phosphate"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for the carboxylation and epoxidation of human gamma-glutamyl carboxylase.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-026-71212-6",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 9,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9wfa": {
   "ref": {
    "title": "Cryo-EM structure of psXR",
@@ -143182,6 +144586,288 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9wfc": {
+  "ref": {
+   "title": "Cryo-EM structure of GGCX-MGP complex",
+   "first_published": "2026-04-01",
+   "keywords": [
+    "Vitamin K-dependent gamma-carboxylase binding to its substrate MGP",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Qian, H.W.",
+    "Zhang, W.J."
+   ],
+   "resolution": 3.33,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P38435",
+       "key": "UniProt|P38435"
+      }
+     ],
+     "type": "Protein",
+     "description": "Vitamin K-dependent gamma-carboxylase"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P08493",
+       "key": "UniProt|P08493"
+      }
+     ],
+     "type": "Protein",
+     "description": "Matrix Gla protein"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "POV",
+     "description": "(2S)-3-(hexadecanoyloxy)-2-[(9Z)-octadec-9-enoyloxy]propyl 2-(trimethylammonio)ethyl phosphate"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "A1AT1",
+     "description": "(1aR,7aS)-1a-methyl-7a-[(2E,6E,10E)-3,7,11,15-tetramethylhexadeca-2,6,10,14-tetraen-1-yl]-1a,7a-dihydronaphtho[2,3-b]oxirene-2,7-dione"
+    },
+    {
+     "ligand_id": "MX7",
+     "description": "(2R)-3-(phosphonooxy)propane-1,2-diyl (9Z,9'Z)bis-octadec-9-enoate"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for the carboxylation and epoxidation of human gamma-glutamyl carboxylase.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-026-71212-6",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 9,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9wfl": {
+  "ref": {
+   "title": "Cryo-EM structure of GGCX-PRGP1 complex",
+   "first_published": "2026-04-01",
+   "keywords": [
+    "Vitamin K-dependent gamma-carboxylase binding to its substrate",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Qian, H.W.",
+    "Chen, Q.Y."
+   ],
+   "resolution": 2.75,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O14668",
+       "key": "UniProt|O14668"
+      }
+     ],
+     "type": "Protein",
+     "description": "Transmembrane gamma-carboxyglutamic acid protein 1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P38435",
+       "key": "UniProt|P38435"
+      }
+     ],
+     "type": "Protein",
+     "description": "Vitamin K-dependent gamma-carboxylase"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "MX7",
+     "description": "(2R)-3-(phosphonooxy)propane-1,2-diyl (9Z,9'Z)bis-octadec-9-enoate"
+    },
+    {
+     "ligand_id": "POV",
+     "description": "(2S)-3-(hexadecanoyloxy)-2-[(9Z)-octadec-9-enoyloxy]propyl 2-(trimethylammonio)ethyl phosphate"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "A1AT1",
+     "description": "(1aR,7aS)-1a-methyl-7a-[(2E,6E,10E)-3,7,11,15-tetramethylhexadeca-2,6,10,14-tetraen-1-yl]-1a,7a-dihydronaphtho[2,3-b]oxirene-2,7-dione"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for the carboxylation and epoxidation of human gamma-glutamyl carboxylase.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-026-71212-6",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 9,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9wfn": {
+  "ref": {
+   "title": "Cryo-EM structure of GGCX-proP2",
+   "first_published": "2026-04-01",
+   "keywords": [
+    "Vitamin K-dependent gamma-carboxylase binding to its substrate",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Qian, H.W.",
+    "Chen, Q.Y."
+   ],
+   "resolution": 2.94,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P38435",
+       "key": "UniProt|P38435"
+      }
+     ],
+     "type": "Protein",
+     "description": "Vitamin K-dependent gamma-carboxylase"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P00740",
+       "key": "UniProt|P00740"
+      }
+     ],
+     "type": "Protein",
+     "description": "Coagulation factor IX"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "A1AT1",
+     "description": "(1aR,7aS)-1a-methyl-7a-[(2E,6E,10E)-3,7,11,15-tetramethylhexadeca-2,6,10,14-tetraen-1-yl]-1a,7a-dihydronaphtho[2,3-b]oxirene-2,7-dione"
+    },
+    {
+     "ligand_id": "MX7",
+     "description": "(2R)-3-(phosphonooxy)propane-1,2-diyl (9Z,9'Z)bis-octadec-9-enoate"
+    },
+    {
+     "ligand_id": "POV",
+     "description": "(2S)-3-(hexadecanoyloxy)-2-[(9Z)-octadec-9-enoyloxy]propyl 2-(trimethylammonio)ethyl phosphate"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for the carboxylation and epoxidation of human gamma-glutamyl carboxylase.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-026-71212-6",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 9,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -145724,6 +147410,83 @@
     "chainID": "D",
     "type": "membrane spanning",
     "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9wq2": {
+  "ref": {
+   "title": "Structure of 3TM-SAVED dimer bound to 2'3'-cGAMP",
+   "first_published": "2026-04-01",
+   "keywords": [
+    "SAVED",
+    "IMMUNE SYSTEM"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Gao, Y.N."
+   ],
+   "resolution": 3.27,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A9X6VCG9",
+       "key": "UniProt|A0A9X6VCG9"
+      }
+     ],
+     "type": "Protein",
+     "description": "2-methylthioadenine synthetase"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "1SY",
+     "description": "cGAMP"
+    }
+   ],
+   "primary_citation": {
+    "title": "2'3'-cGAMP-induced membrane shearing promotes broad antiphage immunity.",
+    "journal": "Cell",
+    "DOI": "10.1016/j.cell.2026.03.043",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -168094,6 +169857,124 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9yi4": {
+  "ref": {
+   "title": "Octopus sensory receptor CRT1 bound to Progesterone",
+   "first_published": "2026-04-01",
+   "keywords": [
+    "complex",
+    "membrane protein"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Jiang, H.",
+    "Hibbs, R.E."
+   ],
+   "resolution": 2.8,
+   "entities": [
+    {
+     "chains": "A,B,C,D,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A0L8FVQ9",
+       "key": "UniProt|A0A0L8FVQ9"
+      }
+     ],
+     "type": "Protein",
+     "description": "Chemotactile receptor CRT1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "STR",
+     "description": "PROGESTERONE"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "A sensory system for mating in octopus.",
+    "journal": "Science",
+    "DOI": "10.1126/science.aec9652",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9ykk": {
   "ref": {
    "title": "Human type 2 IP3 receptor in apo state",
@@ -179920,6 +181801,296 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 13,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9zwm": {
+  "ref": {
+   "title": "High-resolution cryo-EM structure of KdpFABC in the E1P state in lipid nanodisc",
+   "first_published": "2026-04-01",
+   "keywords": [
+    "P-type ATPase",
+    "potassium channel transporter pump",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Hussein, A.K.",
+    "Zhang, X.",
+    "Pedersen, B.P.",
+    "Stokes, D.L."
+   ],
+   "resolution": 2.25,
+   "entities": [
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P36937",
+       "key": "UniProt|P36937"
+      }
+     ],
+     "type": "Protein",
+     "description": "Potassium-transporting ATPase KdpF subunit"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P03961",
+       "key": "UniProt|P03961"
+      }
+     ],
+     "type": "Protein",
+     "description": "Potassium-transporting ATPase KdpC subunit"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P03960",
+       "key": "UniProt|P03960"
+      }
+     ],
+     "type": "Protein",
+     "description": "Potassium-transporting ATPase ATP-binding subunit"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P03959",
+       "key": "UniProt|P03959"
+      }
+     ],
+     "type": "Protein",
+     "description": "Potassium-transporting ATPase potassium-binding subunit"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "K",
+     "description": "POTASSIUM ION"
+    },
+    {
+     "ligand_id": "9Y0",
+     "description": "(2R)-3-(((2-aminoethoxy)(hydroxy)phosphoryl)oxy)-2-(palmitoyloxy)propyl (E)-octadec-9-enoate"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "High-resolution cryo-EM structure of KdpFABC in the E1P state in lipid nanodisc",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9zwn": {
+  "ref": {
+   "title": "High-resolution cryo-EM structure of KdpFABC in the E2P state in lipid nanodisc",
+   "first_published": "2026-04-01",
+   "keywords": [
+    "P-type ATPase",
+    "potassium channel transporter pump",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Hussein, A.K.",
+    "Zhang, X.",
+    "Pedersen, B.P.",
+    "Stokes, D.L."
+   ],
+   "resolution": 2.58,
+   "entities": [
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P36937",
+       "key": "UniProt|P36937"
+      }
+     ],
+     "type": "Protein",
+     "description": "Potassium-transporting ATPase KdpF subunit"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P03961",
+       "key": "UniProt|P03961"
+      }
+     ],
+     "type": "Protein",
+     "description": "Potassium-transporting ATPase KdpC subunit"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P03960",
+       "key": "UniProt|P03960"
+      }
+     ],
+     "type": "Protein",
+     "description": "Potassium-transporting ATPase ATP-binding subunit"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P03959",
+       "key": "UniProt|P03959"
+      }
+     ],
+     "type": "Protein",
+     "description": "Potassium-transporting ATPase potassium-binding subunit"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "K",
+     "description": "POTASSIUM ION"
+    },
+    {
+     "ligand_id": "9Y0",
+     "description": "(2R)-3-(((2-aminoethoxy)(hydroxy)phosphoryl)oxy)-2-(palmitoyloxy)propyl (E)-octadec-9-enoate"
+    }
+   ],
+   "primary_citation": {
+    "title": "High-resolution cryo-EM structure of KdpFABC in the E2P state in lipid nanodisc",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
     "tm_beta": 0,
     "source": "screen"
    }
