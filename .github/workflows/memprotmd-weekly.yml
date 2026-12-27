@@ -281,7 +281,7 @@ jobs:
             if [ -s large.tsv ]; then
               { echo "Release $RELEASES (weekly run $GITHUB_RUN_ID):"; echo; awk -F'\t' '{print "- "toupper($1)": "$2" residues"}' large.tsv; } > large.md
               cat large.md >> "$GITHUB_STEP_SUMMARY"
-              gh issue comment "$LIST" --body-file large.md
+              gh issue comment "$LIST" --body-file large.md || echo "::warning::the list could not be added to issue $LIST"
               cut -f1 large.tsv | grep -vFxf - ids.txt > rest.txt || true
               mv rest.txt ids.txt
             fi
