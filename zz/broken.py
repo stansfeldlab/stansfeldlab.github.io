@@ -56,6 +56,7 @@ def one(p):
     except Exception as e: return p,'ERR '+repr(e)[:80]
 if __name__=='__main__':
     ids=open('zz/sim.txt').read().split()
+    import os; ids=ids[int(os.environ.get('K',0))::4] if len(sys.argv)<2 else ids
     if len(sys.argv)>1:
         random.seed(3); ids=['pdb_00006mmb','pdb_00001bl8','pdb_00007f2o','pdb_00009zez','pdb_00002rh1']+random.sample(ids,60)
         t=get(B%ids[0]+'memprotmd/dppc/structures/web_vis.pdb').splitlines(); import collections
