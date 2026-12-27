@@ -108,6 +108,9 @@ def ccd2md_dataset(entry, name, build, ident, ccd2md_dir):
         if passed(record) and record['orientation_check'].get('ok') is not True:
             record['outcome'] = 'fail'
             record['problems'] = record['problems'] + ['not confirmed the right way up for its UniProt topology']
+    # and against the published builds of the same protein (kincheck.py); one the other way up is held
+    if os.path.isfile(os.path.join(build, 'kincheck.json')):
+        record['kin_check'] = json.load(open(os.path.join(build, 'kincheck.json')))
     if not passed(record):
         return record
     grompp = os.path.join(build, 'grompp.json')
