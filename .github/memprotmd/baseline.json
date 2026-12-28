@@ -115214,6 +115214,199 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9l3y": {
+  "ref": {
+   "title": "Cryo-EM structure of the G-protein coupled receptor 1 (GPR1) in complex with chemerin and Gi1",
+   "first_published": "2025-03-12",
+   "keywords": [
+    "GPCR",
+    "GPR1",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhu, Y.",
+    "He, M.",
+    "Wu, B.",
+    "Zhao, Q."
+   ],
+   "resolution": 3.6,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    },
+    {
+     "chains": "L",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q99969",
+       "key": "UniProt|Q99969"
+      }
+     ],
+     "type": "Protein",
+     "description": "Retinoic acid receptor responder protein 2"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P46091",
+       "key": "UniProt|P46091"
+      }
+     ],
+     "type": "Protein",
+     "description": "Chemerin-like receptor 2"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into the distinct ligand recognition and signaling of the chemerin receptors CMKLR1 and GPR1.",
+    "journal": "Protein Cell",
+    "DOI": "10.1093/procel/pwae073",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9l3z": {
+  "ref": {
+   "title": "Cryo-EM structure of the inactive chemokine-like receptor 1 (CMKLR1)",
+   "first_published": "2025-03-12",
+   "keywords": [
+    "GPCR",
+    "CMKLR1",
+    "MEMBRANE PROTEIN/IMMUNE SYSTEM",
+    "MEMBRANE PROTEIN-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhu, Y.",
+    "He, M.",
+    "Wu, B.",
+    "Zhao, Q."
+   ],
+   "resolution": 3.9,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [],
+     "type": "Protein",
+     "description": "LRH7-C2"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q99788",
+       "key": "UniProt|Q99788"
+      }
+     ],
+     "type": "Protein",
+     "description": "Chemerin-like receptor 1,Soluble cytochrome b562"
+    },
+    {
+     "chains": "L",
+     "refs": [],
+     "type": "Protein",
+     "description": "The light chain of anti-BRIL Fab"
+    },
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "The heavy chain of anti-BRIL Fab"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into the distinct ligand recognition and signaling of the chemerin receptors CMKLR1 and GPR1.",
+    "journal": "Protein Cell",
+    "DOI": "10.1093/procel/pwae073",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9l42": {
   "ref": {
    "title": "Cryo-EM structure of human histamine receptor H4R in complex with agonist histamine and Gi proteins",
@@ -122361,6 +122554,369 @@
    }
   ],
   "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9lsh": {
+  "ref": {
+   "title": "Cryo-EM structure of the wild-type diabody complex (CitS-diabody #1-TLR3)",
+   "first_published": "2025-03-12",
+   "keywords": [
+    "Disulfide-bridged diabody",
+    "cryo-electron microscopy (cryo-EM)",
+    "small protein imaging",
+    "structural marker",
+    "antibody engineering",
+    "protein nanotechnology",
+    "STRUCTURAL PROTEIN",
+    "STRUCTURAL PROTEIN-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Kim, S.",
+    "Kim, J.W.",
+    "Park, J.G.",
+    "Lee, S.S.",
+    "Choi, S.H.",
+    "Lee, J.-O.",
+    "Jin, M.S."
+   ],
+   "resolution": 3.8,
+   "entities": [
+    {
+     "chains": "E",
+     "refs": [],
+     "type": "Protein",
+     "description": "Diabody (TLR3 VH-CitS VL)"
+    },
+    {
+     "chains": "D",
+     "refs": [],
+     "type": "Protein",
+     "description": "Diabody (CitS VH-TLR3 VL)"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O15455",
+       "key": "UniProt|O15455"
+      }
+     ],
+     "type": "Protein",
+     "description": "Toll-like receptor 3"
+    },
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P31602",
+       "key": "UniProt|P31602"
+      }
+     ],
+     "type": "Protein",
+     "description": "Citrate/sodium symporter"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CIT",
+     "description": "CITRIC ACID"
+    },
+    {
+     "ligand_id": "PLM",
+     "description": "PALMITIC ACID"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Disulfide-stabilized diabodies enable near-atomic cryo-EM imaging of small proteins: A case study of the bacterial Na + /citrate symporter CitS.",
+    "journal": "Structure",
+    "DOI": "10.1016/j.str.2025.03.006",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9lsi": {
+  "ref": {
+   "title": "Cryo-EM structure of the S82C-S82C diabody complex (CitS-diabody #2-TLR3)",
+   "first_published": "2025-03-12",
+   "keywords": [
+    "Disulfide-bridged diabody",
+    "cryo-electron microscopy (cryo-EM)",
+    "small protein imaging",
+    "structural marker",
+    "antibody engineering",
+    "protein nanotechnology",
+    "STRUCTURAL PROTEIN",
+    "STRUCTURAL PROTEIN-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Kim, S.",
+    "Kim, J.W.",
+    "Park, J.G.",
+    "Lee, S.S.",
+    "Choi, S.H.",
+    "Lee, J.-O.",
+    "Jin, M.S."
+   ],
+   "resolution": 3.3,
+   "entities": [
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O15455",
+       "key": "UniProt|O15455"
+      }
+     ],
+     "type": "Protein",
+     "description": "Toll-like receptor 3"
+    },
+    {
+     "chains": "D",
+     "refs": [],
+     "type": "Protein",
+     "description": "Diabody (TLR3 VH-CitS VL)"
+    },
+    {
+     "chains": "C",
+     "refs": [],
+     "type": "Protein",
+     "description": "Diabody (CitS VH-TLR3 VL)"
+    },
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P31602",
+       "key": "UniProt|P31602"
+      }
+     ],
+     "type": "Protein",
+     "description": "Citrate/sodium symporter"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CIT",
+     "description": "CITRIC ACID"
+    },
+    {
+     "ligand_id": "PLM",
+     "description": "PALMITIC ACID"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Disulfide-stabilized diabodies enable near-atomic cryo-EM imaging of small proteins: A case study of the bacterial Na + /citrate symporter CitS.",
+    "journal": "Structure",
+    "DOI": "10.1016/j.str.2025.03.006",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9lsj": {
+  "ref": {
+   "title": "Cryo-EM structure of the G15C-R66C and T83C-T83C diabody complex (CitS-diabody #7-TLR3)",
+   "first_published": "2025-03-12",
+   "keywords": [
+    "Disulfide-bridged diabody",
+    "cryo-electron microscopy (cryo-EM)",
+    "small protein imaging",
+    "structural marker",
+    "antibody engineering",
+    "protein nanotechnology",
+    "STRUCTURAL PROTEIN",
+    "STRUCTURAL PROTEIN-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Kim, S.",
+    "Kim, J.W.",
+    "Park, J.G.",
+    "Lee, S.S.",
+    "Choi, S.H.",
+    "Lee, J.-O.",
+    "Jin, M.S."
+   ],
+   "resolution": 3.1,
+   "entities": [
+    {
+     "chains": "E",
+     "refs": [],
+     "type": "Protein",
+     "description": "Diabody (TLR3 VH-CitS VL)"
+    },
+    {
+     "chains": "D",
+     "refs": [],
+     "type": "Protein",
+     "description": "Diabody (CitS VH-TLR3 VL)"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O15455",
+       "key": "UniProt|O15455"
+      }
+     ],
+     "type": "Protein",
+     "description": "Toll-like receptor 3"
+    },
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P31602",
+       "key": "UniProt|P31602"
+      }
+     ],
+     "type": "Protein",
+     "description": "Citrate/sodium symporter"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CIT",
+     "description": "CITRIC ACID"
+    },
+    {
+     "ligand_id": "PLM",
+     "description": "PALMITIC ACID"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Disulfide-stabilized diabodies enable near-atomic cryo-EM imaging of small proteins: A case study of the bacterial Na + /citrate symporter CitS.",
+    "journal": "Structure",
+    "DOI": "10.1016/j.str.2025.03.006",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
