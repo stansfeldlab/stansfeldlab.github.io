@@ -65002,6 +65002,278 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8pzu": {
+  "ref": {
+   "title": "Wait Complex: BAM bound Darobactin-B and Compact SurA",
+   "first_published": "2024-09-25",
+   "keywords": [
+    "Outer Membrane",
+    "Complex",
+    "Chaperone",
+    "Protein Folding",
+    "Inhibitor",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Fenn, K.L.",
+    "Ranson, N.A."
+   ],
+   "resolution": 3.5,
+   "entities": [
+    {
+     "chains": "I",
+     "refs": [],
+     "type": "Protein",
+     "description": "Darobactin-B"
+    },
+    {
+     "chains": "F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABZ6",
+       "key": "UniProt|P0ABZ6"
+      }
+     ],
+     "type": "Protein",
+     "description": "Chaperone SurA"
+    },
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A937",
+       "key": "UniProt|P0A937"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamE"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0AC02",
+       "key": "UniProt|P0AC02"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamD"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A903",
+       "key": "UniProt|P0A903"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamC"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P77774",
+       "key": "UniProt|P77774"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamB"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A940",
+       "key": "UniProt|P0A940"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamA"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Outer membrane protein assembly mediated by BAM-SurA complexes.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-51358-x",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 16,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8pzv": {
+  "ref": {
+   "title": "Wait Complex: BAM bound Darobactin-B and Extended SurA",
+   "first_published": "2024-09-25",
+   "keywords": [
+    "Outer Membrane",
+    "Complex",
+    "Chaperone",
+    "Protein Folding",
+    "Inhibitor",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Fenn, K.L.",
+    "Ranson, N.A."
+   ],
+   "resolution": 2.9,
+   "entities": [
+    {
+     "chains": "I",
+     "refs": [],
+     "type": "Protein",
+     "description": "Darobactin-B"
+    },
+    {
+     "chains": "F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABZ6",
+       "key": "UniProt|P0ABZ6"
+      }
+     ],
+     "type": "Protein",
+     "description": "Chaperone SurA"
+    },
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A937",
+       "key": "UniProt|P0A937"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamE"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0AC02",
+       "key": "UniProt|P0AC02"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamD"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A903",
+       "key": "UniProt|P0A903"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamC"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P77774",
+       "key": "UniProt|P77774"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamB"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A940",
+       "key": "UniProt|P0A940"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamA"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Outer membrane protein assembly mediated by BAM-SurA complexes.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-51358-x",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 16,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8q7b": {
   "ref": {
    "title": "ABCG2 in complex with MZ29 and 5D3 Fab",
@@ -65320,6 +65592,384 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8qj2": {
+  "ref": {
+   "title": "Structure of active state MC4R in complex with a potent ligand mimicking nanobody",
+   "first_published": "2024-09-25",
+   "keywords": [
+    "GPCR",
+    "ConfoBody",
+    "agonistic nanobody",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Busch, A.",
+    "Jaakola, V.-P.",
+    "Masiulis, S."
+   ],
+   "resolution": 3.4,
+   "entities": [
+    {
+     "chains": "D",
+     "refs": [],
+     "type": "Protein",
+     "description": "pN162"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABE7",
+       "key": "UniProt|P0ABE7"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P32245",
+       "key": "UniProt|P32245"
+      },
+      {
+       "db": "UniProt",
+       "accession": "Q9U6Y8",
+       "key": "UniProt|Q9U6Y8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Soluble cytochrome b562,Melanocortin receptor 4,Red fluorescent protein drFP583"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody-35"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure elucidation of a human melanocortin-4 receptor specific orthosteric nanobody agonist.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-50827-7",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8qk6": {
+  "ref": {
+   "title": "Connexin-32 hemichannel upon addition of 2-aminoetoxydiphenyl borate",
+   "first_published": "2024-09-25",
+   "keywords": [
+    "cell communication",
+    "channel",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Lavriha, P.",
+    "Korkhov, V.M.",
+    "Han, Y."
+   ],
+   "resolution": 3.18,
+   "entities": [
+    {
+     "chains": "A,B,C,D,E,F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P08034",
+       "key": "UniProt|P08034"
+      }
+     ],
+     "type": "Protein",
+     "description": "Gap junction beta-1 protein"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Mechanism of connexin channel inhibition by mefloquine and 2-aminoethoxydiphenyl borate.",
+    "journal": "Plos One",
+    "DOI": "10.1371/journal.pone.0315510",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8qki": {
+  "ref": {
+   "title": "Connexin-32 hemichannel upon addition of mefloquine",
+   "first_published": "2024-09-25",
+   "keywords": [
+    "connexin",
+    "hemichannel",
+    "mefloqine",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Lavriha, P.",
+    "Korkhov, V.M.",
+    "Han, Y."
+   ],
+   "resolution": 3.46,
+   "entities": [
+    {
+     "chains": "A,B,C,D,E,F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P08034",
+       "key": "UniProt|P08034"
+      }
+     ],
+     "type": "Protein",
+     "description": "Gap junction beta-1 protein"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Mechanism of connexin channel inhibition by mefloquine and 2-aminoethoxydiphenyl borate.",
+    "journal": "Plos One",
+    "DOI": "10.1371/journal.pone.0315510",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8qmp": {
   "ref": {
    "title": "Structure of the E2 Beryllium Fluoride Complex of the Autoinhibited Calcium ATPase ACA8",
@@ -65377,6 +66027,434 @@
   "chains": [
    {
     "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8qp5": {
+  "ref": {
+   "title": "Release Complex: BAM bound EspP (SurA released)",
+   "first_published": "2024-09-25",
+   "keywords": [
+    "Outer Membrane",
+    "Complex",
+    "Chaperone",
+    "Protein Folding",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Fenn, K.L.",
+    "Ranson, N.A."
+   ],
+   "resolution": 4.4,
+   "entities": [
+    {
+     "chains": "P",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABZ6",
+       "key": "UniProt|P0ABZ6"
+      },
+      {
+       "db": "UniProt",
+       "accession": "Q7BSW5",
+       "key": "UniProt|Q7BSW5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Chaperone SurA,Serine protease EspP"
+    },
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A937",
+       "key": "UniProt|P0A937"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamE"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0AC02",
+       "key": "UniProt|P0AC02"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamD"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A903",
+       "key": "UniProt|P0A903"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamC"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P77774",
+       "key": "UniProt|P77774"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamB"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A940",
+       "key": "UniProt|P0A940"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamA"
+    }
+   ],
+   "primary_citation": {
+    "title": "Outer membrane protein assembly mediated by BAM-SurA complexes.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-51358-x",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "P"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 16,
+    "source": "screen"
+   },
+   {
+    "chainID": "P",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 12,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8qpv": {
+  "ref": {
+   "title": "Handover Complex: BAM bound OmpX and extended SurA",
+   "first_published": "2024-09-25",
+   "keywords": [
+    "Outer Membrane",
+    "Complex",
+    "Chaperone",
+    "Protein Folding",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Fenn, K.L.",
+    "Ranson, N.A."
+   ],
+   "resolution": 4.0,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A903",
+       "key": "UniProt|P0A903"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamC"
+    },
+    {
+     "chains": "F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A917",
+       "key": "UniProt|P0A917"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P0ABZ6",
+       "key": "UniProt|P0ABZ6"
+      }
+     ],
+     "type": "Protein",
+     "description": "Chaperone SurA,Outer membrane protein X"
+    },
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A937",
+       "key": "UniProt|P0A937"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamE"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0AC02",
+       "key": "UniProt|P0AC02"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamD"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P77774",
+       "key": "UniProt|P77774"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamB"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A940",
+       "key": "UniProt|P0A940"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamA"
+    }
+   ],
+   "primary_citation": {
+    "title": "Outer membrane protein assembly mediated by BAM-SurA complexes.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-51358-x",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 16,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8qsr": {
+  "ref": {
+   "title": "Cryo-EM structure of the glucose-specific PTS transporter IICB from E. coli in the inward-facing conformation",
+   "first_published": "2024-09-25",
+   "keywords": [
+    "glucose transport protein",
+    "membrane protein",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Roth, P.",
+    "Fotiadis, D.",
+    "Jeckelmann, J.-M."
+   ],
+   "resolution": 2.56,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P69786",
+       "key": "UniProt|P69786"
+      }
+     ],
+     "type": "Protein",
+     "description": "PTS system glucose-specific EIICB component"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "BGC",
+     "description": "beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure and mechanism of a phosphotransferase system glucose transporter.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-52100-3",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8qst": {
+  "ref": {
+   "title": "Cryo-EM structure of the glucose-specific PTS transporter IICB from E. coli in the inward- and outward-facing conformation",
+   "first_published": "2024-09-25",
+   "keywords": [
+    "glucose transport protein",
+    "membrane protein",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Roth, P.",
+    "Fotiadis, D.",
+    "Jeckelmann, J.-M."
+   ],
+   "resolution": 2.89,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P69786",
+       "key": "UniProt|P69786"
+      }
+     ],
+     "type": "Protein",
+     "description": "PTS system glucose-specific EIICB component"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "BGC",
+     "description": "beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure and mechanism of a phosphotransferase system glucose transporter.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-52100-3",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
     "type": "membrane spanning",
     "tm_alpha": 10,
     "tm_beta": 0,
@@ -75652,6 +76730,341 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8vt9": {
+  "ref": {
+   "title": "WT SthK in the presence of PIP2 and cAMP",
+   "first_published": "2024-09-25",
+   "keywords": [
+    "cyclic-nucleotide binding",
+    "potassium channel",
+    "lipid modulation",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Schmidpeter, P.A.M.",
+    "Thon, O.",
+    "Nimigean, C.M."
+   ],
+   "resolution": 2.9,
+   "entities": [
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "G0GA88",
+       "key": "UniProt|G0GA88"
+      }
+     ],
+     "type": "Protein",
+     "description": "Transcriptional regulator, Crp/Fnr family"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CMP",
+     "description": "ADENOSINE-3',5'-CYCLIC-MONOPHOSPHATE"
+    },
+    {
+     "ligand_id": "PT5",
+     "description": "[(2R)-1-octadecanoyloxy-3-[oxidanyl-[(1R,2R,3S,4R,5R,6S)-2,3,6-tris(oxidanyl)-4,5-diphosphonooxy-cyclohexyl]oxy-phospho\nryl]oxy-propan-2-yl] (8Z)-icosa-5,8,11,14-tetraenoate"
+    },
+    {
+     "ligand_id": "PCW",
+     "description": "1,2-DIOLEOYL-SN-GLYCERO-3-PHOSPHOCHOLINE"
+    }
+   ],
+   "primary_citation": {
+    "title": "PIP2 inhibits pore opening of the cyclic nucleotide-gated channel SthK.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-52469-1",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8vta": {
+  "ref": {
+   "title": "SthK R120A in the presence of PIP2 and cAMP",
+   "first_published": "2024-09-25",
+   "keywords": [
+    "cyclic-nucleotide binding",
+    "potassium channel",
+    "lipid modulation",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Schmidpeter, P.A.M.",
+    "Thon, O.",
+    "Nimigean, C.M."
+   ],
+   "resolution": 3.0,
+   "entities": [
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "G0GA88",
+       "key": "UniProt|G0GA88"
+      }
+     ],
+     "type": "Protein",
+     "description": "Transcriptional regulator, Crp/Fnr family"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PT5",
+     "description": "[(2R)-1-octadecanoyloxy-3-[oxidanyl-[(1R,2R,3S,4R,5R,6S)-2,3,6-tris(oxidanyl)-4,5-diphosphonooxy-cyclohexyl]oxy-phospho\nryl]oxy-propan-2-yl] (8Z)-icosa-5,8,11,14-tetraenoate"
+    },
+    {
+     "ligand_id": "PCW",
+     "description": "1,2-DIOLEOYL-SN-GLYCERO-3-PHOSPHOCHOLINE"
+    },
+    {
+     "ligand_id": "CMP",
+     "description": "ADENOSINE-3',5'-CYCLIC-MONOPHOSPHATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "PIP2 inhibits pore opening of the cyclic nucleotide-gated channel SthK.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-52469-1",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8vtb": {
+  "ref": {
+   "title": "SthK R120A R124A in the presence of PIP2 and cAMP",
+   "first_published": "2024-09-25",
+   "keywords": [
+    "cyclic-nucleotide binding",
+    "potassium channel",
+    "lipid modulation",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Schmidpeter, P.A.M.",
+    "Thon, O.",
+    "Nimigean, C.M."
+   ],
+   "resolution": 2.5,
+   "entities": [
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "G0GA88",
+       "key": "UniProt|G0GA88"
+      }
+     ],
+     "type": "Protein",
+     "description": "Transcriptional regulator, Crp/Fnr family"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PCW",
+     "description": "1,2-DIOLEOYL-SN-GLYCERO-3-PHOSPHOCHOLINE"
+    },
+    {
+     "ligand_id": "CMP",
+     "description": "ADENOSINE-3',5'-CYCLIC-MONOPHOSPHATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "PIP2 inhibits pore opening of the cyclic nucleotide-gated channel SthK.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-52469-1",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8vv0": {
   "ref": {
    "title": "CryoEM structure of human GABAA receptor pi (GABRP) in complex with GABA",
@@ -77166,6 +78579,184 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8wg3": {
+  "ref": {
+   "title": "mouse TMEM63b in LMNG-CHS micelle",
+   "first_published": "2024-09-25",
+   "keywords": [
+    "Scramblase",
+    "LIPID TRANSPORT"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Miyata, Y.",
+    "Takahashi, K.",
+    "Lee, Y.",
+    "Sultan, C.S.",
+    "Kuribayashi, R.",
+    "Takahashi, M.",
+    "Hata, K.",
+    "Bamba, T.",
+    "Izumi, Y.",
+    "Liu, K.",
+    "Uemura, T.",
+    "Nomura, N.",
+    "Iwata, S.",
+    "Nagata, S.",
+    "Nishizawa, T.",
+    "Segawa, K."
+   ],
+   "resolution": 3.4,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P42212",
+       "key": "UniProt|P42212"
+      },
+      {
+       "db": "UniProt",
+       "accession": "Q3TWI9",
+       "key": "UniProt|Q3TWI9"
+      }
+     ],
+     "type": "Protein",
+     "description": "CSC1-like protein 2,Green fluorescent protein"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "LBN",
+     "description": "1-palmitoyl-2-oleoyl-sn-glycero-3-phosphocholine"
+    },
+    {
+     "ligand_id": "Y01",
+     "description": "CHOLESTEROL HEMISUCCINATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Membrane structure-responsive lipid scrambling by TMEM63B to control plasma membrane lipid distribution.",
+    "journal": "Nat.Struct.Mol.Biol.",
+    "DOI": "10.1038/s41594-024-01411-6",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8wg4": {
+  "ref": {
+   "title": "mouse TMEM63b in DDM-CHS micelle with YN9303-24 Fab",
+   "first_published": "2024-09-25",
+   "keywords": [
+    "Scramblase",
+    "LIPID TRANSPORT"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Miyata, Y.",
+    "Takahashi, K.",
+    "Lee, Y.",
+    "Sultan, C.S.",
+    "Kuribayashi, R.",
+    "Takahashi, M.",
+    "Hata, K.",
+    "Bamba, T.",
+    "Izumi, Y.",
+    "Liu, K.",
+    "Uemura, T.",
+    "Nomura, N.",
+    "Iwata, S.",
+    "Nagata, S.",
+    "Nishizawa, T.",
+    "Segawa, K."
+   ],
+   "resolution": 3.5,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P42212",
+       "key": "UniProt|P42212"
+      },
+      {
+       "db": "UniProt",
+       "accession": "Q3TWI9",
+       "key": "UniProt|Q3TWI9"
+      }
+     ],
+     "type": "Protein",
+     "description": "CSC1-like protein 2,Green fluorescent protein"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "Y01",
+     "description": "CHOLESTEROL HEMISUCCINATE"
+    },
+    {
+     "ligand_id": "LBN",
+     "description": "1-palmitoyl-2-oleoyl-sn-glycero-3-phosphocholine"
+    }
+   ],
+   "primary_citation": {
+    "title": "Membrane structure-responsive lipid scrambling by TMEM63B to control plasma membrane lipid distribution.",
+    "journal": "Nat.Struct.Mol.Biol.",
+    "DOI": "10.1038/s41594-024-01411-6",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8wg9": {
   "ref": {
    "title": "mGlu2-mGlu4 heterodimer bound mGlu4 agonist E7P",
@@ -77427,6 +79018,270 @@
     "chainID": "B",
     "type": "membrane spanning",
     "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8wge": {
+  "ref": {
+   "title": "Cryo-EM structure of the ZAC zinc-activated channel in the Cys-loop receptor superfamily",
+   "first_published": "2024-09-25",
+   "keywords": [
+    "Channel",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Jin, F.",
+    "Hattori, M."
+   ],
+   "resolution": 3.4,
+   "entities": [
+    {
+     "chains": "A,B,C,D,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0ABF7PQ38",
+       "key": "UniProt|A0ABF7PQ38"
+      }
+     ],
+     "type": "Protein",
+     "description": "ZAC"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of the zinc-activated channel (ZAC) in the Cys-loop receptor superfamily.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2405659121",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8wrd": {
+  "ref": {
+   "title": "Human VMAT2 in the apo state",
+   "first_published": "2024-09-25",
+   "keywords": [
+    "transporter",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Im, D.",
+    "Iwata, S."
+   ],
+   "resolution": 3.05,
+   "entities": [
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "FabH"
+    },
+    {
+     "chains": "L",
+     "refs": [],
+     "type": "Protein",
+     "description": "FabL"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q05940",
+       "key": "UniProt|Q05940"
+      }
+     ],
+     "type": "Protein",
+     "description": "Synaptic vesicular amine transporter"
+    }
+   ],
+   "primary_citation": {
+    "title": "Neurotransmitter recognition by human vesicular monoamine transporter 2.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-51960-z",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8wre": {
+  "ref": {
+   "title": "Human VMAT2 in complex with dopamine",
+   "first_published": "2024-09-25",
+   "keywords": [
+    "transporter",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Im, D.",
+    "Iwata, S."
+   ],
+   "resolution": 2.9,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q05940",
+       "key": "UniProt|Q05940"
+      }
+     ],
+     "type": "Protein",
+     "description": "Synaptic vesicular amine transporter"
+    },
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "FabH"
+    },
+    {
+     "chains": "L",
+     "refs": [],
+     "type": "Protein",
+     "description": "FabL"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "LDP",
+     "description": "L-DOPAMINE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Neurotransmitter recognition by human vesicular monoamine transporter 2.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-51960-z",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -77856,6 +79711,84 @@
     "type": "membrane spanning",
     "tm_alpha": 0,
     "tm_beta": 16,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8wvg": {
+  "ref": {
+   "title": "Human VMAT2 in complex with tetrabenazine",
+   "first_published": "2024-09-25",
+   "keywords": [
+    "transporter",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Im, D.",
+    "Iwata, S."
+   ],
+   "resolution": 3.18,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q05940",
+       "key": "UniProt|Q05940"
+      }
+     ],
+     "type": "Protein",
+     "description": "Synaptic vesicular amine transporter"
+    },
+    {
+     "chains": "L",
+     "refs": [],
+     "type": "Protein",
+     "description": "FabL"
+    },
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "FabH"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "XEQ",
+     "description": "(3~{S},11~{b}~{R})-9,10-dimethoxy-3-(2-methylpropyl)-1,3,4,6,7,11~{b}-hexahydrobenzo[a]quinolizin-2-one"
+    }
+   ],
+   "primary_citation": {
+    "title": "Neurotransmitter recognition by human vesicular monoamine transporter 2.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-51960-z",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
     "source": "screen"
    }
   ],
@@ -96273,6 +98206,240 @@
     "journal": "Proc.Natl.Acad.Sci.USA",
     "DOI": "10.1073/pnas.2425795122",
     "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8zps": {
+  "ref": {
+   "title": "Cryo-EM structure of prolactin-releasing peptide recognition with Gi",
+   "first_published": "2024-09-25",
+   "keywords": [
+    "Melanin-Concentrating Hormone Receptors1",
+    "GPCR",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhao, L.",
+    "Li, Y.",
+    "Yuan, Q.",
+    "Xu, H.E."
+   ],
+   "resolution": 2.97,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P49683",
+       "key": "UniProt|P49683"
+      }
+     ],
+     "type": "Protein",
+     "description": "Prolactin-releasing peptide receptor"
+    },
+    {
+     "chains": "L",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P81277",
+       "key": "UniProt|P81277"
+      }
+     ],
+     "type": "Protein",
+     "description": "Prolactin-releasing peptide PrRP20"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "E",
+     "refs": [],
+     "type": "Protein",
+     "description": "SCFV16"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha-1"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular mechanism of prolactin-releasing peptide recognition and signaling via its G protein-coupled receptor.",
+    "journal": "Cell Discov",
+    "DOI": "10.1038/s41421-024-00724-6",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8zpt": {
+  "ref": {
+   "title": "Cryo-EM structure of prolactin-releasing peptide recognition with Gq",
+   "first_published": "2024-09-25",
+   "keywords": [
+    "Melanin-Concentrating Hormone Receptors1",
+    "GPCR",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhao, L.",
+    "Li, Y.",
+    "Yuan, Q.",
+    "Xu, H.E."
+   ],
+   "resolution": 2.96,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P49683",
+       "key": "UniProt|P49683"
+      }
+     ],
+     "type": "Protein",
+     "description": "Prolactin-releasing peptide receptor"
+    },
+    {
+     "chains": "L",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P81277",
+       "key": "UniProt|P81277"
+      }
+     ],
+     "type": "Protein",
+     "description": "Prolactin-releasing peptide PrRP20"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "E",
+     "refs": [],
+     "type": "Protein",
+     "description": "scfv16"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(324) subunit alpha-1,"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular mechanism of prolactin-releasing peptide recognition and signaling via its G protein-coupled receptor.",
+    "journal": "Cell Discov",
+    "DOI": "10.1038/s41421-024-00724-6",
+    "year": "2024"
    },
    "sim_chains_meta": [
     {
