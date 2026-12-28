@@ -95539,6 +95539,107 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9dw9": {
+  "ref": {
+   "title": "Phosphorylated (E1371Q)CFTR in complex with PKA-C",
+   "first_published": "2024-11-13",
+   "keywords": [
+    "CFTR",
+    "PKA",
+    "complex",
+    "HYDROLASE"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Fiedorczuk, K.",
+    "Chen, J.",
+    "Csanady, L."
+   ],
+   "resolution": 2.8,
+   "entities": [
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P00517",
+       "key": "UniProt|P00517"
+      }
+     ],
+     "type": "Protein",
+     "description": "cAMP-dependent protein kinase catalytic subunit alpha"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P13569",
+       "key": "UniProt|P13569"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cystic fibrosis transmembrane conductance regulator"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "D10",
+     "description": "DECANE"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "ATP",
+     "description": "ADENOSINE-5'-TRIPHOSPHATE"
+    },
+    {
+     "ligand_id": "CL",
+     "description": "CHLORIDE ION"
+    },
+    {
+     "ligand_id": "UND",
+     "description": "UNDECANE"
+    }
+   ],
+   "primary_citation": {
+    "title": "The structures of protein kinase A in complex with CFTR: Mechanisms of phosphorylation and noncatalytic activation.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2409049121",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9dwz": {
   "ref": {
    "title": "Light Harvesting complex 3 (LH3), B800-B820, of Rhodoblastus (Rbl.) acidophilus strain 7750",
@@ -100130,6 +100231,116 @@
    },
    {
     "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9eot": {
+  "ref": {
+   "title": "Structure of human ceramide synthase 6 (CerS6) bound to C16:0 (nanobody Nb02)",
+   "first_published": "2024-11-13",
+   "keywords": [
+    "CERAMIDE",
+    "SPHINGOLIPID",
+    "COVALENT INTERMEDIATE",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Pascoa, T.C.",
+    "Pike, A.C.W.",
+    "Chi, G.",
+    "Stefanic, S.",
+    "Quigley, A.",
+    "Chalk, R.",
+    "Mukhopadhyay, S.M.M.",
+    "Venkaya, S.",
+    "Dix, C.",
+    "Moreira, T.",
+    "Tessitore, A.",
+    "Cole, V.",
+    "Chu, A.",
+    "Elkins, J.M.",
+    "Pautsch, A.",
+    "Schnapp, G.",
+    "Carpenter, E.P.",
+    "Sauer, D.B."
+   ],
+   "resolution": 3.02,
+   "entities": [
+    {
+     "chains": "B,D",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody-02"
+    },
+    {
+     "chains": "A,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q6ZMG9",
+       "key": "UniProt|Q6ZMG9"
+      }
+     ],
+     "type": "Protein",
+     "description": "Isoform 2 of Ceramide synthase 6"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PLM",
+     "description": "PALMITIC ACID"
+    },
+    {
+     "ligand_id": "PC1",
+     "description": "1,2-DIACYL-SN-GLYCERO-3-PHOSPHOCHOLINE"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of the mechanism and inhibition of a human ceramide synthase.",
+    "journal": "Nat.Struct.Mol.Biol.",
+    "DOI": "10.1038/s41594-024-01414-3",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
     "type": "membrane spanning",
     "tm_alpha": 6,
     "tm_beta": 0,
@@ -124672,6 +124883,133 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9ivm": {
+  "ref": {
+   "title": "Cryo-EM structure of the GLP-1(9-36)-bound human GLP-1R-Gs complex in the presence of LSN3318839",
+   "first_published": "2024-11-13",
+   "keywords": [
+    "GLP-1(9-36)",
+    "metabolite",
+    "allosteric modulation",
+    "LSN3318839",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Li, J.",
+    "Li, G.",
+    "Mai, Y.",
+    "Liu, X.",
+    "Yang, D.",
+    "Zhou, Q.",
+    "Wang, M.-W."
+   ],
+   "resolution": 3.22,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1,Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody-35"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P43220",
+       "key": "UniProt|P43220"
+      }
+     ],
+     "type": "Protein",
+     "description": "Glucagon-like peptide 1 receptor"
+    },
+    {
+     "chains": "P",
+     "refs": [],
+     "type": "Protein",
+     "description": "GLP-1(9-36)"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1EEC",
+     "description": "(2~{R})-2-[2-[1-[(1~{R})-1-[2,6-bis(chloranyl)-3-cyclopropyl-phenyl]ethyl]imidazo[4,5-c]pyridin-6-yl]phenyl]propanoic acid"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular basis of enhanced GLP-1 signaling mediated by GLP-1(9-36) in conjunction with LSN3318839.",
+    "journal": "Acta Pharm Sin B",
+    "DOI": "10.1016/j.apsb.2024.09.002",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
     "tm_beta": 0,
     "source": "screen"
    }
