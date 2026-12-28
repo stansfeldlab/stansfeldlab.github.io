@@ -1,0 +1,62 @@
+name: zz mz
+on:
+  push:
+    branches: [martinize-try]
+permissions:
+  contents: read
+jobs:
+  mempro:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash -el {0}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: mamba-org/setup-micromamba@f457c30a868e4760d3a6fcea5f25dc655b8edf39 # v3.2.1
+        with:
+          environment-name: ccd2md
+          create-args: python=3.12 gromacs=2025.4 rdkit pip
+          init-shell: bash
+          cache-environment: true
+      - name: Install CCD2MD v1.6.0 and the pinned versions the systems builds use
+        env:
+          DEPLOY_KEY: ${{ secrets.CCD2AT_DEPLOY_KEY }}
+        run: |
+          set -euo pipefail
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/ccd2at && chmod 600 ~/.ssh/ccd2at
+          ssh-keyscan -t ed25519 github.com 2>/dev/null > ~/.ssh/github_host
+          fp=$(ssh-keygen -lf ~/.ssh/github_host | awk '{print $2}')
+          [ "$fp" = "SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU" ] || { echo "::error::unexpected github.com host key $fp"; exit 1; }
+          export GIT_SSH_COMMAND="ssh -i ~/.ssh/ccd2at -o IdentitiesOnly=yes -o UserKnownHostsFile=$HOME/.ssh/github_host"
+          pip install --quiet "ccd2md[membrane] @ git+ssh://git@github.com/pstansfeld/CCD2AT.git@v1.6.0" \
+            vermouth==0.15.0 mempro==0.9.8 memprod==0.5.1 cg2at-lite==0.9.7 pdb2pqr gemmi numpy
+          pip install --quiet --no-deps --force-reinstall cg2at-lite==0.9.7 mempro==0.9.8
+          rm -f ~/.ssh/ccd2at
+      - name: MemPrO and the insertion decision
+        env:
+          CHUNK: 11xy:0 8k5o:0
+          PATIENT: ${{ inputs.patient }}
+          HOLD_OVER: ""
+        run: |
+          set -uo pipefail
+          mkdir -p results
+          n=$(wc -w <<< "$CHUNK"); limit=$([ "$n" = 1 ] && echo 300m || echo 100m)    # MemPrO's own limit is by size: mempro_one.sh
+          for item in $CHUNK; do
+            id=${item%%:*}; barrel=${item##*:}
+            [[ "$id" =~ ^[0-9][0-9a-z]{3}$ && "$barrel" =~ ^[01]$ ]] || { echo "::error::bad item $item"; continue; }
+            timeout -k 60 "$limit" tools/memprotmd-weekly/mempro_one.sh "$id" "$barrel" "$PWD/results" "$PWD/tools" \
+              || { mkdir -p "results/$id"; echo "timeout ($limit)" > "results/$id/error.txt"; }
+            echo "$id: $(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["call"])' "results/$id/insertion.json" 2>/dev/null || head -1 "results/$id/error.txt")"
+          done
+      - name: Artifact name
+        id: name
+        env:
+          CHUNK: 11xy:0 8k5o:0
+        run: echo "name=mempro-${CHUNK%%:*}" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.name.outputs.name }}
+          path: results
+          retention-days: 90
