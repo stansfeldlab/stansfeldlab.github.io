@@ -66146,6 +66146,111 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8yw9": {
+  "ref": {
+   "title": "Cryo-EM structure of human mitochondrial pyruvate carrier in the matrix-facing conformation at pH 6.8",
+   "first_published": "2025-03-12",
+   "keywords": [
+    "mitochondrial pyruvate carrier",
+    "MPC",
+    "pyruvate transport",
+    "PROTEIN TRANSPORT"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Shi, J.H.",
+    "Liang, J.M.",
+    "Ma, D."
+   ],
+   "resolution": 3.01,
+   "entities": [
+    {
+     "chains": "D",
+     "refs": [],
+     "type": "Protein",
+     "description": "MPC specific nanobody 1"
+    },
+    {
+     "chains": "C",
+     "refs": [],
+     "type": "Protein",
+     "description": "MPC specific nanobody 2"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9Y5U8",
+       "key": "UniProt|Q9Y5U8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Mitochondrial pyruvate carrier 1"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O95563",
+       "key": "UniProt|O95563"
+      }
+     ],
+     "type": "Protein",
+     "description": "Mitochondrial pyruvate carrier 2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CDL",
+     "description": "CARDIOLIPIN"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structures and mechanism of the human mitochondrial pyruvate carrier.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-025-08873-8",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8ywf": {
   "ref": {
    "title": "Cryo-EM structure of GLP1 complex bound with Retatrutide",
@@ -68677,6 +68782,140 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8zpx": {
+  "ref": {
+   "title": "Structure of the wild-type Arabidopsis ABCB1 in the apo state",
+   "first_published": "2025-03-12",
+   "keywords": [
+    "ABC transporter",
+    "wild-type",
+    "apo state",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Ying, W.",
+    "Wei, H.",
+    "Liu, X.",
+    "Sun, L."
+   ],
+   "resolution": 3.5,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9ZR72",
+       "key": "UniProt|Q9ZR72"
+      }
+     ],
+     "type": "Protein",
+     "description": "ABC transporter B family member 1"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into brassinosteroid export mediated by the Arabidopsis ABC transporter ABCB1.",
+    "journal": "Plant Commun.",
+    "DOI": "10.1016/j.xplc.2024.101181",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8zpz": {
+  "ref": {
+   "title": "Structure of the wild-type Arabidopsis ABCB1 in the brassinolide-bound state",
+   "first_published": "2025-03-12",
+   "keywords": [
+    "ABC transporter",
+    "wild-type",
+    "brassinolide-bound state",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Ying, W.",
+    "Wei, H.",
+    "Liu, X.",
+    "Sun, L."
+   ],
+   "resolution": 3.5,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9ZR72",
+       "key": "UniProt|Q9ZR72"
+      }
+     ],
+     "type": "Protein",
+     "description": "ABC transporter B family member 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "BLD",
+     "description": "Brassinolide"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into brassinosteroid export mediated by the Arabidopsis ABC transporter ABCB1.",
+    "journal": "Plant Commun.",
+    "DOI": "10.1016/j.xplc.2024.101181",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8zrn": {
   "ref": {
    "title": "Structure of abt",
@@ -69420,6 +69659,96 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8zte": {
+  "ref": {
+   "title": "AtALMT9 with LMNG and sterol mimic CHS (sterol1 class)",
+   "first_published": "2025-03-12",
+   "keywords": [
+    "Plant",
+    "Stomata",
+    "Vacuole",
+    "ALMT",
+    "Ion channel",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Lee, Y.",
+    "Lee, S."
+   ],
+   "resolution": 3.17,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9LS46",
+       "key": "UniProt|Q9LS46"
+      }
+     ],
+     "type": "Protein",
+     "description": "Aluminum-activated malate transporter 9"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "Y01",
+     "description": "CHOLESTEROL HEMISUCCINATE"
+    },
+    {
+     "ligand_id": "3PH",
+     "description": "1,2-DIACYL-GLYCEROL-3-SN-PHOSPHATE"
+    },
+    {
+     "ligand_id": "MLT",
+     "description": "D-MALATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for malate-driven, pore lipid-regulated activation of the Arabidopsis vacuolar anion channel ALMT9.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-025-56940-5",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8ztf": {
   "ref": {
    "title": "Structure of calcium preference ATP-gated channel P2X1 in the Pre-open state in the presence of 10mM Calcium ion",
@@ -69509,6 +69838,628 @@
     "chainID": "C",
     "type": "membrane spanning",
     "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8ztg": {
+  "ref": {
+   "title": "AtALMT9 with LMNG and sterol mimic CHS (sterol2 class)",
+   "first_published": "2025-03-12",
+   "keywords": [
+    "Plant",
+    "Stomata",
+    "Vacuole",
+    "ALMT",
+    "Ion channel",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Lee, Y.",
+    "Lee, S."
+   ],
+   "resolution": 2.95,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9LS46",
+       "key": "UniProt|Q9LS46"
+      }
+     ],
+     "type": "Protein",
+     "description": "Aluminum-activated malate transporter 9"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "Y01",
+     "description": "CHOLESTEROL HEMISUCCINATE"
+    },
+    {
+     "ligand_id": "3PH",
+     "description": "1,2-DIACYL-GLYCEROL-3-SN-PHOSPHATE"
+    },
+    {
+     "ligand_id": "MLT",
+     "description": "D-MALATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for malate-driven, pore lipid-regulated activation of the Arabidopsis vacuolar anion channel ALMT9.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-025-56940-5",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8zth": {
+  "ref": {
+   "title": "AtALMT9 with LMNG (narrow class)",
+   "first_published": "2025-03-12",
+   "keywords": [
+    "Plant",
+    "Stomata",
+    "Vacuole",
+    "ALMT",
+    "Ion channel",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Lee, Y.",
+    "Lee, S."
+   ],
+   "resolution": 2.63,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9LS46",
+       "key": "UniProt|Q9LS46"
+      }
+     ],
+     "type": "Protein",
+     "description": "Aluminum-activated malate transporter 9"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "OCT",
+     "description": "N-OCTANE"
+    },
+    {
+     "ligand_id": "PLM",
+     "description": "PALMITIC ACID"
+    },
+    {
+     "ligand_id": "D10",
+     "description": "DECANE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for malate-driven, pore lipid-regulated activation of the Arabidopsis vacuolar anion channel ALMT9.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-025-56940-5",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8zti": {
+  "ref": {
+   "title": "AtALMT9 with LMNG (wide class)",
+   "first_published": "2025-03-12",
+   "keywords": [
+    "Plant",
+    "Stomata",
+    "Vacuole",
+    "ALMT",
+    "Ion channel",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Lee, Y.",
+    "Lee, S."
+   ],
+   "resolution": 2.9,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9LS46",
+       "key": "UniProt|Q9LS46"
+      }
+     ],
+     "type": "Protein",
+     "description": "Aluminum-activated malate transporter 9"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "STE",
+     "description": "STEARIC ACID"
+    },
+    {
+     "ligand_id": "D10",
+     "description": "DECANE"
+    },
+    {
+     "ligand_id": "PLM",
+     "description": "PALMITIC ACID"
+    },
+    {
+     "ligand_id": "MLT",
+     "description": "D-MALATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for malate-driven, pore lipid-regulated activation of the Arabidopsis vacuolar anion channel ALMT9.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-025-56940-5",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8ztj": {
+  "ref": {
+   "title": "AtALMT9 with LMNG (cis1-PI4P class)",
+   "first_published": "2025-03-12",
+   "keywords": [
+    "Plant",
+    "Stomata",
+    "Vacuole",
+    "ALMT",
+    "Ion channel",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Lee, Y.",
+    "Lee, S."
+   ],
+   "resolution": 2.73,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9LS46",
+       "key": "UniProt|Q9LS46"
+      }
+     ],
+     "type": "Protein",
+     "description": "Aluminum-activated malate transporter 9"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1L2F",
+     "description": "[(2~{R})-1-octadecanoyloxy-3-[oxidanyl-[(2~{R},3~{S},5~{R},6~{R})-2,3,5,6-tetrakis(oxidanyl)-4-phosphonooxy-cyclohexyl]oxy-phosphoryl]oxy-propan-2-yl] nonadecanoate"
+    },
+    {
+     "ligand_id": "MLT",
+     "description": "D-MALATE"
+    },
+    {
+     "ligand_id": "PLM",
+     "description": "PALMITIC ACID"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for malate-driven, pore lipid-regulated activation of the Arabidopsis vacuolar anion channel ALMT9.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-025-56940-5",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8ztk": {
+  "ref": {
+   "title": "AtALMT9 with LMNG (cis2 class)",
+   "first_published": "2025-03-12",
+   "keywords": [
+    "Plant",
+    "Stomata",
+    "Vacuole",
+    "ALMT",
+    "Ion channel",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Lee, Y.",
+    "Lee, S."
+   ],
+   "resolution": 2.78,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9LS46",
+       "key": "UniProt|Q9LS46"
+      }
+     ],
+     "type": "Protein",
+     "description": "Aluminum-activated malate transporter 9"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "LPP",
+     "description": "2-(HEXADECANOYLOXY)-1-[(PHOSPHONOOXY)METHYL]ETHYL HEXADECANOATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for malate-driven, pore lipid-regulated activation of the Arabidopsis vacuolar anion channel ALMT9.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-025-56940-5",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8ztl": {
+  "ref": {
+   "title": "AtALMT9 with LMNG (intermediate class)",
+   "first_published": "2025-03-12",
+   "keywords": [
+    "Plant",
+    "Stomata",
+    "Vacuole",
+    "ALMT",
+    "Ion channel",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Lee, Y.",
+    "Lee, S."
+   ],
+   "resolution": 2.75,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9LS46",
+       "key": "UniProt|Q9LS46"
+      }
+     ],
+     "type": "Protein",
+     "description": "Aluminum-activated malate transporter 9"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PLM",
+     "description": "PALMITIC ACID"
+    },
+    {
+     "ligand_id": "D10",
+     "description": "DECANE"
+    },
+    {
+     "ligand_id": "MLT",
+     "description": "D-MALATE"
+    },
+    {
+     "ligand_id": "LPP",
+     "description": "2-(HEXADECANOYLOXY)-1-[(PHOSPHONOOXY)METHYL]ETHYL HEXADECANOATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for malate-driven, pore lipid-regulated activation of the Arabidopsis vacuolar anion channel ALMT9.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-025-56940-5",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8ztn": {
+  "ref": {
+   "title": "AtALMT9 with LMNG (trans2 class)",
+   "first_published": "2025-03-12",
+   "keywords": [
+    "Plant",
+    "Stomata",
+    "Vacuole",
+    "ALMT",
+    "Ion channel",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Lee, Y.",
+    "Lee, S."
+   ],
+   "resolution": 2.77,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9LS46",
+       "key": "UniProt|Q9LS46"
+      }
+     ],
+     "type": "Protein",
+     "description": "Aluminum-activated malate transporter 9"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "3PH",
+     "description": "1,2-DIACYL-GLYCEROL-3-SN-PHOSPHATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for malate-driven, pore lipid-regulated activation of the Arabidopsis vacuolar anion channel ALMT9.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-025-56940-5",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -70727,6 +71678,66 @@
     "chainID": "B",
     "type": "membrane spanning",
     "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9bh2": {
+  "ref": {
+   "title": "Apo GltPh, outward-facing state",
+   "first_published": "2025-03-12",
+   "keywords": [
+    "Sodium-coupled aspartate transporter",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Reddy, K.D.",
+    "Boudker, O."
+   ],
+   "resolution": 2.7,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O59010",
+       "key": "UniProt|O59010"
+      }
+     ],
+     "type": "Protein",
+     "description": "Glutamate transporter homolog"
+    }
+   ],
+   "primary_citation": {
+    "title": "Evolutionary analysis reveals the origin of sodium coupling in glutamate transporters.",
+    "journal": "Biorxiv",
+    "DOI": "10.1101/2023.12.03.569786",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -75400,6 +76411,102 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9dli": {
+  "ref": {
+   "title": "PKD2 ion channel, R638C variant",
+   "first_published": "2025-03-12",
+   "keywords": [
+    "Ion channel",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Esarte Palomero, O.",
+    "DeCaen, P.G."
+   ],
+   "resolution": 2.7,
+   "entities": [
+    {
+     "chains": "A1,A2,A3,A4",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q13563",
+       "key": "UniProt|Q13563"
+      }
+     ],
+     "type": "Protein",
+     "description": "Polycystin-2"
+    }
+   ],
+   "primary_citation": {
+    "title": "Pathogenic variants in the polycystin pore helix cause distinct forms of channel dysfunction.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2421362122",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A1"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A2"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A3"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A4"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A1",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A2",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A3",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A4",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9dm5": {
   "ref": {
    "title": "Product-Bound mannosyltransferase PimE",
@@ -79017,6 +80124,280 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9eii": {
+  "ref": {
+   "title": "Import stalled PINK1 TOM complex, symmetry expanded",
+   "first_published": "2025-03-12",
+   "keywords": [
+    "PINK1",
+    "TOM complex",
+    "VDAC",
+    "TRANSLOCASE"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Kirk, N.S.",
+    "Glukhova, A.",
+    "Callegari, S.",
+    "Komander, D."
+   ],
+   "resolution": 2.75,
+   "entities": [
+    {
+     "chains": "R,T",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9NS69",
+       "key": "UniProt|Q9NS69"
+      }
+     ],
+     "type": "Protein",
+     "description": "Mitochondrial import receptor subunit TOM22 homolog"
+    },
+    {
+     "chains": "P,V",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q96B49",
+       "key": "UniProt|Q96B49"
+      }
+     ],
+     "type": "Protein",
+     "description": "Mitochondrial import receptor subunit TOM6 homolog"
+    },
+    {
+     "chains": "N,X",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9P0U1",
+       "key": "UniProt|Q9P0U1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Mitochondrial import receptor subunit TOM7 homolog"
+    },
+    {
+     "chains": "L,Z",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8N4H5",
+       "key": "UniProt|Q8N4H5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Mitochondrial import receptor subunit TOM5 homolog"
+    },
+    {
+     "chains": "I,J",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O96008",
+       "key": "UniProt|O96008"
+      }
+     ],
+     "type": "Protein",
+     "description": "Mitochondrial import receptor subunit TOM40 homolog"
+    },
+    {
+     "chains": "F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P45880",
+       "key": "UniProt|P45880"
+      }
+     ],
+     "type": "Protein",
+     "description": "Voltage-dependent anion-selective channel protein 2"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q15388",
+       "key": "UniProt|Q15388"
+      }
+     ],
+     "type": "Protein",
+     "description": "Mitochondrial import receptor subunit TOM20 homolog"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9BXM7",
+       "key": "UniProt|Q9BXM7"
+      }
+     ],
+     "type": "Protein",
+     "description": "Serine/threonine-protein kinase PINK1, mitochondrial"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PC1",
+     "description": "1,2-DIACYL-SN-GLYCERO-3-PHOSPHOCHOLINE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure of human PINK1 at a mitochondrial TOM-VDAC array.",
+    "journal": "Science",
+    "DOI": "10.1126/science.adu6445",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "F"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "I"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "J"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "L"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "N"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "P"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "T"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "V"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "X"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "Z"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 19,
+    "source": "screen"
+   },
+   {
+    "chainID": "I",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 19,
+    "source": "screen"
+   },
+   {
+    "chainID": "J",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 19,
+    "source": "screen"
+   },
+   {
+    "chainID": "L",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "N",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "P",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "T",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "V",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "X",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "Z",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9eio": {
   "ref": {
    "title": "Cryo-EM structure of the mutant KCa2.2_F244S channel",
@@ -80394,6 +81775,88 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9f2j": {
+  "ref": {
+   "title": "Cryo-EM structure of SV2B-BoNT/A1 complex",
+   "first_published": "2025-03-12",
+   "keywords": [
+    "transporter",
+    "botulinum neurotoxin",
+    "synaptic vesicle glycoprotein",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Khanppnavar, B.",
+    "Leka, O.",
+    "Korkhov, V.",
+    "Kammerer, R."
+   ],
+   "resolution": 3.98,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0DPI1",
+       "key": "UniProt|P0DPI1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Botulinum neurotoxin type A"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q7L1I2",
+       "key": "UniProt|Q7L1I2"
+      }
+     ],
+     "type": "Protein",
+     "description": "Synaptic vesicle glycoprotein 2B"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of the botulinum neurotoxin A/SV2B complex and its implications for translocation.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-025-56304-z",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9f5n": {
   "ref": {
    "title": "CryoEM structure of open sTeLIC in detergent, in complex with n-Dodecyl-Beta-Maltoside",
@@ -80498,6 +81961,661 @@
     "chainID": "E",
     "type": "membrane spanning",
     "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9f60": {
+  "ref": {
+   "title": "Structure of the Chlamydomonas reinhardtii respiratory complex IV from respiratory supercomplex",
+   "first_published": "2025-03-12",
+   "keywords": [
+    "mitochondria",
+    "mitoribosome",
+    "assembly factor",
+    "plant",
+    "RIBOSOME",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Waltz, F.",
+    "Righetto, R.",
+    "Kotecha, A.",
+    "Engel, B.D."
+   ],
+   "resolution": 2.39,
+   "entities": [
+    {
+     "chains": "2I",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A8IU42",
+       "key": "UniProt|A8IU42"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cox7c"
+    },
+    {
+     "chains": "2H",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A8IN92",
+       "key": "UniProt|A8IN92"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cox6b"
+    },
+    {
+     "chains": "2G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A2K3D591",
+       "key": "UniProt|A0A2K3D591"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cox6a"
+    },
+    {
+     "chains": "2F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A8J7H8",
+       "key": "UniProt|A8J7H8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cox5c"
+    },
+    {
+     "chains": "2E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A8HRZ4",
+       "key": "UniProt|A8HRZ4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cox5b"
+    },
+    {
+     "chains": "2D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9FV97",
+       "key": "UniProt|Q9FV97"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 3"
+    },
+    {
+     "chains": "2C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9AU02",
+       "key": "UniProt|Q9AU02"
+      }
+     ],
+     "type": "Protein",
+     "description": "cytochrome-c oxidase"
+    },
+    {
+     "chains": "2B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9AU05",
+       "key": "UniProt|Q9AU05"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase polypeptide II"
+    },
+    {
+     "chains": "2L",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A8JEU7",
+       "key": "UniProt|A8JEU7"
+      }
+     ],
+     "type": "Protein",
+     "description": "CoxIn"
+    },
+    {
+     "chains": "2K",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A2K3D1M1",
+       "key": "UniProt|A0A2K3D1M1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cox7a"
+    },
+    {
+     "chains": "2J",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8LK22",
+       "key": "UniProt|Q8LK22"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit"
+    },
+    {
+     "chains": "2A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P08681",
+       "key": "UniProt|P08681"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "HEA",
+     "description": "HEME-A"
+    },
+    {
+     "ligand_id": "CU",
+     "description": "COPPER (II) ION"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "PC7",
+     "description": "(7S)-4-HYDROXY-N,N,N-TRIMETHYL-9-OXO-7-[(PALMITOYLOXY)METHYL]-3,5,8-TRIOXA-4-PHOSPHAHEXACOSAN-1-AMINIUM 4-OXIDE"
+    },
+    {
+     "ligand_id": "PGT",
+     "description": "(1S)-2-{[{[(2R)-2,3-DIHYDROXYPROPYL]OXY}(HYDROXY)PHOSPHORYL]OXY}-1-[(PALMITOYLOXY)METHYL]ETHYL STEARATE"
+    },
+    {
+     "ligand_id": "CUA",
+     "description": "DINUCLEAR COPPER ION"
+    },
+    {
+     "ligand_id": "PTY",
+     "description": "PHOSPHATIDYLETHANOLAMINE"
+    },
+    {
+     "ligand_id": "3PH",
+     "description": "1,2-DIACYL-GLYCEROL-3-SN-PHOSPHATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "In-cell architecture of the mitochondrial respiratory chain.",
+    "journal": "Science",
+    "DOI": "10.1126/science.ads8738",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "2A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "2B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "2D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "2F"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "2G"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "2I"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "2J"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "2K"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "2L"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "2A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "2B",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "2D",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "2F",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "2G",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "2I",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "2J",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "2K",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "2L",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9f61": {
+  "ref": {
+   "title": "Structure of the Chlamydomonas reinhardtii respiratory complex IV from respiratory supercomplex",
+   "first_published": "2025-03-12",
+   "keywords": [
+    "Mitochondria",
+    "respiratory complex",
+    "respiration",
+    "alga",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Waltz, F.",
+    "Righetto, R.",
+    "Kotecha, A.",
+    "Engel, B.D."
+   ],
+   "resolution": 2.55,
+   "entities": [
+    {
+     "chains": "3I",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A8IU42",
+       "key": "UniProt|A8IU42"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cox7c"
+    },
+    {
+     "chains": "3H",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A8IN92",
+       "key": "UniProt|A8IN92"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cox6b"
+    },
+    {
+     "chains": "3G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A2K3D591",
+       "key": "UniProt|A0A2K3D591"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cox6a"
+    },
+    {
+     "chains": "3F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A8J7H8",
+       "key": "UniProt|A8J7H8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cox5c"
+    },
+    {
+     "chains": "3E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A8HRZ4",
+       "key": "UniProt|A8HRZ4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cox5b"
+    },
+    {
+     "chains": "3D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9FV97",
+       "key": "UniProt|Q9FV97"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 3"
+    },
+    {
+     "chains": "3C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9AU02",
+       "key": "UniProt|Q9AU02"
+      }
+     ],
+     "type": "Protein",
+     "description": "cytochrome-c oxidase"
+    },
+    {
+     "chains": "3B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9AU05",
+       "key": "UniProt|Q9AU05"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase polypeptide II"
+    },
+    {
+     "chains": "3L",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A8JEU7",
+       "key": "UniProt|A8JEU7"
+      }
+     ],
+     "type": "Protein",
+     "description": "CoxIn"
+    },
+    {
+     "chains": "3K",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A2K3D1M1",
+       "key": "UniProt|A0A2K3D1M1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cox7a"
+    },
+    {
+     "chains": "3J",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8LK22",
+       "key": "UniProt|Q8LK22"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit"
+    },
+    {
+     "chains": "3A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P08681",
+       "key": "UniProt|P08681"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CU",
+     "description": "COPPER (II) ION"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "PC7",
+     "description": "(7S)-4-HYDROXY-N,N,N-TRIMETHYL-9-OXO-7-[(PALMITOYLOXY)METHYL]-3,5,8-TRIOXA-4-PHOSPHAHEXACOSAN-1-AMINIUM 4-OXIDE"
+    },
+    {
+     "ligand_id": "PGT",
+     "description": "(1S)-2-{[{[(2R)-2,3-DIHYDROXYPROPYL]OXY}(HYDROXY)PHOSPHORYL]OXY}-1-[(PALMITOYLOXY)METHYL]ETHYL STEARATE"
+    },
+    {
+     "ligand_id": "CUA",
+     "description": "DINUCLEAR COPPER ION"
+    },
+    {
+     "ligand_id": "PTY",
+     "description": "PHOSPHATIDYLETHANOLAMINE"
+    },
+    {
+     "ligand_id": "3PH",
+     "description": "1,2-DIACYL-GLYCEROL-3-SN-PHOSPHATE"
+    },
+    {
+     "ligand_id": "HEA",
+     "description": "HEME-A"
+    }
+   ],
+   "primary_citation": {
+    "title": "In-cell architecture of the mitochondrial respiratory chain.",
+    "journal": "Science",
+    "DOI": "10.1126/science.ads8738",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "3A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "3B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "3D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "3F"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "3G"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "3I"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "3J"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "3K"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "3L"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "3A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "3B",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "3D",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "3F",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "3G",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "3I",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "3J",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "3K",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "3L",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -87560,6 +89678,80 @@
     "chainID": "R",
     "type": "membrane spanning",
     "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9goe": {
+  "ref": {
+   "title": "Cryo-EM structure of the multiple peptide resistance factor (MprF) from Pseudomonas aeruginosa bound to a synthetic nanobody (Sb29)",
+   "first_published": "2025-03-12",
+   "keywords": [
+    "Lipid Transport",
+    "Sybody complex",
+    "Antimicrobial Resistance",
+    "Saposin-protein Nanoparticle",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Hankins, M.T.K.",
+    "Parrag, M.",
+    "Garaeva, A.A.",
+    "Earp, J.C.",
+    "Seeger, M.A.",
+    "Stansfeld, P.J.",
+    "Bublitz, M."
+   ],
+   "resolution": 3.28,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [],
+     "type": "Protein",
+     "description": "Synthetic nanobody (Sybody) 29"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9I537",
+       "key": "UniProt|Q9I537"
+      }
+     ],
+     "type": "Protein",
+     "description": "Phosphatidylglycerol lysyltransferase"
+    }
+   ],
+   "primary_citation": {
+    "title": "MprF from Pseudomonas aeruginosa is a promiscuous lipid scramblase with broad substrate specificity.",
+    "journal": "Sci Adv",
+    "DOI": "10.1126/sciadv.ads9135",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 13,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -97586,6 +99778,91 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9in9": {
+  "ref": {
+   "title": "Structure of the viral channelrhodopsin OLPVR1 at low pH obtained by soaking",
+   "first_published": "2025-03-12",
+   "keywords": [
+    "rhodopsin",
+    "ChR2",
+    "open state",
+    "open channel",
+    "ChRMine",
+    "cation-conducting ChR",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Bukhdruker, S.",
+    "Zabelskii, D.",
+    "Astashkin, R.",
+    "Gordeliy, V."
+   ],
+   "resolution": 1.41,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "F2Y337",
+       "key": "UniProt|F2Y337"
+      }
+     ],
+     "type": "Protein",
+     "description": "Viral rhodopsin OLPVR1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "RET",
+     "description": "RETINAL"
+    },
+    {
+     "ligand_id": "97N",
+     "description": "(2S)-2,3-dihydroxypropyl (9Z)-hexadec-9-enoate"
+    },
+    {
+     "ligand_id": "LFA",
+     "description": "EICOSANE"
+    },
+    {
+     "ligand_id": "OLC",
+     "description": "(2R)-2,3-dihydroxypropyl (9Z)-octadec-9-enoate"
+    }
+   ],
+   "primary_citation": {
+    "title": "Ion-conducting and gating molecular mechanisms of channelrhodopsin revealed by true-atomic-resolution structures of open and closed states.",
+    "journal": "Nat.Struct.Mol.Biol.",
+    "DOI": "10.1038/s41594-025-01488-7",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -118230,6 +120507,117 @@
    }
   ],
   "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9l3w": {
+  "ref": {
+   "title": "Cryo-EM structure of the chemokine-like receptor 1 in complex with chemerin and Gi1",
+   "first_published": "2025-03-12",
+   "keywords": [
+    "GPCR",
+    "CMKLR1",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhu, Y.",
+    "He, M.",
+    "Wu, B.",
+    "Zhao, Q."
+   ],
+   "resolution": 3.5,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q99788",
+       "key": "UniProt|Q99788"
+      }
+     ],
+     "type": "Protein",
+     "description": "Chemerin-like receptor 1"
+    },
+    {
+     "chains": "L",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q99969",
+       "key": "UniProt|Q99969"
+      }
+     ],
+     "type": "Protein",
+     "description": "Retinoic acid receptor responder protein 2"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into the distinct ligand recognition and signaling of the chemerin receptors CMKLR1 and GPR1.",
+    "journal": "Protein Cell",
+    "DOI": "10.1093/procel/pwae073",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
