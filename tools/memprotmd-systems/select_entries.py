@@ -93,6 +93,16 @@ def main():
         if e in exclude:
             held.append((e, run, 'excluded'))
             continue
+        # a physiological system for a published entry (assemble.py --saved): only that one is new, and only it is checked
+        if ds.get('ccd2md/dppc') == 'published' and os.path.isdir(entry_dir):
+            bad = (check_build(entry_dir, 'ccd2md/physiological', d.get('ccd2md_physiological'), a.core)
+                   if ds.get('ccd2md/physiological') == 'staged' else 'physiological build not staged')
+            if bad:
+                held.append((e, run, bad))
+            else:
+                kinds['physiological, added to a published entry'] += 1
+                sel[run].append(e)
+            continue
         if not os.path.isdir(entry_dir) or ds.get('ccd2md/dppc') != 'staged':
             held.append((e, run, 'DPPC build not staged'))
             continue

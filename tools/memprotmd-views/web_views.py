@@ -514,9 +514,10 @@ def build_views(key, entry, prepared, oriented, info, deformations, system, refe
     write(os.path.join(entry, 'memprod', 'web-deformation.json'), json.dumps(values))
     report['memprod_surface_beads'] = len(dum)
 
-    # CCD2MD DPPC: everything but water and ions
-    kept, report['ccd2md_dppc'], lipids, _ = ccd2md_view(system, ref)
-    write(os.path.join(entry, 'ccd2md', 'dppc', 'web.pdb'), ''.join(kept) + 'END\n')
+    # CCD2MD DPPC: everything but water and ions (no system: a physiological one added to a published entry)
+    if system:
+        kept, report['ccd2md_dppc'], lipids, _ = ccd2md_view(system, ref)
+        write(os.path.join(entry, 'ccd2md', 'dppc', 'web.pdb'), ''.join(kept) + 'END\n')
 
     # CCD2MD physiological: the same, with the assignment that chose its membrane
     if physiological:
@@ -525,8 +526,9 @@ def build_views(key, entry, prepared, oriented, info, deformations, system, refe
 
     viewers = {'mempro': {'path': 'web.pdb', 'membrane': 'planes'},
                'memprod': {'path': 'web.pdb', 'membrane': 'surfaces', 'colour': 'web-deformation.json',
-                           'colour_range_angstrom': DEFORM_RANGE},
-               'ccd2md/dppc': {'path': 'web.pdb', 'lipids': sorted(lipids)}}
+                           'colour_range_angstrom': DEFORM_RANGE}}
+    if system:
+        viewers['ccd2md/dppc'] = {'path': 'web.pdb', 'lipids': sorted(lipids)}
     if physiological:
         viewers['ccd2md/physiological'] = {'path': 'web.pdb', 'lipids': sorted(plipids), 'preset': physio['preset']}
     return viewers, report
