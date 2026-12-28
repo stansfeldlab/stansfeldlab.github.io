@@ -63001,6 +63001,111 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8zbw": {
+  "ref": {
+   "title": "Cryo-EM structure of formyl peptide receptor 2/C1R receptor in complex with Gi",
+   "first_published": "2025-09-10",
+   "keywords": [
+    "Cryo-EM",
+    "formyl peptide receptor 2",
+    "C1R",
+    "STRUCTURAL PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhou, Q.",
+    "Lin, S.",
+    "Li, G."
+   ],
+   "resolution": 2.58,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P25090",
+       "key": "UniProt|P25090"
+      }
+     ],
+     "type": "Protein",
+     "description": "N-formyl peptide receptor 2"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P04899",
+       "key": "UniProt|P04899"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1L1D",
+     "description": "C1R"
+    }
+   ],
+   "primary_citation": {
+    "title": "Oral FPR2/ALX modulators tune myeloid cell activity to ameliorate mucosal inflammation in inflammatory bowel disease.",
+    "journal": "Acta Pharmacol.Sin.",
+    "DOI": "10.1038/s41401-025-01525-7",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8zhr": {
   "ref": {
    "title": "Cryo-EM structure of the full-length pAg-bound BTN2A1-BTN3A1-BTN3A2 complex",
@@ -65522,6 +65627,116 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9gkk": {
+  "ref": {
+   "title": "BetP heterotrimeric complex",
+   "first_published": "2025-09-10",
+   "keywords": [
+    "Glycine betaine transporter BetP",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Urbansky, K.",
+    "Fu, L.",
+    "Madej, M.G.",
+    "Ziegler, C."
+   ],
+   "resolution": 3.04,
+   "entities": [
+    {
+     "chains": "A,B,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P54582",
+       "key": "UniProt|P54582"
+      }
+     ],
+     "type": "Protein",
+     "description": "Glycine betaine transporter BetP"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "LMT",
+     "description": "DODECYL-BETA-D-MALTOSIDE"
+    },
+    {
+     "ligand_id": "PGT",
+     "description": "(1S)-2-{[{[(2R)-2,3-DIHYDROXYPROPYL]OXY}(HYDROXY)PHOSPHORYL]OXY}-1-[(PALMITOYLOXY)METHYL]ETHYL STEARATE"
+    },
+    {
+     "ligand_id": "CDL",
+     "description": "CARDIOLIPIN"
+    },
+    {
+     "ligand_id": "XKJ",
+     "description": "dodecyl beta-D-glucopyranoside"
+    },
+    {
+     "ligand_id": "BET",
+     "description": "TRIMETHYL GLYCINE"
+    },
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure of Glycine betaine transporter BetP heterotrimeric complex",
+    "journal": "To be published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -72690,6 +72905,156 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9j9b": {
+  "ref": {
+   "title": "Substrate-engaged TIM23 complex from yeast",
+   "first_published": "2025-09-10",
+   "keywords": [
+    "Mitochondrial protein import",
+    "TOM / TIM23 protein translocation",
+    "PROTEIN TRANSPORT"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Yang, Y.Q.",
+    "Wang, G.P."
+   ],
+   "resolution": 3.83,
+   "entities": [
+    {
+     "chains": "E",
+     "refs": [],
+     "type": "Protein",
+     "description": "Substrate"
+    },
+    {
+     "chains": "L",
+     "refs": [],
+     "type": "Protein",
+     "description": "anti-Tim44-Fab L chain"
+    },
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "anti-Tim44-Fab H chain"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q02889",
+       "key": "UniProt|Q02889"
+      }
+     ],
+     "type": "Protein",
+     "description": "Protein MGR2"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P00175",
+       "key": "UniProt|P00175"
+      },
+      {
+       "db": "UniProt",
+       "accession": "Q01852",
+       "key": "UniProt|Q01852"
+      }
+     ],
+     "type": "Protein",
+     "description": "Mitochondrial import inner membrane translocase subunit TIM44,L-lactate dehydrogenase (cytochrome),sfGFP"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P32897",
+       "key": "UniProt|P32897"
+      }
+     ],
+     "type": "Protein",
+     "description": "Mitochondrial import inner membrane translocase subunit TIM23"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P39515",
+       "key": "UniProt|P39515"
+      }
+     ],
+     "type": "Protein",
+     "description": "Mitochondrial import inner membrane translocase subunit TIM17"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CDL",
+     "description": "CARDIOLIPIN"
+    }
+   ],
+   "primary_citation": {
+    "title": "Dynamic TOM-TIM23 supercomplex directs mitochondrial protein translocation and sorting.",
+    "journal": "Nat.Struct.Mol.Biol.",
+    "DOI": "10.1038/s41594-025-01662-x",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9jb7": {
   "ref": {
    "title": "Multidrug resistance-associated protein 2 in complex with SN-38G",
@@ -72885,6 +73250,120 @@
    }
   ],
   "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9jed": {
+  "ref": {
+   "title": "Cryo-EM structure of Histamine-bound Histamine receptor 4 H4R G protein complex",
+   "first_published": "2025-09-10",
+   "keywords": [
+    "Complex",
+    "MEMBRANE PROTEIN/IMMUNE SYSTEM",
+    "MEMBRANE PROTEIN-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Jin, S.",
+    "Zhang, H.",
+    "Jiang, Y."
+   ],
+   "resolution": 2.58,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "ScFv16"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9H3N8",
+       "key": "UniProt|Q9H3N8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Histamine H4 receptor"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PO4",
+     "description": "PHOSPHATE ION"
+    },
+    {
+     "ligand_id": "HSM",
+     "description": "HISTAMINE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Decoding ligand recognition and constitutive activation of histamine H3 and H4 receptors.",
+    "journal": "Acta Pharmacol.Sin.",
+    "DOI": "10.1038/s41401-025-01633-4",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -75306,6 +75785,80 @@
     "chainID": "D",
     "type": "membrane spanning",
     "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9kba": {
+  "ref": {
+   "title": "The occluded structures of BjSemiSWEET in native cellular membranes determined by in situ solid-state NMR",
+   "first_published": "2025-09-10",
+   "keywords": [
+    "Membrane transporter",
+    "SemiSWEET",
+    "occluded",
+    "in situ Structure;",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "SOLID-STATE NMR",
+   "primary_authors": [
+    "Xie, H.",
+    "Yang, J."
+   ],
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q89G85",
+       "key": "UniProt|Q89G85"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sugar transporter SemiSWEET"
+    }
+   ],
+   "primary_citation": {
+    "title": "Dynamic structures of a membrane transporter in native cellular membranes.",
+    "journal": "Sci Adv",
+    "DOI": "10.1126/sciadv.adv4583",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -89020,6 +89573,104 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9lxr": {
+  "ref": {
+   "title": "A Cryo-EM structure of LA-PTH-PTH1R-Beta-arrestin1 complex (state 1 conformation)",
+   "first_published": "2025-09-10",
+   "keywords": [
+    "PTH1R",
+    "arrestin",
+    "GPCR",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhao, L.",
+    "Yuan, Q."
+   ],
+   "resolution": 3.07,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q03431",
+       "key": "UniProt|Q03431"
+      }
+     ],
+     "type": "Protein",
+     "description": "Parathyroid hormone/parathyroid hormone-related peptide receptor"
+    },
+    {
+     "chains": "L",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "F5GZD9",
+       "key": "UniProt|F5GZD9"
+      }
+     ],
+     "type": "Protein",
+     "description": "LA-PTH"
+    },
+    {
+     "chains": "E",
+     "refs": [],
+     "type": "Protein",
+     "description": "Fab30L"
+    },
+    {
+     "chains": "C",
+     "refs": [],
+     "type": "Protein",
+     "description": "Fab30H"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P49407",
+       "key": "UniProt|P49407"
+      }
+     ],
+     "type": "Protein",
+     "description": "Beta-arrestin-1"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of PTH1R-beta-arrestin core engagement reveals design principles for G-protein-biased therapeutics.",
+    "journal": "Nat.Struct.Mol.Biol.",
+    "DOI": "10.1038/s41594-026-01806-7",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9ly2": {
   "ref": {
    "title": "A Cryo-EM structure of LA-PTH-PTH1R-V2RT-Beta-arrestin1 complex (state 1 conformation)",
@@ -92322,6 +92973,324 @@
    }
   ],
   "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9mdu": {
+  "ref": {
+   "title": "Human CXCR4 tetramer",
+   "first_published": "2025-09-10",
+   "keywords": [
+    "HIV receptor",
+    "GPCR",
+    "tetramer",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, Z.",
+    "Patel, D.J.",
+    "Junyu, X."
+   ],
+   "resolution": 2.9,
+   "entities": [
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P61073",
+       "key": "UniProt|P61073"
+      }
+     ],
+     "type": "Protein",
+     "description": "C-X-C chemokine receptor type 4"
+    }
+   ],
+   "primary_citation": {
+    "title": "human CXCR4 tetramer",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9mej": {
+  "ref": {
+   "title": "Global structure of hCXCR4 and HIV-2 gp120",
+   "first_published": "2025-09-10",
+   "keywords": [
+    "HIV-2",
+    "gp120",
+    "CXCR4",
+    "receptor",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, Z.",
+    "Patel, D.J."
+   ],
+   "resolution": 3.99,
+   "entities": [
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P05883",
+       "key": "UniProt|P05883"
+      }
+     ],
+     "type": "Protein",
+     "description": "gp120"
+    },
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P61073",
+       "key": "UniProt|P61073"
+      }
+     ],
+     "type": "Protein",
+     "description": "C-X-C chemokine receptor type 4"
+    }
+   ],
+   "primary_citation": {
+    "title": "CXCR4 mediated recognition of HIV envelope spike and inhibition by CXCL12.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-025-63815-2",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9men": {
+  "ref": {
+   "title": "CryoEM structure of hCXCR4 tetramer bound to HIV-2/gp120/V3 loop",
+   "first_published": "2025-09-10",
+   "keywords": [
+    "HIV-2 gp120",
+    "V3 loop",
+    "hCXCR4",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, Z.",
+    "Patel, D.J."
+   ],
+   "resolution": 3.57,
+   "entities": [
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P05883",
+       "key": "UniProt|P05883"
+      }
+     ],
+     "type": "Protein",
+     "description": "Surface protein gp120"
+    },
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P61073",
+       "key": "UniProt|P61073"
+      }
+     ],
+     "type": "Protein",
+     "description": "C-X-C chemokine receptor type 4"
+    }
+   ],
+   "primary_citation": {
+    "title": "CXCR4 mediated recognition of HIV envelope spike and inhibition by CXCL12.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-025-63815-2",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -96275,6 +97244,90 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9ntc": {
+  "ref": {
+   "title": "Structure of Synaptic Vesicle Protein 2A Bound to Brivaracetam and UCB1244283",
+   "first_published": "2025-09-10",
+   "keywords": [
+    "Synaptic vesicle",
+    "SLC22",
+    "Inhibitor",
+    "Positive allosteric modulator",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Mittal, A.",
+    "Martin, M.F.",
+    "Ledecq, M.",
+    "Horanyi, P.S.",
+    "Coleman, J.A."
+   ],
+   "resolution": 3.05,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q7L0J3",
+       "key": "UniProt|Q7L0J3"
+      }
+     ],
+     "type": "Protein",
+     "description": "Synaptic vesicle glycoprotein 2A"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1B1I",
+     "description": "(3S)-4-(3,5-dimethylphenyl)-N-(2-methoxyphenyl)-3-methylbutanamide"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "VLX",
+     "description": "(2S)-2-[(4R)-2-oxidanylidene-4-propyl-pyrrolidin-1-yl]butanamide"
+    },
+    {
+     "ligand_id": "A1B1J",
+     "description": "(3R)-4-(3,5-dimethylphenyl)-N-(2-methoxyphenyl)-3-methylbutanamide"
+    }
+   ],
+   "primary_citation": {
+    "title": "Mechanisms underlying allosteric modulation of antiseizure medication binding to synaptic vesicle protein 2A (SV2A).",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2510239122",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9ntu": {
   "ref": {
    "title": "Cryo-EM structure of BETP-GLP-1(9-36)-GLP-1R-Gs complex",
@@ -99916,6 +100969,248 @@
    }
   ],
   "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9ocg": {
+  "ref": {
+   "title": "Transporter associated with antigen processing (TAP) bound to the viral protein BNLF2a in the inward-facing state",
+   "first_published": "2025-09-10",
+   "keywords": [
+    "ABC transporter",
+    "antigen processing",
+    "peptide transporter",
+    "MEMBRANE PROTEIN",
+    "immune evasion",
+    "Epstein-Barr",
+    "herpesvirus"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Lee, J.",
+    "Manon, V.",
+    "Chen, J."
+   ],
+   "resolution": 3.8,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q03518",
+       "key": "UniProt|Q03518"
+      }
+     ],
+     "type": "Protein",
+     "description": "Antigen peptide transporter 1"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0C738",
+       "key": "UniProt|P0C738"
+      }
+     ],
+     "type": "Protein",
+     "description": "TAP transport inhibitor BNLF2a"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q03519",
+       "key": "UniProt|Q03519"
+      }
+     ],
+     "type": "Protein",
+     "description": "Antigen peptide transporter 2"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structurally diverse viral inhibitors converge on a shared mechanism to stall the antigen transporter TAP.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2516676122",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9oci": {
+  "ref": {
+   "title": "Transporter associated with antigen processing (TAP) bound to the viral protein rhUS6 in the outward-facing open state",
+   "first_published": "2025-09-10",
+   "keywords": [
+    "ABC transporter",
+    "antigen processing",
+    "peptide transporter",
+    "MEMBRANE PROTEIN",
+    "immune evasion",
+    "cytomegalovirus",
+    "herpesvirus"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Lee, J.",
+    "Manon, V.",
+    "Chen, J."
+   ],
+   "resolution": 3.3,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q03518",
+       "key": "UniProt|Q03518"
+      }
+     ],
+     "type": "Protein",
+     "description": "Antigen peptide transporter 1"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q7TFF7",
+       "key": "UniProt|Q7TFF7"
+      }
+     ],
+     "type": "Protein",
+     "description": "TAP transport inhibitor rhUS6"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q03519",
+       "key": "UniProt|Q03519"
+      }
+     ],
+     "type": "Protein",
+     "description": "Antigen peptide transporter 2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ATP",
+     "description": "ADENOSINE-5'-TRIPHOSPHATE"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "ADP",
+     "description": "ADENOSINE-5'-DIPHOSPHATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structurally diverse viral inhibitors converge on a shared mechanism to stall the antigen transporter TAP.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2516676122",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -110125,6 +111420,148 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9pc9": {
+  "ref": {
+   "title": "Structure of Synaptic Vesicle Protein 2A Bound to UCB7361",
+   "first_published": "2025-09-10",
+   "keywords": [
+    "Synaptic vesicle",
+    "SLC22",
+    "Inhibitor",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Mittal, A.",
+    "Martin, M.F.",
+    "Ledecq, M.",
+    "Horanyi, P.S.",
+    "Coleman, J.A."
+   ],
+   "resolution": 2.91,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q7L0J3",
+       "key": "UniProt|Q7L0J3"
+      }
+     ],
+     "type": "Protein",
+     "description": "Synaptic vesicle glycoprotein 2A"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1CHN",
+     "description": "(4S)-1-{[(4S)-2-(methoxymethyl)-6-(trifluoromethyl)imidazo[2,1-b][1,3,4]thiadiazol-5-yl]methyl}-4-(3,3,3-trifluoropropyl)pyrrolidin-2-one"
+    }
+   ],
+   "primary_citation": {
+    "title": "Mechanisms underlying allosteric modulation of antiseizure medication binding to synaptic vesicle protein 2A (SV2A).",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2510239122",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9pcb": {
+  "ref": {
+   "title": "Structure of Synaptic Vesicle Protein 2A Bound to UCB-J",
+   "first_published": "2025-09-10",
+   "keywords": [
+    "Synaptic vesicle",
+    "SLC22",
+    "PET tracer",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Mittal, A.",
+    "Martin, M.F.",
+    "Ledecq, M.",
+    "Horanyi, P.S.",
+    "Coleman, J.A."
+   ],
+   "resolution": 3.42,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q7L0J3",
+       "key": "UniProt|Q7L0J3"
+      }
+     ],
+     "type": "Protein",
+     "description": "Synaptic vesicle glycoprotein 2A"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1CCA",
+     "description": "(4R)-1-[(3-methylpyridin-4-yl)methyl]-4-(3,4,5-trifluorophenyl)pyrrolidin-2-one"
+    }
+   ],
+   "primary_citation": {
+    "title": "Mechanisms underlying allosteric modulation of antiseizure medication binding to synaptic vesicle protein 2A (SV2A).",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2510239122",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9pe1": {
   "ref": {
    "title": "Structure of beta-1,3-glucan synthase in complex with caspofungin, Rho1 and long glucan",
@@ -113017,6 +114454,270 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9ps1": {
+  "ref": {
+   "title": "Cryo-EM structure of NCLX with calcium (class 3a)",
+   "first_published": "2025-09-10",
+   "keywords": [
+    "Membrane transporter",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, J.",
+    "Feng, L."
+   ],
+   "resolution": 2.6,
+   "entities": [
+    {
+     "chains": "A,B,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q6AXS0",
+       "key": "UniProt|Q6AXS0"
+      }
+     ],
+     "type": "Protein",
+     "description": "NCLX"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure and mechanism of the mitochondrial calcium transporter NCLX.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-025-09491-0",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9ps2": {
+  "ref": {
+   "title": "Cryo-EM structure of NCLX with calcium (class 4a)",
+   "first_published": "2025-09-10",
+   "keywords": [
+    "Membrane transporter",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, J.",
+    "Feng, L."
+   ],
+   "resolution": 2.15,
+   "entities": [
+    {
+     "chains": "A,B,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q6AXS0",
+       "key": "UniProt|Q6AXS0"
+      }
+     ],
+     "type": "Protein",
+     "description": "NCLX"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure and mechanism of the mitochondrial calcium transporter NCLX.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-025-09491-0",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9ps3": {
+  "ref": {
+   "title": "Cryo-EM structure of NCLX at low pH (class 4b)",
+   "first_published": "2025-09-10",
+   "keywords": [
+    "Membrane transporter",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, J.",
+    "Feng, L."
+   ],
+   "resolution": 2.62,
+   "entities": [
+    {
+     "chains": "A,B,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q6AXS0",
+       "key": "UniProt|Q6AXS0"
+      }
+     ],
+     "type": "Protein",
+     "description": "NCLX"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure and mechanism of the mitochondrial calcium transporter NCLX.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-025-09491-0",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9ps5": {
   "ref": {
    "title": "Cryo-EM structure of NCLX without calcium (class 2)",
@@ -113093,6 +114794,180 @@
    }
   ],
   "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9ps6": {
+  "ref": {
+   "title": "Cryo-EM structure of NCLX without calcium (class 3)",
+   "first_published": "2025-09-10",
+   "keywords": [
+    "Membrane transporter",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, J.",
+    "Feng, L."
+   ],
+   "resolution": 4.29,
+   "entities": [
+    {
+     "chains": "A,B,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q6AXS0",
+       "key": "UniProt|Q6AXS0"
+      }
+     ],
+     "type": "Protein",
+     "description": "NCLX"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure and mechanism of the mitochondrial calcium transporter NCLX.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-025-09491-0",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9ps8": {
+  "ref": {
+   "title": "Cryo-EM structure of NCLX with calcium (class 2a)",
+   "first_published": "2025-09-10",
+   "keywords": [
+    "Membrane transporter",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, J.",
+    "Feng, L."
+   ],
+   "resolution": 2.97,
+   "entities": [
+    {
+     "chains": "A,B,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q6AXS0",
+       "key": "UniProt|Q6AXS0"
+      }
+     ],
+     "type": "Protein",
+     "description": "NCLX"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure and mechanism of the mitochondrial calcium transporter NCLX.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-025-09491-0",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
