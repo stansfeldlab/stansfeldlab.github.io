@@ -102638,6 +102638,113 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9c2f": {
+  "ref": {
+   "title": "Structure of Calcium-Sensing Receptor in complex with positive allosteric modulator '54149",
+   "first_published": "2024-10-02",
+   "keywords": [
+    "G-protein coupled receptor",
+    "calcium-sensing",
+    "membrane protein"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wu, C.",
+    "Skiniotis, G."
+   ],
+   "resolution": 2.8,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P41180",
+       "key": "UniProt|P41180"
+      }
+     ],
+     "type": "Protein",
+     "description": "Extracellular calcium-sensing receptor"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P41180",
+       "key": "UniProt|P41180"
+      }
+     ],
+     "type": "Protein",
+     "description": "Extracellular calcium-sensing receptor"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1ATX",
+     "description": "(1R)-1-(2H-1,3-benzodioxol-4-yl)-N-[2-(1,2-benzothiazol-3-yl)ethyl]ethan-1-amine"
+    },
+    {
+     "ligand_id": "PO4",
+     "description": "PHOSPHATE ION"
+    },
+    {
+     "ligand_id": "TRP",
+     "description": "TRYPTOPHAN"
+    },
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Large library docking identifies positive allosteric modulators of the calcium-sensing receptor.",
+    "journal": "Science",
+    "DOI": "10.1126/science.ado1868",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9c2i": {
   "ref": {
    "title": "Inward-facing, ligand-free Multidrug Resistance-associated protein 2 (MRP2)",
@@ -123462,6 +123569,80 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9gqo": {
+  "ref": {
+   "title": "Structure of a Ca2+ bound phosphoenzyme intermediate in the inward-to-outward transition of Ca2+-ATPase 1 from Listeria monocytogenes",
+   "first_published": "2024-10-16",
+   "keywords": [
+    "Membrane Protein",
+    "Intermediate",
+    "P-type ATPase",
+    "Calcium Transport"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Hansen, S.B.",
+    "Flygaard, R.F.",
+    "Kjaergaard, M.",
+    "Nissen, P."
+   ],
+   "resolution": 3.46,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8Y8Q5",
+       "key": "UniProt|Q8Y8Q5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Calcium-transporting ATPase lmo0841"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure of the [Ca]E2P intermediate of Ca 2+ -ATPase 1 from Listeria monocytogenes.",
+    "journal": "Embo Rep.",
+    "DOI": "10.1038/s44319-025-00392-x",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 9,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9grc": {
   "ref": {
    "title": "Cryo-EM structure of lipoprotein-bound LolCDE in nanodiscs",
@@ -142210,6 +142391,216 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9jdy": {
+  "ref": {
+   "title": "Human URAT1 bound with verinurad",
+   "first_published": "2024-10-16",
+   "keywords": [
+    "URAT1",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wu, C.",
+    "Zhang, C.",
+    "Jin, S.",
+    "Wang, J.J.",
+    "Dai, A.",
+    "Jiang, Y.",
+    "Yang, D.",
+    "Xu, H.E."
+   ],
+   "resolution": 3.23,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q96S37",
+       "key": "UniProt|Q96S37"
+      }
+     ],
+     "type": "Protein",
+     "description": "Solute carrier family 22 member 12"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1AIJ",
+     "description": "verinurad"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular mechanisms of urate transport by the native human URAT1 and its inhibition by anti-gout drugs.",
+    "journal": "Cell Discov",
+    "DOI": "10.1038/s41421-025-00779-z",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9jdz": {
+  "ref": {
+   "title": "Human URAT1 bound to lesinurad",
+   "first_published": "2024-10-16",
+   "keywords": [
+    "URAT1",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wu, C.",
+    "Xu, H.E."
+   ],
+   "resolution": 3.5,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q96S37",
+       "key": "UniProt|Q96S37"
+      }
+     ],
+     "type": "Protein",
+     "description": "Solute carrier family 22 member 12"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1AIL",
+     "description": "lesinurad"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular mechanisms of urate transport by the native human URAT1 and its inhibition by anti-gout drugs.",
+    "journal": "Cell Discov",
+    "DOI": "10.1038/s41421-025-00779-z",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9je1": {
+  "ref": {
+   "title": "Human URAT1 bound to dotinurad",
+   "first_published": "2024-10-16",
+   "keywords": [
+    "URAT1",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wu, C.",
+    "Zhang, C.",
+    "Jin, S.",
+    "Wang, J.J.",
+    "Dai, A.",
+    "Jiang, Y.",
+    "Yang, D.",
+    "Xu, H.E."
+   ],
+   "resolution": 3.6,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q96S37",
+       "key": "UniProt|Q96S37"
+      }
+     ],
+     "type": "Protein",
+     "description": "Solute carrier family 22 member 12"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1AIK",
+     "description": "dotinurad"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular mechanisms of urate transport by the native human URAT1 and its inhibition by anti-gout drugs.",
+    "journal": "Cell Discov",
+    "DOI": "10.1038/s41421-025-00779-z",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9jea": {
   "ref": {
    "title": "cryo-EM structure of M1 muscarinic acetylcholine receptor in complex with atropine",
@@ -143282,6 +143673,120 @@
    }
   ],
   "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9jkq": {
+  "ref": {
+   "title": "Cryo-EM structure of the METH-bound hTAAR1-Gs complex",
+   "first_published": "2024-10-16",
+   "keywords": [
+    "cryo-EM;GPCR;Trace amine-associated receptor 1",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Lin, Y.",
+    "Wang, J.",
+    "Shi, F."
+   ],
+   "resolution": 2.66,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABE7",
+       "key": "UniProt|P0ABE7"
+      },
+      {
+       "db": "UniProt",
+       "accession": "Q96RJ0",
+       "key": "UniProt|Q96RJ0"
+      }
+     ],
+     "type": "Protein",
+     "description": "Soluble cytochrome b562,Trace amine-associated receptor 1"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nb35"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "B40",
+     "description": "(2S)-N-methyl-1-phenylpropan-2-amine"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular Mechanisms of Methamphetamine-Induced Addiction via TAAR1 Activation.",
+    "journal": "J.Med.Chem.",
+    "DOI": "10.1021/acs.jmedchem.4c01961",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -144489,6 +144994,244 @@
   "chains": [
    {
     "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9jr2": {
+  "ref": {
+   "title": "Cryo-EM structure of PTH-PTH1R-Gq (upright state)",
+   "first_published": "2024-10-16",
+   "keywords": [
+    "Class B GPCRs",
+    "Gq",
+    "PTH",
+    "SIGNALING PROTEIN",
+    "SIGNALING PROTEIN-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Sano, F.K.",
+    "Hirano, H.",
+    "Itoh, Y.",
+    "Nureki, O."
+   ],
+   "resolution": 2.8,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q03431",
+       "key": "UniProt|Q03431"
+      }
+     ],
+     "type": "Protein",
+     "description": "Parathyroid hormone/parathyroid hormone-related peptide receptor"
+    },
+    {
+     "chains": "P",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P01270",
+       "key": "UniProt|P01270"
+      }
+     ],
+     "type": "Protein",
+     "description": "Parathyroid hormone"
+    },
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63212",
+       "key": "UniProt|P63212"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P54311",
+       "key": "UniProt|P54311"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(q) subunit alpha-1 (miniGq)"
+    }
+   ],
+   "primary_citation": {
+    "title": "Insights into G-protein coupling preference from cryo-EM structures of G q -bound PTH1R.",
+    "journal": "Nat.Chem.Biol.",
+    "DOI": "10.1038/s41589-025-01957-6",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9jr3": {
+  "ref": {
+   "title": "Cryo-EM structure of PTH-PTH1R-Gq (tilted state)",
+   "first_published": "2024-10-16",
+   "keywords": [
+    "Class B GPCRs",
+    "Gq",
+    "PTH",
+    "SIGNALING PROTEIN",
+    "SIGNALING PROTEIN-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Sano, F.K.",
+    "Hirano, H.",
+    "Itoh, Y.",
+    "Nureki, O."
+   ],
+   "resolution": 2.8,
+   "entities": [
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63212",
+       "key": "UniProt|P63212"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P54311",
+       "key": "UniProt|P54311"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1 (miniGq)"
+    },
+    {
+     "chains": "P",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P01270",
+       "key": "UniProt|P01270"
+      }
+     ],
+     "type": "Protein",
+     "description": "Parathyroid hormone"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q03431",
+       "key": "UniProt|Q03431"
+      }
+     ],
+     "type": "Protein",
+     "description": "Parathyroid hormone/parathyroid hormone-related peptide receptor"
+    }
+   ],
+   "primary_citation": {
+    "title": "Insights into G-protein coupling preference from cryo-EM structures of G q -bound PTH1R.",
+    "journal": "Nat.Chem.Biol.",
+    "DOI": "10.1038/s41589-025-01957-6",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
     "type": "membrane spanning",
     "tm_alpha": 7,
     "tm_beta": 0,
