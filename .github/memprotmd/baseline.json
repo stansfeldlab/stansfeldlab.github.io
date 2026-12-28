@@ -68487,6 +68487,190 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8urp": {
+  "ref": {
+   "title": "Cholinephosphotransferase in complex with CDP-choline and phosphatidylcholine",
+   "first_published": "2024-10-30",
+   "keywords": [
+    "lipid metabolism",
+    "phospholipid synthesis",
+    "membrane protein enzyme",
+    "choline metabolism",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Roberts, J.R.",
+    "Maeda, S.",
+    "Ohi, M.D."
+   ],
+   "resolution": 2.9,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P17898",
+       "key": "UniProt|P17898"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cholinephosphotransferase 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CDC",
+     "description": "[2-CYTIDYLATE-O'-PHOSPHONYLOXYL]-ETHYL-TRIMETHYL-AMMONIUM"
+    },
+    {
+     "ligand_id": "PCF",
+     "description": "1,2-DIACYL-SN-GLYCERO-3-PHOSHOCHOLINE"
+    },
+    {
+     "ligand_id": "PCW",
+     "description": "1,2-DIOLEOYL-SN-GLYCERO-3-PHOSPHOCHOLINE"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for catalysis and selectivity of phospholipid synthesis by eukaryotic choline-phosphotransferase.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-55673-1",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8urt": {
+  "ref": {
+   "title": "Cholinephosphotransferase in complex with selective inhibitor chelerythrine",
+   "first_published": "2024-10-30",
+   "keywords": [
+    "lipid metabolism",
+    "phospholipid synthesis",
+    "membrane protein enzyme",
+    "choline metabolism",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Roberts, J.R.",
+    "Maeda, S.",
+    "Ohi, M.D."
+   ],
+   "resolution": 3.1,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P17898",
+       "key": "UniProt|P17898"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cholinephosphotransferase 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "CTI",
+     "description": "1,2-dimethoxy-12-methyl[1,3]benzodioxolo[5,6-c]phenanthridin-12-ium"
+    },
+    {
+     "ligand_id": "PCW",
+     "description": "1,2-DIOLEOYL-SN-GLYCERO-3-PHOSPHOCHOLINE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for catalysis and selectivity of phospholipid synthesis by eukaryotic choline-phosphotransferase.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-55673-1",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8utd": {
   "ref": {
    "title": "CryoEM Structure of HCA2-Gi1 in complex with MK-1903",
@@ -68802,6 +68986,318 @@
     "chainID": "B",
     "type": "membrane spanning",
     "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8uxv": {
+  "ref": {
+   "title": "Consensus olfactory receptor consOR51 in complex with mini-Gs trimeric protein",
+   "first_published": "2024-10-30",
+   "keywords": [
+    "Odorant",
+    "Olfaction",
+    "GPCR",
+    "Receptor",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Billesboelle, C.B.",
+    "Del Torrent, C.L.",
+    "Manglik, A."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody 35"
+    },
+    {
+     "chains": "A",
+     "refs": [],
+     "type": "Protein",
+     "description": "consOR51"
+    },
+    {
+     "chains": "Z",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "Y",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "X",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      }
+     ],
+     "type": "Protein",
+     "description": "miniGs399"
+    }
+   ],
+   "primary_citation": {
+    "title": "Engineered odorant receptors illuminate the basis of odour discrimination.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-024-08126-0",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8uxy": {
+  "ref": {
+   "title": "Consensus olfactory receptor consOR1 bound to L-menthol and in complex with mini-Gs trimeric protein",
+   "first_published": "2024-10-30",
+   "keywords": [
+    "Odorant",
+    "Olfaction",
+    "GPCR",
+    "Receptor",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Billesboelle, C.B.",
+    "Del Torrent, C.L.",
+    "Manglik, A."
+   ],
+   "resolution": 3.3,
+   "entities": [
+    {
+     "chains": "Z",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "Y",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "X",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      }
+     ],
+     "type": "Protein",
+     "description": "GNAS complex locus"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody 35"
+    },
+    {
+     "chains": "A",
+     "refs": [],
+     "type": "Protein",
+     "description": "consOR1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "XUQ",
+     "description": "(1R,2S,5R)-5-methyl-2-(propan-2-yl)cyclohexan-1-ol"
+    }
+   ],
+   "primary_citation": {
+    "title": "Engineered odorant receptors illuminate the basis of odour discrimination.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-024-08126-0",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8uy0": {
+  "ref": {
+   "title": "Consensus olfactory receptor consOR2 bound to S-carvone and in complex with mini-Gs trimeric protein",
+   "first_published": "2024-10-30",
+   "keywords": [
+    "Odorant",
+    "Olfaction",
+    "GPCR",
+    "Receptor",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Billesboelle, C.B.",
+    "Del Torrent, C.L.",
+    "Manglik, A."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [],
+     "type": "Protein",
+     "description": "consOR2"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody 35"
+    },
+    {
+     "chains": "X",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      }
+     ],
+     "type": "Protein",
+     "description": "miniGs399"
+    },
+    {
+     "chains": "Y",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "Z",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "0WU",
+     "description": "(5S)-2-methyl-5-(prop-1-en-2-yl)cyclohex-2-en-1-one"
+    }
+   ],
+   "primary_citation": {
+    "title": "Engineered odorant receptors illuminate the basis of odour discrimination.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-024-08126-0",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
     "tm_beta": 0,
     "source": "screen"
    }
