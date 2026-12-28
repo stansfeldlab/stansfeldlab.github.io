@@ -7,7 +7,7 @@ import unittest
 
 import saved_pose as sp
 
-FILES = {'mempro': {'oriented.pdb': b'pose', 'info_rank_1.txt': b'info', 'web.pdb': b'view'},
+FILES = {'mempro': {'oriented.pdb': b'pose', 'info_rank_1.txt': b'info', 'martinize/protein.top': b'top', 'web.pdb': b'view'},
          'memprod': {'deformed.pdb': b'def', 'analysis/Energy.txt': b'e', 'Membrane_Data/a.npz': b'a', 'web.pdb': b'v'}}
 
 
@@ -33,7 +33,7 @@ class SavedPose(unittest.TestCase):
             got = sorted(os.path.relpath(os.path.join(r, f), d) for r, _, fs in os.walk(d) for f in fs)
         self.assertEqual(got, ['Rank_1/Deformations/Deformations.pdb', 'Rank_1/Deformations/Energy.txt',
                                'Rank_1/Deformations/Membrane_Data/a.npz', 'Rank_1/info_rank_1.txt',
-                               'Rank_1/oriented_rank_1.pdb'])
+                               'Rank_1/oriented_rank_1.pdb', 'martinize/protein.top'])
 
     def test_changed_file(self):
         with tempfile.TemporaryDirectory() as d, self.assertRaises(SystemExit):
