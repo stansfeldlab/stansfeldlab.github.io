@@ -1107,8 +1107,8 @@ def main(site, dry):
             m = sorted(set(c[5].split()) | extra[acc])
             c[5], c[2] = ' '.join(m), len(m)
 
-    # MemProtMD groups: entries Oxford does not know get theirs from UniProt and their fold, and the outer-membrane
-    # group is completed the same way (groups.py); group_fixes.json has the last word
+    # MemProtMD groups: entries Oxford does not know get theirs from UniProt and their fold, and the outer- and
+    # inner-membrane and barrel groups are completed the same way (groups.py); group_fixes.json has the last word
     uni_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'uniprot.json')
     uni = load(uni_path, {})
     um = {pid: (rcsb.get(pid) or {}).get('um') or [] for pid in ref_by}
@@ -1119,10 +1119,11 @@ def main(site, dry):
         uni.update(found)
         print('UniProt: looked up %d proteins, found %d' % (len(new_acc), len(found)))
     uni = {a: v for a, v in uni.items() if a in asked}
-    place = {pid: groupsrc.groups_of(topology(sim_by.get(pid) or {}, ref_by[pid])[0], [uni.get(a) for a in um[pid]]) for pid in ref_by}
+    place = {pid: groupsrc.groups_of(topology(sim_by.get(pid) or {}, ref_by[pid])[0], [uni.get(a) for a in um[pid]],
+                                       any(o[2] == 'Eukaryota' for o in orgs.get(pid) or [])) for pid in ref_by}
     for c in cols.get('mpm') or []:
         had = set(c[5].split())
-        add = {pid for pid in ref_by if c[0] in place[pid] and pid not in had and (pid in base_ids or c[0] == 'outer_membrane_proteins')}
+        add = {pid for pid in ref_by if c[0] in place[pid] and pid not in had and (pid in base_ids or c[0] in groupsrc.COMPLETED)}
         mem, c[2] = fix_group(sorted(had | add), c[2] + len(add), fixes.get(c[0]), ref_by)
         c[5] = ' '.join(mem)
         if add:

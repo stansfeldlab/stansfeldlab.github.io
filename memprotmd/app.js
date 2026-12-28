@@ -448,7 +448,7 @@
       for (var i = 0; i < z.length; i++) { t += h[String(z[i])] || h[z[i].toFixed(1)] || 0; if (t >= n / 2) return z[i]; }
       return null;
     }
-    var bb = famMed('outer_membrane_proteins') || famMed('beta_barrel'), gp = famMed('gpcrs');
+    var bb = famMed('beta_barrel'), gp = famMed('gpcrs');
     var L = 8, R = 8, T = 10, B = 28, ym = Math.max.apply(null, bins) * 1.1, bw = (FW - L - R) / bins.length;
     function X(x) { return L + (x - lo) / (hi - lo) * (FW - L - R); }
     var svg = '<svg class="find-chart" viewBox="0 0 ' + FW + ' ' + FH + '" role="img" aria-label="How thick the bilayer is next to each protein">' +
@@ -456,7 +456,7 @@
       '<line class="phos" x1="' + X(med) + '" x2="' + X(med) + '" y1="' + T + '" y2="' + (FH - B) + '"/>' +
       [20, 25, 30, 35, 40, 45].map(function (z) { return '<text class="xtick" x="' + X(z) + '" y="' + (FH - B + 14) + '" text-anchor="middle">' + z + '</text>'; }).join('') +
       '<text class="xtick" x="' + (FW - R) + '" y="' + (FH - 2) + '" text-anchor="end">bilayer thickness next to the protein, Å</text></svg>';
-    return { t: 'Bilayer thickness', p: 'Next to the protein, the bilayer is typically ' + med.toFixed(1) + ' Å thick (dotted)' + (bb && gp ? '. β-barrel outer membrane proteins thin it to about ' + bb + ' Å, while GPCRs hold it at about ' + gp + ' Å.' : ', and each protein thins or thickens it to fit.'),
+    return { t: 'Bilayer thickness', p: 'Next to the protein, the bilayer is typically ' + med.toFixed(1) + ' Å thick (dotted)' + (bb && gp ? '. β-barrel proteins thin it to about ' + bb + ' Å, while GPCRs hold it at about ' + gp + ' Å.' : ', and each protein thins or thickens it to fit.'),
       body: svg, more: [href('methods'), 'How the thickness is measured'] };
   }
   function findContacts(d) {
@@ -503,7 +503,7 @@
   }
   function pageHome() {
     var latest = DB.pdb.slice().sort(function (a, b) { return String(b[5] || '').localeCompare(String(a[5] || '')); }).slice(0, 8);
-    var tiles = [['gpcrs', '5t1a', 'G protein-coupled receptors'], ['ion_channels', '1k4c', 'Ion channels'], ['outer_membrane_proteins', '4kr4', 'Outer membrane proteins'], ['aquaporins', '5i32', 'Aquaporins'], ['abc_transporter', '4q4h', 'ABC transporters'], ['ligand_gated_ion_channels', '5tio', 'Ligand-gated ion channels']];
+    var tiles = [['gpcrs', '5t1a', 'G protein-coupled receptors'], ['ion_channels', '1k4c', 'Ion channels'], ['beta_barrel', '4kr4', 'β-barrel proteins'], ['aquaporins', '5i32', 'Aquaporins'], ['abc_transporter', '4q4h', 'ABC transporters'], ['ligand_gated_ion_channels', '5tio', 'Ligand-gated ion channels']];
     var roots = [['organism', 'organism', 'Organisms', 'By the source species of the membrane chains'],
       ['topology', 'topology', 'Membrane topology', 'By the number of transmembrane helices or β-strands'], ['ligand', 'ligand', 'Bound ligands', 'Structures sharing a ligand, lipid, detergent or ion'],
       ['mpm', 'membrane_proteins', 'MemProtMD groups', 'Fold and family groups assigned from the simulations'], ['TCDB', 'TCDB', 'Transporter Classification Database', 'Channels, carriers and pumps by transport mechanism'], ['mpstruc', 'mpstruc', 'mpstruc', 'Membrane proteins of known structure, curated by family']];
