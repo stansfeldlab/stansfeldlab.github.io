@@ -69381,6 +69381,73 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9j74": {
+  "ref": {
+   "title": "Cryo-EM structure of URAT1 in complex with lesinurad",
+   "first_published": "2025-11-19",
+   "keywords": [
+    "protein structure",
+    "STRUCTURAL PROTEIN",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhao, Y.",
+    "Yu, Z."
+   ],
+   "resolution": 3.68,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q3ZAV1",
+       "key": "UniProt|Q3ZAV1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Solute carrier family 22 member 12"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1AIL",
+     "description": "lesinurad"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular mechanism of drug inhibition of URAT1.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-025-61226-x",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9jb7": {
   "ref": {
    "title": "Multidrug resistance-associated protein 2 in complex with SN-38G",
@@ -70589,6 +70656,538 @@
    }
   ],
   "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9kdh": {
+  "ref": {
+   "title": "Cryo-EM structure of LIPID-mediated dimer of human norepinephrine transporter NET in the presence of Vanoxerine in an inward-open state at resolution of 2.52 angstrom",
+   "first_published": "2025-11-19",
+   "keywords": [
+    "COMPLEX",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, H.",
+    "Xu, E.H.",
+    "Jiang, Y."
+   ],
+   "resolution": 2.52,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P23975",
+       "key": "UniProt|P23975"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium-dependent noradrenaline transporter"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1EFM",
+     "description": "[(2~{R})-1-[[(2~{S})-2,3-bis(oxidanyl)propoxy]-oxidanyl-phosphoryl]oxy-3-nonanoyloxy-propan-2-yl] decanoate"
+    },
+    {
+     "ligand_id": "A1D5S",
+     "description": "Vanoxerine"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Unveiling conformation-selective regulation of the norepinephrine transporter.",
+    "journal": "Cell",
+    "DOI": "10.1016/j.cell.2025.10.002",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9kdm": {
+  "ref": {
+   "title": "Cryo-EM structure of LIPID-mediated human norepinephrine transporter NET in the presence of Levomilnacipran in an inward-open state at resolution of 2.46 angstrom.",
+   "first_published": "2025-11-19",
+   "keywords": [
+    "Complex",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, H.",
+    "Jiang, Y.",
+    "Xu, E.H."
+   ],
+   "resolution": 2.46,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P23975",
+       "key": "UniProt|P23975"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium-dependent noradrenaline transporter"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "F0F",
+     "description": "(1R,2S)-2-(aminomethyl)-N,N-diethyl-1-phenyl-cyclopropane-1-carboxamide"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "A1EFM",
+     "description": "[(2~{R})-1-[[(2~{S})-2,3-bis(oxidanyl)propoxy]-oxidanyl-phosphoryl]oxy-3-nonanoyloxy-propan-2-yl] decanoate"
+    }
+   ],
+   "primary_citation": {
+    "title": "Unveiling conformation-selective regulation of the norepinephrine transporter.",
+    "journal": "Cell",
+    "DOI": "10.1016/j.cell.2025.10.002",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9ke3": {
+  "ref": {
+   "title": "Cryo-EM structure of lipid-mediated dimer of human norepinephrine transporter NET in the presence of the F3288-0031 in an inward-open state at resolution of 3.1 angstrom",
+   "first_published": "2025-11-19",
+   "keywords": [
+    "Complex",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, H.",
+    "Zhang, T.W.",
+    "Xu, E.H.",
+    "Jiang, Y."
+   ],
+   "resolution": 3.13,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P23975",
+       "key": "UniProt|P23975"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium-dependent noradrenaline transporter"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1EFR",
+     "description": "(2~{S})-1-[2-methoxy-4-[(~{E})-prop-1-enyl]phenoxy]-3-[4-(phenylmethyl)piperazin-1-yl]propan-2-ol"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "A1EFM",
+     "description": "[(2~{R})-1-[[(2~{S})-2,3-bis(oxidanyl)propoxy]-oxidanyl-phosphoryl]oxy-3-nonanoyloxy-propan-2-yl] decanoate"
+    }
+   ],
+   "primary_citation": {
+    "title": "Unveiling conformation-selective regulation of the norepinephrine transporter.",
+    "journal": "Cell",
+    "DOI": "10.1016/j.cell.2025.10.002",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9km2": {
+  "ref": {
+   "title": "Cryo-EM structure of apo glycine transporter 2 in inward-facing state",
+   "first_published": "2025-11-19",
+   "keywords": [
+    "GLYT2; PROTEIN STRUCTURE",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wang, Y.",
+    "Zhao, Y."
+   ],
+   "resolution": 3.8,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A7D9NK84",
+       "key": "UniProt|A0A7D9NK84"
+      }
+     ],
+     "type": "Protein",
+     "description": "Transporter"
+    }
+   ],
+   "primary_citation": {
+    "title": "Mechanisms of transport and analgesic compounds recognition by glycine transporter 2.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2506722122",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9km5": {
+  "ref": {
+   "title": "Cryo-EM structure of Xenopus tropicalis glycine transporter 2 in complex with ALX1393",
+   "first_published": "2025-11-19",
+   "keywords": [
+    "GLYT2; PROTEIN STRUCTURE",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wang, Y.",
+    "Zhao, Y."
+   ],
+   "resolution": 3.5,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A7D9NK84",
+       "key": "UniProt|A0A7D9NK84"
+      }
+     ],
+     "type": "Protein",
+     "description": "Transporter"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "A1EZ0",
+     "description": "(2~{S})-2-azanyl-3-[(~{R})-(3-fluorophenyl)-(2-phenylmethoxyphenyl)methoxy]propanoic acid"
+    }
+   ],
+   "primary_citation": {
+    "title": "Mechanisms of transport and analgesic compounds recognition by glycine transporter 2.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2506722122",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9km7": {
+  "ref": {
+   "title": "Cryo-EM structure of glycine transporter 2 in complex with ORG25543",
+   "first_published": "2025-11-19",
+   "keywords": [
+    "GLYT2; PROTEIN STRUCTURE",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wang, Y.",
+    "Zhao, Y."
+   ],
+   "resolution": 2.8,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A7D9NK84",
+       "key": "UniProt|A0A7D9NK84"
+      }
+     ],
+     "type": "Protein",
+     "description": "Transporter"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "A1EF1",
+     "description": "~{N}-[[1-(dimethylamino)cyclopentyl]methyl]-3,5-dimethoxy-4-phenylmethoxy-benzamide"
+    }
+   ],
+   "primary_citation": {
+    "title": "Mechanisms of transport and analgesic compounds recognition by glycine transporter 2.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2506722122",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9km8": {
+  "ref": {
+   "title": "Cryo-EM structure of Xenopus tropicalis glycine transporter 2 in complex with VVZ149",
+   "first_published": "2025-11-19",
+   "keywords": [
+    "GLYT2; PROTEIN STRUCTURE",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wang, Y.",
+    "Zhao, Y."
+   ],
+   "resolution": 3.5,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A7D9NK84",
+       "key": "UniProt|A0A7D9NK84"
+      }
+     ],
+     "type": "Protein",
+     "description": "Transporter"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "A1EF3",
+     "description": "4-butoxy-~{N}-[[4-(dimethylamino)oxan-4-yl]methyl]-3,5-dimethoxy-benzamide"
+    }
+   ],
+   "primary_citation": {
+    "title": "Mechanisms of transport and analgesic compounds recognition by glycine transporter 2.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2506722122",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -99967,6 +100566,124 @@
    }
   ],
   "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9p92": {
+  "ref": {
+   "title": "Cryo-EM structure of the PAC1nR-VIP-Gs complex",
+   "first_published": "2025-11-19",
+   "keywords": [
+    "membrane protein",
+    "drug discovery",
+    "G protein coupled receptor",
+    "signalling"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Piper, S.J.",
+    "Lu, J.",
+    "Sexton, P.",
+    "Wootten, D."
+   ],
+   "resolution": 3.8,
+   "entities": [
+    {
+     "chains": "P",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P01282",
+       "key": "UniProt|P01282"
+      }
+     ],
+     "type": "Protein",
+     "description": "Vasoactive intestinal peptide"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P41586",
+       "key": "UniProt|P41586"
+      }
+     ],
+     "type": "Protein",
+     "description": "Pituitary adenylate cyclase-activating polypeptide type I receptor"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody35"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of modified ligand selectivity from N-terminal PAC1R alternative splicing.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2521157122",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -156378,6 +157095,586 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9uyh": {
+  "ref": {
+   "title": "Cryo-EM structure of the G protein-coupled receptor 1 (GPR1) bound to chemerin and beta-arrestin 1 (Conformation 1)",
+   "first_published": "2025-11-19",
+   "keywords": [
+    "G protein-coupled receptor 1",
+    "chemerin",
+    "beta-arrestin1",
+    "signaling protein",
+    "MEMBRANE PROTEIN/IMMUNE SYSTEM",
+    "MEMBRANE PROTEIN-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Cai, H.",
+    "Lin, X.",
+    "Zhao, L.",
+    "He, M.",
+    "Yu, J.",
+    "Zhang, B.",
+    "Ma, Y.",
+    "Xie, C.",
+    "Shui, W.",
+    "Zhao, Q.",
+    "Zhu, Y.",
+    "Wu, B."
+   ],
+   "resolution": 3.3,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [],
+     "type": "Protein",
+     "description": "Single-chain fragment variable 30 (scFv30)"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P30518",
+       "key": "UniProt|P30518"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P46091",
+       "key": "UniProt|P46091"
+      }
+     ],
+     "type": "Protein",
+     "description": "Chemerin-like receptor 2,Vasopressin V2 receptor"
+    },
+    {
+     "chains": "B",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody 32"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P49407",
+       "key": "UniProt|P49407"
+      }
+     ],
+     "type": "Protein",
+     "description": "Beta-arrestin-1"
+    },
+    {
+     "chains": "L",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q99969",
+       "key": "UniProt|Q99969"
+      }
+     ],
+     "type": "Protein",
+     "description": "Retinoic acid receptor responder protein 2"
+    }
+   ],
+   "primary_citation": {
+    "title": "Noncanonical agonist-dependent and -independent arrestin recruitment of GPR1.",
+    "journal": "Science",
+    "DOI": "10.1126/science.adt8794",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9uyj": {
+  "ref": {
+   "title": "Cryo-EM structure of the G protein-coupled receptor 1 (GPR1) bound to chemerin and beta-arrestin 1 (Conformation 3)",
+   "first_published": "2025-11-19",
+   "keywords": [
+    "G protein-coupled receptor 1",
+    "chemerin",
+    "beta-arrestin1",
+    "signaling protein",
+    "MEMBRANE PROTEIN/IMMUNE SYSTEM",
+    "MEMBRANE PROTEIN-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Cai, H.",
+    "Lin, X.",
+    "Zhao, L.",
+    "He, M.",
+    "Yu, J.",
+    "Zhang, B.",
+    "Ma, Y.",
+    "Xie, C.",
+    "Shui, W.",
+    "Zhao, Q.",
+    "Zhu, Y.",
+    "Wu, B."
+   ],
+   "resolution": 3.3,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P49407",
+       "key": "UniProt|P49407"
+      }
+     ],
+     "type": "Protein",
+     "description": "Beta-arrestin-1"
+    },
+    {
+     "chains": "B",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody 32"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P30518",
+       "key": "UniProt|P30518"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P46091",
+       "key": "UniProt|P46091"
+      }
+     ],
+     "type": "Protein",
+     "description": "Chemerin-like receptor 2,Vasopressin V2 receptor"
+    },
+    {
+     "chains": "L",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q99969",
+       "key": "UniProt|Q99969"
+      }
+     ],
+     "type": "Protein",
+     "description": "Retinoic acid receptor responder protein 2"
+    },
+    {
+     "chains": "C",
+     "refs": [],
+     "type": "Protein",
+     "description": "Single-chain fragment variable 30 (scFv30)"
+    }
+   ],
+   "primary_citation": {
+    "title": "Noncanonical agonist-dependent and -independent arrestin recruitment of GPR1.",
+    "journal": "Science",
+    "DOI": "10.1126/science.adt8794",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9uyl": {
+  "ref": {
+   "title": "Cryo-EM structure of the G protein-coupled receptor 1 (GPR1) bound to chemerin and beta-arrestin 1 (Conformation 4)",
+   "first_published": "2025-11-19",
+   "keywords": [
+    "G protein-coupled receptor 1",
+    "chemerin",
+    "beta-arrestin1",
+    "signaling protein",
+    "MEMBRANE PROTEIN/IMMUNE SYSTEM",
+    "MEMBRANE PROTEIN-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Cai, H.",
+    "Lin, X.",
+    "Zhao, L.",
+    "He, M.",
+    "Yu, J.",
+    "Zhang, B.",
+    "Ma, Y.",
+    "Xie, C.",
+    "Shui, W.",
+    "Zhao, Q.",
+    "Zhu, Y.",
+    "Wu, B."
+   ],
+   "resolution": 3.3,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [],
+     "type": "Protein",
+     "description": "Single-chain fragment variable 30 (scFv30)"
+    },
+    {
+     "chains": "B",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody 32"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P49407",
+       "key": "UniProt|P49407"
+      }
+     ],
+     "type": "Protein",
+     "description": "Beta-arrestin-1"
+    },
+    {
+     "chains": "L",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q99969",
+       "key": "UniProt|Q99969"
+      }
+     ],
+     "type": "Protein",
+     "description": "Retinoic acid receptor responder protein 2"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P30518",
+       "key": "UniProt|P30518"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P46091",
+       "key": "UniProt|P46091"
+      }
+     ],
+     "type": "Protein",
+     "description": "Chemerin-like receptor 2,Vasopressin V2 receptor"
+    }
+   ],
+   "primary_citation": {
+    "title": "Noncanonical agonist-dependent and -independent arrestin recruitment of GPR1.",
+    "journal": "Science",
+    "DOI": "10.1126/science.adt8794",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9uym": {
+  "ref": {
+   "title": "Composite map of the G protein-coupled receptor 1 (GPR1) bound to chemerin and beta-arrestin 2",
+   "first_published": "2025-11-19",
+   "keywords": [
+    "G protein-coupled receptor 1",
+    "chemerin",
+    "beta-arrestin 2",
+    "signaling protein",
+    "MEMBRANE PROTEIN/IMMUNE SYSTEM",
+    "MEMBRANE PROTEIN-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Cai, H.",
+    "Lin, X.",
+    "Zhao, L.",
+    "He, M.",
+    "Yu, J.",
+    "Zhang, B.",
+    "Ma, Y.",
+    "Xie, C.",
+    "Shui, W.",
+    "Zhao, Q.",
+    "Zhu, Y.",
+    "Wu, B."
+   ],
+   "resolution": 3.5,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P30518",
+       "key": "UniProt|P30518"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P46091",
+       "key": "UniProt|P46091"
+      }
+     ],
+     "type": "Protein",
+     "description": "Chemerin-like receptor 2,Vasopressin V2 receptor"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P32121",
+       "key": "UniProt|P32121"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P49407",
+       "key": "UniProt|P49407"
+      }
+     ],
+     "type": "Protein",
+     "description": "Beta-arrestin-2,Beta-arrestin-1"
+    },
+    {
+     "chains": "C",
+     "refs": [],
+     "type": "Protein",
+     "description": "Single-chain fragment variable 30 (scFv30)"
+    },
+    {
+     "chains": "B",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody 32"
+    },
+    {
+     "chains": "L",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q99969",
+       "key": "UniProt|Q99969"
+      }
+     ],
+     "type": "Protein",
+     "description": "Retinoic acid receptor responder protein 2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "Y01",
+     "description": "CHOLESTEROL HEMISUCCINATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Noncanonical agonist-dependent and -independent arrestin recruitment of GPR1.",
+    "journal": "Science",
+    "DOI": "10.1126/science.adt8794",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9uyn": {
+  "ref": {
+   "title": "Cryo-EM structure of the G protein-coupled receptor 1 (GPR1) bound to beta-arrestin 1 in ligand-free state",
+   "first_published": "2025-11-19",
+   "keywords": [
+    "G protein-coupled receptor 1",
+    "chemerin",
+    "beta-arrestin1",
+    "signaling protein",
+    "MEMBRANE PROTEIN/IMMUNE SYSTEM",
+    "MEMBRANE PROTEIN-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Cai, H.",
+    "Lin, X.",
+    "Zhao, L.",
+    "He, M.",
+    "Yu, J.",
+    "Zhang, B.",
+    "Ma, Y.",
+    "Xie, C.",
+    "Shui, W.",
+    "Zhao, Q.",
+    "Zhu, Y.",
+    "Wu, B."
+   ],
+   "resolution": 2.9,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [],
+     "type": "Protein",
+     "description": "Single-chain fragment variable 30 (scFv30)"
+    },
+    {
+     "chains": "B",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody 32"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P49407",
+       "key": "UniProt|P49407"
+      }
+     ],
+     "type": "Protein",
+     "description": "Beta-arrestin-1"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P30518",
+       "key": "UniProt|P30518"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P46091",
+       "key": "UniProt|P46091"
+      }
+     ],
+     "type": "Protein",
+     "description": "Chemerin-like receptor 2,Vasopressin V2 receptor"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PAM",
+     "description": "PALMITOLEIC ACID"
+    }
+   ],
+   "primary_citation": {
+    "title": "Noncanonical agonist-dependent and -independent arrestin recruitment of GPR1.",
+    "journal": "Science",
+    "DOI": "10.1126/science.adt8794",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9v2a": {
   "ref": {
    "title": "The Chlamydomonas reinhardtii bicarbonate transporter LciA",
@@ -157075,6 +158372,120 @@
    }
   ],
   "added": "2026-12-26",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9v6o": {
+  "ref": {
+   "title": "Cryo-EM structure of human kappa opioid receptor - G protein signaling complex bound with nalfurafine.",
+   "first_published": "2025-11-19",
+   "keywords": [
+    "signal transduction",
+    "membrane protein"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Suno-Ikeda, C.",
+    "Takai, T.",
+    "Hirose, M.",
+    "Inoue, A.",
+    "Sugita, Y.",
+    "Kato, T.",
+    "Kobayashi, T.",
+    "Suno, R."
+   ],
+   "resolution": 2.76,
+   "entities": [
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P41145",
+       "key": "UniProt|P41145"
+      }
+     ],
+     "type": "Protein",
+     "description": "Kappa-type opioid receptor"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "IVB",
+     "description": "nalfurafine"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural and dynamic insights into the biased signaling mechanism of the human kappa opioid receptor.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-025-64882-1",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -166290,6 +167701,76 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9w1r": {
+  "ref": {
+   "title": "S-4048-bound human SLC37A4 monomer",
+   "first_published": "2025-11-19",
+   "keywords": [
+    "SLC37A4",
+    "G6PT",
+    "G6P",
+    "GSD-Ib",
+    "S-4048",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhou, D.",
+    "Zhang, Z."
+   ],
+   "resolution": 3.4,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O43826",
+       "key": "UniProt|O43826"
+      }
+     ],
+     "type": "Protein",
+     "description": "Glucose-6-phosphate exchanger SLC37A4,Soluble cytochrome b562"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1EUP",
+     "description": "(1~{S},3~{R},4~{R},5~{R})-1-[[(1~{R},2~{S})-2-(4-chlorophenyl)cyclopropyl]methoxy]-3-[(~{Z})-3-imidazo[4,5-b]pyridin-1-yl-3-phenyl-prop-2-enoyl]oxy-4,5-bis(oxidanyl)cyclohexane-1-carboxylic acid"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of G6P/Pi transport and inhibition in SLC37A4.",
+    "journal": "Nat.Struct.Mol.Biol.",
+    "DOI": "10.1038/s41594-025-01711-5",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9w2d": {
   "ref": {
    "title": "Tspan7 tetramer in retraction fiber",
@@ -168184,6 +169665,124 @@
    }
   ],
   "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9w49": {
+  "ref": {
+   "title": "Cryo-EM structure of human kappa opioid receptor -G protein signaling complex bound with U-50488H",
+   "first_published": "2025-11-19",
+   "keywords": [
+    "GPCR",
+    "G protein",
+    "signal transduction",
+    "opioid receptor",
+    "balanced agonist",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Suno-Ikeda, C.",
+    "Takai, T.",
+    "Hirose, M.",
+    "Inoue, A.",
+    "Sugita, Y.",
+    "Kato, T.",
+    "Kobayashi, T.",
+    "Suno, R."
+   ],
+   "resolution": 2.9,
+   "entities": [
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P41145",
+       "key": "UniProt|P41145"
+      }
+     ],
+     "type": "Protein",
+     "description": "Kappa-type opioid receptor"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1LWX",
+     "description": "2-(3,4-dichlorophenyl)-~{N}-methyl-~{N}-[(1~{R},2~{R})-2-pyrrolidin-1-ylcyclohexyl]ethanamide"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural and dynamic insights into the biased signaling mechanism of the human kappa opioid receptor.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-025-64882-1",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -195263,6 +196862,115 @@
    }
   ],
   "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9ydv": {
+  "ref": {
+   "title": "MRS2905 bound P2Y14 Receptor in complex with Gi",
+   "first_published": "2025-11-19",
+   "keywords": [
+    "GPCR",
+    "P2Y Receptor",
+    "Purinergic",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Fay, J.F."
+   ],
+   "resolution": 3.05,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q15391",
+       "key": "UniProt|Q15391"
+      }
+     ],
+     "type": "Protein",
+     "description": "P2Y purinoceptor 14"
+    },
+    {
+     "chains": "E",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16 protein"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1CVS",
+     "description": "1-{5-O-[(R)-hydroxy(phosphonomethyl)phosphoryl]-beta-D-ribofuranosyl}-2-sulfanylidene-2,3-dihydropyrimidin-4(1H)-one"
+    }
+   ],
+   "primary_citation": {
+    "title": "UDP-glucose and MRS2905 agonist-bound states of the purinergic P2Y 14 receptor.",
+    "journal": "Commun Biol",
+    "DOI": "10.1038/s42003-025-09174-6",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
