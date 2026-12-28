@@ -1,0 +1,16 @@
+name: zz pore
+on:
+  push:
+    branches: [select-pore]
+permissions:
+  contents: read
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - run: pip install -q --break-system-packages playwright && playwright install --with-deps chromium >/dev/null
+      - run: |
+          python3 -m http.server 8000 >/dev/null 2>&1 &
+          sleep 2; python3 zz/big.py; xvfb-run -a -s "-screen 0 1600x1200x24" python3 zz/shot5.py 8ec0
