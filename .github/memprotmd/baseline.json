@@ -63874,6 +63874,78 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8rld": {
+  "ref": {
+   "title": "SPNS2:sfGFP hetero dimer assembled by Di-Gluebody - SPNS2 local refinement",
+   "first_published": "2025-01-15",
+   "keywords": [
+    "DNA helicase",
+    "Di-Gluebody",
+    "HYDROLASE"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Yi, G.",
+    "Ye, M.",
+    "Mamalis, D.",
+    "Sauer, D.B.",
+    "von Delft, F.",
+    "Davis, B.G.",
+    "Gilbert, R.J.C."
+   ],
+   "resolution": 2.84,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8IVW8",
+       "key": "UniProt|Q8IVW8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sphingosine-1-phosphate transporter SPNS2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "LMT",
+     "description": "DODECYL-BETA-D-MALTOSIDE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Covalently constrained 'Di-Gembodies' enable parallel structure solutions by cryo-EM.",
+    "journal": "Nat.Chem.Biol.",
+    "DOI": "10.1038/s41589-025-01972-7",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8rq5": {
   "ref": {
    "title": "Cryo-EM structure of the light-driven sodium-pumping rhodopsin KR2",
@@ -66734,6 +66806,502 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8vlw": {
+  "ref": {
+   "title": "TolQ-TolR inner membrane protein complex from Acinetobacter baumannii",
+   "first_published": "2025-01-15",
+   "keywords": [
+    "inner membrane protein complex",
+    "Structural Genomics",
+    "Center for Structural Biology of Infectious Diseases",
+    "CSBID",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Guo, Y.",
+    "Borek, D.",
+    "Center for Structural Biology of Infectious Diseases (CSBID)"
+   ],
+   "resolution": 3.34,
+   "entities": [
+    {
+     "chains": "F,G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A2I8CU89",
+       "key": "UniProt|A0A2I8CU89"
+      }
+     ],
+     "type": "Protein",
+     "description": "Tol-Pal system protein TolR"
+    },
+    {
+     "chains": "A,B,C,D,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "V5VAS0",
+       "key": "UniProt|V5VAS0"
+      }
+     ],
+     "type": "Protein",
+     "description": "Tol-Pal system protein TolQ"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural architecture of TolQ-TolR inner membrane protein complex from opportunistic pathogen Acinetobacter baumannii.",
+    "journal": "Biorxiv",
+    "DOI": "10.1101/2024.06.19.599759",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "G"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "G",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8vve": {
+  "ref": {
+   "title": "Kappa opioid receptor:Galphai protein in complex with inverse agonist norBNI",
+   "first_published": "2025-01-15",
+   "keywords": [
+    "G protein coupled receptor",
+    "Opioid receptor",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Gati, C.",
+    "Motiwala, Z.",
+    "Tyson, A.S.",
+    "Styrpejko, D.",
+    "Han, G.W.",
+    "Khan, S.",
+    "Ramos-Gonzalez, N.",
+    "Shenvi, R.",
+    "Majumdar, S."
+   ],
+   "resolution": 3.3,
+   "entities": [
+    {
+     "chains": "E",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P41145",
+       "key": "UniProt|P41145"
+      }
+     ],
+     "type": "Protein",
+     "description": "Kappa-type opioid receptor"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1AD6",
+     "description": "(4bS,8R,8aS,10aS,11R,14aS,19aR,20bR)-7,12-bis(cyclopropylmethyl)-5,6,7,8,9,10,11,12,13,14,20,20b-dodecahydro-19aH-4,8:11,15-dimethanobis[1]benzofuro[2,3-a:3',2'-i]dipyrido[4,3-b:3',4'-h]carbazole-1,8a,10a,18-tetrol"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular mechanisms of inverse agonism via kappa-opioid receptor-G protein complexes.",
+    "journal": "Nat.Chem.Biol.",
+    "DOI": "10.1038/s41589-024-01812-0",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8vvf": {
+  "ref": {
+   "title": "Kappa opioid receptor:Galphai protein in complex with inverse agonist JDTic",
+   "first_published": "2025-01-15",
+   "keywords": [
+    "G protein coupled receptor",
+    "Opioid receptor",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Gati, C.",
+    "Motiwala, Z.",
+    "Tyson, A.S.",
+    "Styrpejko, D.",
+    "Han, G.W.",
+    "Khan, S.",
+    "Ramos-Gonzalez, N.",
+    "Shenvi, R.",
+    "Majumdar, S."
+   ],
+   "resolution": 3.0,
+   "entities": [
+    {
+     "chains": "E",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P41145",
+       "key": "UniProt|P41145"
+      }
+     ],
+     "type": "Protein",
+     "description": "Kappa-type opioid receptor"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "JDC",
+     "description": "(3R)-7-hydroxy-N-{(2S)-1-[(3R,4R)-4-(3-hydroxyphenyl)-3,4-dimethylpiperidin-1-yl]-3-methylbutan-2-yl}-1,2,3,4-tetrahydroisoquinoline-3-carboxamide"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular mechanisms of inverse agonism via kappa-opioid receptor-G protein complexes.",
+    "journal": "Nat.Chem.Biol.",
+    "DOI": "10.1038/s41589-024-01812-0",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8vvg": {
+  "ref": {
+   "title": "Kappa opioid receptor in complex with heterotrimerig Gi protein, bound to inverse agonist GB18",
+   "first_published": "2025-01-15",
+   "keywords": [
+    "G protein coupled receptor",
+    "Opioid receptor",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Gati, C.",
+    "Motiwala, Z.",
+    "Tyson, A.S.",
+    "Styrpejko, D.",
+    "Han, G.W.",
+    "Khan, S.",
+    "Ramos-Gonzalez, N.",
+    "Shenvi, R.",
+    "Majumdar, S."
+   ],
+   "resolution": 3.3,
+   "entities": [
+    {
+     "chains": "E",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P41145",
+       "key": "UniProt|P41145"
+      }
+     ],
+     "type": "Protein",
+     "description": "Kappa-type opioid receptor"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1AD5",
+     "description": "methyl (2R,3R,3aS,5aR,9aS,9bS)-3-methyl-2-[(2S,6S)-6-methylpiperidin-2-yl]-1,2,3,3a,6,7,8,9,9a,9b-decahydro-3,5a-epoxycyclopenta[a]naphthalene-4-carboxylate"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular mechanisms of inverse agonism via kappa-opioid receptor-G protein complexes.",
+    "journal": "Nat.Chem.Biol.",
+    "DOI": "10.1038/s41589-024-01812-0",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8vvi": {
   "ref": {
    "title": "Cryo-EM structure of a type II ZorAB complex from Sulfuricurvum kujiense",
@@ -67836,6 +68404,142 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8xsm": {
+  "ref": {
+   "title": "transporter",
+   "first_published": "2025-01-15",
+   "keywords": [
+    "transporter",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Jiang, D.H.",
+    "Wang, K."
+   ],
+   "resolution": 3.01,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9HAB3",
+       "key": "UniProt|Q9HAB3"
+      }
+     ],
+     "type": "Protein",
+     "description": "Solute carrier family 52, riboflavin transporter, member 2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "RBF",
+     "description": "RIBOFLAVIN"
+    }
+   ],
+   "primary_citation": {
+    "title": "structure of transporter",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8xt9": {
+  "ref": {
+   "title": "structure of LGR4",
+   "first_published": "2025-01-15",
+   "keywords": [
+    "LGR4",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wang, L.",
+    "Geng, Y."
+   ],
+   "resolution": 3.1,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A0F6YEF6",
+       "key": "UniProt|A0A0F6YEF6"
+      }
+     ],
+     "type": "Protein",
+     "description": "MB52"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9BXB1",
+       "key": "UniProt|Q9BXB1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Leucine-rich repeat-containing G-protein coupled receptor 4"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of the full-length LGR4-RSPOs complex and a targeting nanobody for anti-obesity therapy.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-025-63410-5",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8xwo": {
   "ref": {
    "title": "Vibrio harveyi chitoporin in complex with minocycline",
@@ -68026,6 +68730,248 @@
      ],
      "type": "Protein",
      "description": "Growth-regulated alpha protein"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular basis of promiscuous chemokine binding and structural mimicry at the C-X-C chemokine receptor, CXCR2.",
+    "journal": "Mol.Cell",
+    "DOI": "10.1016/j.molcel.2025.01.024",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8xx3": {
+  "ref": {
+   "title": "Structure of CXCR2 bound to CXCL3 (CXCR2-CXCL3-Go Full map)",
+   "first_published": "2025-01-15",
+   "keywords": [
+    "GPCR",
+    "Arrestin",
+    "SIGNALING PROTEIN-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Sano, F.K.",
+    "Saha, S.",
+    "Sharma, S.",
+    "Ganguly, M.",
+    "Shihoya, W.",
+    "Nureki, O.",
+    "Shukla, A.K.",
+    "Banerjee, R."
+   ],
+   "resolution": 3.38,
+   "entities": [
+    {
+     "chains": "D,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P19876",
+       "key": "UniProt|P19876"
+      }
+     ],
+     "type": "Protein",
+     "description": "C-X-C motif chemokine 3"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P25025",
+       "key": "UniProt|P25025"
+      }
+     ],
+     "type": "Protein",
+     "description": "C-X-C chemokine receptor type 2"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P09471",
+       "key": "UniProt|P09471"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(o) subunit alpha"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "Antibody fragment ScFv16"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular basis of promiscuous chemokine binding and structural mimicry at the C-X-C chemokine receptor, CXCR2.",
+    "journal": "Mol.Cell",
+    "DOI": "10.1016/j.molcel.2025.01.024",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8xxx": {
+  "ref": {
+   "title": "Structure of CXCR2 bound to CXCL6 (Composite map)",
+   "first_published": "2025-01-15",
+   "keywords": [
+    "GPCR",
+    "Arrestin",
+    "SIGNALING PROTEIN-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Sano, F.K.",
+    "Saha, S.",
+    "Sharma, S.",
+    "Ganguly, M.",
+    "Shihoya, W.",
+    "Nureki, O.",
+    "Shukla, A.K.",
+    "Banerjee, R."
+   ],
+   "resolution": 3.17,
+   "entities": [
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P80162",
+       "key": "UniProt|P80162"
+      }
+     ],
+     "type": "Protein",
+     "description": "C-X-C motif chemokine 6"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P25025",
+       "key": "UniProt|P25025"
+      }
+     ],
+     "type": "Protein",
+     "description": "C-X-C chemokine receptor type 2"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P09471",
+       "key": "UniProt|P09471"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(o) subunit alpha"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "Antibody fragment ScFv16"
     }
    ],
    "primary_citation": {
@@ -84346,6 +85292,116 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9d61": {
+  "ref": {
+   "title": "Kappa opioid receptor:Galphai protein in complex with inverse agonist JDTic , no scFv16",
+   "first_published": "2025-01-15",
+   "keywords": [
+    "G protein coupled receptor",
+    "Opioid receptor",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Gati, C.",
+    "Motiwala, Z.",
+    "Tyson, A.S.",
+    "Styrpejko, D.",
+    "Han, G.W.",
+    "Khan, S.",
+    "Ramos-Gonzalez, N.",
+    "Shenvi, R.",
+    "Majumdar, S."
+   ],
+   "resolution": 3.58,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P41145",
+       "key": "UniProt|P41145"
+      }
+     ],
+     "type": "Protein",
+     "description": "Kappa-type opioid receptor"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "JDC",
+     "description": "(3R)-7-hydroxy-N-{(2S)-1-[(3R,4R)-4-(3-hydroxyphenyl)-3,4-dimethylpiperidin-1-yl]-3-methylbutan-2-yl}-1,2,3,4-tetrahydroisoquinoline-3-carboxamide"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular mechanisms of inverse agonism via kappa-opioid receptor-G protein complexes.",
+    "journal": "Nat.Chem.Biol.",
+    "DOI": "10.1038/s41589-024-01812-0",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -112200,6 +113256,76 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9iry": {
+  "ref": {
+   "title": "Structure of human URAT1 bound with verinurad",
+   "first_published": "2025-01-15",
+   "keywords": [
+    "SLC22",
+    "urate",
+    "gout",
+    "Verinurad",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Guo, W.J.",
+    "Wei, M.",
+    "Chen, L."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q96S37",
+       "key": "UniProt|Q96S37"
+      }
+     ],
+     "type": "Protein",
+     "description": "Solute carrier family 22 member 12"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1AIJ",
+     "description": "verinurad"
+    }
+   ],
+   "primary_citation": {
+    "title": "Mechanisms of urate transport and uricosuric drugs inhibition in human URAT1.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-025-56843-5",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9is8": {
   "ref": {
    "title": "Cryo-EM structure of AKT1-AtKC1(G315D)",
@@ -114865,6 +115991,85 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9iyx": {
+  "ref": {
+   "title": "Structure of HBV surface antigen determined in recombinant spherical subviral particle",
+   "first_published": "2025-01-15",
+   "keywords": [
+    "HBV",
+    "HBsAg",
+    "VIRAL PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Chen, L.",
+    "He, X."
+   ],
+   "resolution": 3.6,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "V9P415",
+       "key": "UniProt|V9P415"
+      }
+     ],
+     "type": "Protein",
+     "description": "Large envelope protein"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ZN",
+     "description": "ZINC ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure of small HBV surface antigen reveals mechanism of dimer formation.",
+    "journal": "Cell Discov",
+    "DOI": "10.1038/s41421-024-00768-8",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -126300,6 +127505,67 @@
     "chainID": "R",
     "type": "membrane spanning",
     "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9kom": {
+  "ref": {
+   "title": "Cryo-EM structure of human pannexin-3 protomer",
+   "first_published": "2025-01-15",
+   "keywords": [
+    "Pannexin",
+    "Innexin",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Tsuyama, T.",
+    "Yokoyama, K."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q96QZ0",
+       "key": "UniProt|Q96QZ0"
+      }
+     ],
+     "type": "Protein",
+     "description": "Pannexin-3"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of the human Pannexin-3 channel.",
+    "journal": "Biochem.Biophys.Res.Commun.",
+    "DOI": "10.1016/j.bbrc.2024.151227",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
     "tm_beta": 0,
     "source": "screen"
    }
