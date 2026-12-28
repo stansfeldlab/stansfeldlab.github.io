@@ -63530,6 +63530,90 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9bd6": {
+  "ref": {
+   "title": "PaMsbA in an occluded, outward conformation",
+   "first_published": "2025-09-03",
+   "keywords": [
+    "MsbA",
+    "zinc",
+    "membrane protein",
+    "TRANSLOCASE"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Bahramimoghaddam, H.",
+    "Laganowsky, A."
+   ],
+   "resolution": 2.58,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9HUG8",
+       "key": "UniProt|Q9HUG8"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-dependent lipid A-core flippase"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ZN",
+     "description": "ZINC ION"
+    },
+    {
+     "ligand_id": "AD9",
+     "description": "ADP METAVANADATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular Basis for the Activation of Pseudomonas aeruginosa MsbA by Divalent Metals.",
+    "journal": "J.Am.Chem.Soc.",
+    "DOI": "10.1021/jacs.4c18759",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9byb": {
   "ref": {
    "title": "Cryo-EM structure of the magnesium transporter MgtA in the E2 conformation with bound lipids and Mg2+",
@@ -63819,6 +63903,198 @@
    }
   ],
   "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9cmw": {
+  "ref": {
+   "title": "The cryo-EM structure of BamACDE complex from Neisseria gonorrhoeae",
+   "first_published": "2025-09-03",
+   "keywords": [
+    "beta barrel assembly machinery",
+    "BAM complex",
+    "outer membrane protein",
+    "Neisseria",
+    "Neisseria gonnorhoeae",
+    "protein folding",
+    "beta barrel membrane protein",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Billings, E.M.",
+    "Noinaj, N."
+   ],
+   "resolution": 4.0,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q5F5W8",
+       "key": "UniProt|Q5F5W8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamA"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q5F848",
+       "key": "UniProt|Q5F848"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor bamC"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q5F9W0",
+       "key": "UniProt|Q5F9W0"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamD"
+    },
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q5F5Y8",
+       "key": "UniProt|Q5F5Y8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into outer membrane protein biogenesis in pathogenic Neisseria.",
+    "journal": "Structure",
+    "DOI": "10.1016/j.str.2025.08.009",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 16,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9cn0": {
+  "ref": {
+   "title": "The cryo-EM structure of BamADE subcomplex from Neisseria gonorrhoeae",
+   "first_published": "2025-09-03",
+   "keywords": [
+    "beta barrel assembly machinery",
+    "BAM complex",
+    "outer membrane protein",
+    "Neisseria",
+    "Neisseria gonnorhoeae",
+    "protein folding",
+    "beta barrel membrane protein",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Billings, E.M.",
+    "Noinaj, N."
+   ],
+   "resolution": 6.3,
+   "entities": [
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A1D3EW25",
+       "key": "UniProt|A0A1D3EW25"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamE"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q50985",
+       "key": "UniProt|Q50985"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamD"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q5F5W8",
+       "key": "UniProt|Q5F5W8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamA"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into outer membrane protein biogenesis in pathogenic Neisseria.",
+    "journal": "Structure",
+    "DOI": "10.1016/j.str.2025.08.009",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 16,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -71829,6 +72105,177 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9ijr": {
+  "ref": {
+   "title": "Cryo-EM structure of the orphan GPR52 beta-arrestin 1 complex bound to ligand c17",
+   "first_published": "2025-09-03",
+   "keywords": [
+    "Complex",
+    "membrane protein",
+    "GPCR",
+    "arrestin",
+    "beta-arrestin1",
+    "MEMBRANE PROTEIN/IMMUNE SYSTEM",
+    "MEMBRANE PROTEIN-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Lin, X.",
+    "Xu, F."
+   ],
+   "resolution": 3.86,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9Y2T5",
+       "key": "UniProt|Q9Y2T5"
+      }
+     ],
+     "type": "Protein",
+     "description": "G-protein coupled receptor 52"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P49407",
+       "key": "UniProt|P49407"
+      }
+     ],
+     "type": "Protein",
+     "description": "Beta-arrestin-1"
+    },
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv30 antibody"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "EN6",
+     "description": "N-(2-hydroxyethyl)-5-(hydroxymethyl)-3-methyl-1-[2-[[3-(trifluoromethyl)phenyl]methyl]-1-benzothiophen-7-yl]pyrazole-4-carboxamide"
+    }
+   ],
+   "primary_citation": {
+    "title": "Constitutive arrestin recruitment by orphan GPR52 via an atypical binding mode.",
+    "journal": "Cell Res.",
+    "DOI": "10.1038/s41422-025-01165-w",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9ijs": {
+  "ref": {
+   "title": "Cryo-EM structure of the orphan GPR52 bound to beta-arrestin 1 in ligand-free state",
+   "first_published": "2025-09-03",
+   "keywords": [
+    "Complex",
+    "membrane protein",
+    "GPCR",
+    "arrestin",
+    "MEMBRANE PROTEIN/IMMUNE SYSTEM",
+    "MEMBRANE PROTEIN-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Lin, X.",
+    "Xu, F."
+   ],
+   "resolution": 3.64,
+   "entities": [
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv30 antibody"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P49407",
+       "key": "UniProt|P49407"
+      }
+     ],
+     "type": "Protein",
+     "description": "Beta-arrestin-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9Y2T5",
+       "key": "UniProt|Q9Y2T5"
+      }
+     ],
+     "type": "Protein",
+     "description": "G-protein coupled receptor 52"
+    }
+   ],
+   "primary_citation": {
+    "title": "Constitutive arrestin recruitment by orphan GPR52 via an atypical binding mode.",
+    "journal": "Cell Res.",
+    "DOI": "10.1038/s41422-025-01165-w",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9inz": {
   "ref": {
    "title": "Hemichannel sub-structure of Cx43/GJA1 gap junction intercellular channel, treated with a 5-molar excess of carbenoxolone",
@@ -73042,6 +73489,144 @@
     "chainID": "D",
     "type": "membrane spanning",
     "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9j9f": {
+  "ref": {
+   "title": "Bovine ABCC1 conformation 1",
+   "first_published": "2025-09-03",
+   "keywords": [
+    "Multidrug resistance-associated protein 1",
+    "ATP-binding cassette sub-family C member 1",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhong, C.",
+    "Wang, F.",
+    "Liu, Z.",
+    "Yu, G."
+   ],
+   "resolution": 3.13,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8HXQ5",
+       "key": "UniProt|Q8HXQ5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Multidrug resistance-associated protein 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures of ABCC1 revealing new conformational dynamics in the resting state.",
+    "journal": "Biochem.Biophys.Res.Commun.",
+    "DOI": "10.1016/j.bbrc.2024.150953",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 17,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9j9g": {
+  "ref": {
+   "title": "Bovine ABCC1 conformation 2",
+   "first_published": "2025-09-03",
+   "keywords": [
+    "Multidrug resistance-associated protein 1",
+    "ATP-binding cassette sub-family C member 1",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhong, C.",
+    "Wang, F.",
+    "Liu, Z.",
+    "Yu, G."
+   ],
+   "resolution": 3.18,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8HXQ5",
+       "key": "UniProt|Q8HXQ5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Multidrug resistance-associated protein 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures of ABCC1 revealing new conformational dynamics in the resting state.",
+    "journal": "Biochem.Biophys.Res.Commun.",
+    "DOI": "10.1016/j.bbrc.2024.150953",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 17,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -76561,6 +77146,216 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9kkq": {
+  "ref": {
+   "title": "Structure of hSGLT2-MAP17 complex in the substrate-bound occluded conformation",
+   "first_published": "2025-09-03",
+   "keywords": [
+    "glucose transporter",
+    "SGLT",
+    "sodium glucose transporter",
+    "membrane protein",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Chen, L.",
+    "Cui, W.",
+    "Sun, Z."
+   ],
+   "resolution": 2.6,
+   "entities": [
+    {
+     "chains": "L",
+     "refs": [],
+     "type": "Protein",
+     "description": "mFab90-L"
+    },
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "mFab90-H"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q13113",
+       "key": "UniProt|Q13113"
+      }
+     ],
+     "type": "Protein",
+     "description": "PDZK1-interacting protein 1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P31639",
+       "key": "UniProt|P31639"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium/glucose cotransporter 2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1EFW",
+     "description": "(2~{S},3~{R},4~{R},5~{S},6~{R})-5-fluoranyl-6-(hydroxymethyl)oxane-2,3,4-triol"
+    },
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Mechanism of substrate recognition and release of human SGLT2.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-025-62421-6",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 14,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9kkw": {
+  "ref": {
+   "title": "Structure of hSGLT2-MAP17 complex in the substrate-free inward-facing conformation in the presence of sodium",
+   "first_published": "2025-09-03",
+   "keywords": [
+    "glucose transporter",
+    "SGLT",
+    "sodium glucose transporter",
+    "membrane protein",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Chen, L.",
+    "Cui, W.",
+    "Sun, Z."
+   ],
+   "resolution": 2.92,
+   "entities": [
+    {
+     "chains": "L",
+     "refs": [],
+     "type": "Protein",
+     "description": "mFab90-L"
+    },
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "mFab90-H"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q13113",
+       "key": "UniProt|Q13113"
+      }
+     ],
+     "type": "Protein",
+     "description": "PDZK1-interacting protein 1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P31639",
+       "key": "UniProt|P31639"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium/glucose cotransporter 2"
+    }
+   ],
+   "primary_citation": {
+    "title": "Mechanism of substrate recognition and release of human SGLT2.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-025-62421-6",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 14,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9km2": {
   "ref": {
    "title": "Cryo-EM structure of apo glycine transporter 2 in inward-facing state",
@@ -76818,6 +77613,112 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9kmn": {
+  "ref": {
+   "title": "Structure of hSGLT2-MAP17 complex in the substrate-bound inward-facing conformation",
+   "first_published": "2025-09-03",
+   "keywords": [
+    "glucose transporter",
+    "SGLT",
+    "sodium glucose transporter",
+    "membrane protein",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Chen, L.",
+    "Cui, W.",
+    "Sun, Z."
+   ],
+   "resolution": 2.47,
+   "entities": [
+    {
+     "chains": "L",
+     "refs": [],
+     "type": "Protein",
+     "description": "mFab90-L"
+    },
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "mFab90-H"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q13113",
+       "key": "UniProt|Q13113"
+      }
+     ],
+     "type": "Protein",
+     "description": "PDZK1-interacting protein 1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P31639",
+       "key": "UniProt|P31639"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium/glucose cotransporter 2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1EFW",
+     "description": "(2~{S},3~{R},4~{R},5~{S},6~{R})-5-fluoranyl-6-(hydroxymethyl)oxane-2,3,4-triol"
+    }
+   ],
+   "primary_citation": {
+    "title": "Mechanism of substrate recognition and release of human SGLT2.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-025-62421-6",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 14,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -77538,6 +78439,143 @@
    }
   ],
   "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9kq3": {
+  "ref": {
+   "title": "Cryo-EM structure of Saccharomyces cerevisiae Mitochondrial Respiratory Complex II in pydiflumetofen-bound state",
+   "first_published": "2025-09-03",
+   "keywords": [
+    "Complex",
+    "mitochondria",
+    "ELECTRON TRANSPORT",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Li, Z.W.",
+    "Ye, Y.",
+    "Yang, G.F."
+   ],
+   "resolution": 3.23,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q00711",
+       "key": "UniProt|Q00711"
+      }
+     ],
+     "type": "Protein",
+     "description": "Succinate dehydrogenase [ubiquinone] flavoprotein subunit, mitochondrial"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P21801",
+       "key": "UniProt|P21801"
+      }
+     ],
+     "type": "Protein",
+     "description": "Succinate dehydrogenase [ubiquinone] iron-sulfur subunit, mitochondrial"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P33421",
+       "key": "UniProt|P33421"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sdh3p"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P37298",
+       "key": "UniProt|P37298"
+      }
+     ],
+     "type": "Protein",
+     "description": "Succinate dehydrogenase [ubiquinone] cytochrome b small subunit, mitochondrial"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1EE4",
+     "description": "Pydiflumetofen"
+    },
+    {
+     "ligand_id": "PEE",
+     "description": "1,2-dioleoyl-sn-glycero-3-phosphoethanolamine"
+    },
+    {
+     "ligand_id": "F3S",
+     "description": "FE3-S4 CLUSTER"
+    },
+    {
+     "ligand_id": "SF4",
+     "description": "IRON/SULFUR CLUSTER"
+    },
+    {
+     "ligand_id": "FES",
+     "description": "FE2/S2 (INORGANIC) CLUSTER"
+    },
+    {
+     "ligand_id": "FAD",
+     "description": "FLAVIN-ADENINE DINUCLEOTIDE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of the yeast Saccharomyces cerevisiae SDH provides a template for eco-friendly fungicide discovery.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-025-64001-0",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -86089,6 +87127,143 @@
    }
   ],
   "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9lig": {
+  "ref": {
+   "title": "Cryo-EM structure of Saccharomyces cerevisiae Mitochondrial Respiratory Complex II in Y19315-bound state",
+   "first_published": "2025-09-03",
+   "keywords": [
+    "Complex",
+    "mitochondria",
+    "ELECTRON TRANSPORT",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Li, Z.W.",
+    "Ye, Y.",
+    "Yang, G.F."
+   ],
+   "resolution": 3.06,
+   "entities": [
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P37298",
+       "key": "UniProt|P37298"
+      }
+     ],
+     "type": "Protein",
+     "description": "Succinate dehydrogenase [ubiquinone] cytochrome b small subunit, mitochondrial"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P33421",
+       "key": "UniProt|P33421"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sdh3p"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P21801",
+       "key": "UniProt|P21801"
+      }
+     ],
+     "type": "Protein",
+     "description": "Succinate dehydrogenase [ubiquinone] iron-sulfur subunit, mitochondrial"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q00711",
+       "key": "UniProt|Q00711"
+      }
+     ],
+     "type": "Protein",
+     "description": "Succinate dehydrogenase [ubiquinone] flavoprotein subunit, mitochondrial"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "FES",
+     "description": "FE2/S2 (INORGANIC) CLUSTER"
+    },
+    {
+     "ligand_id": "F3S",
+     "description": "FE3-S4 CLUSTER"
+    },
+    {
+     "ligand_id": "A1EKV",
+     "description": "3-[bis(fluoranyl)methyl]-~{N}-cyclopropyl-~{N}-[2-(2,4-dichlorophenyl)prop-2-enyl]-5-fluoranyl-1-methyl-pyrazole-4-carboxamide"
+    },
+    {
+     "ligand_id": "PEE",
+     "description": "1,2-dioleoyl-sn-glycero-3-phosphoethanolamine"
+    },
+    {
+     "ligand_id": "SF4",
+     "description": "IRON/SULFUR CLUSTER"
+    },
+    {
+     "ligand_id": "FAD",
+     "description": "FLAVIN-ADENINE DINUCLEOTIDE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of the yeast Saccharomyces cerevisiae SDH provides a template for eco-friendly fungicide discovery.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-025-64001-0",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -95480,6 +96655,102 @@
    }
   ],
   "added": "2026-12-26",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9n64": {
+  "ref": {
+   "title": "Transporter associated with antigen processing (TAP) EQ mutant bound to ATP in the outward-facing kinked state",
+   "first_published": "2025-09-03",
+   "keywords": [
+    "ABC transporter",
+    "antigen processing",
+    "peptide transporter",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Lee, J.",
+    "Chen, J."
+   ],
+   "resolution": 3.7,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q03519",
+       "key": "UniProt|Q03519"
+      }
+     ],
+     "type": "Protein",
+     "description": "Antigen peptide transporter 2"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q03518",
+       "key": "UniProt|Q03518"
+      }
+     ],
+     "type": "Protein",
+     "description": "Antigen peptide transporter 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "ATP",
+     "description": "ADENOSINE-5'-TRIPHOSPHATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Nucleotide-dependent conformational changes direct peptide export by the transporter associated with antigen processing.",
+    "journal": "Immunity",
+    "DOI": "10.1016/j.immuni.2025.08.003",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -118884,6 +120155,156 @@
    }
   ],
   "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9qja": {
+  "ref": {
+   "title": "Structure of the transmembrane domain of full-length Ist2 at low resolution",
+   "first_published": "2025-09-03",
+   "keywords": [
+    "lipid Transport",
+    "membrane contact sites",
+    "scramblase",
+    "TMEM16 protein",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Arndt, M.",
+    "Dutzler, R."
+   ],
+   "resolution": 4.2,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P38250",
+       "key": "UniProt|P38250"
+      }
+     ],
+     "type": "Protein",
+     "description": "Increased sodium tolerance protein 2"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for lipid transport at membrane contact sites by the IST2-OSH6 complex.",
+    "journal": "Nat.Struct.Mol.Biol.",
+    "DOI": "10.1038/s41594-025-01660-z",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9qju": {
+  "ref": {
+   "title": "Structure of the transmembrane domain of Ist2 in lipid nanodiscs (narrow state)",
+   "first_published": "2025-09-03",
+   "keywords": [
+    "lipid Transport",
+    "membrane contact sites",
+    "scramblase",
+    "TMEM16 protein",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Arndt, M.",
+    "Dutzler, R."
+   ],
+   "resolution": 3.34,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P38250",
+       "key": "UniProt|P38250"
+      }
+     ],
+     "type": "Protein",
+     "description": "Increased sodium tolerance protein 2"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for lipid transport at membrane contact sites by the IST2-OSH6 complex.",
+    "journal": "Nat.Struct.Mol.Biol.",
+    "DOI": "10.1038/s41594-025-01660-z",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -174638,6 +176059,160 @@
    }
   ],
   "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9vdk": {
+  "ref": {
+   "title": "Cryo-EM structure of human ATP9A in BeF-bound E2P state open form",
+   "first_published": "2025-09-03",
+   "keywords": [
+    "P-type ATPase",
+    "flippase",
+    "human",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Abe, K."
+   ],
+   "resolution": 2.18,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O75110",
+       "key": "UniProt|O75110"
+      }
+     ],
+     "type": "Protein",
+     "description": "Probable phospholipid-transporting ATPase IIA"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "P5S",
+     "description": "O-[(R)-{[(2R)-2,3-bis(octadecanoyloxy)propyl]oxy}(hydroxy)phosphoryl]-L-serine"
+    },
+    {
+     "ligand_id": "PCW",
+     "description": "1,2-DIOLEOYL-SN-GLYCERO-3-PHOSPHOCHOLINE"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "BEF",
+     "description": "BERYLLIUM TRIFLUORIDE ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "A unique gating mechanism revealed by the cryo-EM structure of monomeric ATP9A flippase.",
+    "journal": "J.Biol.Chem.",
+    "DOI": "10.1016/j.jbc.2025.110631",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9vdl": {
+  "ref": {
+   "title": "Cryo-EM structure of human ATP9A in BeF-bound E2P state closed form",
+   "first_published": "2025-09-03",
+   "keywords": [
+    "P-type ATPase",
+    "flippase",
+    "human",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Abe, K."
+   ],
+   "resolution": 2.31,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O75110",
+       "key": "UniProt|O75110"
+      }
+     ],
+     "type": "Protein",
+     "description": "Probable phospholipid-transporting ATPase IIA"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "BEF",
+     "description": "BERYLLIUM TRIFLUORIDE ION"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "A unique gating mechanism revealed by the cryo-EM structure of monomeric ATP9A flippase.",
+    "journal": "J.Biol.Chem.",
+    "DOI": "10.1016/j.jbc.2025.110631",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
