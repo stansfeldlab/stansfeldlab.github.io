@@ -65767,6 +65767,197 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8yfs": {
+  "ref": {
+   "title": "MRGPRE-Gq-scFv16-complex",
+   "first_published": "2025-03-05",
+   "keywords": [
+    "Complex",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhong, Y.N."
+   ],
+   "resolution": 2.8,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P21279",
+       "key": "UniProt|P21279"
+      }
+     ],
+     "type": "Protein",
+     "description": "Gq protein alpha subunit"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A9L0JPP9",
+       "key": "UniProt|A0A9L0JPP9"
+      }
+     ],
+     "type": "Protein",
+     "description": "MRGPRE"
+    },
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63212",
+       "key": "UniProt|P63212"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P54311",
+       "key": "UniProt|P54311"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1D6H",
+     "description": "(~{E})-3-(2-methoxyphenyl)prop-2-enal"
+    }
+   ],
+   "primary_citation": {
+    "title": "MRGPRE-Gq-scFv16-complex",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8ymw": {
+  "ref": {
+   "title": "The structure of BRTNaC1 at 4 degrees Celsius",
+   "first_published": "2025-03-05",
+   "keywords": [
+    "BRTNaC1",
+    "Membrane protein",
+    "Trimer"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Yuan, L.",
+    "Chen, X.",
+    "Su, N."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "A,B,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0ABF7PQ78",
+       "key": "UniProt|A0ABF7PQ78"
+      }
+     ],
+     "type": "Protein",
+     "description": "Broad-range thermal receptor 1"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure and function of a broad-range thermal receptor in myriapods.",
+    "journal": "Nat.Struct.Mol.Biol.",
+    "DOI": "10.1038/s41594-025-01495-8",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8ynf": {
   "ref": {
    "title": "Structure of Duffy Antigen Receptor for Chemokines (DARC)/ACKR1 in complex with the chemokine, CXCL8",
@@ -86827,6 +87018,95 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9fzq": {
+  "ref": {
+   "title": "Proton conductance by human uncoupling protein 1 is inhibited by both purine and pyrimidine nucleotides",
+   "first_published": "2025-03-05",
+   "keywords": [
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Jones, S.A.",
+    "Sowton, A.P.",
+    "Lacabanne, D.",
+    "King, M.S.",
+    "Palmer, S.M.",
+    "Zogg, T.",
+    "Pardon, E.",
+    "Steyaert, J.",
+    "Ruprecht, J.J.",
+    "Kunji, E.R.S."
+   ],
+   "resolution": 3.03,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [],
+     "type": "Protein",
+     "description": "CA9865"
+    },
+    {
+     "chains": "B",
+     "refs": [],
+     "type": "Protein",
+     "description": "CA9871"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P25874",
+       "key": "UniProt|P25874"
+      }
+     ],
+     "type": "Protein",
+     "description": "Mitochondrial brown fat uncoupling protein 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "UTP",
+     "description": "URIDINE 5'-TRIPHOSPHATE"
+    },
+    {
+     "ligand_id": "CDL",
+     "description": "CARDIOLIPIN"
+    }
+   ],
+   "primary_citation": {
+    "title": "Proton conductance by human uncoupling protein 1 is inhibited by purine and pyrimidine nucleotides.",
+    "journal": "Embo J.",
+    "DOI": "10.1038/s44318-025-00395-3",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9g0x": {
   "ref": {
    "title": "auxin transporter PIN8 as asymmetric dimer (inward/outward) with 4-CPA bound in the inward vestibule prebinding state",
@@ -88941,6 +89221,122 @@
     "type": "membrane spanning",
     "tm_alpha": 0,
     "tm_beta": 16,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9ge3": {
+  "ref": {
+   "title": "Structure of GPR55 in complex with G13 and endogenous lipid agonist lysophosphatidylinositol",
+   "first_published": "2025-03-05",
+   "keywords": [
+    "G protein-coupled receptor",
+    "GPCR",
+    "lipid agonist",
+    "cholesterol",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Claff, T.",
+    "Ebenhoch, R.",
+    "Weichert, D."
+   ],
+   "resolution": 2.87,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q14344",
+       "key": "UniProt|Q14344"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-2,Guanine nucleotide-binding protein subunit alpha-13"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9Y2T6",
+       "key": "UniProt|Q9Y2T6"
+      }
+     ],
+     "type": "Protein",
+     "description": "Green fluorescent protein,G-protein coupled receptor 55,G-protein coupled receptor 55"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "F",
+     "refs": [],
+     "type": "Protein",
+     "description": "Single-chain variable fragment ScFv16"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1IKT",
+     "description": "[(2R)-2-oxidanyl-3-[oxidanyl-[(2R,3S,5R,6R)-2,3,4,5,6-pentakis(oxidanyl)cyclohexyl]oxy-phosphoryl]oxy-propyl] hexadecanoate"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for lipid-mediated activation of G protein-coupled receptor GPR55.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-025-57204-y",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
     "source": "screen"
    }
   ],
@@ -104962,6 +105358,93 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9j83": {
+  "ref": {
+   "title": "Cryo-EM structure of Aquifex aeolicus RseP E18Q mutant in complex with Fab",
+   "first_published": "2025-03-05",
+   "keywords": [
+    "Intramembrane protease",
+    "HYDROLASE"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Asahi, K.",
+    "Hirose, M.",
+    "Aruga, R.",
+    "Kato, T.",
+    "Nogi, T."
+   ],
+   "resolution": 3.61,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [],
+     "type": "Protein",
+     "description": "unknown peptide"
+    },
+    {
+     "chains": "L",
+     "refs": [],
+     "type": "Protein",
+     "description": "L chain of mouse monoclonal antibody IgG 4A9"
+    },
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "VH-CH1 region of mouse monoclonal antibody IgG 4A9"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O67776",
+       "key": "UniProt|O67776"
+      }
+     ],
+     "type": "Protein",
+     "description": "Putative zinc metalloprotease aq_1964"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ZN",
+     "description": "ZINC ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of the bacterial intramembrane metalloprotease RseP in the substrate-bound state.",
+    "journal": "Sci Adv",
+    "DOI": "10.1126/sciadv.adu0925",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9j9b": {
   "ref": {
    "title": "Substrate-engaged TIM23 complex from yeast",
@@ -109135,6 +109618,497 @@
     "chainID": "B",
     "type": "membrane spanning",
     "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9juj": {
+  "ref": {
+   "title": "Structure of Arabidopsis thaliana ABCB1 in the inward-facing conformation",
+   "first_published": "2025-03-05",
+   "keywords": [
+    "ABCB1",
+    "auxin transport",
+    "brassinolide (BL) transport",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Chen, Q.",
+    "Su, N.",
+    "Guo, J."
+   ],
+   "resolution": 3.4,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9ZR72",
+       "key": "UniProt|Q9ZR72"
+      }
+     ],
+     "type": "Protein",
+     "description": "ABC transporter B family member 1"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structures and mechanisms of the ABC transporter ABCB1 from Arabidopsis thaliana.",
+    "journal": "Structure",
+    "DOI": "10.1016/j.str.2025.02.008",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9juk": {
+  "ref": {
+   "title": "Structure of Arabidopsis thaliana ABCB1 with AMP-PNP bound in the inward-facing conformation",
+   "first_published": "2025-03-05",
+   "keywords": [
+    "ABCB1",
+    "auxin transport",
+    "brassinolide (BL) transport",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Chen, Q.",
+    "Su, N.",
+    "Guo, J."
+   ],
+   "resolution": 3.3,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9ZR72",
+       "key": "UniProt|Q9ZR72"
+      }
+     ],
+     "type": "Protein",
+     "description": "ABC transporter B family member 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "ANP",
+     "description": "PHOSPHOAMINOPHOSPHONIC ACID-ADENYLATE ESTER"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structures and mechanisms of the ABC transporter ABCB1 from Arabidopsis thaliana.",
+    "journal": "Structure",
+    "DOI": "10.1016/j.str.2025.02.008",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9jul": {
+  "ref": {
+   "title": "Structure of Arabidopsis thaliana ABCB1 with brassinolide bound in the inward-facing conformation",
+   "first_published": "2025-03-05",
+   "keywords": [
+    "ABCB1",
+    "auxin transport",
+    "brassinolide (BL) transport",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Chen, Q.",
+    "Su, N.",
+    "Guo, J."
+   ],
+   "resolution": 3.1,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9ZR72",
+       "key": "UniProt|Q9ZR72"
+      }
+     ],
+     "type": "Protein",
+     "description": "ABC transporter B family member 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "BLD",
+     "description": "Brassinolide"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structures and mechanisms of the ABC transporter ABCB1 from Arabidopsis thaliana.",
+    "journal": "Structure",
+    "DOI": "10.1016/j.str.2025.02.008",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9jum": {
+  "ref": {
+   "title": "Structure of Arabidopsis thaliana ABCB1 with brassinolide and AMP-PNP bound in the inward-facing conformation",
+   "first_published": "2025-03-05",
+   "keywords": [
+    "ABCB1",
+    "auxin transport",
+    "brassinolide (BL) transport",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Chen, Q.",
+    "Su, N.",
+    "Guo, J."
+   ],
+   "resolution": 3.1,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9ZR72",
+       "key": "UniProt|Q9ZR72"
+      }
+     ],
+     "type": "Protein",
+     "description": "ABC transporter B family member 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "ANP",
+     "description": "PHOSPHOAMINOPHOSPHONIC ACID-ADENYLATE ESTER"
+    },
+    {
+     "ligand_id": "BLD",
+     "description": "Brassinolide"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structures and mechanisms of the ABC transporter ABCB1 from Arabidopsis thaliana.",
+    "journal": "Structure",
+    "DOI": "10.1016/j.str.2025.02.008",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9jun": {
+  "ref": {
+   "title": "Structure of Arabidopsis thaliana ABCB1 in the inward-facing conformation under IAA condition",
+   "first_published": "2025-03-05",
+   "keywords": [
+    "ABCB1",
+    "auxin transport",
+    "brassinolide (BL) transport",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Chen, Q.",
+    "Su, N.",
+    "Guo, J."
+   ],
+   "resolution": 3.4,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9ZR72",
+       "key": "UniProt|Q9ZR72"
+      }
+     ],
+     "type": "Protein",
+     "description": "ABC transporter B family member 1"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structures and mechanisms of the ABC transporter ABCB1 from Arabidopsis thaliana.",
+    "journal": "Structure",
+    "DOI": "10.1016/j.str.2025.02.008",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9juo": {
+  "ref": {
+   "title": "Structure of Arabidopsis thaliana ABCB1 with AMP-PNP bound in the inward-facing conformation under IAA condition",
+   "first_published": "2025-03-05",
+   "keywords": [
+    "ABCB1",
+    "auxin transport",
+    "brassinolide (BL) transport",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Chen, Q.",
+    "Su, N.",
+    "Guo, J."
+   ],
+   "resolution": 3.1,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9ZR72",
+       "key": "UniProt|Q9ZR72"
+      }
+     ],
+     "type": "Protein",
+     "description": "ABC transporter B family member 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ANP",
+     "description": "PHOSPHOAMINOPHOSPHONIC ACID-ADENYLATE ESTER"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structures and mechanisms of the ABC transporter ABCB1 from Arabidopsis thaliana.",
+    "journal": "Structure",
+    "DOI": "10.1016/j.str.2025.02.008",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9jup": {
+  "ref": {
+   "title": "Structure of Arabidopsis thaliana ABCB1 with AMP-PNP bound in the outward-facing conformation",
+   "first_published": "2025-03-05",
+   "keywords": [
+    "ABCB1",
+    "auxin transport",
+    "brassinolide (BL) transport",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Chen, Q.",
+    "Su, N.",
+    "Guo, J."
+   ],
+   "resolution": 3.1,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9ZR72",
+       "key": "UniProt|Q9ZR72"
+      }
+     ],
+     "type": "Protein",
+     "description": "ABC transporter B family member 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "ANP",
+     "description": "PHOSPHOAMINOPHOSPHONIC ACID-ADENYLATE ESTER"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structures and mechanisms of the ABC transporter ABCB1 from Arabidopsis thaliana.",
+    "journal": "Structure",
+    "DOI": "10.1016/j.str.2025.02.008",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -136068,6 +137042,235 @@
     "chainID": "R",
     "type": "membrane spanning",
     "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9mnw": {
+  "ref": {
+   "title": "Cryo-EM structure of human MPC in complex with GW604714",
+   "first_published": "2025-03-05",
+   "keywords": [
+    "Membrane transporter",
+    "TRANSPORT PROTEIN-IMMUNE SYSTEM-INHIBITOR complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, J.",
+    "Feng, L."
+   ],
+   "resolution": 3.35,
+   "entities": [
+    {
+     "chains": "F",
+     "refs": [],
+     "type": "Protein",
+     "description": "MBP-PrA/G"
+    },
+    {
+     "chains": "C",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody"
+    },
+    {
+     "chains": "E",
+     "refs": [],
+     "type": "Protein",
+     "description": "Fab_8D3_2 light chain"
+    },
+    {
+     "chains": "D",
+     "refs": [],
+     "type": "Protein",
+     "description": "Fab_8D3_2 heavy chain"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O95563",
+       "key": "UniProt|O95563"
+      }
+     ],
+     "type": "Protein",
+     "description": "Mitochondrial pyruvate carrier 2"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9Y5U8",
+       "key": "UniProt|Q9Y5U8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Mitochondrial pyruvate carrier 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1BM8",
+     "description": "(5E)-5-({(5P)-5-[6-(4-acetylpiperazin-1-yl)-3-nitropyridin-2-yl]-2-fluorophenyl}methylidene)-1,3-thiazolidine-2,4-dione"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure of mitochondrial pyruvate carrier and its inhibition mechanism.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-025-08667-y",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9mo0": {
+  "ref": {
+   "title": "Cryo-EM structure of human MPC in complex with AKOS005153046",
+   "first_published": "2025-03-05",
+   "keywords": [
+    "Membrane transporter",
+    "TRANSPORT PROTEIN-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, J.",
+    "He, Z.",
+    "Feng, L."
+   ],
+   "resolution": 2.83,
+   "entities": [
+    {
+     "chains": "F",
+     "refs": [],
+     "type": "Protein",
+     "description": "MBP-PrA/G"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9Y5U8",
+       "key": "UniProt|Q9Y5U8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Mitochondrial pyruvate carrier 1"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O95563",
+       "key": "UniProt|O95563"
+      }
+     ],
+     "type": "Protein",
+     "description": "Mitochondrial pyruvate carrier 2"
+    },
+    {
+     "chains": "C",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody"
+    },
+    {
+     "chains": "E",
+     "refs": [],
+     "type": "Protein",
+     "description": "Fab_8D3_2 light chain"
+    },
+    {
+     "chains": "D",
+     "refs": [],
+     "type": "Protein",
+     "description": "Fab_8D3_2 heavy chain"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1IL4",
+     "description": "(2E)-2-cyano-3-[(5M)-5-(2-nitrophenyl)furan-2-yl]prop-2-enoic acid"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure of mitochondrial pyruvate carrier and its inhibition mechanism.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-025-08667-y",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
     "tm_beta": 0,
     "source": "screen"
    }
