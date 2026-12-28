@@ -84,6 +84,15 @@ GROUP_TEXT = {
 }
 
 
+def fix_group(members, n, fix, known):
+    """A MemProtMD group's members and size with the corrections of group_fixes.json (PDB codes) made."""
+    if not fix:
+        return members, n
+    drop, add = set(fix.get('remove', [])), set(fix.get('add', []))
+    kept = {m for m in members if m[-4:] not in drop} | {k for k in known if k[-4:] in add}
+    return sorted(kept), n + len(kept) - len(members)
+
+
 def clean_text(t):
     """A description as plain text: mpstruc's come as HTML ('2.50&nbsp;&Aring;: 3GI9 <br />...')."""
     t = re.sub(r'<br\s*/?>', '; ', str(t), flags=re.I)
@@ -1007,6 +1016,7 @@ def main(site, dry):
         state.pop(pid, None)
 
     # groups: keep the existing order, add new ones at the end
+    fixes = load(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'group_fixes.json'), {})
     by_db = collections.defaultdict(dict)
     for g in groups:
         if g.get('db') in DBS and g.get('accession'):
@@ -1020,6 +1030,8 @@ def main(site, dry):
             g = by_db[db][acc]
             mem = sorted({m.get('accession') for m in g.get('collection_members') or [] if m.get('accession') in ref_by})
             n = g.get('n_simulations') or len(mem)
+            if db == 'mpm':
+                mem, n = fix_group(mem, n, fixes.get(acc), ref_by)
             rows.append([acc, g.get('title') or acc, n, g.get('parent') or 0, g.get('subtitle') or 0, ' '.join(mem)])
             d = {k: g[k] for k in GROUP_DETAIL if g.get(k)}
             if d.get('description'):
