@@ -980,6 +980,12 @@ def main(site, dry):
     if base_ids:
         print('baseline: %d entries without a MemProtMD simulation' % len(base_ids))
 
+    # entries taken off the site by hand (not_listed.json: {code: reason}), Oxford's as well as ours
+    gone = {p for p in ref_by if p[-4:] in load(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'not_listed.json'), {})}
+    for p in gone:
+        del ref_by[p], sim_by[p]
+        base_ids.discard(p)
+
     # Oxford's accession for an ID read from the site (pdb_00001a0s, or 1a0s in files from before the switch)
     def ox_of(x):
         x = str(x).lower()
@@ -1033,7 +1039,7 @@ def main(site, dry):
         for acc in order:
             g = by_db[db][acc]
             mem = sorted({m.get('accession') for m in g.get('collection_members') or [] if m.get('accession') in ref_by})
-            n = g.get('n_simulations') or len(mem)
+            n = (g.get('n_simulations') or 0) - len({m.get('accession') for m in g.get('collection_members') or []} & gone) or len(mem)
             if db == 'mpm':
                 mem, n = fix_group(mem, n, fixes.get(acc), ref_by)
             rows.append([acc, g.get('title') or acc, n, g.get('parent') or 0, g.get('subtitle') or 0, ' '.join(mem)])
