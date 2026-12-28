@@ -1119,7 +1119,8 @@ def main(site, dry):
         uni.update(found)
         print('UniProt: looked up %d proteins, found %d' % (len(new_acc), len(found)))
     uni = {a: v for a, v in uni.items() if a in asked}
-    place = {pid: groupsrc.groups_of(topology(sim_by.get(pid) or {}, ref_by[pid])[0], [uni.get(a) for a in um[pid]]) for pid in ref_by}
+    place = {pid: groupsrc.groups_of(topology(sim_by.get(pid) or {}, ref_by[pid])[0], [uni.get(a) for a in um[pid]],
+                                       any(o[2] == 'Eukaryota' for o in orgs.get(pid) or [])) for pid in ref_by}
     for c in cols.get('mpm') or []:
         had = set(c[5].split())
         add = {pid for pid in ref_by if c[0] in place[pid] and pid not in had and (pid in base_ids or c[0] in groupsrc.COMPLETED)}

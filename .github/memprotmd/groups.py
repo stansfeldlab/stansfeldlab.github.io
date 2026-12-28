@@ -66,7 +66,7 @@ def lookup(accessions, get):
     return found
 
 
-def groups_of(kind, proteins):
+def groups_of(kind, proteins, eukaryote=False):
     """The groups of an entry from its fold ('alpha', 'beta', ...) and the letters of its membrane chains' proteins."""
     known = [p for p in proteins if p is not None]
     every = set(''.join(known))
@@ -79,8 +79,9 @@ def groups_of(kind, proteins):
     # cannabinoid receptor, STING or the complex around an outer-membrane cargo is there on the side
     if 'O' in every and (kind == 'beta' or known and all('O' in p and 'I' not in p and 'M' not in p for p in known)):
         out.add('outer_membrane_proteins')
-    # some chain only there: a human transporter of the plasma membrane may be in mitochondria as well
-    if any('I' in p and 'M' not in p for p in known) and kind != 'beta' and 'outer_membrane_proteins' not in out:
+    # in a eukaryote some chain only there: a transporter of the plasma membrane may be in mitochondria as well. In
+    # bacteria 'cell membrane' and 'inner membrane' are one
+    if any('I' in p and not (eukaryote and 'M' in p) for p in known) and kind != 'beta' and 'outer_membrane_proteins' not in out:
         out.add('inner_membrane_proteins')
     if kind != 'beta':
         for letter, names in (('G', ['gpcrs']), ('C', ['ion_channels']), ('L', ['ligand_gated_ion_channels', 'ion_channels']),
