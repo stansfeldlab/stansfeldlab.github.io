@@ -63633,6 +63633,91 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8s34": {
+  "ref": {
+   "title": "Ferric-mycobactin receptor (FemA) in complex with aeruginic acid",
+   "first_published": "2025-02-26",
+   "keywords": [
+    "TonB-dependent transporter",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Moynie, L."
+   ],
+   "resolution": 1.86,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9I2J4",
+       "key": "UniProt|Q9I2J4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Ferric-mycobactin receptor, FemA"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "C8E",
+     "description": "(HYDROXYETHYLOXY)TRI(ETHYLOXY)OCTANE"
+    },
+    {
+     "ligand_id": "A1H49",
+     "description": "2-(2-hydroxyphenyl)-1,3-thiazole-4-carboxylic acid"
+    },
+    {
+     "ligand_id": "P2D",
+     "description": "pentane-2,4-dione"
+    },
+    {
+     "ligand_id": "FE",
+     "description": "FE (III) ION"
+    },
+    {
+     "ligand_id": "K",
+     "description": "POTASSIUM ION"
+    },
+    {
+     "ligand_id": "EDO",
+     "description": "1,2-ETHANEDIOL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure of the Outer Membrane Transporter FemA and Its Role in the Uptake of Ferric Dihydro-Aeruginoic Acid and Ferric Aeruginoic Acid in Pseudomonas aeruginosa .",
+    "journal": "Acs Chem.Biol.",
+    "DOI": "10.1021/acschembio.4c00820",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 22,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8sa0": {
   "ref": {
    "title": "CryoEM structure of P-Glycoprotein in occluded closed state under continuous turnover conditions with verapamil",
@@ -64691,6 +64776,124 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8utd": {
+  "ref": {
+   "title": "CryoEM Structure of HCA2-Gi1 in complex with MK-1903",
+   "first_published": "2025-02-26",
+   "keywords": [
+    "GPCR",
+    "HCA2",
+    "MK 1903",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Krumm, B.E.",
+    "Kang, H.J.",
+    "Diberto, J.F.",
+    "Kapolka, N.J.",
+    "Gumpper, R.H.",
+    "Olsen, R.H.J.",
+    "Huang, X.P.",
+    "Zhang, S.",
+    "Fay, J.F.",
+    "Roth, B.L."
+   ],
+   "resolution": 3.24,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    },
+    {
+     "chains": "D",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8TDS4",
+       "key": "UniProt|Q8TDS4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Hydroxycarboxylic acid receptor 2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "XOT",
+     "description": "(4aR,5aR)-4,4a,5,5a-tetrahydro-1H-cyclopropa[4,5]cyclopenta[1,2-c]pyrazole-3-carboxylic acid"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure-guided design of a peripherally restricted chemogenetic system.",
+    "journal": "Cell",
+    "DOI": "10.1016/j.cell.2024.11.001",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8v94": {
   "ref": {
    "title": "De novo designed homo-oligomeric TM domain aITL_04927",
@@ -64734,6 +64937,383 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8xyi": {
+  "ref": {
+   "title": "Structure of CXCR3 in complex with VUF10661 (Receptor-ligand focused map)",
+   "first_published": "2025-02-26",
+   "keywords": [
+    "GPCR",
+    "Arrestin",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Sano, F.K.",
+    "Saha, S.",
+    "Sharma, S.",
+    "Ganguly, M.",
+    "Shihoya, W.",
+    "Nureki, O.",
+    "Shukla, A.K.",
+    "Banerjee, R."
+   ],
+   "resolution": 3.16,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P49682",
+       "key": "UniProt|P49682"
+      }
+     ],
+     "type": "Protein",
+     "description": "C-X-C chemokine receptor type 3"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1LW1",
+     "description": "(3~{S})-~{N}-[(2~{S})-6-azanyl-1-(2,2-diphenylethylamino)-1-oxidanylidene-hexan-2-yl]-2-(4-oxidanylidene-4-phenyl-butanoyl)-3,4-dihydro-1~{H}-isoquinoline-3-carboxamide"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural visualization of small molecule recognition by CXCR3 uncovers dual-agonism in the CXCR3-CXCR7 system.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-025-58264-w",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8xyk": {
+  "ref": {
+   "title": "Structure of CXCR3 in complex with VUF10661 and Go (Full map)",
+   "first_published": "2025-02-26",
+   "keywords": [
+    "GPCR",
+    "Arrestin",
+    "SIGNALING PROTEIN-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Sano, F.K.",
+    "Saha, S.",
+    "Sharma, S.",
+    "Ganguly, M.",
+    "Shihoya, W.",
+    "Nureki, O.",
+    "Shukla, A.K.",
+    "Banerjee, R."
+   ],
+   "resolution": 3.03,
+   "entities": [
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "Antibody fragment ScFv16"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P09471",
+       "key": "UniProt|P09471"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(o) subunit alpha"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P49682",
+       "key": "UniProt|P49682"
+      }
+     ],
+     "type": "Protein",
+     "description": "C-X-C chemokine receptor type 3"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1LW1",
+     "description": "(3~{S})-~{N}-[(2~{S})-6-azanyl-1-(2,2-diphenylethylamino)-1-oxidanylidene-hexan-2-yl]-2-(4-oxidanylidene-4-phenyl-butanoyl)-3,4-dihydro-1~{H}-isoquinoline-3-carboxamide"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural visualization of small molecule recognition by CXCR3 uncovers dual-agonism in the CXCR3-CXCR7 system.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-025-58264-w",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8y0h": {
+  "ref": {
+   "title": "Structure of CXCR3 in complex with VUF11418 (Receptor-ligand focused map)",
+   "first_published": "2025-02-26",
+   "keywords": [
+    "GPCR",
+    "Arrestin",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Sano, F.K.",
+    "Saha, S.",
+    "Sharma, S.",
+    "Ganguly, M.",
+    "Shihoya, W.",
+    "Nureki, O.",
+    "Shukla, A.K.",
+    "Banerjee, R."
+   ],
+   "resolution": 3.53,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P49682",
+       "key": "UniProt|P49682"
+      }
+     ],
+     "type": "Protein",
+     "description": "C-X-C chemokine receptor type 3"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1LW2",
+     "description": "[(1~{R},5~{S})-6,6-dimethyl-2-bicyclo[3.1.1]hept-2-enyl]methyl-[[4-(2-iodanylphenyl)phenyl]methyl]-dimethyl-azanium"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural visualization of small molecule recognition by CXCR3 uncovers dual-agonism in the CXCR3-CXCR7 system.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-025-58264-w",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8y0n": {
+  "ref": {
+   "title": "Structure of CXCR3 in complex with VUF11418 and Go (Full map)",
+   "first_published": "2025-02-26",
+   "keywords": [
+    "GPCR",
+    "Arrestin",
+    "SIGNALING PROTEIN-IMMUNE SYSTEM complex",
+    "SIGNALING PROTEIN-IMMUNE complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Sano, F.K.",
+    "Saha, S.",
+    "Sharma, S.",
+    "Ganguly, M.",
+    "Shihoya, W.",
+    "Nureki, O.",
+    "Shukla, A.K.",
+    "Banerjee, R."
+   ],
+   "resolution": 3.07,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P49682",
+       "key": "UniProt|P49682"
+      }
+     ],
+     "type": "Protein",
+     "description": "C-X-C chemokine receptor type 3"
+    },
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "Antibody fragment ScFv16"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P09471",
+       "key": "UniProt|P09471"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(o) subunit alpha"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1LW2",
+     "description": "[(1~{R},5~{S})-6,6-dimethyl-2-bicyclo[3.1.1]hept-2-enyl]methyl-[[4-(2-iodanylphenyl)phenyl]methyl]-dimethyl-azanium"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural visualization of small molecule recognition by CXCR3 uncovers dual-agonism in the CXCR3-CXCR7 system.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-025-58264-w",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -65754,6 +66334,329 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8ya0": {
+  "ref": {
+   "title": "Structure of the SecA-SecY complex with the substrate FtsQ-LacY(+7C)",
+   "first_published": "2025-02-26",
+   "keywords": [
+    "Protein translocation",
+    "Membrane protein insertion",
+    "Protein chaperone",
+    "PROTEIN TRANSPORT"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Ou, X.",
+    "Ma, C.",
+    "Sun, D.",
+    "Xu, J.",
+    "Wu, X.",
+    "Gao, N.",
+    "Li, L."
+   ],
+   "resolution": 2.97,
+   "entities": [
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P42212",
+       "key": "UniProt|P42212"
+      }
+     ],
+     "type": "Protein",
+     "description": "Green fluorescent protein"
+    },
+    {
+     "chains": "C",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P02920",
+       "key": "UniProt|P02920"
+      },
+      {
+       "db": "UniProt",
+       "accession": "Q7CR81",
+       "key": "UniProt|Q7CR81"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cell division protein FtsQ,Lactose permease"
+    },
+    {
+     "chains": "V",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody"
+    },
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A4IJH4",
+       "key": "UniProt|A4IJH4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Protein translocase subunit SecE"
+    },
+    {
+     "chains": "Y",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A4IJK8",
+       "key": "UniProt|A4IJK8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Protein translocase subunit SecY"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P28366",
+       "key": "UniProt|P28366"
+      }
+     ],
+     "type": "Protein",
+     "description": "Protein translocase subunit SecA"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "BEF",
+     "description": "BERYLLIUM TRIFLUORIDE ION"
+    },
+    {
+     "ligand_id": "ADP",
+     "description": "ADENOSINE-5'-DIPHOSPHATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "SecY translocon chaperones protein folding during membrane protein insertion.",
+    "journal": "Cell",
+    "DOI": "10.1016/j.cell.2025.01.037",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "Y"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "Y",
+    "type": "membrane spanning",
+    "tm_alpha": 9,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8ya2": {
+  "ref": {
+   "title": "Structure of the SecA-SecY complex with the substrate FtsQ-LacY(+20C)",
+   "first_published": "2025-02-26",
+   "keywords": [
+    "Protein translocation",
+    "SecY",
+    "Membrane protein insertion",
+    "Protein chaperone",
+    "PROTEIN TRANSPORT"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Ou, X.",
+    "Ma, C.",
+    "Sun, D.",
+    "Xu, J.",
+    "Wu, X.",
+    "Gao, N.",
+    "Li, L."
+   ],
+   "resolution": 3.84,
+   "entities": [
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P42212",
+       "key": "UniProt|P42212"
+      }
+     ],
+     "type": "Protein",
+     "description": "Green fluorescent protein"
+    },
+    {
+     "chains": "C",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P02920",
+       "key": "UniProt|P02920"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P06136",
+       "key": "UniProt|P06136"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cell division protein FtsQ,Lactose permease"
+    },
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A4IJH4",
+       "key": "UniProt|A4IJH4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Protein translocase subunit SecE"
+    },
+    {
+     "chains": "Y",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A4IJK8",
+       "key": "UniProt|A4IJK8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Protein translocase subunit SecY"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P28366",
+       "key": "UniProt|P28366"
+      }
+     ],
+     "type": "Protein",
+     "description": "Protein translocase subunit SecA"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ADP",
+     "description": "ADENOSINE-5'-DIPHOSPHATE"
+    },
+    {
+     "ligand_id": "BEF",
+     "description": "BERYLLIUM TRIFLUORIDE ION"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "SecY translocon chaperones protein folding during membrane protein insertion.",
+    "journal": "Cell",
+    "DOI": "10.1016/j.cell.2025.01.037",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "Y"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "Y",
+    "type": "membrane spanning",
+    "tm_alpha": 9,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -68246,6 +69149,120 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8zf9": {
+  "ref": {
+   "title": "Cryo-EM structure of the mmGPR4-Gs complex in pH7.2",
+   "first_published": "2025-02-26",
+   "keywords": [
+    "pH7.2",
+    "mmGPR4",
+    "Gs",
+    "MEMBRANE PROTEIN/IMMUNE SYSTEM",
+    "MEMBRANE PROTEIN",
+    "MEMBRANE PROTEIN-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wen, X.",
+    "Rong, N.K.",
+    "Yang, F.",
+    "Sun, J.P."
+   ],
+   "resolution": 2.56,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8BUD0",
+       "key": "UniProt|Q8BUD0"
+      }
+     ],
+     "type": "Protein",
+     "description": "G-protein coupled receptor 4"
+    },
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody35"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+    }
+   ],
+   "primary_citation": {
+    "title": "Evolutionary study and structural basis of proton sensing by Mus GPR4 and Xenopus GPR4.",
+    "journal": "Cell",
+    "DOI": "10.1016/j.cell.2024.12.001",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8zhr": {
   "ref": {
    "title": "Cryo-EM structure of the full-length pAg-bound BTN2A1-BTN3A1-BTN3A2 complex",
@@ -68965,6 +69982,160 @@
    }
   ],
   "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8zpl": {
+  "ref": {
+   "title": "Cryo-EM strucutre of CXCR4 complexed with antagonist HF51116",
+   "first_published": "2025-02-26",
+   "keywords": [
+    "CXC motif chemokine receptor 4",
+    "antagonist",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Jiao, H.Z.",
+    "Hu, H.L."
+   ],
+   "resolution": 3.01,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P61073",
+       "key": "UniProt|P61073"
+      }
+     ],
+     "type": "Protein",
+     "description": "Soluble cytochrome b562,C-X-C chemokine receptor type 4"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nb6 nanobody"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1D8K",
+     "description": "(2S)-N-[[4-[[3-(cyclohexylamino)propylamino]methyl]phenyl]methyl]-5-(diaminomethylideneamino)-2-(pyridin-2-ylmethylamino)pentanamide"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural mechanisms underlying the modulation of CXCR4 by diverse small-molecule antagonists.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2425795122",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8zpm": {
+  "ref": {
+   "title": "Cryo-EM strucutre of CXCR4 complexed with antagonist AMD070",
+   "first_published": "2025-02-26",
+   "keywords": [
+    "CXC motif chemokine receptor 4",
+    "antagonist",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Jiao, H.Z.",
+    "Hu, H.L."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nb6 nanobody"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P61073",
+       "key": "UniProt|P61073"
+      }
+     ],
+     "type": "Protein",
+     "description": "Soluble cytochrome b562,C-X-C chemokine receptor type 4"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "A1D8L",
+     "description": "Mavorixafor"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural mechanisms underlying the modulation of CXCR4 by diverse small-molecule antagonists.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2425795122",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -86634,6 +87805,96 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9fvq": {
+  "ref": {
+   "title": "Ferric-mycobactin receptor (FemA) in complex with pyochelin",
+   "first_published": "2025-02-26",
+   "keywords": [
+    "Pyochelin",
+    "TonB dependent transporter",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Moynie, L."
+   ],
+   "resolution": 2.031,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9I2J4",
+       "key": "UniProt|Q9I2J4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Ferric-mycobactin receptor, FemA"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "C8E",
+     "description": "(HYDROXYETHYLOXY)TRI(ETHYLOXY)OCTANE"
+    },
+    {
+     "ligand_id": "P2D",
+     "description": "pentane-2,4-dione"
+    },
+    {
+     "ligand_id": "DMS",
+     "description": "DIMETHYL SULFOXIDE"
+    },
+    {
+     "ligand_id": "K",
+     "description": "POTASSIUM ION"
+    },
+    {
+     "ligand_id": "EDO",
+     "description": "1,2-ETHANEDIOL"
+    },
+    {
+     "ligand_id": "A1IG8",
+     "description": "Pyochelin Fe(III) isomer"
+    },
+    {
+     "ligand_id": "188",
+     "description": "PYOCHELIN FE(III)"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure of the Outer Membrane Transporter FemA and Its Role in the Uptake of Ferric Dihydro-Aeruginoic Acid and Ferric Aeruginoic Acid in Pseudomonas aeruginosa .",
+    "journal": "Acs Chem.Biol.",
+    "DOI": "10.1021/acschembio.4c00820",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 22,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9fx8": {
   "ref": {
    "title": "Cryo-EM structure of the FimI-bound type 1 pilus assembly platform complex - Local refinement",
@@ -87107,6 +88368,166 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9g0u": {
+  "ref": {
+   "title": "Human LTC4 synthase in complex with AZD9898",
+   "first_published": "2025-02-26",
+   "keywords": [
+    "LTC4S",
+    "Inhibitor",
+    "LYASE"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Srinivas, H."
+   ],
+   "resolution": 2.5,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q16873",
+       "key": "UniProt|Q16873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Leukotriene C4 synthase"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1IHJ",
+     "description": "(1~{S},2~{S})-2-[5-[[5-chloranyl-2,4-bis(fluoranyl)phenyl]-(2-fluoranyl-2-methyl-propyl)amino]-3-methoxy-pyrazin-2-yl]carbonylcyclopropane-1-carboxylic acid"
+    },
+    {
+     "ligand_id": "LMT",
+     "description": "DODECYL-BETA-D-MALTOSIDE"
+    },
+    {
+     "ligand_id": "PAM",
+     "description": "PALMITOLEIC ACID"
+    },
+    {
+     "ligand_id": "PLM",
+     "description": "PALMITIC ACID"
+    },
+    {
+     "ligand_id": "SO4",
+     "description": "SULFATE ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Discovery of GJG057, a Potent and Highly Selective Inhibitor of Leukotriene C4 Synthase.",
+    "journal": "J.Med.Chem.",
+    "DOI": "10.1021/acs.jmedchem.4c02897",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9g0v": {
+  "ref": {
+   "title": "Human LTC4 synthase in complex with compound 1",
+   "first_published": "2025-02-26",
+   "keywords": [
+    "LTC4S",
+    "Inhibitor",
+    "LYASE"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Srinivas, H."
+   ],
+   "resolution": 2.784,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q16873",
+       "key": "UniProt|Q16873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Leukotriene C4 synthase"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PLM",
+     "description": "PALMITIC ACID"
+    },
+    {
+     "ligand_id": "LMT",
+     "description": "DODECYL-BETA-D-MALTOSIDE"
+    },
+    {
+     "ligand_id": "GSH",
+     "description": "Glutathione"
+    },
+    {
+     "ligand_id": "A1IHO",
+     "description": "1-[3,4-bis(fluoranyl)phenyl]-9-[6-[2,2,2-tris(fluoranyl)ethoxy]pyrimidin-4-yl]-1,9-diazaspiro[5.5]undecan-2-one"
+    }
+   ],
+   "primary_citation": {
+    "title": "Discovery of GJG057, a Potent and Highly Selective Inhibitor of Leukotriene C4 Synthase.",
+    "journal": "J.Med.Chem.",
+    "DOI": "10.1021/acs.jmedchem.4c02897",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9g0x": {
   "ref": {
    "title": "auxin transporter PIN8 as asymmetric dimer (inward/outward) with 4-CPA bound in the inward vestibule prebinding state",
@@ -87369,6 +88790,96 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9g14": {
+  "ref": {
+   "title": "Human LTC4 synthase in complex with compound 2",
+   "first_published": "2025-02-26",
+   "keywords": [
+    "LTC4S",
+    "inhibitor",
+    "LYASE"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Srinivas, H."
+   ],
+   "resolution": 2.24,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q16873",
+       "key": "UniProt|Q16873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Leukotriene C4 synthase"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1IHS",
+     "description": "1-(phenylmethyl)-9-quinoxalin-2-yl-1,9-diazaspiro[5.5]undecan-2-one"
+    },
+    {
+     "ligand_id": "LMT",
+     "description": "DODECYL-BETA-D-MALTOSIDE"
+    },
+    {
+     "ligand_id": "PAM",
+     "description": "PALMITOLEIC ACID"
+    },
+    {
+     "ligand_id": "PLM",
+     "description": "PALMITIC ACID"
+    },
+    {
+     "ligand_id": "GSH",
+     "description": "Glutathione"
+    },
+    {
+     "ligand_id": "SO4",
+     "description": "SULFATE ION"
+    },
+    {
+     "ligand_id": "GOL",
+     "description": "GLYCEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Discovery of GJG057, a Potent and Highly Selective Inhibitor of Leukotriene C4 Synthase.",
+    "journal": "J.Med.Chem.",
+    "DOI": "10.1021/acs.jmedchem.4c02897",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9g15": {
   "ref": {
    "title": "Crystal structure of marine actinobacteria clade rhodopsin (MAR) in the O* state, pH 8.8",
@@ -87439,6 +88950,80 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9g1t": {
+  "ref": {
+   "title": "Human LTC4 synthase in complex with compound 5",
+   "first_published": "2025-02-26",
+   "keywords": [
+    "LTC4S",
+    "Inhibitor",
+    "LYASE"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Srinivas, H."
+   ],
+   "resolution": 3.0,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q16873",
+       "key": "UniProt|Q16873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Leukotriene C4 synthase"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PLM",
+     "description": "PALMITIC ACID"
+    },
+    {
+     "ligand_id": "PAM",
+     "description": "PALMITOLEIC ACID"
+    },
+    {
+     "ligand_id": "A1IH0",
+     "description": "1-(4-chloranyl-3-fluoranyl-phenyl)-9-[(~{E})-3-phenylprop-2-enoyl]-1,9-diazaspiro[5.5]undecan-2-one"
+    }
+   ],
+   "primary_citation": {
+    "title": "Discovery of GJG057, a Potent and Highly Selective Inhibitor of Leukotriene C4 Synthase.",
+    "journal": "J.Med.Chem.",
+    "DOI": "10.1021/acs.jmedchem.4c02897",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -91520,6 +93105,135 @@
     "type": "membrane spanning",
     "tm_alpha": 7,
     "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9he1": {
+  "ref": {
+   "title": "Structure of the Xenorceptide A2-bound E. coli BAM complex (BamABCDE)",
+   "first_published": "2025-02-26",
+   "keywords": [
+    "Beta-Barrel",
+    "outer membrane",
+    "protein insertion",
+    "protein folding",
+    "protein maturation",
+    "antibiotic",
+    "natural product",
+    "cyclized peptide",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Jakob, R.P.",
+    "Modaresi, S.M.",
+    "Maier, T.",
+    "Hiller, S."
+   ],
+   "resolution": 3.0,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P77774",
+       "key": "UniProt|P77774"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamB"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A903",
+       "key": "UniProt|P0A903"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamC"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0AC02",
+       "key": "UniProt|P0AC02"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamD"
+    },
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A937",
+       "key": "UniProt|P0A937"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamE"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A1Q4P361",
+       "key": "UniProt|A0A1Q4P361"
+      }
+     ],
+     "type": "Protein",
+     "description": "RSAM-modified RiPP, XyeA family"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A940",
+       "key": "UniProt|P0A940"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamA"
+    }
+   ],
+   "primary_citation": {
+    "title": "Antibiotics that Kill Gram-negative Bacteria by Restructuring the Outer Membrane Protein BamA",
+    "journal": "Biorxiv",
+    "DOI": "10.1101/2024.12.16.628070",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 16,
     "source": "screen"
    }
   ],
@@ -104735,6 +106449,140 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9j5x": {
+  "ref": {
+   "title": "Cryo-EM Structure of URAT1 in Complex with Lingolinurad",
+   "first_published": "2025-02-26",
+   "keywords": [
+    "Inhibitor",
+    "complex",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Fan, J.",
+    "Lei, X."
+   ],
+   "resolution": 3.44,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q3ZAV1",
+       "key": "UniProt|Q3ZAV1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Solute carrier family 22 member 12"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1EAP",
+     "description": "3-bromanyl-5-(2-ethylimidazo[1,2-a]pyridin-3-yl)carbonyl-2-oxidanyl-benzenecarbonitrile"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural Basis for Inhibition of Urate Reabsorption in URAT1.",
+    "journal": "Jacs Au",
+    "DOI": "10.1021/jacsau.4c01188",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9j5z": {
+  "ref": {
+   "title": "Cryo-EM Structure of URAT1 in Complex with Verinurad",
+   "first_published": "2025-02-26",
+   "keywords": [
+    "Inhibitor",
+    "complex",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Fan, J.",
+    "Lei, X."
+   ],
+   "resolution": 3.5,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q3ZAV1",
+       "key": "UniProt|Q3ZAV1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Solute carrier family 22 member 12"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1AIJ",
+     "description": "verinurad"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural Basis for Inhibition of Urate Reabsorption in URAT1.",
+    "journal": "Jacs Au",
+    "DOI": "10.1021/jacsau.4c01188",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
     "tm_beta": 0,
     "source": "screen"
    }
