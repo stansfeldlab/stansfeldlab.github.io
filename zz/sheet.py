@@ -18,7 +18,7 @@ with ThreadPoolExecutor(16) as p:
     A=list(p.map(get,[(j['file'],j['flip']) for j in J])); R=list(p.map(get,[(j['rfile'],j['rflip']) for j in J]))
 print('RR missing',[j['id'][8:] for j,a in zip(J,A) if a is None],[j['ref'][8:] for j,a in zip(J,R) if a is None])
 n=0
-for sec,head in (('two','Looks upside down: at least two relatives agree'),('one','Less certain: one relative, or relatives that disagree')):
+for sec,head in (('flip','Turn over'),('leave','Leave as they are for now')):
     L=[(j,a,r) for j,a,r in zip(J,A,R) if j['sec']==sec]; per=18
     for s in range(0,len(L),per):
         n+=1; q=L[s:s+per]; W=2*P+16; H=P+78; rw=(len(q)+2)//3
@@ -32,9 +32,9 @@ for sec,head in (('two','Looks upside down: at least two relatives agree'),('one
                 else: d.text((X+50,y+100),'no picture',font=f,fill='#888')
                 d.rectangle((X,y,X+P-1,y+P-1),outline=bg,width=2)
             d.text((x+2,y+P+4),j['id'][8:].upper(),font=fb,fill='#c8003f'); d.text((x+P+3,y+P+4),j['ref'][8:].upper()+' (settled)',font=fb,fill='#2f7d4f')
-            t=j['title']; 
+            t=(j['why']+': ' if j['why'] else '')+j['title']; t0=t
             while d.textlength(t,font=f)>2*P-6: t=t[:-2]
-            d.text((x+2,y+P+34),t+('' if t==j['title'] else '\u2026'),font=f,fill='#444')
+            d.text((x+2,y+P+34),t+('' if t==t0 else '\u2026'),font=f,fill='#444')
         b=io.BytesIO(); im.save(b,'JPEG',quality=80); s6=base64.b64encode(b.getvalue()).decode()
         print()
         for i in range(0,len(s6),8000): print('D|%02d|%d|%s'%(n,i//8000,s6[i:i+8000]))
