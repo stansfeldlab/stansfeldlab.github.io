@@ -34,7 +34,7 @@ on:
       ccd2md_ref:
         description: CCD2AT tag or commit to install
         required: true
-        default: 18c896ddb6ba409cb4b69c8d0bf594d74822fb44    # v1.6.0 with -mpin/-mdin and the box for the turned protein (CCD2AT PRs 36, 38, 41, 42: MemPrO's own search, as the weekly screen)
+        default: 9349ca0250158a435038ed60e2b6cdfac619ec30    # v1.6.0 with -mpin/-mdin, -mzin (PR 43) and the box for the turned protein (CCD2AT PRs 36, 38, 41, 42: MemPrO's own search, as the weekly screen)
       cg2at_ref:
         description: cg2at-lite version from PyPI
         required: true
