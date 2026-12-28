@@ -22,8 +22,9 @@ Decision, strongest evidence first:
      (snapshot upside down), and the matched chains hold at least half of the protein's residues within the
      membrane (6F34: a 31-residue partner, MgtS, must not decide for the transporter it binds). Where MemPrO's
      rules decide the other way, the entry is flagged for review;
-  2. otherwise MemPrO's rules, when they decide without a low-confidence warning;
-  3. otherwise none: the entry is shown as the snapshot is.
+  2. otherwise the ligand-binding domain of a Cys-loop receptor, as UniProt marks it: it is outside the cell;
+  3. otherwise MemPrO's rules, when they decide without a low-confidence warning;
+  4. otherwise none: the entry is shown as the snapshot is.
 'flip' is true when the snapshot shows the cytoplasmic (or periplasmic, for the outer membrane) side at +z.
 
 Usage: orient.py ENTRY_JSON STORAGE OUT.json      (ENTRY_JSON: memprotmd/data/entries/pdb_0000<id>.json)
@@ -47,6 +48,8 @@ from mempro.MemPrO import membrane_side  # noqa: E402
 
 HALF = 19.0
 UNANIMOUS_DOMAINS = 8   # domains that all agree may decide on their own, whatever the coverage
+LIGAND_DOMAIN = 'Neurotransmitter-gated ion-channel ligand-binding'
+LIGAND_RESIDUES = 60    # of it matched, at least, with their median outside the membrane
 SNAPSHOT = 'https://memprotmd.bioch.ox.ac.uk/data/memprotmd/simulations/{}_default_dppc/files/structures/web_vis.pdb'
 # A baseline entry has no MemProtMD simulation yet, so no snapshot: its CCD2MD DPPC system stands in. The system is
 # built in the pose MemPrO chose and kept, the same pose the snapshot would be run from, so the side rules apply to it
@@ -167,6 +170,16 @@ def accessions(entry_path):
     return records, rcsb is not None
 
 
+def ligand_domain(chains, records):
+    """(residues, median height) of the Cys-loop receptors' ligand-binding domain, over all chains. UniProt names the
+    domain even where it gives no topology (Alka, DEG-3/DES-2, RDL, ELIC), and it is always outside the cell."""
+    z = [h for c in chains for f in records[c['accession']].get('features', [])
+         if f.get('type') == 'Domain' and str(f.get('description', '')).startswith(LIGAND_DOMAIN)
+         for p, h in c['depths'].items()
+         if (f['location']['start'].get('value') or 0) <= p <= (f['location']['end'].get('value') or 0)]
+    return len(z), round(float(np.median(z)), 1) if z else None
+
+
 def uniprot_chains(protein, xyz, records):
     """[(chain summary)], {agree, conflict, excluded}: MemPrO's UniProt scoring over the chains found in the backbone."""
     residues = []                       # (aa, z, CA xyz) in file order, one per residue
@@ -213,6 +226,7 @@ def uniprot_chains(protein, xyz, records):
                                  'median_z': x['median_z'], 'result': x['result']} for x in r]})
     counts = {k: sum(x['result'] == k for x in rows) for k in ('agree', 'conflict', 'excluded')}
     counts['membrane_coverage'] = round(scored_in_membrane / in_membrane, 2) if in_membrane else 0.0
+    counts['ligand_domain'] = ligand_domain(chains, records)
     return out, counts
 
 
@@ -269,6 +283,10 @@ def orient(entry_path, storage):
         return {**out, 'flip': flip, 'source': 'uniprot',
                 'reason': f'UniProt topology: {agree} domain(s) agree with the snapshot, {conflict} conflict; '
                           f'the scored chains hold {cover:.0%} of the residues within the membrane'}
+    n, height = counts['ligand_domain']
+    if n >= LIGAND_RESIDUES and abs(height) > HALF:
+        return {**out, 'flip': height < 0, 'source': 'uniprot',
+                'reason': f'ligand-binding domain of a Cys-loop receptor ({n} residues) at {height} A: it is outside the cell'}
     if side and not warning:
         return {**out, 'flip': side < 0, 'source': 'rules', 'reason': '; '.join(reasons)}
     why = ('UniProt domains disagree' if agree and conflict else

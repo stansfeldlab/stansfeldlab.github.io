@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        k: [0,1,2,3,4,5,6,7]
+        k: [0]
     steps:
       - uses: actions/checkout@v5
         with:
@@ -20,9 +20,11 @@ jobs:
             zz
             tools/memprotmd-systems
             tools/memprotmd-layout
+            tools/memprotmd-orientation
+            tools/memprotmd-views
             .github/memprotmd
             memprotmd/data/index.json
           sparse-checkout-cone-mode: false
       - run: pip install -q --break-system-packages numpy scipy pyyaml matplotlib
       - env: { GH_TOKEN: '${{ github.token }}', K: '${{ matrix.k }}' }
-        run: "if [ $K = 0 ]; then node zz/ss.mjs; fi; python3 zz/kinsweep.py"
+        run: pip install -q --break-system-packages mempro==0.9.8 && python3 zz/ot.py && cd tools/memprotmd-orientation && python3 -m unittest -q test_orient
