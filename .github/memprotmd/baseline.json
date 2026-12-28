@@ -63281,6 +63281,115 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9e51": {
+  "ref": {
+   "title": "Cryo-EM structure of human LPHN2 (ADGRL2)/G13 complex in lipid nanodiscs",
+   "first_published": "2025-11-12",
+   "keywords": [
+    "adhesion GPCR",
+    "Tethered agonist",
+    "Latrophilin-2",
+    "LPHN2 (ADGRL2)",
+    "Heterotrimeric G protein",
+    "Cryo-EM",
+    "Lipid Nanodiscs",
+    "Membrane Protein",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "He, F.",
+    "Skiniotis, G."
+   ],
+   "resolution": 2.9,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O95490",
+       "key": "UniProt|O95490"
+      }
+     ],
+     "type": "Protein",
+     "description": "Adhesion G protein-coupled receptor L2"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q14344",
+       "key": "UniProt|Q14344"
+      }
+     ],
+     "type": "Protein",
+     "description": "Isoform 2 of Guanine nucleotide-binding protein subunit alpha-13"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "The adhesion GPCR ADGRL2 engages G alpha 13 to enable epidermal differentiation.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2508436122",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9eef": {
   "ref": {
    "title": "Human Kv1.3 mutant - G427H",
@@ -63453,6 +63562,158 @@
    }
   ],
   "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9haa": {
+  "ref": {
+   "title": "a5b3 GABAA Receptor resting state",
+   "first_published": "2025-11-12",
+   "keywords": [
+    "GABA receptor",
+    "pentameric ligand gated ion channel",
+    "cys-loop receptor",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Cowgill, J.",
+    "Fan, C.",
+    "Howard, R.J.",
+    "Lindahl, E."
+   ],
+   "resolution": 3.14,
+   "entities": [
+    {
+     "chains": "B,C,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P28472",
+       "key": "UniProt|P28472"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P42212",
+       "key": "UniProt|P42212"
+      }
+     ],
+     "type": "Protein",
+     "description": "Gamma-aminobutyric acid receptor subunit beta-3,Green fluorescent protein"
+    },
+    {
+     "chains": "A,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P31644",
+       "key": "UniProt|P31644"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P42212",
+       "key": "UniProt|P42212"
+      }
+     ],
+     "type": "Protein",
+     "description": "Green fluorescent protein,Gamma-aminobutyric acid receptor subunit alpha-5"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "BUA",
+     "description": "butanoic acid"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "ZN",
+     "description": "ZINC ION"
+    },
+    {
+     "ligand_id": "EPE",
+     "description": "4-(2-HYDROXYETHYL)-1-PIPERAZINE ETHANESULFONIC ACID"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for activation and potentiation in a human alpha 5 beta 3 GABA A receptor.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-026-74279-3",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -69151,6 +69412,108 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9iy7": {
+  "ref": {
+   "title": "Cryo-EM structure of the wild-type human serotonin transporter complexed with S-ketamine",
+   "first_published": "2025-11-12",
+   "keywords": [
+    "SERT",
+    "ketamine",
+    "antidepressant",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Ning, Y.",
+    "Ge, J."
+   ],
+   "resolution": 3.27,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P31645",
+       "key": "UniProt|P31645"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium-dependent serotonin transporter"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CL",
+     "description": "CHLORIDE ION"
+    },
+    {
+     "ligand_id": "JC9",
+     "description": "(2~{S})-2-(2-chlorophenyl)-2-(methylamino)cyclohexan-1-one"
+    },
+    {
+     "ligand_id": "D10",
+     "description": "DECANE"
+    },
+    {
+     "ligand_id": "D12",
+     "description": "DODECANE"
+    },
+    {
+     "ligand_id": "DD9",
+     "description": "nonane"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "LMT",
+     "description": "DODECYL-BETA-D-MALTOSIDE"
+    },
+    {
+     "ligand_id": "Y01",
+     "description": "CHOLESTEROL HEMISUCCINATE"
+    },
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    },
+    {
+     "ligand_id": "OCT",
+     "description": "N-OCTANE"
+    }
+   ],
+   "primary_citation": {
+    "title": "CryoEM structure of a transmembrane protein",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9j6r": {
   "ref": {
    "title": "Cryo-EM structure of human dopamine transporter in complex with dasotraline",
@@ -70656,6 +71019,226 @@
    }
   ],
   "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9kci": {
+  "ref": {
+   "title": "Cryo-EM structure of human sodium pump WT in (2K+)E2-AlF state",
+   "first_published": "2025-11-12",
+   "keywords": [
+    "P-type ATPase",
+    "Na+",
+    "K+-ATPase",
+    "sodium pump",
+    "human",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Abe, K.",
+    "Dou, Y.",
+    "Suzuki, J."
+   ],
+   "resolution": 2.9,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q96DB9",
+       "key": "UniProt|Q96DB9"
+      }
+     ],
+     "type": "Protein",
+     "description": "FXYD domain-containing ion transport regulator 5"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P54709",
+       "key": "UniProt|P54709"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium/potassium-transporting ATPase subunit beta-3"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P05023",
+       "key": "UniProt|P05023"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium/potassium-transporting ATPase subunit alpha-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "PCW",
+     "description": "1,2-DIOLEOYL-SN-GLYCERO-3-PHOSPHOCHOLINE"
+    },
+    {
+     "ligand_id": "K",
+     "description": "POTASSIUM ION"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "ALF",
+     "description": "TETRAFLUOROALUMINATE ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of a sodium pump quaternary complex leading phospholipid scrambling in the living cell",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9kda": {
+  "ref": {
+   "title": "Cryo-EM structure of lipid-mediated dimer of human norepinephrine transporter NET in the presence of the antidepressant vilazodone in an inward-open state at resolution of 2.44 angstrom.",
+   "first_published": "2025-11-12",
+   "keywords": [
+    "Complex",
+    "PROTON TRANSPORT"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, H.",
+    "Xu, E.H.",
+    "Jiang, Y."
+   ],
+   "resolution": 2.44,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P23975",
+       "key": "UniProt|P23975"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium-dependent noradrenaline transporter"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1EFM",
+     "description": "[(2~{R})-1-[[(2~{S})-2,3-bis(oxidanyl)propoxy]-oxidanyl-phosphoryl]oxy-3-nonanoyloxy-propan-2-yl] decanoate"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "YG7",
+     "description": "5-{4-[4-(5-cyano-1H-indol-3-yl)butyl]piperazin-1-yl}-1-benzofuran-2-carboxamide"
+    }
+   ],
+   "primary_citation": {
+    "title": "Unveiling conformation-selective regulation of the norepinephrine transporter.",
+    "journal": "Cell",
+    "DOI": "10.1016/j.cell.2025.10.002",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -72714,6 +73297,136 @@
     "chainID": "C",
     "type": "membrane spanning",
     "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9kuy": {
+  "ref": {
+   "title": "Cryo-EM structure of human G6PT in apo state",
+   "first_published": "2025-11-12",
+   "keywords": [
+    "G6PT",
+    "cryo-EM",
+    "apo",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Jiang, D.H.",
+    "Xia, Z.Y."
+   ],
+   "resolution": 3.6,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O43826",
+       "key": "UniProt|O43826"
+      }
+     ],
+     "type": "Protein",
+     "description": "Glucose-6-phosphate exchanger SLC37A4"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for transport and inhibition of the human glucose-6-phosphate transporter G6PT.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-025-64464-1",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9kv0": {
+  "ref": {
+   "title": "Cryo-EM structure of human G6PT in complex with chlorogenic acid",
+   "first_published": "2025-11-12",
+   "keywords": [
+    "G6PT",
+    "cryo-EM",
+    "chlorogenic acid",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Jiang, D.H.",
+    "Xia, Z.Y."
+   ],
+   "resolution": 3.4,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O43826",
+       "key": "UniProt|O43826"
+      }
+     ],
+     "type": "Protein",
+     "description": "Glucose-6-phosphate exchanger SLC37A4"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1EG7",
+     "description": "(1S,3R,4R,5R)-3-[(E)-3-[3,4-bis(oxidanyl)phenyl]prop-2-enoyl]oxy-1,4,5-tris(oxidanyl)cyclohexane-1-carboxylic acid"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for transport and inhibition of the human glucose-6-phosphate transporter G6PT.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-025-64464-1",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -88266,6 +88979,214 @@
    }
   ],
   "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9nwj": {
+  "ref": {
+   "title": "Apo WT SthK in 3:1 DOPC:POPE nanodiscs",
+   "first_published": "2025-11-12",
+   "keywords": [
+    "trans-membrane protein ion channel cyclic nucleotide-gated channel",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Schmidpeter, P.A.",
+    "Newton, A.J."
+   ],
+   "resolution": 2.69,
+   "entities": [
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "G0GA88",
+       "key": "UniProt|G0GA88"
+      }
+     ],
+     "type": "Protein",
+     "description": "Putative transcriptional regulator, Crp/Fnr family"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "6OU",
+     "description": "[(2~{R})-1-[2-azanylethoxy(oxidanyl)phosphoryl]oxy-3-hexadecanoyloxy-propan-2-yl] (~{Z})-octadec-9-enoate"
+    }
+   ],
+   "primary_citation": {
+    "title": "Membrane-forming phospholipids allosterically modulate native-state prolyl isomerization in a CNG channel.",
+    "journal": "Protein Sci.",
+    "DOI": "10.1002/pro.70383",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9nwk": {
+  "ref": {
+   "title": "cAMP-bound WT SthK in 3:1 DOPC:POPE nanodiscs",
+   "first_published": "2025-11-12",
+   "keywords": [
+    "trans-membrane protein ion channel cyclic nucleotide-gated channel",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Schmidpeter, P.A.",
+    "Newton, A.J."
+   ],
+   "resolution": 2.74,
+   "entities": [
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "G0GA88",
+       "key": "UniProt|G0GA88"
+      }
+     ],
+     "type": "Protein",
+     "description": "Putative transcriptional regulator, Crp/Fnr family"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "6OU",
+     "description": "[(2~{R})-1-[2-azanylethoxy(oxidanyl)phosphoryl]oxy-3-hexadecanoyloxy-propan-2-yl] (~{Z})-octadec-9-enoate"
+    },
+    {
+     "ligand_id": "CMP",
+     "description": "ADENOSINE-3',5'-CYCLIC-MONOPHOSPHATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Membrane-forming phospholipids allosterically modulate native-state prolyl isomerization in a CNG channel.",
+    "journal": "Protein Sci.",
+    "DOI": "10.1002/pro.70383",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -105391,6 +106312,938 @@
    }
   ],
   "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9pxu": {
+  "ref": {
+   "title": "Inactive-state naloxone-mu opioid receptor nanobody6 complex",
+   "first_published": "2025-11-12",
+   "keywords": [
+    "G protein coupled receptor",
+    "Mu Opioid receptor",
+    "Naloxone",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Gati, C.",
+    "Khan, S.",
+    "Han, G.W."
+   ],
+   "resolution": 3.4,
+   "entities": [
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nab-fab heavy chain"
+    },
+    {
+     "chains": "L",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nab-fab light chain"
+    },
+    {
+     "chains": "K",
+     "refs": [],
+     "type": "Protein",
+     "description": "Anti-fab nanobody"
+    },
+    {
+     "chains": "C",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody6"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABE7",
+       "key": "UniProt|P0ABE7"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P35372",
+       "key": "UniProt|P35372"
+      }
+     ],
+     "type": "Protein",
+     "description": "Soluble cytochrome b562,Mu-type opioid receptor"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    },
+    {
+     "ligand_id": "A1APV",
+     "description": "Naloxone"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural snapshots capture nucleotide release at the mu-opioid receptor.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-025-09677-6",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9pxv": {
+  "ref": {
+   "title": "Nucleotide-free naloxone-mu opioid receptor Gi1 complex",
+   "first_published": "2025-11-12",
+   "keywords": [
+    "G protein coupled receptor",
+    "Mu Opioid receptor",
+    "Naloxone",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Gati, C.",
+    "Han, G.W.",
+    "Khan, S."
+   ],
+   "resolution": 3.02,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABE7",
+       "key": "UniProt|P0ABE7"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P35372",
+       "key": "UniProt|P35372"
+      }
+     ],
+     "type": "Protein",
+     "description": "Soluble cytochrome b562,Mu-type opioid receptor"
+    },
+    {
+     "chains": "E",
+     "refs": [],
+     "type": "Protein",
+     "description": "ScFv16"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1APV",
+     "description": "Naloxone"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural snapshots capture nucleotide release at the mu-opioid receptor.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-025-09677-6",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9pxw": {
+  "ref": {
+   "title": "Latent-state naloxone-mu opioid receptor-Gi GDPbS complex (rebound)",
+   "first_published": "2025-11-12",
+   "keywords": [
+    "G protein coupled receptor",
+    "Mu Opioid receptor",
+    "Naloxone",
+    "MEMBRANE PROTEIN",
+    "GDP"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Gati, C.",
+    "Han, G.W.",
+    "Khan, S."
+   ],
+   "resolution": 3.8,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABE7",
+       "key": "UniProt|P0ABE7"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P35372",
+       "key": "UniProt|P35372"
+      }
+     ],
+     "type": "Protein",
+     "description": "Soluble cytochrome b562,Mu-type opioid receptor"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1APV",
+     "description": "Naloxone"
+    },
+    {
+     "ligand_id": "VSN",
+     "description": "5'-O-[(R)-hydroxy(thiophosphonooxy)phosphoryl]guanosine"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural snapshots capture nucleotide release at the mu-opioid receptor.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-025-09677-6",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9pxx": {
+  "ref": {
+   "title": "Unlatched-state naloxone-mu opioid receptor-Gi GDPbS complex (rebound)",
+   "first_published": "2025-11-12",
+   "keywords": [
+    "G protein coupled receptor",
+    "Mu Opioid receptor",
+    "Naloxone",
+    "MEMBRANE PROTEIN",
+    "GDP"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Gati, C.",
+    "Han, G.W.",
+    "Khan, S."
+   ],
+   "resolution": 3.1,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABE7",
+       "key": "UniProt|P0ABE7"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P35372",
+       "key": "UniProt|P35372"
+      }
+     ],
+     "type": "Protein",
+     "description": "Soluble cytochrome b562,Mu-type opioid receptor"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "VSN",
+     "description": "5'-O-[(R)-hydroxy(thiophosphonooxy)phosphoryl]guanosine"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "A1APV",
+     "description": "Naloxone"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural snapshots capture nucleotide release at the mu-opioid receptor.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-025-09677-6",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9pxy": {
+  "ref": {
+   "title": "Primed-state naloxone-mu opioid receptor-Gi GDPbS complex (rebound)",
+   "first_published": "2025-11-12",
+   "keywords": [
+    "G protein coupled receptor",
+    "Mu Opioid receptor",
+    "Naloxone",
+    "MEMBRANE PROTEIN",
+    "GDP"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Gati, C.",
+    "Han, G.W.",
+    "Khan, S."
+   ],
+   "resolution": 3.0,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABE7",
+       "key": "UniProt|P0ABE7"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P35372",
+       "key": "UniProt|P35372"
+      }
+     ],
+     "type": "Protein",
+     "description": "Soluble cytochrome b562,Mu-type opioid receptor,Soluble cytochrome b562,Mu-type opioid receptor,Mu opioid receptor"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "VSN",
+     "description": "5'-O-[(R)-hydroxy(thiophosphonooxy)phosphoryl]guanosine"
+    },
+    {
+     "ligand_id": "A1APV",
+     "description": "Naloxone"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural snapshots capture nucleotide release at the mu-opioid receptor.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-025-09677-6",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9py2": {
+  "ref": {
+   "title": "Engaged-state loperamide-mu opioid receptor-Gi GDPbS complex (rebound)",
+   "first_published": "2025-11-12",
+   "keywords": [
+    "G protein coupled receptor",
+    "Mu Opioid receptor",
+    "Loperamide",
+    "MEMBRANE PROTEIN",
+    "GDP"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Gati, C.",
+    "Han, G.W.",
+    "Khan, S."
+   ],
+   "resolution": 3.16,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABE7",
+       "key": "UniProt|P0ABE7"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P35372",
+       "key": "UniProt|P35372"
+      }
+     ],
+     "type": "Protein",
+     "description": "Soluble cytochrome b562,Mu-type opioid receptor"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "VSN",
+     "description": "5'-O-[(R)-hydroxy(thiophosphonooxy)phosphoryl]guanosine"
+    },
+    {
+     "ligand_id": "A1CMV",
+     "description": "4-[4-(4-chlorophenyl)-4-hydroxypiperidin-1-yl]-N,N-dimethyl-2,2-diphenylbutanamide"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural snapshots capture nucleotide release at the mu-opioid receptor.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-025-09677-6",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9py3": {
+  "ref": {
+   "title": "Unlatched-state loperamide-mu opioid receptor-Gi GDPbS complex (rebound)",
+   "first_published": "2025-11-12",
+   "keywords": [
+    "G protein coupled receptor",
+    "Mu Opioid receptor",
+    "Loperamide",
+    "MEMBRANE PROTEIN",
+    "GDP"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Gati, C.",
+    "Han, G.W.",
+    "Khan, S."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABE7",
+       "key": "UniProt|P0ABE7"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P35372",
+       "key": "UniProt|P35372"
+      }
+     ],
+     "type": "Protein",
+     "description": "Soluble cytochrome b562,Mu-type opioid receptor"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "VSN",
+     "description": "5'-O-[(R)-hydroxy(thiophosphonooxy)phosphoryl]guanosine"
+    },
+    {
+     "ligand_id": "A1CMV",
+     "description": "4-[4-(4-chlorophenyl)-4-hydroxypiperidin-1-yl]-N,N-dimethyl-2,2-diphenylbutanamide"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural snapshots capture nucleotide release at the mu-opioid receptor.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-025-09677-6",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9py4": {
+  "ref": {
+   "title": "Primed-state loperamide-mu opioid receptor-Gi GDPbS complex (rebound)",
+   "first_published": "2025-11-12",
+   "keywords": [
+    "G protein coupled receptor",
+    "Mu Opioid receptor",
+    "Loperamide",
+    "MEMBRANE PROTEIN",
+    "GDP"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Gati, C.",
+    "Han, G.W.",
+    "Khan, S."
+   ],
+   "resolution": 2.78,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABE7",
+       "key": "UniProt|P0ABE7"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P35372",
+       "key": "UniProt|P35372"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome b-562/Mu-type opioid receptor chimera protein,Mu-type opioid receptor"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1CMV",
+     "description": "4-[4-(4-chlorophenyl)-4-hydroxypiperidin-1-yl]-N,N-dimethyl-2,2-diphenylbutanamide"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "VSN",
+     "description": "5'-O-[(R)-hydroxy(thiophosphonooxy)phosphoryl]guanosine"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural snapshots capture nucleotide release at the mu-opioid receptor.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-025-09677-6",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -162161,6 +164014,363 @@
    }
   ],
   "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9vj5": {
+  "ref": {
+   "title": "Cryo-EM structure of 5-HT1AR-GoA in complex with gepirone",
+   "first_published": "2025-11-12",
+   "keywords": [
+    "signal transduction",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wang, C.",
+    "Cao, C."
+   ],
+   "resolution": 2.69,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P08908",
+       "key": "UniProt|P08908"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P0ABE7",
+       "key": "UniProt|P0ABE7"
+      }
+     ],
+     "type": "Protein",
+     "description": "Soluble cytochrome b562,5-hydroxytryptamine receptor 1A"
+    },
+    {
+     "chains": "E",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P09471",
+       "key": "UniProt|P09471"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(o) subunit alpha"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "T7M",
+     "description": "(2R)-1-(heptadecanoyloxy)-3-{[(R)-hydroxy{[(1R,2R,3R,4R,5S,6R)-2,3,5,6-tetrahydroxy-4-(phosphonooxy)cyclohexyl]oxy}phosphoryl]oxy}propan-2-yl (5Z,8Z,11Z,14Z)-icosa-5,8,11,14-tetraenoate"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "A1ESA",
+     "description": "Gepirone"
+    }
+   ],
+   "primary_citation": {
+    "title": "Pathway-selective 5-HT 1A R agonist as a rapid antidepressant strategy.",
+    "journal": "Cell",
+    "DOI": "10.1016/j.cell.2025.10.022",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9vj6": {
+  "ref": {
+   "title": "Cryo-EM structure of 5-HT1AR-Gi3 in complex with F-15599",
+   "first_published": "2025-11-12",
+   "keywords": [
+    "signal transduction",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wang, C.",
+    "Cao, C."
+   ],
+   "resolution": 2.62,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P08908",
+       "key": "UniProt|P08908"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P0ABE7",
+       "key": "UniProt|P0ABE7"
+      }
+     ],
+     "type": "Protein",
+     "description": "Soluble cytochrome b562,5-hydroxytryptamine receptor 1A"
+    },
+    {
+     "chains": "E",
+     "refs": [],
+     "type": "Protein",
+     "description": "ScFv16"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P08754",
+       "key": "UniProt|P08754"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-3"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "T7M",
+     "description": "(2R)-1-(heptadecanoyloxy)-3-{[(R)-hydroxy{[(1R,2R,3R,4R,5S,6R)-2,3,5,6-tetrahydroxy-4-(phosphonooxy)cyclohexyl]oxy}phosphoryl]oxy}propan-2-yl (5Z,8Z,11Z,14Z)-icosa-5,8,11,14-tetraenoate"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "A1ESC",
+     "description": "(3-chloranyl-4-fluoranyl-phenyl)-[4-fluoranyl-4-[[(5-methylpyrimidin-2-yl)methylamino]methyl]piperidin-1-yl]methanone"
+    }
+   ],
+   "primary_citation": {
+    "title": "Pathway-selective 5-HT 1A R agonist as a rapid antidepressant strategy.",
+    "journal": "Cell",
+    "DOI": "10.1016/j.cell.2025.10.022",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9vjg": {
+  "ref": {
+   "title": "Cryo-EM structure of 5-HT1AR-Gz in complex with (R)-8-OH-DPAT",
+   "first_published": "2025-11-12",
+   "keywords": [
+    "signal transduction",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wang, C.",
+    "Cao, C."
+   ],
+   "resolution": 2.67,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P08908",
+       "key": "UniProt|P08908"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P0ABE7",
+       "key": "UniProt|P0ABE7"
+      }
+     ],
+     "type": "Protein",
+     "description": "Soluble cytochrome b562,5-hydroxytryptamine receptor 1A"
+    },
+    {
+     "chains": "E",
+     "refs": [],
+     "type": "Protein",
+     "description": "ScFv16"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "B",
+     "refs": [],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(z) subunit alpha"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1ESE",
+     "description": "(7~{R})-7-(dipropylamino)-5,6,7,8-tetrahydronaphthalen-1-ol"
+    },
+    {
+     "ligand_id": "T7M",
+     "description": "(2R)-1-(heptadecanoyloxy)-3-{[(R)-hydroxy{[(1R,2R,3R,4R,5S,6R)-2,3,5,6-tetrahydroxy-4-(phosphonooxy)cyclohexyl]oxy}phosphoryl]oxy}propan-2-yl (5Z,8Z,11Z,14Z)-icosa-5,8,11,14-tetraenoate"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Pathway-selective 5-HT 1A R agonist as a rapid antidepressant strategy.",
+    "journal": "Cell",
+    "DOI": "10.1016/j.cell.2025.10.022",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
