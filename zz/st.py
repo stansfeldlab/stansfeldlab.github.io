@@ -1,6 +1,6 @@
 import subprocess,os,glob,json,sys
 sys.path[:0]=['zz']
-for run,ids in (('52180719663','6y47 3por 2y0h 2y0l 7tt6 8us2 9fy9 9fwb 9fwz 9p1u'),('52186107632','1bh3 9i93 2ynk')):
+for run,ids in (('52195817598','6y47 3por 2y0h 2y0l 8us2 9fy9 9fwb 9p1u 1bh3 9i93 2ynk 7tt6 9fwz'),):
     subprocess.run(['gh','run','download',run,'-R',os.environ['GITHUB_REPOSITORY'],'-n','systems','-D','s/'+run],check=True)
     subprocess.run([sys.executable,'-I','tools/memprotmd-systems/select_entries.py','s','sel.json','--core'])
     for i in ids.split():

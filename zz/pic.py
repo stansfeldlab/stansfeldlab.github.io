@@ -11,7 +11,7 @@ for a in sys.argv[1:]:
     for i in l.split(','):
         subprocess.run(['gh','run','download',run,'-R',os.environ['GITHUB_REPOSITORY'],'-n','build-%s-gram_negative_outer'%i,'-D','n/'+i],capture_output=True)
         f=glob.glob('n/%s/**/%s.pdb'%(i,i),recursive=True); rows.append((i,fetch(i),f[0] if f else None))
-fig,ax=plt.subplots(len(rows),2,figsize=(11,5*len(rows)),squeeze=False)
+fig,ax=plt.subplots(len(rows),2,figsize=(9,3.9*len(rows)),squeeze=False)
 for r,(i,b,n) in enumerate(rows):
     for c,p in enumerate((b,n)):
         q=ax[r,c]; q.set_aspect('equal'); q.axis('off')
