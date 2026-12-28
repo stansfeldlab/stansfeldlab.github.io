@@ -62544,6 +62544,124 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8s2t": {
+  "ref": {
+   "title": "Cryo-EM structure of cell-free synthesized Human beta-1 adrenergic receptor cotranslationally inserted into a lipidic nanodiscs",
+   "first_published": "2025-05-21",
+   "keywords": [
+    "Signal transduction",
+    "GPCR",
+    "co-translational nanodisc insertion",
+    "G-protein",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Merino, F.",
+    "Koeck, Z.",
+    "Ermel, U.",
+    "Dahlhaus, P.",
+    "Doetsch, V.",
+    "Kubicek, J.",
+    "Frangakis, A.S.",
+    "Hilger, D.",
+    "Bernhard, F."
+   ],
+   "resolution": 3.3,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P08588",
+       "key": "UniProt|P08588"
+      }
+     ],
+     "type": "Protein",
+     "description": "Beta-1 adrenergic receptor"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody-35"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      }
+     ],
+     "type": "Protein",
+     "description": "Isoform Gnas-2 of Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "5FW",
+     "description": "ISOPRENALINE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of a cell-free synthesized full-length human beta 1-adrenergic receptor in complex with G s .",
+    "journal": "Structure",
+    "DOI": "10.1016/j.str.2025.07.020",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8y71": {
   "ref": {
    "title": "positive allosteric modulator(BMS986187)-bound delta-opioid receptor-Gi complex",
@@ -67871,6 +67989,151 @@
     "type": "membrane spanning",
     "tm_alpha": 2,
     "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9dhe": {
+  "ref": {
+   "title": "The crystal structure on the heme/hemoglobin transporter ChuA, in complex with heme",
+   "first_published": "2025-05-21",
+   "keywords": [
+    "TonB-dependent transporter",
+    "ChuA",
+    "Heme",
+    "Hemoglobin",
+    "Outer-membrane",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Fox, D.",
+    "Grinter, R."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A023L3G7",
+       "key": "UniProt|A0A023L3G7"
+      }
+     ],
+     "type": "Protein",
+     "description": "TonB-dependent receptor"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "HEM",
+     "description": "PROTOPORPHYRIN IX CONTAINING FE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Inhibiting heme piracy by pathogenic Escherichia coli using de novo-designed proteins.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-025-60612-9",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 22,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9dir": {
+  "ref": {
+   "title": "Cryo-EM structure of the heme/hemoglobin transporter ChuA, in complex with de novo designed binder G7",
+   "first_published": "2025-05-21",
+   "keywords": [
+    "TonB-dependent transporter",
+    "ChuA",
+    "Heme",
+    "Hemoglobin",
+    "Outer-membrane",
+    "de novo designed protein",
+    "binding protein",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Fox, D.",
+    "Venugopal, H.",
+    "Lupton, C.J.",
+    "Spicer, B.A.",
+    "Grinter, R."
+   ],
+   "resolution": 2.97,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A0H2VC22",
+       "key": "UniProt|A0A0H2VC22"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane heme/hemoglobin receptor"
+    },
+    {
+     "chains": "A",
+     "refs": [],
+     "type": "Protein",
+     "description": "ChuA binding protein G7"
+    }
+   ],
+   "primary_citation": {
+    "title": "Inhibiting heme piracy by pathogenic Escherichia coli using de novo-designed proteins.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-025-60612-9",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 22,
     "source": "screen"
    }
   ],
@@ -75012,6 +75275,80 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9fot": {
+  "ref": {
+   "title": "Human monocarboxylate transporter 8 bound to Silychristin",
+   "first_published": "2025-05-21",
+   "keywords": [
+    "Silychristin",
+    "thyroid hormones transport",
+    "inhibition",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Coscia, F.",
+    "Tassinari, M."
+   ],
+   "resolution": 3.0,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [],
+     "type": "Protein",
+     "description": "Alfa-tag binding nanobody"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P36021",
+       "key": "UniProt|P36021"
+      }
+     ],
+     "type": "Protein",
+     "description": "Monocarboxylate transporter 8"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1IET",
+     "description": "(2~{R},3~{R})-2-[(2~{S},3~{R})-3-(hydroxymethyl)-2-(3-methoxy-4-oxidanyl-phenyl)-7-oxidanyl-2,3-dihydro-1-benzofuran-5-yl]-3,5,7-tris(oxidanyl)-2,3-dihydrochromen-4-one"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular mechanism of thyroxine transport by monocarboxylate transporters.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-025-59751-w",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9fqv": {
   "ref": {
    "title": "Cryo-EM structure of MmCAT1 bound with FrMLV-RBD in the lysine-bound inward-occluded state",
@@ -75917,6 +76254,111 @@
     "type": "membrane spanning",
     "tm_alpha": 0,
     "tm_beta": 24,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9fyq": {
+  "ref": {
+   "title": "Cryo-EM structure of native SV2A in complex with TeNT-Hc, gangliosides and Pro-Macrobody 5",
+   "first_published": "2025-05-21",
+   "keywords": [
+    "synaptic vesicles",
+    "MFS transporter",
+    "neurotransmission",
+    "clostridial neurotoxins",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Schenck, S.",
+    "Brunner, J.D."
+   ],
+   "resolution": 3.25,
+   "entities": [
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0AEX9",
+       "key": "UniProt|P0AEX9"
+      }
+     ],
+     "type": "Protein",
+     "description": "Pro-Macrobody 5,Maltose/maltodextrin-binding periplasmic protein"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P04958",
+       "key": "UniProt|P04958"
+      }
+     ],
+     "type": "Protein",
+     "description": "Tetanus toxin heavy chain"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0ACI6SBW3",
+       "key": "UniProt|A0ACI6SBW3"
+      }
+     ],
+     "type": "Protein",
+     "description": "Synaptic vesicle glycoprotein 2A"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "6UZ",
+     "description": "omega-undecylenyl-beta-D-maltopyranoside"
+    },
+    {
+     "ligand_id": "A1IHM",
+     "description": "(2~{R},4~{R},5~{S},6~{S})-2-[(2~{R},3~{R})-3-[(2~{R},3~{S},4~{S},6~{S})-6-[(2~{S},3~{S},4~{R},5~{S},6~{S})-3-[(2~{R},3~{R},4~{R},5~{S},6~{R})-3-acetamido-6-(hydroxymethyl)-4,5-bis(oxidanyl)oxan-2-yl]oxy-2-(hydroxymethyl)-6-[(2~{R},3~{R},4~{R},5~{R},6~{S})-2-(hydroxymethyl)-6-[2-(octadecanoylamino)-3-oxidanyl-octadec-4-enoxy]-4,5-bis(oxidanyl)oxan-3-yl]oxy-5-oxidanyl-oxan-4-yl]oxy-3-azanyl-6-carboxy-4-oxidanyl-oxan-2-yl]-2,3-bis(oxidanyl)propoxy]-5-azanyl-4-oxidanyl-6-[(1~{R},2~{S})-1,2,3-tris(oxidanyl)propyl]oxane-2-carboxylic acid"
+    },
+    {
+     "ligand_id": "A1IHN",
+     "description": "(2~{S},4~{S},5~{R},6~{S})-5-acetamido-2-[(2~{R},3~{R},4~{R},5~{S},6~{R})-2-[(2~{R},3~{R},4~{S},5~{R},6~{S})-2-[(2~{R},3~{S},4~{R},5~{R},6~{R})-4-[(2~{S},4~{S},5~{S},6~{S})-5-acetamido-2-carboxy-4-oxidanyl-6-[(1~{S},2~{R})-1,2,3-tris(oxidanyl)propyl]oxan-2-yl]oxy-6-[(2~{R},3~{S},4~{R},5~{R},6~{R})-6-[2-(docosanoylamino)-3-oxidanyl-octadec-4-enoxy]-2-(hydroxymethyl)-4,5-bis(oxidanyl)oxan-3-yl]oxy-2-(hydroxymethyl)-5-oxidanyl-oxan-3-yl]oxy-6-(hydroxymethyl)-5-oxidanyl-3-(2-oxidanylidenepropyl)oxan-4-yl]oxy-6-(hydroxymethyl)-3,5-bis(oxidanyl)oxan-4-yl]oxy-4-oxidanyl-6-[(1~{R},2~{R})-1,2,3-tris(oxidanyl)propyl]oxane-2-carboxylic acid"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structures of native SV2A reveal the binding mode for tetanus neurotoxin and anti-epileptic racetams.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-025-59545-0",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
     "source": "screen"
    }
   ],
@@ -83328,6 +83770,93 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9i20": {
+  "ref": {
+   "title": "Cryo-EM structure of human SLC35B1 with ADP",
+   "first_published": "2025-05-21",
+   "keywords": [
+    "ATP:ADP exchanger",
+    "AXER",
+    "ADP",
+    "membrane protein",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Gulati, A.",
+    "Ahn, D.",
+    "Suades, A.",
+    "Drew, D."
+   ],
+   "resolution": 2.85,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A4P1LXE0",
+       "key": "UniProt|A0A4P1LXE0"
+      }
+     ],
+     "type": "Protein",
+     "description": "Maltodextrin-binding protein"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P78383",
+       "key": "UniProt|P78383"
+      }
+     ],
+     "type": "Protein",
+     "description": "Solute carrier family 35 member B1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ADP",
+     "description": "ADENOSINE-5'-DIPHOSPHATE"
+    },
+    {
+     "ligand_id": "PEV",
+     "description": "(1S)-2-{[(2-AMINOETHOXY)(HYDROXY)PHOSPHORYL]OXY}-1-[(PALMITOYLOXY)METHYL]ETHYL STEARATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Stepwise ATP translocation into the endoplasmic reticulum by human SLC35B1.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-025-09069-w",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9i3k": {
   "ref": {
    "title": "Asymmetric cryo-EM reconstruction of the full-length E. coli transmembrane formate transporter FocA",
@@ -88021,6 +88550,128 @@
    }
   ],
   "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9is8": {
+  "ref": {
+   "title": "Cryo-EM structure of AKT1-AtKC1(G315D)",
+   "first_published": "2025-05-21",
+   "keywords": [
+    "VGIC",
+    "Plant Channel",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Dongliang, L.",
+    "Zijie, Z.",
+    "Yannan, Q.",
+    "Yuyue, T.",
+    "Huaizong, S."
+   ],
+   "resolution": 2.77,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P92960",
+       "key": "UniProt|P92960"
+      }
+     ],
+     "type": "Protein",
+     "description": "Potassium channel KAT3"
+    },
+    {
+     "chains": "A,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q38998",
+       "key": "UniProt|Q38998"
+      }
+     ],
+     "type": "Protein",
+     "description": "Potassium channel AKT1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "POV",
+     "description": "(2S)-3-(hexadecanoyloxy)-2-[(9Z)-octadec-9-enoyloxy]propyl 2-(trimethylammonio)ethyl phosphate"
+    },
+    {
+     "ligand_id": "K",
+     "description": "POTASSIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "AtKC1 inhibits AKT1 activation via its amino-terminal inhibitory domain.",
+    "journal": "Plant Commun.",
+    "DOI": "10.1016/j.xplc.2025.101288",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -96149,6 +96800,74 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9kke": {
+  "ref": {
+   "title": "Cryo-EM structure of BUM-bound atABCB19 in lipid nanodisc",
+   "first_published": "2025-05-21",
+   "keywords": [
+    "ABCB19",
+    "Plant hormone transport",
+    "BUM-bound",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Liu, Y.",
+    "Liao, M."
+   ],
+   "resolution": 3.8,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9LJX0",
+       "key": "UniProt|Q9LJX0"
+      }
+     ],
+     "type": "Protein",
+     "description": "ABC transporter B family member 19"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1EFV",
+     "description": "2-[4-(diethylamino)-2-oxidanyl-phenyl]carbonylbenzoic acid"
+    }
+   ],
+   "primary_citation": {
+    "title": "Conformational cycle and small-molecule inhibition mechanism of a plant ABCB transporter in lipid membranes.",
+    "journal": "Sci Adv",
+    "DOI": "10.1126/sciadv.adv9721",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9kkq": {
   "ref": {
    "title": "Structure of hSGLT2-MAP17 complex in the substrate-bound occluded conformation",
@@ -97737,6 +98456,158 @@
    }
   ],
   "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9krh": {
+  "ref": {
+   "title": "human creatine transporter",
+   "first_published": "2025-05-21",
+   "keywords": [
+    "creatine",
+    "transporter",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Yu, J.",
+    "Ge, J.P.",
+    "Chen, J.H."
+   ],
+   "resolution": 3.4,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P48029",
+       "key": "UniProt|P48029"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium- and chloride-dependent creatine transporter 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CRN",
+     "description": "N-[(E)-AMINO(IMINO)METHYL]-N-METHYLGLYCINE"
+    },
+    {
+     "ligand_id": "CL",
+     "description": "CHLORIDE ION"
+    },
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Transport and inhibition mechanisms of human creatine transporter.",
+    "journal": "Cell Discov",
+    "DOI": "10.1038/s41421-025-00801-4",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9kri": {
+  "ref": {
+   "title": "human creatine transporter",
+   "first_published": "2025-05-21",
+   "keywords": [
+    "creatine",
+    "transporter",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Yu, J.",
+    "Ge, J.P.",
+    "Chen, J.H."
+   ],
+   "resolution": 3.39,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P48029",
+       "key": "UniProt|P48029"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium- and chloride-dependent creatine transporter 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    },
+    {
+     "ligand_id": "CL",
+     "description": "CHLORIDE ION"
+    },
+    {
+     "ligand_id": "A1D9S",
+     "description": "3-carbamimidamidopropanoic acid"
+    }
+   ],
+   "primary_citation": {
+    "title": "Transport and inhibition mechanisms of human creatine transporter.",
+    "journal": "Cell Discov",
+    "DOI": "10.1038/s41421-025-00801-4",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -125718,6 +126589,158 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9oc4": {
+  "ref": {
+   "title": "High-resolution cryo-EM structure of KdpFABC in the E1P-ADP state in lipid nanodisc",
+   "first_published": "2025-05-21",
+   "keywords": [
+    "P-type ATPase potassium channel transporter pump",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Hussein, A.K.",
+    "Zhang, X.",
+    "Pedersen, B.P.",
+    "Stokes, D.L."
+   ],
+   "resolution": 2.1,
+   "entities": [
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P36937",
+       "key": "UniProt|P36937"
+      }
+     ],
+     "type": "Protein",
+     "description": "Potassium-transporting ATPase KdpF subunit"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P03961",
+       "key": "UniProt|P03961"
+      }
+     ],
+     "type": "Protein",
+     "description": "Potassium-transporting ATPase KdpC subunit"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P03960",
+       "key": "UniProt|P03960"
+      }
+     ],
+     "type": "Protein",
+     "description": "Potassium-transporting ATPase ATP-binding subunit"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P03959",
+       "key": "UniProt|P03959"
+      }
+     ],
+     "type": "Protein",
+     "description": "Potassium-transporting ATPase potassium-binding subunit"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "K",
+     "description": "POTASSIUM ION"
+    },
+    {
+     "ligand_id": "9Y0",
+     "description": "(2R)-3-(((2-aminoethoxy)(hydroxy)phosphoryl)oxy)-2-(palmitoyloxy)propyl (E)-octadec-9-enoate"
+    },
+    {
+     "ligand_id": "ADP",
+     "description": "ADENOSINE-5'-DIPHOSPHATE"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Conduction pathway for potassium through the E. coli pump KdpFABC.",
+    "journal": "Biorxiv",
+    "DOI": "10.1101/2025.05.05.652293",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9ocg": {
   "ref": {
    "title": "Transporter associated with antigen processing (TAP) bound to the viral protein BNLF2a in the inward-facing state",
@@ -129637,6 +130660,94 @@
    }
   ],
   "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9ojn": {
+  "ref": {
+   "title": "Structure of Mycobacterium smegmatis EtfD",
+   "first_published": "2025-05-21",
+   "keywords": [
+    "oxidoreductase",
+    "membrane protein",
+    "electron transport chain",
+    "beta oxidation"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Courbon, G.M.",
+    "Rubinstein, J.L."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "I7FE09",
+       "key": "UniProt|I7FE09"
+      }
+     ],
+     "type": "Protein",
+     "description": "Iron-sulfur-binding reductase"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "LMT",
+     "description": "DODECYL-BETA-D-MALTOSIDE"
+    },
+    {
+     "ligand_id": "MQ9",
+     "description": "MENAQUINONE-9"
+    },
+    {
+     "ligand_id": "HEM",
+     "description": "PROTOPORPHYRIN IX CONTAINING FE"
+    },
+    {
+     "ligand_id": "SF4",
+     "description": "IRON/SULFUR CLUSTER"
+    },
+    {
+     "ligand_id": "9S8",
+     "description": "Non-cubane [4Fe-4S]-cluster"
+    },
+    {
+     "ligand_id": "A1CBX",
+     "description": "1,3,5,7-tetrathia-2$l^{2},4$l^{4},6$l^{2}-triferraspiro[3.3]heptane"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for EtfD-mediated coupling of beta-oxidation and the respiratory chain in mycobacteria.",
+    "journal": "Embo J.",
+    "DOI": "10.1038/s44318-026-00726-y",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -144492,6 +145603,88 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9qnr": {
+  "ref": {
+   "title": "Cryo-EM structure of TTYH3 in GDN after incubation with ApoE, map2",
+   "first_published": "2025-05-21",
+   "keywords": [
+    "Membrane protein",
+    "lipid interactions"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Sukalskaia, A.",
+    "Pugnetti, A.",
+    "Dutzler, R.",
+    "Plochberger, B.",
+    "Weber, F.",
+    "Karner, A."
+   ],
+   "resolution": 2.91,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9C0H2",
+       "key": "UniProt|Q9C0H2"
+      }
+     ],
+     "type": "Protein",
+     "description": "Protein tweety homolog 3"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Interactions between TTYH2 and APOE facilitate endosomal lipid transfer.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-025-09200-x",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
     "tm_beta": 0,
     "source": "screen"
    }
