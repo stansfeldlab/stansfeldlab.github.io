@@ -21,6 +21,7 @@ assert g.groups_of('alpha', [cb1]) == {'membrane_proteins', 'alpha_helical', 'gp
 assert g.groups_of('alpha', [glua]) == {'membrane_proteins', 'alpha_helical', 'ion_channels', 'ligand_gated_ion_channels'}
 assert g.groups_of('beta', [toxin]) == {'membrane_proteins', 'beta_barrel'}
 assert g.groups_of('alpha', [lpp]) == {'membrane_proteins', 'alpha_helical', 'outer_membrane_proteins'}
+assert g.groups_of('alpha', ['IM']) == {'membrane_proteins', 'alpha_helical'}      # TauT: plasma membrane and mitochondria
 assert g.groups_of('unclassified', [None]) == {'membrane_proteins'}
 found = g.lookup({'P1', 'P2'}, lambda u: '{"results": [{"primaryAccession": "P9", "secondaryAccessions": ["P1"], "keywords": [{"id": "KW-0297"}]}]}')
 assert found == {'P1': 'G'}

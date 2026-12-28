@@ -3,7 +3,8 @@
 Oxford made the groups from the PDB's keywords, which miss many entries (2OMF, 1BY3) and can describe the cargo and not
 the complex (LolCDE with Lpp), and it does not know the entries that came after its last release. So:
   - every entry without a MemProtMD simulation gets its groups here;
-  - every entry is added to the outer-membrane group when UniProt puts its membrane chains there.
+  - every entry is added to the outer- or inner-membrane group when UniProt puts its membrane chains there, and to
+    the barrels when strands were counted (COMPLETED).
 Oxford's other memberships stay as they are, and group_fixes.json has the last word.
 
 UniProt is asked once per protein; what matters of its record is kept in uniprot.json as one letter each:
@@ -13,6 +14,7 @@ UniProt is asked once per protein; what matters of its record is kept in uniprot
 import json
 import time
 
+COMPLETED = ('outer_membrane_proteins', 'inner_membrane_proteins', 'beta_barrel')
 URL = 'https://rest.uniprot.org/uniprotkb/accessions?format=json&fields=accession,cc_subcellular_location,cc_similarity,keyword&accessions='
 OUTER = {'KW-0998', 'KW-1000', 'KW-1002'}
 INNER = {'KW-0997', 'KW-0999', 'KW-1001'}
@@ -77,7 +79,8 @@ def groups_of(kind, proteins):
     # cannabinoid receptor, STING or the complex around an outer-membrane cargo is there on the side
     if 'O' in every and (kind == 'beta' or known and all('O' in p and 'I' not in p and 'M' not in p for p in known)):
         out.add('outer_membrane_proteins')
-    if 'I' in every and kind != 'beta' and 'outer_membrane_proteins' not in out:
+    # some chain only there: a human transporter of the plasma membrane may be in mitochondria as well
+    if any('I' in p and 'M' not in p for p in known) and kind != 'beta' and 'outer_membrane_proteins' not in out:
         out.add('inner_membrane_proteins')
     if kind != 'beta':
         for letter, names in (('G', ['gpcrs']), ('C', ['ion_channels']), ('L', ['ligand_gated_ion_channels', 'ion_channels']),
