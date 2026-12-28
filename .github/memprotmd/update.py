@@ -41,6 +41,9 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import groups as groupsrc  # noqa: E402
+
 ORIGIN = os.environ.get('MEMPROTMD_ORIGIN', 'https://memprotmd.bioch.ox.ac.uk')
 API = ORIGIN + '/api/search/advanced'
 DATA = ORIGIN + '/data/memprotmd/'
@@ -54,7 +57,8 @@ GROUP_DETAIL = ('description', 'description_copyright', 'keywords_string', 'auto
 # (several of which credited the wrong article). Written for this site; edit freely.
 GROUP_TEXT = {
     'membrane_proteins': 'Every structure in MemProtMD: proteins from the Protein Data Bank that cross or sit in a lipid membrane, '
-                         'each simulated in a DPPC bilayer that assembles around it.',
+                         'each placed in a DPPC bilayer: one that assembled around it in a simulation or, for newer entries, '
+                         'one built around it.',
     'alpha_helical': 'Membrane proteins whose membrane-spanning parts are α-helices. They are most membrane proteins: in the plasma '
                      'membranes of all cells, in organelle membranes and in the inner membranes of bacteria, and they include '
                      'receptors, channels, transporters and enzymes.',
@@ -1097,6 +1101,27 @@ def main(site, dry):
             m = sorted(set(c[5].split()) | extra[acc])
             c[5], c[2] = ' '.join(m), len(m)
 
+    # MemProtMD groups: entries Oxford does not know get theirs from UniProt and their fold, and the outer-membrane
+    # group is completed the same way (groups.py); group_fixes.json has the last word
+    uni_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'uniprot.json')
+    uni = load(uni_path, {})
+    um = {pid: (rcsb.get(pid) or {}).get('um') or [] for pid in ref_by}
+    asked = {a for v in um.values() for a in v}
+    new_acc = asked - set(uni)
+    if new_acc:
+        found = groupsrc.lookup(new_acc, get)
+        uni.update(found)
+        print('UniProt: looked up %d proteins, found %d' % (len(new_acc), len(found)))
+    uni = {a: v for a, v in uni.items() if a in asked}
+    place = {pid: groupsrc.groups_of(topology(sim_by.get(pid) or {}, ref_by[pid])[0], [uni.get(a) for a in um[pid]]) for pid in ref_by}
+    for c in cols.get('mpm') or []:
+        had = set(c[5].split())
+        add = {pid for pid in ref_by if c[0] in place[pid] and pid not in had and (pid in base_ids or c[0] == 'outer_membrane_proteins')}
+        mem, c[2] = fix_group(sorted(had | add), c[2] + len(add), fixes.get(c[0]), ref_by)
+        c[5] = ' '.join(mem)
+        if add:
+            print('MemProtMD groups: %d entries placed in %s from UniProt and their fold' % (len(add), c[0]))
+
     # the bigger outside lists (MDDB, mpstruc, TCDB's protein names) are read on the first run of the day
     # or a run started by hand; other runs reuse what was saved
     daily = not old.get('mddb') or now.hour < 6 or os.environ.get('GITHUB_EVENT_NAME') in ('workflow_dispatch', 'push')
@@ -1245,6 +1270,7 @@ def main(site, dry):
         dump(authors_path, authors)
         dump(os.path.join(site, 'data', 'growth.json'), growth_stats(ref_by, rcsb, cols))
         dump(org_path, rcsb)
+        dump(uni_path, dict(sorted(uni.items())))
         dump(tc_path, tc)
         if ms:
             dump(ms_path, ms)
