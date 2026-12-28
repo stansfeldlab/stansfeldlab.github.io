@@ -94426,6 +94426,208 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9etm": {
+  "ref": {
+   "title": "cryoEM structure of the Drosophila melanogaster TOM core complex",
+   "first_published": "2024-12-04",
+   "keywords": [
+    "Complex",
+    "outer membrane",
+    "mitochondria",
+    "membrane protein",
+    "TOM",
+    "translocase"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Ornelas, P.",
+    "Kuehlbrandt, W."
+   ],
+   "resolution": 3.35,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9U4L6",
+       "key": "UniProt|Q9U4L6"
+      }
+     ],
+     "type": "Protein",
+     "description": "Mitochondrial import receptor subunit TOM40"
+    },
+    {
+     "chains": "C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9VZL1",
+       "key": "UniProt|Q9VZL1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Mitochondrial import receptor subunit TOM22"
+    },
+    {
+     "chains": "E,F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q7K036",
+       "key": "UniProt|Q7K036"
+      }
+     ],
+     "type": "Protein",
+     "description": "Mitochondrial import receptor subunit TOM7"
+    },
+    {
+     "chains": "I,J",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8IRD0",
+       "key": "UniProt|Q8IRD0"
+      }
+     ],
+     "type": "Protein",
+     "description": "Mitochondrial import receptor subunit TOM5"
+    },
+    {
+     "chains": "G,H",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q6IGW6",
+       "key": "UniProt|Q6IGW6"
+      }
+     ],
+     "type": "Protein",
+     "description": "Mitochondrial import receptor subunit TOM6"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PLC",
+     "description": "DIUNDECYL PHOSPHATIDYL CHOLINE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure of an ex vivoDrosophila TOM complex determined by single-particle cryoEM.",
+    "journal": "Iucrj",
+    "DOI": "10.1107/S2052252524011011",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "I"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "J"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "I",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 19,
+    "source": "screen"
+   },
+   {
+    "chainID": "J",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 19,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9ewa": {
   "ref": {
    "title": "The sTeLIC pentameric Ligand-Gated Ion Channel (wild-type) in complex with 4-Bromophenethylamine",
