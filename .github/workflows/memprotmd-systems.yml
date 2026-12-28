@@ -19,7 +19,11 @@ name: MemProtMD systems
 # with weekly_run_id a build uses the pose that run accepted (ccd2md -mpin) instead of searching again. Every build's
 # pose is then checked (tools/memprotmd-systems/posecheck.py): one that MemPrO found here is rebuilt once if it is
 # off, keeping the better of the two; one still off is assembled but held (publish.py wants it reviewed by eye).
-run-name: "${{ inputs.fill && 'MemProtMD fill' || 'MemProtMD systems' }}: ${{ inputs.pdb_ids }}"
+# membranes 'physiological' is for entries already published with DPPC: only the physiological system is built, from the
+# entry's own published MemPrO pose and MemPrOD deformations (saved_pose.py; ccd2md -mpin -mdin), so both membranes
+# hold the protein in the same pose and neither prediction is repeated. Its result is added to the published entry
+# (memprotmd-systems-publish.yml with add). Only an asymmetric build that comes out upside down predicts its own.
+run-name: "${{ inputs.fill && 'MemProtMD fill' || inputs.membranes == 'physiological' && 'MemProtMD physiological' || 'MemProtMD systems' }}: ${{ inputs.pdb_ids }}"
 on:
   workflow_dispatch:
     inputs:
@@ -67,6 +71,12 @@ on:
         description: "With cif: the MemProtMD weekly run whose accepted MemPrO poses the builds use (ccd2md -mpin); empty: MemPrO runs in each build"
         required: false
         default: ''
+      membranes:
+        description: "physiological: only that system, for entries published with DPPC, from the pose published with them"
+        required: true
+        default: dppc and physiological
+        type: choice
+        options: [dppc and physiological, physiological]
       patient:
         description: "Second pass: three times the usual limit, for entries that ran out of time"
         type: boolean
@@ -115,6 +125,7 @@ jobs:
           MEMPRO_REF: ${{ inputs.mempro_ref }}
           READY_SOURCE: ${{ inputs.ready_source }}
           BARREL_IDS: ${{ inputs.barrel_ids }}
+          ONLY: ${{ inputs.membranes == 'physiological' }}
           WEEKLY: ${{ inputs.weekly_run_id }}
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -126,6 +137,7 @@ jobs:
           for id in $ids; do [[ "$id" =~ ^[1-9][0-9a-z]{3}$ ]] || { echo "::error::invalid PDB ID $id"; exit 1; }; done
           [ "$(echo "$ids" | wc -l)" -le 20 ] || { echo "::error::at most 20 IDs per run"; exit 1; }
           mkdir -p plan
+          [ "$ONLY" != true ] || [ "$READY_SOURCE" = oxford ] || { echo "::error::membranes 'physiological' is for published entries: leave ready_source and weekly_run_id as they are"; exit 1; }
           if [ -n "$WEEKLY" ]; then       # the accepted poses: plan/pose/<id>/, with the weekly check's decision
             [[ "$WEEKLY" =~ ^[0-9]+$ ]] && [ "$READY_SOURCE" = cif ] || { echo "::error::weekly_run_id is a run number, with ready_source cif"; exit 1; }
             read -r path branch < <(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$WEEKLY" --jq '"\(.path) \(.head_branch)"')
@@ -143,8 +155,12 @@ jobs:
           import csv, json, os, sys
           sys.path[:0] = ['tools/memprotmd-views', 'tools/memprotmd-systems', 'tools/memprotmd-ready',
                           'tools/memprotmd-orientation']
-          import physiological, sweep, membrane_args, orient
+          import physiological, sweep, membrane_args, orient, saved_pose
+          only = os.environ['ONLY'] == 'true'
           storage = dict(sweep.entries('memprotmd/data/index.json'))
+          # entries without a simulation have nothing at Oxford: ready.pdb is made from the CIF, as in their DPPC build
+          if only:
+              storage.update({k[8:]: '' for k in json.load(open('memprotmd/data/index.json'))['pending']})
           # beta-barrels: the site's topology group 'beta' (strands per chain), and any named for new entries
           groups = json.load(open('memprotmd/data/index.json'))['cols']['topology']
           barrels = {k[8:] for g in groups if g[0] == 'beta' for k in g[-1].split()}
@@ -176,11 +192,19 @@ jobs:
               if i not in storage:
                   raise SystemExit(f'{i} is not a MemProtMD entry')
               ns = strands.get(i, '') if mp else ''
-              builds.append({'id': i, 'storage': storage[i], 'membrane': 'dppc', 'expect_flip': '', 'mempro': mp,
-                             'strands': ns})
+              if only:
+                  saved = saved_pose.status(i)
+                  if not saved['ok']:         # (one that has a physiological system already can be rebuilt, to replace it)
+                      rows.append(f"| {i.upper()} | not built | {saved['reason']} | |")
+                      continue
+              else:
+                  builds.append({'id': i, 'storage': storage[i], 'membrane': 'dppc', 'expect_flip': '', 'mempro': mp,
+                                 'strands': ns})
               a = physiological.assign(f'memprotmd/data/entries/pdb_0000{i}.json')
               json.dump(a, open(f'plan/{i}-assignment.json', 'w'), indent=1)
               side = ''
+              if only and a['status'] == 'assigned':
+                  open(f'plan/{i}-physiological-only', 'w').write('from the published pose\n')
               if a['status'] == 'assigned':
                   membrane_args.leaflet_args(a['preset'])       # only presets with a verified source
                   flip = related = ''
@@ -201,6 +225,9 @@ jobs:
                   builds.append({'id': i, 'storage': storage[i], 'membrane': a['preset'], 'expect_flip': flip,
                                  'mempro': mp, 'strands': ns, 'kin': related})
               rows.append(f"| {i.upper()} | {a['preset'] or 'pending'} | {a['reason']} | {side} | {'beta-barrel: MemPrO -mt 24' if mp else ''} |")
+          if not builds:
+              print('::error::nothing to build:\n' + '\n'.join(rows))
+              raise SystemExit(1)
           with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
               f.write('builds=' + json.dumps(builds) + '\n')
           with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as f:
@@ -232,6 +259,7 @@ jobs:
       KIN: ${{ matrix.kin }}
       MEMPRO_EXTRA: ${{ matrix.mempro }}
       BARREL_STRANDS: ${{ matrix.strands }}
+      ONLY: ${{ inputs.membranes == 'physiological' }}
       REF: ${{ inputs.ccd2md_ref }}
       CG2AT_REF: ${{ inputs.cg2at_ref }}
       MEMPRO_REF: ${{ inputs.mempro_ref }}
@@ -387,7 +415,8 @@ jobs:
           }
           build() {   # $1: extra CCD2MD arguments; GROMACS has crashed once with a segmentation fault where the
                       # same input then ran (1QD6, CG2AT's water minimisation): retry that once, from scratch
-            args="$mem $1 -St -mdef -rCGeq"
+            args="$mem $1 -St -rCGeq"
+            case "$1" in *-mdin*) ;; *) args="$args -mdef";; esac      # MemPrOD, unless its result is given
             echo "ccd2at_hdf5 $ID-prepared.pdb $ID.pdb $args" >> command.txt
             for attempt in 1 2; do
               code=0
@@ -413,14 +442,20 @@ jobs:
           case "$MEMPRO_EXTRA" in ""|"-mt 24") ;; *) echo "::error::unexpected MemPrO options $MEMPRO_EXTRA"; exit 1;; esac
           mp=${MEMPRO_EXTRA:+-mp $MEMPRO_EXTRA}      # a beta-barrel: MemPrO from the outer-membrane thickness
           given="$GITHUB_WORKSPACE/plan/pose/$ID"      # the pose the weekly check accepted, if any: used as it is
-          if [ -d "$given" ]; then mp="-mpin $given"; else given=; fi
+          if [ -d "$given" ]; then mp="-mpin $given"; given="$given/oriented_rank_1.pdb.gz $given/info_rank_1.txt"; else given=; fi
+          saved="$GITHUB_WORKSPACE/saved/$ID"           # or the pose and deformations published with the entry
+          if [ "$ONLY" = true ]; then
+            python -I "$GITHUB_WORKSPACE/tools/memprotmd-systems/saved_pose.py" "$ID" "$saved" || { echo "::error::$ID: no published pose"; exit 1; }
+            mp="-mpin $saved -mdin $saved/Rank_1/Deformations"
+            given="$saved/Rank_1/oriented_rank_1.pdb $saved/Rank_1/info_rank_1.txt"
+          fi
           # (under bash -e a plain failing command would end the step here, with no exit.status and no log)
           code=0; build "$mp" || code=$?
           # a beta-barrel can come out of MemPrO's coarse search lying flat in the membrane: count the protein's
           # membrane crossings in the built system, and rebuild once (the search starts afresh) if it has none
           if [ "$code" = 0 ] && [ -n "$MEMPRO_EXTRA" ] && [ -s "$ID.pdb" ]; then
             python -I "$GITHUB_WORKSPACE/tools/memprotmd-systems/crosscheck.py" "$ID.pdb" crosscheck-1.json $BARREL_STRANDS || code=$?
-            if [ "$code" = 0 ] && [ "$(jq -r .ok crosscheck-1.json)" = false ]; then
+            if [ "$code" = 0 ] && [ "$(jq -r .ok crosscheck-1.json)" = false ] && [ "$ONLY" != true ]; then
               echo "::warning::$ID $MEMBRANE: the barrel does not cross the membrane upright ($(jq -r .crossings crosscheck-1.json) crossings, below the minimum); rebuilding once"
               mv trial.log trial-flat.log; keep
               build "$mp" || code=$?
@@ -429,8 +464,12 @@ jobs:
           # An asymmetric membrane must be the right way up: check against the entry's UniProt-decided orientation,
           # and rebuild once turned over (MemPrO -flip, after its own sidedness) if it is upside down
           if [ "$code" = 0 ] && [ -n "$EXPECT_FLIP" ] && [ -s "$ID.pdb" ]; then
-            curl -fsSL --retry 6 --retry-all-errors --retry-delay 15 -o snapshot.pdb \
-              "https://memprotmd.bioch.ox.ac.uk/data/memprotmd/simulations/${STORAGE}_default_dppc/files/structures/web_vis.pdb"
+            if [ -n "$STORAGE" ]; then
+              curl -fsSL --retry 6 --retry-all-errors --retry-delay 15 -o snapshot.pdb \
+                "https://memprotmd.bioch.ox.ac.uk/data/memprotmd/simulations/${STORAGE}_default_dppc/files/structures/web_vis.pdb"
+            else       # no simulation: orient.py decided from the entry's published DPPC system
+              python -I "$GITHUB_WORKSPACE/tools/memprotmd-systems/saved_pose.py" "$ID" --system snapshot.pdb
+            fi
             python -I "$GITHUB_WORKSPACE/tools/memprotmd-systems/sidecheck.py" "$ID.pdb" snapshot.pdb "$EXPECT_FLIP" sidecheck-1.json
             if [ "$(jq -r .ok sidecheck-1.json)" = false ]; then
               echo "::warning::$ID $MEMBRANE: built upside down for its UniProt topology; rebuilding with MemPrO -flip"
@@ -458,7 +497,7 @@ jobs:
           # pose; not after another rebuild, for an asymmetric membrane (built the right way up above), or without
           # the time for a second build. A pose that is still off is recorded, and publish.py holds the entry.
           pose() { python -I "$GITHUB_WORKSPACE/tools/memprotmd-systems/posecheck.py" "${ID}_MemPrO/Rank_1/oriented_rank_1.pdb" \
-                     "${ID}_MemPrO/Rank_1/info_rank_1.txt" "$1" ${given:+--reference "$given/oriented_rank_1.pdb.gz" "$given/info_rank_1.txt"}; }
+                     "${ID}_MemPrO/Rank_1/info_rank_1.txt" "$1" ${given:+--reference $given}; }
           if [ "$code" = 0 ] && [ -s "$ID.pdb" ]; then
             pose posecheck.json || code=$?
             if [ "$code" = 0 ] && [ "$(jq -r .ok posecheck.json)" = false ] && [ -z "$given$EXPECT_FLIP" ] \
@@ -514,6 +553,7 @@ jobs:
           set -euo pipefail
           cd "work/$ID"
           cp ../../versions.txt .
+          [ "$ONLY" != true ] || cp -a "$GITHUB_WORKSPACE/saved/$ID" saved
           python -I "$GITHUB_WORKSPACE/tools/ccd2md-test/verify_output.py" "$ID" . result.json
           pkg=$(python -c 'import ccd2md, os; print(os.path.dirname(ccd2md.__file__))')
           mkdir -p ccd2md-pkg/mdp_files
@@ -557,6 +597,7 @@ jobs:
             work/${{ matrix.id }}/${{ matrix.id }}-author-map.tsv
             work/${{ matrix.id }}/ccd2md-pkg
             work/${{ matrix.id }}/topology
+            work/${{ matrix.id }}/saved
             work/${{ matrix.id }}/${{ matrix.id }}_MemPrO/Rank_1/oriented_rank_1.pdb
             work/${{ matrix.id }}/${{ matrix.id }}_MemPrO/Rank_1/info_rank_1.txt
             work/${{ matrix.id }}/${{ matrix.id }}_MemPrO/Rank_1/Deformations/Deformations.pdb
@@ -635,6 +676,7 @@ jobs:
           path: runs/${{ github.run_id }}
       - name: Publish the entries that pass the checks
         env:
+          ONLY: ${{ inputs.membranes == 'physiological' }}
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
@@ -642,7 +684,8 @@ jobs:
           { echo '### Automatic publishing'; echo '```'; cat sel.txt; echo; cat held.tsv; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           ids=$(jq -r --arg r "$GITHUB_RUN_ID" '.[$r] // [] | join(" ")' sel.json)
           [ -n "$ids" ] || { echo "Nothing to publish."; exit 0; }
+          add=(); [ "$ONLY" != true ] || add=(-f add=true -f add_dataset=ccd2md/physiological)
           # must not contain the words publish.py takes to mean that a person looked at the pose
-          gh workflow run memprotmd-systems-publish.yml --ref main -f systems_run_id="$GITHUB_RUN_ID" -f ids="$ids" \
+          gh workflow run memprotmd-systems-publish.yml --ref main -f systems_run_id="$GITHUB_RUN_ID" -f ids="$ids" "${add[@]}" \
             -f review="Published automatically: passed the fit checks (select_entries.py) and the pose check (posecheck.py); not inspected by eye."
           echo "Publishing: $ids" >> "$GITHUB_STEP_SUMMARY"

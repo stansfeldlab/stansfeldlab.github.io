@@ -10,8 +10,12 @@ mkdir -p out
 for row in $(echo "$BUILDS" | jq -c '[.[] | {id, storage}] | unique | .[]'); do
   id=$(jq -r .id <<< "$row"); storage=$(jq -r .storage <<< "$row")
   ID=$(tr '[:lower:]' '[:upper:]' <<< "$id")
-  dppc="builds/build-$id-dppc"
+  dppc="builds/build-$id-dppc"; given=(--dppc "$dppc")
   preset=$(jq -r 'select(.status=="assigned") | .preset' "plan/$id-assignment.json")
+  if [ -e "plan/$id-physiological-only" ]; then      # added to a published entry, from the pose published with it
+    dppc="builds/build-$id-$preset"; given=(--saved "$dppc/saved")
+    [ -d "$dppc/saved/Rank_1" ] || { echo "| $ID | published | published | published | build missing or failed | |" >> "$GITHUB_STEP_SUMMARY"; continue; }
+  fi
   [ -d "$dppc/${id}_MemPrO" ] || { echo "| $ID | | | DPPC build missing or failed | | |" >> "$GITHUB_STEP_SUMMARY"; continue; }
   for f in versions.txt ccd2md-pkg/mdp_files/em.mdp result.json; do
     [ -s "$dppc/$f" ] || { echo "| $ID | | | DPPC build has no $f | | |" >> "$GITHUB_STEP_SUMMARY"; continue 2; }
@@ -32,9 +36,9 @@ for row in $(echo "$BUILDS" | jq -c '[.[] | {id, storage}] | unique | .[]'); do
     [ -d "builds/build-$id-$preset" ] || extra=()
   fi
   if python3 -I "$(dirname "$0")/assemble.py" "$id" out --cif "$dppc/$id-deposited.cif" \
-      ${ref[@]+"${ref[@]}"} --dppc "$dppc" ${extra[@]+"${extra[@]}"} "${sw[@]}" \
+      ${ref[@]+"${ref[@]}"} "${given[@]}" ${extra[@]+"${extra[@]}"} "${sw[@]}" \
       --ccd2md-dir "$dppc/ccd2md-pkg" --run "$RUN" > "plan/$id-assemble.json" 2> "plan/$id-assemble.err"; then
-    jq -r --arg id "$ID" '"| \($id) | \(.datasets.mempro) | \(.datasets.memprod) | \(.datasets["ccd2md/dppc"]) | \(.datasets["ccd2md/physiological"]) | CA RMSD to \(.reference) \(.ccd2md_dppc.ca_rmsd_to_snapshot) Å |"' \
+    jq -r --arg id "$ID" '"| \($id) | \(.datasets.mempro) | \(.datasets.memprod) | \(.datasets["ccd2md/dppc"]) | \(.datasets["ccd2md/physiological"]) | CA RMSD to \(.reference) \((.ccd2md_dppc // .ccd2md_physiological).ca_rmsd_to_snapshot) Å |"' \
       "plan/$id-assemble.json" >> "$GITHUB_STEP_SUMMARY"
   else
     rm -rf "out/pdb/pdb_0000$id"      # a refused entry leaves nothing to publish

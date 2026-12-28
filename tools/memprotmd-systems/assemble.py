@@ -18,8 +18,14 @@ the website's viewer files and metadata, all 'staged' (the publish workflow mark
 
 Usage: assemble.py ID OUT_ROOT --cif DEPOSITED.cif [--reference web_vis.pdb] --dppc BUILD_DIR
                    [--physiological BUILD_DIR --assignment ASSIGNMENT.json] --software k=v ... --run RUN_URL
+       assemble.py ID OUT_ROOT --cif DEPOSITED.cif [--reference web_vis.pdb] --saved POSE_DIR
+                   --physiological BUILD_DIR --assignment ASSIGNMENT.json --software k=v ... --run RUN_URL
 A BUILD_DIR is a CCD2MD build as the systems workflow keeps it: ID.pdb, ID-prepared.pdb, result.json,
 command.txt, topology/ with topology-unresolved.json and grompp.json (topology.py), and ID_MemPrO/Rank_1/...
+
+With --saved POSE_DIR instead of --dppc (saved_pose.py: the published entry's MemPrO and MemPrOD results), only the
+physiological dataset is laid out, to be added to the published entry (publish.py --add): the others stay 'pending'
+here, and are reported as 'published'.
 """
 import argparse
 import glob
@@ -28,6 +34,7 @@ import json
 import os
 import shutil
 import sys
+import tempfile
 from pathlib import Path
 
 import numpy as np
@@ -139,7 +146,8 @@ def main():
     ap.add_argument('--cif', required=True, type=Path)
     ap.add_argument('--reference', help="the MemProtMD snapshot (web_vis.pdb); a new entry without one is "
                                         "referenced to the prepared protein in MemPrO's frame")
-    ap.add_argument('--dppc', required=True)
+    ap.add_argument('--dppc')
+    ap.add_argument('--saved', help="the published entry's pose (saved_pose.py): only its physiological system is new")
     ap.add_argument('--physiological')
     ap.add_argument('--assignment')
     ap.add_argument('--software', action='append', default=[])
@@ -148,6 +156,8 @@ def main():
     a = ap.parse_args()
     if bool(a.physiological) != bool(a.assignment):
         ap.error('--physiological and --assignment go together')
+    if bool(a.dppc) == bool(a.saved) or (a.saved and not a.physiological):
+        ap.error('give --dppc, or --saved with --physiological')
     key = layout.canonical(a.id)
     ident = key[-4:]
     software = dict(s.split('=', 1) for s in a.software)
@@ -159,33 +169,47 @@ def main():
         if physio.get('entry') != key or physio.get('status') != 'assigned':
             raise ValueError(f'{a.assignment}: not an assigned preset for {key}')
 
-    rank = os.path.join(a.dppc, f'{ident}_MemPrO', 'Rank_1')
-    copy(os.path.join(rank, 'oriented_rank_1.pdb'), os.path.join(entry, 'mempro', 'oriented.pdb'))
-    copy(os.path.join(rank, 'info_rank_1.txt'), os.path.join(entry, 'mempro', 'info_rank_1.txt'))
+    own = os.path.join(a.physiological, f'{ident}_MemPrO', 'Rank_1', 'oriented_rank_1.pdb') if a.physiological else ''
+    builds = {}
+    if a.saved:
+        rank = os.path.join(a.saved, 'Rank_1')
+    else:
+        rank = os.path.join(a.dppc, f'{ident}_MemPrO', 'Rank_1')
+        copy(os.path.join(rank, 'oriented_rank_1.pdb'), os.path.join(entry, 'mempro', 'oriented.pdb'))
+        copy(os.path.join(rank, 'info_rank_1.txt'), os.path.join(entry, 'mempro', 'info_rank_1.txt'))
     dfm = os.path.join(rank, 'Deformations')
-    copy(os.path.join(dfm, 'Deformations.pdb'), os.path.join(entry, 'memprod', 'deformed.pdb'))
-    for f in ('Energy.txt', 'HeadGroup_contacts.pdb'):
-        if os.path.isfile(os.path.join(dfm, f)):
-            copy(os.path.join(dfm, f), os.path.join(entry, 'memprod', 'analysis', f))
-    for f in sorted(glob.glob(os.path.join(dfm, 'Membrane_Data', '*'))):
-        copy(f, os.path.join(entry, 'memprod', 'Membrane_Data', os.path.basename(f)))
-
-    builds = {'ccd2md/dppc': ccd2md_dataset(str(entry), 'ccd2md/dppc', a.dppc, ident, a.ccd2md_dir)}
-    if not passed(builds['ccd2md/dppc']):
-        raise SystemExit(f'{key}: the DPPC build did not pass; nothing assembled for the website')
+    if a.dppc:
+        copy(os.path.join(dfm, 'Deformations.pdb'), os.path.join(entry, 'memprod', 'deformed.pdb'))
+        for f in ('Energy.txt', 'HeadGroup_contacts.pdb'):
+            if os.path.isfile(os.path.join(dfm, f)):
+                copy(os.path.join(dfm, f), os.path.join(entry, 'memprod', 'analysis', f))
+        for f in sorted(glob.glob(os.path.join(dfm, 'Membrane_Data', '*'))):
+            copy(f, os.path.join(entry, 'memprod', 'Membrane_Data', os.path.basename(f)))
+        builds['ccd2md/dppc'] = ccd2md_dataset(str(entry), 'ccd2md/dppc', a.dppc, ident, a.ccd2md_dir)
+        if not passed(builds['ccd2md/dppc']):
+            raise SystemExit(f'{key}: the DPPC build did not pass; nothing assembled for the website')
     if a.physiological:
         builds['ccd2md/physiological'] = ccd2md_dataset(str(entry), 'ccd2md/physiological', a.physiological, ident,
                                                         a.ccd2md_dir)
 
     physio_ok = bool(a.physiological) and passed(builds['ccd2md/physiological'])
-    views, report = web_views.build_views(
-        key, str(entry), os.path.join(a.dppc, f'{ident}-prepared.pdb'), os.path.join(rank, 'oriented_rank_1.pdb'),
-        os.path.join(rank, 'info_rank_1.txt'), os.path.join(dfm, 'Deformations.pdb'), os.path.join(a.dppc, f'{ident}.pdb'),
-        a.reference, os.path.join(a.physiological, f'{ident}.pdb') if physio_ok else None, physio)
+    if a.saved and not physio_ok:
+        raise SystemExit(f'{key}: the physiological build did not pass; nothing to add to the published entry')
+    with tempfile.TemporaryDirectory() as scratch:      # with --saved, only the new system's view is kept
+        views, report = web_views.build_views(
+            key, scratch if a.saved else str(entry), os.path.join(a.dppc or a.physiological, f'{ident}-prepared.pdb'),
+            os.path.join(rank, 'oriented_rank_1.pdb'), os.path.join(rank, 'info_rank_1.txt'),
+            os.path.join(dfm, 'Deformations.pdb'), os.path.join(a.dppc, f'{ident}.pdb') if a.dppc else None,
+            a.reference, os.path.join(a.physiological, f'{ident}.pdb') if physio_ok else None, physio)
+        if a.saved:
+            copy(os.path.join(scratch, 'ccd2md', 'physiological', 'web.pdb'),
+                 os.path.join(entry, 'ccd2md', 'physiological', 'web.pdb'))
 
     for name in layout.DATASETS:
         if name == 'memprotmd/dppc' or (name == 'ccd2md/physiological' and not a.physiological):
             continue
+        if a.saved and name != 'ccd2md/physiological':
+            continue                                    # published already, and left as it is
         meta = docs[name + '/metadata.json']
         files = []
         for p in sorted((entry / name).rglob('*')):
@@ -208,7 +232,8 @@ def main():
                                 'localisation_evidence': physio['evidence'], 'assignment_reason': physio['reason']}
         elif name == 'ccd2md/physiological':
             meta['membrane'] = web_views.physio_membrane(physio, report)
-            own = os.path.join(a.physiological, f'{ident}_MemPrO', 'Rank_1', 'oriented_rank_1.pdb')
+            meta['pose'] = ("the entry's published MemPrO pose and MemPrOD deformations (ccd2md -mpin, -mdin)"
+                            if '-mdin' in builds[name]['command'].splitlines()[-1] else 'predicted in this build')
             meta['mempro_orientation_vs_mempro_dataset'] = (
                 orientation_difference(os.path.join(rank, 'oriented_rank_1.pdb'), own) if os.path.isfile(own) else None)
         docs['metadata.json']['datasets'][name]['status'] = meta['status']
@@ -216,6 +241,8 @@ def main():
         (entry / rel).write_text(json.dumps(doc, indent=2) + '\n')
     layout.check(a.out, key)
     report['datasets'] = {k: v['status'] for k, v in docs['metadata.json']['datasets'].items()}
+    if a.saved:
+        report['datasets'].update({k: 'published' for k in ('mempro', 'memprod', 'ccd2md/dppc')})
     print(json.dumps(report))
 
 
