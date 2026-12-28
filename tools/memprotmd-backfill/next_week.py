@@ -26,6 +26,7 @@ import subprocess
 
 LAST = datetime.date(2026, 7, 29)      # the Wednesday before the weekly pipeline's own coverage
 FIRST = datetime.date(2020, 1, 1)      # the 2020s: where the membrane protein structures are
+MACHINES = 30                          # used at once; GitHub ran 28 of ours together with none waiting (28 Dec 2026)
 ROOM = 2                               # free machines to start a screen: its first half hour or more needs only one
 STALE = 4                              # hours after which a running screen no longer holds the backfill up
 RETRIES = 2
@@ -111,7 +112,7 @@ def main(out, first, weeks):
         left = sum(j[1] != 'completed' for j in mine)
         used += machines(left) if left or not mine else 0     # all built: only assembling or publishing
     dates = wednesdays(datetime.date.fromisoformat(first), LAST)
-    picked, why = choose(dates, tried(runs), busy, 20 - used, weeks)
+    picked, why = choose(dates, tried(runs), busy, MACHINES - used, weeks)
     done = sum(1 for d in dates if any(c == 'success' for c in tried(runs).get(d, [])))
     open(out, 'w').write('\n'.join(picked))
     print(f'{why}. {done} of {len(dates)} weeks from {first} to {LAST} screened; {used} machines busy with builds of new entries.')
