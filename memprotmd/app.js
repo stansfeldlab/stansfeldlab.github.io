@@ -365,12 +365,14 @@
       '<figure class="mascot"><img src="mr-membrane-protein.svg" alt="Mr Membrane Protein, the MemProtMD mascot, standing in a lipid bilayer" loading="lazy" width="1932" height="1740"></figure></section>';
   }
   /* parts of the home page that need more data: the pipeline, What's new, and a finding from the statistics */
+  /* the jobs still being simulated: an entry on the site with only its CCD2MD system is still one of them */
+  function simJobs(s) { return (s.jobs || []).filter(function (j) { var id = canonId(j.id); return !byId[id] || PEND[id]; }); }
   function homeExtras() {
     getJSON('data/status.json').then(function (s) {
-      var n = (s.jobs || []).filter(function (j) { return !byId[canonId(j.id)]; }).length, el = document.getElementById('home-pipe'), el2 = document.getElementById('home-pipe2');
+      var n = simJobs(s).length, el = document.getElementById('home-pipe'), el2 = document.getElementById('home-pipe2');
       if (!n || !el) return;
       el.firstChild.textContent = num(n); el.hidden = false;
-      el2.textContent = num(n) + ' more being simulated'; el2.hidden = false;
+      el2.textContent = num(n) + ' being simulated'; el2.hidden = false;
     }).catch(function () {});
     getJSON('news.json').then(function (items) {
       var el = document.getElementById('home-news'); if (!el) return;
@@ -721,9 +723,8 @@
       var stalled = /(^|&)all(&|=|$)/.test(route.query) ? (s.stalled || []) : [], age = s.written ? Math.floor((Date.now() - new Date(s.written).getTime()) / 864e5) : 0, old = age > 14;
       var nSt = {}; stalled.forEach(function (j) { nSt[j.status] = (nSt[j.status] || 0) + 1; });
       var parts = [['identified', 'identified and waiting to be simulated'], ['simulating', 'stopped during simulation'], ['converting', 'stopped during conversion'], ['analysing', 'stopped during analysis']].filter(function (x) { return nSt[x[0]]; }).map(function (x) { return num(nSt[x[0]]) + ' ' + x[1]; });
-      /* once the status file is old, a job whose entry is already on the site has finished since */
-      var jobs = (s.jobs || []).filter(function (j) { return !(old && byId[shortId(j.id)]); });
-      show('status', '<div class="stack"><div class="pagehead"><h1>Pipeline status</h1><p class="muted" style="max-width:44rem">New membrane protein structures in the PDB are picked up by the MemProtMD pipeline, simulated and analysed. Proteins shown here are in the pipeline, so may not be on the site yet.</p>' +
+      var jobs = simJobs(s);
+      show('status', '<div class="stack"><div class="pagehead"><h1>Pipeline status</h1><p class="muted" style="max-width:44rem">New membrane protein structures in the PDB are picked up by the MemProtMD pipeline, simulated and analysed. The simulations of the proteins shown here are not finished. Those already on the site have a CCD2MD system for now.</p>' +
         (old ? '<p class="panel" role="status" style="max-width:44rem"><strong>The pipeline last reported on ' + esc(fmtDate(s.written)) + '.</strong> It has not reported since, so this page shows where each job stood on that date.</p>' : '') + '</div>' +
         '<input class="field" id="st-q" type="search" placeholder="Filter by PDB code" aria-label="Filter by PDB code" style="max-width:20rem"><h2>' + (old ? 'In progress at the last report' : 'In progress') + '</h2><div class="jobs">' + jobs.map(function (j) {
           var at = STAGES.indexOf(j.status);
