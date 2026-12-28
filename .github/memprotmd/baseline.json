@@ -64630,6 +64630,238 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9cm3": {
+  "ref": {
+   "title": "Cryo-EM structure of Gq-coupled FFA2 in complex with TUG-1375 and compound 187",
+   "first_published": "2025-06-25",
+   "keywords": [
+    "GPCR",
+    "agonist",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, X.",
+    "Tikhonova, I.",
+    "Milligan, G.",
+    "Zhang, C."
+   ],
+   "resolution": 3.06,
+   "entities": [
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O15552",
+       "key": "UniProt|O15552"
+      }
+     ],
+     "type": "Protein",
+     "description": "Free fatty acid receptor 2"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(q) subunit alpha"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PLM",
+     "description": "PALMITIC ACID"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "A1AZC",
+     "description": "4-[(2R,6S)-2,6-dimethylmorpholin-4-yl]-7-(2-fluorobenzene-1-sulfonyl)-2-methyl-5H-pyrrolo[3,2-d]pyrimidin-6-amine"
+    },
+    {
+     "ligand_id": "9UJ",
+     "description": "(2R,4R)-2-(2-chlorophenyl)-3-[4-(3,5-dimethyl-1,2-oxazol-4-yl)phenyl]carbonyl-1,3-thiazolidine-4-carboxylic acid"
+    }
+   ],
+   "primary_citation": {
+    "title": "Allosteric modulation and biased signalling at free fatty acid receptor 2.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-025-09186-6",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9cm7": {
+  "ref": {
+   "title": "Cryo-EM structure of Gi-coupled FFA2 in complex with TUG-1375 and AZ-1729",
+   "first_published": "2025-06-25",
+   "keywords": [
+    "GPCR",
+    "agonist",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, X.",
+    "Tikhonova, I.",
+    "Milligan, G.",
+    "Zhang, C."
+   ],
+   "resolution": 3.29,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O15552",
+       "key": "UniProt|O15552"
+      }
+     ],
+     "type": "Protein",
+     "description": "Free fatty acid receptor 2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "9UJ",
+     "description": "(2R,4R)-2-(2-chlorophenyl)-3-[4-(3,5-dimethyl-1,2-oxazol-4-yl)phenyl]carbonyl-1,3-thiazolidine-4-carboxylic acid"
+    },
+    {
+     "ligand_id": "A1AZB",
+     "description": "N-[(3M)-3-(2-carbamimidamido-4-methyl-1,3-thiazol-5-yl)phenyl]-4-fluorobenzamide"
+    }
+   ],
+   "primary_citation": {
+    "title": "Allosteric modulation and biased signalling at free fatty acid receptor 2.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-025-09186-6",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9cmw": {
   "ref": {
    "title": "The cryo-EM structure of BamACDE complex from Neisseria gonorrhoeae",
@@ -66410,6 +66642,146 @@
     "chainID": "C",
     "type": "membrane spanning",
     "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9dm5": {
+  "ref": {
+   "title": "Product-Bound mannosyltransferase PimE",
+   "first_published": "2025-06-25",
+   "keywords": [
+    "mannosyltransferase",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Liu, Y."
+   ],
+   "resolution": 3.46,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A418LCK8",
+       "key": "UniProt|A0A418LCK8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Mannosyltransferase"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "DSL",
+     "description": "MONO-TRANS, OCTA-CIS DECAPRENYL-PHOSPHATE"
+    },
+    {
+     "ligand_id": "A1A8B",
+     "description": "(2S)-1-{[(S)-{[(1S,2R,3R,4S,5S,6R)-2-[(6-O-hexadecanoyl-beta-L-gulopyranosyl)oxy]-3,4,5-trihydroxy-6-{[beta-D-mannopyranosyl-(1->2)-alpha-D-mannopyranosyl-(1->6)-beta-D-mannopyranosyl-(1->6)-alpha-D-mannopyranosyl]oxy}cyclohexyl]oxy}(hydroxy)phosphoryl]oxy}-3-(hexadecanoyloxy)propan-2-yl 10-methyloctadecanoate"
+    }
+   ],
+   "primary_citation": {
+    "title": "Mechanistic studies of mycobacterial glycolipid biosynthesis by the mannosyltransferase PimE.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-025-57843-1",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9dm7": {
+  "ref": {
+   "title": "mannosyltransferase PimE in complex with Fab_E6",
+   "first_published": "2025-06-25",
+   "keywords": [
+    "mannosyltransferase",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Liu, Y."
+   ],
+   "resolution": 3.02,
+   "entities": [
+    {
+     "chains": "L",
+     "refs": [],
+     "type": "Protein",
+     "description": "Fab_E6 light chain"
+    },
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "Fab_E6 heavy chain"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0ABD7HTP3",
+       "key": "UniProt|A0ABD7HTP3"
+      }
+     ],
+     "type": "Protein",
+     "description": "Mannosyltransferase"
+    }
+   ],
+   "primary_citation": {
+    "title": "Mechanistic studies of mycobacterial glycolipid biosynthesis by the mannosyltransferase PimE.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-025-57843-1",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -79719,6 +80091,135 @@
    }
   ],
   "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9iik": {
+  "ref": {
+   "title": "Cryo-EM structure of BTN2A1-BTN3A1-BTN3A2",
+   "first_published": "2025-06-25",
+   "keywords": [
+    "complex",
+    "immune",
+    "IMMUNE SYSTEM"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Gao, W.",
+    "Zheng, J.",
+    "Zhu, Y.",
+    "Huang, Z."
+   ],
+   "resolution": 4.12,
+   "entities": [
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O00481",
+       "key": "UniProt|O00481"
+      }
+     ],
+     "type": "Protein",
+     "description": "Butyrophilin subfamily 3 member A1"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P78410",
+       "key": "UniProt|P78410"
+      }
+     ],
+     "type": "Protein",
+     "description": "Butyrophilin subfamily 3 member A2"
+    },
+    {
+     "chains": "E,G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q7KYR7",
+       "key": "UniProt|Q7KYR7"
+      }
+     ],
+     "type": "Protein",
+     "description": "Butyrophilin subfamily 2 member A1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "H6P",
+     "description": "(2E)-4-hydroxy-3-methylbut-2-en-1-yl trihydrogen diphosphate"
+    }
+   ],
+   "primary_citation": {
+    "title": "Phosphoantigen-induced inside-out stabilization of butyrophilin receptor complexes drives dimerization-dependent gamma delta TCR activation.",
+    "journal": "Immunity",
+    "DOI": "10.1016/j.immuni.2025.04.012",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "G"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "G",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -107958,6 +108459,88 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9mjb": {
+  "ref": {
+   "title": "Product-Bound mannosyltransferase PimE in complex with Fab",
+   "first_published": "2025-06-25",
+   "keywords": [
+    "Product-bound Mannosyltransferase PimE in complex with Fab",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Liu, Y.",
+    "Mancia, F."
+   ],
+   "resolution": 3.46,
+   "entities": [
+    {
+     "chains": "L",
+     "refs": [],
+     "type": "Protein",
+     "description": "Fab_E6 light chain"
+    },
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "Fab_E6 heavy chain"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0ABD7HTP3",
+       "key": "UniProt|A0ABD7HTP3"
+      }
+     ],
+     "type": "Protein",
+     "description": "Mannosyltransferase"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "DSL",
+     "description": "MONO-TRANS, OCTA-CIS DECAPRENYL-PHOSPHATE"
+    },
+    {
+     "ligand_id": "A1A8B",
+     "description": "(2S)-1-{[(S)-{[(1S,2R,3R,4S,5S,6R)-2-[(6-O-hexadecanoyl-beta-L-gulopyranosyl)oxy]-3,4,5-trihydroxy-6-{[beta-D-mannopyranosyl-(1->2)-alpha-D-mannopyranosyl-(1->6)-beta-D-mannopyranosyl-(1->6)-alpha-D-mannopyranosyl]oxy}cyclohexyl]oxy}(hydroxy)phosphoryl]oxy}-3-(hexadecanoyloxy)propan-2-yl 10-methyloctadecanoate"
+    }
+   ],
+   "primary_citation": {
+    "title": "Mechanistic studies of mycobacterial glycolipid biosynthesis by the mannosyltransferase PimE.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-025-57843-1",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9mk6": {
   "ref": {
    "title": "Cryo-EM structure of human NBCn2 bound to Compound 38J",
@@ -112790,6 +113373,121 @@
     "chainID": "D",
     "type": "membrane spanning",
     "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9ns9": {
+  "ref": {
+   "title": "Cryo-EM structure of Gi-coupled FFA2 in complex with TUG-1375 and compound 187",
+   "first_published": "2025-06-25",
+   "keywords": [
+    "GPCR",
+    "agonist",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, X.",
+    "Tikhonova, I.",
+    "Milligan, G.",
+    "Zhang, C."
+   ],
+   "resolution": 3.3,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O15552",
+       "key": "UniProt|O15552"
+      }
+     ],
+     "type": "Protein",
+     "description": "Free fatty acid receptor 2"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "9UJ",
+     "description": "(2R,4R)-2-(2-chlorophenyl)-3-[4-(3,5-dimethyl-1,2-oxazol-4-yl)phenyl]carbonyl-1,3-thiazolidine-4-carboxylic acid"
+    },
+    {
+     "ligand_id": "A1AZC",
+     "description": "4-[(2R,6S)-2,6-dimethylmorpholin-4-yl]-7-(2-fluorobenzene-1-sulfonyl)-2-methyl-5H-pyrrolo[3,2-d]pyrimidin-6-amine"
+    }
+   ],
+   "primary_citation": {
+    "title": "Allosteric modulation and biased signalling at free fatty acid receptor 2.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-025-09186-6",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -170051,6 +170749,408 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9ud5": {
+  "ref": {
+   "title": "Cryo-EM structure of Na+-translocating NADH-ubiquinone oxidoreductase from Vibrio cholerae reduced by NADH, with bound korormicin A",
+   "first_published": "2025-06-25",
+   "keywords": [
+    "Na+-NQR",
+    "Na+ pump",
+    "oxidoreductase",
+    "inhibitor",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Ishikawa-Fukuda, M.",
+    "Kishikawa, J.",
+    "Kato, T.",
+    "Murai, M."
+   ],
+   "resolution": 2.9,
+   "entities": [
+    {
+     "chains": "F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A5F5Y4",
+       "key": "UniProt|A5F5Y4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Na(+)-translocating NADH-quinone reductase subunit F"
+    },
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A5F5Y5",
+       "key": "UniProt|A5F5Y5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Na(+)-translocating NADH-quinone reductase subunit E"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A5F5Y6",
+       "key": "UniProt|A5F5Y6"
+      }
+     ],
+     "type": "Protein",
+     "description": "Na(+)-translocating NADH-quinone reductase subunit D"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A5F5Y7",
+       "key": "UniProt|A5F5Y7"
+      }
+     ],
+     "type": "Protein",
+     "description": "Na(+)-translocating NADH-quinone reductase subunit C"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A5F5X0",
+       "key": "UniProt|A5F5X0"
+      }
+     ],
+     "type": "Protein",
+     "description": "Na(+)-translocating NADH-quinone reductase subunit B"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A5F5X1",
+       "key": "UniProt|A5F5X1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Na(+)-translocating NADH-quinone reductase subunit A"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "FAD",
+     "description": "FLAVIN-ADENINE DINUCLEOTIDE"
+    },
+    {
+     "ligand_id": "IQT",
+     "description": "Korormicin"
+    },
+    {
+     "ligand_id": "RBF",
+     "description": "RIBOFLAVIN"
+    },
+    {
+     "ligand_id": "FMN",
+     "description": "FLAVIN MONONUCLEOTIDE"
+    },
+    {
+     "ligand_id": "FES",
+     "description": "FE2/S2 (INORGANIC) CLUSTER"
+    },
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    },
+    {
+     "ligand_id": "LMT",
+     "description": "DODECYL-BETA-D-MALTOSIDE"
+    }
+   ],
+   "primary_citation": {
+    "title": "The Na + -pumping mechanism driven by redox reactions in the NADH-quinone oxidoreductase from Vibrio cholerae relies on dynamic conformational changes.",
+    "journal": "Biorxiv",
+    "DOI": "10.1101/2025.06.01.656757",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 9,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9uda": {
+  "ref": {
+   "title": "Cryo-EM structure of Na+-translocating NADH-ubiquinone oxidoreductase NqrB-G141A mutant from Vibrio cholerae reduced by NADH, with bound korormicin A, stable state",
+   "first_published": "2025-06-25",
+   "keywords": [
+    "Na+-NQR",
+    "Na+ pump",
+    "oxidoreductase",
+    "inhibitor",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Ishikawa-Fukuda, M.",
+    "Kishikawa, J.",
+    "Kato, T.",
+    "Murai, M."
+   ],
+   "resolution": 2.61,
+   "entities": [
+    {
+     "chains": "F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A5F5Y4",
+       "key": "UniProt|A5F5Y4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Na(+)-translocating NADH-quinone reductase subunit F"
+    },
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A5F5Y5",
+       "key": "UniProt|A5F5Y5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Na(+)-translocating NADH-quinone reductase subunit E"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A5F5Y6",
+       "key": "UniProt|A5F5Y6"
+      }
+     ],
+     "type": "Protein",
+     "description": "Na(+)-translocating NADH-quinone reductase subunit D"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A5F5Y7",
+       "key": "UniProt|A5F5Y7"
+      }
+     ],
+     "type": "Protein",
+     "description": "Na(+)-translocating NADH-quinone reductase subunit C"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A5F5X0",
+       "key": "UniProt|A5F5X0"
+      }
+     ],
+     "type": "Protein",
+     "description": "Na(+)-translocating NADH-quinone reductase subunit B"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A5F5X1",
+       "key": "UniProt|A5F5X1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Na(+)-translocating NADH-quinone reductase subunit A"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "FMN",
+     "description": "FLAVIN MONONUCLEOTIDE"
+    },
+    {
+     "ligand_id": "IQT",
+     "description": "Korormicin"
+    },
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    },
+    {
+     "ligand_id": "FES",
+     "description": "FE2/S2 (INORGANIC) CLUSTER"
+    },
+    {
+     "ligand_id": "FAD",
+     "description": "FLAVIN-ADENINE DINUCLEOTIDE"
+    },
+    {
+     "ligand_id": "RBF",
+     "description": "RIBOFLAVIN"
+    }
+   ],
+   "primary_citation": {
+    "title": "The Na + -pumping mechanism driven by redox reactions in the NADH-quinone oxidoreductase from Vibrio cholerae relies on dynamic conformational changes.",
+    "journal": "Biorxiv",
+    "DOI": "10.1101/2025.06.01.656757",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 9,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9ugl": {
   "ref": {
    "title": "Cryo-EM structure of 5-HT2CR.",
@@ -186004,6 +187104,204 @@
    }
   ],
   "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9uuu": {
+  "ref": {
+   "title": "Cryo-EM structure of Na+-translocating NADH-ubiquinone oxidoreductase from Vibrio cholerae reduced by NADH",
+   "first_published": "2025-06-25",
+   "keywords": [
+    "Na+-NQR",
+    "Na+ pump",
+    "oxidoreductase",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Ishikawa-Fukuda, M.",
+    "Kishikawa, J.",
+    "Kato, T.",
+    "Murai, M."
+   ],
+   "resolution": 3.17,
+   "entities": [
+    {
+     "chains": "F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A5F5Y4",
+       "key": "UniProt|A5F5Y4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Na(+)-translocating NADH-quinone reductase subunit F"
+    },
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A5F5Y5",
+       "key": "UniProt|A5F5Y5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Na(+)-translocating NADH-quinone reductase subunit E"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A5F5Y6",
+       "key": "UniProt|A5F5Y6"
+      }
+     ],
+     "type": "Protein",
+     "description": "Na(+)-translocating NADH-quinone reductase subunit D"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A5F5Y7",
+       "key": "UniProt|A5F5Y7"
+      }
+     ],
+     "type": "Protein",
+     "description": "Na(+)-translocating NADH-quinone reductase subunit C"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A5F5X0",
+       "key": "UniProt|A5F5X0"
+      }
+     ],
+     "type": "Protein",
+     "description": "Na(+)-translocating NADH-quinone reductase subunit B"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A5F5X1",
+       "key": "UniProt|A5F5X1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Na(+)-translocating NADH-quinone reductase subunit A"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    },
+    {
+     "ligand_id": "RBF",
+     "description": "RIBOFLAVIN"
+    },
+    {
+     "ligand_id": "FMN",
+     "description": "FLAVIN MONONUCLEOTIDE"
+    },
+    {
+     "ligand_id": "NAI",
+     "description": "1,4-DIHYDRONICOTINAMIDE ADENINE DINUCLEOTIDE"
+    },
+    {
+     "ligand_id": "FAD",
+     "description": "FLAVIN-ADENINE DINUCLEOTIDE"
+    },
+    {
+     "ligand_id": "FES",
+     "description": "FE2/S2 (INORGANIC) CLUSTER"
+    }
+   ],
+   "primary_citation": {
+    "title": "The Na + -pumping mechanism driven by redox reactions in the NADH-quinone oxidoreductase from Vibrio cholerae relies on dynamic conformational changes.",
+    "journal": "Biorxiv",
+    "DOI": "10.1101/2025.06.01.656757",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
