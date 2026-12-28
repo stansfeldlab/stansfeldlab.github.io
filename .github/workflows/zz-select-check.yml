@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        k: [0]
+        k: [0, 1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v5
         with:
@@ -23,4 +23,4 @@ jobs:
           sparse-checkout-cone-mode: false
       - run: pip install -q --break-system-packages numpy scipy pyyaml matplotlib
       - env: { GH_TOKEN: '${{ github.token }}', K: '${{ matrix.k }}' }
-        run: python3 zz/pic.py 52180719663:9p1u; python3 zz/st.py
+        run: python3 zz/cmp2.py
