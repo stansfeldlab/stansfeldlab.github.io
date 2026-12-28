@@ -63487,6 +63487,98 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8zlb": {
+  "ref": {
+   "title": "EB bound state of hPAC",
+   "first_published": "2025-07-23",
+   "keywords": [
+    "hPAC",
+    "EVANS BLUE",
+    "STRUCTUAL PROTEIN",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Su, N.",
+    "Chen, X."
+   ],
+   "resolution": 3.85,
+   "entities": [
+    {
+     "chains": "A,B,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9H813",
+       "key": "UniProt|Q9H813"
+      }
+     ],
+     "type": "Protein",
+     "description": "Proton-activated chloride channel"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "IZ8",
+     "description": "4-azanyl-6-[[4-[4-[(~{E})-(8-azanyl-1-oxidanyl-5,7-disulfo-naphthalen-2-yl)diazenyl]-3-methyl-phenyl]-2-methyl-phenyl]diazenyl]-5-oxidanyl-naphthalene-1,3-disulfonic acid"
+    }
+   ],
+   "primary_citation": {
+    "title": "Discovery and structural basis of endogenous and exogenous inhibitors of the proton-activated-chloride channel.",
+    "journal": "Cell Rep",
+    "DOI": "10.1016/j.celrep.2025.115998",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8zor": {
   "ref": {
    "title": "Cryo-EM structure of bicarbonate transporter SbtA in complex with PII-like signaling protein SbtB (T-loop truncation) from Synechocystis sp. PCC 6803",
@@ -68978,6 +69070,104 @@
    }
   ],
   "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9hiv": {
+  "ref": {
+   "title": "BamADG components of the Bacteroides thetaiotaomicron BAM machinery",
+   "first_published": "2025-08-27",
+   "keywords": [
+    "Outer membrane protein biogenesis",
+    "Beta-barrel assembly machinery",
+    "BAM",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Silale, A.",
+    "van den Berg, B."
+   ],
+   "resolution": 3.46,
+   "entities": [
+    {
+     "chains": "F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q89ZL0",
+       "key": "UniProt|Q89ZL0"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8AA92",
+       "key": "UniProt|Q8AA92"
+      }
+     ],
+     "type": "Protein",
+     "description": "Lipoprotein protein, putative"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8A1E1",
+       "key": "UniProt|Q8A1E1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure of a distinct beta-barrel assembly machinery complex in the Bacteroidota.",
+    "journal": "Nat Microbiol",
+    "DOI": "10.1038/s41564-025-02132-2",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "F"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 12,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 14,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -77399,6 +77589,350 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9jxh": {
+  "ref": {
+   "title": "Cryo-EM structure of human XPR1 in complex with InsP8",
+   "first_published": "2025-08-27",
+   "keywords": [
+    "phosphate channel",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wang, X.",
+    "Bai, Z.",
+    "Wallis, C.",
+    "Wang, H.",
+    "Han, Y.",
+    "Jin, R.",
+    "Lei, M.",
+    "Gu, C.",
+    "Jessen, H.",
+    "Shears, S.",
+    "Sun, Y.",
+    "Corry, B.",
+    "Zhang, Y."
+   ],
+   "resolution": 3.15,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9UBH6",
+       "key": "UniProt|Q9UBH6"
+      }
+     ],
+     "type": "Protein",
+     "description": "Solute carrier family 53 member 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "I8P",
+     "description": "(1R,3S,4R,5S,6R)-2,4,5,6-tetrakis(phosphonooxy)cyclohexane-1,3-diyl bis[trihydrogen (diphosphate)]"
+    }
+   ],
+   "primary_citation": {
+    "title": "KIDINS220 and InsP8 safeguard the stepwise regulation of phosphate exporter XPR1.",
+    "journal": "Mol.Cell",
+    "DOI": "10.1016/j.molcel.2025.08.003",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9jxi": {
+  "ref": {
+   "title": "Cryo-EM structure of human XPR1 with InsP8 in an 'arch-like' intermediate state of the SPX domain",
+   "first_published": "2025-08-27",
+   "keywords": [
+    "phosphate channel;phosphate exporter;PFBC",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wang, X.",
+    "Bai, Z.",
+    "Wallis, C.",
+    "Wang, H.",
+    "Han, Y.",
+    "Jin, R.",
+    "Lei, M.",
+    "Gu, C.",
+    "Jessen, H.",
+    "Shears, S.",
+    "Sun, Y.",
+    "Corry, B.",
+    "Zhang, Y."
+   ],
+   "resolution": 3.31,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9UBH6",
+       "key": "UniProt|Q9UBH6"
+      }
+     ],
+     "type": "Protein",
+     "description": "Solute carrier family 53 member 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "I8P",
+     "description": "(1R,3S,4R,5S,6R)-2,4,5,6-tetrakis(phosphonooxy)cyclohexane-1,3-diyl bis[trihydrogen (diphosphate)]"
+    }
+   ],
+   "primary_citation": {
+    "title": "KIDINS220 and InsP8 safeguard the stepwise regulation of phosphate exporter XPR1.",
+    "journal": "Mol.Cell",
+    "DOI": "10.1016/j.molcel.2025.08.003",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9jxn": {
+  "ref": {
+   "title": "Cryo-EM structure of human XPR1-R459C",
+   "first_published": "2025-08-27",
+   "keywords": [
+    "phosphate channel;phosphate exporter;PFBC",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wang, X.",
+    "Bai, Z.",
+    "Wallis, C.",
+    "Wang, H.",
+    "Han, Y.",
+    "Jin, R.",
+    "Lei, M.",
+    "Gu, C.",
+    "Jessen, H.",
+    "Shears, S.",
+    "Sun, Y.",
+    "Corry, B.",
+    "Zhang, Y."
+   ],
+   "resolution": 3.12,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9UBH6",
+       "key": "UniProt|Q9UBH6"
+      }
+     ],
+     "type": "Protein",
+     "description": "Solute carrier family 53 member 1"
+    }
+   ],
+   "primary_citation": {
+    "title": "KIDINS220 and InsP8 safeguard the stepwise regulation of phosphate exporter XPR1.",
+    "journal": "Mol.Cell",
+    "DOI": "10.1016/j.molcel.2025.08.003",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 9,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 9,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9jxo": {
+  "ref": {
+   "title": "Cryo-EM structure of human XPR1-G621A",
+   "first_published": "2025-08-27",
+   "keywords": [
+    "phosphate channel;phosphate exporter;PFBC",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wang, X.",
+    "Bai, Z.",
+    "Wallis, C.",
+    "Wang, H.",
+    "Han, Y.",
+    "Jin, R.",
+    "Lei, M.",
+    "Gu, C.",
+    "Jessen, H.",
+    "Shears, S.",
+    "Sun, Y.",
+    "Corry, B.",
+    "Zhang, Y."
+   ],
+   "resolution": 3.48,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9UBH6",
+       "key": "UniProt|Q9UBH6"
+      }
+     ],
+     "type": "Protein",
+     "description": "Solute carrier family 53 member 1"
+    }
+   ],
+   "primary_citation": {
+    "title": "KIDINS220 and InsP8 safeguard the stepwise regulation of phosphate exporter XPR1.",
+    "journal": "Mol.Cell",
+    "DOI": "10.1016/j.molcel.2025.08.003",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9jxz": {
   "ref": {
    "title": "V gamma9 V delta2 TCR and CD3 complex",
@@ -78063,6 +78597,135 @@
     "chainID": "n",
     "type": "membrane spanning",
     "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9k07": {
+  "ref": {
+   "title": "Cryo-EM structure of the DSO-5a-bound human BRS3-Gq complex",
+   "first_published": "2025-08-27",
+   "keywords": [
+    "DSO-5a",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Li, J.",
+    "Li, C.",
+    "Zhou, Q.",
+    "Han, W.",
+    "Fang, M.",
+    "Xu, Y.",
+    "Mai, Y.",
+    "Cui, J.",
+    "Xu, H.",
+    "Zhang, Y.",
+    "Yin, W.",
+    "Wang, M."
+   ],
+   "resolution": 2.83,
+   "entities": [
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody-35"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63212",
+       "key": "UniProt|P63212"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P54311",
+       "key": "UniProt|P54311"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "E",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-2,Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P32247",
+       "key": "UniProt|P32247"
+      },
+      {
+       "db": "UniProt",
+       "accession": "Q9GV45",
+       "key": "UniProt|Q9GV45"
+      }
+     ],
+     "type": "Protein",
+     "description": "Bombesin receptor subtype-3,Oplophorus-luciferin 2-monooxygenase catalytic subunit"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1EL6",
+     "description": "[(1~{S})-1-[1,4-dimethoxy-8-nitroso-5-(oxidanylamino)naphthalen-2-yl]-2,2-dimethyl-but-3-enyl] furan-2-carboxylate"
+    }
+   ],
+   "primary_citation": {
+    "title": "Divergent activation patterns of BRS3 revealed by two Chinese herb-derived agonists.",
+    "journal": "Acta Pharm Sin B",
+    "DOI": "10.1016/j.apsb.2025.06.025",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -98232,6 +98895,153 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9mhe": {
+  "ref": {
+   "title": "Native tagless Lassa virus spike complex bound to ARN-75039 at pH 8.0",
+   "first_published": "2025-08-27",
+   "keywords": [
+    "Spike complex",
+    "VIRAL PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Cohen-Dvashi, H.",
+    "Katz, M.",
+    "Diskin, R."
+   ],
+   "resolution": 2.01,
+   "entities": [
+    {
+     "chains": "E,G,L",
+     "refs": [],
+     "type": "Protein",
+     "description": "12.1F Light chain"
+    },
+    {
+     "chains": "D,F,H",
+     "refs": [],
+     "type": "Protein",
+     "description": "12.1F Heavy chain"
+    },
+    {
+     "chains": "A,B,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P08669",
+       "key": "UniProt|P08669"
+      }
+     ],
+     "type": "Protein",
+     "description": "Glycoprotein G1"
+    },
+    {
+     "chains": "a,b,c",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P08669",
+       "key": "UniProt|P08669"
+      }
+     ],
+     "type": "Protein",
+     "description": "Glycoprotein G2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "UNX",
+     "description": "UNKNOWN ATOM OR ION"
+    },
+    {
+     "ligand_id": "A1BK9",
+     "description": "(4S)-3-(4-tert-butoxyphenyl)-7-methyl-6-{4-[(propan-2-yl)oxy]phenyl}imidazo[1,2-a]pyridine"
+    }
+   ],
+   "primary_citation": {
+    "title": "pH-induced conformational changes and inhibition of the Lassa virus spike complex.",
+    "journal": "Cell Host Microbe",
+    "DOI": "10.1016/j.chom.2025.07.020",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "b"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "c"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "b",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "c",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9mix": {
   "ref": {
    "title": "Cryo-EM structure of human NBCn2",
@@ -98310,6 +99120,294 @@
    }
   ],
   "added": "2026-12-26",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9miy": {
+  "ref": {
+   "title": "Focused reconstruction of the transmembrane region of the Lassa virus spike complex",
+   "first_published": "2025-08-27",
+   "keywords": [
+    "Spike complex",
+    "VIRAL PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Katz, M.",
+    "Cohen-Dvashi, H.",
+    "Diskin, R."
+   ],
+   "resolution": 2.72,
+   "entities": [
+    {
+     "chains": "a,b,c",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P08669",
+       "key": "UniProt|P08669"
+      }
+     ],
+     "type": "Protein",
+     "description": "Glycoprotein G2"
+    },
+    {
+     "chains": "A,B,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P08669",
+       "key": "UniProt|P08669"
+      }
+     ],
+     "type": "Protein",
+     "description": "Pre-glycoprotein polyprotein GP complex"
+    }
+   ],
+   "primary_citation": {
+    "title": "pH-induced conformational changes and inhibition of the Lassa virus spike complex.",
+    "journal": "Cell Host Microbe",
+    "DOI": "10.1016/j.chom.2025.07.020",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "b"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "a"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "c"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "b",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "a",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "c",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9mj1": {
+  "ref": {
+   "title": "Native tagless Lassa virus spike complex bound at pH 8.0",
+   "first_published": "2025-08-27",
+   "keywords": [
+    "Spike complex",
+    "VIRAL PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Katz, M.",
+    "Cohen-Dvashi, H.",
+    "Diskin, R."
+   ],
+   "resolution": 1.9,
+   "entities": [
+    {
+     "chains": "E,G,L",
+     "refs": [],
+     "type": "Protein",
+     "description": "12.1F Light chain"
+    },
+    {
+     "chains": "D,F,H",
+     "refs": [],
+     "type": "Protein",
+     "description": "12.1F Heavy chain"
+    },
+    {
+     "chains": "A,B,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P08669",
+       "key": "UniProt|P08669"
+      }
+     ],
+     "type": "Protein",
+     "description": "Glycoprotein G1"
+    },
+    {
+     "chains": "a,b,c",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P08669",
+       "key": "UniProt|P08669"
+      }
+     ],
+     "type": "Protein",
+     "description": "Glycoprotein G2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "UNX",
+     "description": "UNKNOWN ATOM OR ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "pH-induced conformational changes and inhibition of the Lassa virus spike complex.",
+    "journal": "Cell Host Microbe",
+    "DOI": "10.1016/j.chom.2025.07.020",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "a"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "b"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "c"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "a",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "b",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "c",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -111555,6 +112653,93 @@
     "chainID": "D",
     "type": "membrane spanning",
     "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9oq0": {
+  "ref": {
+   "title": "Structure of the sweet receptor bound to sucralose in the compact state, transmembrane domain",
+   "first_published": "2025-08-27",
+   "keywords": [
+    "Membrane protein",
+    "GPCR",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wang, H.",
+    "Chen, X.",
+    "Dai, Y.",
+    "Lee, C.H."
+   ],
+   "resolution": 3.67,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q925D8",
+       "key": "UniProt|Q925D8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Taste receptor type 1 member 3"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8TE23",
+       "key": "UniProt|Q8TE23"
+      }
+     ],
+     "type": "Protein",
+     "description": "Taste receptor type 1 member 2"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure and activation mechanism of human sweet taste receptor.",
+    "journal": "Cell Res.",
+    "DOI": "10.1038/s41422-025-01156-x",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
     "tm_beta": 0,
     "source": "screen"
    }
