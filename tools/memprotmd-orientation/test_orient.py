@@ -57,5 +57,14 @@ class BuiltSystemTest(unittest.TestCase):
         self.assertIn('no built system', r['reason'])
 
 
+class LigandDomainTest(unittest.TestCase):
+    def test_height_of_the_marked_domain(self):
+        rec = {'P': {'features': [{'type': 'Domain', 'description': orient.LIGAND_DOMAIN + ' domain',
+                                   'location': {'start': {'value': 10}, 'end': {'value': 12}}}]}, 'Q': {}}
+        chains = [{'accession': 'P', 'depths': {9: 0.0, 10: -40.0, 11: -42.0, 12: -44.0, 13: 5.0}},
+                  {'accession': 'Q', 'depths': {10: 99.0}}]
+        self.assertEqual(orient.ligand_domain(chains, rec), (3, -42.0))
+
+
 if __name__ == '__main__':
     unittest.main()

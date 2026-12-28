@@ -39,6 +39,8 @@ from mempro.topology import AA_RESNAMES as AA
 MIN_DOMAINS = 2
 MIN_COVERAGE = 0.5
 UNANIMOUS_DOMAINS = 8
+LIGAND_DOMAIN = 'Neurotransmitter-gated ion-channel ligand-binding'
+LIGAND_RESIDUES = 60   # of it matched, at least, with their median outside the membrane
 BREAK = 4.3      # A between neighbouring backbone beads: a new chain or a gap
 
 
@@ -75,6 +77,16 @@ def pieces(xyz):
     return out
 
 
+def ligand_domain(chains, records):
+    """(residues, median height) of the Cys-loop receptors' ligand-binding domain, over all chains. UniProt names the
+    domain even where it gives no topology (Alka, DEG-3/DES-2, RDL, ELIC), and it is always outside the cell."""
+    z = [h for c in chains for f in records[c['accession']].get('features', [])
+         if f.get('type') == 'Domain' and str(f.get('description', '')).startswith(LIGAND_DOMAIN)
+         for p, h in c['depths'].items()
+         if (f['location']['start'].get('value') or 0) <= p <= (f['location']['end'].get('value') or 0)]
+    return len(z), round(float(np.median(z)), 1) if z else None
+
+
 def uniprot_call(names, xyz, records, half):
     """({accession: ..., domains}, counts): UniProt's topology scored over the chains found in the backbone, as
     orient.py does it. Consecutive pieces matched to the same entry at increasing positions are one chain."""
@@ -108,6 +120,7 @@ def uniprot_call(names, xyz, records, half):
                                  'median_z': x['median_z'], 'result': x['result']} for x in r]})
     counts = {k: sum(x['result'] == k for x in rows) for k in ('agree', 'conflict', 'excluded')}
     counts['membrane_coverage'] = round(scored / inside, 2) if inside else 0.0
+    counts['ligand_domain'] = ligand_domain(chains, records)
     return out, counts
 
 
@@ -145,6 +158,11 @@ def decide(cif, oriented, info):
                              f'scored chains hold {cover:.0%} of the residues within the membrane{how}')
         if side and not warning and (side < 0) != flip:
             record['review'] = "MemPrO's rules decide the other way: " + '; '.join(reasons)
+        return record
+    n, height = counts.get('ligand_domain', (0, None))
+    if n >= LIGAND_RESIDUES and abs(height) > half:         # as orient.py decides it
+        record.update(flip=height < 0, side_evidence='uniprot',
+                      reason=f'ligand-binding domain of a Cys-loop receptor ({n} residues) at {height} A: it is outside the cell')
         return record
     why = ('UniProt domains disagree' if agree and conflict else
            f'UniProt covers {cover:.0%} of the residues within the membrane' if total >= MIN_DOMAINS else
