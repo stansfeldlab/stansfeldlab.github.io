@@ -34,7 +34,7 @@ on:
       ccd2md_ref:
         description: CCD2AT tag or commit to install
         required: true
-        default: 18c896ddb6ba409cb4b69c8d0bf594d74822fb44    # v1.6.0 with -mpin/-mdin and the box for the turned protein (CCD2AT PRs 36, 38, 41, 42: MemPrO's own search, as the weekly screen)
+        default: 9349ca0250158a435038ed60e2b6cdfac619ec30    # v1.6.0 with -mpin/-mdin, -mzin (PR 43) and the box for the turned protein (CCD2AT PRs 36, 38, 41, 42: MemPrO's own search, as the weekly screen)
       cg2at_ref:
         description: cg2at-lite version from PyPI
         required: true
@@ -149,6 +149,7 @@ jobs:
                 || { echo "::error::run $WEEKLY has no accepted MemPrO pose of $id"; exit 1; }
               mkdir -p "plan/pose/$id"
               cp "$from"/{oriented_rank_1.pdb.gz,info_rank_1.txt,insertion.json} "plan/pose/$id/"
+              [ ! -d "$from/martinize" ] || cp -r "$from/martinize" "plan/pose/$id/"     # screens since 28 December 2026
             done
           fi
           IDS="$ids" python3 -I - <<'EOF'
@@ -415,7 +416,7 @@ jobs:
           }
           build() {   # $1: extra CCD2MD arguments; GROMACS has crashed once with a segmentation fault where the
                       # same input then ran (1QD6, CG2AT's water minimisation): retry that once, from scratch
-            args="$mem $1 -St -rCGeq"
+            args="$mem $1${mz:+ -mzin $mz} -St -rCGeq"
             case "$1" in *-mdin*) ;; *) args="$args -mdef";; esac      # MemPrOD, unless its result is given
             echo "ccd2at_hdf5 $ID-prepared.pdb $ID.pdb $args" >> command.txt
             for attempt in 1 2; do
@@ -430,6 +431,11 @@ jobs:
                 echo "::warning::$ID $MEMBRANE: GROMACS segmentation fault; retrying once"
                 mv trial.log "trial-segfault-$(date +%s).log"; keep; continue
               fi
+              if [ "$code" != 0 ] && [ -n "$mz" ] && [ "$attempt" = 1 ] && grep -q '^ERROR:.*-mzin/--martinize_input' trial.log; then
+                echo "::warning::$ID $MEMBRANE: $(grep -m1 '^ERROR:.*-mzin' trial.log | cut -c1-300); running martinize2 instead"
+                mv trial.log trial-martinize.log; keep; args="${args/ -mzin $mz/}"; mz=
+                echo "ccd2at_hdf5 $ID-prepared.pdb $ID.pdb $args" >> command.txt; continue
+              fi
               if [ -e stalled ] && [ "$attempt" = 1 ] && [ "$SECONDS" -lt $(((285 - LIMIT) * 60)) ]; then
                 echo "::warning::$ID $MEMBRANE: GROMACS stalled; retrying once"
                 mv trial.log "trial-stalled-$(date +%s).log"; keep; continue
@@ -442,10 +448,12 @@ jobs:
           case "$MEMPRO_EXTRA" in ""|"-mt 24") ;; *) echo "::error::unexpected MemPrO options $MEMPRO_EXTRA"; exit 1;; esac
           mp=${MEMPRO_EXTRA:+-mp $MEMPRO_EXTRA}      # a beta-barrel: MemPrO from the outer-membrane thickness
           given="$GITHUB_WORKSPACE/plan/pose/$ID"      # the pose the weekly check accepted, if any: used as it is
-          if [ -d "$given" ]; then mp="-mpin $given"; given="$given/oriented_rank_1.pdb.gz $given/info_rank_1.txt"; else given=; fi
+          mz=                                       # martinize2's output for this protein, where it was kept
+          if [ -d "$given" ]; then [ ! -d "$given/martinize" ] || mz="$given/martinize"; mp="-mpin $given"; given="$given/oriented_rank_1.pdb.gz $given/info_rank_1.txt"; else given=; fi
           saved="$GITHUB_WORKSPACE/saved/$ID"           # or the pose and deformations published with the entry
           if [ "$ONLY" = true ]; then
             python -I "$GITHUB_WORKSPACE/tools/memprotmd-systems/saved_pose.py" "$ID" "$saved" || { echo "::error::$ID: no published pose"; exit 1; }
+            [ ! -d "$saved/martinize" ] || mz="$saved/martinize"
             mp="-mpin $saved -mdin $saved/Rank_1/Deformations"
             given="$saved/Rank_1/oriented_rank_1.pdb $saved/Rank_1/info_rank_1.txt"
           fi
@@ -594,6 +602,7 @@ jobs:
             work/${{ matrix.id }}/${{ matrix.id }}.pdb
             work/${{ matrix.id }}/topol.top
             work/${{ matrix.id }}/*.itp
+            work/${{ matrix.id }}/${{ matrix.id }}_proteinCG.*
             work/${{ matrix.id }}/${{ matrix.id }}-author-map.tsv
             work/${{ matrix.id }}/ccd2md-pkg
             work/${{ matrix.id }}/topology

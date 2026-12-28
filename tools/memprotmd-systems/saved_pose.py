@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""The orientation and membrane deformation published with an entry, as folders for ccd2md -mpin and -mdin.
+"""The orientation and membrane deformation published with an entry, as folders for ccd2md -mpin and -mdin, and
+martinize2's output for -mzin where the entry has it (builds since 28 December 2026).
 
 A physiological system added to a published entry (memprotmd-systems.yml, membranes 'physiological') starts from the
 entry's own MemPrO pose and MemPrOD deformations, which its DPPC system was built in, instead of predicting both again:
@@ -7,7 +8,8 @@ the two membranes then hold the protein in the same pose, and only the membrane 
 protein is the same (residues, chain order, backbone within 2 A) and that the deformations are for that pose.
 
 OUT/Rank_1/ gets oriented_rank_1.pdb, info_rank_1.txt and Deformations/ (Deformations.pdb, Membrane_Data/, Energy.txt,
-HeadGroup_contacts.pdb where there are any), named as MemPrO and MemPrOD name them; every file is checked against the
+HeadGroup_contacts.pdb where there are any), named as MemPrO and MemPrOD name them, and OUT/martinize/ the
+coarse-grained protein, its topology and molecule files, if they were kept; every file is checked against the
 size and SHA-256 its dataset records. The entry's mempro, memprod and ccd2md/dppc datasets must all be validated.
 
 Usage: saved_pose.py ID OUT            download the pose
@@ -49,6 +51,8 @@ def fetch(url):
 
 def target(dataset, path):
     """Where a dataset's file goes under Rank_1, or None when ccd2md does not need it."""
+    if dataset == 'mempro' and path.startswith('martinize/'):
+        return '../' + path
     if dataset == 'memprod' and path.startswith('Membrane_Data/'):
         return 'Deformations/' + path
     return NAMES.get((dataset, path))
@@ -94,7 +98,7 @@ def pose(ident, out, get=fetch):
     if not any(n.startswith('Deformations/Membrane_Data/') for n in files):
         raise SystemExit(f'{ident}: the entry has no Membrane_Data from MemPrOD')
     for name, body in files.items():
-        path = os.path.join(out, 'Rank_1', name)
+        path = os.path.normpath(os.path.join(out, 'Rank_1', name))
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, 'wb') as f:
             f.write(body)

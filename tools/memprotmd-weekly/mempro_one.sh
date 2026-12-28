@@ -4,7 +4,8 @@
 # mempro -f CG -res <PTM residues> with the Martini parameters CCD2MD points it at), then insertion.py's decision.
 # A beta-barrel (BARREL=1) uses MemPrO's outer-membrane thickness, -mt 24.
 # Writes OUT/ID/: ID.cif, ready.pdb, ready.json, prepared.pdb, info_rank_1.txt, oriented_rank_1.pdb.gz,
-# sidedness.json, insertion.json, log.txt; or error.txt with the stage that failed.
+# sidedness.json, insertion.json, log.txt, and martinize/ (martinize2's output, gzipped: the build takes it with ccd2md
+# -mzin rather than run martinize2 again, which can hang on a large complex); or error.txt with the stage that failed.
 # Usage: mempro_one.sh ID BARREL OUT TOOLS
 set -uo pipefail
 ID=$1; BARREL=$2; OUT=$3/$1; TOOLS=$4
@@ -34,4 +35,5 @@ python -I "$TOOLS/memprotmd-weekly/sidedness.py" "$ID.cif" mp/Rank_1/oriented_ra
 cp mp/Rank_1/info_rank_1.txt "$OUT/"; gzip -c oriented.pdb > "$OUT/oriented_rank_1.pdb.gz"
 python -I "$TOOLS/memprotmd-weekly/insertion.py" mp/Rank_1/info_rank_1.txt mp/Rank_1/oriented_rank_1.pdb \
   "$OUT/insertion.json" --setting "$setting" >> log.txt 2>&1 || fail "insertion"
+mkdir -p "$OUT/martinize"; cp cg.pdb cg.top molecule_*.itp "$OUT/martinize/" && gzip -f "$OUT"/martinize/*
 cp log.txt "$OUT/"

@@ -6,6 +6,8 @@ the website's viewer files and metadata, all 'staged' (the publish workflow mark
   mempro/oriented.pdb, info_rank_1.txt
                                       MemPrO's orientation from the DPPC build (the prediction both CCD2MD builds use
                                       for MemPrOD; the physiological build reruns MemPrO, compared in its metadata)
+  mempro/martinize/                   martinize2's output that MemPrO and the builds used: protein.pdb, protein.top and the
+                                      molecule files it includes, for a later build (ccd2md -mzin)
   memprod/deformed.pdb, analysis/, Membrane_Data/
                                       MemPrOD's deformed membrane and its data (DPPC build)
   ccd2md/<membrane>/structure.pdb     the atomistic system (protein, lipids, water, ions)
@@ -32,6 +34,7 @@ import glob
 import hashlib
 import json
 import os
+import re
 import shutil
 import sys
 import tempfile
@@ -52,6 +55,22 @@ FORCEFIELD = 'charmm36-ccd2md.ff'
 def copy(src, dst):
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     shutil.copyfile(src, dst)
+
+
+def keep_martinize(build, ident, dst):
+    """Copy martinize2's output from a build to DST, only as a whole; False if the build does not have all of it."""
+    top = os.path.join(build, f'{ident}_proteinCG.top')
+    pdb = os.path.join(build, f'{ident}_proteinCG.pdb')
+    if not (os.path.isfile(top) and os.path.isfile(pdb)):
+        return False
+    names = set(re.findall(r'^#include "(molecule_\d+\.itp)"', open(top).read(), re.M))
+    if not names or not all(os.path.isfile(os.path.join(build, n)) for n in names):
+        return False
+    copy(pdb, os.path.join(dst, 'protein.pdb'))
+    copy(top, os.path.join(dst, 'protein.top'))
+    for n in names:
+        copy(os.path.join(build, n), os.path.join(dst, n))
+    return True
 
 
 def bb(path):
@@ -177,6 +196,7 @@ def main():
         rank = os.path.join(a.dppc, f'{ident}_MemPrO', 'Rank_1')
         copy(os.path.join(rank, 'oriented_rank_1.pdb'), os.path.join(entry, 'mempro', 'oriented.pdb'))
         copy(os.path.join(rank, 'info_rank_1.txt'), os.path.join(entry, 'mempro', 'info_rank_1.txt'))
+        keep_martinize(a.dppc, ident, os.path.join(entry, 'mempro', 'martinize'))
     dfm = os.path.join(rank, 'Deformations')
     if a.dppc:
         copy(os.path.join(dfm, 'Deformations.pdb'), os.path.join(entry, 'memprod', 'deformed.pdb'))
