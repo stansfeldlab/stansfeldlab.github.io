@@ -365,12 +365,14 @@
       '<figure class="mascot"><img src="mr-membrane-protein.svg" alt="Mr Membrane Protein, the MemProtMD mascot, standing in a lipid bilayer" loading="lazy" width="1932" height="1740"></figure></section>';
   }
   /* parts of the home page that need more data: the pipeline, What's new, and a finding from the statistics */
+  /* the jobs still being simulated: an entry on the site with only its CCD2MD system is still one of them */
+  function simJobs(s) { return (s.jobs || []).filter(function (j) { var id = canonId(j.id); return !byId[id] || PEND[id]; }); }
   function homeExtras() {
     getJSON('data/status.json').then(function (s) {
-      var n = (s.jobs || []).filter(function (j) { return !byId[canonId(j.id)]; }).length, el = document.getElementById('home-pipe'), el2 = document.getElementById('home-pipe2');
+      var n = simJobs(s).length, el = document.getElementById('home-pipe'), el2 = document.getElementById('home-pipe2');
       if (!n || !el) return;
       el.firstChild.textContent = num(n); el.hidden = false;
-      el2.textContent = num(n) + ' more being simulated'; el2.hidden = false;
+      el2.textContent = num(n) + ' being simulated'; el2.hidden = false;
     }).catch(function () {});
     getJSON('news.json').then(function (items) {
       var el = document.getElementById('home-news'); if (!el) return;
@@ -514,7 +516,7 @@
     var h = '<div class="stack-lg"><section class="hero"><div class="hero-main stack"><img class="hero-mark" src="../images/research-tools/memprotmd-wordmark.svg" alt="MemProtMD"><h1>Membrane proteins, simulated in their lipid bilayer</h1>' +
       '<p class="lede">Membrane protein structures from the Protein Data Bank, inserted into lipid bilayers. Browse the analysis, or download the files to run your own coarse-grained and atomistic simulations.</p>' +
       '<div class="find"><input class="field big" id="home-q" type="search" placeholder="Search by protein, family or PDB code, for example LeuT or 1a0s" aria-label="Search MemProtMD" autocomplete="off"><div class="rowlist" id="home-res" style="margin-top:.5rem"></div></div>' +
-      '<div class="figures"><a class="fig-link" href="' + href('search/text') + '?all=1"><b>' + num(DB.pdb.length) + '</b><span>entries</span></a><a class="fig-link" id="home-prot" href="' + refHref('UniProt', 'UniProt') + '" hidden><b></b><span>distinct proteins</span></a><a class="fig-link" href="' + refHref('PDB', latest[0][0]) + '" title="' + esc(pdbTitle(latest[0][1], latest[0][0]) + ' (PDB ' + PID(latest[0][0]) + ')') + '"><b>' + esc(fmtDate(latest[0][5])) + '</b><span>most recent structure</span></a><a id="home-pipe" class="fig-link" href="' + href('status') + '" hidden><b></b><span>in the pipeline now</span></a></div>' +
+      '<div class="figures"><a class="fig-link" href="' + href('search/text') + '?all=1"><b>' + num(DB.pdb.length) + '</b><span>entries</span></a><a class="fig-link" href="' + href('search/text') + '?s=sim" title="Entries with a full MemProtMD simulation; the others have a static CCD2MD system so far"><b>' + num(DB.pdb.filter(function (r) { return !PEND[r[0]]; }).length) + '</b><span>full simulations</span></a><a class="fig-link" id="home-prot" href="' + refHref('UniProt', 'UniProt') + '" hidden><b></b><span>distinct proteins</span></a><a class="fig-link" href="' + refHref('PDB', latest[0][0]) + '" title="' + esc(pdbTitle(latest[0][1], latest[0][0]) + ' (PDB ' + PID(latest[0][0]) + ')') + '"><b>' + esc(fmtDate(latest[0][5])) + '</b><span>most recent structure</span></a><a id="home-pipe" class="fig-link" href="' + href('status') + '" hidden><b></b><span>in the pipeline now</span></a></div>' +
       '<p class="small muted">The original MemProtMD site, at the University of Oxford: ' + extA('https://memprotmd.bioch.ox.ac.uk/', 'memprotmd.bioch.ox.ac.uk<span class="xa" aria-hidden="true">↗</span>') + '</p></div>' + card + '</section>' +
       '<section><div class="head-row"><h2>Browse by family</h2><a href="' + refHref('mpm', 'membrane_proteins') + '">All MemProtMD groups</a></div><div class="tiles">' + tiles.map(function (t) {
         var c = colById['mpm|' + t[0]];
@@ -721,9 +723,8 @@
       var stalled = /(^|&)all(&|=|$)/.test(route.query) ? (s.stalled || []) : [], age = s.written ? Math.floor((Date.now() - new Date(s.written).getTime()) / 864e5) : 0, old = age > 14;
       var nSt = {}; stalled.forEach(function (j) { nSt[j.status] = (nSt[j.status] || 0) + 1; });
       var parts = [['identified', 'identified and waiting to be simulated'], ['simulating', 'stopped during simulation'], ['converting', 'stopped during conversion'], ['analysing', 'stopped during analysis']].filter(function (x) { return nSt[x[0]]; }).map(function (x) { return num(nSt[x[0]]) + ' ' + x[1]; });
-      /* once the status file is old, a job whose entry is already on the site has finished since */
-      var jobs = (s.jobs || []).filter(function (j) { return !(old && byId[shortId(j.id)]); });
-      show('status', '<div class="stack"><div class="pagehead"><h1>Pipeline status</h1><p class="muted" style="max-width:44rem">New membrane protein structures in the PDB are picked up by the MemProtMD pipeline, simulated and analysed. Proteins shown here are in the pipeline, so may not be on the site yet.</p>' +
+      var jobs = simJobs(s);
+      show('status', '<div class="stack"><div class="pagehead"><h1>Pipeline status</h1><p class="muted" style="max-width:44rem">New membrane protein structures in the PDB are picked up by the MemProtMD pipeline, simulated and analysed. The simulations of the proteins shown here are not finished. Those already on the site have a CCD2MD system for now.</p>' +
         (old ? '<p class="panel" role="status" style="max-width:44rem"><strong>The pipeline last reported on ' + esc(fmtDate(s.written)) + '.</strong> It has not reported since, so this page shows where each job stood on that date.</p>' : '') + '</div>' +
         '<input class="field" id="st-q" type="search" placeholder="Filter by PDB code" aria-label="Filter by PDB code" style="max-width:20rem"><h2>' + (old ? 'In progress at the last report' : 'In progress') + '</h2><div class="jobs">' + jobs.map(function (j) {
           var at = STAGES.indexOf(j.status);

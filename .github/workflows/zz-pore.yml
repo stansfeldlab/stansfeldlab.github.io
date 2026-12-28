@@ -7,11 +7,11 @@ permissions:
 jobs:
   look:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 8
     strategy:
       fail-fast: false
       matrix:
-        a: ['26iq 8000 Lipids,Hydrophobicity', '7zm7 8000 Lipids', '7wi3 8000 Lipids,Solvent']
+        a: ['x']
     steps:
       - uses: actions/checkout@v5
       - uses: actions/checkout@v5
@@ -20,4 +20,4 @@ jobs:
       - run: |
           python3 -m http.server 8000 >/dev/null 2>&1 &
           (cd old; python3 -m http.server 8001 >/dev/null 2>&1) &
-          sleep 2; python3 zz/shot5.py ${{ matrix.a }}
+          sleep 2; python3 zz/shot6.py
