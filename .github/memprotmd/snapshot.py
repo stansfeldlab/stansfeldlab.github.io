@@ -422,31 +422,48 @@ def path_rules(site, pid):
     return not PIGMENTS & {str(l.get('ligand_id')).upper() for l in ref.get('ligands') or []}, is_channel(ref)
 
 
-def has_static(pid):
-    """Whether a simulated entry also has a CCD2MD system on the site; None if the bucket did not answer."""
+def bucket_json(name):
+    """A JSON file of the bucket: {} when there is none, None if the bucket did not answer."""
     for wait in (1, 4, 10):
         try:
-            with urllib.request.urlopen(BUCKET + pid + '/metadata.json', timeout=30) as f:
-                return any(k.startswith('ccd2md/') and d.get('status') == 'validated' for k, d in (json.load(f).get('datasets') or {}).items())
+            with urllib.request.urlopen(BUCKET + name, timeout=30) as f:
+                raw = f.read()
+                return json.loads(gzip.decompress(raw) if raw[:2] == b'\x1f\x8b' else raw)
         except urllib.error.HTTPError as e:
             if e.code in (403, 404):
-                return False
+                return {}
         except (OSError, ValueError):
             pass
         time.sleep(wait)
     return None
 
 
+def built(pid):
+    """(whether the entry has a CCD2MD system, the membrane of its physiological one: its preset, or '')."""
+    sets = {k for k, d in ((bucket_json(pid + '/metadata.json') or {}).get('datasets') or {}).items() if d.get('status') == 'validated'}
+    lipids = ''
+    if 'ccd2md/physiological' in sets:
+        lipids = ((bucket_json(pid + '/ccd2md/physiological/metadata.json') or {}).get('membrane') or {}).get('preset') or ''
+    return any(k.startswith('ccd2md/') for k in sets), lipids
+
+
 def write_filters(site, base, pending, new):
-    """filters.json, for the search page: simulated entries that also have a CCD2MD system, and the permeation paths."""
+    """filters.json, for the search page: simulated entries that also have a CCD2MD system, entries with a system in
+    physiological lipids by membrane, and the permeation paths."""
     path, old = os.path.join(base, 'filters.json'), {}
     if os.path.exists(path):
         old = json.load(open(path))
     ids, waiting = [r[0] for r in json.load(open(os.path.join(site, 'data', 'index.json')))['pdb']], set(pending)
     both = set(old.get('both') or []) & (set(ids) - waiting)
-    ask = [p for p in ids if p not in waiting and p not in both]
+    lipids = {p: m for m, ps in (old.get('lipids') or {}).items() for p in ps if p in set(ids)}
+    ask = [p for p in ids if p not in lipids]
     with ThreadPoolExecutor(12) as ex:
-        both |= {p for p, yes in zip(ask, ex.map(has_static, ask)) if yes}
+        for p, (yes, membrane) in zip(ask, ex.map(built, ask)):
+            if yes and p not in waiting:
+                both.add(p)
+            if membrane:
+                lipids[p] = membrane
+    by_membrane = {m: sorted(p for p in lipids if lipids[p] == m) for m in sorted(set(lipids.values()))}
     pore = {'wide': [], 'narrow': [], 'closed': []}
     for p in sorted(new):
         try:
@@ -456,9 +473,9 @@ def write_filters(site, base, pending, new):
         if o:
             pore['closed' if o.get('closed') else 'wide' if o['min'] >= 1.4 else 'narrow'].append(p)
     with open(path, 'w') as f:
-        json.dump({'both': sorted(both), 'pore': pore}, f, separators=(',', ':'))
-    print('Search filters: %d simulated entries also have a CCD2MD system; permeation paths: %s'
-          % (len(both), ', '.join('%d %s' % (len(v), k) for k, v in pore.items())))
+        json.dump({'both': sorted(both), 'lipids': by_membrane, 'pore': pore}, f, separators=(',', ':'))
+    print('Search filters: %d simulated entries also have a CCD2MD system; physiological lipids: %s; permeation paths: %s'
+          % (len(both), *(', '.join('%d %s' % (len(v), k) for k, v in d.items()) or 'none' for d in (by_membrane, pore))))
 
 
 def main(site, only=None, force=False):
