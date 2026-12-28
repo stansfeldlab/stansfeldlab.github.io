@@ -53,6 +53,9 @@ def check_build(entry_dir, name, report, core):
     pose = ((meta.get('build') or {}).get('ccd2md') or {}).get('pose_check') or {}
     if pose.get('ok') is False:
         return f"{name}: pose: {'; '.join(pose.get('reasons', []))}"
+    kin = ((meta.get('build') or {}).get('ccd2md') or {}).get('kin_check') or {}
+    if kin.get('ok') is False:
+        return f"{name}: the other way up to related builds ({' '.join(kin['disagree'])})"
     if dep > LIMIT:
         return f'{name}: deposited fit {dep} A'
     ok, value = snapshot_ok(report or {}, core)

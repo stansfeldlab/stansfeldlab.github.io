@@ -18,8 +18,9 @@ jobs:
         with:
           sparse-checkout: |
             zz
+            tools/memprotmd-systems
             .github/memprotmd
           sparse-checkout-cone-mode: false
       - run: pip install -q --break-system-packages numpy scipy pyyaml matplotlib
       - env: { GH_TOKEN: '${{ github.token }}', K: '${{ matrix.k }}' }
-        run: python3 zz/fim.py
+        run: python3 zz/pic.py 52180719663:9p1u; python3 zz/st.py
