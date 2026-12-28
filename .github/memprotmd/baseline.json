@@ -63389,6 +63389,123 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9e2a": {
+  "ref": {
+   "title": "Glucagon Like Peptide Receptor-1 (GLP1R) A316T mutant with GLP-1 peptide. Dominant negative Gs complex.",
+   "first_published": "2025-10-29",
+   "keywords": [
+    "GPCR",
+    "GLP1",
+    "GLP-1R",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Deane-Alder, K.",
+    "Belousoff, M.J.",
+    "Wootten, D.L."
+   ],
+   "resolution": 3.3,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P43220",
+       "key": "UniProt|P43220"
+      }
+     ],
+     "type": "Protein",
+     "description": "Glucagon-like peptide 1 receptor"
+    },
+    {
+     "chains": "P",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P01275",
+       "key": "UniProt|P01275"
+      }
+     ],
+     "type": "Protein",
+     "description": "Glucagon"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody 35"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+    }
+   ],
+   "primary_citation": {
+    "title": "In vivo functional profiling and structural characterization of the human GLP1R A316T variant.",
+    "journal": "Sci Adv",
+    "DOI": "10.1126/sciadv.adw0899",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9e51": {
   "ref": {
    "title": "Cryo-EM structure of human LPHN2 (ADGRL2)/G13 complex in lipid nanodiscs",
@@ -63846,6 +63963,78 @@
     "chainID": "D",
     "type": "membrane spanning",
     "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9eyd": {
+  "ref": {
+   "title": "Structural basis of specific lysine transport by Pseudomonas aeruginosa permease LysP",
+   "first_published": "2025-10-29",
+   "keywords": [
+    "Complex",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Nji, E.",
+    "Matsuoka, R."
+   ],
+   "resolution": 3.68,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody CA5755"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9HVG3",
+       "key": "UniProt|Q9HVG3"
+      }
+     ],
+     "type": "Protein",
+     "description": "Lysine-specific permease"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "LYS",
+     "description": "LYSINE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of specific lysine transport by Pseudomonas aeruginosa permease LysP.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-025-66618-7",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -71487,6 +71676,222 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9jkv": {
+  "ref": {
+   "title": "IBC-HCAR3-Gi complex",
+   "first_published": "2025-10-29",
+   "keywords": [
+    "GPCR complex",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Binghao, Z.",
+    "Fang, Y."
+   ],
+   "resolution": 3.26,
+   "entities": [
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "ScFv16"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P49019",
+       "key": "UniProt|P49019"
+      }
+     ],
+     "type": "Protein",
+     "description": "Hydroxycarboxylic acid receptor 3"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1EB5",
+     "description": "1-propan-2-ylbenzotriazole-5-carboxylic acid"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structures of G-protein coupled receptor HCAR3 in complex with selective agonists reveal the basis for ligand recognition and selectivity.",
+    "journal": "Plos Biol.",
+    "DOI": "10.1371/journal.pbio.3003480",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9jkx": {
+  "ref": {
+   "title": "acifran-HCAR3-Gi complex",
+   "first_published": "2025-10-29",
+   "keywords": [
+    "GPCR complex",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Binghao, Z.",
+    "Fang, Y."
+   ],
+   "resolution": 3.18,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P49019",
+       "key": "UniProt|P49019"
+      }
+     ],
+     "type": "Protein",
+     "description": "Hydroxycarboxylic acid receptor 3"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "ScFv16"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "P9X",
+     "description": "(5~{S})-5-methyl-4-oxidanylidene-5-phenyl-furan-2-carboxylic acid"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structures of G-protein coupled receptor HCAR3 in complex with selective agonists reveal the basis for ligand recognition and selectivity.",
+    "journal": "Plos Biol.",
+    "DOI": "10.1371/journal.pbio.3003480",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9jn1": {
   "ref": {
    "title": "apo Multidrug resistance-associated protein 2 in complex with AMP-PNP in rest state",
@@ -73064,6 +73469,229 @@
    }
   ],
   "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9k92": {
+  "ref": {
+   "title": "Cryo-EM structure of human signal peptide peptidase like 2A (SPPL2a)",
+   "first_published": "2025-10-29",
+   "keywords": [
+    "Intramembrane protease",
+    "signal peptide peptidase",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhou, R.",
+    "Huang, G.",
+    "Guo, X.",
+    "Wang, J.",
+    "Ge, X.",
+    "Shi, Y."
+   ],
+   "resolution": 3.3,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8TCT8",
+       "key": "UniProt|Q8TCT8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Signal peptide peptidase-like 2A"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PC1",
+     "description": "1,2-DIACYL-SN-GLYCERO-3-PHOSPHOCHOLINE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into human signal peptide peptidase",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9k95": {
+  "ref": {
+   "title": "Cryo-EM structure of human gamma-secretase in complex with compound E",
+   "first_published": "2025-10-29",
+   "keywords": [
+    "Intramembrane protease",
+    "gamma-secretase",
+    "presenilin-1",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhou, R.",
+    "Huang, G.",
+    "Guo, X.",
+    "Wang, J.",
+    "Ge, X.",
+    "Shi, Y."
+   ],
+   "resolution": 2.9,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q92542",
+       "key": "UniProt|Q92542"
+      }
+     ],
+     "type": "Protein",
+     "description": "Nicastrin"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P49768",
+       "key": "UniProt|P49768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Presenilin-1"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q96BI3",
+       "key": "UniProt|Q96BI3"
+      }
+     ],
+     "type": "Protein",
+     "description": "Gamma-secretase subunit APH-1A"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9NZ42",
+       "key": "UniProt|Q9NZ42"
+      }
+     ],
+     "type": "Protein",
+     "description": "Gamma-secretase subunit PEN-2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "PC1",
+     "description": "1,2-DIACYL-SN-GLYCERO-3-PHOSPHOCHOLINE"
+    },
+    {
+     "ligand_id": "A1D6X",
+     "description": "(2~{S})-2-[2-[3,5-bis(fluoranyl)phenyl]ethanoylamino]-~{N}-[(3~{S})-1-methyl-2-oxidanylidene-5-phenyl-3~{H}-1,4-benzodiazepin-3-yl]propanamide"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into human signal peptide peptidase",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 9,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -86442,6 +87070,115 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9m05": {
+  "ref": {
+   "title": "Cryo-EM structure of dVGAC complexed with iodide",
+   "first_published": "2025-10-29",
+   "keywords": [
+    "De novo design",
+    "Ion channels",
+    "DE NOVO PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Lu, P.L.",
+    "Zhou, C."
+   ],
+   "resolution": 3.72,
+   "entities": [
+    {
+     "chains": "A,B,C,D,E",
+     "refs": [],
+     "type": "Protein",
+     "description": "de novo designed ion channel"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "IOD",
+     "description": "IODIDE ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "De novo designed voltage-gated anion channels suppress neuron firing.",
+    "journal": "Cell",
+    "DOI": "10.1016/j.cell.2025.09.023",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9m0j": {
   "ref": {
    "title": "Cryo-EM structure of Bombesin receptor type-3 bound to oridonin",
@@ -93694,6 +94431,255 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9nz3": {
+  "ref": {
+   "title": "SARS-CoV M protein dimer in complex with JNJ-9676 and FAb B",
+   "first_published": "2025-10-29",
+   "keywords": [
+    "M protein",
+    "SARS-CoV-2",
+    "inhibitor bound complex",
+    "viral protein",
+    "MEMBRANE PROTEIN-IMMUNE SYSTEM-INHIBITOR complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Mann, M.K.",
+    "Abeywickrema, P."
+   ],
+   "resolution": 3.07,
+   "entities": [
+    {
+     "chains": "D,F",
+     "refs": [],
+     "type": "Protein",
+     "description": "FAb B heavy chain"
+    },
+    {
+     "chains": "C,E",
+     "refs": [],
+     "type": "Protein",
+     "description": "FAb B light chain"
+    },
+    {
+     "chains": "A,B",
+     "refs": [],
+     "type": "Protein",
+     "description": "Membrane protein"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1AE8",
+     "description": "(6S,8R)-N-(3-cyanophenyl)-5-{4-[difluoro(phenyl)methyl]phenyl}-6-methyl-4-oxo-4,5,6,7-tetrahydropyrazolo[1,5-a]pyrazine-3-carboxamide"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into MERS and SARS coronavirus membrane proteins.",
+    "journal": "Commun Biol",
+    "DOI": "10.1038/s42003-025-09042-3",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9nz4": {
+  "ref": {
+   "title": "SARS-CoV M protein dimer in complex with FAb B",
+   "first_published": "2025-10-29",
+   "keywords": [
+    "M protein",
+    "SARS-CoV-2",
+    "inhibitor bound complex",
+    "viral protein",
+    "MEMBRANE PROTEIN-IMMUNE SYSTEM-INHIBITOR complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Mann, M.K.",
+    "Abeywickrema, P."
+   ],
+   "resolution": 3.23,
+   "entities": [
+    {
+     "chains": "D,F",
+     "refs": [],
+     "type": "Protein",
+     "description": "FAb B heavy chain"
+    },
+    {
+     "chains": "C,E",
+     "refs": [],
+     "type": "Protein",
+     "description": "FAb B light chain"
+    },
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59596",
+       "key": "UniProt|P59596"
+      }
+     ],
+     "type": "Protein",
+     "description": "Membrane protein"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into MERS and SARS coronavirus membrane proteins.",
+    "journal": "Commun Biol",
+    "DOI": "10.1038/s42003-025-09042-3",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9nz5": {
+  "ref": {
+   "title": "MERSmut-CoV M protein dimer in complex with FAb B",
+   "first_published": "2025-10-29",
+   "keywords": [
+    "M protein",
+    "SARS-CoV-2",
+    "inhibitor bound complex",
+    "viral protein",
+    "MEMBRANE PROTEIN-IMMUNE SYSTEM-INHIBITOR complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Mann, M.K.",
+    "Abeywickrema, P."
+   ],
+   "resolution": 3.15,
+   "entities": [
+    {
+     "chains": "B,F",
+     "refs": [],
+     "type": "Protein",
+     "description": "FAb B heavy chain"
+    },
+    {
+     "chains": "C,E",
+     "refs": [],
+     "type": "Protein",
+     "description": "FAb B light chain"
+    },
+    {
+     "chains": "A,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "R9UNX5",
+       "key": "UniProt|R9UNX5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Membrane protein"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into MERS and SARS coronavirus membrane proteins.",
+    "journal": "Commun Biol",
+    "DOI": "10.1038/s42003-025-09042-3",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9o1b": {
   "ref": {
    "title": "Pseudomonas aeruginosa ATPase State1 Fo focused",
@@ -100907,6 +101893,129 @@
    }
   ],
   "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9oou": {
+  "ref": {
+   "title": "Glycine/Glutamate/EU 1622-240 rGluN1a-2B NMDAR",
+   "first_published": "2025-10-29",
+   "keywords": [
+    "Membrane Protein",
+    "Ion Channels",
+    "NMDAR"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Steigerwald, R.",
+    "Furukawa, H."
+   ],
+   "resolution": 3.34,
+   "entities": [
+    {
+     "chains": "B,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q00960",
+       "key": "UniProt|Q00960"
+      }
+     ],
+     "type": "Protein",
+     "description": "Glutamate receptor ionotropic, NMDA 2B"
+    },
+    {
+     "chains": "A,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P35439",
+       "key": "UniProt|P35439"
+      }
+     ],
+     "type": "Protein",
+     "description": "Glutamate receptor ionotropic, NMDA 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "POV",
+     "description": "(2S)-3-(hexadecanoyloxy)-2-[(9Z)-octadec-9-enoyloxy]propyl 2-(trimethylammonio)ethyl phosphate"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "A1AFT",
+     "description": "(5M)-5-(3-bromo-4-fluorophenyl)-6-ethynyl-3-[2-(3-fluoro-3-methylazetidin-1-yl)-2-oxoethyl]thieno[2,3-d]pyrimidin-4(3H)-one"
+    }
+   ],
+   "primary_citation": {
+    "title": "Mechanism of conductance control and neurosteroid binding in NMDA receptors.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-025-09695-4",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -145083,6 +146192,230 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9uap": {
+  "ref": {
+   "title": "cryo-EM structure of ligand-free active-state M1 muscarinic acetylcholine receptor with alpha5 helix of G11 protein complex",
+   "first_published": "2025-10-29",
+   "keywords": [
+    "GPCR",
+    "active-state",
+    "ligand-free",
+    "de novo protein",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, X.",
+    "Gao, K.",
+    "Liu, X."
+   ],
+   "resolution": 3.62,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [],
+     "type": "Protein",
+     "description": "M1 muscarinic acetylcholine receptor, de novo design protein"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P29992",
+       "key": "UniProt|P29992"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein subunit alpha-11"
+    }
+   ],
+   "primary_citation": {
+    "title": "Extracellular nanobody screening using conformationally stable GPCR variants.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2508879122",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9uaz": {
+  "ref": {
+   "title": "Cryo-EM structure of the M1 muscarinic acetylcholine receptor bound to atropine and nanobody NbA12",
+   "first_published": "2025-10-29",
+   "keywords": [
+    "GPCR",
+    "inactive-state",
+    "atropine",
+    "de novo protein",
+    "MEMBRANE PROTEIN",
+    "nanobody"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, X.",
+    "Gao, K.",
+    "Liu, X."
+   ],
+   "resolution": 3.29,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [],
+     "type": "Protein",
+     "description": "M1 muscarinic acetylcholine receptor, de novo design protein"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1EBT",
+     "description": "[(1R,5S)-8-methyl-8-azabicyclo[3.2.1]octan-3-yl] (2S)-3-oxidanyl-2-phenyl-propanoate"
+    }
+   ],
+   "primary_citation": {
+    "title": "Extracellular nanobody screening using conformationally stable GPCR variants.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2508879122",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9ubq": {
+  "ref": {
+   "title": "HBsAg in complex with H020 Fab",
+   "first_published": "2025-10-29",
+   "keywords": [
+    "HBV",
+    "HBsAg",
+    "Fab",
+    "Antigentic loop",
+    "VIRAL PROTEIN",
+    "VIRAL PROTEIN-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Chen, L.",
+    "Tao, W.",
+    "He, X."
+   ],
+   "resolution": 2.86,
+   "entities": [
+    {
+     "chains": "D,F",
+     "refs": [],
+     "type": "Protein",
+     "description": "H020 Fab Light Chain"
+    },
+    {
+     "chains": "C,E",
+     "refs": [],
+     "type": "Protein",
+     "description": "H020 Fab Heavy Chain"
+    },
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "B5TFB1",
+       "key": "UniProt|B5TFB1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Middle S protein"
+    }
+   ],
+   "primary_citation": {
+    "title": "The Symmetric Structure of the Antigenic Loop in Type B HBV Surface Antigen.",
+    "journal": "J.Mol.Biol.",
+    "DOI": "10.1016/j.jmb.2025.169483",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9uc1": {
   "ref": {
    "title": "Crystal structure of voltage-gated sodium channel NavAb N49K/S178T mutant",
@@ -145537,6 +146870,89 @@
    }
   ],
   "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9ucp": {
+  "ref": {
+   "title": "cryo-EM structure of M1 muscarinic acetylcholine receptor-alpha5 helix of G11 protein complex bound to iperoxo and nanobody Nb1B4",
+   "first_published": "2025-10-29",
+   "keywords": [
+    "GPCR",
+    "active-state",
+    "nanobody",
+    "de novo protein",
+    "MEMBRANE PROTEIN/IMMUNE SYSTEM",
+    "MEMBRANE PROTEIN-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, X.",
+    "Gao, K.",
+    "Liu, X."
+   ],
+   "resolution": 2.88,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P29992",
+       "key": "UniProt|P29992"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein subunit alpha-11"
+    },
+    {
+     "chains": "C",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody Nb1B4"
+    },
+    {
+     "chains": "A",
+     "refs": [],
+     "type": "Protein",
+     "description": "M1 muscarinic acetylcholine receptor, de novo design protein"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "IXO",
+     "description": "4-(4,5-dihydro-1,2-oxazol-3-yloxy)-N,N,N-trimethylbut-2-yn-1-aminium"
+    }
+   ],
+   "primary_citation": {
+    "title": "Extracellular nanobody screening using conformationally stable GPCR variants.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2508879122",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
