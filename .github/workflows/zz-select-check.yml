@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        k: [0]
+        k: [0,1,2,3,4,5,6,7]
     steps:
       - uses: actions/checkout@v5
         with:
@@ -25,4 +25,4 @@ jobs:
           sparse-checkout-cone-mode: false
       - run: pip install -q --break-system-packages numpy scipy pyyaml matplotlib
       - env: { GH_TOKEN: '${{ github.token }}', K: '${{ matrix.k }}' }
-        run: node zz/ss.mjs
+        run: "if [ $K = 0 ]; then node zz/ss.mjs; fi; python3 zz/kinsweep.py"
