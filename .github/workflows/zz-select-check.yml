@@ -21,6 +21,7 @@ jobs:
             tools/memprotmd-systems
             tools/memprotmd-layout
             .github/memprotmd
+            memprotmd/data/index.json
           sparse-checkout-cone-mode: false
       - run: pip install -q --break-system-packages numpy scipy pyyaml matplotlib
       - env: { GH_TOKEN: '${{ github.token }}', K: '${{ matrix.k }}' }
