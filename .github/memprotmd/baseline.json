@@ -63579,6 +63579,97 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8zll": {
+  "ref": {
+   "title": "The apo state of hPAC with endogenous cholesterol",
+   "first_published": "2025-07-23",
+   "keywords": [
+    "PAC",
+    "structual protein",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, H.",
+    "Chen, X."
+   ],
+   "resolution": 2.89,
+   "entities": [
+    {
+     "chains": "A,B,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9H813",
+       "key": "UniProt|Q9H813"
+      }
+     ],
+     "type": "Protein",
+     "description": "Proton-activated chloride channel"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Discovery and structural basis of endogenous and exogenous inhibitors of the proton-activated-chloride channel.",
+    "journal": "Cell Rep",
+    "DOI": "10.1016/j.celrep.2025.115998",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8zor": {
   "ref": {
    "title": "Cryo-EM structure of bicarbonate transporter SbtA in complex with PII-like signaling protein SbtB (T-loop truncation) from Synechocystis sp. PCC 6803",
@@ -64528,6 +64619,124 @@
     "chainID": "D",
     "type": "membrane spanning",
     "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9d6l": {
+  "ref": {
+   "title": "Human Sec61 complex inhibited by KZR-261",
+   "first_published": "2025-07-23",
+   "keywords": [
+    "Sec61",
+    "translocon",
+    "translocation",
+    "endoplasmic reticulum",
+    "secretion",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Park, E.",
+    "Wang, L."
+   ],
+   "resolution": 3.1,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P60059",
+       "key": "UniProt|P60059"
+      }
+     ],
+     "type": "Protein",
+     "description": "Protein transport protein Sec61 subunit gamma"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P60468",
+       "key": "UniProt|P60468"
+      }
+     ],
+     "type": "Protein",
+     "description": "Protein transport protein Sec61 subunit beta"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P61619",
+       "key": "UniProt|P61619"
+      }
+     ],
+     "type": "Protein",
+     "description": "Protein transport protein Sec61 subunit alpha isoform 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1A2B",
+     "description": "4-{(3S)-9-(cyclohexylmethyl)-5-[(3R,5R)-4-(3-fluoro-5-methoxyphenyl)-3,5-dimethylpiperazine-1-sulfonyl]-3-methyl-1,5,9-triazacyclododecane-1-sulfonyl}-N,N-dimethylaniline"
+    }
+   ],
+   "primary_citation": {
+    "title": "Preclinical characterization of novel multi-client inhibitors of Sec61 with broad antitumor activity.",
+    "journal": "J.Pharmacol.Exp.Ther.",
+    "DOI": "10.1016/j.jpet.2025.103634",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -67202,6 +67411,578 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9g2d": {
+  "ref": {
+   "title": "Cryo-EM structure of the beta3 homomeric GABA(A) receptor in the long-lived resting state (C5) sprayed with PBS",
+   "first_published": "2025-07-23",
+   "keywords": [
+    "GABA",
+    "neurotransmission",
+    "gating cycle",
+    "time-resolved cryo-EM",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Mihaylov, D.B.",
+    "Malinauskas, T.",
+    "Aricescu, A.R."
+   ],
+   "resolution": 2.7,
+   "entities": [
+    {
+     "chains": "A,B,C,D,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P28472",
+       "key": "UniProt|P28472"
+      }
+     ],
+     "type": "Protein",
+     "description": "Gamma-aminobutyric acid receptor subunit beta-3"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "CL",
+     "description": "CHLORIDE ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of the beta3 homomeric GABA(A) receptor in the long-lived resting state (C5) sprayed with PBS",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9g2e": {
+  "ref": {
+   "title": "Cryo-EM structure of the beta3 homomeric GABA(A) receptor in the long-lived desensitised state (C5) sprayed with PBS",
+   "first_published": "2025-07-23",
+   "keywords": [
+    "GABA",
+    "neurotransmission",
+    "gating cycle",
+    "time-resolved cryo-EM",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Mihaylov, D.B.",
+    "Malinauskas, T.",
+    "Aricescu, A.R."
+   ],
+   "resolution": 2.5,
+   "entities": [
+    {
+     "chains": "A,B,C,D,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P28472",
+       "key": "UniProt|P28472"
+      }
+     ],
+     "type": "Protein",
+     "description": "Gamma-aminobutyric acid receptor subunit beta-3"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "D10",
+     "description": "DECANE"
+    },
+    {
+     "ligand_id": "CL",
+     "description": "CHLORIDE ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of the beta3 homomeric GABA(A) receptor in the long-lived desensitised state (C5) sprayed with PBS",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9g3d": {
+  "ref": {
+   "title": "Cryo-EM structure of SbmA in the inward-facing-narrow conformation bound to 2 sybodies",
+   "first_published": "2025-07-23",
+   "keywords": [
+    "Peptide antibiotic transporter SbmA",
+    "Peptide uptake permease (PUP) family",
+    "transmembrane protein",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Thangaratnarajah, C.",
+    "Ettema, T.W.",
+    "Slotboom, D.J."
+   ],
+   "resolution": 3.24,
+   "entities": [
+    {
+     "chains": "C,D",
+     "refs": [],
+     "type": "Protein",
+     "description": "Sybody 2"
+    },
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0AFY6",
+       "key": "UniProt|P0AFY6"
+      }
+     ],
+     "type": "Protein",
+     "description": "Peptide antibiotic transporter SbmA"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PGT",
+     "description": "(1S)-2-{[{[(2R)-2,3-DIHYDROXYPROPYL]OXY}(HYDROXY)PHOSPHORYL]OXY}-1-[(PALMITOYLOXY)METHYL]ETHYL STEARATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of the SbmA in the inward-facing closed conformation bound to 2 sybodies",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9g3e": {
+  "ref": {
+   "title": "Cryo-EM structure of SbmA in the inward-facing-wide conformation bound to 2 sybodies",
+   "first_published": "2025-07-23",
+   "keywords": [
+    "Peptide antibiotic transporter SbmA",
+    "Peptide uptake permease (PUP) family",
+    "transmembrane protein",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Thangaratnarajah, C.",
+    "Ettema, T.W.",
+    "Slotboom, D.J."
+   ],
+   "resolution": 3.14,
+   "entities": [
+    {
+     "chains": "C,D",
+     "refs": [],
+     "type": "Protein",
+     "description": "Sybody 2"
+    },
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0AFY6",
+       "key": "UniProt|P0AFY6"
+      }
+     ],
+     "type": "Protein",
+     "description": "Peptide antibiotic transporter SbmA"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PGT",
+     "description": "(1S)-2-{[{[(2R)-2,3-DIHYDROXYPROPYL]OXY}(HYDROXY)PHOSPHORYL]OXY}-1-[(PALMITOYLOXY)METHYL]ETHYL STEARATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of the SbmA in the inward-facing closed conformation bound to 2 sybodies",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9g3f": {
+  "ref": {
+   "title": "Cryo-EM structure of SbmA in the inward-facing-wide conformation",
+   "first_published": "2025-07-23",
+   "keywords": [
+    "Peptide antibiotic transporter SbmA",
+    "Peptide uptake permease (PUP) family",
+    "transmembrane protein",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Thangaratnarajah, C.",
+    "Ettema, T.W.",
+    "Slotboom, D.J."
+   ],
+   "resolution": 3.36,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0AFY6",
+       "key": "UniProt|P0AFY6"
+      }
+     ],
+     "type": "Protein",
+     "description": "Peptide antibiotic transporter SbmA"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PGT",
+     "description": "(1S)-2-{[{[(2R)-2,3-DIHYDROXYPROPYL]OXY}(HYDROXY)PHOSPHORYL]OXY}-1-[(PALMITOYLOXY)METHYL]ETHYL STEARATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of the SbmA in the inward-facing open conformation",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9g3g": {
+  "ref": {
+   "title": "Cryo-EM structure of SbmA in the inward-facing-occluded conformation in lipid nanodiscs",
+   "first_published": "2025-07-23",
+   "keywords": [
+    "Peptide antibiotic transporter SbmA",
+    "Peptide uptake permease (PUP) family",
+    "transmembrane protein",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Thangaratnarajah, C.",
+    "Ettema, T.W.",
+    "Slotboom, D.J."
+   ],
+   "resolution": 3.07,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0AFY6",
+       "key": "UniProt|P0AFY6"
+      }
+     ],
+     "type": "Protein",
+     "description": "Peptide antibiotic transporter SbmA"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PGT",
+     "description": "(1S)-2-{[{[(2R)-2,3-DIHYDROXYPROPYL]OXY}(HYDROXY)PHOSPHORYL]OXY}-1-[(PALMITOYLOXY)METHYL]ETHYL STEARATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of the SbmA in the inward-facing closed conformation in lipid nanodiscs",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -81281,6 +82062,93 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9kn3": {
+  "ref": {
+   "title": "Cryo-EM structure of LptDEM complex from Escherichia coli",
+   "first_published": "2025-07-23",
+   "keywords": [
+    "LPS",
+    "Transporter",
+    "Complex",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Tsukazaki, T.",
+    "Kohga, H.",
+    "Miyazaki, R."
+   ],
+   "resolution": 3.27,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P31554",
+       "key": "UniProt|P31554"
+      }
+     ],
+     "type": "Protein",
+     "description": "LPS-assembly protein LptD"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ADN6",
+       "key": "UniProt|P0ADN6"
+      }
+     ],
+     "type": "Protein",
+     "description": "Uncharacterized lipoprotein YifL"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ADC1",
+       "key": "UniProt|P0ADC1"
+      }
+     ],
+     "type": "Protein",
+     "description": "LPS-assembly lipoprotein LptE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of lipopolysaccharide translocon assembly mediated by the small lipoprotein LptM.",
+    "journal": "Cell Rep",
+    "DOI": "10.1016/j.celrep.2025.116013",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 26,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9ko2": {
   "ref": {
    "title": "A Cryo_EM structure of CCR7 complex with CCL19",
@@ -95125,6 +95993,238 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9m0r": {
+  "ref": {
+   "title": "Structure of neuropeptide FF receptor 1 complex with NPVF",
+   "first_published": "2025-07-23",
+   "keywords": [
+    "GPCR",
+    "NPFFR1",
+    "NPVF",
+    "NPFF",
+    "MEMBRANE PROTEIN/IMMUNE SYSTEM",
+    "MEMBRANE PROTEIN-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Pan, B.X.",
+    "Jiang, Y.",
+    "Li, X.Z."
+   ],
+   "resolution": 2.47,
+   "entities": [
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9GZQ6",
+       "key": "UniProt|Q9GZQ6"
+      }
+     ],
+     "type": "Protein",
+     "description": "Neuropeptide FF receptor 1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    },
+    {
+     "chains": "L",
+     "refs": [],
+     "type": "Protein",
+     "description": "neuropeptide VF"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63212",
+       "key": "UniProt|P63212"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P54311",
+       "key": "UniProt|P54311"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of peptide recognition and modulation for neuropeptide FF receptors.",
+    "journal": "Cell Rep",
+    "DOI": "10.1016/j.celrep.2025.116160",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9m1o": {
+  "ref": {
+   "title": "Cryo-EM structures of NPFFR2 complex with neuropeptide FF",
+   "first_published": "2025-07-23",
+   "keywords": [
+    "NPFFR2",
+    "NPFF",
+    "GPR74",
+    "GPCR",
+    "MEMBRANE PROTEIN/IMMUNE SYSTEM",
+    "MEMBRANE PROTEIN-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Pan, B.X.",
+    "Li, X.Z.",
+    "Jiang, Y."
+   ],
+   "resolution": 2.49,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    },
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "scfv16"
+    },
+    {
+     "chains": "L",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P15507",
+       "key": "UniProt|P15507"
+      }
+     ],
+     "type": "Protein",
+     "description": "Morphine-modulating neuropeptide B"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63212",
+       "key": "UniProt|P63212"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P54311",
+       "key": "UniProt|P54311"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9Y5X5",
+       "key": "UniProt|Q9Y5X5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Soluble cytochrome b562,Neuropeptide FF receptor 2,Neuropeptide FF receptor 2"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of peptide recognition and modulation for neuropeptide FF receptors.",
+    "journal": "Cell Rep",
+    "DOI": "10.1016/j.celrep.2025.116160",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9m1p": {
   "ref": {
    "title": "Cryo-EM structure of the histamine-bound zTAAR13d-Gs complex",
@@ -95220,6 +96320,119 @@
    }
   ],
   "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9m2f": {
+  "ref": {
+   "title": "Structure of neuropeptide FF receptor 1 complex with NPFF",
+   "first_published": "2025-07-23",
+   "keywords": [
+    "GPCR",
+    "NPFFR1",
+    "NPVF",
+    "NPFF",
+    "MEMBRANE PROTEIN/IMMUNE SYSTEM",
+    "MEMBRANE PROTEIN-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Pan, B.X.",
+    "Jiang, Y.",
+    "Li, X.Z."
+   ],
+   "resolution": 2.93,
+   "entities": [
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "scfv16"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9GZQ6",
+       "key": "UniProt|Q9GZQ6"
+      }
+     ],
+     "type": "Protein",
+     "description": "Neuropeptide FF receptor 1,Neuropeptide FF receptor 1,Lgbit"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    },
+    {
+     "chains": "L",
+     "refs": [],
+     "type": "Protein",
+     "description": "neuropeptide FF"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63212",
+       "key": "UniProt|P63212"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P54311",
+       "key": "UniProt|P54311"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of peptide recognition and modulation for neuropeptide FF receptors.",
+    "journal": "Cell Rep",
+    "DOI": "10.1016/j.celrep.2025.116160",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -95656,6 +96869,120 @@
    }
   ],
   "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9m54": {
+  "ref": {
+   "title": "Cryo-EM structure of neuropeptide FF receptor 2 complex with NPVF",
+   "first_published": "2025-07-23",
+   "keywords": [
+    "GPCR",
+    "NPFFR2",
+    "NPVF",
+    "NPFF",
+    "MEMBRANE PROTEIN/IMMUNE SYSTEM",
+    "cryo-EM",
+    "MEMBRANE PROTEIN-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Pan, B.X.",
+    "Jiang, Y.",
+    "Li, X.Z."
+   ],
+   "resolution": 3.24,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P54311",
+       "key": "UniProt|P54311"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63097",
+       "key": "UniProt|P63097"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    },
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "scfv16"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63212",
+       "key": "UniProt|P63212"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "L",
+     "refs": [],
+     "type": "Protein",
+     "description": "Neuropeptide VF"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9Y5X5",
+       "key": "UniProt|Q9Y5X5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Neuropeptide FF receptor 2"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of peptide recognition and modulation for neuropeptide FF receptors.",
+    "journal": "Cell Rep",
+    "DOI": "10.1016/j.celrep.2025.116160",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -102091,6 +103418,364 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9ngf": {
+  "ref": {
+   "title": "ELIC facing ECD outwards in liposomes with 2:1:1 POPC:POPE:POPG",
+   "first_published": "2025-07-23",
+   "keywords": [
+    "ELIC",
+    "ion channel",
+    "pLGIC",
+    "Structural Protein",
+    "Membrane Protein",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Dalal, V.",
+    "Cheng, W.W.L."
+   ],
+   "resolution": 3.4,
+   "entities": [
+    {
+     "chains": "A,B,C,D,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0C7B7",
+       "key": "UniProt|P0C7B7"
+      }
+     ],
+     "type": "Protein",
+     "description": "Erwinia chrysanthemi ligand-gated ion channel"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures of a pentameric ligand-gated ion channel in liposomes.",
+    "journal": "Elife",
+    "DOI": "10.7554/eLife.106728",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9ngg": {
+  "ref": {
+   "title": "ELIC facing ECD inwards in liposomes with 2:1:1 POPC:POPE:POPG",
+   "first_published": "2025-07-23",
+   "keywords": [
+    "ELIC",
+    "ion channel",
+    "pLGIC",
+    "Structural Protein",
+    "Membrane Protein",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Dalal, V.",
+    "Cheng, W.W.L."
+   ],
+   "resolution": 3.6,
+   "entities": [
+    {
+     "chains": "A,B,C,D,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0C7B7",
+       "key": "UniProt|P0C7B7"
+      }
+     ],
+     "type": "Protein",
+     "description": "Erwinia chrysanthemi ligand-gated ion channel"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures of a pentameric ligand-gated ion channel in liposomes.",
+    "journal": "Elife",
+    "DOI": "10.7554/eLife.106728",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9ngi": {
+  "ref": {
+   "title": "ELIC5 with propylamine facing ECD inwards in liposomes with 2:1:1 POPC:POPE:POPG",
+   "first_published": "2025-07-23",
+   "keywords": [
+    "ELIC",
+    "ion channel",
+    "pLGIC",
+    "Structural Protein",
+    "Membrane Protein",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Dalal, V.",
+    "Cheng, W.W.L."
+   ],
+   "resolution": 4.3,
+   "entities": [
+    {
+     "chains": "A,B,C,D,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0C7B7",
+       "key": "UniProt|P0C7B7"
+      }
+     ],
+     "type": "Protein",
+     "description": "Erwinia chrysanthemi ligand-gated ion channel"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    },
+    {
+     "ligand_id": "3CN",
+     "description": "3-AMINOPROPANE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures of a pentameric ligand-gated ion channel in liposomes.",
+    "journal": "Elife",
+    "DOI": "10.7554/eLife.106728",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9ngj": {
   "ref": {
    "title": "CryoEM structure of human ABCD3 bound to Phytanoyl-CoA",
@@ -102159,6 +103844,372 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9ngq": {
+  "ref": {
+   "title": "ELIC state 1 with propylamine facing ECD outwards in liposomes with 2:1:1 POPC:POPE:POPG",
+   "first_published": "2025-07-23",
+   "keywords": [
+    "ELIC",
+    "ion channel",
+    "pLGIC",
+    "Structural Protein",
+    "Membrane Protein",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Dalal, V.",
+    "Cheng, W.W.L."
+   ],
+   "resolution": 3.8,
+   "entities": [
+    {
+     "chains": "A,B,C,D,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0C7B7",
+       "key": "UniProt|P0C7B7"
+      }
+     ],
+     "type": "Protein",
+     "description": "Erwinia chrysanthemi ligand-gated ion channel"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "3CN",
+     "description": "3-AMINOPROPANE"
+    },
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures of a pentameric ligand-gated ion channel in liposomes.",
+    "journal": "Elife",
+    "DOI": "10.7554/eLife.106728",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9ngr": {
+  "ref": {
+   "title": "ELIC state 2 with propylamine facing ECD outwards in liposomes with 2:1:1 POPC:POPE:POPG",
+   "first_published": "2025-07-23",
+   "keywords": [
+    "ELIC",
+    "ion channel",
+    "pLGIC",
+    "Structural Protein",
+    "Membrane Protein",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Dalal, V.",
+    "Cheng, W.W.L."
+   ],
+   "resolution": 3.8,
+   "entities": [
+    {
+     "chains": "A,B,C,D,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0C7B7",
+       "key": "UniProt|P0C7B7"
+      }
+     ],
+     "type": "Protein",
+     "description": "Erwinia chrysanthemi ligand-gated ion channel"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "3CN",
+     "description": "3-AMINOPROPANE"
+    },
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures of a pentameric ligand-gated ion channel in liposomes.",
+    "journal": "Elife",
+    "DOI": "10.7554/eLife.106728",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9ngs": {
+  "ref": {
+   "title": "ELIC with propylamine facing ECD inwards in liposomes with 2:1:1 POPC:POPE:POPG",
+   "first_published": "2025-07-23",
+   "keywords": [
+    "ELIC",
+    "ion channel",
+    "pLGIC",
+    "Structural Protein",
+    "Membrane Protein",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Dalal, V.",
+    "Cheng, W.W.L."
+   ],
+   "resolution": 4.2,
+   "entities": [
+    {
+     "chains": "A,B,C,D,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0C7B7",
+       "key": "UniProt|P0C7B7"
+      }
+     ],
+     "type": "Protein",
+     "description": "Erwinia chrysanthemi ligand-gated ion channel"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    },
+    {
+     "ligand_id": "3CN",
+     "description": "3-AMINOPROPANE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures of a pentameric ligand-gated ion channel in liposomes.",
+    "journal": "Elife",
+    "DOI": "10.7554/eLife.106728",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
     "tm_beta": 0,
     "source": "screen"
    }
