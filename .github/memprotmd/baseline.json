@@ -64368,6 +64368,110 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8q7b": {
+  "ref": {
+   "title": "ABCG2 in complex with MZ29 and 5D3 Fab",
+   "first_published": "2024-11-06",
+   "keywords": [
+    "ABC transporter",
+    "multidrug resistance",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Kowal, J.",
+    "Yu, Q.",
+    "Ni, D.",
+    "Stahlberg, H.",
+    "Tajkhorshid, E.",
+    "Altmann, K.H.",
+    "Locher, K.P.",
+    "Manolaridis, I.",
+    "Jackson, S.M.",
+    "Taylor, N.M.I.",
+    "Zechner, M."
+   ],
+   "resolution": 2.56,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9UNQ0",
+       "key": "UniProt|Q9UNQ0"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding cassette sub-family G member 2"
+    },
+    {
+     "chains": "C,E",
+     "refs": [],
+     "type": "Protein",
+     "description": "5D3(Fab) light chain variable domain"
+    },
+    {
+     "chains": "D,F",
+     "refs": [],
+     "type": "Protein",
+     "description": "5D3(Fab) heavy chain variable domain"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "BWQ",
+     "description": "~{tert}-butyl 3-[(2~{S},5~{S},8~{S})-14-cyclopentyloxy-2-(2-methylpropyl)-4,7-bis(oxidanylidene)-3,6,17-triazatetracyclo[8.7.0.0^{3,8}.0^{11,16}]heptadeca-1(10),11,13,15-tetraen-5-yl]propanoate"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Modulation of ABCG2 Transporter Activity by Ko143 Derivatives.",
+    "journal": "Acs Chem.Biol.",
+    "DOI": "10.1021/acschembio.4c00353",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8q8p": {
   "ref": {
    "title": "Cryo-EM structure of the magnesium channel CtMrs2 in the closed state",
@@ -64469,6 +64573,106 @@
     "chainID": "E",
     "type": "membrane spanning",
     "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8qcm": {
+  "ref": {
+   "title": "ABCG2 in complex with MZ82 and 5D3 Fab",
+   "first_published": "2024-11-06",
+   "keywords": [
+    "ABC transporter",
+    "multidrug resistance",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Yu, Q.",
+    "Kowal, J.",
+    "Ni, D.",
+    "Stahlberg, H.",
+    "Tajkhorshid, E.",
+    "Altmann, K.H.",
+    "Locher, K.P."
+   ],
+   "resolution": 2.39,
+   "entities": [
+    {
+     "chains": "D,F",
+     "refs": [],
+     "type": "Protein",
+     "description": "5D3(Fab) heavy chain variable domain"
+    },
+    {
+     "chains": "C,E",
+     "refs": [],
+     "type": "Protein",
+     "description": "5D3(Fab) light chain variable domain"
+    },
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9UNQ0",
+       "key": "UniProt|Q9UNQ0"
+      }
+     ],
+     "type": "Protein",
+     "description": "Broad substrate specificity ATP-binding cassette transporter ABCG2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "V0U",
+     "description": "(2~{S},5~{S},8~{S})-14-methoxy-2-(2-methylpropyl)-5-(phenylmethyl)-3,6,17-triazatetracyclo[8.7.0.0^{3,8}.0^{11,16}]heptadeca-1(10),11,13,15-tetraene-4,7-dione"
+    }
+   ],
+   "primary_citation": {
+    "title": "Modulation of ABCG2 Transporter Activity by Ko143 Derivatives.",
+    "journal": "Acs Chem.Biol.",
+    "DOI": "10.1021/acschembio.4c00353",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -64921,6 +65125,484 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8qyd": {
+  "ref": {
+   "title": "Zorya anti-bacteriophage defense system ZorAB",
+   "first_published": "2024-11-06",
+   "keywords": [
+    "Nuclease",
+    "ANTIVIRAL PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Hu, H.",
+    "Taylor, N.M.I."
+   ],
+   "resolution": 2.67,
+   "entities": [
+    {
+     "chains": "F,G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A7ZI09",
+       "key": "UniProt|A7ZI09"
+      }
+     ],
+     "type": "Protein",
+     "description": "Membrane protein"
+    },
+    {
+     "chains": "A,B,C,D,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A7ZI10",
+       "key": "UniProt|A7ZI10"
+      }
+     ],
+     "type": "Protein",
+     "description": "Anti-phage defense ZorAB system ZorA"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    },
+    {
+     "ligand_id": "PEE",
+     "description": "1,2-dioleoyl-sn-glycero-3-phosphoethanolamine"
+    },
+    {
+     "ligand_id": "PLM",
+     "description": "PALMITIC ACID"
+    },
+    {
+     "ligand_id": "CDL",
+     "description": "CARDIOLIPIN"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure and mechanism of the Zorya anti-phage defence system.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-024-08493-8",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "G"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "G",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8qyk": {
+  "ref": {
+   "title": "Zorya anti-bacteriophage defense system ZorAB, ZorA delta_359-592, ZorA tail middle deletion.",
+   "first_published": "2024-11-06",
+   "keywords": [
+    "Nuclease",
+    "ANTIVIRAL PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Hu, H.",
+    "Taylor, N.M.I."
+   ],
+   "resolution": 2.07,
+   "entities": [
+    {
+     "chains": "F,G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A7ZI09",
+       "key": "UniProt|A7ZI09"
+      }
+     ],
+     "type": "Protein",
+     "description": "Membrane protein"
+    },
+    {
+     "chains": "A,B,C,D,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A7ZI10",
+       "key": "UniProt|A7ZI10"
+      }
+     ],
+     "type": "Protein",
+     "description": "Anti-phage defense ZorAB system ZorA"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    },
+    {
+     "ligand_id": "PEE",
+     "description": "1,2-dioleoyl-sn-glycero-3-phosphoethanolamine"
+    },
+    {
+     "ligand_id": "CDL",
+     "description": "CARDIOLIPIN"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure and mechanism of the Zorya anti-phage defence system.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-024-08493-8",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "G"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "G",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8qyy": {
+  "ref": {
+   "title": "Zorya anti-bacteriophage defense system ZorAB, ZorA delta_435-729, ZorA tail tip deletion.",
+   "first_published": "2024-11-06",
+   "keywords": [
+    "membrane protein",
+    "ANTIVIRAL PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Hu, H.",
+    "Taylor, N.M.I."
+   ],
+   "resolution": 2.56,
+   "entities": [
+    {
+     "chains": "F,G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A7ZI09",
+       "key": "UniProt|A7ZI09"
+      }
+     ],
+     "type": "Protein",
+     "description": "Membrane protein"
+    },
+    {
+     "chains": "A,B,C,D,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A7ZI10",
+       "key": "UniProt|A7ZI10"
+      }
+     ],
+     "type": "Protein",
+     "description": "Anti-phage defense ZorAB system ZorA"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PEE",
+     "description": "1,2-dioleoyl-sn-glycero-3-phosphoethanolamine"
+    },
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    },
+    {
+     "ligand_id": "CDL",
+     "description": "CARDIOLIPIN"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure and mechanism of the Zorya anti-phage defence system.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-024-08493-8",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "G"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "G",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -71577,6 +72259,184 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8vgn": {
+  "ref": {
+   "title": "CryoEM structure of CD20 in complex with wild type Rituximab Fab",
+   "first_published": "2024-11-06",
+   "keywords": [
+    "antibody fragment",
+    "fab",
+    "protein engineering",
+    "membrane protein",
+    "MEMBRANE PROTEIN-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Kung, J.E.",
+    "Jao, C.C.",
+    "Arthur, C.P.",
+    "Sudhamsu, J."
+   ],
+   "resolution": 2.5,
+   "entities": [
+    {
+     "chains": "G,I",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P11836",
+       "key": "UniProt|P11836"
+      }
+     ],
+     "type": "Protein",
+     "description": "B-lymphocyte antigen CD20"
+    },
+    {
+     "chains": "B,L",
+     "refs": [],
+     "type": "Protein",
+     "description": "Rituximab Fab light chain"
+    },
+    {
+     "chains": "A,H",
+     "refs": [],
+     "type": "Protein",
+     "description": "Rituximab Fab heavy chain"
+    }
+   ],
+   "primary_citation": {
+    "title": "Disulfide constrained Fabs overcome target size limitation for high-resolution single-particle cryo-EM.",
+    "journal": "Biorxiv",
+    "DOI": "10.1101/2024.05.10.593593",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "G"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "I"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "G",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "I",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8vgo": {
+  "ref": {
+   "title": "CryoEM structure of CD20 in complex with engineered conformationally rigid Rituximab.4DS Fab",
+   "first_published": "2024-11-06",
+   "keywords": [
+    "antibody fragment",
+    "fab",
+    "protein engineering",
+    "membrane protein",
+    "MEMBRANE PROTEIN-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Kung, J.E.",
+    "Jao, C.C.",
+    "Arthur, C.P.",
+    "Sudhamsu, J."
+   ],
+   "resolution": 2.6,
+   "entities": [
+    {
+     "chains": "G,I",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P11836",
+       "key": "UniProt|P11836"
+      }
+     ],
+     "type": "Protein",
+     "description": "B-lymphocyte antigen CD20"
+    },
+    {
+     "chains": "B,L",
+     "refs": [],
+     "type": "Protein",
+     "description": "Rituximab.4DS Fab light chain"
+    },
+    {
+     "chains": "A,H",
+     "refs": [],
+     "type": "Protein",
+     "description": "Rituximab.4DS Fab heavy chain"
+    }
+   ],
+   "primary_citation": {
+    "title": "Disulfide constrained Fabs overcome target size limitation for high-resolution single-particle cryo-EM.",
+    "journal": "Biorxiv",
+    "DOI": "10.1101/2024.05.10.593593",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "G"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "I"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "G",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "I",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8vhf": {
   "ref": {
    "title": "Cryo-EM structure of GPR119-Gs-Nb35 complex with small molecule agonist MBX-2982",
@@ -75769,6 +76629,706 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8wxj": {
+  "ref": {
+   "title": "human CLC-1 D136G closed state",
+   "first_published": "2024-11-06",
+   "keywords": [
+    "Channel",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, M.F."
+   ],
+   "resolution": 2.68,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P35523",
+       "key": "UniProt|P35523"
+      }
+     ],
+     "type": "Protein",
+     "description": "Chloride channel protein 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "SCN",
+     "description": "THIOCYANATE ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "CLC-1 in SCN environment",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8x0b": {
+  "ref": {
+   "title": "Human FL Metabotropic glutamate receptor 5, mGlu5-5M with Quisqualate and VU0424465",
+   "first_published": "2024-11-06",
+   "keywords": [
+    "G-PROTEIN COUPLED RECEPTORS",
+    "SIGNAL TRANSDUCTION",
+    "METABOTROPIC GLUTAMATE RECEPTOR",
+    "Agonist",
+    "active state",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Vinothkumar, K.R.",
+    "Lebon, G.",
+    "Cannone, G."
+   ],
+   "resolution": 3.1,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P41594",
+       "key": "UniProt|P41594"
+      }
+     ],
+     "type": "Protein",
+     "description": "Metabotropic glutamate receptor 5"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "QUS",
+     "description": "(S)-2-AMINO-3-(3,5-DIOXO-[1,2,4]OXADIAZOLIDIN-2-YL)-PROPIONIC ACID"
+    },
+    {
+     "ligand_id": "XQT",
+     "description": "VU0424465"
+    }
+   ],
+   "primary_citation": {
+    "title": "Conformational diversity in class C GPCR positive allosteric modulation.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-55439-9",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8x0c": {
+  "ref": {
+   "title": "Human FL Metabotropic glutamate receptor 5, mGlu5-5M with quisqualate and VU0424465, conformer 1",
+   "first_published": "2024-11-06",
+   "keywords": [
+    "G-PROTEIN COUPLED RECEPTORS",
+    "SIGNAL TRANSDUCTION",
+    "METABOTROPIC GLUTAMATE RECEPTOR",
+    "Agonist",
+    "active state",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Vinothkumar, K.R.",
+    "Lebon, G.",
+    "Cannone, G."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P41594",
+       "key": "UniProt|P41594"
+      }
+     ],
+     "type": "Protein",
+     "description": "Metabotropic glutamate receptor 5"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "XQT",
+     "description": "VU0424465"
+    },
+    {
+     "ligand_id": "QUS",
+     "description": "(S)-2-AMINO-3-(3,5-DIOXO-[1,2,4]OXADIAZOLIDIN-2-YL)-PROPIONIC ACID"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Conformational diversity in class C GPCR positive allosteric modulation.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-55439-9",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8x0d": {
+  "ref": {
+   "title": "Human FL Metabotropic glutamate receptor 5, mGlu5-5M with quisqualate and VU0424465, conformer 2",
+   "first_published": "2024-11-06",
+   "keywords": [
+    "G-PROTEIN COUPLED RECEPTORS",
+    "SIGNAL TRANSDUCTION",
+    "METABOTROPIC GLUTAMATE RECEPTOR",
+    "Agonist",
+    "active state",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Lebon, G.",
+    "Cannone, G.",
+    "Vinothkumar, K.R."
+   ],
+   "resolution": 3.5,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P41594",
+       "key": "UniProt|P41594"
+      }
+     ],
+     "type": "Protein",
+     "description": "Metabotropic glutamate receptor 5"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "XQT",
+     "description": "VU0424465"
+    },
+    {
+     "ligand_id": "QUS",
+     "description": "(S)-2-AMINO-3-(3,5-DIOXO-[1,2,4]OXADIAZOLIDIN-2-YL)-PROPIONIC ACID"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Conformational diversity in class C GPCR positive allosteric modulation.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-55439-9",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8x0e": {
+  "ref": {
+   "title": "Human FL Metabotropic glutamate receptor 5, mGlu5-5M with agonist and PAM, W785A mutant",
+   "first_published": "2024-11-06",
+   "keywords": [
+    "G-PROTEIN COUPLED RECEPTORS",
+    "SIGNAL TRANSDUCTION",
+    "METABOTROPIC GLUTAMATE RECEPTOR",
+    "Agonist",
+    "active state",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Vinothkumar, K.R.",
+    "Lebon, G.",
+    "Cannone, G."
+   ],
+   "resolution": 3.4,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P41594",
+       "key": "UniProt|P41594"
+      }
+     ],
+     "type": "Protein",
+     "description": "Metabotropic glutamate receptor 5"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "QUS",
+     "description": "(S)-2-AMINO-3-(3,5-DIOXO-[1,2,4]OXADIAZOLIDIN-2-YL)-PROPIONIC ACID"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Conformational diversity in class C GPCR positive allosteric modulation.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-55439-9",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8x0f": {
+  "ref": {
+   "title": "Human FL Metabotropic glutamate receptor 5, mGlu5-5M with quisqualate and PAM VU29",
+   "first_published": "2024-11-06",
+   "keywords": [
+    "G-PROTEIN COUPLED RECEPTORS",
+    "SIGNAL TRANSDUCTION",
+    "METABOTROPIC GLUTAMATE RECEPTOR",
+    "Agonist",
+    "active state",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Vinothkumar, K.R.",
+    "Lebon, G.",
+    "Cannone, G."
+   ],
+   "resolution": 3.3,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P41594",
+       "key": "UniProt|P41594"
+      }
+     ],
+     "type": "Protein",
+     "description": "Metabotropic glutamate receptor 5"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "XRQ",
+     "description": "N-(1,3-diphenyl-1H-pyrazol-5-yl)-4-nitrobenzamide"
+    },
+    {
+     "ligand_id": "QUS",
+     "description": "(S)-2-AMINO-3-(3,5-DIOXO-[1,2,4]OXADIAZOLIDIN-2-YL)-PROPIONIC ACID"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Conformational diversity in class C GPCR positive allosteric modulation.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-55439-9",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8x0g": {
+  "ref": {
+   "title": "Human FL Metabotropic glutamate receptor 5, mGlu5-5M with quisqualate, Acc conformation (purified with PAM VU0409551 but not modelled)",
+   "first_published": "2024-11-06",
+   "keywords": [
+    "G-PROTEIN COUPLED RECEPTORS",
+    "SIGNAL TRANSDUCTION",
+    "METABOTROPIC GLUTAMATE RECEPTOR",
+    "Agonist",
+    "active state",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Vinothkumar, K.R.",
+    "Lebon, G.",
+    "Cannone, G."
+   ],
+   "resolution": 3.0,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P41594",
+       "key": "UniProt|P41594"
+      }
+     ],
+     "type": "Protein",
+     "description": "Metabotropic glutamate receptor 5"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "QUS",
+     "description": "(S)-2-AMINO-3-(3,5-DIOXO-[1,2,4]OXADIAZOLIDIN-2-YL)-PROPIONIC ACID"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Conformational diversity in class C GPCR positive allosteric modulation.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-55439-9",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8x0h": {
+  "ref": {
+   "title": "Human FL Metabotropic glutamate receptor 5, mGlu5-5M with quisqualate, Rcc conformation",
+   "first_published": "2024-11-06",
+   "keywords": [
+    "G-PROTEIN COUPLED RECEPTORS",
+    "SIGNAL TRANSDUCTION",
+    "METABOTROPIC GLUTAMATE RECEPTOR",
+    "Agonist",
+    "active state",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Vinothkumar, K.R.",
+    "Lebon, G.",
+    "Cannone, G."
+   ],
+   "resolution": 4.1,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P41594",
+       "key": "UniProt|P41594"
+      }
+     ],
+     "type": "Protein",
+     "description": "Metabotropic glutamate receptor 5"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "QUS",
+     "description": "(S)-2-AMINO-3-(3,5-DIOXO-[1,2,4]OXADIAZOLIDIN-2-YL)-PROPIONIC ACID"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Conformational diversity in class C GPCR positive allosteric modulation.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-55439-9",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8x6x": {
   "ref": {
    "title": "Structure of the multidrug efflux pump EfpA from M. tuberculosis complexed with lipids",
@@ -76786,6 +78346,212 @@
     "chainID": "C",
     "type": "membrane spanning",
     "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8xgf": {
+  "ref": {
+   "title": "Human Cx36/GJD2 gap junction channel in complex with arachidonic acid.",
+   "first_published": "2024-11-06",
+   "keywords": [
+    "connexin 36",
+    "Gap Junction Channel",
+    "Cx36",
+    "GJD2",
+    "MEMBRANE PROTEIN",
+    "arachidonic acid"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Cho, H.J.",
+    "Lee, H.H."
+   ],
+   "resolution": 2.95,
+   "entities": [
+    {
+     "chains": "A,B,C,D,E,F,G,H,I,J,K,L",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9UKL4",
+       "key": "UniProt|Q9UKL4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Gap junction delta-2 protein"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ACD",
+     "description": "ARACHIDONIC ACID"
+    },
+    {
+     "ligand_id": "MC3",
+     "description": "1,2-DIMYRISTOYL-RAC-GLYCERO-3-PHOSPHOCHOLINE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Mefloquine-induced conformational shift in Cx36 N-terminal helix leading to channel closure mediated by lipid bilayer.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-53587-6",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "J"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "G"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "H"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "I"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "K"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "L"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "J",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "G",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "H",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "I",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "K",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "L",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
     "tm_beta": 0,
     "source": "screen"
    }
