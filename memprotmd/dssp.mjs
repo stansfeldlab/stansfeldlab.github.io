@@ -4,14 +4,31 @@
    by the pictures (tools/memprotmd-thumbnail). Only residues with N, CA, C and O count, so lipids are left out. */
 
 /* the protein's residues, in file order: { ch, n, N, CA, C, O, pro, cut } (cut: not bonded to the one before) */
-export function backbone(text) {
-  const out = [];
+/* the full number of each residue in turn, from the four digits a PDB file has room for: 9999 is followed by 0, meaning
+   10000. After a jump (chains out of order) it is the first number with those digits that the chain has not used */
+export function fullNumbers() {
+  const used = new Map();
+  let last = null;
+  return (ch, raw) => {
+    if (!used.has(ch)) used.set(ch, new Set());
+    const own = used.get(ch);
+    let n = raw;
+    if (last !== null && raw === (last + 1) % 10000 && last >= 9999) n = last + 1;
+    else while (own.has(n)) n += 10000;
+    own.add(n);
+    return (last = n);
+  };
+}
+
+/* full: give residues past 9999 their full numbers */
+export function backbone(text, full) {
+  const out = [], count = fullNumbers();
   let r = null, key = null;
   const done = () => { if (r && r.N && r.CA && r.C && r.O) out.push(r); r = null; };
   for (const l of text.split('\n')) {
     if (!l.startsWith('ATOM') && !l.startsWith('HETATM')) continue;
     const k = l.slice(17, 27);
-    if (k !== key) { done(); key = k; r = { ch: l.charAt(21), n: parseInt(l.slice(22, 26), 10), pro: l.slice(17, 20) === 'PRO' }; }
+    if (k !== key) { done(); key = k; r = { ch: l.charAt(21), n: full && l.startsWith('ATOM') ? count(l.charAt(21), parseInt(l.slice(22, 26), 10)) : parseInt(l.slice(22, 26), 10), pro: l.slice(17, 20) === 'PRO' }; }
     let a = l.slice(12, 16).trim();
     if (a === 'O1' || a === 'OT1' || a === 'OC1' || a === 'OXT') a = 'O';       // the last residue's carboxylate
     if ((a === 'N' || a === 'CA' || a === 'C' || a === 'O') && !r[a]) r[a] = [+l.slice(30, 38), +l.slice(38, 46), +l.slice(46, 54)];
@@ -83,8 +100,8 @@ export function assign(res) {
 }
 
 /* { h: [...], s: [...] }: the residue ranges of helices and strands, as MolViewSpec selectors */
-export function secondary(text) {
-  const res = backbone(text), ss = assign(res), out = { h: [], s: [] };
+export function secondary(text, full) {
+  const res = backbone(text, full), ss = assign(res), out = { h: [], s: [] };
   const kind = c => c === 'H' || c === 'G' || c === 'I' ? 'h' : c === 'E' ? 's' : '';
   for (let i = 0, j; i < res.length; i = j) {
     const k = kind(ss[i]);
