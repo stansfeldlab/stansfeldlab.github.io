@@ -63786,6 +63786,229 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8ri1": {
+  "ref": {
+   "title": "BmrA E504-100uMATPMg",
+   "first_published": "2025-01-29",
+   "keywords": [
+    "BmrA",
+    "multidrug transporter",
+    "drug resistance",
+    "ABC transporter",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Gobet, A.",
+    "Zarkadas, E.",
+    "Schoehn, G.",
+    "Falson, P.",
+    "Chaptal, V."
+   ],
+   "resolution": 3.6,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O06967",
+       "key": "UniProt|O06967"
+      }
+     ],
+     "type": "Protein",
+     "description": "Multidrug resistance ABC transporter ATP-binding/permease protein BmrA"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ATP",
+     "description": "ADENOSINE-5'-TRIPHOSPHATE"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Rhodamine6G and Hœchst33342 narrow BmrA conformational spectrum for a more efficient use of ATP.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-025-56849-z",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8rq5": {
+  "ref": {
+   "title": "Cryo-EM structure of the light-driven sodium-pumping rhodopsin KR2",
+   "first_published": "2025-01-29",
+   "keywords": [
+    "retinal",
+    "ion transport",
+    "sodium",
+    "rhodopsin",
+    "photocycle",
+    "pentamer",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Kovalev, K.",
+    "Linares, R."
+   ],
+   "resolution": 2.32,
+   "entities": [
+    {
+     "chains": "A,B,C,D,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "N0DKS8",
+       "key": "UniProt|N0DKS8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium pumping rhodopsin"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "OLA",
+     "description": "OLEIC ACID"
+    },
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    },
+    {
+     "ligand_id": "RET",
+     "description": "RETINAL"
+    },
+    {
+     "ligand_id": "LFA",
+     "description": "EICOSANE"
+    },
+    {
+     "ligand_id": "OLC",
+     "description": "(2R)-2,3-dihydroxypropyl (9Z)-octadec-9-enoate"
+    }
+   ],
+   "primary_citation": {
+    "title": "EasyGrid: a versatile platform for automated cryo-EM sample preparation and quality control.",
+    "journal": "Nat.Methods",
+    "DOI": "10.1038/s41592-026-03127-5",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8rss": {
   "ref": {
    "title": "Crystal structure of marine actinobacteria clade rhodopsin (MAR) in the O* state",
@@ -66228,6 +66451,98 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 24,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8w2e": {
+  "ref": {
+   "title": "SARS-CoV-2 M protein dimer in complex with JNJ-9676 and Fab-B",
+   "first_published": "2025-01-29",
+   "keywords": [
+    "SARS-COV-2",
+    "M protein",
+    "Inhibitor bound complex",
+    "VIRAL PROTEIN-Immune System complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Yin, Y.",
+    "Van Damme, E."
+   ],
+   "resolution": 3.06,
+   "entities": [
+    {
+     "chains": "D,F",
+     "refs": [],
+     "type": "Protein",
+     "description": "Fab B Light Chain"
+    },
+    {
+     "chains": "C,E",
+     "refs": [],
+     "type": "Protein",
+     "description": "Fab B Heavy Chain"
+    },
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0DTC5",
+       "key": "UniProt|P0DTC5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Membrane protein"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1AE8",
+     "description": "(6S,8R)-N-(3-cyanophenyl)-5-{4-[difluoro(phenyl)methyl]phenyl}-6-methyl-4-oxo-4,5,6,7-tetrahydropyrazolo[1,5-a]pyrazine-3-carboxamide"
+    }
+   ],
+   "primary_citation": {
+    "title": "A small-molecule SARS-CoV-2 inhibitor targeting the membrane protein.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-025-08651-6",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -71014,6 +71329,138 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8z1y": {
+  "ref": {
+   "title": "Cryo-EM structure of Escherichia coli DppABCDF in the pre-catalytic state",
+   "first_published": "2025-01-29",
+   "keywords": [
+    "ABC importer",
+    "SBP",
+    "Peptide transporter",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Li, P.",
+    "Huang, Y."
+   ],
+   "resolution": 2.73,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0AEF8",
+       "key": "UniProt|P0AEF8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Dipeptide transport system permease protein DppB"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0AEG1",
+       "key": "UniProt|P0AEG1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Dipeptide transport system permease protein DppC"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0AAG0",
+       "key": "UniProt|P0AAG0"
+      }
+     ],
+     "type": "Protein",
+     "description": "Dipeptide transport ATP-binding protein DppD"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P37313",
+       "key": "UniProt|P37313"
+      }
+     ],
+     "type": "Protein",
+     "description": "Dipeptide transport ATP-binding protein DppF"
+    },
+    {
+     "chains": "F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P23847",
+       "key": "UniProt|P23847"
+      }
+     ],
+     "type": "Protein",
+     "description": "Dipeptide-binding protein"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "AGS",
+     "description": "PHOSPHOTHIOPHOSPHORIC ACID-ADENYLATE ESTER"
+    },
+    {
+     "ligand_id": "SF4",
+     "description": "IRON/SULFUR CLUSTER"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural characterization of the ABC transporter DppABCDF in Escherichia coli reveals insights into dipeptide acquisition.",
+    "journal": "Plos Biol.",
+    "DOI": "10.1371/journal.pbio.3003026",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8z1z": {
   "ref": {
    "title": "Cryo-EM structure of Escherichia coli DppAR383D+D436RBCDF in pre-catalytic state",
@@ -72588,6 +73035,451 @@
     "chainID": "B",
     "type": "membrane spanning",
     "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8zkw": {
+  "ref": {
+   "title": "Cryo-EM structure of the Drosophila INDY (apo-asymmetric, pH 6)",
+   "first_published": "2025-01-29",
+   "keywords": [
+    "INDY",
+    "SLC13A5",
+    "citrate transporter",
+    "Membrane protein"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Kim, S.",
+    "Park, J.G.",
+    "Choi, S.H.",
+    "Kim, J.W.",
+    "Jin, M.S."
+   ],
+   "resolution": 2.77,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9VVT2",
+       "key": "UniProt|Q9VVT2"
+      }
+     ],
+     "type": "Protein",
+     "description": "Protein I'm not dead yet"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "PTY",
+     "description": "PHOSPHATIDYLETHANOLAMINE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures reveal the H + /citrate symport mechanism of Drosophila INDY.",
+    "journal": "Life Sci Alliance",
+    "DOI": "10.26508/lsa.202402992",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8zkz": {
+  "ref": {
+   "title": "Cryo-EM structure of the Drosophila INDY (apo-asymmetric, pH8)",
+   "first_published": "2025-01-29",
+   "keywords": [
+    "INDY",
+    "SLC13A5",
+    "citrate transporter",
+    "Membrane protein"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Kim, S.",
+    "Park, J.G.",
+    "Choi, S.H.",
+    "Kim, J.W.",
+    "Jin, M.S."
+   ],
+   "resolution": 2.7,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9VVT2",
+       "key": "UniProt|Q9VVT2"
+      }
+     ],
+     "type": "Protein",
+     "description": "Protein I'm not dead yet"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PTY",
+     "description": "PHOSPHATIDYLETHANOLAMINE"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures reveal the H + /citrate symport mechanism of Drosophila INDY.",
+    "journal": "Life Sci Alliance",
+    "DOI": "10.26508/lsa.202402992",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8zl2": {
+  "ref": {
+   "title": "Cryo-EM structure of the Drosophila INDY (DIDS-bound asymmetric, pH 6)",
+   "first_published": "2025-01-29",
+   "keywords": [
+    "INDY",
+    "SLC13A5",
+    "citrate transporter",
+    "Membrane protein",
+    "DIDS"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Kim, S.",
+    "Park, J.G.",
+    "Choi, S.H.",
+    "Kim, J.W.",
+    "Jin, M.S."
+   ],
+   "resolution": 2.8,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9VVT2",
+       "key": "UniProt|Q9VVT2"
+      }
+     ],
+     "type": "Protein",
+     "description": "Protein I'm not dead yet"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "4DS",
+     "description": "4,4'-Diisothiocyano-2,2'-stilbenedisulfonic acid"
+    },
+    {
+     "ligand_id": "PTY",
+     "description": "PHOSPHATIDYLETHANOLAMINE"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures reveal the H + /citrate symport mechanism of Drosophila INDY.",
+    "journal": "Life Sci Alliance",
+    "DOI": "10.26508/lsa.202402992",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8zl4": {
+  "ref": {
+   "title": "Cryo-EM structure of the Drosophila INDY (citrate-bound inward-occluded, pH 6)",
+   "first_published": "2025-01-29",
+   "keywords": [
+    "INDY",
+    "SLC13A5",
+    "citrate transporter",
+    "Membrane protein",
+    "citrate"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Kim, S.",
+    "Park, J.G.",
+    "Choi, S.H.",
+    "Kim, J.W.",
+    "Jin, M.S."
+   ],
+   "resolution": 3.65,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9VVT2",
+       "key": "UniProt|Q9VVT2"
+      }
+     ],
+     "type": "Protein",
+     "description": "Protein I'm not dead yet"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "FLC",
+     "description": "CITRATE ANION"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "PTY",
+     "description": "PHOSPHATIDYLETHANOLAMINE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures reveal the H + /citrate symport mechanism of Drosophila INDY.",
+    "journal": "Life Sci Alliance",
+    "DOI": "10.26508/lsa.202402992",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8zl6": {
+  "ref": {
+   "title": "Cryo-EM structure of the Drosophila INDY (apo inward-open, pH 8)",
+   "first_published": "2025-01-29",
+   "keywords": [
+    "INDY",
+    "SLC13A5",
+    "citrate transporter",
+    "Membrane protein"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Kim, S.",
+    "Park, J.G.",
+    "Choi, S.H.",
+    "Kim, J.W.",
+    "Jin, M.S."
+   ],
+   "resolution": 2.8,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9VVT2",
+       "key": "UniProt|Q9VVT2"
+      }
+     ],
+     "type": "Protein",
+     "description": "Protein I'm not dead yet"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "PTY",
+     "description": "PHOSPHATIDYLETHANOLAMINE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures reveal the H + /citrate symport mechanism of Drosophila INDY.",
+    "journal": "Life Sci Alliance",
+    "DOI": "10.26508/lsa.202402992",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -77615,6 +78507,109 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9bqi": {
+  "ref": {
+   "title": "Cryo-EM structure of BAY-1797 bound to the full-length human P2X4 receptor in the closed state",
+   "first_published": "2025-01-29",
+   "keywords": [
+    "Membrane Protein",
+    "Ion Channel",
+    "Ligand-gated Ion Channel",
+    "P2X Receptor",
+    "Allosteric Antagonist"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Shi, H.",
+    "Ditter, I.A.",
+    "Oken, A.C.",
+    "Mansoor, S.E."
+   ],
+   "resolution": 2.55,
+   "entities": [
+    {
+     "chains": "A,B,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q99571",
+       "key": "UniProt|Q99571"
+      }
+     ],
+     "type": "Protein",
+     "description": "P2X purinoceptor 4"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "P6E",
+     "description": "N-[4-(3-chloranylphenoxy)-3-sulfamoyl-phenyl]-2-phenyl-ethanamide"
+    },
+    {
+     "ligand_id": "LMT",
+     "description": "DODECYL-BETA-D-MALTOSIDE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Human P2X4 receptor gating is modulated by a stable cytoplasmic cap and a unique allosteric pocket.",
+    "journal": "Sci Adv",
+    "DOI": "10.1126/sciadv.adr3315",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9btw": {
   "ref": {
    "title": "Human Amylin3 Receptor in complex with Gs and cagrilintide",
@@ -78014,6 +79009,73 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9bum": {
+  "ref": {
+   "title": "Structure of gamma-glutamyl carboxylase (GGCX)",
+   "first_published": "2025-01-29",
+   "keywords": [
+    "vitamin K cycle",
+    "MEMBRANE PROTEIN",
+    "LYASE"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wang, R.",
+    "Qi, X."
+   ],
+   "resolution": 3.63,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P38435",
+       "key": "UniProt|P38435"
+      }
+     ],
+     "type": "Protein",
+     "description": "Vitamin K-dependent gamma-carboxylase"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure and mechanism of vitamin-K-dependent gamma-glutamyl carboxylase.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-024-08484-9",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9byb": {
   "ref": {
    "title": "Cryo-EM structure of the magnesium transporter MgtA in the E2 conformation with bound lipids and Mg2+",
@@ -78367,6 +79429,109 @@
     "chainID": "B",
     "type": "membrane spanning",
     "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9c48": {
+  "ref": {
+   "title": "Cryo-EM structure of the full-length human P2X4 receptor in the ATP-bound desensitized state",
+   "first_published": "2025-01-29",
+   "keywords": [
+    "Membrane Protein",
+    "Ion Channel",
+    "Ligand-gated Ion Channel",
+    "P2X Receptor",
+    "Allosteric Antagonist"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Shi, H.",
+    "Ditter, I.A.",
+    "Oken, A.C.",
+    "Mansoor, S.E."
+   ],
+   "resolution": 2.4,
+   "entities": [
+    {
+     "chains": "A,B,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q99571",
+       "key": "UniProt|Q99571"
+      }
+     ],
+     "type": "Protein",
+     "description": "P2X purinoceptor 4"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "ATP",
+     "description": "ADENOSINE-5'-TRIPHOSPHATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Human P2X4 receptor gating is modulated by a stable cytoplasmic cap and a unique allosteric pocket.",
+    "journal": "Sci Adv",
+    "DOI": "10.1126/sciadv.adr3315",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
     "tm_beta": 0,
     "source": "screen"
    }
