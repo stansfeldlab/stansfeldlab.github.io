@@ -102818,6 +102818,236 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9c3e": {
+  "ref": {
+   "title": "TCR - CD3 complex bound to HLA",
+   "first_published": "2024-10-02",
+   "keywords": [
+    "T-cell receptor",
+    "TCR",
+    "1G4",
+    "nanodisc",
+    "CD3",
+    "HLA",
+    "NY-ESO-1",
+    "IMMUNE SYSTEM"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Notti, R.Q.",
+    "Walz, T."
+   ],
+   "resolution": 3.5,
+   "entities": [
+    {
+     "chains": "H",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "H9BNV4",
+       "key": "UniProt|H9BNV4"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P61769",
+       "key": "UniProt|P61769"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P78358",
+       "key": "UniProt|P78358"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cancer/testis antigen 1,Beta-2-microglobulin,MHC class I antigen"
+    },
+    {
+     "chains": "X,Y",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P20963",
+       "key": "UniProt|P20963"
+      }
+     ],
+     "type": "Protein",
+     "description": "T-cell surface glycoprotein CD3 zeta chain"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P09693",
+       "key": "UniProt|P09693"
+      }
+     ],
+     "type": "Protein",
+     "description": "T-cell surface glycoprotein CD3 gamma chain"
+    },
+    {
+     "chains": "E,F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P07766",
+       "key": "UniProt|P07766"
+      }
+     ],
+     "type": "Protein",
+     "description": "T-cell surface glycoprotein CD3 epsilon chain"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P04234",
+       "key": "UniProt|P04234"
+      }
+     ],
+     "type": "Protein",
+     "description": "T-cell surface glycoprotein CD3 delta chain"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0DTU4",
+       "key": "UniProt|P0DTU4"
+      }
+     ],
+     "type": "Protein",
+     "description": "TCRb (EGFP fusion)"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P01848",
+       "key": "UniProt|P01848"
+      }
+     ],
+     "type": "Protein",
+     "description": "TCRa"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "The resting and ligand-bound states of the membrane-embedded human T-cell receptor-CD3 complex.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-025-66939-7",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "G"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "Y"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "G",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "Y",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9c48": {
   "ref": {
    "title": "Cryo-EM structure of the full-length human P2X4 receptor in the ATP-bound desensitized state",
@@ -103172,6 +103402,195 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9cjl": {
+  "ref": {
+   "title": "Molecular basis of TMED9 dodecamer",
+   "first_published": "2024-10-02",
+   "keywords": [
+    "tmed9",
+    "misfolded protein",
+    "secretory pathway",
+    "Cryo-EM",
+    "PROTEIN TRANSPORT"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Le, X.",
+    "Xiong, P."
+   ],
+   "resolution": 5.5,
+   "entities": [
+    {
+     "chains": "A,B,C,D,E,F,G,H,I,J,K,L",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9BVK6",
+       "key": "UniProt|Q9BVK6"
+      }
+     ],
+     "type": "Protein",
+     "description": "Transmembrane emp24 domain-containing protein 9"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "9ED",
+     "description": "[(2R)-2-[(E)-octadec-9-enoyl]oxy-3-[oxidanyl-[(1R,2R,3S,4R,5R,6S)-2,3,6-tris(oxidanyl)-4,5-diphosphonooxy-cyclohexyl]oxy-phosphoryl]oxy-propyl] (E)-octadec-9-enoate"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular basis of TMED9 oligomerization and entrapment of misfolded protein cargo in the early secretory pathway.",
+    "journal": "Sci Adv",
+    "DOI": "10.1126/sciadv.adp2221",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "G"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "H"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "I"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "J"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "K"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "L"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "G",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "H",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "I",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "J",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "K",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "L",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -112874,6 +113293,96 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9epo": {
+  "ref": {
+   "title": "High resolution structure of FZD7 in inactive conformation",
+   "first_published": "2024-10-02",
+   "keywords": [
+    "GPCPR",
+    "Frizzled",
+    "FZD7",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Bous, J.",
+    "Kinsolving, J.",
+    "Gratz, L.",
+    "Scharf, M.M.",
+    "Voss, J.",
+    "Selcuk, B.",
+    "Adebali, O.",
+    "Schulte, G."
+   ],
+   "resolution": 1.9,
+   "entities": [
+    {
+     "chains": "A,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O75084",
+       "key": "UniProt|O75084"
+      }
+     ],
+     "type": "Protein",
+     "description": "Frizzled-7"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "Y01",
+     "description": "CHOLESTEROL HEMISUCCINATE"
+    },
+    {
+     "ligand_id": "PLM",
+     "description": "PALMITIC ACID"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of frizzled 7 activation and allosteric regulation.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-51664-4",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9epq": {
   "ref": {
    "title": "Cryo-EM Structure of Jumping Spider Rhodopsin-1 bound to a Giq heterotrimer",
@@ -113294,6 +113803,116 @@
     "type": "membrane spanning",
     "tm_alpha": 0,
     "tm_beta": 19,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9ew2": {
+  "ref": {
+   "title": "High resolution structure of FZD7 in complex with miniGs protein",
+   "first_published": "2024-10-02",
+   "keywords": [
+    "GPCPR",
+    "Frizzled",
+    "FZD7",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Bous, J.",
+    "Kinsolving, J.",
+    "Gratz, L.",
+    "Scharf, M.M.",
+    "Voss, J.",
+    "Selcuk, B.",
+    "Adebali, O.",
+    "Schulte, G."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O75084",
+       "key": "UniProt|O75084"
+      }
+     ],
+     "type": "Protein",
+     "description": "Frizzled-7"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nb35"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Ggamma"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      }
+     ],
+     "type": "Protein",
+     "description": "GNAS complex locus,Isoform 4 of Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of frizzled 7 activation and allosteric regulation.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-51664-4",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
     "source": "screen"
    }
   ],
@@ -134768,6 +135387,116 @@
     "journal": "Embo J.",
     "DOI": "10.1038/s44318-025-00429-w",
     "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9iqt": {
+  "ref": {
+   "title": "structure of niacin-HCA2-Gi",
+   "first_published": "2024-10-02",
+   "keywords": [
+    "agonist",
+    "complex",
+    "MEMBRANE PROTEIN/IMMUNE SYSTEM",
+    "MEMBRANE PROTEIN-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Liu, Y.",
+    "Zhou, Z."
+   ],
+   "resolution": 2.9,
+   "entities": [
+    {
+     "chains": "E",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8TDS4",
+       "key": "UniProt|Q8TDS4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Hydroxycarboxylic acid receptor 2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NIO",
+     "description": "NICOTINIC ACID"
+    }
+   ],
+   "primary_citation": {
+    "title": "Ligand Recognition and Activation Mechanism of the Alicarboxylic Acid Receptors.",
+    "journal": "J.Mol.Biol.",
+    "DOI": "10.1016/j.jmb.2024.168795",
+    "year": "2024"
    },
    "sim_chains_meta": [
     {
