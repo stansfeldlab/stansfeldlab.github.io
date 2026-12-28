@@ -64745,6 +64745,233 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8yyw": {
+  "ref": {
+   "title": "Cryo-EM structure of OXGR1 bound to alpha-ketoglutarate and Gq proteins",
+   "first_published": "2025-04-09",
+   "keywords": [
+    "GPCR",
+    "OXGR",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Liu, A.",
+    "Liu, Y."
+   ],
+   "resolution": 3.16,
+   "entities": [
+    {
+     "chains": "F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P50148",
+       "key": "UniProt|P50148"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1,Guanine nucleotide-binding protein G(q) subunit alpha"
+    },
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q96P68",
+       "key": "UniProt|Q96P68"
+      }
+     ],
+     "type": "Protein",
+     "description": "2-oxoglutarate receptor 1"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "B",
+     "refs": [],
+     "type": "Protein",
+     "description": "ScFv16"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "AKG",
+     "description": "2-OXOGLUTARIC ACID"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular insights into ligand recognition and signaling of OXGR1.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-025-67101-z",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8yyx": {
+  "ref": {
+   "title": "Cryo-EM structure of OXGR1 bound to leukotriene E4 and Gq proteins",
+   "first_published": "2025-04-09",
+   "keywords": [
+    "GPCR",
+    "OXGR",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Liu, A.",
+    "Liu, Y."
+   ],
+   "resolution": 2.84,
+   "entities": [
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q96P68",
+       "key": "UniProt|Q96P68"
+      }
+     ],
+     "type": "Protein",
+     "description": "2-oxoglutarate receptor 1"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1,Guanine nucleotide-binding protein G(q) subunit alpha"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFV16"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1D7P",
+     "description": "(5~{S},6~{R},7~{E},9~{E},11~{Z},14~{Z})-6-[(2~{R})-2-azanyl-3-oxidanyl-3-oxidanylidene-propyl]sulfanyl-5-oxidanyl-icosa-7,9,11,14-tetraenoic acid"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular insights into ligand recognition and signaling of OXGR1.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-025-67101-z",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8yzp": {
   "ref": {
    "title": "Tribolium castaneum ABCH-9C in complex with ceramide(d36:1)",
@@ -68350,6 +68577,222 @@
     "type": "membrane spanning",
     "tm_alpha": 0,
     "tm_beta": 16,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8zyt": {
+  "ref": {
+   "title": "Cryo-EM structure of neurotensin receptor 1 in complex with beta-arrestin1 and SBI-553 (complex 3)",
+   "first_published": "2025-04-09",
+   "keywords": [
+    "neurotensin receptor",
+    "beta-arrestin1",
+    "phosphorylation",
+    "intracellular agonist",
+    "SBI-553",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Sun, D.",
+    "Li, X.",
+    "Yuan, Q.",
+    "Yin, W.",
+    "Xu, H.E.",
+    "Tian, C."
+   ],
+   "resolution": 2.65,
+   "entities": [
+    {
+     "chains": "L",
+     "refs": [],
+     "type": "Protein",
+     "description": "neurotensin peptide 8-13"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P30989",
+       "key": "UniProt|P30989"
+      }
+     ],
+     "type": "Protein",
+     "description": "Soluble cytochrome b562,Neurotensin receptor type 1"
+    },
+    {
+     "chains": "Q",
+     "refs": [],
+     "type": "Protein",
+     "description": "Fab30 light chain"
+    },
+    {
+     "chains": "D",
+     "refs": [],
+     "type": "Protein",
+     "description": "Fab30 heavy chain"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P49407",
+       "key": "UniProt|P49407"
+      }
+     ],
+     "type": "Protein",
+     "description": "Beta-arrestin-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PIO",
+     "description": "[(2R)-2-octanoyloxy-3-[oxidanyl-[(1R,2R,3S,4R,5R,6S)-2,3,6-tris(oxidanyl)-4,5-diphosphonooxy-cyclohexyl]oxy-phosphoryl]oxy-propyl] octanoate"
+    },
+    {
+     "ligand_id": "SRW",
+     "description": "2-[{2-(1-fluorocyclopropyl)-4-[4-(2-methoxyphenyl)piperidin-1-yl]quinazolin-6-yl}(methyl)amino]ethan-1-ol"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular mechanism of the arrestin-biased agonism of neurotensin receptor 1 by an intracellular allosteric modulator.",
+    "journal": "Cell Res.",
+    "DOI": "10.1038/s41422-025-01095-7",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8zyy": {
+  "ref": {
+   "title": "Cryo-EM structure of neurotensin receptor 1 in complex with beta-arrestin1 and SBI-553 (complex 2)",
+   "first_published": "2025-04-09",
+   "keywords": [
+    "neurotensin receptor",
+    "beta-arrestin1",
+    "phosphorylation",
+    "intracellular agonist",
+    "SBI-553",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Sun, D.",
+    "Li, X.",
+    "Yuan, Q.",
+    "Yin, W.",
+    "Xu, H.E.",
+    "Tian, C."
+   ],
+   "resolution": 2.83,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P30989",
+       "key": "UniProt|P30989"
+      }
+     ],
+     "type": "Protein",
+     "description": "Soluble cytochrome b562,Neurotensin receptor type 1"
+    },
+    {
+     "chains": "Q",
+     "refs": [],
+     "type": "Protein",
+     "description": "Fab30 light chain"
+    },
+    {
+     "chains": "L",
+     "refs": [],
+     "type": "Protein",
+     "description": "neurotensin peptide 8-13"
+    },
+    {
+     "chains": "D",
+     "refs": [],
+     "type": "Protein",
+     "description": "Fab30 heavy chain"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P49407",
+       "key": "UniProt|P49407"
+      }
+     ],
+     "type": "Protein",
+     "description": "Beta-arrestin-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "SRW",
+     "description": "2-[{2-(1-fluorocyclopropyl)-4-[4-(2-methoxyphenyl)piperidin-1-yl]quinazolin-6-yl}(methyl)amino]ethan-1-ol"
+    },
+    {
+     "ligand_id": "PIO",
+     "description": "[(2R)-2-octanoyloxy-3-[oxidanyl-[(1R,2R,3S,4R,5R,6S)-2,3,6-tris(oxidanyl)-4,5-diphosphonooxy-cyclohexyl]oxy-phosphoryl]oxy-propyl] octanoate"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular mechanism of the arrestin-biased agonism of neurotensin receptor 1 by an intracellular allosteric modulator.",
+    "journal": "Cell Res.",
+    "DOI": "10.1038/s41422-025-01095-7",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
     "source": "screen"
    }
   ],
@@ -75645,6 +76088,126 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9egs": {
+  "ref": {
+   "title": "Human BEST1 in an inactivated state",
+   "first_published": "2025-04-09",
+   "keywords": [
+    "bestrophin",
+    "ion channel",
+    "GABA",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Pant, S.",
+    "Long, S.B."
+   ],
+   "resolution": 2.45,
+   "entities": [
+    {
+     "chains": "A,B,C,D,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O76090",
+       "key": "UniProt|O76090"
+      }
+     ],
+     "type": "Protein",
+     "description": "Bestrophin-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CL",
+     "description": "CHLORIDE ION"
+    },
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "The pentameric chloride channel BEST1 is activated by extracellular GABA.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2424474122",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9eio": {
   "ref": {
    "title": "Cryo-EM structure of the mutant KCa2.2_F244S channel",
@@ -80848,6 +81411,268 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9g0x": {
+  "ref": {
+   "title": "auxin transporter PIN8 as asymmetric dimer (inward/outward) with 4-CPA bound in the inward vestibule prebinding state",
+   "first_published": "2025-04-09",
+   "keywords": [
+    "Auxin transport",
+    "AEC family",
+    "BART superfamily",
+    "MEMBRANE PROTEIN",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Ung, K.L.",
+    "Stokes, D.L.",
+    "Pedersen, B.P."
+   ],
+   "resolution": 3.38,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9LFP6",
+       "key": "UniProt|Q9LFP6"
+      }
+     ],
+     "type": "Protein",
+     "description": "Auxin efflux carrier component 8"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "DLP",
+     "description": "1,2-DILINOLEOYL-SN-GLYCERO-3-PHOSPHOCHOLINE"
+    },
+    {
+     "ligand_id": "A1IHP",
+     "description": "2-(4-chloranylphenoxy)ethanoic acid"
+    }
+   ],
+   "primary_citation": {
+    "title": "Transport of herbicides by PIN-FORMED auxin transporters.",
+    "journal": "Biorxiv",
+    "DOI": "10.1101/2024.08.29.610046",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9g0z": {
+  "ref": {
+   "title": "auxin transporter PIN8 as symmetric dimer (outward/outward) with 4-CPA bound in the outward binding state",
+   "first_published": "2025-04-09",
+   "keywords": [
+    "Auxin transport",
+    "AEC family",
+    "BART superfamily",
+    "MEMBRANE PROTEIN",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Ung, K.L.",
+    "Stokes, D.L.",
+    "Pedersen, B.P."
+   ],
+   "resolution": 3.31,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9LFP6",
+       "key": "UniProt|Q9LFP6"
+      }
+     ],
+     "type": "Protein",
+     "description": "Auxin efflux carrier component 8"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "DLP",
+     "description": "1,2-DILINOLEOYL-SN-GLYCERO-3-PHOSPHOCHOLINE"
+    },
+    {
+     "ligand_id": "A1IHP",
+     "description": "2-(4-chloranylphenoxy)ethanoic acid"
+    }
+   ],
+   "primary_citation": {
+    "title": "Transport of herbicides by PIN-FORMED auxin transporters.",
+    "journal": "Biorxiv",
+    "DOI": "10.1101/2024.08.29.610046",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9g10": {
+  "ref": {
+   "title": "auxin transporter PIN8 as asymmetric dimer (outward/inward) with 4-CPA bound in the outward partly released state",
+   "first_published": "2025-04-09",
+   "keywords": [
+    "Auxin transport",
+    "AEC family",
+    "BART superfamily",
+    "MEMBRANE PROTEIN",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Ung, K.L.",
+    "Stokes, D.L.",
+    "Pedersen, B.P."
+   ],
+   "resolution": 3.43,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9LFP6",
+       "key": "UniProt|Q9LFP6"
+      }
+     ],
+     "type": "Protein",
+     "description": "Auxin efflux carrier component 8"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "DLP",
+     "description": "1,2-DILINOLEOYL-SN-GLYCERO-3-PHOSPHOCHOLINE"
+    },
+    {
+     "ligand_id": "DMS",
+     "description": "DIMETHYL SULFOXIDE"
+    },
+    {
+     "ligand_id": "A1IHP",
+     "description": "2-(4-chloranylphenoxy)ethanoic acid"
+    }
+   ],
+   "primary_citation": {
+    "title": "Transport of herbicides by PIN-FORMED auxin transporters.",
+    "journal": "Biorxiv",
+    "DOI": "10.1101/2024.08.29.610046",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -99697,6 +100522,106 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9jvx": {
+  "ref": {
+   "title": "Overall structure of human EAAT2 bound with activator (GT949)",
+   "first_published": "2025-04-09",
+   "keywords": [
+    "transporter",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Xia, L.Y.",
+    "Zhang, Y.Y.",
+    "Shi, Y.",
+    "Huang, J.",
+    "Zhou, Q."
+   ],
+   "resolution": 3.97,
+   "entities": [
+    {
+     "chains": "A,B,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P43004",
+       "key": "UniProt|P43004"
+      }
+     ],
+     "type": "Protein",
+     "description": "Excitatory amino acid transporter 2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1EDJ",
+     "description": "3-[(~{R})-(4-cyclohexylpiperazin-1-yl)-[1-(2-phenylethyl)-1,2,3,4-tetrazol-5-yl]methyl]-6-methoxy-1~{H}-quinolin-2-one"
+    },
+    {
+     "ligand_id": "3PH",
+     "description": "1,2-DIACYL-GLYCEROL-3-SN-PHOSPHATE"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural study of human glutamate transporter EAAT2",
+    "journal": "Dian Zi Xian Wei Xue Bao",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9jw6": {
   "ref": {
    "title": "STING bound with a novel small molecule agonist",
@@ -118133,6 +119058,459 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9lu9": {
+  "ref": {
+   "title": "The chimeric flagellar motor complex between MotA1B1 from Paenibacillus sp. TCA20 and MotAB from E.coli, state 1",
+   "first_published": "2025-04-09",
+   "keywords": [
+    "Flagellar",
+    "motility",
+    "Paenibacillus",
+    "MOTOR PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Onoe, S.",
+    "Nishikino, T.",
+    "Kinoshita, M.",
+    "Kishikawa, J.",
+    "Kato, T."
+   ],
+   "resolution": 3.3,
+   "entities": [
+    {
+     "chains": "F,G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0AF06",
+       "key": "UniProt|P0AF06"
+      }
+     ],
+     "type": "Protein",
+     "description": "MotB1,Motility protein B"
+    },
+    {
+     "chains": "A,B,C,D,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0AAX3N6G0",
+       "key": "UniProt|A0AAX3N6G0"
+      }
+     ],
+     "type": "Protein",
+     "description": "Flagellar motor protein MotA"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "AV0",
+     "description": "Lauryl Maltose Neopentyl Glycol"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM Structure of the Flagellar Motor Complex from Paenibacillus sp. TCA20.",
+    "journal": "Biomolecules",
+    "DOI": "10.3390/biom15030435",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "G"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "G",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9lub": {
+  "ref": {
+   "title": "The chimeric flagellar motor complex between MotA1B1 from Paenibacillus sp. TCA20 and MotAB from E.coli, state 2",
+   "first_published": "2025-04-09",
+   "keywords": [
+    "Flagellar",
+    "motility",
+    "Paenibacillus",
+    "MOTOR PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Onoe, S.",
+    "Nishikino, T.",
+    "Kinoshita, M.",
+    "Kishikawa, J.",
+    "Kato, T."
+   ],
+   "resolution": 3.3,
+   "entities": [
+    {
+     "chains": "F,G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0AF06",
+       "key": "UniProt|P0AF06"
+      }
+     ],
+     "type": "Protein",
+     "description": "Chimeric B subunit of MotA1B1 from Paenibacillus sp. TCA20 and MotAB from E. coli,Motility protein B"
+    },
+    {
+     "chains": "A,B,C,D,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0AAX3N6G0",
+       "key": "UniProt|A0AAX3N6G0"
+      }
+     ],
+     "type": "Protein",
+     "description": "Flagellar motor protein MotA"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM Structure of the Flagellar Motor Complex from Paenibacillus sp. TCA20.",
+    "journal": "Biomolecules",
+    "DOI": "10.3390/biom15030435",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "G"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "G",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9luc": {
+  "ref": {
+   "title": "The chimeric flagellar motor complex between MotA1B1 from Paenibacillus sp. TCA20 and MotAB from E.coli, state 3",
+   "first_published": "2025-04-09",
+   "keywords": [
+    "Flagellar",
+    "motility",
+    "Paenibacillus",
+    "MOTOR PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Onoe, S.",
+    "Nishikino, T.",
+    "Kinoshita, M.",
+    "Kishikawa, J.",
+    "Kato, T."
+   ],
+   "resolution": 3.5,
+   "entities": [
+    {
+     "chains": "F,G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0ABW5SU54",
+       "key": "UniProt|A0ABW5SU54"
+      }
+     ],
+     "type": "Protein",
+     "description": "Chimeric B subunit of MotA1B1 from Paenibacillus sp. TCA20 and MotAB from E. coli"
+    },
+    {
+     "chains": "A,B,C,D,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0AAX3N6G0",
+       "key": "UniProt|A0AAX3N6G0"
+      }
+     ],
+     "type": "Protein",
+     "description": "Flagellar motor protein MotA"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM Structure of the Flagellar Motor Complex from Paenibacillus sp. TCA20.",
+    "journal": "Biomolecules",
+    "DOI": "10.3390/biom15030435",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "G"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "G",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9lwc": {
   "ref": {
    "title": "Cryo-EM structure of epinephrine bound dopamine receptor 1 D1R-M74-miniGs-Gbeta1gamma2-Nb35 complex",
@@ -118832,6 +120210,207 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9lyc": {
+  "ref": {
+   "title": "Cryo-EM structure of GPR3-G protein-dimer complex",
+   "first_published": "2025-04-09",
+   "keywords": [
+    "GPCR",
+    "G protein",
+    "cryo-EM",
+    "membrane protein",
+    "STRUCTURAL PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Hua, T.",
+    "Liu, Z.J.",
+    "Li, X.T.",
+    "Chang, H."
+   ],
+   "resolution": 3.06,
+   "entities": [
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody 35"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P46089",
+       "key": "UniProt|P46089"
+      }
+     ],
+     "type": "Protein",
+     "description": "G-protein coupled receptor 3"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of oligomerization-modulated activation and autoinhibition of orphan receptor GPR3.",
+    "journal": "Cell Rep",
+    "DOI": "10.1016/j.celrep.2025.115478",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9lyd": {
+  "ref": {
+   "title": "Cryo-EM structure of GPR3-1IU9 complex",
+   "first_published": "2025-04-09",
+   "keywords": [
+    "GPCR",
+    "G protein",
+    "cryo-EM",
+    "membrane protein",
+    "STRUCTURAL PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Hua, T.",
+    "Liu, Z.J.",
+    "Li, X.T.",
+    "Chang, H."
+   ],
+   "resolution": 3.66,
+   "entities": [
+    {
+     "chains": "Q,R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O58403",
+       "key": "UniProt|O58403"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P46089",
+       "key": "UniProt|P46089"
+      }
+     ],
+     "type": "Protein",
+     "description": "G-protein coupled receptor 3,Aspartate racemase"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of oligomerization-modulated activation and autoinhibition of orphan receptor GPR3.",
+    "journal": "Cell Rep",
+    "DOI": "10.1016/j.celrep.2025.115478",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "Q"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "Q",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9lz0": {
   "ref": {
    "title": "Cryo-EM structure of PTH1R-beta-arrestin1 complex in state 1",
@@ -119027,6 +120606,96 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9m0d": {
+  "ref": {
+   "title": "Cryo-EM structure of neurotensin receptor 1 in complex with beta-arrestin 1",
+   "first_published": "2025-04-09",
+   "keywords": [
+    "GPCR",
+    "Neurotensin receptore 1",
+    "Complex",
+    "beta-arrestin 1",
+    "Phosphorylation",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Sun, D.M.",
+    "Li, X.",
+    "Yuan, Q.N.",
+    "Tian, C.L."
+   ],
+   "resolution": 3.41,
+   "entities": [
+    {
+     "chains": "Q",
+     "refs": [],
+     "type": "Protein",
+     "description": "Fab30 light chain"
+    },
+    {
+     "chains": "D",
+     "refs": [],
+     "type": "Protein",
+     "description": "Fab30 heavy chain"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P49407",
+       "key": "UniProt|P49407"
+      }
+     ],
+     "type": "Protein",
+     "description": "Beta-arrestin-1"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P30989",
+       "key": "UniProt|P30989"
+      }
+     ],
+     "type": "Protein",
+     "description": "Soluble cytochrome b562,Neurotensin receptor type 1"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular mechanism of the arrestin-biased agonism of neurotensin receptor 1 by an intracellular allosteric modulator.",
+    "journal": "Cell Res.",
+    "DOI": "10.1038/s41422-025-01095-7",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
     "tm_beta": 0,
     "source": "screen"
    }
