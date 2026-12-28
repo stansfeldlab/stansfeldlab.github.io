@@ -7,10 +7,17 @@ permissions:
 jobs:
   look:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        a: ['8ec0 8000 ,', '8ec0 8001 ,', '8e7s 8000 Subunit', '9p2v 8000 Subunit,Lipid,MemPrOD', '9p2v 8001 ,', '26iq 8000 Lipid', '9s3v 8000 Subunit']
     steps:
       - uses: actions/checkout@v5
-      - run: pip install -q --break-system-packages playwright && playwright install --with-deps chromium >/dev/null
+      - uses: actions/checkout@v5
+        with: { ref: main, path: old, sparse-checkout: memprotmd }
+      - run: pip install -q --break-system-packages playwright
       - run: |
           python3 -m http.server 8000 >/dev/null 2>&1 &
-          sleep 2; python3 zz/big.py
+          (cd old; python3 -m http.server 8001 >/dev/null 2>&1) &
+          sleep 2; python3 zz/shot5.py ${{ matrix.a }}

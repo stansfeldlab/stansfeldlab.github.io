@@ -2039,9 +2039,9 @@
          helices and strands, contacts, experimental overlay and binding sites apply unchanged. A baseline entry has no
          snapshot: its helices and strands come from the first system opened, and apply to the others the same way. */
       var ss = m.srcMain && m.srcMain.ss;
-      if (!hasSS(ss)) ss = m.sysSS || (m.sysSS = molSecondary(t));
-      return Promise.resolve(ss).then(function (ss) {
-        return { url: URL.createObjectURL(new Blob([t], { type: 'text/plain' })), format: 'pdb', blob: true, ss: ss, sys: d, chains: protChains(t) };
+      if (!hasSS(ss)) ss = m.sysSS || (m.sysSS = molSecondary(t, true));
+      return Promise.all([ss, molFile(t)]).then(function (r) {
+        return { url: r[1].url, format: r[1].format, blob: true, ss: r[0], sys: d, chains: protChains(t) };
       });
     });
   }
@@ -2075,8 +2075,15 @@
     return import('./molstar-gaps.mjs?v=20261211').then(function (m) { return m.hidePolymerGaps(viewer); });
   }
   /* helices and strands worked out from the coordinates (DSSP), for a system with no MemProtMD snapshot to take them from */
-  function molSecondary(t) {
-    return import('./dssp.mjs?v=20261223').then(function (m) { return m.secondary(t); }).catch(function () { return { h: [], s: [] }; });
+  function molSecondary(t, full) {
+    return import('./dssp.mjs?v=20261228').then(function (m) { return m.secondary(t, full); }).catch(function () { return { h: [], s: [] }; });
+  }
+  /* the 3D file for the viewer: as it is, or as mmCIF where it passes the PDB format's 9999 residues (bigpdb.mjs) */
+  function molFile(t) {
+    var as = function (text, format) { return { url: URL.createObjectURL(new Blob([text], { type: 'text/plain' })), format: format }; };
+    if (t.length < 700000) return Promise.resolve(as(t, 'pdb'));     /* too short to hold 10,000 residues or beads */
+    return import('./bigpdb.mjs?v=20261228').then(function (m) { var c = m.toCif(t); return c ? as(c, 'mmcif') : as(t, 'pdb'); })
+      .catch(function () { return as(t, 'pdb'); });
   }
   function hasSS(ss) { return !!ss && (ss.h.length > 0 || ss.s.length > 0); }
   function fetchText(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }); }
@@ -2130,7 +2137,7 @@
   function molSource(pdb, base) {
     return fetchText(base + 'structures/web_vis.pdb').then(function (t) {
       if (!/\n(ATOM|HETATM)/.test('\n' + t)) throw new Error('empty');
-      t = oneRun(dropStray(t));
+      var raw = dropStray(t); t = oneRun(raw); var again = t !== raw;
       /* some snapshots leave the chain ID blank; Mol* then cannot match their HELIX and SHEET records to the
          protein and draws helices as thin coils, so give the protein and those records chain A */
       if (/\nATOM  .{15} /.test('\n' + t)) t = t.split('\n').map(function (l) {
@@ -2151,7 +2158,11 @@
          coordinates itself. The records are still used above to colour helices and strands. */
       t = t.split('\n').filter(function (l) { return l.slice(0, 5) !== 'HELIX' && l.slice(0, 5) !== 'SHEET'; }).join('\n');
       var geom = null; try { geom = sysGeom(t, ['DPPC']); } catch (e) {}
-      return { url: URL.createObjectURL(new Blob([t], { type: 'text/plain' })), format: 'pdb', blob: true, ss: ss, geom: geom, chains: protChains(t) };
+      /* where the numbers started again, the records count as the file did: past the restart they name the wrong
+         residues, and the protein went grey. Work the helices and strands out from the coordinates instead. */
+      return Promise.all([again ? molSecondary(t) : ss, molFile(t)]).then(function (r) {
+        return { url: r[1].url, format: r[1].format, blob: true, ss: hasSS(r[0]) ? r[0] : ss, geom: geom, chains: protChains(t) };
+      });
     }).catch(function () { return { url: 'https://models.rcsb.org/' + pdbCode(pdb) + '.bcif', format: 'bcif', rcsb: true, chains: null }; });
   }
   /* lipids and the two leaflets come from the per-residue file (by chain and residue); heads, tails and solvent from the contact PDB files */
@@ -2211,7 +2222,6 @@
     var prop = PROPS['prop:' + g];
     if (prop) return chainData(base).then(function (d) {
       if (noTable(d)) return fromGroups(base, g);
-      if (d.csv.rows.length > 9999) throw new Error('none');
       return d.csv.rows.map(function (r, i) { return { auth_seq_id: i + 1, value: prop.of(r) }; });
     }).then(function (rows) {
       return URL.createObjectURL(new Blob([JSON.stringify(rows)], { type: 'application/json' }));
@@ -2224,7 +2234,7 @@
         if (noTable(d)) return fromGroups(base, g);
         /* the 3D files number every residue of every chain in one run from 1, in the per-residue file's order */
         var rows = d.csv.rows.map(function (r, i) { return { auth_seq_id: i + 1, value: Math.max(0, Math.min(1, parseFloat(r[col]) || 0)) }; });
-        if (!rows.length || (d.snapshot && rows.length > 9999)) throw new Error('empty');   /* a PDB file's residue numbers start again after 9999 */
+        if (!rows.length) throw new Error('empty');
         return rows;
       }).then(function (rows) {
         return URL.createObjectURL(new Blob([JSON.stringify(rows)], { type: 'application/json' }));
@@ -2245,7 +2255,7 @@
         at = k; rows.push({ auth_seq_id: n, value: b, resName: l.substr(17, 3), chainID: l.charAt(21).trim() });
       });
       if (!rows.length) throw new Error('empty');
-      if (rows.length <= 9999 && rows.some(function (r, i) { return r.auth_seq_id !== i + 1; })) rows.forEach(function (r, i) { r.auth_seq_id = i + 1; });   /* as oneRun does for the 3D file */
+      if (rows.some(function (r, i) { return r.auth_seq_id !== i + 1; })) rows.forEach(function (r, i) { r.auth_seq_id = i + 1; });   /* as oneRun does for the 3D file */
       return rows;
     });
   }
