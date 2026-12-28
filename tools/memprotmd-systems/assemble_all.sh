@@ -25,8 +25,13 @@ for row in $(echo "$BUILDS" | jq -c '[.[] | {id, storage}] | unique | .[]'); do
     curl -fsSL --retry 6 --retry-all-errors --retry-delay 15 -o "plan/$id-web_vis.pdb" \
       "https://memprotmd.bioch.ox.ac.uk/data/memprotmd/simulations/${storage}_default_dppc/files/structures/web_vis.pdb" \
       || { echo "| $ID | | | | | snapshot unavailable |" >> "$GITHUB_STEP_SUMMARY"; continue; }
-    ref=(--reference "plan/$id-web_vis.pdb")
-  fi       # a new entry (no Oxford storage) is referenced to its prepared protein in MemPrO's frame
+    why=$(python3 -I "$(dirname "$0")/snapcheck.py" "plan/$id-web_vis.pdb" "$dppc/$id-prepared.pdb"); code=$?
+    case $code in
+      0) ref=(--reference "plan/$id-web_vis.pdb");;
+      3) echo "::warning::$ID: $why; the systems are kept in MemPrO's frame";;
+      *) echo "| $ID | | | | | snapshot not checked |" >> "$GITHUB_STEP_SUMMARY"; continue;;
+    esac
+  fi       # a new entry (no Oxford storage), or one whose snapshot breaks off (snapcheck.py), is referenced to its prepared protein in MemPrO's frame
   sw=(); while read -r name version; do sw+=(--software "$(tr '[:upper:]' '[:lower:]' <<< "$name")=$version"); done \
     < <(grep -iE '^(ccd2md|mempro|memprod|cg2at-lite|vermouth) ' "$dppc/versions.txt")
   sw+=(--software "gromacs=$(grep -m1 -o '[0-9][0-9.]*' <(grep 'GROMACS version' "$dppc/versions.txt"))")

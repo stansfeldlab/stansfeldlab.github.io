@@ -3141,8 +3141,12 @@
   }
   /* a baseline entry has no MemProtMD snapshot: open on its CCD2MD DPPC system (else the first system it has),
      with the PDB structure kept as the main source for anything that needs one */
-  function pendingSource(m, pdb) {
-    var main = { url: 'https://models.rcsb.org/' + pdbCode(pdb) + '.bcif', format: 'bcif', rcsb: true, chains: null };
+  /* a snapshot that breaks off, or shows no bilayer (7ZM7, 9QP4): open on the CCD2MD system instead, if there is one */
+  function simSource(m, pdb, base) {
+    return molSource(pdb, base).then(function (main) { return main.geom ? main : pendingSource(m, pdb, main); });
+  }
+  function pendingSource(m, pdb, sim) {
+    var main = sim || { url: 'https://models.rcsb.org/' + pdbCode(pdb) + '.bcif', format: 'bcif', rcsb: true, chains: null };
     return entrySystems(pdb).then(function (l) {
       if (!l.length) return main;
       var i = 0; l.forEach(function (d, k) { if (d.key === 'ccd2md/dppc') i = k; });
@@ -3160,7 +3164,7 @@
     chainData(base).then(function (d) { if (m === MOL && noTable(d)) { m.noTable = true; if (m.src) molControls(base); } });
     if (PEND[pdb]) chainData(base).then(function (d) { if (m !== MOL || !d || !d.pore || !d.pore.way) return; m.poreData = d.pore; if (m.src) molControls(base); if (m.viewer && m.pore) molPaint(base); });
     expIndex().then(function (have) { if (m === MOL && have[pdb]) { m.expOK = true; if (m.src) molControls(base); } });
-    Promise.all([loadMolstar(), PEND[pdb] ? pendingSource(m, pdb) : molSource(pdb, base), loadCompartments()]).then(function (r) {
+    Promise.all([loadMolstar(), PEND[pdb] ? pendingSource(m, pdb) : simSource(m, pdb, base), loadCompartments()]).then(function (r) {
       if (m !== MOL) { if (r[1].blob) URL.revokeObjectURL(r[1].url); return; }
       if (r[1].main) { m.srcMain = r[1].main; m.src = r[1]; } else m.src = m.srcMain = r[1];
       if (m.src.rcsb && chains && chains.length) m.src.chains = chains;
