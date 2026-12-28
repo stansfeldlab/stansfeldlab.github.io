@@ -95229,6 +95229,83 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8zvf": {
+  "ref": {
+   "title": "AtALMT9 plus high malate in low pH",
+   "first_published": "2024-09-25",
+   "keywords": [
+    "CHANNEL",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Gong, D.S."
+   ],
+   "resolution": 3.59,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9LS46",
+       "key": "UniProt|Q9LS46"
+      }
+     ],
+     "type": "Protein",
+     "description": "Aluminum-activated malate transporter 9"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PX2",
+     "description": "1,2-DILAUROYL-SN-GLYCERO-3-PHOSPHATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insight into the Arabidopsis vacuolar anion channel ALMT9 shows clade specificity.",
+    "journal": "Cell Rep",
+    "DOI": "10.1016/j.celrep.2024.114731",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8zvz": {
   "ref": {
    "title": "Cryo-EM strcuture of Prostaglandin D2 Receptor DP1 activated by BW245C",
@@ -105336,6 +105413,494 @@
    },
    {
     "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9ctq": {
+  "ref": {
+   "title": "Best1 + GABA open state",
+   "first_published": "2024-09-25",
+   "keywords": [
+    "calcium-activated chloride channel",
+    "GABA type A receptor",
+    "GABA-bound anion channel",
+    "channel-activator complex",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Owji, A.P.",
+    "Kittredge, A.",
+    "Zhang, Y.",
+    "Yang, T."
+   ],
+   "resolution": 2.41,
+   "entities": [
+    {
+     "chains": "A,B,C,D,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O76090",
+       "key": "UniProt|O76090"
+      }
+     ],
+     "type": "Protein",
+     "description": "Bestrophin-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ABU",
+     "description": "GAMMA-AMINO-BUTANOIC ACID"
+    },
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "GAD65 tunes the functions of Best1 as a GABA receptor and a neurotransmitter conducting channel.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-52039-5",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9ctr": {
+  "ref": {
+   "title": "Best1 + GABA intermediate state 1",
+   "first_published": "2024-09-25",
+   "keywords": [
+    "calcium-activated chloride channel",
+    "GABA type A receptor",
+    "GABA-bound anion channel",
+    "channel-activator complex",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Owji, A.P.",
+    "Kittredge, A.",
+    "Zhang, Y.",
+    "Yang, T."
+   ],
+   "resolution": 2.42,
+   "entities": [
+    {
+     "chains": "A,B,C,D,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O76090",
+       "key": "UniProt|O76090"
+      }
+     ],
+     "type": "Protein",
+     "description": "Bestrophin-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ABU",
+     "description": "GAMMA-AMINO-BUTANOIC ACID"
+    },
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "GAD65 tunes the functions of Best1 as a GABA receptor and a neurotransmitter conducting channel.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-52039-5",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9cts": {
+  "ref": {
+   "title": "Best1 + GABA intermediate state 2",
+   "first_published": "2024-09-25",
+   "keywords": [
+    "calcium-activated chloride channel",
+    "GABA type A receptor",
+    "GABA-bound anion channel",
+    "channel-activator complex",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Owji, A.P.",
+    "Kittredge, A.",
+    "Zhang, Y.",
+    "Yang, T."
+   ],
+   "resolution": 2.45,
+   "entities": [
+    {
+     "chains": "A,B,C,D,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O76090",
+       "key": "UniProt|O76090"
+      }
+     ],
+     "type": "Protein",
+     "description": "Bestrophin-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ABU",
+     "description": "GAMMA-AMINO-BUTANOIC ACID"
+    },
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "GAD65 tunes the functions of Best1 as a GABA receptor and a neurotransmitter conducting channel.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-52039-5",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9ctt": {
+  "ref": {
+   "title": "Best1 + GABA closed state",
+   "first_published": "2024-09-25",
+   "keywords": [
+    "calcium-activated chloride channel",
+    "GABA type A receptor",
+    "GABA-bound anion channel",
+    "channel-activator complex",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Owji, A.P.",
+    "Kittredge, A.",
+    "Zhang, Y.",
+    "Yang, T."
+   ],
+   "resolution": 2.5,
+   "entities": [
+    {
+     "chains": "A,B,C,D,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O76090",
+       "key": "UniProt|O76090"
+      }
+     ],
+     "type": "Protein",
+     "description": "Bestrophin-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "GAD65 tunes the functions of Best1 as a GABA receptor and a neurotransmitter conducting channel.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-52039-5",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
     "type": "membrane spanning",
     "tm_alpha": 4,
     "tm_beta": 0,
@@ -140170,6 +140735,77 @@
    },
    {
     "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9j2n": {
+  "ref": {
+   "title": "Cryo-EM structure of the human glucose transporter, GLUT7 in outward-facing open conformation",
+   "first_published": "2024-09-25",
+   "keywords": [
+    "Human glucose transporter 7",
+    "SLC2A7",
+    "Fructose transporter",
+    "Intestinal hexose absorption",
+    "Membrane protein",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Lee, S.S.",
+    "Kim, S.",
+    "Jin, M.S."
+   ],
+   "resolution": 3.3,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q6PXP3",
+       "key": "UniProt|Q6PXP3"
+      }
+     ],
+     "type": "Protein",
+     "description": "Solute carrier family 2, facilitated glucose transporter member 7"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of the human glucose transporter GLUT7.",
+    "journal": "Biochem.Biophys.Res.Commun.",
+    "DOI": "10.1016/j.bbrc.2024.150544",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 12,
     "tm_beta": 0,
