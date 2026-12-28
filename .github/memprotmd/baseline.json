@@ -63126,6 +63126,137 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8z9p": {
+  "ref": {
+   "title": "Cryo-EM structure of human GPR4-Gi complex",
+   "first_published": "2025-07-09",
+   "keywords": [
+    "GPCR",
+    "class A",
+    "GPR4-Gi",
+    "cryo-EM",
+    "protein sensing",
+    "active state",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Chen, L.N.",
+    "Zhou, H.",
+    "Xi, K.",
+    "Cheng, S.Z.",
+    "Liu, Y.F.",
+    "Fu, Y.F.",
+    "Ma, X.Y.",
+    "Xu, P.",
+    "Ji, S.Y.",
+    "Wang, W.W.",
+    "Shen, D.D.",
+    "Zhang, H.B.",
+    "Shen, Q.Y.",
+    "Chai, R.",
+    "Zhang, M.",
+    "Yang, L.",
+    "Han, F.",
+    "Mao, C.Y.",
+    "Cai, X.J.",
+    "Zhang, Y."
+   ],
+   "resolution": 2.5,
+   "entities": [
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "single Fab chain (svFv16)"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P46093",
+       "key": "UniProt|P46093"
+      }
+     ],
+     "type": "Protein",
+     "description": "G-protein coupled receptor 4"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63212",
+       "key": "UniProt|P63212"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P54311",
+       "key": "UniProt|P54311"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Proton perception and activation of a proton-sensing GPCR.",
+    "journal": "Mol.Cell",
+    "DOI": "10.1016/j.molcel.2025.02.030",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8zbw": {
   "ref": {
    "title": "Cryo-EM structure of formyl peptide receptor 2/C1R receptor in complex with Gi",
@@ -65017,6 +65148,756 @@
     "chainID": "E",
     "type": "membrane spanning",
     "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9ddm": {
+  "ref": {
+   "title": "E. coli TolAQR conformation I",
+   "first_published": "2025-07-09",
+   "keywords": [
+    "Tol-Pal system",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Celia, H.",
+    "Botos, I."
+   ],
+   "resolution": 2.94,
+   "entities": [
+    {
+     "chains": "Y,Z",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABV6",
+       "key": "UniProt|P0ABV6"
+      }
+     ],
+     "type": "Protein",
+     "description": "Tol-Pal system protein TolR"
+    },
+    {
+     "chains": "F,G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P19934",
+       "key": "UniProt|P19934"
+      }
+     ],
+     "type": "Protein",
+     "description": "Tol-Pal system protein TolA"
+    },
+    {
+     "chains": "A,B,C,D,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABU9",
+       "key": "UniProt|P0ABU9"
+      }
+     ],
+     "type": "Protein",
+     "description": "Tol-Pal system protein TolQ"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures of the E. coli Ton and Tol motor complexes.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-025-61286-z",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "G"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "Y"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "G",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "Y",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9ddn": {
+  "ref": {
+   "title": "E. coli TolAQR conformation II",
+   "first_published": "2025-07-09",
+   "keywords": [
+    "Tol-Pal system",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Celia, H.",
+    "Botos, I."
+   ],
+   "resolution": 3.18,
+   "entities": [
+    {
+     "chains": "Y,Z",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABV6",
+       "key": "UniProt|P0ABV6"
+      }
+     ],
+     "type": "Protein",
+     "description": "Tol-Pal system protein TolR"
+    },
+    {
+     "chains": "F,G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P19934",
+       "key": "UniProt|P19934"
+      }
+     ],
+     "type": "Protein",
+     "description": "Tol-Pal system protein TolA"
+    },
+    {
+     "chains": "A,B,C,D,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABU9",
+       "key": "UniProt|P0ABU9"
+      }
+     ],
+     "type": "Protein",
+     "description": "Tol-Pal system protein TolQ"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures of the E. coli Ton and Tol motor complexes.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-025-61286-z",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "G"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "Y"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "G",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "Y",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9ddo": {
+  "ref": {
+   "title": "E. coli TonB-ExbBD TonB bound to ExbB chain C",
+   "first_published": "2025-07-09",
+   "keywords": [
+    "Ton system",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Celia, H.",
+    "Botos, I."
+   ],
+   "resolution": 2.8,
+   "entities": [
+    {
+     "chains": "Y,Z",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABV2",
+       "key": "UniProt|P0ABV2"
+      }
+     ],
+     "type": "Protein",
+     "description": "Biopolymer transport protein ExbD"
+    },
+    {
+     "chains": "F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P02929",
+       "key": "UniProt|P02929"
+      }
+     ],
+     "type": "Protein",
+     "description": "Protein TonB"
+    },
+    {
+     "chains": "A,B,C,D,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABU7",
+       "key": "UniProt|P0ABU7"
+      }
+     ],
+     "type": "Protein",
+     "description": "Biopolymer transport protein ExbB"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PEV",
+     "description": "(1S)-2-{[(2-AMINOETHOXY)(HYDROXY)PHOSPHORYL]OXY}-1-[(PALMITOYLOXY)METHYL]ETHYL STEARATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures of the E. coli Ton and Tol motor complexes.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-025-61286-z",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9ddp": {
+  "ref": {
+   "title": "E. coli TonB-ExbBD TonB bound to ExbB chain E",
+   "first_published": "2025-07-09",
+   "keywords": [
+    "Ton system",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Celia, H.",
+    "Botos, I."
+   ],
+   "resolution": 3.16,
+   "entities": [
+    {
+     "chains": "Y,Z",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABV2",
+       "key": "UniProt|P0ABV2"
+      }
+     ],
+     "type": "Protein",
+     "description": "Biopolymer transport protein ExbD"
+    },
+    {
+     "chains": "F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P02929",
+       "key": "UniProt|P02929"
+      }
+     ],
+     "type": "Protein",
+     "description": "Protein TonB"
+    },
+    {
+     "chains": "A,B,C,D,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABU7",
+       "key": "UniProt|P0ABU7"
+      }
+     ],
+     "type": "Protein",
+     "description": "Biopolymer transport protein ExbB"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures of the E. coli Ton and Tol motor complexes.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-025-61286-z",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9ddq": {
+  "ref": {
+   "title": "E. coli TonB-ExbBD TonB bound to ExbB chain A",
+   "first_published": "2025-07-09",
+   "keywords": [
+    "Ton system",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Celia, H.",
+    "Botos, I."
+   ],
+   "resolution": 3.19,
+   "entities": [
+    {
+     "chains": "Y,Z",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABV2",
+       "key": "UniProt|P0ABV2"
+      }
+     ],
+     "type": "Protein",
+     "description": "Biopolymer transport protein ExbD"
+    },
+    {
+     "chains": "F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P02929",
+       "key": "UniProt|P02929"
+      }
+     ],
+     "type": "Protein",
+     "description": "Protein TonB"
+    },
+    {
+     "chains": "A,B,C,D,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABU7",
+       "key": "UniProt|P0ABU7"
+      }
+     ],
+     "type": "Protein",
+     "description": "Biopolymer transport protein ExbB"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures of the E. coli Ton and Tol motor complexes.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-025-61286-z",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -67114,6 +67995,360 @@
     "chainID": "B",
     "type": "membrane spanning",
     "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9e6b": {
+  "ref": {
+   "title": "Octopus sensory receptor CRT1 bound to Norharmane",
+   "first_published": "2025-07-09",
+   "keywords": [
+    "complex",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Jiang, H.",
+    "Hibbs, R.E."
+   ],
+   "resolution": 3.13,
+   "entities": [
+    {
+     "chains": "A,B,C,D,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A0L8FVQ9",
+       "key": "UniProt|A0A0L8FVQ9"
+      }
+     ],
+     "type": "Protein",
+     "description": "Chemotactile receptor CRT1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "NRH",
+     "description": "Norharmane"
+    }
+   ],
+   "primary_citation": {
+    "title": "Environmental microbiomes drive chemotactile sensation in octopus.",
+    "journal": "Cell",
+    "DOI": "10.1016/j.cell.2025.05.033",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9e6c": {
+  "ref": {
+   "title": "Octopus sensory receptor CRT1 in complex with H3C",
+   "first_published": "2025-07-09",
+   "keywords": [
+    "complex",
+    "membrane protein"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Jiang, H.",
+    "Hibbs, R.E."
+   ],
+   "resolution": 3.04,
+   "entities": [
+    {
+     "chains": "A,B,C,D,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A0L8FVQ9",
+       "key": "UniProt|A0A0L8FVQ9"
+      }
+     ],
+     "type": "Protein",
+     "description": "Chemotactile receptor CRT1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "A1BE4",
+     "description": "1-methyl-9H-pyrido[3,4-b]indole-3-carboxylic acid"
+    }
+   ],
+   "primary_citation": {
+    "title": "Environmental microbiomes drive chemotactile sensation in octopus.",
+    "journal": "Cell",
+    "DOI": "10.1016/j.cell.2025.05.033",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9e6d": {
+  "ref": {
+   "title": "octopus sensory receptor CRT1 bound to Lumichrome",
+   "first_published": "2025-07-09",
+   "keywords": [
+    "complex",
+    "membrane protein"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Jiang, H.",
+    "Hibbs, R.E."
+   ],
+   "resolution": 3.28,
+   "entities": [
+    {
+     "chains": "A,B,C,D,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A0L8FVQ9",
+       "key": "UniProt|A0A0L8FVQ9"
+      }
+     ],
+     "type": "Protein",
+     "description": "Chemotactile receptor CRT1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "LUM",
+     "description": "LUMICHROME"
+    }
+   ],
+   "primary_citation": {
+    "title": "Environmental microbiomes drive chemotactile sensation in octopus.",
+    "journal": "Cell",
+    "DOI": "10.1016/j.cell.2025.05.033",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -69560,6 +70795,134 @@
     "type": "membrane spanning",
     "tm_alpha": 4,
     "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9ga1": {
+  "ref": {
+   "title": "Structure of Pentameric Outer Membrane Protein A from Bdellovibrio bacteriovorus",
+   "first_published": "2025-07-09",
+   "keywords": [
+    "Outer Membrane Protein",
+    "Porin",
+    "Beta-barel",
+    "LIPID TRANSPORT"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Parr, R.J.",
+    "Lovering, A.L."
+   ],
+   "resolution": 2.8,
+   "entities": [
+    {
+     "chains": "A,B,C,D,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q6MQN4",
+       "key": "UniProt|Q6MQN4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Major outer membrane protein"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PLM",
+     "description": "PALMITIC ACID"
+    },
+    {
+     "ligand_id": "OCT",
+     "description": "N-OCTANE"
+    },
+    {
+     "ligand_id": "BGC",
+     "description": "beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "OC9",
+     "description": "OCTAN-1-OL"
+    }
+   ],
+   "primary_citation": {
+    "title": "A porin-like protein used by bacterial predators defines a wider lipid-trapping superfamily.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-025-61633-0",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 16,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 16,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 16,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 16,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 16,
     "source": "screen"
    }
   ],
@@ -78478,6 +79841,622 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9jc2": {
+  "ref": {
+   "title": "Engineering of ATP synthase Fo",
+   "first_published": "2025-07-09",
+   "keywords": [
+    "Molecular Motor",
+    "ATP synthase",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Hamaguchi-Suzuki, N.",
+    "Ueno, H.",
+    "Yasuda, K.",
+    "Marui, R.",
+    "Adachi, N.",
+    "Senda, T.",
+    "Noji, H.",
+    "Murata, T."
+   ],
+   "resolution": 3.96,
+   "entities": [
+    {
+     "chains": "L,M,N,O,P,Q,R,S,T,U",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P00845",
+       "key": "UniProt|P00845"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP synthase subunit c"
+    },
+    {
+     "chains": "F,G,H,I,J,K",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P09221",
+       "key": "UniProt|P09221"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP synthase subunit b"
+    },
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P07678",
+       "key": "UniProt|P07678"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP synthase epsilon chain"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P09222",
+       "key": "UniProt|P09222"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP synthase gamma chain"
+    },
+    {
+     "chains": "A,B,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P09218",
+       "key": "UniProt|P09218"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP synthase subunit a"
+    }
+   ],
+   "primary_citation": {
+    "title": "Engineering of ATP synthase for enhancement of proton-to-ATP ratio.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-025-61227-w",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "G"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "H"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "J"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "K"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "L"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "M"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "O"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "P"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "Q"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "S"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "G",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "H",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "J",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "K",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "L",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "M",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "O",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "P",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "Q",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "S",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9jco": {
+  "ref": {
+   "title": "Cryo-EM structure of the proton-sensing GPCR (GPR4)-Gs protein complex at pH 6.5",
+   "first_published": "2025-07-09",
+   "keywords": [
+    "Cryo-EM",
+    "GPCR",
+    "proton-sensing",
+    "GPR4",
+    "pH 6.5",
+    "Gs",
+    "complex",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "You, C.",
+    "Xu, H.E.",
+    "Jiang, Y."
+   ],
+   "resolution": 2.36,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A5A9NRD5",
+       "key": "UniProt|A0A5A9NRD5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody 35"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P46093",
+       "key": "UniProt|P46093"
+      }
+     ],
+     "type": "Protein",
+     "description": "G-protein coupled receptor 4"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1L35",
+     "description": "2-[[(2~{R})-3-acetyloxy-2-oxidanyl-propoxy]-oxidanyl-phosphoryl]oxyethyl-trimethyl-azanium"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular mechanism of pH sensing and activation in GPR4 reveals proton-mediated GPCR signaling.",
+    "journal": "Cell Discov",
+    "DOI": "10.1038/s41421-025-00807-y",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9jcp": {
+  "ref": {
+   "title": "Cryo-EM structure of the proton-sensing GPCR (GPR4)-Gq protein complex at pH 7.4",
+   "first_published": "2025-07-09",
+   "keywords": [
+    "Cryo-EM",
+    "GPCR",
+    "proton-sensing",
+    "GPR4",
+    "pH 7.4",
+    "Gq",
+    "complex",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Xu, H.E.",
+    "You, C.",
+    "Jiang, Y."
+   ],
+   "resolution": 2.55,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(q) subunit alpha"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P46093",
+       "key": "UniProt|P46093"
+      }
+     ],
+     "type": "Protein",
+     "description": "G-protein coupled receptor 4"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody 35"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1L35",
+     "description": "2-[[(2~{R})-3-acetyloxy-2-oxidanyl-propoxy]-oxidanyl-phosphoryl]oxyethyl-trimethyl-azanium"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular mechanism of pH sensing and activation in GPR4 reveals proton-mediated GPCR signaling.",
+    "journal": "Cell Discov",
+    "DOI": "10.1038/s41421-025-00807-y",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9jcq": {
+  "ref": {
+   "title": "Cryo-EM structure of the proton-sensing GPCR (GPR4)-Gs protein complex at pH 7.4",
+   "first_published": "2025-07-09",
+   "keywords": [
+    "Cryo-EM",
+    "GPCR",
+    "proton-sensing",
+    "GPR4",
+    "pH 7.4",
+    "Gs",
+    "complex",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "You, C.",
+    "Xu, H.E.",
+    "Jiang, Y."
+   ],
+   "resolution": 2.59,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody 35"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P46093",
+       "key": "UniProt|P46093"
+      }
+     ],
+     "type": "Protein",
+     "description": "G-protein coupled receptor 4"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "A1L35",
+     "description": "2-[[(2~{R})-3-acetyloxy-2-oxidanyl-propoxy]-oxidanyl-phosphoryl]oxyethyl-trimethyl-azanium"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular mechanism of pH sensing and activation in GPR4 reveals proton-mediated GPCR signaling.",
+    "journal": "Cell Discov",
+    "DOI": "10.1038/s41421-025-00807-y",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9jcs": {
   "ref": {
    "title": "Multidrug resistance-associated protein 2 in complex with MK-571",
@@ -78535,6 +80514,73 @@
    }
   ],
   "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9jea": {
+  "ref": {
+   "title": "cryo-EM structure of M1 muscarinic acetylcholine receptor in complex with atropine",
+   "first_published": "2025-07-09",
+   "keywords": [
+    "GPCR",
+    "inactive-state",
+    "de novo protein",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Gao, K.",
+    "Zhang, X.",
+    "Liu, X."
+   ],
+   "resolution": 3.4,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P11229",
+       "key": "UniProt|P11229"
+      }
+     ],
+     "type": "Protein",
+     "description": "Muscarinic acetylcholine receptor M1,de novo design protein"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1EBT",
+     "description": "[(1R,5S)-8-methyl-8-azabicyclo[3.2.1]octan-3-yl] (2S)-3-oxidanyl-2-phenyl-propanoate"
+    }
+   ],
+   "primary_citation": {
+    "title": "cryo-EM structure of M1 muscarinic acetylcholine receptor in complex with atropine",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -78797,6 +80843,73 @@
    }
   ],
   "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9jf4": {
+  "ref": {
+   "title": "cryo-EM structure of Neuromedin B receptor in complex with PD168368",
+   "first_published": "2025-07-09",
+   "keywords": [
+    "GPCR",
+    "inactive-state",
+    "de novo protein",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Gao, K.",
+    "Zhang, X.",
+    "Liu, X."
+   ],
+   "resolution": 3.6,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P28336",
+       "key": "UniProt|P28336"
+      }
+     ],
+     "type": "Protein",
+     "description": "Neuromedin-B receptor,de novo design protein"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1D63",
+     "description": "(2~{S})-3-(1~{H}-indol-3-yl)-2-methyl-2-[(4-nitrophenyl)carbamoylamino]-~{N}-[(1-pyridin-2-ylcyclohexyl)methyl]propanamide"
+    }
+   ],
+   "primary_citation": {
+    "title": "cryo-EM structure of Neuromedin B receptor in complex with PD168368",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -105663,6 +107776,128 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9ngc": {
+  "ref": {
+   "title": "ELIC5 with propylamine facing ECD outwards in liposomes with 2:1:1 POPC:POPE:POPG",
+   "first_published": "2025-07-09",
+   "keywords": [
+    "ELIC",
+    "ion channel",
+    "pLGIC",
+    "Structural Protein",
+    "Membrane Protein",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Dalal, V.",
+    "Cheng, W.W.L."
+   ],
+   "resolution": 2.8,
+   "entities": [
+    {
+     "chains": "A,B,C,D,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "E0SJQ4",
+       "key": "UniProt|E0SJQ4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Erwinia chrysanthemi ligand-gated ion channel"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "3CN",
+     "description": "3-AMINOPROPANE"
+    },
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures of a pentameric ligand-gated ion channel in liposomes.",
+    "journal": "Elife",
+    "DOI": "10.7554/eLife.106728",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9ngf": {
   "ref": {
    "title": "ELIC facing ECD outwards in liposomes with 2:1:1 POPC:POPE:POPG",
@@ -110333,6 +112568,270 @@
     "chainID": "G",
     "type": "membrane spanning",
     "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9o53": {
+  "ref": {
+   "title": "Cryo-EM structure of the human SK2-4 chimera/calmodulin channel complex bound to a small molecule inhibitor",
+   "first_published": "2025-07-09",
+   "keywords": [
+    "Ion channel",
+    "Potassium",
+    "Inhibitor",
+    "Calmodulin",
+    "TRANSPORT PROTEIN-INHIBITOR complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Cassell, S.J.",
+    "Khoshouei, M.",
+    "Wilhelm, W.A.",
+    "Whicher, J.R."
+   ],
+   "resolution": 3.3,
+   "entities": [
+    {
+     "chains": "E,F,G,H",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0DP23",
+       "key": "UniProt|P0DP23"
+      }
+     ],
+     "type": "Protein",
+     "description": "Calmodulin-1"
+    },
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O15554",
+       "key": "UniProt|O15554"
+      },
+      {
+       "db": "UniProt",
+       "accession": "Q9H2S1",
+       "key": "UniProt|Q9H2S1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Intermediate conductance calcium-activated potassium channel protein 4,Small conductance calcium-activated potassium channel protein 2 chimera"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1B8D",
+     "description": "N-(2,1,3-benzoxadiazol-4-yl)-3-(4-methoxybenzene-1-sulfonamido)benzamide"
+    },
+    {
+     "ligand_id": "K",
+     "description": "POTASSIUM ION"
+    },
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Mechanism of SK2 channel gating and its modulation by the bee toxin apamin and small molecules.",
+    "journal": "Elife",
+    "DOI": "10.7554/eLife.107733",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9o5o": {
+  "ref": {
+   "title": "Cryo-EM structure of the human SK2-4 chimera/calmodulin channel complex bound to a small molecule activator",
+   "first_published": "2025-07-09",
+   "keywords": [
+    "Ion channel",
+    "Potassium",
+    "Activator",
+    "Calmodulin",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Cassell, S.J.",
+    "Khoshouei, M.",
+    "Wilhelm, W.A.",
+    "Whicher, J.R."
+   ],
+   "resolution": 3.1,
+   "entities": [
+    {
+     "chains": "E,F,G,H",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0DP23",
+       "key": "UniProt|P0DP23"
+      }
+     ],
+     "type": "Protein",
+     "description": "Calmodulin-1"
+    },
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O15554",
+       "key": "UniProt|O15554"
+      },
+      {
+       "db": "UniProt",
+       "accession": "Q9H2S1",
+       "key": "UniProt|Q9H2S1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Intermediate conductance calcium-activated potassium channel protein 4,Small conductance calcium-activated potassium channel protein 2 chimera"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    },
+    {
+     "ligand_id": "K",
+     "description": "POTASSIUM ION"
+    },
+    {
+     "ligand_id": "A1B8G",
+     "description": "N-(2,1,3-benzoxadiazol-4-yl)-4-(trifluoromethyl)benzamide"
+    }
+   ],
+   "primary_citation": {
+    "title": "Mechanism of SK2 channel gating and its modulation by the bee toxin apamin and small molecules.",
+    "journal": "Elife",
+    "DOI": "10.7554/eLife.107733",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -116388,6 +118887,81 @@
    }
   ],
   "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9omo": {
+  "ref": {
+   "title": "mGluR7 in native membrane vesicles",
+   "first_published": "2025-07-09",
+   "keywords": [
+    "GPCR",
+    "Class C",
+    "membrane protein",
+    "cluster"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Mandala, V.",
+    "Fu, Z.",
+    "MacKinnon, R."
+   ],
+   "resolution": 4.1,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q14831",
+       "key": "UniProt|Q14831"
+      }
+     ],
+     "type": "Protein",
+     "description": "Metabotropic glutamate receptor 7"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular contacts in self-assembling clusters of membrane proteins.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2507112122",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
