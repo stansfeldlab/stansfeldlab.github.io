@@ -64081,6 +64081,102 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8zme": {
+  "ref": {
+   "title": "Protease-activated receptor-2 (PAR2)/miniG13 complex",
+   "first_published": "2025-05-28",
+   "keywords": [
+    "GPCR-G-protein complex",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "He, Y.",
+    "Zhu, X."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P55085",
+       "key": "UniProt|P55085"
+      }
+     ],
+     "type": "Protein",
+     "description": "Proteinase-activated receptor 2"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "E",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [],
+     "type": "Protein",
+     "description": "engineered G13"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of protease-activated receptor 2 activation and biased agonism.",
+    "journal": "Cell Discov",
+    "DOI": "10.1038/s41421-025-00851-8",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8zor": {
   "ref": {
    "title": "Cryo-EM structure of bicarbonate transporter SbtA in complex with PII-like signaling protein SbtB (T-loop truncation) from Synechocystis sp. PCC 6803",
@@ -64174,6 +64270,840 @@
    }
   ],
   "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8zt1": {
+  "ref": {
+   "title": "sStructure of calcium preference ATP-gated channel P2X1 in complex with BTFA",
+   "first_published": "2025-06-11",
+   "keywords": [
+    "ion channel",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, H.",
+    "Xu, H.E."
+   ],
+   "resolution": 2.8,
+   "entities": [
+    {
+     "chains": "A,B,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P51576",
+       "key": "UniProt|P51576"
+      }
+     ],
+     "type": "Protein",
+     "description": "P2X purinoceptor 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    },
+    {
+     "ligand_id": "ATP",
+     "description": "ADENOSINE-5'-TRIPHOSPHATE"
+    },
+    {
+     "ligand_id": "A1D8Z",
+     "description": "3,5-bis(trifluoromethyl)aniline"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for a central permeation pathway in the P2X1 receptor.",
+    "journal": "Cell Discov",
+    "DOI": "10.1038/s41421-026-00881-w",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8zt2": {
+  "ref": {
+   "title": "Structure of calcium preference ATP-gated channel Apo-P2X1 in the Desensitized state 1",
+   "first_published": "2025-06-11",
+   "keywords": [
+    "ion channel",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, H.",
+    "Xu, H.E."
+   ],
+   "resolution": 2.31,
+   "entities": [
+    {
+     "chains": "A,B,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P51576",
+       "key": "UniProt|P51576"
+      }
+     ],
+     "type": "Protein",
+     "description": "P2X purinoceptor 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ATP",
+     "description": "ADENOSINE-5'-TRIPHOSPHATE"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for a central permeation pathway in the P2X1 receptor.",
+    "journal": "Cell Discov",
+    "DOI": "10.1038/s41421-026-00881-w",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8zt5": {
+  "ref": {
+   "title": "Structure of calcium preference ATP-gated channel P2X1 in the Desensitized state 2 in the presence of 1mM Calcium ion",
+   "first_published": "2025-06-11",
+   "keywords": [
+    "ion channel",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, H.",
+    "Xu, H.E."
+   ],
+   "resolution": 2.35,
+   "entities": [
+    {
+     "chains": "A,B,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P51576",
+       "key": "UniProt|P51576"
+      }
+     ],
+     "type": "Protein",
+     "description": "P2X purinoceptor 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "ATP",
+     "description": "ADENOSINE-5'-TRIPHOSPHATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for a central permeation pathway in the P2X1 receptor.",
+    "journal": "Cell Discov",
+    "DOI": "10.1038/s41421-026-00881-w",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8zt8": {
+  "ref": {
+   "title": "Structure of calcium preference ATP-gated channel P2X1 in the Desensitized state 3 in the presence of 5mM Calcium ion",
+   "first_published": "2025-06-11",
+   "keywords": [
+    "ion channel",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, H.",
+    "Xu, H.E."
+   ],
+   "resolution": 2.34,
+   "entities": [
+    {
+     "chains": "A,B,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P51576",
+       "key": "UniProt|P51576"
+      }
+     ],
+     "type": "Protein",
+     "description": "P2X purinoceptor 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ATP",
+     "description": "ADENOSINE-5'-TRIPHOSPHATE"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for a central permeation pathway in the P2X1 receptor.",
+    "journal": "Cell Discov",
+    "DOI": "10.1038/s41421-026-00881-w",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8zta": {
+  "ref": {
+   "title": "Structure of calcium preference ATP-gated channel P2X1 in the Desensitized state 4 in the presence of 10mM Calcium ion",
+   "first_published": "2025-06-11",
+   "keywords": [
+    "ion channel",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, H.",
+    "Xu, H.E."
+   ],
+   "resolution": 2.58,
+   "entities": [
+    {
+     "chains": "A,B,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P51576",
+       "key": "UniProt|P51576"
+      }
+     ],
+     "type": "Protein",
+     "description": "P2X purinoceptor 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "ATP",
+     "description": "ADENOSINE-5'-TRIPHOSPHATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for a central permeation pathway in the P2X1 receptor.",
+    "journal": "Cell Discov",
+    "DOI": "10.1038/s41421-026-00881-w",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8ztd": {
+  "ref": {
+   "title": "Structure of calcium preference ATP-gated channel P2X1 in the Desensitized state 5 in the presence of 10 mM Calcium ion",
+   "first_published": "2025-06-11",
+   "keywords": [
+    "ion channel",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, H.",
+    "Xu, H.E."
+   ],
+   "resolution": 2.63,
+   "entities": [
+    {
+     "chains": "A,B,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P51576",
+       "key": "UniProt|P51576"
+      }
+     ],
+     "type": "Protein",
+     "description": "P2X purinoceptor 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "ATP",
+     "description": "ADENOSINE-5'-TRIPHOSPHATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for a central permeation pathway in the P2X1 receptor.",
+    "journal": "Cell Discov",
+    "DOI": "10.1038/s41421-026-00881-w",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8ztf": {
+  "ref": {
+   "title": "Structure of calcium preference ATP-gated channel P2X1 in the Pre-open state in the presence of 10mM Calcium ion",
+   "first_published": "2025-06-11",
+   "keywords": [
+    "ion channel",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, H.",
+    "Xu, H.E."
+   ],
+   "resolution": 2.43,
+   "entities": [
+    {
+     "chains": "A,B,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P51576",
+       "key": "UniProt|P51576"
+      }
+     ],
+     "type": "Protein",
+     "description": "P2X purinoceptor 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "ATP",
+     "description": "ADENOSINE-5'-TRIPHOSPHATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for a central permeation pathway in the P2X1 receptor.",
+    "journal": "Cell Discov",
+    "DOI": "10.1038/s41421-026-00881-w",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8zvz": {
+  "ref": {
+   "title": "Cryo-EM strcuture of Prostaglandin D2 Receptor DP1 activated by BW245C",
+   "first_published": "2025-05-28",
+   "keywords": [
+    "Prostaglandin",
+    "DP1",
+    "BW245C",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Xu, J.",
+    "Xu, Y.",
+    "Wu, C.",
+    "Xu, H.E."
+   ],
+   "resolution": 2.35,
+   "entities": [
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "nanobody Nb35"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q13258",
+       "key": "UniProt|Q13258"
+      }
+     ],
+     "type": "Protein",
+     "description": "Soluble cytochrome b562,Prostaglandin D2 receptor"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "A1AF8",
+     "description": "7-{(4S)-3-[(3R)-3-cyclohexyl-3-hydroxypropyl]-2,5-dioxoimidazolidin-4-yl}heptanoic acid"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular basis for ligand recognition and receptor activation of the prostaglandin D2 receptor DP1.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2501902122",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -70980,6 +71910,302 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9fas": {
+  "ref": {
+   "title": "CryoEM structure of human full-length alpha1beta3gamma2L GABA(A)R in complex with pregnenolone sulfate",
+   "first_published": "2025-05-28",
+   "keywords": [
+    "GABA",
+    "Neurotransmission",
+    "Ternary complex",
+    "Inhibitory synapse",
+    "Neurosteroid",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Kasaragod, V.B.",
+    "Aricescu, A.R."
+   ],
+   "resolution": 2.5,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P18507",
+       "key": "UniProt|P18507"
+      }
+     ],
+     "type": "Protein",
+     "description": "Isoform 1 of Gamma-aminobutyric acid receptor subunit gamma-2"
+    },
+    {
+     "chains": "B,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P28472",
+       "key": "UniProt|P28472"
+      }
+     ],
+     "type": "Protein",
+     "description": "Gamma-aminobutyric acid receptor subunit beta-3"
+    },
+    {
+     "chains": "A,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P14867",
+       "key": "UniProt|P14867"
+      }
+     ],
+     "type": "Protein",
+     "description": "Gamma-aminobutyric acid receptor subunit alpha-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "D10",
+     "description": "DECANE"
+    },
+    {
+     "ligand_id": "PLM",
+     "description": "PALMITIC ACID"
+    },
+    {
+     "ligand_id": "PIO",
+     "description": "[(2R)-2-octanoyloxy-3-[oxidanyl-[(1R,2R,3S,4R,5R,6S)-2,3,6-tris(oxidanyl)-4,5-diphosphonooxy-cyclohexyl]oxy-phosphoryl]oxy-propyl] octanoate"
+    },
+    {
+     "ligand_id": "HEX",
+     "description": "HEXANE"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "A8W",
+     "description": "Pregnenolone sulfate"
+    },
+    {
+     "ligand_id": "R16",
+     "description": "HEXADECANE"
+    },
+    {
+     "ligand_id": "PX2",
+     "description": "1,2-DILAUROYL-SN-GLYCERO-3-PHOSPHATE"
+    },
+    {
+     "ligand_id": "CL",
+     "description": "CHLORIDE ION"
+    },
+    {
+     "ligand_id": "PGW",
+     "description": "(1R)-2-{[(S)-{[(2S)-2,3-dihydroxypropyl]oxy}(hydroxy)phosphoryl]oxy}-1-[(hexadecanoyloxy)methyl]ethyl\n(9Z)-octadec-9-enoate"
+    }
+   ],
+   "primary_citation": {
+    "title": "CryoEM structure of human full-length  alpha1beta3gamma2L GABA(A)R in complex with pregnenolone sulfate",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9ff0": {
+  "ref": {
+   "title": "Cryo-EM structure of the beta3 homomeric GABA(A) receptor in complex with HSM in the short-lived asymmetric open state",
+   "first_published": "2025-06-11",
+   "keywords": [
+    "GABA",
+    "neurotransmission",
+    "gating cycle",
+    "time-resolved cryo-EM",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Mihaylov, D.B.",
+    "Malinauskas, T.",
+    "Aricescu, A.R."
+   ],
+   "resolution": 3.4,
+   "entities": [
+    {
+     "chains": "A,B,C,D,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P28472",
+       "key": "UniProt|P28472"
+      }
+     ],
+     "type": "Protein",
+     "description": "Gamma-aminobutyric acid receptor subunit beta-3"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "HSM",
+     "description": "HISTAMINE"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of the beta3 homomeric GABA(A) receptor in complex with HSM in the short-lived asymmetric open state",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9fqv": {
   "ref": {
    "title": "Cryo-EM structure of MmCAT1 bound with FrMLV-RBD in the lysine-bound inward-occluded state",
@@ -73203,6 +74429,160 @@
     "type": "membrane spanning",
     "tm_alpha": 0,
     "tm_beta": 16,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9ge6": {
+  "ref": {
+   "title": "Structure of E. coli YbbAP",
+   "first_published": "2025-05-28",
+   "keywords": [
+    "Type VII ABC transporter",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "McAndrew, M.B.L.",
+    "Crow, A."
+   ],
+   "resolution": 4.05,
+   "entities": [
+    {
+     "chains": "B,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A9T8",
+       "key": "UniProt|P0A9T8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Uncharacterized ABC transporter ATP-binding protein YbbA"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P77504",
+       "key": "UniProt|P77504"
+      }
+     ],
+     "type": "Protein",
+     "description": "Uncharacterized ABC transporter permease YbbP"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural characterization of the YbbAP-TesA ABC transporter identifies it as a lipid hydrolase complex that extracts hydrophobic compounds from the bacterial inner membrane.",
+    "journal": "Plos Biol.",
+    "DOI": "10.1371/journal.pbio.3003427",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9ge7": {
+  "ref": {
+   "title": "Structure of E. coli YbbAP with bound ATP analogue",
+   "first_published": "2025-05-28",
+   "keywords": [
+    "Type VII ABC transporter",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "McAndrew, M.B.L.",
+    "Crow, A."
+   ],
+   "resolution": 3.66,
+   "entities": [
+    {
+     "chains": "B,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A9T8",
+       "key": "UniProt|P0A9T8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Uncharacterized ABC transporter ATP-binding protein YbbA"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P77504",
+       "key": "UniProt|P77504"
+      }
+     ],
+     "type": "Protein",
+     "description": "Uncharacterized ABC transporter permease YbbP"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "ANP",
+     "description": "PHOSPHOAMINOPHOSPHONIC ACID-ADENYLATE ESTER"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural characterization of the YbbAP-TesA ABC transporter identifies it as a lipid hydrolase complex that extracts hydrophobic compounds from the bacterial inner membrane.",
+    "journal": "Plos Biol.",
+    "DOI": "10.1371/journal.pbio.3003427",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
     "source": "screen"
    }
   ],
@@ -85053,6 +86433,70 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9jjk": {
+  "ref": {
+   "title": "putative MgE1 of human TMEM94",
+   "first_published": "2025-06-11",
+   "keywords": [
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Gong, D.S."
+   ],
+   "resolution": 2.59,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q12767",
+       "key": "UniProt|Q12767"
+      }
+     ],
+     "type": "Protein",
+     "description": "Endoplasmic reticulum magnesium-transporting P-type ATPase"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "POV",
+     "description": "(2S)-3-(hexadecanoyloxy)-2-[(9Z)-octadec-9-enoyloxy]propyl 2-(trimethylammonio)ethyl phosphate"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural analysis of full-length human transmembrane protein 94 argues against its classification as a P-type Mg 2+ ATPase.",
+    "journal": "Cell Discov",
+    "DOI": "10.1038/s41421-025-00806-z",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9jkh": {
   "ref": {
    "title": "SLC6A3 apo",
@@ -88180,6 +89624,112 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9k25": {
+  "ref": {
+   "title": "Cryo-EM structure of apo-P2Y purinoceptor 2-miniGq-Nb35 complex",
+   "first_published": "2025-06-11",
+   "keywords": [
+    "G protein-coupled receptors",
+    "G-protein signaling",
+    "Nucleotide receptors",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Lan, B.",
+    "Zhang, S.",
+    "Liu, X.",
+    "Lin, B."
+   ],
+   "resolution": 3.31,
+   "entities": [
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody 35"
+    },
+    {
+     "chains": "I",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P41231",
+       "key": "UniProt|P41231"
+      }
+     ],
+     "type": "Protein",
+     "description": "P2Y purinoceptor 2"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A804HIH4",
+       "key": "UniProt|A0A804HIH4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insight into the self-activation and G-protein coupling of P2Y2 receptor.",
+    "journal": "Cell Discov",
+    "DOI": "10.1038/s41421-025-00797-x",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "I"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "I",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -112034,6 +113584,69 @@
    }
   ],
   "added": "2026-12-26",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9n95": {
+  "ref": {
+   "title": "Human TMEM63A mutant V53M closed state",
+   "first_published": "2025-06-11",
+   "keywords": [
+    "Ion channel",
+    "Mechanosensitive",
+    "lipid scramblase",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zheng, W.",
+    "Fu, T.M.",
+    "Holt, J.R."
+   ],
+   "resolution": 3.65,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O94886",
+       "key": "UniProt|O94886"
+      }
+     ],
+     "type": "Protein",
+     "description": "CSC1-like protein 1"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural and functional basis of mechanosensitive TMEM63 channelopathies.",
+    "journal": "Neuron",
+    "DOI": "10.1016/j.neuron.2025.05.009",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -169528,6 +171141,132 @@
    }
   ],
   "added": "2026-12-25",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9u3r": {
+  "ref": {
+   "title": "Cryo-EM structure of human AC9",
+   "first_published": "2025-06-11",
+   "keywords": [
+    "enzyme",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Suzuki, S.",
+    "Nomura, R.",
+    "Suzuki, H.",
+    "Nishikawa, K.",
+    "Fujiyoshi, Y."
+   ],
+   "resolution": 3.23,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O60503",
+       "key": "UniProt|O60503"
+      }
+     ],
+     "type": "Protein",
+     "description": "Adenylate cyclase type 9,Protein M2-1"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into human adenylyl cyclase 9 in complex with G alpha s by cryo-EM.",
+    "journal": "J.Struct.Biol.",
+    "DOI": "10.1016/j.jsb.2025.108223",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 9,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9u3u": {
+  "ref": {
+   "title": "Cryo-EM structure of human AC9_delC",
+   "first_published": "2025-06-11",
+   "keywords": [
+    "enzyme",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Suzuki, S.",
+    "Nomura, R.",
+    "Suzuki, H.",
+    "Nishikawa, K.",
+    "Fujiyoshi, Y."
+   ],
+   "resolution": 3.5,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O60503",
+       "key": "UniProt|O60503"
+      }
+     ],
+     "type": "Protein",
+     "description": "Adenylate cyclase type 9,Protein M2-1"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into human adenylyl cyclase 9 in complex with G alpha s by cryo-EM.",
+    "journal": "J.Struct.Biol.",
+    "DOI": "10.1016/j.jsb.2025.108223",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 9,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
