@@ -116396,6 +116396,81 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9omp": {
+  "ref": {
+   "title": "mGluR7 in native membrane vesicles",
+   "first_published": "2025-07-09",
+   "keywords": [
+    "GPCR",
+    "Class C",
+    "membrane protein",
+    "cluster"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Mandala, V.",
+    "Fu, Z.",
+    "MacKinnon, R."
+   ],
+   "resolution": 4.3,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q14831",
+       "key": "UniProt|Q14831"
+      }
+     ],
+     "type": "Protein",
+     "description": "Metabotropic glutamate receptor 7"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular contacts in self-assembling clusters of membrane proteins.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2507112122",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9omv": {
   "ref": {
    "title": "Cryo-EM structure of the C. neoformans lipid flippase Apt1-Cdc50 bound with butyrolactol A in the E2P state",
