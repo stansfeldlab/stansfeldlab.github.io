@@ -25,4 +25,4 @@ jobs:
           sparse-checkout-cone-mode: false
       - run: pip install -q --break-system-packages numpy scipy pyyaml matplotlib
       - env: { GH_TOKEN: '${{ github.token }}', K: '${{ matrix.k }}' }
-        run: python3 zz/physio.py
+        run: node zz/ss.mjs
