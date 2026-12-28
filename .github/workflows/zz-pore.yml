@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        a: ['8ec0 8000 ,', '8ec0 8001 ,', '8e7s 8000 Subunit', '9p2v 8000 Subunit,Lipid,MemPrOD', '9p2v 8001 ,', '26iq 8000 Lipid', '9s3v 8000 Subunit']
+        a: ['26iq 8000 Lipids,Hydrophobicity', '7zm7 8000 Lipids', '7wi3 8000 Lipids,Solvent']
     steps:
       - uses: actions/checkout@v5
       - uses: actions/checkout@v5
