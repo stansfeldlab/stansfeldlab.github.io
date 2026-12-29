@@ -96621,6 +96621,233 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8wyi": {
+  "ref": {
+   "title": "T cell receptor delta 2 gamma 9 with TCRD TM domain chimera of TRAC",
+   "first_published": "2024-05-08",
+   "keywords": [
+    "immune",
+    "receptor",
+    "IMMUNE SYSTEM"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Xin, W.",
+    "Huang, B.",
+    "Chi, X.",
+    "Liu, Y.",
+    "Xu, M.",
+    "Zhang, Y.",
+    "Li, X.",
+    "Su, Q.",
+    "Zhou, Q."
+   ],
+   "resolution": 3.9,
+   "entities": [
+    {
+     "chains": "n",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0CF51",
+       "key": "UniProt|P0CF51"
+      },
+      {
+       "db": "UniProt",
+       "accession": "Q99603",
+       "key": "UniProt|Q99603"
+      }
+     ],
+     "type": "Protein",
+     "description": "Signal peptide,flag tag,T cell receptor gamma variable 9,T cell receptor gamma constant 1,T cell receptor gamma variable 9,T cell receptor gamma constant 1"
+    },
+    {
+     "chains": "m",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0JD36",
+       "key": "UniProt|A0JD36"
+      },
+      {
+       "db": "UniProt",
+       "accession": "B7Z8K6",
+       "key": "UniProt|B7Z8K6"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P01848",
+       "key": "UniProt|P01848"
+      }
+     ],
+     "type": "Protein",
+     "description": "Signal peptide,flag tag,T cell receptor delta variable 2,T cell receptor delta constant,T cell receptor alpha chain constant,T cell receptor delta variable 2,T cell receptor delta constant,T cell receptor alpha chain constant"
+    },
+    {
+     "chains": "g",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P09693",
+       "key": "UniProt|P09693"
+      }
+     ],
+     "type": "Protein",
+     "description": "T-cell surface glycoprotein CD3 gamma chain"
+    },
+    {
+     "chains": "e,f",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P07766",
+       "key": "UniProt|P07766"
+      }
+     ],
+     "type": "Protein",
+     "description": "T-cell surface glycoprotein CD3 epsilon chain"
+    },
+    {
+     "chains": "d",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P04234",
+       "key": "UniProt|P04234"
+      }
+     ],
+     "type": "Protein",
+     "description": "T-cell surface glycoprotein CD3 delta chain"
+    },
+    {
+     "chains": "a,b",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P20963",
+       "key": "UniProt|P20963"
+      }
+     ],
+     "type": "Protein",
+     "description": "T-cell surface glycoprotein CD3 zeta chain"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structures of human gamma delta T cell receptor-CD3 complex.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-024-07439-4",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "a"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "b"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "d"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "e"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "f"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "g"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "m"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "n"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "a",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "b",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "d",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "e",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "f",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "g",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "m",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "n",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8x0b": {
   "ref": {
    "title": "Human FL Metabotropic glutamate receptor 5, mGlu5-5M with Quisqualate and VU0424465",
@@ -97323,6 +97550,97 @@
     "chainID": "B",
     "type": "membrane spanning",
     "tm_alpha": 9,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8x61": {
+  "ref": {
+   "title": "Cryo-EM structure of ATP-bound FtsE(E163Q)X",
+   "first_published": "2024-05-08",
+   "keywords": [
+    "abc transporter",
+    "cell division",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, Z.Y.",
+    "Chen, Y.T."
+   ],
+   "resolution": 3.05,
+   "entities": [
+    {
+     "chains": "C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0AC30",
+       "key": "UniProt|P0AC30"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cell division protein FtsX"
+    },
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A9R7",
+       "key": "UniProt|P0A9R7"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cell division ATP-binding protein FtsE"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ATP",
+     "description": "ADENOSINE-5'-TRIPHOSPHATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure and activity of the septal peptidoglycan hydrolysis machinery crucial for bacterial cell division.",
+    "journal": "Plos Biol.",
+    "DOI": "10.1371/journal.pbio.3002628",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -105266,6 +105584,109 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8y3x": {
+  "ref": {
+   "title": "Cell divisome sPG hydrolysis machinery FtsEX-EnvC",
+   "first_published": "2024-05-08",
+   "keywords": [
+    "CELL DIVISION",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, Z.",
+    "Dong, H.",
+    "Chen, Y."
+   ],
+   "resolution": 3.11,
+   "entities": [
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P37690",
+       "key": "UniProt|P37690"
+      }
+     ],
+     "type": "Protein",
+     "description": "Murein hydrolase activator EnvC"
+    },
+    {
+     "chains": "C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0AC30",
+       "key": "UniProt|P0AC30"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cell division protein FtsX"
+    },
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A9R7",
+       "key": "UniProt|P0A9R7"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cell division ATP-binding protein FtsE"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ATP",
+     "description": "ADENOSINE-5'-TRIPHOSPHATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure and activity of the septal peptidoglycan hydrolysis machinery crucial for bacterial cell division.",
+    "journal": "Plos Biol.",
+    "DOI": "10.1371/journal.pbio.3002628",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8y45": {
   "ref": {
    "title": "Cryo-EM structure of opioid receptor with biased agonist",
@@ -108395,6 +108816,220 @@
     "chainID": "C",
     "type": "membrane spanning",
     "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8yc0": {
+  "ref": {
+   "title": "T cell receptor V delta2 V gamma9 in GDN",
+   "first_published": "2024-05-08",
+   "keywords": [
+    "receptor",
+    "IMMUNE SYSTEM"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Xin, W.",
+    "Huang, B.",
+    "Chi, X.",
+    "Xu, M.",
+    "Zhang, Y.",
+    "Li, X.",
+    "Su, Q.",
+    "Zhou, Q."
+   ],
+   "resolution": 4.12,
+   "entities": [
+    {
+     "chains": "n",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0CF51",
+       "key": "UniProt|P0CF51"
+      },
+      {
+       "db": "UniProt",
+       "accession": "Q99603",
+       "key": "UniProt|Q99603"
+      }
+     ],
+     "type": "Protein",
+     "description": "T cell receptor gamma variable 9,T cell receptor gamma constant 1"
+    },
+    {
+     "chains": "m",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0JD36",
+       "key": "UniProt|A0JD36"
+      },
+      {
+       "db": "UniProt",
+       "accession": "B7Z8K6",
+       "key": "UniProt|B7Z8K6"
+      }
+     ],
+     "type": "Protein",
+     "description": "T cell receptor delta variable 2,T cell receptor delta constant"
+    },
+    {
+     "chains": "g",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P09693",
+       "key": "UniProt|P09693"
+      }
+     ],
+     "type": "Protein",
+     "description": "T-cell surface glycoprotein CD3 gamma chain"
+    },
+    {
+     "chains": "e,f",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P07766",
+       "key": "UniProt|P07766"
+      }
+     ],
+     "type": "Protein",
+     "description": "T-cell surface glycoprotein CD3 epsilon chain"
+    },
+    {
+     "chains": "d",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P04234",
+       "key": "UniProt|P04234"
+      }
+     ],
+     "type": "Protein",
+     "description": "T-cell surface glycoprotein CD3 delta chain"
+    },
+    {
+     "chains": "a,b",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P20963",
+       "key": "UniProt|P20963"
+      }
+     ],
+     "type": "Protein",
+     "description": "T-cell surface glycoprotein CD3 zeta chain"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structures of human gamma delta T cell receptor-CD3 complex.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-024-07439-4",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "b"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "d"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "e"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "f"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "g"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "m"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "n"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "b",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "d",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "e",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "f",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "g",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "m",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "n",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
     "tm_beta": 0,
     "source": "screen"
    }
