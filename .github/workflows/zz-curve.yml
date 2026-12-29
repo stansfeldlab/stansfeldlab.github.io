@@ -1,0 +1,51 @@
+name: zz curve
+on:
+  push:
+    branches: [curve-try]
+permissions:
+  contents: read
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        id: [2ic8, 1py6, 6b3r]
+    defaults:
+      run:
+        shell: bash -el {0}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: mamba-org/setup-micromamba@f457c30a868e4760d3a6fcea5f25dc655b8edf39 # v3.2.1
+        with:
+          environment-name: ccd2md
+          create-args: python=3.12 gromacs=2025.4 rdkit pip
+          init-shell: bash
+          cache-environment: true
+      - name: Install CCD2MD v1.6.0 and the pinned versions the systems builds use
+        env:
+          DEPLOY_KEY: ${{ secrets.CCD2AT_DEPLOY_KEY }}
+        run: |
+          set -euo pipefail
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/ccd2at && chmod 600 ~/.ssh/ccd2at
+          ssh-keyscan -t ed25519 github.com 2>/dev/null > ~/.ssh/github_host
+          fp=$(ssh-keygen -lf ~/.ssh/github_host | awk '{print $2}')
+          [ "$fp" = "SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU" ] || { echo "::error::unexpected github.com host key $fp"; exit 1; }
+          export GIT_SSH_COMMAND="ssh -i ~/.ssh/ccd2at -o IdentitiesOnly=yes -o UserKnownHostsFile=$HOME/.ssh/github_host"
+          pip install --quiet "ccd2md[membrane] @ git+ssh://git@github.com/pstansfeld/CCD2AT.git@v1.6.0" \
+            vermouth==0.15.0 mempro==0.9.8 memprod==0.5.1 cg2at-lite==0.9.7 pdb2pqr gemmi numpy
+          pip install --quiet --no-deps --force-reinstall cg2at-lite==0.9.7 mempro==0.9.8
+          rm -f ~/.ssh/ccd2at
+      - run: |
+          set -uo pipefail
+          i=${{ matrix.id }}; mkdir -p out w; PATIENT=true tools/memprotmd-weekly/mempro_one.sh $i 0 $PWD/out $PWD/tools; cat out/$i/error.txt 2>/dev/null; tail -3 out/$i/log.txt
+          gunzip -c out/$i/martinize/cg.pdb.gz > w/cg.pdb
+          export PATH_TO_MARTINI=$(python -c "import ccd2md.FuncConv_hdf5 as f; print(f.newmartini)")
+          date; mempro -f w/cg.pdb -o w/mf > w/mf.log 2>&1 || tail -5 w/mf.log; date; mempro -f w/cg.pdb -c -o w/mc > w/mc.log 2>&1 || tail -5 w/mc.log; date
+          grep -h "Potential Energy\|curvature\|side\|Turned\|turned" w/m?/Rank_1/info_rank_1.txt | sed "s/^/RR $i /"
+          python zz/unbend.py w/mc/Rank_1/oriented_rank_1.pdb w/mc/Rank_1/info_rank_1.txt w/un.pdb
+          MemPrOD -f w/mf/Rank_1/oriented_rank_1.pdb -notopo -o w/df > w/df.log 2>&1 || tail -5 w/df.log; date
+          MemPrOD -f w/un.pdb -notopo -o w/dc > w/dc.log 2>&1 || tail -5 w/dc.log; date
+          python zz/show.py $i w
