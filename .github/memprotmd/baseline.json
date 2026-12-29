@@ -116743,6 +116743,123 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8xzj": {
+  "ref": {
+   "title": "Cryo-EM structure of the WN353-bound human APLNR-Gi complex",
+   "first_published": "2024-03-20",
+   "keywords": [
+    "APLNR",
+    "Class A GPCR",
+    "Synthetic peptide",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wang, W.",
+    "Ji, S.",
+    "Zhang, Y."
+   ],
+   "resolution": 3.0,
+   "entities": [
+    {
+     "chains": "L",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9ULZ1",
+       "key": "UniProt|Q9ULZ1"
+      }
+     ],
+     "type": "Protein",
+     "description": "WN353"
+    },
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P35414",
+       "key": "UniProt|P35414"
+      }
+     ],
+     "type": "Protein",
+     "description": "Apelin receptor"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure-based design of non-hypertrophic apelin receptor modulator.",
+    "journal": "Cell",
+    "DOI": "10.1016/j.cell.2024.02.004",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8y0h": {
   "ref": {
    "title": "Structure of CXCR3 in complex with VUF11418 (Receptor-ligand focused map)",
