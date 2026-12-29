@@ -71696,6 +71696,77 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8iek": {
+  "ref": {
+   "title": "Cryo-EM structure of ATP13A2 in the E1-ATP state",
+   "first_published": "2023-12-27",
+   "keywords": [
+    "Cryo-EM structure of ATP13A2 in the E1-ATP state; Membran protein",
+    "PROTEIN TRANSPORT"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Liu, Z.M.",
+    "Mu, J.Q.",
+    "Xue, C.Y."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "P",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9NQ11",
+       "key": "UniProt|Q9NQ11"
+      }
+     ],
+     "type": "Protein",
+     "description": "Polyamine-transporting ATPase 13A2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "ATP",
+     "description": "ADENOSINE-5'-TRIPHOSPHATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Conformational cycle of human polyamine transporter ATP13A2.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-023-37741-0",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "P"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "P",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8iep": {
   "ref": {
    "title": "Cryo-EM structure of GPR156C/D of G-protein free GPR156 (local refine)",
@@ -73018,6 +73089,230 @@
     "chainID": "B",
     "type": "membrane spanning",
     "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8iwr": {
+  "ref": {
+   "title": "hSPCA1 in the CaE1-ATP state",
+   "first_published": "2023-12-27",
+   "keywords": [
+    "hSPCA1",
+    "MEMBRANE PROTEIN",
+    "METAL TRANSPORT"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Liu, Z.M.",
+    "Wu, M.Q.",
+    "Wu, C."
+   ],
+   "resolution": 3.52,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P98194",
+       "key": "UniProt|P98194"
+      }
+     ],
+     "type": "Protein",
+     "description": "Calcium-transporting ATPase type 2C member 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ACP",
+     "description": "PHOSPHOMETHYLPHOSPHONIC ACID ADENYLATE ESTER"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure and transport mechanism of the human calcium pump SPCA1.",
+    "journal": "Cell Res.",
+    "DOI": "10.1038/s41422-023-00827-x",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8iwt": {
+  "ref": {
+   "title": "hSPCA1 in the early E2P state",
+   "first_published": "2023-12-27",
+   "keywords": [
+    "hSPCA1",
+    "MEMBRANE PROTEIN",
+    "METAL TRANSPORT"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Liu, Z.M.",
+    "Wu, M.Q.",
+    "Wu, C."
+   ],
+   "resolution": 3.25,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P98194",
+       "key": "UniProt|P98194"
+      }
+     ],
+     "type": "Protein",
+     "description": "Calcium-transporting ATPase type 2C member 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "BEF",
+     "description": "BERYLLIUM TRIFLUORIDE ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure and transport mechanism of the human calcium pump SPCA1.",
+    "journal": "Cell Res.",
+    "DOI": "10.1038/s41422-023-00827-x",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8iww": {
+  "ref": {
+   "title": "hSPCA1 in the CaE1P-ADP state",
+   "first_published": "2023-12-27",
+   "keywords": [
+    "hSPCA1",
+    "MEMBRANE PROTEIN",
+    "METAL TRANSPORT"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Liu, Z.M.",
+    "Wu, M.Q.",
+    "Wu, C."
+   ],
+   "resolution": 3.71,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P98194",
+       "key": "UniProt|P98194"
+      }
+     ],
+     "type": "Protein",
+     "description": "Calcium-transporting ATPase type 2C member 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ALF",
+     "description": "TETRAFLUOROALUMINATE ION"
+    },
+    {
+     "ligand_id": "ADP",
+     "description": "ADENOSINE-5'-DIPHOSPHATE"
+    },
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure and transport mechanism of the human calcium pump SPCA1.",
+    "journal": "Cell Res.",
+    "DOI": "10.1038/s41422-023-00827-x",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -100186,6 +100481,90 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8t57": {
+  "ref": {
+   "title": "Structure of mechanically activated ion channel OSCA2.3 in peptidiscs",
+   "first_published": "2023-12-27",
+   "keywords": [
+    "mechanically activated ion channel",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Jojoa-Cruz, S.",
+    "Burendei, B.",
+    "Lee, W.H.",
+    "Ward, A.B."
+   ],
+   "resolution": 2.7,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8GUH7",
+       "key": "UniProt|Q8GUH7"
+      }
+     ],
+     "type": "Protein",
+     "description": "CSC1-like protein HYP1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PLM",
+     "description": "PALMITIC ACID"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure of mechanically activated ion channel OSCA2.3 reveals mobile elements in the transmembrane domain.",
+    "journal": "Structure",
+    "DOI": "10.1016/j.str.2023.11.009",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8t60": {
   "ref": {
    "title": "CryoEM structure of an inward-facing MelBSt at a Na(+)-bound and sugar low-affinity conformation",
@@ -120623,6 +121002,1143 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8wc3": {
+  "ref": {
+   "title": "Cryo-EM structure of the SEP363856-bound mTAAR1-Gs complex",
+   "first_published": "2023-12-27",
+   "keywords": [
+    "SEP363856",
+    "mTAAR1",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Rong, N.K.",
+    "Guo, L.L.",
+    "Zhang, M.H.",
+    "Li, Q.",
+    "Yang, F.",
+    "Sun, J.P."
+   ],
+   "resolution": 3.0,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+    },
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "Y",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q923Y8",
+       "key": "UniProt|Q923Y8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Trace amine-associated receptor 1"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "UJL",
+     "description": "1-[(7~{S})-5,7-dihydro-4~{H}-thieno[2,3-c]pyran-7-yl]-~{N}-methyl-methanamine"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural and signaling mechanisms of TAAR1 enabled preferential agonist design.",
+    "journal": "Cell",
+    "DOI": "10.1016/j.cell.2023.10.014",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8wc4": {
+  "ref": {
+   "title": "Cryo-EM structure of the ZH8651-bound mTAAR1-Gs complex",
+   "first_published": "2023-12-27",
+   "keywords": [
+    "ZH8651",
+    "mTAAR1",
+    "Gq",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Rong, N.K.",
+    "Guo, L.L.",
+    "Zhang, M.H.",
+    "Li, Q.",
+    "Yang, F.",
+    "Sun, J.P."
+   ],
+   "resolution": 3.1,
+   "entities": [
+    {
+     "chains": "Y",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q923Y8",
+       "key": "UniProt|Q923Y8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Trace amine-associated receptor 1"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "VMT",
+     "description": "2-(4-bromophenyl)ethanamine"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural and signaling mechanisms of TAAR1 enabled preferential agonist design.",
+    "journal": "Cell",
+    "DOI": "10.1016/j.cell.2023.10.014",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8wc5": {
+  "ref": {
+   "title": "Cryo-EM structure of the TMA-bound mTAAR1-Gs complex",
+   "first_published": "2023-12-27",
+   "keywords": [
+    "TMA",
+    "mTAAR1",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Rong, N.K.",
+    "Guo, L.L.",
+    "Zhang, M.H.",
+    "Li, Q.",
+    "Yang, F.",
+    "Sun, J.P."
+   ],
+   "resolution": 3.3,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "Y",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q923Y8",
+       "key": "UniProt|Q923Y8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Trace amine-associated receptor 1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "TMA",
+     "description": "TETRAMETHYLAMMONIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural and signaling mechanisms of TAAR1 enabled preferential agonist design.",
+    "journal": "Cell",
+    "DOI": "10.1016/j.cell.2023.10.014",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8wc6": {
+  "ref": {
+   "title": "Cryo-EM structure of the PEA-bound mTAAR1-Gs complex",
+   "first_published": "2023-12-27",
+   "keywords": [
+    "PEA",
+    "mTAAR1",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Rong, N.K.",
+    "Guo, L.L.",
+    "Zhang, M.H.",
+    "Li, Q.",
+    "Yang, F.",
+    "Sun, J.P."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "Y",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q923Y8",
+       "key": "UniProt|Q923Y8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Trace amine-associated receptor 1"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody-35"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PEA",
+     "description": "2-PHENYLETHYLAMINE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural and signaling mechanisms of TAAR1 enabled preferential agonist design.",
+    "journal": "Cell",
+    "DOI": "10.1016/j.cell.2023.10.014",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8wc7": {
+  "ref": {
+   "title": "Cryo-EM structure of the ZH8667-bound mTAAR1-Gs complex",
+   "first_published": "2023-12-27",
+   "keywords": [
+    "ZH8667",
+    "mTAAR1",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Rong, N.K.",
+    "Guo, L.L.",
+    "Zhang, M.H.",
+    "Li, Q.",
+    "Yang, F.",
+    "Sun, J.P."
+   ],
+   "resolution": 3.1,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q923Y8",
+       "key": "UniProt|Q923Y8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Trace amine-associated receptor 1"
+    },
+    {
+     "chains": "Y",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "VMK",
+     "description": "2-[4-(3-fluorophenyl)phenyl]ethanamine"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural and signaling mechanisms of TAAR1 enabled preferential agonist design.",
+    "journal": "Cell",
+    "DOI": "10.1016/j.cell.2023.10.014",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8wc8": {
+  "ref": {
+   "title": "Cryo-EM structure of the ZH8651-bound hTAAR1-Gs complex",
+   "first_published": "2023-12-27",
+   "keywords": [
+    "ZH8651",
+    "hTAAR1",
+    "Gs",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Rong, N.K.",
+    "Guo, L.L.",
+    "Zhang, M.H.",
+    "Li, Q.",
+    "Yang, F.",
+    "Sun, J.P."
+   ],
+   "resolution": 2.9,
+   "entities": [
+    {
+     "chains": "Y",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q96RJ0",
+       "key": "UniProt|Q96RJ0"
+      }
+     ],
+     "type": "Protein",
+     "description": "Trace amine-associated receptor 1"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "VMT",
+     "description": "2-(4-bromophenyl)ethanamine"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural and signaling mechanisms of TAAR1 enabled preferential agonist design.",
+    "journal": "Cell",
+    "DOI": "10.1016/j.cell.2023.10.014",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8wc9": {
+  "ref": {
+   "title": "Cryo-EM structure of the ZH8651-bound mTAAR1-Gq complex",
+   "first_published": "2023-12-27",
+   "keywords": [
+    "ZH8651",
+    "mTAAR1",
+    "Gq",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Rong, N.K.",
+    "Guo, L.L.",
+    "Zhang, M.H.",
+    "Li, Q.",
+    "Yang, F.",
+    "Sun, J.P."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "Y",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q923Y8",
+       "key": "UniProt|Q923Y8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Trace amine-associated receptor 1"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Engineered G-alpha-q subunit"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "VMT",
+     "description": "2-(4-bromophenyl)ethanamine"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural and signaling mechanisms of TAAR1 enabled preferential agonist design.",
+    "journal": "Cell",
+    "DOI": "10.1016/j.cell.2023.10.014",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8wca": {
+  "ref": {
+   "title": "Cryo-EM structure of the PEA-bound hTAAR1-Gs complex",
+   "first_published": "2023-12-27",
+   "keywords": [
+    "PEA",
+    "hTAAR1",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Rong, N.K.",
+    "Guo, L.L.",
+    "Zhang, M.H.",
+    "Li, Q.",
+    "Yang, F.",
+    "Sun, J.P."
+   ],
+   "resolution": 3.48,
+   "entities": [
+    {
+     "chains": "Y",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q96RJ0",
+       "key": "UniProt|Q96RJ0"
+      }
+     ],
+     "type": "Protein",
+     "description": "Trace amine-associated receptor 1"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PEA",
+     "description": "2-PHENYLETHYLAMINE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural and signaling mechanisms of TAAR1 enabled preferential agonist design.",
+    "journal": "Cell",
+    "DOI": "10.1016/j.cell.2023.10.014",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8wcb": {
+  "ref": {
+   "title": "Cryo-EM structure of the CHA-bound mTAAR1-Gq complex",
+   "first_published": "2023-12-27",
+   "keywords": [
+    "CHA",
+    "mTAAR1",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Rong, N.K.",
+    "Guo, L.L.",
+    "Zhang, M.H.",
+    "Li, Q.",
+    "Yang, F.",
+    "Sun, J.P."
+   ],
+   "resolution": 3.1,
+   "entities": [
+    {
+     "chains": "Y",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q923Y8",
+       "key": "UniProt|Q923Y8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Trace amine-associated receptor 1"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Engineered G-alpha-q subunit"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "HAI",
+     "description": "CYCLOHEXYLAMMONIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural and signaling mechanisms of TAAR1 enabled preferential agonist design.",
+    "journal": "Cell",
+    "DOI": "10.1016/j.cell.2023.10.014",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8wcc": {
+  "ref": {
+   "title": "Cryo-EM structure of the CHA-bound mTAAR1 complex",
+   "first_published": "2023-12-27",
+   "keywords": [
+    "CHA",
+    "mTAAR1",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Rong, N.K.",
+    "Guo, L.L.",
+    "Zhang, M.H.",
+    "Li, Q.",
+    "Yang, F.",
+    "Sun, J.P."
+   ],
+   "resolution": 3.04,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q923Y8",
+       "key": "UniProt|Q923Y8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Trace amine-associated receptor 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "HAI",
+     "description": "CYCLOHEXYLAMMONIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural and signaling mechanisms of TAAR1 enabled preferential agonist design.",
+    "journal": "Cell",
+    "DOI": "10.1016/j.cell.2023.10.014",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8wci": {
   "ref": {
    "title": "Cryo-EM structure of the inhibitor-bound Vo complex from Enterococcus hirae",
@@ -128462,6 +129978,115 @@
   "chains": [
    {
     "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8xbh": {
+  "ref": {
+   "title": "Human GPR34 -Gi complex bound to M1",
+   "first_published": "2023-12-27",
+   "keywords": [
+    "GPCR",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Kawahara, R.",
+    "Shihoya, W.",
+    "Nureki, O."
+   ],
+   "resolution": 2.83,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P54311",
+       "key": "UniProt|P54311"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63212",
+       "key": "UniProt|P63212"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9UPC5",
+       "key": "UniProt|Q9UPC5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Probable G-protein coupled receptor 34"
+    },
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "KW3",
+     "description": "(2~{S})-2-azanyl-3-[[(2~{R})-1-ethoxy-3-[3-[2-[(3-phenoxyphenyl)methoxy]phenyl]propanoyloxy]propan-2-yl]oxy-oxidanyl-phosphoryl]oxy-propanoic acid"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for lysophosphatidylserine recognition by GPR34.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-45046-z",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
     "type": "membrane spanning",
     "tm_alpha": 7,
     "tm_beta": 0,
