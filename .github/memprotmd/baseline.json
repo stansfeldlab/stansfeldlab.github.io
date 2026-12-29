@@ -62731,6 +62731,86 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "7y63": {
+  "ref": {
+   "title": "ApoSIDT2-pH7.4",
+   "first_published": "2023-06-21",
+   "keywords": [
+    "membrane protein"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Gong, D.S."
+   ],
+   "resolution": 3.16,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8NBJ9",
+       "key": "UniProt|Q8NBJ9"
+      }
+     ],
+     "type": "Protein",
+     "description": "SID1 transmembrane family member 2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ZN",
+     "description": "ZINC ION"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insight into the human SID1 transmembrane family member 2 reveals its lipid hydrolytic activity.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-023-39335-2",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "7ydh": {
   "ref": {
    "title": "Cryo EM structure of CD97/miniG13 complex",
@@ -65601,6 +65681,97 @@
     "type": "membrane spanning",
     "tm_alpha": 1,
     "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8b7v": {
+  "ref": {
+   "title": "Automated simulation-based refinement of maltoporin into a cryo-EM density",
+   "first_published": "2023-06-21",
+   "keywords": [
+    "maltoporin",
+    "density fit",
+    "automated refinement",
+    "cryo-em",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Yvonnesdotter, L.",
+    "Rovsnik, U.",
+    "Blau, C.",
+    "Lycksell, M.",
+    "Howard, R.J.",
+    "Lindahl, E."
+   ],
+   "resolution": 3.0,
+   "entities": [
+    {
+     "chains": "A,B,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P02943",
+       "key": "UniProt|P02943"
+      }
+     ],
+     "type": "Protein",
+     "description": "Maltoporin"
+    }
+   ],
+   "primary_citation": {
+    "title": "Automated simulation-based membrane protein refinement into cryo-EM data.",
+    "journal": "Biophys.J.",
+    "DOI": "10.1016/j.bpj.2023.05.033",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 18,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 18,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 18,
     "source": "screen"
    }
   ],
@@ -68823,6 +68994,123 @@
    },
    {
     "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8e1m": {
+  "ref": {
+   "title": "Cryo-EM structure of the endogenous core TIM23 complex from S. cerevisiae",
+   "first_published": "2023-06-21",
+   "keywords": [
+    "TRANSLOCASE-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Sim, S.I.",
+    "Park, E."
+   ],
+   "resolution": 2.9,
+   "entities": [
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "Antibody Fab fragment heavy chain"
+    },
+    {
+     "chains": "L",
+     "refs": [],
+     "type": "Protein",
+     "description": "Antibody Fab fragment light chain"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q01852",
+       "key": "UniProt|Q01852"
+      }
+     ],
+     "type": "Protein",
+     "description": "Mitochondrial import inner membrane translocase subunit TIM44"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P32897",
+       "key": "UniProt|P32897"
+      }
+     ],
+     "type": "Protein",
+     "description": "Mitochondrial import inner membrane translocase subunit TIM23"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P39515",
+       "key": "UniProt|P39515"
+      }
+     ],
+     "type": "Protein",
+     "description": "Mitochondrial import inner membrane translocase subunit TIM17"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CDL",
+     "description": "CARDIOLIPIN"
+    },
+    {
+     "ligand_id": "PTY",
+     "description": "PHOSPHATIDYLETHANOLAMINE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of mitochondrial protein import by the TIM23 complex.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-023-06239-6",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
     "type": "membrane spanning",
     "tm_alpha": 4,
     "tm_beta": 0,
@@ -80225,6 +80513,119 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8h4k": {
+  "ref": {
+   "title": "GW9508-bound FFAR4 in complex with Gq",
+   "first_published": "2023-06-21",
+   "keywords": [
+    "GPCR-G-protein complex",
+    "MEMBRANE PROTEIN-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "He, Y.",
+    "Yin, H."
+   ],
+   "resolution": 3.1,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "engineered mini Galpha-Q subunit"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nb35"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q5NUL3",
+       "key": "UniProt|Q5NUL3"
+      }
+     ],
+     "type": "Protein",
+     "description": "Free fatty acid receptor 4"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "WPT",
+     "description": "3-(4-{[(3-phenoxyphenyl)methyl]amino}phenyl)propanoic acid"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of omega-3 fatty acid receptor FFAR4 activation and G protein coupling selectivity.",
+    "journal": "Cell Res.",
+    "DOI": "10.1038/s41422-023-00835-x",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8h87": {
   "ref": {
    "title": "Cryo-EM structure of the potassium-selective channelrhodopsin HcKCR2 in lipid nanodisc",
@@ -80452,6 +80853,89 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8hbw": {
+  "ref": {
+   "title": "Structure of human UCP1 in the ATP-bound state",
+   "first_published": "2023-06-21",
+   "keywords": [
+    "UCP1",
+    "SLC25A7",
+    "thermogenin",
+    "SLC25",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Chen, L.",
+    "Kang, Y."
+   ],
+   "resolution": 2.57,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [],
+     "type": "Protein",
+     "description": "Sybody 12F2"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P25874",
+       "key": "UniProt|P25874"
+      }
+     ],
+     "type": "Protein",
+     "description": "Mitochondrial brown fat uncoupling protein 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CDL",
+     "description": "CARDIOLIPIN"
+    },
+    {
+     "ligand_id": "PC1",
+     "description": "1,2-DIACYL-SN-GLYCERO-3-PHOSPHOCHOLINE"
+    },
+    {
+     "ligand_id": "ATP",
+     "description": "ADENOSINE-5'-TRIPHOSPHATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for the binding of DNP and purine nucleotides onto UCP1.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-023-06332-w",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -80981,6 +81465,116 @@
     "chainID": "B",
     "type": "membrane spanning",
     "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8hf2": {
+  "ref": {
+   "title": "Cryo-EM structure of WeiTsing",
+   "first_published": "2023-06-21",
+   "keywords": [
+    "Pentamer",
+    "Channel",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Qin, L.",
+    "Tang, L.H.",
+    "Chen, Y.H."
+   ],
+   "resolution": 4.14,
+   "entities": [
+    {
+     "chains": "A,B,C,D,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A654EJS8",
+       "key": "UniProt|A0A654EJS8"
+      }
+     ],
+     "type": "Protein",
+     "description": "PRA1 family protein"
+    }
+   ],
+   "primary_citation": {
+    "title": "WeiTsing, a pericycle-expressed ion channel, safeguards the stele to confer clubroot resistance.",
+    "journal": "Cell",
+    "DOI": "10.1016/j.cell.2023.05.023",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -81887,6 +82481,114 @@
     "chainID": "C",
     "type": "membrane spanning",
     "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8hmp": {
+  "ref": {
+   "title": "GPR52 with Gs and c17",
+   "first_published": "2023-06-21",
+   "keywords": [
+    "GPCR",
+    "STRUCTURAL PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Chen, B.",
+    "Xu, F."
+   ],
+   "resolution": 2.77,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9Y2T5",
+       "key": "UniProt|Q9Y2T5"
+      }
+     ],
+     "type": "Protein",
+     "description": "G-protein coupled receptor 52"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nb35"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "EN6",
+     "description": "N-(2-hydroxyethyl)-5-(hydroxymethyl)-3-methyl-1-[2-[[3-(trifluoromethyl)phenyl]methyl]-1-benzothiophen-7-yl]pyrazole-4-carboxamide"
+    }
+   ],
+   "primary_citation": {
+    "title": "Allosteric coupling between G-protein binding and extracellular ligand binding sites in GPR52 revealed by 19 F-NMR and cryo-electron microscopy.",
+    "journal": "MedComm (2020)",
+    "DOI": "10.1002/mco2.260",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -86910,6 +87612,121 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8iru": {
+  "ref": {
+   "title": "Dopamine Receptor D4R-Gi-Rotigotine complex",
+   "first_published": "2023-06-21",
+   "keywords": [
+    "Dopamine",
+    "Dopamine receptor",
+    "GPCR",
+    "D4R",
+    "Gi",
+    "Rotigotine",
+    "Polypharmacology Parkinson's disease",
+    "Restless legs syndrome",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Xu, P.",
+    "Huang, S.",
+    "Zhuang, Y.",
+    "Mao, C.",
+    "Zhang, Y.",
+    "Wang, Y.",
+    "Li, H.",
+    "Jiang, Y.",
+    "Zhang, Y.",
+    "Xu, H.E."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "E",
+     "refs": [],
+     "type": "Protein",
+     "description": "ScFv16"
+    },
+    {
+     "chains": "R",
+     "refs": [],
+     "type": "Protein",
+     "description": "D(4) dopamine receptor"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "R5F",
+     "description": "Rotigotine"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural genomics of the human dopamine receptor system.",
+    "journal": "Cell Res.",
+    "DOI": "10.1038/s41422-023-00808-0",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8itl": {
   "ref": {
    "title": "Cryo-EM structure of GIPR splice variant 1 (SV1) in complex with Gs protein",
@@ -89457,6 +90274,118 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8iys": {
+  "ref": {
+   "title": "TUG891-bound FFAR4 in complex with Gq",
+   "first_published": "2023-06-21",
+   "keywords": [
+    "GPCR-G-protein complex",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "He, Y.",
+    "Yin, H."
+   ],
+   "resolution": 2.95,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P50148",
+       "key": "UniProt|P50148"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(q) subunit alpha"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q5NUL3",
+       "key": "UniProt|Q5NUL3"
+      }
+     ],
+     "type": "Protein",
+     "description": "Free fatty acid receptor 4"
+    },
+    {
+     "chains": "E",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "GDP",
+     "description": "GUANOSINE-5'-DIPHOSPHATE"
+    },
+    {
+     "ligand_id": "YN9",
+     "description": "3-{4-[(4-fluoro-4'-methyl[1,1'-biphenyl]-2-yl)methoxy]phenyl}propanoic acid"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of omega-3 fatty acid receptor FFAR4 activation and G protein coupling selectivity.",
+    "journal": "Cell Res.",
+    "DOI": "10.1038/s41422-023-00835-x",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8iyw": {
   "ref": {
    "title": "Structure of GSK256073-GPR109A-G-protein complex",
@@ -90797,6 +91726,218 @@
     "chainID": "6",
     "type": "membrane spanning",
     "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8j18": {
+  "ref": {
+   "title": "Cryo-EM structure of the 3-OH-C12-bound GPR84 receptor-Gi complex",
+   "first_published": "2023-06-21",
+   "keywords": [
+    "GPCR",
+    "IMMUNE SYSTEM"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Liu, H.",
+    "Yin, W.",
+    "Xu, H.E."
+   ],
+   "resolution": 2.89,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9NQS5",
+       "key": "UniProt|Q9NQS5"
+      }
+     ],
+     "type": "Protein",
+     "description": "G-protein coupled receptor 84"
+    },
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "Antibody fragment ScFv16"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "HXD",
+     "description": "(3R)-3-HYDROXYDODECANOIC ACID"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into ligand recognition and activation of the medium-chain fatty acid-sensing receptor GPR84.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-023-38985-6",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8j1a": {
+  "ref": {
+   "title": "Cryo-EM structure of the GPR84 receptor-Gi complex with no ligand modeled",
+   "first_published": "2023-06-21",
+   "keywords": [
+    "GPCR",
+    "IMMUNE SYSTEM"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Liu, H.",
+    "Yin, W.",
+    "Xu, H.E."
+   ],
+   "resolution": 3.24,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9NQS5",
+       "key": "UniProt|Q9NQS5"
+      }
+     ],
+     "type": "Protein",
+     "description": "G-protein coupled receptor 84"
+    },
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "Antibody fragment ScFv16"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into ligand recognition and activation of the medium-chain fatty acid-sensing receptor GPR84.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-023-38985-6",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -93639,6 +94780,899 @@
    }
   ],
   "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8jcu": {
+  "ref": {
+   "title": "Cryo-EM structure of mGlu2-mGlu3 heterodimer in presence of LY341495 (dimerization mode I)",
+   "first_published": "2023-06-21",
+   "keywords": [
+    "Complex structure",
+    "mGlu2-3 heterodimer",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wang, X.",
+    "Wang, M.",
+    "Xu, T.",
+    "Feng, Y.",
+    "Zhao, Q.",
+    "Wu, B."
+   ],
+   "resolution": 2.8,
+   "entities": [
+    {
+     "chains": "2",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62942",
+       "key": "UniProt|P62942"
+      },
+      {
+       "db": "UniProt",
+       "accession": "Q14416",
+       "key": "UniProt|Q14416"
+      }
+     ],
+     "type": "Protein",
+     "description": "Metabotropic glutamate receptor 2,Peptidyl-prolyl cis-trans isomerase FKBP1A"
+    },
+    {
+     "chains": "3",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A8V8TRG9",
+       "key": "UniProt|A0A8V8TRG9"
+      },
+      {
+       "db": "UniProt",
+       "accession": "Q14832",
+       "key": "UniProt|Q14832"
+      }
+     ],
+     "type": "Protein",
+     "description": "Metabotropic glutamate receptor 3,Serine/threonine-protein kinase mTOR"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "Z99",
+     "description": "2-[(1S,2S)-2-carboxycyclopropyl]-3-(9H-xanthen-9-yl)-D-alanine"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into dimerization and activation of the mGlu2-mGlu3 and mGlu2-mGlu4 heterodimers.",
+    "journal": "Cell Res.",
+    "DOI": "10.1038/s41422-023-00830-2",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "2"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "3"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "2",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "3",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8jcv": {
+  "ref": {
+   "title": "Cryo-EM structure of mGlu2-mGlu3 heterodimer in presence of LY341495 (dimerization mode II)",
+   "first_published": "2023-06-21",
+   "keywords": [
+    "Complex structure",
+    "mGlu2-3 heterodimer",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wang, X.",
+    "Wang, M.",
+    "Xu, T.",
+    "Feng, Y.",
+    "Han, S.",
+    "Zhao, Q.",
+    "Wu, B."
+   ],
+   "resolution": 3.4,
+   "entities": [
+    {
+     "chains": "2",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62942",
+       "key": "UniProt|P62942"
+      },
+      {
+       "db": "UniProt",
+       "accession": "Q14416",
+       "key": "UniProt|Q14416"
+      }
+     ],
+     "type": "Protein",
+     "description": "Metabotropic glutamate receptor 2,Peptidyl-prolyl cis-trans isomerase FKBP1A"
+    },
+    {
+     "chains": "3",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A8V8TRG9",
+       "key": "UniProt|A0A8V8TRG9"
+      },
+      {
+       "db": "UniProt",
+       "accession": "Q14832",
+       "key": "UniProt|Q14832"
+      }
+     ],
+     "type": "Protein",
+     "description": "Metabotropic glutamate receptor 3,Serine/threonine-protein kinase mTOR"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "Z99",
+     "description": "2-[(1S,2S)-2-carboxycyclopropyl]-3-(9H-xanthen-9-yl)-D-alanine"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into dimerization and activation of the mGlu2-mGlu3 and mGlu2-mGlu4 heterodimers.",
+    "journal": "Cell Res.",
+    "DOI": "10.1038/s41422-023-00830-2",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "2"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "3"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "2",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "3",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8jcw": {
+  "ref": {
+   "title": "Cryo-EM structure of mGlu2-mGlu3 heterodimer in presence of LY341495 and NAM563 (dimerization mode I)",
+   "first_published": "2023-06-21",
+   "keywords": [
+    "Complex structure",
+    "mGlu2-3 heterodimer",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wang, X.",
+    "Wang, M.",
+    "Xu, T.",
+    "Feng, Y.",
+    "Han, S.",
+    "Lin, S.",
+    "Zhao, Q.",
+    "Wu, B."
+   ],
+   "resolution": 3.0,
+   "entities": [
+    {
+     "chains": "2",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62942",
+       "key": "UniProt|P62942"
+      },
+      {
+       "db": "UniProt",
+       "accession": "Q14416",
+       "key": "UniProt|Q14416"
+      }
+     ],
+     "type": "Protein",
+     "description": "Metabotropic glutamate receptor 2,Peptidyl-prolyl cis-trans isomerase FKBP1A"
+    },
+    {
+     "chains": "3",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A8V8TRG9",
+       "key": "UniProt|A0A8V8TRG9"
+      },
+      {
+       "db": "UniProt",
+       "accession": "Q14832",
+       "key": "UniProt|Q14832"
+      }
+     ],
+     "type": "Protein",
+     "description": "Metabotropic glutamate receptor 3,Serine/threonine-protein kinase mTOR"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "Z99",
+     "description": "2-[(1S,2S)-2-carboxycyclopropyl]-3-(9H-xanthen-9-yl)-D-alanine"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into dimerization and activation of the mGlu2-mGlu3 and mGlu2-mGlu4 heterodimers.",
+    "journal": "Cell Res.",
+    "DOI": "10.1038/s41422-023-00830-2",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "2"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "3"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "2",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "3",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8jcx": {
+  "ref": {
+   "title": "Cryo-EM structure of mGlu2-mGlu3 heterodimer in presence of LY341495 and NAM563 (dimerization mode II)",
+   "first_published": "2023-06-21",
+   "keywords": [
+    "Complex structure",
+    "mGlu2-3 heterodimer",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wang, X.",
+    "Wang, M.",
+    "Xu, T.",
+    "Feng, Y.",
+    "Han, S.",
+    "Lin, S.",
+    "Zhao, Q.",
+    "Wu, B."
+   ],
+   "resolution": 3.0,
+   "entities": [
+    {
+     "chains": "2",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62942",
+       "key": "UniProt|P62942"
+      },
+      {
+       "db": "UniProt",
+       "accession": "Q14416",
+       "key": "UniProt|Q14416"
+      }
+     ],
+     "type": "Protein",
+     "description": "Metabotropic glutamate receptor 2,Peptidyl-prolyl cis-trans isomerase FKBP1A"
+    },
+    {
+     "chains": "3",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A8V8TRG9",
+       "key": "UniProt|A0A8V8TRG9"
+      },
+      {
+       "db": "UniProt",
+       "accession": "Q14832",
+       "key": "UniProt|Q14832"
+      }
+     ],
+     "type": "Protein",
+     "description": "Metabotropic glutamate receptor 3,Serine/threonine-protein kinase mTOR"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "Z99",
+     "description": "2-[(1S,2S)-2-carboxycyclopropyl]-3-(9H-xanthen-9-yl)-D-alanine"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into dimerization and activation of the mGlu2-mGlu3 and mGlu2-mGlu4 heterodimers.",
+    "journal": "Cell Res.",
+    "DOI": "10.1038/s41422-023-00830-2",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "2"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "3"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "2",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "3",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8jcy": {
+  "ref": {
+   "title": "Cryo-EM structure of mGlu2-mGlu3 heterodimer in presence of LY341495, NAM563, and LY2389575 (dimerization mode I)",
+   "first_published": "2023-06-21",
+   "keywords": [
+    "Complex structure",
+    "mGlu2-3 heterodimer",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wang, X.",
+    "Wang, M.",
+    "Xu, T.",
+    "Feng, Y.",
+    "Han, S.",
+    "Lin, S.",
+    "Zhao, Q.",
+    "Wu, B."
+   ],
+   "resolution": 2.9,
+   "entities": [
+    {
+     "chains": "2",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62942",
+       "key": "UniProt|P62942"
+      },
+      {
+       "db": "UniProt",
+       "accession": "Q14416",
+       "key": "UniProt|Q14416"
+      }
+     ],
+     "type": "Protein",
+     "description": "Metabotropic glutamate receptor 2,Peptidyl-prolyl cis-trans isomerase FKBP1A"
+    },
+    {
+     "chains": "3",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A8V8TRG9",
+       "key": "UniProt|A0A8V8TRG9"
+      },
+      {
+       "db": "UniProt",
+       "accession": "Q14832",
+       "key": "UniProt|Q14832"
+      }
+     ],
+     "type": "Protein",
+     "description": "Metabotropic glutamate receptor 3,Serine/threonine-protein kinase mTOR"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "Z99",
+     "description": "2-[(1S,2S)-2-carboxycyclopropyl]-3-(9H-xanthen-9-yl)-D-alanine"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into dimerization and activation of the mGlu2-mGlu3 and mGlu2-mGlu4 heterodimers.",
+    "journal": "Cell Res.",
+    "DOI": "10.1038/s41422-023-00830-2",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "2"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "3"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "2",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "3",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8jcz": {
+  "ref": {
+   "title": "Cryo-EM structure of mGlu2-mGlu3 heterodimer in presence of LY341495, NAM563, and LY2389575 (dimerization mode III)",
+   "first_published": "2023-06-21",
+   "keywords": [
+    "Complex structure",
+    "mGlu2-3 heterodimer",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wang, X.",
+    "Wang, M.",
+    "Xu, T.",
+    "Feng, Y.",
+    "Han, S.",
+    "Lin, S.",
+    "Zhao, Q.",
+    "Wu, B."
+   ],
+   "resolution": 3.0,
+   "entities": [
+    {
+     "chains": "2",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62942",
+       "key": "UniProt|P62942"
+      },
+      {
+       "db": "UniProt",
+       "accession": "Q14416",
+       "key": "UniProt|Q14416"
+      }
+     ],
+     "type": "Protein",
+     "description": "Metabotropic glutamate receptor 2,Peptidyl-prolyl cis-trans isomerase FKBP1A"
+    },
+    {
+     "chains": "3",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A8V8TRG9",
+       "key": "UniProt|A0A8V8TRG9"
+      },
+      {
+       "db": "UniProt",
+       "accession": "Q14832",
+       "key": "UniProt|Q14832"
+      }
+     ],
+     "type": "Protein",
+     "description": "Metabotropic glutamate receptor 3,Serine/threonine-protein kinase mTOR"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "Z99",
+     "description": "2-[(1S,2S)-2-carboxycyclopropyl]-3-(9H-xanthen-9-yl)-D-alanine"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into dimerization and activation of the mGlu2-mGlu3 and mGlu2-mGlu4 heterodimers.",
+    "journal": "Cell Res.",
+    "DOI": "10.1038/s41422-023-00830-2",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "2"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "3"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "2",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "3",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8jd1": {
+  "ref": {
+   "title": "Cryo-EM structure of mGlu2-mGlu3 heterodimer in Rco state",
+   "first_published": "2023-06-21",
+   "keywords": [
+    "Complex structure",
+    "mGlu2-3 heterodimer",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wang, X.",
+    "Wang, M.",
+    "Xu, T.",
+    "Feng, Y.",
+    "Han, S.",
+    "Lin, S.",
+    "Zhao, Q.",
+    "Wu, B."
+   ],
+   "resolution": 3.7,
+   "entities": [
+    {
+     "chains": "3",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A8V8TRG9",
+       "key": "UniProt|A0A8V8TRG9"
+      },
+      {
+       "db": "UniProt",
+       "accession": "Q14832",
+       "key": "UniProt|Q14832"
+      }
+     ],
+     "type": "Protein",
+     "description": "Metabotropic glutamate receptor 3,Serine/threonine-protein kinase mTOR"
+    },
+    {
+     "chains": "2",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62942",
+       "key": "UniProt|P62942"
+      },
+      {
+       "db": "UniProt",
+       "accession": "Q14416",
+       "key": "UniProt|Q14416"
+      }
+     ],
+     "type": "Protein",
+     "description": "Metabotropic glutamate receptor 2,Peptidyl-prolyl cis-trans isomerase FKBP1A"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "GLU",
+     "description": "GLUTAMIC ACID"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into dimerization and activation of the mGlu2-mGlu3 and mGlu2-mGlu4 heterodimers.",
+    "journal": "Cell Res.",
+    "DOI": "10.1038/s41422-023-00830-2",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "2"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "3"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "2",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "3",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8jd4": {
+  "ref": {
+   "title": "Cryo-EM structure of G protein-free mGlu2-mGlu4 heterodimer in Acc state",
+   "first_published": "2023-06-21",
+   "keywords": [
+    "Complex structure",
+    "mGlu2-mGlu4 heterodimer",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wang, X.",
+    "Wang, M.",
+    "Xu, T.",
+    "Feng, Y.",
+    "Han, S.",
+    "Lin, S.",
+    "Zhao, Q.",
+    "Wu, B."
+   ],
+   "resolution": 2.9,
+   "entities": [
+    {
+     "chains": "2",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62942",
+       "key": "UniProt|P62942"
+      },
+      {
+       "db": "UniProt",
+       "accession": "Q14416",
+       "key": "UniProt|Q14416"
+      }
+     ],
+     "type": "Protein",
+     "description": "Metabotropic glutamate receptor 2,Peptidyl-prolyl cis-trans isomerase FKBP1A"
+    },
+    {
+     "chains": "4",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A8V8TRG9",
+       "key": "UniProt|A0A8V8TRG9"
+      },
+      {
+       "db": "UniProt",
+       "accession": "Q14833",
+       "key": "UniProt|Q14833"
+      }
+     ],
+     "type": "Protein",
+     "description": "Metabotropic glutamate receptor 4,Serine/threonine-protein kinase mTOR"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "GLU",
+     "description": "GLUTAMIC ACID"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into dimerization and activation of the mGlu2-mGlu3 and mGlu2-mGlu4 heterodimers.",
+    "journal": "Cell Res.",
+    "DOI": "10.1038/s41422-023-00830-2",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "2"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "4"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "2",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "4",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -108934,6 +110968,91 @@
     "chainID": "B",
     "type": "membrane spanning",
     "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8owl": {
+  "ref": {
+   "title": "SR Ca(2+)-ATPase in the E2 state complexed with the photoswitch-thapsigargin derivative AzTG-6",
+   "first_published": "2023-06-21",
+   "keywords": [
+    "SERCA inhibitors",
+    "Photoswitch",
+    "Azobenzene",
+    "Thapsigargin",
+    "HYDROLASE"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Hjorth-Jensen, S.J.",
+    "Konrad, D.B.",
+    "Quistgaard, E.M.H.",
+    "Hansen, L.C.",
+    "Novak, A.",
+    "Chu, H.",
+    "Jurasek, M.",
+    "Zimmermann, T.",
+    "Andersen, J.L.",
+    "Baran, P.S.",
+    "Nissen, P.",
+    "Trauner, D."
+   ],
+   "resolution": 3.02,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P04191",
+       "key": "UniProt|P04191"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sarcoplasmic/endoplasmic reticulum calcium ATPase 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    },
+    {
+     "ligand_id": "VSR",
+     "description": "[(3S,3aR,4S,6S,6aR,7S,8S,9bS)-6-acetyloxy-3,6,9-trimethyl-8-[(Z)-2-methylbut-2-enoyl]oxy-3,3a-bis(oxidanyl)-2-oxidanylidene-4-[6-[4-[(E)-phenyldiazenyl]phenyl]hexanoyloxy]-4,5,6a,7,8,9b-hexahydroazuleno[4,5-b]furan-7-yl] octanoate"
+    },
+    {
+     "ligand_id": "ACE",
+     "description": "ACETYL GROUP"
+    }
+   ],
+   "primary_citation": {
+    "title": "Photoswitchable inhibitors of the sarco(endo)plasmic calcium pump",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
     "tm_beta": 0,
     "source": "screen"
    }
