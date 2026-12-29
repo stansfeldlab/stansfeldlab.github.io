@@ -64119,6 +64119,232 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8jc0": {
+  "ref": {
+   "title": "V gamma9 V delta2 TCR and CD3 complex in LMNG",
+   "first_published": "2024-05-08",
+   "keywords": [
+    "Receptor",
+    "IMMUNE SYSTEM"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Xin, W.",
+    "Huang, B.",
+    "Chi, X.",
+    "Xu, M.",
+    "Zhang, Y.",
+    "Li, X.",
+    "Su, Q.",
+    "Zhou, Q."
+   ],
+   "resolution": 3.4,
+   "entities": [
+    {
+     "chains": "n",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0CF51",
+       "key": "UniProt|P0CF51"
+      },
+      {
+       "db": "UniProt",
+       "accession": "Q99603",
+       "key": "UniProt|Q99603"
+      }
+     ],
+     "type": "Protein",
+     "description": "T cell receptor gamma variable 9,T cell receptor gamma constant 1"
+    },
+    {
+     "chains": "m",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0JD36",
+       "key": "UniProt|A0JD36"
+      },
+      {
+       "db": "UniProt",
+       "accession": "B7Z8K6",
+       "key": "UniProt|B7Z8K6"
+      }
+     ],
+     "type": "Protein",
+     "description": "T cell receptor delta variable 2,T cell receptor delta constant"
+    },
+    {
+     "chains": "g",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P09693",
+       "key": "UniProt|P09693"
+      }
+     ],
+     "type": "Protein",
+     "description": "T-cell surface glycoprotein CD3 gamma chain"
+    },
+    {
+     "chains": "e,f",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P07766",
+       "key": "UniProt|P07766"
+      }
+     ],
+     "type": "Protein",
+     "description": "T-cell surface glycoprotein CD3 epsilon chain"
+    },
+    {
+     "chains": "d",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P04234",
+       "key": "UniProt|P04234"
+      }
+     ],
+     "type": "Protein",
+     "description": "T-cell surface glycoprotein CD3 delta chain"
+    },
+    {
+     "chains": "a,b",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P20963",
+       "key": "UniProt|P20963"
+      }
+     ],
+     "type": "Protein",
+     "description": "T-cell surface glycoprotein CD3 zeta chain"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structures of human gamma delta T cell receptor-CD3 complex.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-024-07439-4",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "a"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "b"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "d"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "e"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "f"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "g"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "m"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "n"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "a",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "b",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "d",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "e",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "f",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "g",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "m",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "n",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8jc8": {
   "ref": {
    "title": "Cryo-EM structure of the LH1 complex from thermochromatium tepidum",
@@ -73136,6 +73362,149 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8qqm": {
+  "ref": {
+   "title": "nicotinic acetylcholine receptor in intact synaptic membrane",
+   "first_published": "2024-05-08",
+   "keywords": [
+    "Ion channel",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Unwin, N."
+   ],
+   "resolution": 4.7,
+   "entities": [
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P02714",
+       "key": "UniProt|P02714"
+      }
+     ],
+     "type": "Protein",
+     "description": "Acetylcholine receptor subunit gamma"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P02712",
+       "key": "UniProt|P02712"
+      }
+     ],
+     "type": "Protein",
+     "description": "Acetylcholine receptor subunit beta"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P02718",
+       "key": "UniProt|P02718"
+      }
+     ],
+     "type": "Protein",
+     "description": "Acetylcholine receptor subunit delta"
+    },
+    {
+     "chains": "A,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P02710",
+       "key": "UniProt|P02710"
+      }
+     ],
+     "type": "Protein",
+     "description": "Acetylcholine receptor subunit alpha"
+    }
+   ],
+   "primary_citation": {
+    "title": "Influence of lipid bilayer on the structure of the muscle-type nicotinic acetylcholine receptor.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2319913121",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8qro": {
   "ref": {
    "title": "ASCT2 trimer in lipid nanodiscs with bound glutamine and Na+ ions in the outward-facing state (OFS)",
@@ -79311,6 +79680,454 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8spr": {
+  "ref": {
+   "title": "The cryo-EM structure of the EcBAM/EspP(beta1-12) complex",
+   "first_published": "2024-05-08",
+   "keywords": [
+    "membrane proteins",
+    "protein folding",
+    "BAM complex",
+    "outer membrane protein",
+    "MEMBRANE PROTEIN",
+    "MEMBRANE PROTEIN-Hydrolase complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wu, R.",
+    "Noinaj, N."
+   ],
+   "resolution": 3.9,
+   "entities": [
+    {
+     "chains": "F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q7BSW5",
+       "key": "UniProt|Q7BSW5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Serine protease EspP"
+    },
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A937",
+       "key": "UniProt|P0A937"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamE"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0AC02",
+       "key": "UniProt|P0AC02"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamD"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A903",
+       "key": "UniProt|P0A903"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamC"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P77774",
+       "key": "UniProt|P77774"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamB"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A940",
+       "key": "UniProt|P0A940"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamA"
+    }
+   ],
+   "primary_citation": {
+    "title": "BAM orchestrates OMP biogenesis using a beta-templating mechanism",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 16,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8sqa": {
+  "ref": {
+   "title": "The cryo-EM structure of the EcBAM/EspP(beta8-12) complex",
+   "first_published": "2024-05-08",
+   "keywords": [
+    "membrane proteins",
+    "protein folding",
+    "BAM complex",
+    "outer membrane protein",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wu, R.",
+    "Noinaj, N."
+   ],
+   "resolution": 4.2,
+   "entities": [
+    {
+     "chains": "F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O32591",
+       "key": "UniProt|O32591"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P0AEX9",
+       "key": "UniProt|P0AEX9"
+      }
+     ],
+     "type": "Protein",
+     "description": "Maltose/maltodextrin-binding periplasmic protein,Autotransporter protein EspP translocator"
+    },
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A937",
+       "key": "UniProt|P0A937"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamE"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0AC02",
+       "key": "UniProt|P0AC02"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamD"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A903",
+       "key": "UniProt|P0A903"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamC"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P77774",
+       "key": "UniProt|P77774"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamB"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A940",
+       "key": "UniProt|P0A940"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamA"
+    }
+   ],
+   "primary_citation": {
+    "title": "BAM orchestrates OMP biogenesis using a beta-templating mechanism",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 16,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8sqb": {
+  "ref": {
+   "title": "The cryo-EM structure of the EcBAM/EspP(beta7-12) complex",
+   "first_published": "2024-05-08",
+   "keywords": [
+    "membrane proteins",
+    "protein folding",
+    "BAM complex",
+    "outer membrane protein",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wu, R.",
+    "Noinaj, N."
+   ],
+   "resolution": 3.8,
+   "entities": [
+    {
+     "chains": "F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0AEX9",
+       "key": "UniProt|P0AEX9"
+      },
+      {
+       "db": "UniProt",
+       "accession": "Q7BSW5",
+       "key": "UniProt|Q7BSW5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Maltodextrin-binding protein,EspP(b7-12)"
+    },
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A937",
+       "key": "UniProt|P0A937"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamE"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0AC02",
+       "key": "UniProt|P0AC02"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamD"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A903",
+       "key": "UniProt|P0A903"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamC"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P77774",
+       "key": "UniProt|P77774"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamB"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A940",
+       "key": "UniProt|P0A940"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamA"
+    }
+   ],
+   "primary_citation": {
+    "title": "BAM orchestrates OMP biogenesis using a beta-templating mechanism",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 15,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8sqm": {
+  "ref": {
+   "title": "Cleaved Ycf1p Monomer in the IFwide-alpha conformation",
+   "first_published": "2024-05-08",
+   "keywords": [
+    "ABC transporter",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Bickers, S.C.",
+    "Benlekbir, S.",
+    "Rubinstein, J.L.",
+    "Kanelis, V."
+   ],
+   "resolution": 3.4,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [],
+     "type": "Protein",
+     "description": "Unknown peptide from Ycf1p R region"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P39109",
+       "key": "UniProt|P39109"
+      }
+     ],
+     "type": "Protein",
+     "description": "Metal resistance protein YCF1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "8PE",
+     "description": "(2R)-3-{[(S)-(2-aminoethoxy)(hydroxy)phosphoryl]oxy}-2-(tetradecanoyloxy)propyl octadecanoate"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure of a dimeric full-length ABC transporter.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-54147-8",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 17,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8srn": {
   "ref": {
    "title": "De novo designed transmembrane antiparallel homo-dimer G-X6-G 01322-42",
@@ -79368,6 +80185,341 @@
     "chainID": "B",
     "type": "membrane spanning",
     "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8t10": {
+  "ref": {
+   "title": "TRPV1 in nanodisc bound with two LPA molecules in opposite monomers",
+   "first_published": "2024-05-08",
+   "keywords": [
+    "TRPV1 in nanodisc bound with two LPA molecules in opposite monomers",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Arnold, W.R.",
+    "Julius, D.",
+    "Cheng, Y."
+   ],
+   "resolution": 3.7,
+   "entities": [
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O35433",
+       "key": "UniProt|O35433"
+      }
+     ],
+     "type": "Protein",
+     "description": "Transient receptor potential cation channel subfamily V member 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NKN",
+     "description": "(2R)-2-hydroxy-3-(phosphonooxy)propyl tetradecanoate"
+    },
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    },
+    {
+     "ligand_id": "8IJ",
+     "description": "(2R)-3-{[(R)-hydroxy{[(1S,2R,3R,4S,5S,6R)-2,3,4,5,6-pentahydroxycyclohexyl]oxy}phosphoryl]oxy}propane-1,2-diyl dioctadecanoate"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of TRPV1 modulation by endogenous bioactive lipids.",
+    "journal": "Nat.Struct.Mol.Biol.",
+    "DOI": "10.1038/s41594-024-01299-2",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8t3l": {
+  "ref": {
+   "title": "TRPV1 in nanodisc bound with 2 LPA molecules in neighboring monomers",
+   "first_published": "2024-05-08",
+   "keywords": [
+    "TRPV1",
+    "lysophosphatidic acid",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Arnold, W.R.",
+    "Julius, D.",
+    "Cheng, Y."
+   ],
+   "resolution": 3.6,
+   "entities": [
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O35433",
+       "key": "UniProt|O35433"
+      }
+     ],
+     "type": "Protein",
+     "description": "Transient receptor potential cation channel subfamily V member 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NKN",
+     "description": "(2R)-2-hydroxy-3-(phosphonooxy)propyl tetradecanoate"
+    },
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    },
+    {
+     "ligand_id": "8IJ",
+     "description": "(2R)-3-{[(R)-hydroxy{[(1S,2R,3R,4S,5S,6R)-2,3,4,5,6-pentahydroxycyclohexyl]oxy}phosphoryl]oxy}propane-1,2-diyl dioctadecanoate"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of TRPV1 modulation by endogenous bioactive lipids.",
+    "journal": "Nat.Struct.Mol.Biol.",
+    "DOI": "10.1038/s41594-024-01299-2",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8t3m": {
+  "ref": {
+   "title": "TRPV1 in nanodisc bound with 3 LPA molecules",
+   "first_published": "2024-05-08",
+   "keywords": [
+    "TRPV1",
+    "lysophosphatidic acid",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Arnold, W.R.",
+    "Julius, D.",
+    "Cheng, Y."
+   ],
+   "resolution": 3.5,
+   "entities": [
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O35433",
+       "key": "UniProt|O35433"
+      }
+     ],
+     "type": "Protein",
+     "description": "Transient receptor potential cation channel subfamily V member 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    },
+    {
+     "ligand_id": "NKN",
+     "description": "(2R)-2-hydroxy-3-(phosphonooxy)propyl tetradecanoate"
+    },
+    {
+     "ligand_id": "85R",
+     "description": "[(2~{R})-2-hexadecanoyloxy-3-[oxidanyl-[(2~{S},3~{S},5~{R},6~{S})-2,3,4,5,6-pentakis(oxidanyl)cyclohexyl]oxy-phosphoryl]oxy-propyl] hexadecanoate"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of TRPV1 modulation by endogenous bioactive lipids.",
+    "journal": "Nat.Struct.Mol.Biol.",
+    "DOI": "10.1038/s41594-024-01299-2",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -81534,6 +82686,250 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8toi": {
+  "ref": {
+   "title": "nhTMEM16 lipid scramblase in lipid nanodiscs with MSP1E3 scaffold protein in the presence of Ca2+ (closed state)",
+   "first_published": "2024-05-08",
+   "keywords": [
+    "membrane protein",
+    "lipid scramblase",
+    "TMEM16",
+    "LIPID TRANSPORT"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Feng, Z.",
+    "Accardi, A."
+   ],
+   "resolution": 2.64,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "C7Z7K1",
+       "key": "UniProt|C7Z7K1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Lipid scramblase nhTMEM16"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PGW",
+     "description": "(1R)-2-{[(S)-{[(2S)-2,3-dihydroxypropyl]oxy}(hydroxy)phosphoryl]oxy}-1-[(hexadecanoyloxy)methyl]ethyl\n(9Z)-octadec-9-enoate"
+    },
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of closed groove scrambling by a TMEM16 protein.",
+    "journal": "Nat.Struct.Mol.Biol.",
+    "DOI": "10.1038/s41594-024-01284-9",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8tpm": {
+  "ref": {
+   "title": "nhTMEM16 lipid scramblase in lipid nanodiscs with MSP1E3 scaffold protein in the absence of Ca2+",
+   "first_published": "2024-05-08",
+   "keywords": [
+    "membrane protein",
+    "lipid scramblase",
+    "TMEM16",
+    "LIPID TRANSPORT"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Feng, Z.",
+    "Accardi, A."
+   ],
+   "resolution": 2.93,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "C7Z7K1",
+       "key": "UniProt|C7Z7K1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Lipid scramblase nhTMEM16"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PGW",
+     "description": "(1R)-2-{[(S)-{[(2S)-2,3-dihydroxypropyl]oxy}(hydroxy)phosphoryl]oxy}-1-[(hexadecanoyloxy)methyl]ethyl\n(9Z)-octadec-9-enoate"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of closed groove scrambling by a TMEM16 protein.",
+    "journal": "Nat.Struct.Mol.Biol.",
+    "DOI": "10.1038/s41594-024-01284-9",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8tpn": {
+  "ref": {
+   "title": "nhTMEM16 lipid scramblase in lipid nanodiscs with MSP2N2 scaffold protein in the presence of Ca2+ (intermediate state)",
+   "first_published": "2024-05-08",
+   "keywords": [
+    "membrane protein",
+    "lipid scramblase",
+    "TMEM16",
+    "LIPID TRANSPORT"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Feng, Z.",
+    "Accardi, A."
+   ],
+   "resolution": 4.07,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "C7Z7K1",
+       "key": "UniProt|C7Z7K1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Lipid scramblase nhTMEM16"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of closed groove scrambling by a TMEM16 protein.",
+    "journal": "Nat.Struct.Mol.Biol.",
+    "DOI": "10.1038/s41594-024-01284-9",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8tpo": {
   "ref": {
    "title": "nhTMEM16 R432A mutant in lipid nanodiscs with MSP1E3 scaffold protein in the presence of Ca2+",
@@ -81605,6 +83001,422 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8tpp": {
+  "ref": {
+   "title": "nhTMEM16 R432A mutant in lipid nanodiscs with MSP2N2 scaffold protein in the presence of Ca2+",
+   "first_published": "2024-05-08",
+   "keywords": [
+    "membrane protein",
+    "lipid scramblase",
+    "TMEM16",
+    "LIPID TRANSPORT"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Feng, Z.",
+    "Accardi, A."
+   ],
+   "resolution": 3.64,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "C7Z7K1",
+       "key": "UniProt|C7Z7K1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Lipid scramblase nhTMEM16"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of closed groove scrambling by a TMEM16 protein.",
+    "journal": "Nat.Struct.Mol.Biol.",
+    "DOI": "10.1038/s41594-024-01284-9",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8tpq": {
+  "ref": {
+   "title": "nhTMEM16 A444P mutant in lipid nanodiscs with MSP1E3 scaffold protein in the presence of Ca2+ (long TM6)",
+   "first_published": "2024-05-08",
+   "keywords": [
+    "membrane protein",
+    "lipid scramblase",
+    "TMEM16",
+    "LIPID TRANSPORT"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Feng, Z.",
+    "Accardi, A."
+   ],
+   "resolution": 3.35,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "C7Z7K1",
+       "key": "UniProt|C7Z7K1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Lipid scramblase nhTMEM16"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PGW",
+     "description": "(1R)-2-{[(S)-{[(2S)-2,3-dihydroxypropyl]oxy}(hydroxy)phosphoryl]oxy}-1-[(hexadecanoyloxy)methyl]ethyl\n(9Z)-octadec-9-enoate"
+    },
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of closed groove scrambling by a TMEM16 protein.",
+    "journal": "Nat.Struct.Mol.Biol.",
+    "DOI": "10.1038/s41594-024-01284-9",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8tpr": {
+  "ref": {
+   "title": "nhTMEM16 A444P mutant in lipid nanodiscs with MSP1E3 scaffold protein in the presence of Ca2+ (short TM6)",
+   "first_published": "2024-05-08",
+   "keywords": [
+    "membrane protein",
+    "lipid scramblase",
+    "TMEM16",
+    "LIPID TRANSPORT"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Feng, Z.",
+    "Accardi, A."
+   ],
+   "resolution": 2.85,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "C7Z7K1",
+       "key": "UniProt|C7Z7K1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Lipid scramblase nhTMEM16"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PGW",
+     "description": "(1R)-2-{[(S)-{[(2S)-2,3-dihydroxypropyl]oxy}(hydroxy)phosphoryl]oxy}-1-[(hexadecanoyloxy)methyl]ethyl\n(9Z)-octadec-9-enoate"
+    },
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of closed groove scrambling by a TMEM16 protein.",
+    "journal": "Nat.Struct.Mol.Biol.",
+    "DOI": "10.1038/s41594-024-01284-9",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8tps": {
+  "ref": {
+   "title": "nhTMEM16 A444P mutant in lipid nanodiscs with MSP1E3 scaffold protein in the presence of Ca2+ (bent TM6)",
+   "first_published": "2024-05-08",
+   "keywords": [
+    "membrane protein",
+    "lipid scramblase",
+    "TMEM16",
+    "LIPID TRANSPORT"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Feng, Z.",
+    "Accardi, A."
+   ],
+   "resolution": 2.97,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "C7Z7K1",
+       "key": "UniProt|C7Z7K1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Lipid scramblase nhTMEM16"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PGW",
+     "description": "(1R)-2-{[(S)-{[(2S)-2,3-dihydroxypropyl]oxy}(hydroxy)phosphoryl]oxy}-1-[(hexadecanoyloxy)methyl]ethyl\n(9Z)-octadec-9-enoate"
+    },
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of closed groove scrambling by a TMEM16 protein.",
+    "journal": "Nat.Struct.Mol.Biol.",
+    "DOI": "10.1038/s41594-024-01284-9",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8tpt": {
+  "ref": {
+   "title": "nhTMEM16 A444P mutant in lipid nanodiscs with MSP1E3 scaffold protein in the presence of Ca2+ (long TM6/short TM6)",
+   "first_published": "2024-05-08",
+   "keywords": [
+    "membrane protein",
+    "lipid scramblase",
+    "TMEM16",
+    "LIPID TRANSPORT"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Feng, Z.",
+    "Accardi, A."
+   ],
+   "resolution": 3.01,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "C7Z7K1",
+       "key": "UniProt|C7Z7K1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Lipid scramblase nhTMEM16"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PGW",
+     "description": "(1R)-2-{[(S)-{[(2S)-2,3-dihydroxypropyl]oxy}(hydroxy)phosphoryl]oxy}-1-[(hexadecanoyloxy)methyl]ethyl\n(9Z)-octadec-9-enoate"
+    },
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of closed groove scrambling by a TMEM16 protein.",
+    "journal": "Nat.Struct.Mol.Biol.",
+    "DOI": "10.1038/s41594-024-01284-9",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -90010,6 +91822,98 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8vi2": {
+  "ref": {
+   "title": "TehA from Haemophilus influenzae purified in DDM",
+   "first_published": "2024-05-08",
+   "keywords": [
+    "ANION CHANNEL",
+    "ALPHA HELICAL INTEGRAL MEMBRANE PROTEIN",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Catalano, C.",
+    "Senko, S.",
+    "Tran, N.L.",
+    "Lucier, K.W.",
+    "Farwell, A.C.",
+    "Silva, M.S.",
+    "Dip, P.V.",
+    "Poweleit, N.",
+    "Scapin, G."
+   ],
+   "resolution": 3.1,
+   "entities": [
+    {
+     "chains": "A,B,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P44741",
+       "key": "UniProt|P44741"
+      }
+     ],
+     "type": "Protein",
+     "description": "Tellurite resistance protein TehA homolog"
+    }
+   ],
+   "primary_citation": {
+    "title": "High-Resolution Cryo-Electron Microscopy Structure Determination of Haemophilus influenzae Tellurite-Resistance Protein A via 200 kV Transmission Electron Microscopy.",
+    "journal": "Int J Mol Sci",
+    "DOI": "10.3390/ijms25084528",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8vic": {
   "ref": {
    "title": "AP-6 bound human TMEM175",
@@ -97667,6 +99571,228 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8wxe": {
+  "ref": {
+   "title": "Vgamma5Vdelta1 EH TCR-CD3 complex",
+   "first_published": "2024-05-08",
+   "keywords": [
+    "immunity",
+    "receptor",
+    "IMMUNE SYSTEM"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Xin, W.",
+    "Huang, B.",
+    "Chi, X.",
+    "Xu, M.",
+    "Zhang, Y.",
+    "Li, X.",
+    "Su, Q.",
+    "Zhou, Q."
+   ],
+   "resolution": 4.0,
+   "entities": [
+    {
+     "chains": "a,b",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P20963",
+       "key": "UniProt|P20963"
+      }
+     ],
+     "type": "Protein",
+     "description": "T-cell surface glycoprotein CD3 zeta chain"
+    },
+    {
+     "chains": "d",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P04234",
+       "key": "UniProt|P04234"
+      }
+     ],
+     "type": "Protein",
+     "description": "T-cell surface glycoprotein CD3 delta chain"
+    },
+    {
+     "chains": "g",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P09693",
+       "key": "UniProt|P09693"
+      }
+     ],
+     "type": "Protein",
+     "description": "T-cell surface glycoprotein CD3 gamma chain"
+    },
+    {
+     "chains": "m",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A1B0GX56",
+       "key": "UniProt|A0A1B0GX56"
+      },
+      {
+       "db": "UniProt",
+       "accession": "B7Z8K6",
+       "key": "UniProt|B7Z8K6"
+      }
+     ],
+     "type": "Protein",
+     "description": "Signal peptide,flag tag,T cell receptor delta variable 1,T cell receptor delta constant"
+    },
+    {
+     "chains": "n",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A0B4J1U4",
+       "key": "UniProt|A0A0B4J1U4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Signal peptide,flag tag,T cell receptor gamma variable 5,T cell receptor gamma constant 1"
+    },
+    {
+     "chains": "e,f",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P07766",
+       "key": "UniProt|P07766"
+      }
+     ],
+     "type": "Protein",
+     "description": "T-cell surface glycoprotein CD3 epsilon chain"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structures of human gamma delta T cell receptor-CD3 complex.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-024-07439-4",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "a"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "b"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "d"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "e"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "f"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "g"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "m"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "n"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "a",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "b",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "d",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "e",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "f",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "g",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "m",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "n",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8wxi": {
   "ref": {
    "title": "human CLC-1 D136G delayed rectification",
@@ -97809,6 +99935,234 @@
    }
   ],
   "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8wy0": {
+  "ref": {
+   "title": "T cell receptor delta 2 gamma 9 with F283A, F290A, and F291A",
+   "first_published": "2024-05-08",
+   "keywords": [
+    "immune",
+    "receptor",
+    "IMMUNE SYSTEM"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Xin, W.",
+    "Huang, B.",
+    "Chi, X.",
+    "Liu, Y.",
+    "Xu, M.",
+    "Zhang, Y.",
+    "Li, X.",
+    "Su, Q.",
+    "Zhou, Q."
+   ],
+   "resolution": 3.8,
+   "entities": [
+    {
+     "chains": "a,b",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P20963",
+       "key": "UniProt|P20963"
+      }
+     ],
+     "type": "Protein",
+     "description": "T-cell surface glycoprotein CD3 zeta chain"
+    },
+    {
+     "chains": "d",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P04234",
+       "key": "UniProt|P04234"
+      }
+     ],
+     "type": "Protein",
+     "description": "T-cell surface glycoprotein CD3 delta chain"
+    },
+    {
+     "chains": "e,f",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P07766",
+       "key": "UniProt|P07766"
+      }
+     ],
+     "type": "Protein",
+     "description": "T-cell surface glycoprotein CD3 epsilon chain"
+    },
+    {
+     "chains": "g",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P09693",
+       "key": "UniProt|P09693"
+      }
+     ],
+     "type": "Protein",
+     "description": "T-cell surface glycoprotein CD3 gamma chain"
+    },
+    {
+     "chains": "m",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0JD36",
+       "key": "UniProt|A0JD36"
+      },
+      {
+       "db": "UniProt",
+       "accession": "B7Z8K6",
+       "key": "UniProt|B7Z8K6"
+      }
+     ],
+     "type": "Protein",
+     "description": "Signal peptide,flag tag,T cell receptor delta variable 2,T cell receptor delta constant"
+    },
+    {
+     "chains": "n",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0CF51",
+       "key": "UniProt|P0CF51"
+      },
+      {
+       "db": "UniProt",
+       "accession": "Q99603",
+       "key": "UniProt|Q99603"
+      }
+     ],
+     "type": "Protein",
+     "description": "Signal peptide,flag tag,T cell receptor gamma variable 9,T cell receptor gamma constant 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structures of human gamma delta T cell receptor-CD3 complex.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-024-07439-4",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "a"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "b"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "d"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "e"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "f"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "g"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "m"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "n"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "a",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "b",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "d",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "e",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "f",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "g",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "m",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "n",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
