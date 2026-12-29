@@ -1,0 +1,15 @@
+name: zz energy scan
+on:
+  push:
+    branches: [energy-scan]
+permissions:
+  contents: read
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: '3.12'}
+      - run: pip install --quiet numpy && python zz/scan.py
