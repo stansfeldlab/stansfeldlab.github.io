@@ -62998,6 +62998,121 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "7y1f": {
+  "ref": {
+   "title": "Cryo-EM structure of human k-opioid receptor-Gi complex",
+   "first_published": "2023-05-24",
+   "keywords": [
+    "GPCR",
+    "Class A",
+    "STRUCTURAL PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Chen, B.O.",
+    "Xu, F.E."
+   ],
+   "resolution": 3.3,
+   "entities": [
+    {
+     "chains": "E",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P41145",
+       "key": "UniProt|P41145"
+      }
+     ],
+     "type": "Protein",
+     "description": "Kappa-type opioid receptor"
+    },
+    {
+     "chains": "F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P01213",
+       "key": "UniProt|P01213"
+      }
+     ],
+     "type": "Protein",
+     "description": "Dynorphin"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of human kappa-opioid receptor-Gi complex bound to an endogenous agonist dynorphin A.",
+    "journal": "Protein Cell",
+    "DOI": "10.1093/procel/pwac033",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "7y1j": {
   "ref": {
    "title": "Structure of SUR2A in complex with Mg-ATP and repaglinide in the inward-facing conformation.",
@@ -63420,6 +63535,77 @@
     "chainID": "R",
     "type": "membrane spanning",
     "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7y48": {
+  "ref": {
+   "title": "Cryo-EM Structure of biliverdin-bound mitochondrial ABC transporter ABCB10 from Biortus",
+   "first_published": "2023-05-24",
+   "keywords": [
+    "ABC transporter",
+    "biliverdin",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Cao, S.",
+    "Yang, Y."
+   ],
+   "resolution": 2.85,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9NRK6",
+       "key": "UniProt|Q9NRK6"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding cassette sub-family B member 10, mitochondrial"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "IE5",
+     "description": "Biliverdine IX Alpha"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures of mitochondrial ABC transporter ABCB10 in apo and biliverdin-bound form.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-023-37851-9",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -67338,6 +67524,125 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8bvq": {
+  "ref": {
+   "title": "E. coli BAM complex (BamABCDE) bound to darobactin B",
+   "first_published": "2023-05-24",
+   "keywords": [
+    "Outer Membrane Protein",
+    "Protein Folding",
+    "Antibiotic",
+    "beta barrel",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Horne, J.E.",
+    "Fenn, K.L.",
+    "Radford, S.E.",
+    "Ranson, N.A."
+   ],
+   "resolution": 3.3,
+   "entities": [
+    {
+     "chains": "G",
+     "refs": [],
+     "type": "Protein",
+     "description": "Darobactin-B"
+    },
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A937",
+       "key": "UniProt|P0A937"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamE"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0AC02",
+       "key": "UniProt|P0AC02"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamD"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A903",
+       "key": "UniProt|P0A903"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamC"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P77774",
+       "key": "UniProt|P77774"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamB"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A940",
+       "key": "UniProt|P0A940"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamA"
+    }
+   ],
+   "primary_citation": {
+    "title": "Darobactin B Stabilises a Lateral-Closed Conformation of the BAM Complex in E. coli Cells.",
+    "journal": "Angew.Chem.Int.Ed.Engl.",
+    "DOI": "10.1002/anie.202218783",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 16,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8bvr": {
   "ref": {
    "title": "Cryo-EM structure of rat SLC22A6 in the apo state",
@@ -67472,6 +67777,117 @@
     "type": "membrane spanning",
     "tm_alpha": 11,
     "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8bwc": {
+  "ref": {
+   "title": "E. coli BAM complex (BamABCDE) wild-type",
+   "first_published": "2023-05-24",
+   "keywords": [
+    "Outer Membrane Protein",
+    "Protein Folding",
+    "beta barrel",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Machin, J.M.",
+    "Radford, S.E.",
+    "Ranson, N.A."
+   ],
+   "resolution": 3.5,
+   "entities": [
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A937",
+       "key": "UniProt|P0A937"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamE"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0AC02",
+       "key": "UniProt|P0AC02"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamD"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A903",
+       "key": "UniProt|P0A903"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamC"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P77774",
+       "key": "UniProt|P77774"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamB"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A940",
+       "key": "UniProt|P0A940"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamA"
+    }
+   ],
+   "primary_citation": {
+    "title": "Darobactin B Stabilises a Lateral-Closed Conformation of the BAM Complex in E. coli Cells.",
+    "journal": "Angew.Chem.Int.Ed.Engl.",
+    "DOI": "10.1002/anie.202218783",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 14,
     "source": "screen"
    }
   ],
@@ -70140,6 +70556,358 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8dny": {
+  "ref": {
+   "title": "Cryo-EM structure of the human Sec61 complex inhibited by decatransin",
+   "first_published": "2023-05-24",
+   "keywords": [
+    "translocon",
+    "decatransin",
+    "inhibitor",
+    "protein translocation",
+    "PROTEIN TRANSPORT",
+    "PROTEIN TRANSPORT-INHIBITOR complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Park, E.",
+    "Itskanov, S."
+   ],
+   "resolution": 2.85,
+   "entities": [
+    {
+     "chains": "D",
+     "refs": [],
+     "type": "Protein",
+     "description": "Decatransin peptide inhibitor"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P60468",
+       "key": "UniProt|P60468"
+      }
+     ],
+     "type": "Protein",
+     "description": "Protein transport protein Sec61 subunit beta"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P60059",
+       "key": "UniProt|P60059"
+      }
+     ],
+     "type": "Protein",
+     "description": "Protein transport protein Sec61 subunit gamma"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P61619",
+       "key": "UniProt|P61619"
+      }
+     ],
+     "type": "Protein",
+     "description": "Protein transport protein Sec61 subunit alpha isoform 1"
+    }
+   ],
+   "primary_citation": {
+    "title": "A common mechanism of Sec61 translocon inhibition by small molecules.",
+    "journal": "Nat.Chem.Biol.",
+    "DOI": "10.1038/s41589-023-01337-y",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8dnz": {
+  "ref": {
+   "title": "Cryo-EM structure of the human Sec61 complex inhibited by apratoxin F",
+   "first_published": "2023-05-24",
+   "keywords": [
+    "translocon",
+    "inhibitor",
+    "protein translocation",
+    "PROTEIN TRANSPORT",
+    "PROTEIN TRANSPORT-INHIBITOR complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Park, E.",
+    "Itskanov, S."
+   ],
+   "resolution": 2.57,
+   "entities": [
+    {
+     "chains": "D",
+     "refs": [],
+     "type": "Protein",
+     "description": "Apratoxin F peptide inhibitor"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P61619",
+       "key": "UniProt|P61619"
+      }
+     ],
+     "type": "Protein",
+     "description": "Protein transport protein Sec61 subunit alpha isoform 1"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P60468",
+       "key": "UniProt|P60468"
+      }
+     ],
+     "type": "Protein",
+     "description": "Protein transport protein Sec61 subunit beta"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P60059",
+       "key": "UniProt|P60059"
+      }
+     ],
+     "type": "Protein",
+     "description": "Protein transport protein Sec61 subunit gamma"
+    }
+   ],
+   "primary_citation": {
+    "title": "A common mechanism of Sec61 translocon inhibition by small molecules.",
+    "journal": "Nat.Chem.Biol.",
+    "DOI": "10.1038/s41589-023-01337-y",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8do1": {
+  "ref": {
+   "title": "Cryo-EM structure of the human Sec61 complex inhibited by ipomoeassin F",
+   "first_published": "2023-05-24",
+   "keywords": [
+    "translocon",
+    "inhibitor",
+    "protein translocation",
+    "PROTEIN TRANSPORT",
+    "PROTEIN TRANSPORT-INHIBITOR complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Park, E.",
+    "Itskanov, S."
+   ],
+   "resolution": 3.01,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P60468",
+       "key": "UniProt|P60468"
+      }
+     ],
+     "type": "Protein",
+     "description": "Protein transport protein Sec61 subunit beta"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P60059",
+       "key": "UniProt|P60059"
+      }
+     ],
+     "type": "Protein",
+     "description": "Protein transport protein Sec61 subunit gamma"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P61619",
+       "key": "UniProt|P61619"
+      }
+     ],
+     "type": "Protein",
+     "description": "Protein transport protein Sec61 subunit alpha isoform 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "SXF",
+     "description": "[(1~{S},3~{R},4~{S},5~{R},6~{R},8~{R},10~{S},23~{R},24~{R},25~{R},26~{R})-5-acetyloxy-6-methyl-4,26-bis(oxidanyl)-17,20-bis(oxidanylidene)-10-pentyl-24-[(~{E})-3-phenylprop-2-enoyl]oxy-2,7,9,21,27-pentaoxatricyclo[21.3.1.0^{3,8}]heptacosan-25-yl] (~{E})-2-methylbut-2-enoate"
+    }
+   ],
+   "primary_citation": {
+    "title": "A common mechanism of Sec61 translocon inhibition by small molecules.",
+    "journal": "Nat.Chem.Biol.",
+    "DOI": "10.1038/s41589-023-01337-y",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8e1m": {
   "ref": {
    "title": "Cryo-EM structure of the endogenous core TIM23 complex from S. cerevisiae",
@@ -70307,6 +71075,114 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8ejk": {
+  "ref": {
+   "title": "Structure of FFAR1-Gq complex bound to TAK-875 in a lipid nanodisc",
+   "first_published": "2023-05-24",
+   "keywords": [
+    "FFAR1",
+    "FFAs",
+    "diabetes",
+    "CryoEM",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Kumari, P.",
+    "Inoue, A.",
+    "Chapman, K.",
+    "Lian, P.",
+    "Rosenbaum, D.M."
+   ],
+   "resolution": 3.4,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O14842",
+       "key": "UniProt|O14842"
+      }
+     ],
+     "type": "Protein",
+     "description": "Free fatty acid receptor 1"
+    },
+    {
+     "chains": "E",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [],
+     "type": "Protein",
+     "description": "A modified Guanine nucleotide-binding protein G(q) subunit alpha"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "2YB",
+     "description": "[(3S)-6-({2',6'-dimethyl-4'-[3-(methylsulfonyl)propoxy]biphenyl-3-yl}methoxy)-2,3-dihydro-1-benzofuran-3-yl]acetic acid"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular mechanism of fatty acid activation of FFAR1.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2219569120",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -80931,6 +81807,116 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8ghv": {
+  "ref": {
+   "title": "Cannabinoid Receptor 1-G Protein Complex",
+   "first_published": "2023-05-24",
+   "keywords": [
+    "GPCR",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Krishna Kumar, K.",
+    "Robertson, M.J.",
+    "Skiniotis, G.",
+    "Kobilka, B.K."
+   ],
+   "resolution": 2.8,
+   "entities": [
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P21554",
+       "key": "UniProt|P21554"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cannabinoid receptor 1"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ZI5",
+     "description": "(5Z,8Z,11Z,13S,14Z)-N-[(2R)-1-hydroxypropan-2-yl]-13-methylicosa-5,8,11,14-tetraenamide"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for activation of CB1 by an endocannabinoid analog.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-023-37864-4",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8gi8": {
   "ref": {
    "title": "Kalium channelrhodopsin 1 from Hyphochytrium catenoides (HcKCR1) embedded in peptidisc",
@@ -86074,6 +87060,148 @@
     "chainID": "E",
     "type": "membrane spanning",
     "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8i4a": {
+  "ref": {
+   "title": "Cryo-EM structure of dipyridamole-bound ABCC4",
+   "first_published": "2023-05-24",
+   "keywords": [
+    "apo-form",
+    "ABC transport",
+    "ATP-binding cassette",
+    "multidrug resistance proteins",
+    "MRP",
+    "ATP-binding cassette subfamily C",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Chen, Y.",
+    "Wang, L.",
+    "Hou, W.T.",
+    "Zhou, C.Z.",
+    "Chen, Y.",
+    "Li, Q."
+   ],
+   "resolution": 3.4,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O15439",
+       "key": "UniProt|O15439"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding cassette sub-family C member 4"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "H9F",
+     "description": "2-[[2-[bis(2-hydroxyethyl)amino]-4,8-di(piperidin-1-yl)pyrimido[5,4-d]pyrimidin-6-yl]-(2-hydroxyethyl)amino]ethanol"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure ofABCC4",
+    "journal": "Nat Cardiovasc Res",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8i4b": {
+  "ref": {
+   "title": "Cryo-EM structure of apo-form ABCC4",
+   "first_published": "2023-05-24",
+   "keywords": [
+    "apo-form",
+    "ABC transport",
+    "ATP-binding cassette",
+    "multidrug resistance proteins",
+    "MRP",
+    "ATP-binding cassette subfamily C",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Chen, Y.",
+    "Wang, L.",
+    "Hou, W.T.",
+    "Zhou, C.Z.",
+    "Chen, Y.",
+    "Li, Q."
+   ],
+   "resolution": 3.13,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O15439",
+       "key": "UniProt|O15439"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding cassette sub-family C member 4"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure ofABCC4",
+    "journal": "Nat Cardiovasc Res",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -95191,6 +96319,158 @@
     "chainID": "B",
     "type": "membrane spanning",
     "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8j3w": {
+  "ref": {
+   "title": "Cryo-EM structure of aspirin-bound ABCC4",
+   "first_published": "2023-05-24",
+   "keywords": [
+    "ABC transport",
+    "ATP-binding cassette",
+    "multidrug resistance proteins",
+    "MRP",
+    "ATP-binding cassette subfamily C",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Chen, Y.",
+    "Wang, L.",
+    "Hou, W.T.",
+    "Zhou, C.Z.",
+    "Chen, Y.",
+    "Li, Q."
+   ],
+   "resolution": 3.07,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O15439",
+       "key": "UniProt|O15439"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding cassette sub-family C member 4"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "AIN",
+     "description": "2-(ACETYLOXY)BENZOIC ACID"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure ofABCC4",
+    "journal": "Nat Cardiovasc Res",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8j3z": {
+  "ref": {
+   "title": "Cryo-EM structure of ATP-U46619-bound ABCC4",
+   "first_published": "2023-05-24",
+   "keywords": [
+    "multidrug resistance proteins",
+    "MRP",
+    "ATP-binding cassette subfamily C",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Chen, Y.",
+    "Wang, L.",
+    "Hou, W.T.",
+    "Zhou, C.Z.",
+    "Chen, Y.",
+    "Li, Q."
+   ],
+   "resolution": 3.17,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O15439",
+       "key": "UniProt|O15439"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding cassette sub-family C member 4"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PUC",
+     "description": "(5Z)-7-{(1R,4S,5S,6R)-6-[(1E,3S)-3-hydroxyoct-1-en-1-yl]-2-oxabicyclo[2.2.1]hept-5-yl}hept-5-enoic acid"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "ATP",
+     "description": "ADENOSINE-5'-TRIPHOSPHATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure ofABCC4",
+    "journal": "Nat Cardiovasc Res",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
     "tm_beta": 0,
     "source": "screen"
    }
