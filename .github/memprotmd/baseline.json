@@ -62395,6 +62395,112 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8c21": {
+  "ref": {
+   "title": "Tetrameric 5-HT3A receptor in Salipro (holo, asymmetric)",
+   "first_published": "2024-07-10",
+   "keywords": [
+    "5-HT3R",
+    "Serotonin",
+    "receptor",
+    "tetramer",
+    "ion channel MEMBRANE PROTEIN",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Introini, B.",
+    "Kudryashev, M."
+   ],
+   "resolution": 3.6,
+   "entities": [
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P23979",
+       "key": "UniProt|P23979"
+      }
+     ],
+     "type": "Protein",
+     "description": "5-hydroxytryptamine receptor 3A"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "SRO",
+     "description": "SEROTONIN"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure of tetrameric forms of the serotonin-gated 5-HT3 A receptor ion channel.",
+    "journal": "Embo J.",
+    "DOI": "10.1038/s44318-024-00191-5",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8cqc": {
   "ref": {
    "title": "Cryo-EM structure of pentameric proteorhodopsin A18L mutant",
@@ -62769,6 +62875,98 @@
    }
   ],
   "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8ida": {
+  "ref": {
+   "title": "Overall structure of the LAT1-4F2hc bound with tyrosine",
+   "first_published": "2024-07-10",
+   "keywords": [
+    "complex",
+    "membrane protein",
+    "amino acid"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Yan, R.H.",
+    "Li, Y.N.",
+    "Shi, T.H."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q01650",
+       "key": "UniProt|Q01650"
+      }
+     ],
+     "type": "Protein",
+     "description": "Large neutral amino acids transporter small subunit 1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P08195",
+       "key": "UniProt|P08195"
+      }
+     ],
+     "type": "Protein",
+     "description": "4F2 cell-surface antigen heavy chain"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "TYR",
+     "description": "TYROSINE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into the substrate transport mechanism of the amino acid transporter complex.",
+    "journal": "J.Biol.Chem.",
+    "DOI": "10.1016/j.jbc.2025.110569",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -64299,6 +64497,176 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8jxo": {
+  "ref": {
+   "title": "Cryo-EM structure of BlCHR2 class one",
+   "first_published": "2024-07-10",
+   "keywords": [
+    "channelrhodopsin",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, M.F."
+   ],
+   "resolution": 2.7,
+   "entities": [
+    {
+     "chains": "A,D,E",
+     "refs": [],
+     "type": "Protein",
+     "description": "BlCHR2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "RET",
+     "description": "RETINAL"
+    },
+    {
+     "ligand_id": "K",
+     "description": "POTASSIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure of BlCHR2 class one",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8jxp": {
+  "ref": {
+   "title": "Cryo-EM structure of BlCHR2 class one",
+   "first_published": "2024-07-10",
+   "keywords": [
+    "channelrhodopsin",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, M.F."
+   ],
+   "resolution": 2.7,
+   "entities": [
+    {
+     "chains": "A,B,C",
+     "refs": [],
+     "type": "Protein",
+     "description": "BlCHR2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "RET",
+     "description": "RETINAL"
+    },
+    {
+     "ligand_id": "K",
+     "description": "POTASSIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure of BlCHR2 class one",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8jxr": {
   "ref": {
    "title": "Structure of nanobody-bound DRD1_LSD complex",
@@ -64513,6 +64881,166 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8k13": {
+  "ref": {
+   "title": "SID1 transmembrane family member 1",
+   "first_published": "2024-07-10",
+   "keywords": [
+    "VIRAL PROTEIN-IMMUNE SYSTEM COMPLEX",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Guo, H.",
+    "Qi, C.",
+    "Lu, Y.",
+    "Yang, H.",
+    "Zhu, Y.",
+    "Sun, F.",
+    "Ji, X."
+   ],
+   "resolution": 3.33,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9NXL6",
+       "key": "UniProt|Q9NXL6"
+      }
+     ],
+     "type": "Protein",
+     "description": "SID1 transmembrane family member 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures of human SID-1 transmembrane family proteins and implications for their low-pH-dependent RNA transport activity.",
+    "journal": "Cell Res.",
+    "DOI": "10.1038/s41422-023-00893-1",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8k1d": {
+  "ref": {
+   "title": "SID1 transmembrane family member 1",
+   "first_published": "2024-07-10",
+   "keywords": [
+    "VIRAL PROTEIN-IMMUNE SYSTEM COMPLEX",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Guo, H.",
+    "Qi, C.",
+    "Lu, Y.",
+    "Yang, H.",
+    "Zhu, Y.",
+    "Sun, F.",
+    "Ji, X."
+   ],
+   "resolution": 3.53,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9NXL6",
+       "key": "UniProt|Q9NXL6"
+      }
+     ],
+     "type": "Protein",
+     "description": "SID1 transmembrane family member 1"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures of human SID-1 transmembrane family proteins and implications for their low-pH-dependent RNA transport activity.",
+    "journal": "Cell Res.",
+    "DOI": "10.1038/s41422-023-00893-1",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -74933,6 +75461,540 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8t50": {
+  "ref": {
+   "title": "Open human HCN1 F186C S264C bound to cAMP, reconstituted in LMNG + SPL",
+   "first_published": "2024-07-03",
+   "keywords": [
+    "Membrane Protein",
+    "Ion Channel",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Burtscher, V.",
+    "Mount, J.",
+    "Cowgill, J.",
+    "Chang, Y.",
+    "Bickel, K.",
+    "Yuan, P.",
+    "Chanda, B."
+   ],
+   "resolution": 3.6,
+   "entities": [
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O60741",
+       "key": "UniProt|O60741"
+      }
+     ],
+     "type": "Protein",
+     "description": "Potassium/sodium hyperpolarization-activated cyclic nucleotide-gated channel 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CMP",
+     "description": "ADENOSINE-3',5'-CYCLIC-MONOPHOSPHATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for hyperpolarization-dependent opening of human HCN1 channel.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-49599-x",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8teg": {
+  "ref": {
+   "title": "Cryo-EM structure of Arabidopsis thaliana Bor1 in lipid nanodiscs (protomer-focused refinement)",
+   "first_published": "2024-07-10",
+   "keywords": [
+    "Borate transporter",
+    "Bor1",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Jiang, Y.",
+    "Jiang, J."
+   ],
+   "resolution": 2.15,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8VYR7",
+       "key": "UniProt|Q8VYR7"
+      }
+     ],
+     "type": "Protein",
+     "description": "Boron transporter 1"
+    }
+   ],
+   "primary_citation": {
+    "title": "The Bor1 elevator transport cycle is subject to autoinhibition and activation.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-53411-1",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8teh": {
+  "ref": {
+   "title": "Cryo-EM structure of Arabidopsis thaliana Bor1 in lipid nanodiscs",
+   "first_published": "2024-07-10",
+   "keywords": [
+    "Borate transporter",
+    "Bor1",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Jiang, Y.",
+    "Jiang, J."
+   ],
+   "resolution": 2.3,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8VYR7",
+       "key": "UniProt|Q8VYR7"
+      }
+     ],
+     "type": "Protein",
+     "description": "Boron transporter 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "POV",
+     "description": "(2S)-3-(hexadecanoyloxy)-2-[(9Z)-octadec-9-enoyloxy]propyl 2-(trimethylammonio)ethyl phosphate"
+    }
+   ],
+   "primary_citation": {
+    "title": "The Bor1 elevator transport cycle is subject to autoinhibition and activation.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-53411-1",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8tei": {
+  "ref": {
+   "title": "Cryo-EM structure of Arabidopsis thaliana Bor1 in lauryl maltose neopentyl glycol (LMNG)",
+   "first_published": "2024-07-10",
+   "keywords": [
+    "Borate transporter",
+    "Bor1",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Jiang, Y.",
+    "Jiang, J."
+   ],
+   "resolution": 2.58,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8VYR7",
+       "key": "UniProt|Q8VYR7"
+      }
+     ],
+     "type": "Protein",
+     "description": "Boron transporter 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "POV",
+     "description": "(2S)-3-(hexadecanoyloxy)-2-[(9Z)-octadec-9-enoyloxy]propyl 2-(trimethylammonio)ethyl phosphate"
+    }
+   ],
+   "primary_citation": {
+    "title": "The Bor1 elevator transport cycle is subject to autoinhibition and activation.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-53411-1",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8tej": {
+  "ref": {
+   "title": "Cryo-EM structure of Arabidopsis thaliana Bor1 mutant (R637E/E641R/R643E) in the occluded conformation in lauryl maltose neopentyl glycol (LMNG) (protomer-focused refinement)",
+   "first_published": "2024-07-10",
+   "keywords": [
+    "Borate transporter",
+    "Bor1",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Jiang, Y.",
+    "Jiang, J."
+   ],
+   "resolution": 2.55,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8VYR7",
+       "key": "UniProt|Q8VYR7"
+      }
+     ],
+     "type": "Protein",
+     "description": "Boron transporter 1"
+    }
+   ],
+   "primary_citation": {
+    "title": "The Bor1 elevator transport cycle is subject to autoinhibition and activation.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-53411-1",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 9,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8tel": {
+  "ref": {
+   "title": "Cryo-EM structure of Arabidopsis thaliana Bor1 mutant (R637E/E641R/R643E) in the occluded conformation in lauryl maltose neopentyl glycol (LMNG)",
+   "first_published": "2024-07-10",
+   "keywords": [
+    "Borate transporter",
+    "Bor1",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Jiang, Y.",
+    "Jiang, J."
+   ],
+   "resolution": 2.77,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8VYR7",
+       "key": "UniProt|Q8VYR7"
+      }
+     ],
+     "type": "Protein",
+     "description": "Boron transporter 1"
+    }
+   ],
+   "primary_citation": {
+    "title": "The Bor1 elevator transport cycle is subject to autoinhibition and activation.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-53411-1",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 9,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 9,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8ten": {
+  "ref": {
+   "title": "Cryo-EM structure of Arabidopsis thaliana Bor1 mutant (R637E/E641R/R643E) in mixed occluded/inward-facing conformations in lauryl maltose neopentyl glycol (LMNG)",
+   "first_published": "2024-07-10",
+   "keywords": [
+    "Borate transporter",
+    "Bor1",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Jiang, Y.",
+    "Jiang, J."
+   ],
+   "resolution": 2.98,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8VYR7",
+       "key": "UniProt|Q8VYR7"
+      }
+     ],
+     "type": "Protein",
+     "description": "Boron transporter 1"
+    }
+   ],
+   "primary_citation": {
+    "title": "The Bor1 elevator transport cycle is subject to autoinhibition and activation.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-53411-1",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 9,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8tme": {
   "ref": {
    "title": "Cryo-EM structure of CorA in complex with conformation-specific synthetic antibody C18 and 100 uM MgCl2, State MG0.1-1B",
@@ -81061,6 +82123,420 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8vc3": {
+  "ref": {
+   "title": "Voltage gated potassium ion channel Kv1.2 in complex with DTx",
+   "first_published": "2024-07-10",
+   "keywords": [
+    "Ion Channel",
+    "Toxin bound",
+    "Blocker",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wu, Y.",
+    "Sigworth, F.J."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "B,C,D,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63142",
+       "key": "UniProt|P63142"
+      }
+     ],
+     "type": "Protein",
+     "description": "Potassium voltage-gated channel subfamily A member 2"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P00980",
+       "key": "UniProt|P00980"
+      }
+     ],
+     "type": "Protein",
+     "description": "Kunitz-type serine protease inhibitor homolog alpha-dendrotoxin"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "K",
+     "description": "POTASSIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures of Kv1.2 potassium channels, conducting and non-conducting.",
+    "journal": "Biorxiv",
+    "DOI": "10.1101/2023.06.02.543446",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8vc4": {
+  "ref": {
+   "title": "Voltage gated potassium ion channel Kv1.2 in Sodium",
+   "first_published": "2024-07-10",
+   "keywords": [
+    "Ion Channel",
+    "Sodium bound",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wu, Y.",
+    "Sigworth, F.J."
+   ],
+   "resolution": 3.17,
+   "entities": [
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63142",
+       "key": "UniProt|P63142"
+      }
+     ],
+     "type": "Protein",
+     "description": "Potassium voltage-gated channel subfamily A member 2"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures of Kv1.2 potassium channels, conducting and non-conducting.",
+    "journal": "Biorxiv",
+    "DOI": "10.1101/2023.06.02.543446",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8vc6": {
+  "ref": {
+   "title": "Voltage gated potassium ion channel Kv1.2 in Potassium",
+   "first_published": "2024-07-10",
+   "keywords": [
+    "Ion Channel",
+    "Potassium",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wu, Y.",
+    "Sigworth, F.J."
+   ],
+   "resolution": 3.17,
+   "entities": [
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63142",
+       "key": "UniProt|P63142"
+      }
+     ],
+     "type": "Protein",
+     "description": "Potassium voltage-gated channel subfamily A member 2"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures of Kv1.2 potassium channels, conducting and non-conducting.",
+    "journal": "Biorxiv",
+    "DOI": "10.1101/2023.06.02.543446",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8vch": {
+  "ref": {
+   "title": "Voltage gated potassium ion channel Kv1.2 W366F, C-type inactivated",
+   "first_published": "2024-07-10",
+   "keywords": [
+    "Ion Channel",
+    "mutant",
+    "C-type inactivated",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wu, Y.",
+    "Sigworth, F.J."
+   ],
+   "resolution": 2.55,
+   "entities": [
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63142",
+       "key": "UniProt|P63142"
+      }
+     ],
+     "type": "Protein",
+     "description": "Potassium voltage-gated channel subfamily A member 2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "K",
+     "description": "POTASSIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures of Kv1.2 potassium channels, conducting and non-conducting.",
+    "journal": "Biorxiv",
+    "DOI": "10.1101/2023.06.02.543446",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8vgl": {
   "ref": {
    "title": "CryoEM structure of Nav1.7 in complex with wild type Fab 7A9",
@@ -86525,6 +88001,126 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8wi3": {
+  "ref": {
+   "title": "ND-hMRP5-inward open",
+   "first_published": "2024-07-03",
+   "keywords": [
+    "ND-hMRP5",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Liu, Z.M.",
+    "Huang, Y."
+   ],
+   "resolution": 3.38,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O15440",
+       "key": "UniProt|O15440"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding cassette sub-family C member 5"
+    }
+   ],
+   "primary_citation": {
+    "title": "Inhibition and transport mechanisms of the ABC transporter hMRP5.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-49204-1",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 13,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8wi4": {
+  "ref": {
+   "title": "m6-hMRP5 inward open",
+   "first_published": "2024-07-03",
+   "keywords": [
+    "m6-hMRP5 inward open",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Liu, Z.M.",
+    "Huang, Y."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O15440",
+       "key": "UniProt|O15440"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding cassette sub-family C member 5"
+    }
+   ],
+   "primary_citation": {
+    "title": "Inhibition and transport mechanisms of the ABC transporter hMRP5.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-49204-1",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 13,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8wm9": {
   "ref": {
    "title": "Fzd4/DEP complex",
@@ -88875,6 +90471,96 @@
    }
   ],
   "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8x5f": {
+  "ref": {
+   "title": "human XPR1 in complex with InsP6",
+   "first_published": "2024-07-03",
+   "keywords": [
+    "transport",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Jiang, D.H.",
+    "Yan, R."
+   ],
+   "resolution": 2.96,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9UBH6",
+       "key": "UniProt|Q9UBH6"
+      }
+     ],
+     "type": "Protein",
+     "description": "Solute carrier family 53 member 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PO4",
+     "description": "PHOSPHATE ION"
+    },
+    {
+     "ligand_id": "IHP",
+     "description": "INOSITOL HEXAKISPHOSPHATE"
+    },
+    {
+     "ligand_id": "POV",
+     "description": "(2S)-3-(hexadecanoyloxy)-2-[(9Z)-octadec-9-enoyloxy]propyl 2-(trimethylammonio)ethyl phosphate"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Human XPR1 structures reveal phosphate export mechanism.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-024-07852-9",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 9,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 9,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -91234,6 +92920,432 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8xio": {
+  "ref": {
+   "title": "Structure of L797591-SSTR1 G protein complex",
+   "first_published": "2024-07-03",
+   "keywords": [
+    "GPCR",
+    "SSTR1",
+    "L797591",
+    "MEMBRANE PROTEIN/IMMUNE SYSTEM",
+    "MEMBRANE PROTEIN-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wang, Y.",
+    "Xu, Y.",
+    "Xu, H.E.",
+    "Zhuang, Y."
+   ],
+   "resolution": 2.65,
+   "entities": [
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "D",
+     "refs": [],
+     "type": "Protein",
+     "description": "nanobody Nb35"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "B",
+     "refs": [],
+     "type": "Protein",
+     "description": "G-alpha-i"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P30872",
+       "key": "UniProt|P30872"
+      }
+     ],
+     "type": "Protein",
+     "description": "Somatostatin receptor type 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1D5D",
+     "description": "(2~{S})-~{N}-[(4~{S})-6-azanyl-2,2,4-trimethyl-hexyl]-3-naphthalen-1-yl-2-[[2-phenylethyl(2-pyridin-2-ylethyl)carbamoyl]amino]propanamide"
+    }
+   ],
+   "primary_citation": {
+    "title": "Selective ligand recognition and activation of somatostatin receptors SSTR1 and SSTR3.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2400298121",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8xip": {
+  "ref": {
+   "title": "Structure of Pasireotide-SSTR1 G protein complex",
+   "first_published": "2024-07-03",
+   "keywords": [
+    "GPCR",
+    "SSTR1",
+    "pasireotide",
+    "MEMBRANE PROTEIN/IMMUNE SYSTEM",
+    "MEMBRANE PROTEIN-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wang, Y.",
+    "Xu, Y.",
+    "Xu, H.E.",
+    "Zhuang, Y."
+   ],
+   "resolution": 3.29,
+   "entities": [
+    {
+     "chains": "E",
+     "refs": [],
+     "type": "Protein",
+     "description": "004-DTR-LYS-TY5-PHE-A1D5E"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "D",
+     "refs": [],
+     "type": "Protein",
+     "description": "nanobody Nb35"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "B",
+     "refs": [],
+     "type": "Protein",
+     "description": "G-alpha i"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P30872",
+       "key": "UniProt|P30872"
+      }
+     ],
+     "type": "Protein",
+     "description": "Somatostatin receptor type 1"
+    }
+   ],
+   "primary_citation": {
+    "title": "Selective ligand recognition and activation of somatostatin receptors SSTR1 and SSTR3.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2400298121",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8xiq": {
+  "ref": {
+   "title": "Structure of L796778-SSTR3 G protein complex",
+   "first_published": "2024-07-03",
+   "keywords": [
+    "GPCR",
+    "SSTR3",
+    "L796778",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wang, Y.",
+    "Xu, Y.",
+    "Xu, H.E.",
+    "Zhuang, Y."
+   ],
+   "resolution": 2.71,
+   "entities": [
+    {
+     "chains": "F",
+     "refs": [],
+     "type": "Protein",
+     "description": "NIT-FC0-NLE-A1D5B"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "D",
+     "refs": [],
+     "type": "Protein",
+     "description": "nanobody Nb35"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "B",
+     "refs": [],
+     "type": "Protein",
+     "description": "G-alpha i"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P32745",
+       "key": "UniProt|P32745"
+      }
+     ],
+     "type": "Protein",
+     "description": "Somatostatin receptor type 3"
+    }
+   ],
+   "primary_citation": {
+    "title": "Selective ligand recognition and activation of somatostatin receptors SSTR1 and SSTR3.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2400298121",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8xir": {
+  "ref": {
+   "title": "Structure of pasireotide-SSTR3 G protein complex",
+   "first_published": "2024-07-03",
+   "keywords": [
+    "GPCR",
+    "SSTR3",
+    "pasireotide",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wang, Y.",
+    "Xu, Y.",
+    "Xu, H.E.",
+    "Zhuang, Y."
+   ],
+   "resolution": 2.52,
+   "entities": [
+    {
+     "chains": "F",
+     "refs": [],
+     "type": "Protein",
+     "description": "Pasireotide"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "D",
+     "refs": [],
+     "type": "Protein",
+     "description": "nanobody Nb35"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "B",
+     "refs": [],
+     "type": "Protein",
+     "description": "G-alpha i"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P32745",
+       "key": "UniProt|P32745"
+      }
+     ],
+     "type": "Protein",
+     "description": "Somatostatin receptor type 3"
+    }
+   ],
+   "primary_citation": {
+    "title": "Selective ligand recognition and activation of somatostatin receptors SSTR1 and SSTR3.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2400298121",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8xit": {
   "ref": {
    "title": "Cryo-EM structure of sheep VMAT2 dimer in an atypical fold",
@@ -92621,6 +94733,251 @@
    }
   ],
   "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8xql": {
+  "ref": {
+   "title": "Structure of human class T GPCR TAS2R14-miniGs/gust complex with Aristolochic acid A.",
+   "first_published": "2024-07-10",
+   "keywords": [
+    "GPCR",
+    "Tas2R14",
+    "miniGsg",
+    "GOQ",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Hu, X.L.",
+    "Wu, L.J.",
+    "Hua, T.",
+    "Liu, Z.J."
+   ],
+   "resolution": 2.99,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q59310",
+       "key": "UniProt|Q59310"
+      },
+      {
+       "db": "UniProt",
+       "accession": "Q9NYV8",
+       "key": "UniProt|Q9NYV8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Exo-alpha-sialidase,Taste receptor type 2 member 14,LgBiT"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody 35"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(t) subunit alpha-3"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "GOQ",
+     "description": "8-methoxy-6-nitro-naphtho[1,2-e][1,3]benzodioxole-5-carboxylic acid"
+    }
+   ],
+   "primary_citation": {
+    "title": "Bitter taste TAS2R14 activation by intracellular tastants and cholesterol.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-024-07569-9",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8xqo": {
+  "ref": {
+   "title": "Structure of human class T GPCR TAS2R14-Gi complex with Aristolochic acid A.",
+   "first_published": "2024-07-10",
+   "keywords": [
+    "GPCR",
+    "Tas2R14",
+    "Gi",
+    "GOQ",
+    "Bitter Receptor.",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Hu, X.L.",
+    "Wu, L.J.",
+    "Hua, T.",
+    "Liu, Z.J."
+   ],
+   "resolution": 2.77,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q59310",
+       "key": "UniProt|Q59310"
+      },
+      {
+       "db": "UniProt",
+       "accession": "Q9NYV8",
+       "key": "UniProt|Q9NYV8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Exo-alpha-sialidase,Taste receptor type 2 member 14,LgBiT"
+    },
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "GOQ",
+     "description": "8-methoxy-6-nitro-naphtho[1,2-e][1,3]benzodioxole-5-carboxylic acid"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Bitter taste TAS2R14 activation by intracellular tastants and cholesterol.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-024-07569-9",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -108051,6 +110408,141 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8zh8": {
+  "ref": {
+   "title": "Human GPR103 -Gq complex bound to QRFP26",
+   "first_published": "2024-07-03",
+   "keywords": [
+    "GPCR",
+    "MEMBRANE PROTEIN",
+    "MEMBRANE PROTEIN-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Iwama, A.",
+    "Akasaka, H.",
+    "Sano, F.K.",
+    "Oshima, H.S.",
+    "Shihoya, W.",
+    "Nureki, O."
+   ],
+   "resolution": 3.19,
+   "entities": [
+    {
+     "chains": "Q",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P83859",
+       "key": "UniProt|P83859"
+      }
+     ],
+     "type": "Protein",
+     "description": "QRF-amide"
+    },
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P04899",
+       "key": "UniProt|P04899"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      },
+      {
+       "db": "UniProt",
+       "accession": "Q5JWF2",
+       "key": "UniProt|Q5JWF2"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2,Guanine nucleotide-binding protein G(i) subunit alpha-2,Guanine nucleotide-binding protein G(s) subunit alpha isoforms XLas"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63212",
+       "key": "UniProt|P63212"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P54311",
+       "key": "UniProt|P54311"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "nanobody Nb35"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q96P65",
+       "key": "UniProt|Q96P65"
+      }
+     ],
+     "type": "Protein",
+     "description": "Pyroglutamylated RF-amide peptide receptor"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure and dynamics of the pyroglutamylated RF-amide peptide QRFP receptor GPR103.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-49030-5",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8zhr": {
   "ref": {
    "title": "Cryo-EM structure of the full-length pAg-bound BTN2A1-BTN3A1-BTN3A2 complex",
@@ -108171,6 +110663,124 @@
    }
   ],
   "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8zje": {
+  "ref": {
+   "title": "Cryo-EM structure of kisspeptin receptor bound to TAK-448",
+   "first_published": "2024-07-03",
+   "keywords": [
+    "Cryo-EM",
+    "kisspeptin receptor",
+    "GPR54",
+    "G proteins",
+    "MEMBRANE PROTEIN",
+    "KISS1R"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Shen, S.",
+    "Liu, H.",
+    "Xu, H.E."
+   ],
+   "resolution": 3.07,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [],
+     "type": "Protein",
+     "description": "ACE-DTY-HYP-ASN-THR-PHE-XZA-LEU-NMM-TRP-NH2"
+    },
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q969F8",
+       "key": "UniProt|Q969F8"
+      }
+     ],
+     "type": "Protein",
+     "description": "KiSS-1 receptor"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P50148",
+       "key": "UniProt|P50148"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1,Guanine nucleotide-binding protein G(q) subunit alpha"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for hormone recognition and distinctive Gq protein coupling by the kisspeptin receptor.",
+    "journal": "Cell Rep",
+    "DOI": "10.1016/j.celrep.2024.114389",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
