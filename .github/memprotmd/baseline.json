@@ -62793,6 +62793,281 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "7tu9": {
+  "ref": {
+   "title": "Alpha1/BetaB Heteromeric Glycine Receptor in Strychnine-Bound State",
+   "first_published": "2023-03-22",
+   "keywords": [
+    "Glycine",
+    "Ion Channel",
+    "Strychnine",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Gibbs, E.",
+    "Kumar, A.",
+    "Chakrapani, S."
+   ],
+   "resolution": 3.0,
+   "entities": [
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q6DC22",
+       "key": "UniProt|Q6DC22"
+      }
+     ],
+     "type": "Protein",
+     "description": "Glycine receptor beta subunit 2"
+    },
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O93430",
+       "key": "UniProt|O93430"
+      }
+     ],
+     "type": "Protein",
+     "description": "Glycine receptor subunit alphaZ1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "SY9",
+     "description": "STRYCHNINE"
+    },
+    {
+     "ligand_id": "PX4",
+     "description": "1,2-DIMYRISTOYL-SN-GLYCERO-3-PHOSPHOCHOLINE"
+    },
+    {
+     "ligand_id": "PIO",
+     "description": "[(2R)-2-octanoyloxy-3-[oxidanyl-[(1R,2R,3S,4R,5R,6S)-2,3,6-tris(oxidanyl)-4,5-diphosphonooxy-cyclohexyl]oxy-phosphoryl]oxy-propyl] octanoate"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Conformational transitions and allosteric modulation in a heteromeric glycine receptor",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-023-37106-7",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7tvi": {
+  "ref": {
+   "title": "Alpha1/BetaB Heteromeric Glycine Receptor in Glycine-Bound State",
+   "first_published": "2023-03-22",
+   "keywords": [
+    "Glycine",
+    "Ion Channel",
+    "Ligand-Gated",
+    "Receptor",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Gibbs, E.",
+    "Chakrapani, S.",
+    "Kumar, A."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q6DC22",
+       "key": "UniProt|Q6DC22"
+      }
+     ],
+     "type": "Protein",
+     "description": "Glycine receptor beta subunit 2"
+    },
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O93430",
+       "key": "UniProt|O93430"
+      }
+     ],
+     "type": "Protein",
+     "description": "Glycine receptor subunit alphaZ1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "GLY",
+     "description": "GLYCINE"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Conformational transitions and allosteric modulation in a heteromeric glycine receptor",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-023-37106-7",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "7ty6": {
   "ref": {
    "title": "Cryo-EM structure of human Anion Exchanger 1 bound to 4,4'-Diisothiocyanatodihydrostilbene-2,2'-Disulfonic Acid (H2DIDS)",
@@ -63942,6 +64217,116 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "7x07": {
+  "ref": {
+   "title": "Cryo-EM structure of human ABCD1 in the presence of C26:0",
+   "first_published": "2023-03-22",
+   "keywords": [
+    "complex",
+    "STRUCTURAL PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Chao, X.",
+    "Li-Na, J.",
+    "Lin, T."
+   ],
+   "resolution": 3.78,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P33897",
+       "key": "UniProt|P33897"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding cassette sub-family D member 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "7PO",
+     "description": "hexacosanoic acid"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into substrate recognition and translocation of human peroxisomal ABC transporter ALDP.",
+    "journal": "Signal Transduct Target Ther",
+    "DOI": "10.1038/s41392-022-01280-9",
+    "year": "2023"
+   }
+  },
+  "chains": [],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7x0t": {
+  "ref": {
+   "title": "Cryo-EM structure of human ABCD1 E630Q in the presence of C26:0-CoA and ATP",
+   "first_published": "2023-03-22",
+   "keywords": [
+    "Membrane protein",
+    "ligand",
+    "complex",
+    "STRUCTURAL PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Chao, X.",
+    "Li-Na, J.",
+    "Lin, T."
+   ],
+   "resolution": 3.3,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P33897",
+       "key": "UniProt|P33897"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding cassette sub-family D member 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ATP",
+     "description": "ADENOSINE-5'-TRIPHOSPHATE"
+    },
+    {
+     "ligand_id": "CO8",
+     "description": "OCTANOYL-COENZYME A"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into substrate recognition and translocation of human peroxisomal ABC transporter ALDP.",
+    "journal": "Signal Transduct Target Ther",
+    "DOI": "10.1038/s41392-022-01280-9",
+    "year": "2023"
+   }
+  },
+  "chains": [],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "7x0z": {
   "ref": {
    "title": "Cryo-EM structure of human ABCD1 E630Q in the presence of ATP and Magnesium in outward-facing state",
@@ -64176,6 +64561,98 @@
     "chainID": "B",
     "type": "membrane spanning",
     "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7xa9": {
+  "ref": {
+   "title": "Structure of Arabidopsis thaliana CLCa",
+   "first_published": "2023-03-22",
+   "keywords": [
+    "nitrate",
+    "antiporter",
+    "transport protein",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Ji, S.",
+    "Jin, H.",
+    "Kaiming, Z.",
+    "Mingxing, W.",
+    "Shanshan, L.",
+    "Long, C."
+   ],
+   "resolution": 2.84,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P92941",
+       "key": "UniProt|P92941"
+      }
+     ],
+     "type": "Protein",
+     "description": "Chloride channel protein CLC-a"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "ATP",
+     "description": "ADENOSINE-5'-TRIPHOSPHATE"
+    },
+    {
+     "ligand_id": "NO3",
+     "description": "NITRATE ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of the plant nitrate transporter AtCLCa reveals characteristics of the anion-binding site and the ATP-binding pocket.",
+    "journal": "J.Biol.Chem.",
+    "DOI": "10.1016/j.jbc.2022.102833",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -65817,6 +66294,68 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "7y49": {
+  "ref": {
+   "title": "Cryo-EM Structure of apo mitochondrial ABC transporter ABCB10 from Biortus",
+   "first_published": "2023-04-19",
+   "keywords": [
+    "ABCB10",
+    "ABC transporter",
+    "biliverdin",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Cao, S.",
+    "Yang, Y."
+   ],
+   "resolution": 3.67,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9NRK6",
+       "key": "UniProt|Q9NRK6"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding cassette sub-family B member 10, mitochondrial"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures of mitochondrial ABC transporter ABCB10 in apo and biliverdin-bound form.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-023-37851-9",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "7y58": {
   "ref": {
    "title": "CryoEM structure of QacA (D411N), an antibacterial efflux transporter from Staphylococcus aureus",
@@ -66301,6 +66840,232 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7yac": {
+  "ref": {
+   "title": "Paltusotine-bound SSTR2-Gi complex",
+   "first_published": "2023-04-19",
+   "keywords": [
+    "agonist",
+    "membrane protein",
+    "Complex",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhao, J.",
+    "Shao, Z."
+   ],
+   "resolution": 3.24,
+   "entities": [
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P30874",
+       "key": "UniProt|P30874"
+      }
+     ],
+     "type": "Protein",
+     "description": "Somatostatin receptor type 2"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "IUD",
+     "description": "Paltusotine"
+    }
+   ],
+   "primary_citation": {
+    "title": "Prospect of acromegaly therapy: molecular mechanism of clinical drugs octreotide and paltusotine.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-023-36673-z",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7yae": {
+  "ref": {
+   "title": "Octreotide-bound SSTR2-Gi complex",
+   "first_published": "2023-04-19",
+   "keywords": [
+    "agonist",
+    "membrane protein",
+    "Complex",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhao, J.",
+    "Shao, Z."
+   ],
+   "resolution": 3.37,
+   "entities": [
+    {
+     "chains": "D",
+     "refs": [],
+     "type": "Protein",
+     "description": "DPN-CYS-PHE-DTR-LYS-THR-CYS-THO"
+    },
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P30874",
+       "key": "UniProt|P30874"
+      }
+     ],
+     "type": "Protein",
+     "description": "Somatostatin receptor type 2"
+    },
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Prospect of acromegaly therapy: molecular mechanism of clinical drugs octreotide and paltusotine.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-023-36673-z",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -68032,6 +68797,129 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "7ykd": {
+  "ref": {
+   "title": "Cryo-EM structure of the human chemerin receptor 1 complex with the C-terminal nonapeptide of chemerin",
+   "first_published": "2023-04-19",
+   "keywords": [
+    "macrophages",
+    "inflammation",
+    "PEPTIDE BINDING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Chen, G.",
+    "Liao, Q.",
+    "Ye, R.D.",
+    "Wang, J."
+   ],
+   "resolution": 2.81,
+   "entities": [
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFV16"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q99788",
+       "key": "UniProt|Q99788"
+      }
+     ],
+     "type": "Protein",
+     "description": "Chemerin-like receptor 1"
+    },
+    {
+     "chains": "L",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q99969",
+       "key": "UniProt|Q99969"
+      }
+     ],
+     "type": "Protein",
+     "description": "Retinoic acid receptor responder protein 2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of the human chemerin receptor 1-Gi protein complex bound to the C-terminal nonapeptide of chemerin.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2214324120",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "7ym8": {
   "ref": {
    "title": "Cryo-EM structure of Nb29-alpha1AAR-miniGsq complex bound to oxymetazoline",
@@ -68476,6 +69364,320 @@
     "chainID": "B",
     "type": "membrane spanning",
     "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7yon": {
+  "ref": {
+   "title": "Complex structure of Neuropeptide Y Y2 receptor in complex with PYY(3-36) and Gi",
+   "first_published": "2023-03-22",
+   "keywords": [
+    "NPY",
+    "GPCR",
+    "G-protein",
+    "Complex",
+    "Membrane protein"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Kang, H.",
+    "Park, C.",
+    "Kim, J.",
+    "Choi, H.-J."
+   ],
+   "resolution": 2.95,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "L",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P10082",
+       "key": "UniProt|P10082"
+      }
+     ],
+     "type": "Protein",
+     "description": "Peptide YY(3-36)"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P49146",
+       "key": "UniProt|P49146"
+      }
+     ],
+     "type": "Protein",
+     "description": "Neuropeptide Y receptor type 2"
+    },
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "single-chain antibody Fv fragment (scFv16)"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for Y2 receptor-mediated neuropeptide Y and peptide YY signaling.",
+    "journal": "Structure",
+    "DOI": "10.1016/j.str.2022.11.010",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7yoo": {
+  "ref": {
+   "title": "Complex structure of Neuropeptide Y Y2 receptor in complex with NPY and Gi",
+   "first_published": "2023-03-22",
+   "keywords": [
+    "G-protein coupled receptor",
+    "neuropeptide y",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Kang, H.",
+    "Park, C.",
+    "Kim, J.",
+    "Choi, H.-J."
+   ],
+   "resolution": 3.11,
+   "entities": [
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "single-chain antibody Fv fragment (scFv16)"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P49146",
+       "key": "UniProt|P49146"
+      }
+     ],
+     "type": "Protein",
+     "description": "Neuropeptide Y receptor type 2"
+    },
+    {
+     "chains": "L",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P01303",
+       "key": "UniProt|P01303"
+      }
+     ],
+     "type": "Protein",
+     "description": "Neuropeptide Y"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for Y2 receptor-mediated neuropeptide Y and peptide YY signaling.",
+    "journal": "Structure",
+    "DOI": "10.1016/j.str.2022.11.010",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7yrq": {
+  "ref": {
+   "title": "Cryo-EM structure of human Peroxisomal ABC Transporter ABCD1",
+   "first_published": "2023-03-22",
+   "keywords": [
+    "structural protein"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Chao, X.",
+    "Li-Na, J.",
+    "Lin, T."
+   ],
+   "resolution": 3.35,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P33897",
+       "key": "UniProt|P33897"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding cassette sub-family D member 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "K9G",
+     "description": "[(2~{R})-1-hexadecanoyloxy-3-[oxidanyl-[2-(trimethyl-$l^{4}-azanyl)ethoxy]phosphoryl]oxy-propan-2-yl] octadec-9-enoate"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into substrate recognition and translocation of human peroxisomal ABC transporter ALDP.",
+    "journal": "Signal Transduct Target Ther",
+    "DOI": "10.1038/s41392-022-01280-9",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -69307,6 +70509,692 @@
     "chainID": "B",
     "type": "membrane spanning",
     "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7zd5": {
+  "ref": {
+   "title": "IF(apo/as isolated) conformation of CydDC (Dataset-1)",
+   "first_published": "2023-04-19",
+   "keywords": [
+    "ABC transporter",
+    "CydDC",
+    "Heme transporter",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wu, D.",
+    "Safarian, S."
+   ],
+   "resolution": 3.17,
+   "entities": [
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P29018",
+       "key": "UniProt|P29018"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding/permease protein CydD"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P23886",
+       "key": "UniProt|P23886"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding/permease protein CydC"
+    }
+   ],
+   "primary_citation": {
+    "title": "Dissecting the conformational complexity and mechanism of a bacterial heme transporter.",
+    "journal": "Nat.Chem.Biol.",
+    "DOI": "10.1038/s41589-023-01314-5",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7zda": {
+  "ref": {
+   "title": "IF(apo/asym) conformation of CydDC in ADP+Pi(CydC)/ATP(CydD) bound state (Dataset-2)",
+   "first_published": "2023-04-19",
+   "keywords": [
+    "ABC transporter",
+    "CydDC",
+    "Heme transporter",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wu, D.",
+    "Safarian, S."
+   ],
+   "resolution": 3.17,
+   "entities": [
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P29018",
+       "key": "UniProt|P29018"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding/permease protein CydD"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P23886",
+       "key": "UniProt|P23886"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding/permease protein CydC"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "ATP",
+     "description": "ADENOSINE-5'-TRIPHOSPHATE"
+    },
+    {
+     "ligand_id": "PO3",
+     "description": "PHOSPHITE ION"
+    },
+    {
+     "ligand_id": "ADP",
+     "description": "ADENOSINE-5'-DIPHOSPHATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Dissecting the conformational complexity and mechanism of a bacterial heme transporter.",
+    "journal": "Nat.Chem.Biol.",
+    "DOI": "10.1038/s41589-023-01314-5",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7zdb": {
+  "ref": {
+   "title": "IF(heme/bound) conformation of CydDC in ADP+Pi(CydC)/ATP(CydD) bound state (Dataset-2)",
+   "first_published": "2023-04-19",
+   "keywords": [
+    "ABC transporter",
+    "CydDC",
+    "Heme transporter",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wu, D.",
+    "Safarian, S."
+   ],
+   "resolution": 3.35,
+   "entities": [
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P29018",
+       "key": "UniProt|P29018"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding/permease protein CydD"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P23886",
+       "key": "UniProt|P23886"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding/permease protein CydC"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ATP",
+     "description": "ADENOSINE-5'-TRIPHOSPHATE"
+    },
+    {
+     "ligand_id": "PO3",
+     "description": "PHOSPHITE ION"
+    },
+    {
+     "ligand_id": "ADP",
+     "description": "ADENOSINE-5'-DIPHOSPHATE"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "HEB",
+     "description": "HEME B/C"
+    }
+   ],
+   "primary_citation": {
+    "title": "Dissecting the conformational complexity and mechanism of a bacterial heme transporter.",
+    "journal": "Nat.Chem.Biol.",
+    "DOI": "10.1038/s41589-023-01314-5",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7zdc": {
+  "ref": {
+   "title": "IF(heme/confined) conformation of CydDC in ADP(CydD) bound state (Dataset-3)",
+   "first_published": "2023-04-19",
+   "keywords": [
+    "ABC transporter",
+    "CydDC",
+    "Heme transporter",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wu, D.",
+    "Safarian, S."
+   ],
+   "resolution": 3.13,
+   "entities": [
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P29018",
+       "key": "UniProt|P29018"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding/permease protein CydD"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P23886",
+       "key": "UniProt|P23886"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding/permease protein CydC"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ADP",
+     "description": "ADENOSINE-5'-DIPHOSPHATE"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "HEB",
+     "description": "HEME B/C"
+    }
+   ],
+   "primary_citation": {
+    "title": "Dissecting the conformational complexity and mechanism of a bacterial heme transporter.",
+    "journal": "Nat.Chem.Biol.",
+    "DOI": "10.1038/s41589-023-01314-5",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7zde": {
+  "ref": {
+   "title": "IF(apo/as isolated) conformation of CydDC in AMP-PNP(CydD) bound state (Dataset-4)",
+   "first_published": "2023-04-19",
+   "keywords": [
+    "ABC transporter",
+    "CydDC",
+    "Heme transporter",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wu, D.",
+    "Safarian, S."
+   ],
+   "resolution": 3.17,
+   "entities": [
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P29018",
+       "key": "UniProt|P29018"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding/permease protein CydD"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P23886",
+       "key": "UniProt|P23886"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding/permease protein CydC"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ANP",
+     "description": "PHOSPHOAMINOPHOSPHONIC ACID-ADENYLATE ESTER"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Dissecting the conformational complexity and mechanism of a bacterial heme transporter.",
+    "journal": "Nat.Chem.Biol.",
+    "DOI": "10.1038/s41589-023-01314-5",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7zdf": {
+  "ref": {
+   "title": "IF(heme/confined) conformation of CydDC in AMP-PNP(CydD) bound state (Dataset-4)",
+   "first_published": "2023-04-19",
+   "keywords": [
+    "ABC transporter",
+    "CydDC",
+    "Heme transporter",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wu, D.",
+    "Safarian, S."
+   ],
+   "resolution": 2.94,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P23886",
+       "key": "UniProt|P23886"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding/permease protein CydC"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P29018",
+       "key": "UniProt|P29018"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding/permease protein CydD"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ANP",
+     "description": "PHOSPHOAMINOPHOSPHONIC ACID-ADENYLATE ESTER"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "ISW",
+     "description": "{3,3'-[(9S)-8,13-diethenyl-3,7,12,17-tetramethyl-9,10-dihydroporphyrin-2,18-diyl-kappa~4~N~21~,N~22~,N~23~,N~24~]dipropanoato(2-)}iron"
+    }
+   ],
+   "primary_citation": {
+    "title": "Dissecting the conformational complexity and mechanism of a bacterial heme transporter.",
+    "journal": "Nat.Chem.Biol.",
+    "DOI": "10.1038/s41589-023-01314-5",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7zdg": {
+  "ref": {
+   "title": "IF(heme/confined) conformation of CydDC (Dataset-5)",
+   "first_published": "2023-04-19",
+   "keywords": [
+    "ABC transporter",
+    "CydDC",
+    "Heme transporter",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wu, D.",
+    "Safarian, S."
+   ],
+   "resolution": 2.77,
+   "entities": [
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P29018",
+       "key": "UniProt|P29018"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding/permease protein CydD"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P23886",
+       "key": "UniProt|P23886"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding/permease protein CydC"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "HEB",
+     "description": "HEME B/C"
+    }
+   ],
+   "primary_citation": {
+    "title": "Dissecting the conformational complexity and mechanism of a bacterial heme transporter.",
+    "journal": "Nat.Chem.Biol.",
+    "DOI": "10.1038/s41589-023-01314-5",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -81184,6 +83072,71 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8f4b": {
+  "ref": {
+   "title": "Bovine multidrug resistance protein 1 (MRP1) bound to cyclic peptide inhibitor 1 (CPI1)",
+   "first_published": "2023-03-22",
+   "keywords": [
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Pietz, H.L.",
+    "Chen, J."
+   ],
+   "resolution": 3.27,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [],
+     "type": "Protein",
+     "description": "Cyclic peptide inhibitor 1 (CPI1)"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8HXQ5",
+       "key": "UniProt|Q8HXQ5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Multidrug resistance-associated protein 1"
+    }
+   ],
+   "primary_citation": {
+    "title": "A macrocyclic peptide inhibitor traps MRP1 in a catalytically incompetent conformation.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2220012120",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8f6p": {
   "ref": {
    "title": "Rat Cardiac Sodium Channel with Ranolazine Bound",
@@ -82492,6 +84445,155 @@
     "chainID": "B",
     "type": "membrane spanning",
     "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8fe1": {
+  "ref": {
+   "title": "Alpha1/BetaB Heteromeric Glycine Receptor in 1 mM Glycine 20 uM Ivermectin State",
+   "first_published": "2023-03-22",
+   "keywords": [
+    "Glycine",
+    "Channel",
+    "Ivermectin",
+    "Pentameric",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Gibbs, E.",
+    "Chakrapani, S."
+   ],
+   "resolution": 3.0,
+   "entities": [
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q6DC22",
+       "key": "UniProt|Q6DC22"
+      }
+     ],
+     "type": "Protein",
+     "description": "Glycine receptor beta subunit 2"
+    },
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O93430",
+       "key": "UniProt|O93430"
+      }
+     ],
+     "type": "Protein",
+     "description": "Glycine receptor subunit alphaZ1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "GLY",
+     "description": "GLYCINE"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "IVM",
+     "description": "(2aE,4E,5'S,6S,6'R,7S,8E,11R,13R,15S,17aR,20R,20aR,20bS)-6'-[(2S)-butan-2-yl]-20,20b-dihydroxy-5',6,8,19-tetramethyl-17\n-oxo-3',4',5',6,6',10,11,14,15,17,17a,20,20a,20b-tetradecahydro-2H,7H-spiro[11,15-methanofuro[4,3,2-pq][2,6]benzodioxacy\nclooctadecine-13,2'-pyran]-7-yl 2,6-dideoxy-4-O-(2,6-dideoxy-3-O-methyl-alpha-L-arabino-hexopyranosyl)-3-O-methyl-alpha-L-arabino-hexopyranoside"
+    },
+    {
+     "ligand_id": "PX4",
+     "description": "1,2-DIMYRISTOYL-SN-GLYCERO-3-PHOSPHOCHOLINE"
+    },
+    {
+     "ligand_id": "PLM",
+     "description": "PALMITIC ACID"
+    },
+    {
+     "ligand_id": "D10",
+     "description": "DECANE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Conformational transitions and allosteric modulation in a heteromeric glycine receptor.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-023-37106-7",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
     "tm_beta": 0,
     "source": "screen"
    }
