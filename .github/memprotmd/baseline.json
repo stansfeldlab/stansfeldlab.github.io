@@ -71199,6 +71199,98 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8quq": {
+  "ref": {
+   "title": "Crystal structure of Ompk36 GD at 3500 eV based on spherical harmonics absorption corrections",
+   "first_published": "2024-06-19",
+   "keywords": [
+    "membrane protein",
+    "long-wavelength x-ray diffraction"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Duman, R.",
+    "Wagner, A.",
+    "Beis, K.",
+    "Wong, J."
+   ],
+   "resolution": 2.34,
+   "entities": [
+    {
+     "chains": "A,B,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "D6QLY1",
+       "key": "UniProt|D6QLY1"
+      }
+     ],
+     "type": "Protein",
+     "description": "OmpK36"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "SO4",
+     "description": "SULFATE ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Ray-tracing analytical absorption correction for X-ray crystallography based on tomographic reconstructions.",
+    "journal": "J.Appl.Crystallogr.",
+    "DOI": "10.1107/S1600576724002243",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 16,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 16,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 16,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8qv5": {
   "ref": {
    "title": "Structure of human SPNS2 in LMNG",
@@ -73396,6 +73488,103 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8rln": {
+  "ref": {
+   "title": "Crystal structure of human adenosine A2A receptor (construct A2A-PSB2-bRIL) complexed with the partial antagonist LUF5834 at the orthosteric pocket",
+   "first_published": "2024-06-19",
+   "keywords": [
+    "GPCR",
+    "BRIL",
+    "ANTAGONIST",
+    "PURINERGIC SIGNALING",
+    "CANCER IMMUNOTHERAPY",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Strater, N.",
+    "Claff, T.",
+    "Weisse, R.H.",
+    "Muller, C.E."
+   ],
+   "resolution": 2.43,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABE7",
+       "key": "UniProt|P0ABE7"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P29274",
+       "key": "UniProt|P29274"
+      }
+     ],
+     "type": "Protein",
+     "description": "Adenosine receptor A2a,Soluble cytochrome b562"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "A1H1S",
+     "description": "2-azanyl-4-(4-hydroxyphenyl)-6-(1~{H}-imidazol-2-ylmethylsulfanyl)pyridine-3,5-dicarbonitrile"
+    },
+    {
+     "ligand_id": "PEG",
+     "description": "DI(HYDROXYETHYL)ETHER"
+    },
+    {
+     "ligand_id": "OLB",
+     "description": "(2S)-2,3-dihydroxypropyl (9Z)-octadec-9-enoate"
+    },
+    {
+     "ligand_id": "OLC",
+     "description": "(2R)-2,3-dihydroxypropyl (9Z)-octadec-9-enoate"
+    },
+    {
+     "ligand_id": "OLA",
+     "description": "OLEIC ACID"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural Insights into Partial Activation of the Prototypic G Protein-Coupled Adenosine A 2A Receptor.",
+    "journal": "Acs Pharmacol Transl Sci",
+    "DOI": "10.1021/acsptsci.4c00051",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8rm3": {
   "ref": {
    "title": "Crystal structure of ferrioxamine transporter FoxA",
@@ -73792,6 +73981,210 @@
    }
   ],
   "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8rtb": {
+  "ref": {
+   "title": "Extended inner membrane complex (IMC) protomer structure (TrwM/VirB3-TrwK/VirB4-TrwI/VirB6-TrwG/VirB8-TrwE/VirB10) from the fully-assembled R388 type IV secretion system determined by cryo-EM.",
+   "first_published": "2024-06-19",
+   "keywords": [
+    "type IV secretion system type 4 secretion system T4SS inner membrane complex IMC IMC-protomer Extended IMC R388 plasmid conjugation bacterial secretion secretion secretion system protein complex VirB3 VirB4 VirB6 VirB8 VirB10 TrwM TrwK TrwI TrwG TrwE",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Mace, K.",
+    "Waksman, G."
+   ],
+   "resolution": 3.83,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O50329",
+       "key": "UniProt|O50329"
+      }
+     ],
+     "type": "Protein",
+     "description": "TrwM protein"
+    },
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O50330",
+       "key": "UniProt|O50330"
+      }
+     ],
+     "type": "Protein",
+     "description": "TrwK protein"
+    },
+    {
+     "chains": "D,E,F,G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O50335",
+       "key": "UniProt|O50335"
+      }
+     ],
+     "type": "Protein",
+     "description": "TrwG protein"
+    },
+    {
+     "chains": "H",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O50337",
+       "key": "UniProt|O50337"
+      }
+     ],
+     "type": "Protein",
+     "description": "TrwE protein"
+    },
+    {
+     "chains": "J",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O50333",
+       "key": "UniProt|O50333"
+      }
+     ],
+     "type": "Protein",
+     "description": "TrwI protein"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of a conjugative type IV secretion system suggests a molecular switch regulating pilus biogenesis.",
+    "journal": "Embo J.",
+    "DOI": "10.1038/s44318-024-00135-z",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "G"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "H"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "J"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "G",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "H",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "J",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -75665,6 +76058,389 @@
     "chainID": "B",
     "type": "membrane spanning",
     "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8t4e": {
+  "ref": {
+   "title": "Transporter associated with antigen processing (TAP) bound to the 9-mer peptide ILKEPVHGV",
+   "first_published": "2024-06-19",
+   "keywords": [
+    "ABC transporter",
+    "antigen processing",
+    "peptide transporter",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Lee, J.",
+    "Oldham, M.L.",
+    "Chen, J."
+   ],
+   "resolution": 3.5,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P04585",
+       "key": "UniProt|P04585"
+      }
+     ],
+     "type": "Protein",
+     "description": "Transframe peptide"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q03519",
+       "key": "UniProt|Q03519"
+      }
+     ],
+     "type": "Protein",
+     "description": "Antigen peptide transporter 2"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q03518",
+       "key": "UniProt|Q03518"
+      }
+     ],
+     "type": "Protein",
+     "description": "Antigen peptide transporter 1"
+    }
+   ],
+   "primary_citation": {
+    "title": "Principles of peptide selection by the transporter associated with antigen processing.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2320879121",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8t4f": {
+  "ref": {
+   "title": "Transporter associated with antigen processing (TAP) bound to the 9-mer peptide RRYQKSTEL",
+   "first_published": "2024-06-19",
+   "keywords": [
+    "ABC transporter",
+    "antigen processing",
+    "peptide transporter",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Lee, J.",
+    "Oldham, M.L.",
+    "Chen, J."
+   ],
+   "resolution": 3.5,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q03518",
+       "key": "UniProt|Q03518"
+      }
+     ],
+     "type": "Protein",
+     "description": "Antigen peptide transporter 1"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q03519",
+       "key": "UniProt|Q03519"
+      }
+     ],
+     "type": "Protein",
+     "description": "Antigen peptide transporter 2"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q6NXT2",
+       "key": "UniProt|Q6NXT2"
+      }
+     ],
+     "type": "Protein",
+     "description": "Histone H3.3C peptide"
+    }
+   ],
+   "primary_citation": {
+    "title": "Principles of peptide selection by the transporter associated with antigen processing.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2320879121",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8t4h": {
+  "ref": {
+   "title": "Transporter associated with antigen processing (TAP) bound to the 8-mer peptide RRYQSTEL",
+   "first_published": "2024-06-19",
+   "keywords": [
+    "ABC transporter",
+    "antigen processing",
+    "peptide transporter",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Lee, J.",
+    "Chen, J."
+   ],
+   "resolution": 3.8,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [],
+     "type": "Protein",
+     "description": "Synthetic 8-mer peptide"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q03519",
+       "key": "UniProt|Q03519"
+      }
+     ],
+     "type": "Protein",
+     "description": "Antigen peptide transporter 2"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q03518",
+       "key": "UniProt|Q03518"
+      }
+     ],
+     "type": "Protein",
+     "description": "Antigen peptide transporter 1"
+    }
+   ],
+   "primary_citation": {
+    "title": "Principles of peptide selection by the transporter associated with antigen processing.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2320879121",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8t4i": {
+  "ref": {
+   "title": "Transporter associated with antigen processing (TAP) bound to the 7-mer peptide RRYSTEL",
+   "first_published": "2024-06-19",
+   "keywords": [
+    "ABC transporter",
+    "antigen processing",
+    "peptide transporter",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Lee, J.",
+    "Oldham, M.L.",
+    "Chen, J."
+   ],
+   "resolution": 5.1,
+   "entities": [
+    {
+     "chains": "C,D",
+     "refs": [],
+     "type": "Protein",
+     "description": "Synthetic 7-mer peptide"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q03519",
+       "key": "UniProt|Q03519"
+      }
+     ],
+     "type": "Protein",
+     "description": "Antigen peptide transporter 2"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q03518",
+       "key": "UniProt|Q03518"
+      }
+     ],
+     "type": "Protein",
+     "description": "Antigen peptide transporter 1"
+    }
+   ],
+   "primary_citation": {
+    "title": "Principles of peptide selection by the transporter associated with antigen processing.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2320879121",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -78302,6 +79078,81 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8tss": {
+  "ref": {
+   "title": "Open, inward-facing MsbA structure (OIF3)",
+   "first_published": "2024-06-19",
+   "keywords": [
+    "ABC transporter",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Yang, B.",
+    "Zhang, T.",
+    "Lyu, J.",
+    "Laganowsky, A.D.",
+    "Zhao, M."
+   ],
+   "resolution": 3.7,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P60752",
+       "key": "UniProt|P60752"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding transport protein MsbA"
+    }
+   ],
+   "primary_citation": {
+    "title": "Native mass spectrometry and structural studies reveal modulation of MsbA-nucleotide interactions by lipids.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-50350-9",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8tyw": {
   "ref": {
    "title": "cryo-EM structure of GPR6-Gs-Nb35 complex",
@@ -80758,6 +81609,394 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8ugl": {
+  "ref": {
+   "title": "High resolution in-situ structure of complex IV in respiratory supercomplex",
+   "first_published": "2024-06-19",
+   "keywords": [
+    "in-situ cryo-EM structure",
+    "mammalian",
+    "mitochondria",
+    "respiratory supercomplex",
+    "proton pumping",
+    "membrane protein",
+    "electron transport"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zheng, W.",
+    "Zhu, J.",
+    "Zhang, K."
+   ],
+   "resolution": 3.0,
+   "entities": [
+    {
+     "chains": "4I",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A4X1TXH1",
+       "key": "UniProt|A0A4X1TXH1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 6C"
+    },
+    {
+     "chains": "4H",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A1XQT1",
+       "key": "UniProt|A1XQT1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 6B1"
+    },
+    {
+     "chains": "4G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A287AEB7",
+       "key": "UniProt|A0A287AEB7"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 6A2"
+    },
+    {
+     "chains": "4F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q5S3G4",
+       "key": "UniProt|Q5S3G4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 5B, mitochondrial"
+    },
+    {
+     "chains": "4E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "F1SJ34",
+       "key": "UniProt|F1SJ34"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 5A, mitochondrial"
+    },
+    {
+     "chains": "4D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A4X1T8J9",
+       "key": "UniProt|A0A4X1T8J9"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 4"
+    },
+    {
+     "chains": "4C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q35916",
+       "key": "UniProt|Q35916"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 3"
+    },
+    {
+     "chains": "4B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q69GF7",
+       "key": "UniProt|Q69GF7"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 2"
+    },
+    {
+     "chains": "4N",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A1XQS3",
+       "key": "UniProt|A1XQS3"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit NDUFA4"
+    },
+    {
+     "chains": "4M",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A1XQT4",
+       "key": "UniProt|A1XQT4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 8"
+    },
+    {
+     "chains": "4L",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q1W0Y2",
+       "key": "UniProt|Q1W0Y2"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 7C, mitochondrial"
+    },
+    {
+     "chains": "4K",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A287BJ57",
+       "key": "UniProt|A0A287BJ57"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 7B"
+    },
+    {
+     "chains": "4J",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8SPJ9",
+       "key": "UniProt|Q8SPJ9"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 7A1, mitochondrial"
+    },
+    {
+     "chains": "4A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O79876",
+       "key": "UniProt|O79876"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PGV",
+     "description": "(1R)-2-{[{[(2S)-2,3-DIHYDROXYPROPYL]OXY}(HYDROXY)PHOSPHORYL]OXY}-1-[(PALMITOYLOXY)METHYL]ETHYL (11E)-OCTADEC-11-ENOATE"
+    },
+    {
+     "ligand_id": "HEA",
+     "description": "HEME-A"
+    },
+    {
+     "ligand_id": "CU",
+     "description": "COPPER (II) ION"
+    },
+    {
+     "ligand_id": "CDL",
+     "description": "CARDIOLIPIN"
+    },
+    {
+     "ligand_id": "CUA",
+     "description": "DINUCLEAR COPPER ION"
+    },
+    {
+     "ligand_id": "PSC",
+     "description": "(7R,17E,20E)-4-HYDROXY-N,N,N-TRIMETHYL-9-OXO-7-[(PALMITOYLOXY)METHYL]-3,5,8-TRIOXA-4-PHOSPHAHEXACOSA-17,20-DIEN-1-AMINIUM 4-OXIDE"
+    },
+    {
+     "ligand_id": "ZN",
+     "description": "ZINC ION"
+    },
+    {
+     "ligand_id": "PO4",
+     "description": "PHOSPHATE ION"
+    },
+    {
+     "ligand_id": "PEK",
+     "description": "(1S)-2-{[(2-AMINOETHOXY)(HYDROXY)PHOSPHORYL]OXY}-1-[(STEAROYLOXY)METHYL]ETHYL (5E,8E,11E,14E)-ICOSA-5,8,11,14-TETRAENOATE"
+    },
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "High-resolution in situ structures of mammalian respiratory supercomplexes.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-024-07488-9",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "4A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "4B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "4C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "4D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "4G"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "4I"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "4J"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "4K"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "4L"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "4M"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "4N"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "4A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "4B",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "4C",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "4D",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "4G",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "4I",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "4J",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "4K",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "4L",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "4M",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "4N",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8ul9": {
   "ref": {
    "title": "Cholinephosphotransferase in complex with diacylglycerol",
@@ -82114,6 +83353,228 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8v00": {
+  "ref": {
+   "title": "AaegOR10 apo structure",
+   "first_published": "2024-06-19",
+   "keywords": [
+    "Mosquito olfactory receptor",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhao, J.",
+    "del Marmol, J."
+   ],
+   "resolution": 2.88,
+   "entities": [
+    {
+     "chains": "A,B,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "B0FAQ4",
+       "key": "UniProt|B0FAQ4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Odorant receptor Orco"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q177X3",
+       "key": "UniProt|Q177X3"
+      }
+     ],
+     "type": "Protein",
+     "description": "Odorant receptor OR10"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of odor sensing by insect heteromeric odorant receptors.",
+    "journal": "Science",
+    "DOI": "10.1126/science.adn6384",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8v02": {
+  "ref": {
+   "title": "AaegOR10 structure bound to o-cresol",
+   "first_published": "2024-06-19",
+   "keywords": [
+    "Mosquito olfactory receptor OR10",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhao, J.",
+    "del Marmol, J."
+   ],
+   "resolution": 2.9,
+   "entities": [
+    {
+     "chains": "A,B,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "B0FAQ4",
+       "key": "UniProt|B0FAQ4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Odorant receptor Orco"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q177X3",
+       "key": "UniProt|Q177X3"
+      }
+     ],
+     "type": "Protein",
+     "description": "Odorant receptor OR10"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "JZ0",
+     "description": "o-cresol"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of odor sensing by insect heteromeric odorant receptors.",
+    "journal": "Science",
+    "DOI": "10.1126/science.adn6384",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8v0g": {
   "ref": {
    "title": "plasmodium falciparum Niemann-Pick type C1-related protein form I",
@@ -82255,6 +83716,231 @@
     "chainID": "B",
     "type": "membrane spanning",
     "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8v3c": {
+  "ref": {
+   "title": "AgamOR28 structure without ligand",
+   "first_published": "2024-06-19",
+   "keywords": [
+    "Mosquitoes",
+    "Olfaction",
+    "Channel",
+    "Heterotetramer",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhao, J.",
+    "del Marmol, J."
+   ],
+   "resolution": 2.62,
+   "entities": [
+    {
+     "chains": "A,B,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "B0FAQ4",
+       "key": "UniProt|B0FAQ4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Odorant receptor Orco"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A1S4GFY3",
+       "key": "UniProt|A0A1S4GFY3"
+      }
+     ],
+     "type": "Protein",
+     "description": "OR28"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of odor sensing by insect heteromeric odorant receptors.",
+    "journal": "Science",
+    "DOI": "10.1126/science.adn6384",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8v3d": {
+  "ref": {
+   "title": "AgamOR28 structure bound to 2,4,5-trimethylthiazole",
+   "first_published": "2024-06-19",
+   "keywords": [
+    "Mosquito olfactory receptor",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhao, J.",
+    "del Marmol, J."
+   ],
+   "resolution": 2.95,
+   "entities": [
+    {
+     "chains": "A,B,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "B0FAQ4",
+       "key": "UniProt|B0FAQ4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Odorant receptor Orco"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A1S4GFY3",
+       "key": "UniProt|A0A1S4GFY3"
+      }
+     ],
+     "type": "Protein",
+     "description": "OR28"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1AFC",
+     "description": "2,4,5-trimethyl-1,3-thiazole"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of odor sensing by insect heteromeric odorant receptors.",
+    "journal": "Science",
+    "DOI": "10.1126/science.adn6384",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -87226,6 +88912,164 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8w0r": {
+  "ref": {
+   "title": "Human EBP complexed with compound 1",
+   "first_published": "2024-06-19",
+   "keywords": [
+    "Emopamil-Binding Protein Isomerization Protein structure complex",
+    "STRUCTURAL PROTEIN",
+    "ISOMERASE-INHIBITOR complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Sun, D.",
+    "Masureel, M."
+   ],
+   "resolution": 2.8,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q15125",
+       "key": "UniProt|Q15125"
+      }
+     ],
+     "type": "Protein",
+     "description": "3-beta-hydroxysteroid-Delta(8),Delta(7)-isomerase"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1AEU",
+     "description": "1-methyl-1'-[(oxan-4-yl)methyl]-5-(trifluoromethyl)spiro[indole-2,4'-piperidin]-3(1H)-one"
+    }
+   ],
+   "primary_citation": {
+    "title": "Discovery and Optimization of Selective Brain-Penetrant EBP Inhibitors that Enhance Oligodendrocyte Formation.",
+    "journal": "J.Med.Chem.",
+    "DOI": "10.1021/acs.jmedchem.3c02396",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8w0s": {
+  "ref": {
+   "title": "Human EBP complexed with compound 3a",
+   "first_published": "2024-06-19",
+   "keywords": [
+    "Emopamil-Binding Protein Isomerization Protein structure complex",
+    "STRUCTURAL PROTEIN",
+    "ISOMERASE-INHIBITOR complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Sun, D.",
+    "Masureel, M."
+   ],
+   "resolution": 2.8,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q15125",
+       "key": "UniProt|Q15125"
+      }
+     ],
+     "type": "Protein",
+     "description": "3-beta-hydroxysteroid-Delta(8),Delta(7)-isomerase"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1AEV",
+     "description": "1-methyl-8-[(oxan-4-yl)methyl]-3-[4-(trifluoromethyl)phenyl]-1,3,8-triazaspiro[4.5]decane-2,4-dione"
+    }
+   ],
+   "primary_citation": {
+    "title": "Discovery and Optimization of Selective Brain-Penetrant EBP Inhibitors that Enhance Oligodendrocyte Formation.",
+    "journal": "J.Med.Chem.",
+    "DOI": "10.1021/acs.jmedchem.3c02396",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8w1v": {
   "ref": {
    "title": "The beta2 adrenergic receptor bound to a bitopic ligand",
@@ -89586,6 +91430,246 @@
    }
   ],
   "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8wss": {
+  "ref": {
+   "title": "Cryo-EM structure of Melanin-Concentrating Hormone Receptor 1 with MCH",
+   "first_published": "2024-06-19",
+   "keywords": [
+    "Melanin-Concentrating Hormone Receptors1",
+    "GPCR",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhao, L.",
+    "He, Q.",
+    "Yuan, Q.",
+    "Gu, Y.",
+    "Shan, H.",
+    "Hu, W.",
+    "Wu, K.",
+    "Xu, H.E.",
+    "Zhang, Y.",
+    "Wu, C."
+   ],
+   "resolution": 3.01,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q99705",
+       "key": "UniProt|Q99705"
+      }
+     ],
+     "type": "Protein",
+     "description": "Melanin-concentrating hormone receptor 1"
+    },
+    {
+     "chains": "L",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P20382",
+       "key": "UniProt|P20382"
+      }
+     ],
+     "type": "Protein",
+     "description": "Pro-MCH"
+    },
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "Scfv16"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    }
+   ],
+   "primary_citation": {
+    "title": "Mechanisms of ligand recognition and activation of melanin-concentrating hormone receptors.",
+    "journal": "Cell Discov",
+    "DOI": "10.1038/s41421-024-00679-8",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8wst": {
+  "ref": {
+   "title": "Cryo-EM structure of Melanin-Concentrating Hormone Receptor 2 with MCH",
+   "first_published": "2024-06-19",
+   "keywords": [
+    "Melanin-Concentrating Hormone Receptors2",
+    "GPCR",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhao, L.",
+    "He, Q.",
+    "Yuan, Q.",
+    "Gu, Y.",
+    "Shan, H.",
+    "Hu, W.",
+    "Wu, K.",
+    "Xu, H.E.",
+    "Zhang, Y.",
+    "Wu, C."
+   ],
+   "resolution": 2.4,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q969V1",
+       "key": "UniProt|Q969V1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Melanin-concentrating hormone receptor 2"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "NB35"
+    },
+    {
+     "chains": "L",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P20382",
+       "key": "UniProt|P20382"
+      }
+     ],
+     "type": "Protein",
+     "description": "Pro-MCH"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(q) subunit alpha-1"
+    }
+   ],
+   "primary_citation": {
+    "title": "Mechanisms of ligand recognition and activation of melanin-concentrating hormone receptors.",
+    "journal": "Cell Discov",
+    "DOI": "10.1038/s41421-024-00679-8",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -105807,6 +107891,99 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8yr3": {
+  "ref": {
+   "title": "Cryo-EM structure of the human ABCB6 in complex with Cd(II):GSH",
+   "first_published": "2024-06-19",
+   "keywords": [
+    "Cryo-EM",
+    "ABC transporter",
+    "ATP-binding cassette transporter B6",
+    "ABCB6",
+    "heme biosynthesis",
+    "heavy metal detoxification",
+    "glutathione",
+    "phytochelatin",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Choi, S.H.",
+    "Lee, S.S.",
+    "Lee, H.Y.",
+    "Kim, S.",
+    "Kim, J.W.",
+    "Jin, M.S."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9NP58",
+       "key": "UniProt|Q9NP58"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding cassette sub-family B member 6"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "GSH",
+     "description": "Glutathione"
+    },
+    {
+     "ligand_id": "CD",
+     "description": "CADMIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of cadmium-bound human ABCB6.",
+    "journal": "Commun Biol",
+    "DOI": "10.1038/s42003-024-06377-1",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8ys8": {
   "ref": {
    "title": "The Cyro-EM Structure of human SLC26A3 with non-specific inhibitor Tenidap",
@@ -113440,6 +115617,83 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8zmr": {
+  "ref": {
+   "title": "Vesamicol-bound VAChT",
+   "first_published": "2024-06-19",
+   "keywords": [
+    "VAChT",
+    "SLC18A3",
+    "Vesamicol",
+    "Acetylcholine",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, Z.",
+    "Zhang, Y.",
+    "Dai, F.",
+    "Zhang, Y.X.",
+    "Lee, C.-H."
+   ],
+   "resolution": 3.5,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0AEX9",
+       "key": "UniProt|P0AEX9"
+      },
+      {
+       "db": "UniProt",
+       "accession": "Q16572",
+       "key": "UniProt|Q16572"
+      }
+     ],
+     "type": "Protein",
+     "description": "Maltose/maltodextrin-binding periplasmic protein,Vesicular acetylcholine transporter,DARPinoff7"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1LWL",
+     "description": "vesamicol"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into VAChT neurotransmitter recognition and inhibition.",
+    "journal": "Cell Res.",
+    "DOI": "10.1038/s41422-024-00986-5",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8zor": {
   "ref": {
    "title": "Cryo-EM structure of bicarbonate transporter SbtA in complex with PII-like signaling protein SbtB (T-loop truncation) from Synechocystis sp. PCC 6803",
@@ -114596,6 +116850,117 @@
    }
   ],
   "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8zr5": {
+  "ref": {
+   "title": "Cryo-EM Structure of GPR119-Gs-Firuglipel complex",
+   "first_published": "2024-06-19",
+   "keywords": [
+    "GPR119",
+    "Firuglipel",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wong, T.S.",
+    "Zeng, Z.C.",
+    "Xiong, T.T.",
+    "Gan, S.Y.",
+    "Qiu, C.",
+    "Du, Y."
+   ],
+   "resolution": 3.31,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8TDV5",
+       "key": "UniProt|Q8TDV5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Glucose-dependent insulinotropic receptor"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody 35"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1D8M",
+     "description": "4-[5-[(1~{R})-1-(4-cyclopropylcarbonylphenoxy)propyl]-1,2,4-oxadiazol-3-yl]-2-fluoranyl-~{N}-[(2~{R})-1-oxidanylpropan-2-yl]benzamide"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of GPR119-Gs complex",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
