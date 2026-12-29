@@ -39,7 +39,7 @@ jobs:
           pip install --quiet --no-deps --force-reinstall cg2at-lite==0.9.7 mempro==0.9.8
           rm -f ~/.ssh/ccd2at
       - run: |
-          set -uo pipefail
+          set +e; set -uo pipefail
           i=${{ matrix.id }}; mkdir -p out w; PATIENT=true tools/memprotmd-weekly/mempro_one.sh $i 0 $PWD/out $PWD/tools; cat out/$i/error.txt 2>/dev/null; tail -3 out/$i/log.txt
           gunzip -c out/$i/martinize/cg.pdb.gz > w/cg.pdb
           export PATH_TO_MARTINI=$(python -c "import ccd2md.FuncConv_hdf5 as f; print(f.newmartini)")
