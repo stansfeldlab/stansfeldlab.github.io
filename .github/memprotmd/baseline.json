@@ -64624,6 +64624,12 @@
    "resolution": 3.7,
    "entities": [
     {
+     "chains": "C,D",
+     "refs": [],
+     "type": "Protein",
+     "description": "nanobody"
+    },
+    {
      "chains": "A,B",
      "refs": [
       {
@@ -64634,12 +64640,6 @@
      ],
      "type": "Protein",
      "description": "Auxin efflux carrier component 1"
-    },
-    {
-     "chains": "C,D",
-     "refs": [],
-     "type": "Protein",
-     "description": "nanobody"
     }
    ],
    "ligands": [
@@ -66727,6 +66727,54 @@
    "resolution": 3.05,
    "entities": [
     {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P08754",
+       "key": "UniProt|P08754"
+      }
+     ],
+     "type": "Protein",
+     "description": "G protein subunit alpha i3"
+    },
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "DAMGO"
+    },
+    {
      "chains": "R",
      "refs": [
       {
@@ -66742,54 +66790,6 @@
      ],
      "type": "Protein",
      "description": "Soluble cytochrome b562,Mu-type opioid receptor,Mu-type opioid receptor"
-    },
-    {
-     "chains": "S",
-     "refs": [],
-     "type": "Protein",
-     "description": "DAMGO"
-    },
-    {
-     "chains": "A",
-     "refs": [
-      {
-       "db": "UniProt",
-       "accession": "P08754",
-       "key": "UniProt|P08754"
-      }
-     ],
-     "type": "Protein",
-     "description": "G protein subunit alpha i3"
-    },
-    {
-     "chains": "B",
-     "refs": [
-      {
-       "db": "UniProt",
-       "accession": "P62873",
-       "key": "UniProt|P62873"
-      }
-     ],
-     "type": "Protein",
-     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
-    },
-    {
-     "chains": "G",
-     "refs": [
-      {
-       "db": "UniProt",
-       "accession": "P59768",
-       "key": "UniProt|P59768"
-      }
-     ],
-     "type": "Protein",
-     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
-    },
-    {
-     "chains": "H",
-     "refs": [],
-     "type": "Protein",
-     "description": "scFv16"
     }
    ],
    "ligands": [
@@ -77362,18 +77362,6 @@
    "resolution": 2.78,
    "entities": [
     {
-     "chains": "A",
-     "refs": [
-      {
-       "db": "UniProt",
-       "accession": "P78536",
-       "key": "UniProt|P78536"
-      }
-     ],
-     "type": "Protein",
-     "description": "Disintegrin and metalloproteinase domain-containing protein 17"
-    },
-    {
      "chains": "B",
      "refs": [
       {
@@ -77384,6 +77372,18 @@
      ],
      "type": "Protein",
      "description": "Inactive rhomboid protein 2"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P78536",
+       "key": "UniProt|P78536"
+      }
+     ],
+     "type": "Protein",
+     "description": "Disintegrin and metalloproteinase domain-containing protein 17"
     }
    ],
    "ligands": [
@@ -80890,18 +80890,6 @@
    "resolution": 3.54,
    "entities": [
     {
-     "chains": "D",
-     "refs": [],
-     "type": "Protein",
-     "description": "Light Chain of FabDA1 Variable Domain"
-    },
-    {
-     "chains": "C",
-     "refs": [],
-     "type": "Protein",
-     "description": "Heavy Chain of FabDA1 Variable Domain"
-    },
-    {
      "chains": "A",
      "refs": [
       {
@@ -80912,6 +80900,18 @@
      ],
      "type": "Protein",
      "description": "Quinolone resistance protein NorA"
+    },
+    {
+     "chains": "C",
+     "refs": [],
+     "type": "Protein",
+     "description": "Heavy Chain of FabDA1 Variable Domain"
+    },
+    {
+     "chains": "D",
+     "refs": [],
+     "type": "Protein",
+     "description": "Light Chain of FabDA1 Variable Domain"
     }
    ],
    "primary_citation": {
@@ -81268,12 +81268,12 @@
    ],
    "ligands": [
     {
-     "ligand_id": "LEU",
-     "description": "LEUCINE"
-    },
-    {
      "ligand_id": "VP1",
      "description": "Fluorenylmethyloxycarbonyl chloride"
+    },
+    {
+     "ligand_id": "LEU",
+     "description": "LEUCINE"
     }
    ],
    "primary_citation": {
@@ -84614,22 +84614,22 @@
    "resolution": 2.8,
    "entities": [
     {
-     "chains": "E",
-     "refs": [],
-     "type": "Protein",
-     "description": "Single-chain variable fragment 16 (scFv16)"
-    },
-    {
-     "chains": "D",
+     "chains": "A",
      "refs": [
       {
        "db": "UniProt",
-       "accession": "P59768",
-       "key": "UniProt|P59768"
+       "accession": "P28223",
+       "key": "UniProt|P28223"
       }
      ],
      "type": "Protein",
-     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+     "description": "5-hydroxytryptamine receptor 2A"
+    },
+    {
+     "chains": "B",
+     "refs": [],
+     "type": "Protein",
+     "description": "G protein subunit q (Gi2-mini-Gq chimera)"
     },
     {
      "chains": "C",
@@ -84644,22 +84644,22 @@
      "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
     },
     {
-     "chains": "B",
-     "refs": [],
-     "type": "Protein",
-     "description": "G protein subunit q (Gi2-mini-Gq chimera)"
-    },
-    {
-     "chains": "A",
+     "chains": "D",
      "refs": [
       {
        "db": "UniProt",
-       "accession": "P28223",
-       "key": "UniProt|P28223"
+       "accession": "P59768",
+       "key": "UniProt|P59768"
       }
      ],
      "type": "Protein",
-     "description": "5-hydroxytryptamine receptor 2A"
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "E",
+     "refs": [],
+     "type": "Protein",
+     "description": "Single-chain variable fragment 16 (scFv16)"
     }
    ],
    "ligands": [
@@ -95820,40 +95820,10 @@
    "resolution": 2.9,
    "entities": [
     {
-     "chains": "C",
+     "chains": "A",
      "refs": [],
      "type": "Protein",
-     "description": "octreotide"
-    },
-    {
-     "chains": "R",
-     "refs": [
-      {
-       "db": "UniProt",
-       "accession": "P35346",
-       "key": "UniProt|P35346"
-      }
-     ],
-     "type": "Protein",
-     "description": "Somatostatin receptor type 5"
-    },
-    {
-     "chains": "G",
-     "refs": [
-      {
-       "db": "UniProt",
-       "accession": "P59768",
-       "key": "UniProt|P59768"
-      }
-     ],
-     "type": "Protein",
-     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
-    },
-    {
-     "chains": "E",
-     "refs": [],
-     "type": "Protein",
-     "description": "ScFv16"
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha"
     },
     {
      "chains": "B",
@@ -95868,10 +95838,40 @@
      "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
     },
     {
-     "chains": "A",
+     "chains": "E",
      "refs": [],
      "type": "Protein",
-     "description": "Guanine nucleotide-binding protein G(i) subunit alpha"
+     "description": "ScFv16"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P35346",
+       "key": "UniProt|P35346"
+      }
+     ],
+     "type": "Protein",
+     "description": "Somatostatin receptor type 5"
+    },
+    {
+     "chains": "C",
+     "refs": [],
+     "type": "Protein",
+     "description": "octreotide"
     }
    ],
    "primary_citation": {
@@ -96141,16 +96141,16 @@
    ],
    "ligands": [
     {
-     "ligand_id": "CLR",
-     "description": "CHOLESTEROL"
-    },
-    {
      "ligand_id": "NAG",
      "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
     },
     {
      "ligand_id": "POV",
      "description": "(2S)-3-(hexadecanoyloxy)-2-[(9Z)-octadec-9-enoyloxy]propyl 2-(trimethylammonio)ethyl phosphate"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
     },
     {
      "ligand_id": "ZN",
@@ -98787,34 +98787,10 @@
    "resolution": 2.84,
    "entities": [
     {
-     "chains": "s",
+     "chains": "7",
      "refs": [],
      "type": "Protein",
-     "description": "CCPII-S"
-    },
-    {
-     "chains": "p",
-     "refs": [],
-     "type": "Protein",
-     "description": "ACPII-5"
-    },
-    {
-     "chains": "P",
-     "refs": [],
-     "type": "Protein",
-     "description": "ACPII-6"
-    },
-    {
-     "chains": "G",
-     "refs": [],
-     "type": "Protein",
-     "description": "Photosystem II reaction center protein G"
-    },
-    {
-     "chains": "9",
-     "refs": [],
-     "type": "Protein",
-     "description": "ACPII-3"
+     "description": "ACPII-1"
     },
     {
      "chains": "8",
@@ -98823,10 +98799,34 @@
      "description": "ACPII-2"
     },
     {
-     "chains": "7",
+     "chains": "9",
      "refs": [],
      "type": "Protein",
-     "description": "ACPII-1"
+     "description": "ACPII-3"
+    },
+    {
+     "chains": "G",
+     "refs": [],
+     "type": "Protein",
+     "description": "Photosystem II reaction center protein G"
+    },
+    {
+     "chains": "p",
+     "refs": [],
+     "type": "Protein",
+     "description": "ACPII-5"
+    },
+    {
+     "chains": "s",
+     "refs": [],
+     "type": "Protein",
+     "description": "CCPII-S"
+    },
+    {
+     "chains": "P",
+     "refs": [],
+     "type": "Protein",
+     "description": "ACPII-6"
     },
     {
      "chains": "0",
@@ -98837,28 +98837,16 @@
    ],
    "ligands": [
     {
-     "ligand_id": "IHT",
-     "description": "(1~{R})-3,5,5-trimethyl-4-[(3~{E},5~{E},7~{E},9~{E},11~{E},13~{E},15~{E},17~{E})-3,7,12,16-tetramethyl-18-(2,6,6-trimethylcyclohexen-1-yl)octadeca-3,5,7,9,11,13,15,17-octaen-1-ynyl]cyclohex-3-en-1-ol"
-    },
-    {
-     "ligand_id": "II0",
-     "description": "(1~{R})-3,5,5-trimethyl-4-[(3~{E},5~{E},7~{E},9~{E},11~{E},13~{E},15~{E})-3,7,12,16-tetramethyl-18-[(4~{R})-2,6,6-trimethyl-4-oxidanyl-cyclohexen-1-yl]octadeca-3,5,7,9,11,13,15-heptaen-1,17-diynyl]cyclohex-3-en-1-ol"
-    },
-    {
-     "ligand_id": "LMG",
-     "description": "1,2-DISTEAROYL-MONOGALACTOSYL-DIGLYCERIDE"
-    },
-    {
      "ligand_id": "II3",
      "description": "(1~{R})-3,5,5-trimethyl-4-[(3~{E},5~{E},7~{E},9~{E},11~{E},13~{E},15~{E},17~{E})-3,7,12,16-tetramethyl-18-[(1~{R},4~{R})-2,6,6-trimethyl-4-oxidanyl-cyclohex-2-en-1-yl]octadeca-3,5,7,9,11,13,15,17-octaen-1-ynyl]cyclohex-3-en-1-ol"
     },
     {
-     "ligand_id": "SQD",
-     "description": "1,2-DI-O-ACYL-3-O-[6-DEOXY-6-SULFO-ALPHA-D-GLUCOPYRANOSYL]-SN-GLYCEROL"
-    },
-    {
      "ligand_id": "CLA",
      "description": "CHLOROPHYLL A"
+    },
+    {
+     "ligand_id": "SQD",
+     "description": "1,2-DI-O-ACYL-3-O-[6-DEOXY-6-SULFO-ALPHA-D-GLUCOPYRANOSYL]-SN-GLYCEROL"
     },
     {
      "ligand_id": "8CT",
@@ -98867,6 +98855,18 @@
     {
      "ligand_id": "LHG",
      "description": "1,2-DIPALMITOYL-PHOSPHATIDYL-GLYCEROLE"
+    },
+    {
+     "ligand_id": "LMG",
+     "description": "1,2-DISTEAROYL-MONOGALACTOSYL-DIGLYCERIDE"
+    },
+    {
+     "ligand_id": "II0",
+     "description": "(1~{R})-3,5,5-trimethyl-4-[(3~{E},5~{E},7~{E},9~{E},11~{E},13~{E},15~{E})-3,7,12,16-tetramethyl-18-[(4~{R})-2,6,6-trimethyl-4-oxidanyl-cyclohexen-1-yl]octadeca-3,5,7,9,11,13,15-heptaen-1,17-diynyl]cyclohex-3-en-1-ol"
+    },
+    {
+     "ligand_id": "IHT",
+     "description": "(1~{R})-3,5,5-trimethyl-4-[(3~{E},5~{E},7~{E},9~{E},11~{E},13~{E},15~{E},17~{E})-3,7,12,16-tetramethyl-18-(2,6,6-trimethylcyclohexen-1-yl)octadeca-3,5,7,9,11,13,15,17-octaen-1-ynyl]cyclohex-3-en-1-ol"
     },
     {
      "ligand_id": "KC2",
@@ -106067,12 +106067,12 @@
      "description": "SODIUM ION"
     },
     {
-     "ligand_id": "A1LX5",
-     "description": "(4S)-2-methyl-4-phenyl-3,4-dihydro-1H-isoquinolin-8-amine"
-    },
-    {
      "ligand_id": "CL",
      "description": "CHLORIDE ION"
+    },
+    {
+     "ligand_id": "A1LX5",
+     "description": "(4S)-2-methyl-4-phenyl-3,4-dihydro-1H-isoquinolin-8-amine"
     }
    ],
    "primary_citation": {
@@ -111133,28 +111133,28 @@
    ],
    "ligands": [
     {
-     "ligand_id": "A1LX7",
-     "description": "[(2R)-2-octanoyloxy-3-[oxidanyl-[(2R,3R,5S,6R)-2,3,4,5,6-pentakis(oxidanyl)cyclohexyl]oxy-phosphoryl]oxy-propyl] octanoate"
-    },
-    {
-     "ligand_id": "CLR",
-     "description": "CHOLESTEROL"
-    },
-    {
-     "ligand_id": "CL",
-     "description": "CHLORIDE ION"
-    },
-    {
-     "ligand_id": "NA",
-     "description": "SODIUM ION"
+     "ligand_id": "41U",
+     "description": "nisoxetine"
     },
     {
      "ligand_id": "PIO",
      "description": "[(2R)-2-octanoyloxy-3-[oxidanyl-[(1R,2R,3S,4R,5R,6S)-2,3,6-tris(oxidanyl)-4,5-diphosphonooxy-cyclohexyl]oxy-phosphoryl]oxy-propyl] octanoate"
     },
     {
-     "ligand_id": "41U",
-     "description": "nisoxetine"
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    },
+    {
+     "ligand_id": "CL",
+     "description": "CHLORIDE ION"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "A1LX7",
+     "description": "[(2R)-2-octanoyloxy-3-[oxidanyl-[(2R,3R,5S,6R)-2,3,4,5,6-pentakis(oxidanyl)cyclohexyl]oxy-phosphoryl]oxy-propyl] octanoate"
     }
    ],
    "primary_citation": {
@@ -111425,16 +111425,22 @@
      "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
     },
     {
-     "chains": "B",
+     "chains": "R",
      "refs": [
       {
        "db": "UniProt",
-       "accession": "P62873",
-       "key": "UniProt|P62873"
+       "accession": "P25021",
+       "key": "UniProt|P25021"
       }
      ],
      "type": "Protein",
-     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+     "description": "Histamine H2 receptor"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody-35"
     },
     {
      "chains": "G",
@@ -111449,22 +111455,16 @@
      "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
     },
     {
-     "chains": "N",
-     "refs": [],
-     "type": "Protein",
-     "description": "Nanobody-35"
-    },
-    {
-     "chains": "R",
+     "chains": "B",
      "refs": [
       {
        "db": "UniProt",
-       "accession": "P25021",
-       "key": "UniProt|P25021"
+       "accession": "P62873",
+       "key": "UniProt|P62873"
       }
      ],
      "type": "Protein",
-     "description": "Histamine H2 receptor"
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
     }
    ],
    "ligands": [
