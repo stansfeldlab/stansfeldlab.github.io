@@ -63142,6 +63142,846 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8b18": {
+  "ref": {
+   "title": "DtpB-Nb132-AF",
+   "first_published": "2023-08-09",
+   "keywords": [
+    "MFS",
+    "Proton coupled Oligopeptide Transporter",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Killer, M.",
+    "Finocchio, G.",
+    "Lei, J.",
+    "Jungnickel, K.",
+    "Kotov, V.",
+    "Steinke, J.",
+    "Bartels, K.",
+    "Strauss, J.",
+    "Dupeux, F.",
+    "Humm, A.S.",
+    "Cornaciu, I.",
+    "Marquez, J.",
+    "Pardon, E.",
+    "Steyeart, J.",
+    "Loew, C."
+   ],
+   "resolution": 2.3,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [],
+     "type": "Protein",
+     "description": "ALA-PHE"
+    },
+    {
+     "chains": "B",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody 132"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P36837",
+       "key": "UniProt|P36837"
+      }
+     ],
+     "type": "Protein",
+     "description": "Dipeptide and tripeptide permease B"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "GOL",
+     "description": "GLYCEROL"
+    },
+    {
+     "ligand_id": "D12",
+     "description": "DODECANE"
+    },
+    {
+     "ligand_id": "1PE",
+     "description": "PENTAETHYLENE GLYCOL"
+    },
+    {
+     "ligand_id": "PG4",
+     "description": "TETRAETHYLENE GLYCOL"
+    },
+    {
+     "ligand_id": "OCT",
+     "description": "N-OCTANE"
+    },
+    {
+     "ligand_id": "LMT",
+     "description": "DODECYL-BETA-D-MALTOSIDE"
+    },
+    {
+     "ligand_id": "HEX",
+     "description": "HEXANE"
+    },
+    {
+     "ligand_id": "D10",
+     "description": "DECANE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Plasticity of the binding pocket in peptide transporters underpins promiscuous substrate recognition.",
+    "journal": "Cell Rep",
+    "DOI": "10.1016/j.celrep.2023.112831",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 13,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8b19": {
+  "ref": {
+   "title": "DtpB-Nb132-AFA",
+   "first_published": "2023-08-09",
+   "keywords": [
+    "MFS",
+    "Proton coupled Oligopeptide Transporter",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Killer, M.",
+    "Finocchio, G.",
+    "Lei, J.",
+    "Jungnickel, K.",
+    "Kotov, V.",
+    "Steinke, J.",
+    "Bartels, K.",
+    "Strauss, J.",
+    "Dupeux, F.",
+    "Humm, A.S.",
+    "Cornaciu, I.",
+    "Marquez, J.",
+    "Pardon, E.",
+    "Steyeart, J.",
+    "Loew, C."
+   ],
+   "resolution": 2.45,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P36837",
+       "key": "UniProt|P36837"
+      }
+     ],
+     "type": "Protein",
+     "description": "Dipeptide and tripeptide permease B"
+    },
+    {
+     "chains": "B",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody 132"
+    },
+    {
+     "chains": "C",
+     "refs": [],
+     "type": "Protein",
+     "description": "ALA-PHE-ALA"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "LMT",
+     "description": "DODECYL-BETA-D-MALTOSIDE"
+    },
+    {
+     "ligand_id": "OCT",
+     "description": "N-OCTANE"
+    },
+    {
+     "ligand_id": "PG4",
+     "description": "TETRAETHYLENE GLYCOL"
+    },
+    {
+     "ligand_id": "1PE",
+     "description": "PENTAETHYLENE GLYCOL"
+    },
+    {
+     "ligand_id": "D12",
+     "description": "DODECANE"
+    },
+    {
+     "ligand_id": "GOL",
+     "description": "GLYCEROL"
+    },
+    {
+     "ligand_id": "D10",
+     "description": "DECANE"
+    },
+    {
+     "ligand_id": "HEX",
+     "description": "HEXANE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Plasticity of the binding pocket in peptide transporters underpins promiscuous substrate recognition.",
+    "journal": "Cell Rep",
+    "DOI": "10.1016/j.celrep.2023.112831",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 13,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8b1e": {
+  "ref": {
+   "title": "DtpB-Nb132-AQ",
+   "first_published": "2023-08-09",
+   "keywords": [
+    "MFS",
+    "Proton coupled Oligopeptide Transporter",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Killer, M.",
+    "Finocchio, G.",
+    "Lei, J.",
+    "Jungnickel, K.",
+    "Kotov, V.",
+    "Steinke, J.",
+    "Bartels, K.",
+    "Strauss, J.",
+    "Dupeux, F.",
+    "Humm, A.S.",
+    "Cornaciu, I.",
+    "Marquez, J.",
+    "Pardon, E.",
+    "Steyeart, J.",
+    "Loew, C."
+   ],
+   "resolution": 2.47,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [],
+     "type": "Protein",
+     "description": "ALA-GLN"
+    },
+    {
+     "chains": "B",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody 132"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P36837",
+       "key": "UniProt|P36837"
+      }
+     ],
+     "type": "Protein",
+     "description": "Dipeptide and tripeptide permease B"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "GOL",
+     "description": "GLYCEROL"
+    },
+    {
+     "ligand_id": "D12",
+     "description": "DODECANE"
+    },
+    {
+     "ligand_id": "1PE",
+     "description": "PENTAETHYLENE GLYCOL"
+    },
+    {
+     "ligand_id": "PG4",
+     "description": "TETRAETHYLENE GLYCOL"
+    },
+    {
+     "ligand_id": "OCT",
+     "description": "N-OCTANE"
+    },
+    {
+     "ligand_id": "LMT",
+     "description": "DODECYL-BETA-D-MALTOSIDE"
+    },
+    {
+     "ligand_id": "HEX",
+     "description": "HEXANE"
+    },
+    {
+     "ligand_id": "D10",
+     "description": "DECANE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Plasticity of the binding pocket in peptide transporters underpins promiscuous substrate recognition.",
+    "journal": "Cell Rep",
+    "DOI": "10.1016/j.celrep.2023.112831",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 13,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8b1h": {
+  "ref": {
+   "title": "DtpB-Nb132-KV",
+   "first_published": "2023-08-09",
+   "keywords": [
+    "MFS",
+    "Proton coupled Oligopeptide Transporter",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Killer, M.",
+    "Finocchio, G.",
+    "Lei, J.",
+    "Jungnickel, K.",
+    "Kotov, V.",
+    "Steinke, J.",
+    "Bartels, K.",
+    "Strauss, J.",
+    "Dupeux, F.",
+    "Humm, A.S.",
+    "Cornaciu, I.",
+    "Marquez, J.",
+    "Pardon, E.",
+    "Steyeart, J.",
+    "Loew, C."
+   ],
+   "resolution": 2.6,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [],
+     "type": "Protein",
+     "description": "LYS-VAL"
+    },
+    {
+     "chains": "B",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody 132"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P36837",
+       "key": "UniProt|P36837"
+      }
+     ],
+     "type": "Protein",
+     "description": "Dipeptide and tripeptide permease B"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "GOL",
+     "description": "GLYCEROL"
+    },
+    {
+     "ligand_id": "D12",
+     "description": "DODECANE"
+    },
+    {
+     "ligand_id": "1PE",
+     "description": "PENTAETHYLENE GLYCOL"
+    },
+    {
+     "ligand_id": "PG4",
+     "description": "TETRAETHYLENE GLYCOL"
+    },
+    {
+     "ligand_id": "OCT",
+     "description": "N-OCTANE"
+    },
+    {
+     "ligand_id": "LMT",
+     "description": "DODECYL-BETA-D-MALTOSIDE"
+    },
+    {
+     "ligand_id": "HEX",
+     "description": "HEXANE"
+    },
+    {
+     "ligand_id": "D10",
+     "description": "DECANE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Plasticity of the binding pocket in peptide transporters underpins promiscuous substrate recognition.",
+    "journal": "Cell Rep",
+    "DOI": "10.1016/j.celrep.2023.112831",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 13,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8b1i": {
+  "ref": {
+   "title": "DtpB-Nb132-MS",
+   "first_published": "2023-08-09",
+   "keywords": [
+    "MFS",
+    "Proton coupled Oligopeptide Transporter",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Killer, M.",
+    "Finocchio, G.",
+    "Lei, J.",
+    "Jungnickel, K.",
+    "Kotov, V.",
+    "Steinke, J.",
+    "Bartels, K.",
+    "Strauss, J.",
+    "Dupeux, F.",
+    "Humm, A.S.",
+    "Cornaciu, I.",
+    "Marquez, J.",
+    "Pardon, E.",
+    "Steyeart, J.",
+    "Loew, C."
+   ],
+   "resolution": 2.55,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [],
+     "type": "Protein",
+     "description": "MET-SER"
+    },
+    {
+     "chains": "B",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody 132"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P36837",
+       "key": "UniProt|P36837"
+      }
+     ],
+     "type": "Protein",
+     "description": "Dipeptide and tripeptide permease B"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "OCT",
+     "description": "N-OCTANE"
+    },
+    {
+     "ligand_id": "D10",
+     "description": "DECANE"
+    },
+    {
+     "ligand_id": "HEX",
+     "description": "HEXANE"
+    },
+    {
+     "ligand_id": "GOL",
+     "description": "GLYCEROL"
+    },
+    {
+     "ligand_id": "D12",
+     "description": "DODECANE"
+    },
+    {
+     "ligand_id": "1PE",
+     "description": "PENTAETHYLENE GLYCOL"
+    },
+    {
+     "ligand_id": "PG4",
+     "description": "TETRAETHYLENE GLYCOL"
+    },
+    {
+     "ligand_id": "LMT",
+     "description": "DODECYL-BETA-D-MALTOSIDE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Plasticity of the binding pocket in peptide transporters underpins promiscuous substrate recognition.",
+    "journal": "Cell Rep",
+    "DOI": "10.1016/j.celrep.2023.112831",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 13,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8b1j": {
+  "ref": {
+   "title": "DtpB-Nb132-SL",
+   "first_published": "2023-08-09",
+   "keywords": [
+    "MFS",
+    "Proton coupled Oligopeptide Transporter",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Killer, M.",
+    "Finocchio, G.",
+    "Lei, J.",
+    "Jungnickel, K.",
+    "Kotov, V.",
+    "Steinke, J.",
+    "Bartels, K.",
+    "Strauss, J.",
+    "Dupeux, F.",
+    "Humm, A.S.",
+    "Cornaciu, I.",
+    "Marquez, J.",
+    "Pardon, E.",
+    "Steyeart, J.",
+    "Loew, C."
+   ],
+   "resolution": 2.67,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [],
+     "type": "Protein",
+     "description": "SER-LEU"
+    },
+    {
+     "chains": "B",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody 132"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P36837",
+       "key": "UniProt|P36837"
+      }
+     ],
+     "type": "Protein",
+     "description": "Dipeptide and tripeptide permease B"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "LMT",
+     "description": "DODECYL-BETA-D-MALTOSIDE"
+    },
+    {
+     "ligand_id": "OCT",
+     "description": "N-OCTANE"
+    },
+    {
+     "ligand_id": "PG4",
+     "description": "TETRAETHYLENE GLYCOL"
+    },
+    {
+     "ligand_id": "1PE",
+     "description": "PENTAETHYLENE GLYCOL"
+    },
+    {
+     "ligand_id": "D12",
+     "description": "DODECANE"
+    },
+    {
+     "ligand_id": "GOL",
+     "description": "GLYCEROL"
+    },
+    {
+     "ligand_id": "D10",
+     "description": "DECANE"
+    },
+    {
+     "ligand_id": "HEX",
+     "description": "HEXANE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Plasticity of the binding pocket in peptide transporters underpins promiscuous substrate recognition.",
+    "journal": "Cell Rep",
+    "DOI": "10.1016/j.celrep.2023.112831",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 13,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8b1k": {
+  "ref": {
+   "title": "DtpB-Nb132-NV",
+   "first_published": "2023-08-09",
+   "keywords": [
+    "MFS",
+    "Proton coupled Oligopeptide Transporter",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Killer, M.",
+    "Finocchio, G.",
+    "Lei, J.",
+    "Jungnickel, K.",
+    "Kotov, V.",
+    "Steinke, J.",
+    "Bartels, K.",
+    "Strauss, J.",
+    "Dupeux, F.",
+    "Humm, A.S.",
+    "Cornaciu, I.",
+    "Marquez, J.",
+    "Pardon, E.",
+    "Steyeart, J.",
+    "Loew, C."
+   ],
+   "resolution": 2.8,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [],
+     "type": "Protein",
+     "description": "ASN-VAL"
+    },
+    {
+     "chains": "B",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody 132"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P36837",
+       "key": "UniProt|P36837"
+      }
+     ],
+     "type": "Protein",
+     "description": "Dipeptide and tripeptide permease B"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "OCT",
+     "description": "N-OCTANE"
+    },
+    {
+     "ligand_id": "PG4",
+     "description": "TETRAETHYLENE GLYCOL"
+    },
+    {
+     "ligand_id": "1PE",
+     "description": "PENTAETHYLENE GLYCOL"
+    },
+    {
+     "ligand_id": "D12",
+     "description": "DODECANE"
+    },
+    {
+     "ligand_id": "D10",
+     "description": "DECANE"
+    },
+    {
+     "ligand_id": "HEX",
+     "description": "HEXANE"
+    },
+    {
+     "ligand_id": "GOL",
+     "description": "GLYCEROL"
+    },
+    {
+     "ligand_id": "LMT",
+     "description": "DODECYL-BETA-D-MALTOSIDE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Plasticity of the binding pocket in peptide transporters underpins promiscuous substrate recognition.",
+    "journal": "Cell Rep",
+    "DOI": "10.1016/j.celrep.2023.112831",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 13,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8b21": {
   "ref": {
    "title": "Time-resolved structure of K+-dependent Na+-PPase from Thermotoga maritima 0-60-seconds post reaction initiation with Na+",
@@ -63490,6 +64330,213 @@
     "chainID": "B",
     "type": "membrane spanning",
     "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8b4i": {
+  "ref": {
+   "title": "Cryo-EM structure of the Neurospora crassa TOM core complex at 3.3 angstrom",
+   "first_published": "2023-08-09",
+   "keywords": [
+    "Complex",
+    "outer membrane",
+    "mitochondria",
+    "membrane protein",
+    "TOM",
+    "translocase",
+    "neurospora crassa"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Ornelas, P.",
+    "Kuehlbrandt, W."
+   ],
+   "resolution": 3.32,
+   "entities": [
+    {
+     "chains": "I,J",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9C1J0",
+       "key": "UniProt|Q9C1J0"
+      }
+     ],
+     "type": "Protein",
+     "description": "TOM7"
+    },
+    {
+     "chains": "G,H",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9C1J1",
+       "key": "UniProt|Q9C1J1"
+      }
+     ],
+     "type": "Protein",
+     "description": "TOM6"
+    },
+    {
+     "chains": "E,F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "F5HBE8",
+       "key": "UniProt|F5HBE8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Translocase of outer mitochondrial membrane subunit 5"
+    },
+    {
+     "chains": "C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q07335",
+       "key": "UniProt|Q07335"
+      }
+     ],
+     "type": "Protein",
+     "description": "Mitochondrial import receptor subunit Tom22"
+    },
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P24391",
+       "key": "UniProt|P24391"
+      }
+     ],
+     "type": "Protein",
+     "description": "Mitochondrial import receptor subunit Tom40"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PLC",
+     "description": "DIUNDECYL PHOSPHATIDYL CHOLINE"
+    },
+    {
+     "ligand_id": "DU0",
+     "description": "2-[2-[(1~{S},2~{S},4~{S},5'~{R},6~{R},7~{S},8~{R},9~{S},12~{S},13~{R},16~{S})-5',7,9,13-tetramethylspiro[5-oxapentacyclo[10.8.0.0^{2,9}.0^{4,8}.0^{13,18}]icos-18-ene-6,2'-oxane]-16-yl]oxyethyl]propane-1,3-diol"
+    }
+   ],
+   "primary_citation": {
+    "title": "Two conformations of the Tom20 preprotein receptor in the TOM holo complex.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2301447120",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "I"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "J"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 19,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 19,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "I",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "J",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -89664,6 +90711,284 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8jbk": {
+  "ref": {
+   "title": "Crystal structure of Na+,K+-ATPase in the E1.3Na+ state",
+   "first_published": "2023-08-09",
+   "keywords": [
+    "ion pump",
+    "P-type ATPase",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Kanai, R.",
+    "Vilsen, B.",
+    "Cornelius, F.",
+    "Toyoshima, C."
+   ],
+   "resolution": 2.8,
+   "entities": [
+    {
+     "chains": "E,G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q58K79",
+       "key": "UniProt|Q58K79"
+      }
+     ],
+     "type": "Protein",
+     "description": "FXYD domain-containing ion transport regulator"
+    },
+    {
+     "chains": "B,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P05027",
+       "key": "UniProt|P05027"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium/potassium-transporting ATPase subunit beta-1"
+    },
+    {
+     "chains": "A,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P05024",
+       "key": "UniProt|P05024"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium/potassium-transporting ATPase subunit alpha"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    },
+    {
+     "ligand_id": "MN",
+     "description": "MANGANESE (II) ION"
+    },
+    {
+     "ligand_id": "DMU",
+     "description": "DECYL-BETA-D-MALTOPYRANOSIDE"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "PCW",
+     "description": "1,2-DIOLEOYL-SN-GLYCERO-3-PHOSPHOCHOLINE"
+    },
+    {
+     "ligand_id": "PC1",
+     "description": "1,2-DIACYL-SN-GLYCERO-3-PHOSPHOCHOLINE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Crystal structures of Na + ,K + -ATPase reveal the mechanism that converts the K + -bound form to Na + -bound form and opens and closes the cytoplasmic gate.",
+    "journal": "Febs Lett.",
+    "DOI": "10.1002/1873-3468.14689",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "G"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "G",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8jbm": {
+  "ref": {
+   "title": "Crystal structure of Na+,K+-ATPase in the E1.Mn2+ state",
+   "first_published": "2023-08-09",
+   "keywords": [
+    "ion pump",
+    "P-type ATPase",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Kanai, R.",
+    "Vilsen, B.",
+    "Cornelius, F.",
+    "Toyoshima, C."
+   ],
+   "resolution": 2.9,
+   "entities": [
+    {
+     "chains": "E,G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q58K79",
+       "key": "UniProt|Q58K79"
+      }
+     ],
+     "type": "Protein",
+     "description": "FXYD domain-containing ion transport regulator"
+    },
+    {
+     "chains": "B,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P05027",
+       "key": "UniProt|P05027"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium/potassium-transporting ATPase subunit beta-1"
+    },
+    {
+     "chains": "A,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P05024",
+       "key": "UniProt|P05024"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium/potassium-transporting ATPase subunit alpha"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "PCW",
+     "description": "1,2-DIOLEOYL-SN-GLYCERO-3-PHOSPHOCHOLINE"
+    },
+    {
+     "ligand_id": "PC1",
+     "description": "1,2-DIACYL-SN-GLYCERO-3-PHOSPHOCHOLINE"
+    },
+    {
+     "ligand_id": "MN",
+     "description": "MANGANESE (II) ION"
+    },
+    {
+     "ligand_id": "DMU",
+     "description": "DECYL-BETA-D-MALTOPYRANOSIDE"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Crystal structures of Na + ,K + -ATPase reveal the mechanism that converts the K + -bound form to Na + -bound form and opens and closes the cytoplasmic gate.",
+    "journal": "Febs Lett.",
+    "DOI": "10.1002/1873-3468.14689",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "G"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "G",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8jc0": {
   "ref": {
    "title": "V gamma9 V delta2 TCR and CD3 complex in LMNG",
@@ -94824,6 +96149,238 @@
     "chainID": "C",
     "type": "membrane spanning",
     "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8jpb": {
+  "ref": {
+   "title": "cryo-EM structure of NTSR1-GRK2-Galpha(q) complexes 1",
+   "first_published": "2023-08-09",
+   "keywords": [
+    "Biased signaling",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Duan, J.",
+    "Liu, H.",
+    "Zhao, F.",
+    "Yuan, Q.",
+    "Ji, Y.",
+    "Xu, H.E."
+   ],
+   "resolution": 3.07,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P30989",
+       "key": "UniProt|P30989"
+      }
+     ],
+     "type": "Protein",
+     "description": "Neurotensin receptor type 1"
+    },
+    {
+     "chains": "Q",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P50148",
+       "key": "UniProt|P50148"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(q) subunit alpha"
+    },
+    {
+     "chains": "L",
+     "refs": [],
+     "type": "Protein",
+     "description": "NTS(8-13)"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P21146",
+       "key": "UniProt|P21146"
+      }
+     ],
+     "type": "Protein",
+     "description": "Beta-adrenergic receptor kinase 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "SRW",
+     "description": "2-[{2-(1-fluorocyclopropyl)-4-[4-(2-methoxyphenyl)piperidin-1-yl]quinazolin-6-yl}(methyl)amino]ethan-1-ol"
+    },
+    {
+     "ligand_id": "ALF",
+     "description": "TETRAFLUOROALUMINATE ION"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "GDP",
+     "description": "GUANOSINE-5'-DIPHOSPHATE"
+    },
+    {
+     "ligand_id": "STU",
+     "description": "STAUROSPORINE"
+    }
+   ],
+   "primary_citation": {
+    "title": "GPCR activation and GRK2 assembly by a biased intracellular agonist.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-023-06395-9",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8jpc": {
+  "ref": {
+   "title": "cryo-EM structure of NTSR1-GRK2-Galpha(q) complexes 2",
+   "first_published": "2023-08-09",
+   "keywords": [
+    "Biased signaling",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Duan, J.",
+    "Liu, H.",
+    "Zhao, F.",
+    "Yuan, Q.",
+    "Ji, Y.",
+    "Xu, H.E."
+   ],
+   "resolution": 3.07,
+   "entities": [
+    {
+     "chains": "Q",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P50148",
+       "key": "UniProt|P50148"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(q) subunit alpha"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P21146",
+       "key": "UniProt|P21146"
+      }
+     ],
+     "type": "Protein",
+     "description": "Beta-adrenergic receptor kinase 1"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P30989",
+       "key": "UniProt|P30989"
+      }
+     ],
+     "type": "Protein",
+     "description": "Neurotensin receptor type 1"
+    },
+    {
+     "chains": "L",
+     "refs": [],
+     "type": "Protein",
+     "description": "NTS(8-13)"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ALF",
+     "description": "TETRAFLUOROALUMINATE ION"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "GDP",
+     "description": "GUANOSINE-5'-DIPHOSPHATE"
+    },
+    {
+     "ligand_id": "STU",
+     "description": "STAUROSPORINE"
+    },
+    {
+     "ligand_id": "SRW",
+     "description": "2-[{2-(1-fluorocyclopropyl)-4-[4-(2-methoxyphenyl)piperidin-1-yl]quinazolin-6-yl}(methyl)amino]ethan-1-ol"
+    }
+   ],
+   "primary_citation": {
+    "title": "GPCR activation and GRK2 assembly by a biased intracellular agonist.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-023-06395-9",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
     "tm_beta": 0,
     "source": "screen"
    }
