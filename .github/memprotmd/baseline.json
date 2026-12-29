@@ -94266,6 +94266,232 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8uo3": {
+  "ref": {
+   "title": "CryoEM structure of beta-2-adrenergic receptor in complex with GTP-bound Gs heterotrimer (Class S)",
+   "first_published": "2024-03-06",
+   "keywords": [
+    "GPCR",
+    "Adrenergic",
+    "Receptor",
+    "G protein",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Papasergi-Scott, M.M.",
+    "Skiniotis, G."
+   ],
+   "resolution": 3.5,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P07550",
+       "key": "UniProt|P07550"
+      }
+     ],
+     "type": "Protein",
+     "description": "Beta-2 adrenergic receptor"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "GTP",
+     "description": "GUANOSINE-5'-TRIPHOSPHATE"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "G1I",
+     "description": "(5R,6R)-6-(methylamino)-5,6,7,8-tetrahydronaphthalene-1,2,5-triol"
+    }
+   ],
+   "primary_citation": {
+    "title": "Time-resolved cryo-EM of G-protein activation by a GPCR.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-024-07153-1",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8uo4": {
+  "ref": {
+   "title": "CryoEM structure of beta-2-adrenergic receptor in complex with GTP-bound Gs heterotrimer (Class T)",
+   "first_published": "2024-03-06",
+   "keywords": [
+    "GPCR",
+    "Adrenergic",
+    "Receptor",
+    "G protein",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Papasergi-Scott, M.M.",
+    "Skiniotis, G."
+   ],
+   "resolution": 4.0,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P07550",
+       "key": "UniProt|P07550"
+      }
+     ],
+     "type": "Protein",
+     "description": "Beta-2 adrenergic receptor"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "GTP",
+     "description": "GUANOSINE-5'-TRIPHOSPHATE"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "G1I",
+     "description": "(5R,6R)-6-(methylamino)-5,6,7,8-tetrahydronaphthalene-1,2,5-triol"
+    }
+   ],
+   "primary_citation": {
+    "title": "Time-resolved cryo-EM of G-protein activation by a GPCR.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-024-07153-1",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8uo8": {
   "ref": {
    "title": "Structure of synaptic vesicle protein 2B with padsevonil",
@@ -108386,6 +108612,242 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8x79": {
+  "ref": {
+   "title": "MRE-269 bound Prostacyclin Receptor G protein complex",
+   "first_published": "2024-03-06",
+   "keywords": [
+    "Agonist",
+    "Complex",
+    "lipid receptor",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wang, J.J.",
+    "Jin, S.",
+    "Zhang, H.",
+    "Xu, Y.",
+    "Hu, W.",
+    "Jiang, Y.",
+    "Chen, C.",
+    "Wang, D.W.",
+    "Xu, H.E.",
+    "Wu, C."
+   ],
+   "resolution": 2.41,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P43119",
+       "key": "UniProt|P43119"
+      }
+     ],
+     "type": "Protein",
+     "description": "Prostacyclin receptor"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody35"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short,GNAS complex locus,GNAS complex locus"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "Y9Q",
+     "description": "2-[4-[(5,6-diphenylpyrazin-2-yl)-propan-2-yl-amino]butoxy]ethanoic acid"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular recognition and activation of the prostacyclin receptor by anti-pulmonary arterial hypertension drugs.",
+    "journal": "Sci Adv",
+    "DOI": "10.1126/sciadv.adk5184",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8x7a": {
+  "ref": {
+   "title": "Treprostinil bound Prostacyclin Receptor G protein complex",
+   "first_published": "2024-03-06",
+   "keywords": [
+    "Agonist",
+    "Complex",
+    "lipid receptor",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wang, J.J.",
+    "Jin, S.",
+    "Zhang, H.",
+    "Xu, Y.",
+    "Hu, W.",
+    "Jiang, Y.",
+    "Chen, C.",
+    "Wang, D.W.",
+    "Xu, H.E.",
+    "Wu, C."
+   ],
+   "resolution": 2.56,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P43119",
+       "key": "UniProt|P43119"
+      }
+     ],
+     "type": "Protein",
+     "description": "Prostacyclin receptor"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody35"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short,GNAS complex locus"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "Y9J",
+     "description": "Treprostinil"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular recognition and activation of the prostacyclin receptor by anti-pulmonary arterial hypertension drugs.",
+    "journal": "Sci Adv",
+    "DOI": "10.1126/sciadv.adk5184",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8x8n": {
   "ref": {
    "title": "Cryo-EM structure of the octreotide-bound Somatostatin receptor 5-Gi protein complex",
@@ -112024,6 +112486,118 @@
    }
   ],
   "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8xmn": {
+  "ref": {
+   "title": "Voltage-gated sodium channel Nav1.7 variant M2",
+   "first_published": "2024-03-06",
+   "keywords": [
+    "Voltage-gated sodium channel",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Yan, N.",
+    "Li, Z.",
+    "Wu, Q.",
+    "Huang, G."
+   ],
+   "resolution": 3.37,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O60939",
+       "key": "UniProt|O60939"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium channel subunit beta-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q07699",
+       "key": "UniProt|Q07699"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium channel subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q15858",
+       "key": "UniProt|Q15858"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium channel protein type 9 subunit alpha"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PCW",
+     "description": "1,2-DIOLEOYL-SN-GLYCERO-3-PHOSPHOCHOLINE"
+    },
+    {
+     "ligand_id": "LPE",
+     "description": "1-O-OCTADECYL-SN-GLYCERO-3-PHOSPHOCHOLINE"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Dissection of the structure-function relationship of Na v channels.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2322899121",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 24,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
