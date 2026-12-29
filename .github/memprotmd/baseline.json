@@ -62531,6 +62531,79 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8irj": {
+  "ref": {
+   "title": "Cryo-EM structure of an orphan GPCR",
+   "first_published": "2024-09-18",
+   "keywords": [
+    "GPCR",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Yun, Y.",
+    "Jeong, H.",
+    "Lee, H.H."
+   ],
+   "resolution": 3.49,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q6PRD1",
+       "key": "UniProt|Q6PRD1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Probable G-protein coupled receptor 179"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of human class C orphan GPCR GPR179 involved in visual processing.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-52584-z",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8jc8": {
   "ref": {
    "title": "Cryo-EM structure of the LH1 complex from thermochromatium tepidum",
@@ -70623,6 +70696,90 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8s6j": {
+  "ref": {
+   "title": "NavMs in complex with riluzole",
+   "first_published": "2024-09-18",
+   "keywords": [
+    "Voltage-Gated Sodium Channel",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Hollingworth, D.",
+    "Sula, A.",
+    "Mykhaylyk, V.",
+    "Wallace, B.A."
+   ],
+   "resolution": 2.15,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0L5S6",
+       "key": "UniProt|A0L5S6"
+      }
+     ],
+     "type": "Protein",
+     "description": "Ion transport protein"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    },
+    {
+     "ligand_id": "657",
+     "description": "6-(trifluoromethoxy)-1,3-benzothiazol-2-amine"
+    },
+    {
+     "ligand_id": "2CV",
+     "description": "HEGA-10"
+    },
+    {
+     "ligand_id": "PG6",
+     "description": "1-(2-METHOXY-ETHOXY)-2-{2-[2-(2-METHOXY-ETHOXY]-ETHOXY}-ETHANE"
+    },
+    {
+     "ligand_id": "CL",
+     "description": "CHLORIDE ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for the rescue of hyperexcitable cells by the amyotrophic lateral sclerosis drug Riluzole.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-52539-4",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8sa0": {
   "ref": {
    "title": "CryoEM structure of P-Glycoprotein in occluded closed state under continuous turnover conditions with verapamil",
@@ -72292,6 +72449,666 @@
    }
   ],
   "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8u54": {
+  "ref": {
+   "title": "The mTORC1 cholesterol sensor LYCHOS (GPR155)",
+   "first_published": "2024-09-18",
+   "keywords": [
+    "PIN-FORMED",
+    "GPCR",
+    "Cholesterol",
+    "auxin",
+    "transporter",
+    "cell-growth",
+    "mTORC1",
+    "cancer",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Bayly-Jones, C.",
+    "Lupton, C.J.",
+    "Ellisdon, A.M."
+   ],
+   "resolution": 2.65,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q7Z3F1",
+       "key": "UniProt|Q7Z3F1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Integral membrane protein GPR155"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "LYCHOS is a human hybrid of a plant-like PIN transporter and a GPCR.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-024-08012-9",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 17,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 17,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8u56": {
+  "ref": {
+   "title": "The mTORC1 cholesterol sensor LYCHOS (GPR155)",
+   "first_published": "2024-09-18",
+   "keywords": [
+    "PIN-FORMED",
+    "GPCR",
+    "Cholesterol",
+    "auxin",
+    "transporter",
+    "cell-growth",
+    "mTORC1",
+    "cancer",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Bayly-Jones, C.",
+    "Lupton, C.J.",
+    "Ellisdon, A.M."
+   ],
+   "resolution": 2.75,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q7Z3F1",
+       "key": "UniProt|Q7Z3F1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Integral membrane protein GPR155"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "Y01",
+     "description": "CHOLESTEROL HEMISUCCINATE"
+    },
+    {
+     "ligand_id": "LMN",
+     "description": "Lauryl Maltose Neopentyl Glycol"
+    }
+   ],
+   "primary_citation": {
+    "title": "LYCHOS is a human hybrid of a plant-like PIN transporter and a GPCR.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-024-08012-9",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 17,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 17,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8u58": {
+  "ref": {
+   "title": "The mTORC1 cholesterol sensor LYCHOS (GPR155) with tryptophan",
+   "first_published": "2024-09-18",
+   "keywords": [
+    "PIN-FORMED",
+    "GPCR",
+    "Cholesterol",
+    "auxin",
+    "transporter",
+    "cell-growth",
+    "mTORC1",
+    "cancer",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Bayly-Jones, C.",
+    "Lupton, C.J.",
+    "Ellisdon, A.M."
+   ],
+   "resolution": 2.45,
+   "entities": [
+    {
+     "chains": "A,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q7Z3F1",
+       "key": "UniProt|Q7Z3F1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Integral membrane protein GPR155"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "LYCHOS is a human hybrid of a plant-like PIN transporter and a GPCR.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-024-08012-9",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 17,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 17,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8u5c": {
+  "ref": {
+   "title": "The mTORC1 cholesterol sensor LYCHOS (GPR155) with cholesterol",
+   "first_published": "2024-09-18",
+   "keywords": [
+    "PIN-FORMED",
+    "GPCR",
+    "Cholesterol",
+    "auxin",
+    "transporter",
+    "cell-growth",
+    "mTORC1",
+    "cancer",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Bayly-Jones, C.",
+    "Lupton, C.J.",
+    "Ellisdon, A.M."
+   ],
+   "resolution": 2.68,
+   "entities": [
+    {
+     "chains": "E,F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q7Z3F1",
+       "key": "UniProt|Q7Z3F1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Integral membrane protein GPR155"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "Y01",
+     "description": "CHOLESTEROL HEMISUCCINATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "LYCHOS is a human hybrid of a plant-like PIN transporter and a GPCR.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-024-08012-9",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 17,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 17,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8u5n": {
+  "ref": {
+   "title": "The mTORC1 cholesterol sensor LYCHOS (GPR155) - monomer with auxin",
+   "first_published": "2024-09-18",
+   "keywords": [
+    "PIN-FORMED",
+    "GPCR",
+    "Cholesterol",
+    "auxin",
+    "transporter",
+    "cell-growth",
+    "mTORC1",
+    "cancer",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Bayly-Jones, C.",
+    "Lupton, C.J.",
+    "Ellisdon, A.M."
+   ],
+   "resolution": 3.0,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q7Z3F1",
+       "key": "UniProt|Q7Z3F1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Integral membrane protein GPR155"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "IAC",
+     "description": "1H-INDOL-3-YLACETIC ACID"
+    }
+   ],
+   "primary_citation": {
+    "title": "LYCHOS is a human hybrid of a plant-like PIN transporter and a GPCR.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-024-08012-9",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 17,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8u5q": {
+  "ref": {
+   "title": "The mTORC1 cholesterol sensor LYCHOS (GPR155) - dimer with auxin",
+   "first_published": "2024-09-18",
+   "keywords": [
+    "PIN-FORMED",
+    "GPCR",
+    "Cholesterol",
+    "auxin",
+    "transporter",
+    "cell-growth",
+    "mTORC1",
+    "cancer",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Bayly-Jones, C.",
+    "Lupton, C.J.",
+    "Ellisdon, A.M."
+   ],
+   "resolution": 2.4,
+   "entities": [
+    {
+     "chains": "A,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q7Z3F1",
+       "key": "UniProt|Q7Z3F1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Integral membrane protein GPR155"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "IAC",
+     "description": "1H-INDOL-3-YLACETIC ACID"
+    }
+   ],
+   "primary_citation": {
+    "title": "LYCHOS is a human hybrid of a plant-like PIN transporter and a GPCR.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-024-08012-9",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 13,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 13,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8u5v": {
+  "ref": {
+   "title": "The mTORC1 cholesterol sensor LYCHOS (GPR155) - auxin bound, closed state",
+   "first_published": "2024-09-18",
+   "keywords": [
+    "PIN-FORMED",
+    "GPCR",
+    "Cholesterol",
+    "auxin",
+    "transporter",
+    "cell-growth",
+    "mTORC1",
+    "cancer",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Bayly-Jones, C.",
+    "Lupton, C.J.",
+    "Ellisdon, A.M."
+   ],
+   "resolution": 2.77,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q7Z3F1",
+       "key": "UniProt|Q7Z3F1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Integral membrane protein GPR155"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "IAC",
+     "description": "1H-INDOL-3-YLACETIC ACID"
+    },
+    {
+     "ligand_id": "Y01",
+     "description": "CHOLESTEROL HEMISUCCINATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "LYCHOS is a human hybrid of a plant-like PIN transporter and a GPCR.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-024-08012-9",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 15,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8u5x": {
+  "ref": {
+   "title": "The mTORC1 cholesterol sensor LYCHOS (GPR155) - auxin bound, open state",
+   "first_published": "2024-09-18",
+   "keywords": [
+    "PIN-FORMED",
+    "GPCR",
+    "Cholesterol",
+    "auxin",
+    "transporter",
+    "cell-growth",
+    "mTORC1",
+    "cancer",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Bayly-Jones, C.",
+    "Lupton, C.J.",
+    "Ellisdon, A.M."
+   ],
+   "resolution": 2.79,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q7Z3F1",
+       "key": "UniProt|Q7Z3F1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Integral membrane protein GPR155"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "IAC",
+     "description": "1H-INDOL-3-YLACETIC ACID"
+    }
+   ],
+   "primary_citation": {
+    "title": "LYCHOS is a human hybrid of a plant-like PIN transporter and a GPCR.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-024-08012-9",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 17,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -78510,6 +79327,369 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8wd9": {
+  "ref": {
+   "title": "Cryo-EM structure of Mycobacterium tuberculosis DppABCD in apo form",
+   "first_published": "2024-09-18",
+   "keywords": [
+    "DppABCD",
+    "ABC importer",
+    "Mycobacterium tuberculosis",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Hu, T.",
+    "Zhang, B.",
+    "Rao, Z."
+   ],
+   "resolution": 3.35,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "I6X811",
+       "key": "UniProt|I6X811"
+      }
+     ],
+     "type": "Protein",
+     "description": "Probable periplasmic dipeptide-binding lipoprotein DppA"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "I6Y482",
+       "key": "UniProt|I6Y482"
+      }
+     ],
+     "type": "Protein",
+     "description": "Probable dipeptide-transport ATP-binding protein ABC transporter DppD"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "L0TEV4",
+       "key": "UniProt|L0TEV4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Probable dipeptide-transport integral membrane protein ABC transporter DppC"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "I6YGV9",
+       "key": "UniProt|I6YGV9"
+      }
+     ],
+     "type": "Protein",
+     "description": "Probable dipeptide-transport integral membrane protein ABC transporter DppB"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "9XX",
+     "description": "(2S)-1-(hexadecanoyloxy)propan-2-yl (10S)-10-methyloctadecanoate"
+    },
+    {
+     "ligand_id": "PLM",
+     "description": "PALMITIC ACID"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of Mycobacterium tuberculosis DppABCD in apo form",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8wda": {
+  "ref": {
+   "title": "Cryo-EM structure of the substrate-bound DppABCD complex",
+   "first_published": "2024-09-18",
+   "keywords": [
+    "DppABCD",
+    "ABC importer",
+    "Mycobacterium tuberculosis",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Hu, T.",
+    "Zhang, B.",
+    "Rao, Z."
+   ],
+   "resolution": 3.26,
+   "entities": [
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "I6Y482",
+       "key": "UniProt|I6Y482"
+      }
+     ],
+     "type": "Protein",
+     "description": "Probable dipeptide-transport ATP-binding protein ABC transporter DppD"
+    },
+    {
+     "chains": "E",
+     "refs": [],
+     "type": "Protein",
+     "description": "tetrapeptide"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "L0TEV4",
+       "key": "UniProt|L0TEV4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Probable dipeptide-transport integral membrane protein ABC transporter DppC"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "I6YGV9",
+       "key": "UniProt|I6YGV9"
+      }
+     ],
+     "type": "Protein",
+     "description": "Probable dipeptide-transport integral membrane protein ABC transporter DppB"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "I6X811",
+       "key": "UniProt|I6X811"
+      }
+     ],
+     "type": "Protein",
+     "description": "Probable periplasmic dipeptide-binding lipoprotein DppA"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "9XX",
+     "description": "(2S)-1-(hexadecanoyloxy)propan-2-yl (10S)-10-methyloctadecanoate"
+    },
+    {
+     "ligand_id": "PLM",
+     "description": "PALMITIC ACID"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of  the substrate-bound DppABCD complex",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8wdb": {
+  "ref": {
+   "title": "Cryo-EM structure of the ATP-bound DppABCD complex",
+   "first_published": "2024-09-18",
+   "keywords": [
+    "DppABCD",
+    "ABC importer",
+    "Mycobacterium tuberculosis",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Hu, T.",
+    "Zhang, B.",
+    "Rao, Z."
+   ],
+   "resolution": 2.86,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "I6X811",
+       "key": "UniProt|I6X811"
+      }
+     ],
+     "type": "Protein",
+     "description": "Probable periplasmic dipeptide-binding lipoprotein DppA"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "L0TEV4",
+       "key": "UniProt|L0TEV4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Probable dipeptide-transport integral membrane protein ABC transporter DppC"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "I6YGV9",
+       "key": "UniProt|I6YGV9"
+      }
+     ],
+     "type": "Protein",
+     "description": "Probable dipeptide-transport integral membrane protein ABC transporter DppB"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "I6Y482",
+       "key": "UniProt|I6Y482"
+      }
+     ],
+     "type": "Protein",
+     "description": "Probable dipeptide-transport ATP-binding protein ABC transporter DppD"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ATP",
+     "description": "ADENOSINE-5'-TRIPHOSPHATE"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of the ATP-bound DppABCD complex",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8wfs": {
   "ref": {
    "title": "Cryo-EM structure of GPIb-IX Complex",
@@ -81986,6 +83166,121 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8xfc": {
+  "ref": {
+   "title": "Cryo-EM structure of the ATP-bound Mtb DppABCD with the D445A mutation of DppA",
+   "first_published": "2024-09-18",
+   "keywords": [
+    "DppABCD",
+    "ABC importer",
+    "Mycobacterium tuberculosis",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Hu, T.",
+    "Zhang, B.",
+    "Rao, Z."
+   ],
+   "resolution": 3.89,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "I6X811",
+       "key": "UniProt|I6X811"
+      }
+     ],
+     "type": "Protein",
+     "description": "Probable periplasmic dipeptide-binding lipoprotein DppA"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "I6Y482",
+       "key": "UniProt|I6Y482"
+      }
+     ],
+     "type": "Protein",
+     "description": "Probable dipeptide-transport ATP-binding protein ABC transporter DppD"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "L0TEV4",
+       "key": "UniProt|L0TEV4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Probable dipeptide-transport integral membrane protein ABC transporter DppC"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "I6YGV9",
+       "key": "UniProt|I6YGV9"
+      }
+     ],
+     "type": "Protein",
+     "description": "Probable dipeptide-transport integral membrane protein ABC transporter DppB"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ATP",
+     "description": "ADENOSINE-5'-TRIPHOSPHATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of the ATP-bound Mtb DppABCD with the D445A mutation of DppA",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8xft": {
   "ref": {
    "title": "LGR4-RSPO2-ZNRF3(1:1:1)",
@@ -83620,6 +84915,224 @@
    }
   ],
   "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8xor": {
+  "ref": {
+   "title": "Cryo-EM structure of the tethered agonist-bound human PAR1-Gq complex",
+   "first_published": "2024-09-18",
+   "keywords": [
+    "GPCR",
+    "MEMBRANE PROTEIN",
+    "protease-activated receptor"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Guo, J.",
+    "Zhang, Y."
+   ],
+   "resolution": 3.0,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P25116",
+       "key": "UniProt|P25116"
+      }
+     ],
+     "type": "Protein",
+     "description": "Proteinase-activated receptor 1 LgBiT"
+    },
+    {
+     "chains": "E",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "G subunit q (Gi1-Gq chimeric)"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63212",
+       "key": "UniProt|P63212"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P54311",
+       "key": "UniProt|P54311"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of tethered agonism and G protein coupling of protease-activated receptors.",
+    "journal": "Cell Res.",
+    "DOI": "10.1038/s41422-024-00997-2",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8xos": {
+  "ref": {
+   "title": "Cryo-EM structure of the tethered agonist-bound human PAR1-Gi complex",
+   "first_published": "2024-09-18",
+   "keywords": [
+    "GPCR",
+    "MEMBRANE PROTEIN",
+    "protease-activated receptor"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Guo, J.",
+    "Zhang, Y."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P25116",
+       "key": "UniProt|P25116"
+      }
+     ],
+     "type": "Protein",
+     "description": "Proteinase-activated receptor 1 LgBiT"
+    },
+    {
+     "chains": "E",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63212",
+       "key": "UniProt|P63212"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P54311",
+       "key": "UniProt|P54311"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of tethered agonism and G protein coupling of protease-activated receptors.",
+    "journal": "Cell Res.",
+    "DOI": "10.1038/s41422-024-00997-2",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -89406,6 +90919,82 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8ymk": {
+  "ref": {
+   "title": "Localized reconstruction of Hepatitis B virus surface antigen dimer in the subviral particle with D2 symmetry from dataset A0",
+   "first_published": "2024-09-18",
+   "keywords": [
+    "Surface antigen",
+    "Localized reconstruction",
+    "VIRAL PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wang, T.",
+    "Cao, L.",
+    "Mu, A.",
+    "Wang, Q.",
+    "Rao, Z.H."
+   ],
+   "resolution": 3.7,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q913A6",
+       "key": "UniProt|Q913A6"
+      }
+     ],
+     "type": "Protein",
+     "description": "Isoform S of Large envelope protein"
+    }
+   ],
+   "primary_citation": {
+    "title": "Inherent symmetry and flexibility in hepatitis B virus subviral particles.",
+    "journal": "Science",
+    "DOI": "10.1126/science.adp1453",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8ymm": {
   "ref": {
    "title": "OSCA1.1-F516A open",
@@ -91864,6 +93453,246 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8yw3": {
+  "ref": {
+   "title": "Cryo-EM structure of the retatrutide-bound human GLP-1R-Gs complex",
+   "first_published": "2024-09-18",
+   "keywords": [
+    "G protein-coupled receptor",
+    "ligand recognition",
+    "receptor activation",
+    "unimolecular agonist",
+    "STRUCTURAL PROTEIN",
+    "retatrutide"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Li, W.Z.",
+    "Zhou, Q.T.",
+    "Cong, Z.T.",
+    "Yuan, Q.N.",
+    "Li, W.X.",
+    "Zhao, F.H.",
+    "Xu, H.E.",
+    "Zhao, L.H.",
+    "Yang, D.H.",
+    "Wang, M.W."
+   ],
+   "resolution": 2.68,
+   "entities": [
+    {
+     "chains": "P",
+     "refs": [],
+     "type": "Protein",
+     "description": "Retatrutide"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P43220",
+       "key": "UniProt|P43220"
+      }
+     ],
+     "type": "Protein",
+     "description": "Glucagon-like peptide 1 receptor"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody-35"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into the triple agonism at GLP-1R, GIPR and GCGR manifested by retatrutide.",
+    "journal": "Cell Discov",
+    "DOI": "10.1038/s41421-024-00700-0",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8yw4": {
+  "ref": {
+   "title": "Cryo-EM structure of the retatrutide-bound human GIPR-Gs complex",
+   "first_published": "2024-09-18",
+   "keywords": [
+    "G protein-coupled receptor",
+    "ligand recognition",
+    "receptor activation",
+    "unimolecular agonist",
+    "retatrutide",
+    "STRUCTURAL PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Li, W.Z.",
+    "Zhou, Q.T.",
+    "Cong, Z.T.",
+    "Yuan, Q.N.",
+    "Li, W.X.",
+    "Zhao, F.H.",
+    "Xu, H.E.",
+    "Zhao, L.H.",
+    "Yang, D.H.",
+    "Wang, M.W."
+   ],
+   "resolution": 3.26,
+   "entities": [
+    {
+     "chains": "P",
+     "refs": [],
+     "type": "Protein",
+     "description": "retatrutide"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P48546",
+       "key": "UniProt|P48546"
+      }
+     ],
+     "type": "Protein",
+     "description": "Gastric inhibitory polypeptide receptor"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody-35"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      }
+     ],
+     "type": "Protein",
+     "description": "Mini-Gs"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into the triple agonism at GLP-1R, GIPR and GCGR manifested by retatrutide.",
+    "journal": "Cell Discov",
+    "DOI": "10.1038/s41421-024-00700-0",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8yw9": {
   "ref": {
    "title": "Cryo-EM structure of human mitochondrial pyruvate carrier in the matrix-facing conformation at pH 6.8",
@@ -93706,6 +95535,88 @@
    }
   ],
   "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8z0f": {
+  "ref": {
+   "title": "Cryo-EM structure of ATP-bound human very long-chain fatty acid ABC transporter ABCD3",
+   "first_published": "2024-09-18",
+   "keywords": [
+    "very long-chain fatty",
+    "Peroxisome",
+    "ABC transporter",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Li, Y.",
+    "Chen, Y.X.",
+    "Zhou, C.Z.",
+    "Hou, W.T."
+   ],
+   "resolution": 3.27,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P28288",
+       "key": "UniProt|P28288"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding cassette sub-family D member 3"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ATP",
+     "description": "ADENOSINE-5'-TRIPHOSPHATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into human ABCD3-mediated peroxisomal acyl-CoA translocation.",
+    "journal": "Cell Discov",
+    "DOI": "10.1038/s41421-024-00722-8",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
