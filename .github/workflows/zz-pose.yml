@@ -1,0 +1,13 @@
+name: zz memprod energies
+on:
+  push:
+    branches: [pose-scan]
+permissions:
+  contents: read
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 zz/scan.py
