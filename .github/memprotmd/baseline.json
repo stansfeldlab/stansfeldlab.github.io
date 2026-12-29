@@ -68114,6 +68114,239 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "7xha": {
+  "ref": {
+   "title": "Structure of the SecA/SecYE/proOmpA(4Y)-sfGFP complex with ADP.BeF3-.",
+   "first_published": "2023-01-11",
+   "keywords": [
+    "SecA ATPase",
+    "membrane protein",
+    "TRANSLOCATE",
+    "TRANSLOCASE"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Dong, L.",
+    "Li, L."
+   ],
+   "resolution": 3.35,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [],
+     "type": "Protein",
+     "description": "Translocating polypeptide"
+    },
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A4IJH4",
+       "key": "UniProt|A4IJH4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Protein translocase subunit SecE"
+    },
+    {
+     "chains": "Y",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A4IJK8",
+       "key": "UniProt|A4IJK8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Protein translocase subunit SecY"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P28366",
+       "key": "UniProt|P28366"
+      }
+     ],
+     "type": "Protein",
+     "description": "Protein translocase subunit SecA"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ADP",
+     "description": "ADENOSINE-5'-DIPHOSPHATE"
+    },
+    {
+     "ligand_id": "BEF",
+     "description": "BERYLLIUM TRIFLUORIDE ION"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of SecA-mediated protein translocation.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2208070120",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "Y"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "Y",
+    "type": "membrane spanning",
+    "tm_alpha": 9,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7xhb": {
+  "ref": {
+   "title": "Structure of the SecA/SecYE/proOmpA(4Y)-sfGFP complex with ADP",
+   "first_published": "2023-01-11",
+   "keywords": [
+    "SecA ATPase",
+    "membrane protein",
+    "protein translocation",
+    "TRANSLOCATE",
+    "TRANSLOCASE"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Dong, L.",
+    "Li, L."
+   ],
+   "resolution": 3.33,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [],
+     "type": "Protein",
+     "description": "Translocating peptide"
+    },
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A4IJH4",
+       "key": "UniProt|A4IJH4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Protein translocase subunit SecE"
+    },
+    {
+     "chains": "Y",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A4IJK8",
+       "key": "UniProt|A4IJK8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Protein translocase subunit SecY"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P28366",
+       "key": "UniProt|P28366"
+      }
+     ],
+     "type": "Protein",
+     "description": "Protein translocase subunit SecA"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ADP",
+     "description": "ADENOSINE-5'-DIPHOSPHATE"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of SecA-mediated protein translocation.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2208070120",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "Y"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "Y",
+    "type": "membrane spanning",
+    "tm_alpha": 9,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "7xjc": {
   "ref": {
    "title": "Crystal structure of bacteriorhodopsin in the ground and K states after green laser irradiation",
@@ -69633,6 +69866,163 @@
     "chainID": "R",
     "type": "membrane spanning",
     "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7xzj": {
+  "ref": {
+   "title": "Cryo-EM structure of TOC complex from Chlamydomonas reinhardtii.",
+   "first_published": "2023-01-11",
+   "keywords": [
+    "Complex membrane protein outer membrane",
+    "TRANSLOCASE"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Liu, H.",
+    "Li, A.J.",
+    "Liu, Z.F."
+   ],
+   "resolution": 2.97,
+   "entities": [
+    {
+     "chains": "X",
+     "refs": [],
+     "type": "Protein",
+     "description": "Unknown peptide"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A8HYJ1",
+       "key": "UniProt|A8HYJ1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Toc34"
+    },
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A2K3DQY7",
+       "key": "UniProt|A0A2K3DQY7"
+      }
+     ],
+     "type": "Protein",
+     "description": "Tic100"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P36495",
+       "key": "UniProt|P36495"
+      }
+     ],
+     "type": "Protein",
+     "description": "Tic214"
+    },
+    {
+     "chains": "9",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A2K3CR90",
+       "key": "UniProt|A0A2K3CR90"
+      }
+     ],
+     "type": "Protein",
+     "description": "Toc90"
+    },
+    {
+     "chains": "7",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A8IE32",
+       "key": "UniProt|A8IE32"
+      }
+     ],
+     "type": "Protein",
+     "description": "Toc75"
+    },
+    {
+     "chains": "4",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A8J6H7",
+       "key": "UniProt|A8J6H7"
+      }
+     ],
+     "type": "Protein",
+     "description": "Toc39"
+    },
+    {
+     "chains": "3",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A2K3D4W3",
+       "key": "UniProt|A0A2K3D4W3"
+      }
+     ],
+     "type": "Protein",
+     "description": "Ctap3"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "IHP",
+     "description": "INOSITOL HEXAKISPHOSPHATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Architecture of chloroplast TOC-TIC translocon supercomplex.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-023-05744-y",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "7"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "G"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "7",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 16,
+    "source": "screen"
+   },
+   {
+    "chainID": "G",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -77828,6 +78218,384 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "7zlg": {
+  "ref": {
+   "title": "Cryo-EM structure of C-mannosyltransferase CeDPY19, in complex with acceptor peptide and bound to CMT2-Fab and anti-Fab nanobody",
+   "first_published": "2023-01-11",
+   "keywords": [
+    "C-mannosyltransferase",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Bloch, J.S.",
+    "Mukherjee, S.",
+    "Mao, R.",
+    "Irobalieva, R.",
+    "Kossiakoff, A.A.",
+    "Goddard-Borger, E.D.",
+    "Locher, K.P."
+   ],
+   "resolution": 2.72,
+   "entities": [
+    {
+     "chains": "P",
+     "refs": [],
+     "type": "Protein",
+     "description": "Synthetic octapeptide WEHI 1886493"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P34413",
+       "key": "UniProt|P34413"
+      }
+     ],
+     "type": "Protein",
+     "description": "C-mannosyltransferase dpy-19"
+    },
+    {
+     "chains": "L",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q7Z3Y4",
+       "key": "UniProt|Q7Z3Y4"
+      }
+     ],
+     "type": "Protein",
+     "description": "CMT2-Fab light chain"
+    },
+    {
+     "chains": "K",
+     "refs": [],
+     "type": "Protein",
+     "description": "Anti-Fab nanobody"
+    },
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "CMT2-Fab heavy chain"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure, sequon recognition and mechanism of tryptophan C-mannosyltransferase.",
+    "journal": "Nat.Chem.Biol.",
+    "DOI": "10.1038/s41589-022-01219-9",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7zlh": {
+  "ref": {
+   "title": "Cryo-EM structure of C-mannosyltransferase CeDPY19, in apo state, bound to CMT2-Fab and anti-Fab nanobody",
+   "first_published": "2023-01-11",
+   "keywords": [
+    "C-mannosyltransferase",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Bloch, J.S.",
+    "Mukherjee, S.",
+    "Irobalieva, R.",
+    "Kossiakoff, A.A.",
+    "Goddard-Borger, E.D.",
+    "Locher, K.P."
+   ],
+   "resolution": 2.75,
+   "entities": [
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "CMT2-Fab heavy chain"
+    },
+    {
+     "chains": "K",
+     "refs": [],
+     "type": "Protein",
+     "description": "Anti-Fab nanobody"
+    },
+    {
+     "chains": "L",
+     "refs": [],
+     "type": "Protein",
+     "description": "CMT2-Fab light chain"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P34413",
+       "key": "UniProt|P34413"
+      }
+     ],
+     "type": "Protein",
+     "description": "C-mannosyltransferase dpy-19"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure, sequon recognition and mechanism of tryptophan C-mannosyltransferase.",
+    "journal": "Nat.Chem.Biol.",
+    "DOI": "10.1038/s41589-022-01219-9",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7zli": {
+  "ref": {
+   "title": "Cryo-EM structure of C-mannosyltransferase CeDPY19, in complex with Dol25-P-Man and bound to CMT2-Fab and anti-Fab nanobody",
+   "first_published": "2023-01-11",
+   "keywords": [
+    "C-mannosyltransferase",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Bloch, J.S.",
+    "Mukherjee, S.",
+    "Boilevin, J.",
+    "Irobalieva, R.",
+    "Darbre, T.",
+    "Reymond, J.L.",
+    "Kossiakoff, A.A.",
+    "Goddard-Borger, E.D.",
+    "Locher, K.P."
+   ],
+   "resolution": 2.99,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P34413",
+       "key": "UniProt|P34413"
+      }
+     ],
+     "type": "Protein",
+     "description": "C-mannosyltransferase dpy-19"
+    },
+    {
+     "chains": "L",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q7Z3Y4",
+       "key": "UniProt|Q7Z3Y4"
+      }
+     ],
+     "type": "Protein",
+     "description": "CMT2-Fab light chain"
+    },
+    {
+     "chains": "K",
+     "refs": [],
+     "type": "Protein",
+     "description": "Anti-Fab nanobody"
+    },
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "CMT2-Fab heavy chain"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "IZY",
+     "description": "Dolichol monophosphate beta-D-Mannose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure, sequon recognition and mechanism of tryptophan C-mannosyltransferase.",
+    "journal": "Nat.Chem.Biol.",
+    "DOI": "10.1038/s41589-022-01219-9",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7zlj": {
+  "ref": {
+   "title": "Cryo-EM structure of C-mannosyltransferase CeDPY19, in ternary complex with Dol25-P-C-Man and acceptor peptide, bound to CMT2-Fab and anti-Fab nanobody",
+   "first_published": "2023-01-11",
+   "keywords": [
+    "C-mannosyltransferase",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Bloch, J.S.",
+    "Mao, R.",
+    "Mukherjee, S.",
+    "Boilevin, J.",
+    "Irobalieva, R.",
+    "Darbre, T.",
+    "Reymond, J.L.",
+    "Kossiakoff, A.A.",
+    "Goddard-Borger, E.D.",
+    "Locher, K.P."
+   ],
+   "resolution": 3.63,
+   "entities": [
+    {
+     "chains": "P",
+     "refs": [],
+     "type": "Protein",
+     "description": "synthetic octapeptide WEHI 1886493"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P34413",
+       "key": "UniProt|P34413"
+      }
+     ],
+     "type": "Protein",
+     "description": "C-mannosyltransferase dpy-19"
+    },
+    {
+     "chains": "L",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q7Z3Y4",
+       "key": "UniProt|Q7Z3Y4"
+      }
+     ],
+     "type": "Protein",
+     "description": "CMT2-Fab light chain"
+    },
+    {
+     "chains": "K",
+     "refs": [],
+     "type": "Protein",
+     "description": "Anti-Fab nanobody"
+    },
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "CMT2-Fab heavy chain"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "IZU",
+     "description": "[(2~{R},3~{S},4~{S},5~{S},6~{R})-6-(hydroxymethyl)-3,4,5-tris(oxidanyl)oxan-2-yl]methyl-[(3~{S},6~{E},10~{Z},14~{E})-3,7,11,15,19-pentamethylicosa-6,10,14,18-tetraenoxy]phosphinic acid"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure, sequon recognition and mechanism of tryptophan C-mannosyltransferase.",
+    "journal": "Nat.Chem.Biol.",
+    "DOI": "10.1038/s41589-022-01219-9",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "7zly": {
   "ref": {
    "title": "Crystal structure of human GPCR Niacin receptor (HCA2) expressed from Spodoptera frugiperda",
@@ -78714,6 +79482,234 @@
     "type": "membrane spanning",
     "tm_alpha": 0,
     "tm_beta": 22,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8adg": {
+  "ref": {
+   "title": "Cryo-EM structure of Darobactin 22 bound BAM complex",
+   "first_published": "2023-01-11",
+   "keywords": [
+    "BAM Complex; Darobactin 9",
+    "STRUCTURAL PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Yuan, B.",
+    "Marlovits, T.C."
+   ],
+   "resolution": 3.0,
+   "entities": [
+    {
+     "chains": "F",
+     "refs": [],
+     "type": "Protein",
+     "description": "Darobactin 22"
+    },
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A937",
+       "key": "UniProt|P0A937"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamE"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0AC02",
+       "key": "UniProt|P0AC02"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamD"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A903",
+       "key": "UniProt|P0A903"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamC"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P77774",
+       "key": "UniProt|P77774"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamB"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A940",
+       "key": "UniProt|P0A940"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamA"
+    }
+   ],
+   "primary_citation": {
+    "title": "Darobactins Exhibiting Superior Antibiotic Activity by Cryo-EM Structure Guided Biosynthetic Engineering.",
+    "journal": "Angew.Chem.Int.Ed.Engl.",
+    "DOI": "10.1002/anie.202214094",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 16,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8adi": {
+  "ref": {
+   "title": "Cryo-EM structure of Darobactin 9 bound BAM complex",
+   "first_published": "2023-01-11",
+   "keywords": [
+    "BAM Complex; Darobactin 9",
+    "STRUCTURAL PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Yuan, B.",
+    "Marlovits, T.C."
+   ],
+   "resolution": 3.4,
+   "entities": [
+    {
+     "chains": "G",
+     "refs": [],
+     "type": "Protein",
+     "description": "TRP-ASN-UX8, Darobactin 9"
+    },
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A937",
+       "key": "UniProt|P0A937"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamE"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0AC02",
+       "key": "UniProt|P0AC02"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamD"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A903",
+       "key": "UniProt|P0A903"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamC"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P77774",
+       "key": "UniProt|P77774"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamB"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A940",
+       "key": "UniProt|P0A940"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamA"
+    }
+   ],
+   "primary_citation": {
+    "title": "Darobactins Exhibiting Superior Antibiotic Activity by Cryo-EM Structure Guided Biosynthetic Engineering.",
+    "journal": "Angew.Chem.Int.Ed.Engl.",
+    "DOI": "10.1002/anie.202214094",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 16,
     "source": "screen"
    }
   ],
@@ -82251,6 +83247,192 @@
     "chainID": "E",
     "type": "membrane spanning",
     "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8bht": {
+  "ref": {
+   "title": "ABCG2 turnover-1 state with tariquidar bound",
+   "first_published": "2023-01-11",
+   "keywords": [
+    "Multidrug resistance",
+    "ABC transporter",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Yu, Q.",
+    "Kowal, J.",
+    "Tajkhorshid, E.",
+    "Locher, K.P."
+   ],
+   "resolution": 3.1,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9UNQ0",
+       "key": "UniProt|Q9UNQ0"
+      }
+     ],
+     "type": "Protein",
+     "description": "Broad substrate specificity ATP-binding cassette transporter ABCG2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ATP",
+     "description": "ADENOSINE-5'-TRIPHOSPHATE"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "R1H",
+     "description": "tariquidar"
+    }
+   ],
+   "primary_citation": {
+    "title": "Differential dynamics and direct interaction of bound ligands with lipids in multidrug transporter ABCG2.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2213437120",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8bi0": {
+  "ref": {
+   "title": "ABCG2 turnover-2 state with tariquidar bound",
+   "first_published": "2023-01-11",
+   "keywords": [
+    "Multidrug resistance",
+    "ABC transporter",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Yu, Q.",
+    "Kowal, J.",
+    "Tajkhorshid, E.",
+    "Locher, K.P."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9UNQ0",
+       "key": "UniProt|Q9UNQ0"
+      }
+     ],
+     "type": "Protein",
+     "description": "Broad substrate specificity ATP-binding cassette transporter ABCG2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "R1H",
+     "description": "tariquidar"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "PLC",
+     "description": "DIUNDECYL PHOSPHATIDYL CHOLINE"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "ATP",
+     "description": "ADENOSINE-5'-TRIPHOSPHATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Differential dynamics and direct interaction of bound ligands with lipids in multidrug transporter ABCG2.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2213437120",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -90380,6 +91562,350 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8exp": {
+  "ref": {
+   "title": "Cryo-EM structure of S. aureus BlaR1 with C2 symmetry",
+   "first_published": "2023-01-11",
+   "keywords": [
+    "Antibiotic resistance",
+    "beta-lactam antibiotics",
+    "MRSA",
+    "BlaR1",
+    "MecR1",
+    "cryo-EM",
+    "transmembrane signalling",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Worrall, L.J.",
+    "Alexander, J.A.N.",
+    "Vuckovic, M.",
+    "Strynadka, N.C.J."
+   ],
+   "resolution": 4.2,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P18357",
+       "key": "UniProt|P18357"
+      }
+     ],
+     "type": "Protein",
+     "description": "Beta-lactam sensor/signal transducer BlaR1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ZN",
+     "description": "ZINC ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of broad-spectrum beta-lactam resistance in Staphylococcus aureus.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-022-05583-3",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8exq": {
+  "ref": {
+   "title": "Cryo-EM structure of S. aureus BlaR1 with C1 symmetry",
+   "first_published": "2023-01-11",
+   "keywords": [
+    "Antibiotic resistance",
+    "beta-lactam antibiotics",
+    "MRSA",
+    "BlaR1",
+    "MecR1",
+    "cryo-EM",
+    "transmembrane signalling",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Worrall, L.J.",
+    "Alexander, J.A.N.",
+    "Vuckovic, M.",
+    "Strynadka, N.C.J."
+   ],
+   "resolution": 4.9,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P18357",
+       "key": "UniProt|P18357"
+      }
+     ],
+     "type": "Protein",
+     "description": "Beta-lactam sensor/signal transducer BlaR1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ZN",
+     "description": "ZINC ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of broad-spectrum beta-lactam resistance in Staphylococcus aureus.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-022-05583-3",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8exs": {
+  "ref": {
+   "title": "Cryo-EM structure of S. aureus BlaR1 F284A mutant",
+   "first_published": "2023-01-11",
+   "keywords": [
+    "Antibiotic resistance",
+    "beta-lactam antibiotics",
+    "MRSA",
+    "BlaR1",
+    "MecR1",
+    "cryo-EM",
+    "transmembrane signalling",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Alexander, J.A.N.",
+    "Hu, J.",
+    "Worrall, L.J.",
+    "Strynadka, N.C.J."
+   ],
+   "resolution": 4.3,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P18357",
+       "key": "UniProt|P18357"
+      }
+     ],
+     "type": "Protein",
+     "description": "Beta-lactam sensor/signal transducer BlaR1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ZN",
+     "description": "ZINC ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of broad-spectrum beta-lactam resistance in Staphylococcus aureus.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-022-05583-3",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8ext": {
+  "ref": {
+   "title": "Cryo-EM structure of S. aureus BlaR1 F284A mutant in complex with ampicillin",
+   "first_published": "2023-01-11",
+   "keywords": [
+    "Antibiotic resistance",
+    "beta-lactam antibiotics",
+    "MRSA",
+    "BlaR1",
+    "MecR1",
+    "cryo-EM",
+    "transmembrane signalling",
+    "SIGNALING PROTEIN-ANTIBIOTIC complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Alexander, J.A.N.",
+    "Hu, J.",
+    "Worrall, L.J.",
+    "Strynadka, N.C.J."
+   ],
+   "resolution": 4.6,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P18357",
+       "key": "UniProt|P18357"
+      }
+     ],
+     "type": "Protein",
+     "description": "Beta-lactam sensor/signal transducer BlaR1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ZN",
+     "description": "ZINC ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of broad-spectrum beta-lactam resistance in Staphylococcus aureus.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-022-05583-3",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -106824,6 +108350,165 @@
     "chainID": "R",
     "type": "membrane spanning",
     "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8gy7": {
+  "ref": {
+   "title": "Cryo-EM structure of ACTH-bound melanocortin-2 receptor in complex with MRAP1 and Gs protein",
+   "first_published": "2023-01-11",
+   "keywords": [
+    "melanocortin-2 receptor",
+    "MRAP1",
+    "GPCR",
+    "ACTH",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Luo, P.",
+    "Feng, W.B.",
+    "Ma, S.S.",
+    "Dai, A.T.",
+    "Yuan, Q.N.",
+    "Wu, K.",
+    "Yang, D.H.",
+    "Wang, M.W.",
+    "Xu, H.E.",
+    "Jiang, Y."
+   ],
+   "resolution": 3.3,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABE7",
+       "key": "UniProt|P0ABE7"
+      },
+      {
+       "db": "UniProt",
+       "accession": "Q01718",
+       "key": "UniProt|Q01718"
+      }
+     ],
+     "type": "Protein",
+     "description": "Soluble cytochrome b562,Adrenocorticotropic hormone receptor,melanocortin-2 receptor,Adrenocorticotropic hormone receptor,Adrenocorticotropic hormone receptor"
+    },
+    {
+     "chains": "P",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8TCY5",
+       "key": "UniProt|Q8TCY5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Melanocortin-2 receptor accessory protein"
+    },
+    {
+     "chains": "M",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P68000",
+       "key": "UniProt|P68000"
+      }
+     ],
+     "type": "Protein",
+     "description": "Corticotropin"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P08754",
+       "key": "UniProt|P08754"
+      },
+      {
+       "db": "UniProt",
+       "accession": "Q5JWF2",
+       "key": "UniProt|Q5JWF2"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-3,Guanine nucleotide-binding protein G(s) subunit alpha isoforms XLas"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of signaling regulation of the human melanocortin-2 receptor by MRAP1.",
+    "journal": "Cell Res.",
+    "DOI": "10.1038/s41422-022-00751-6",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "P"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "P",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
     "tm_beta": 0,
     "source": "screen"
    }
