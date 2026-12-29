@@ -63449,6 +63449,82 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8bmx": {
+  "ref": {
+   "title": "Bacteroides thetaiotaomicron B12 TonB dependent transporter in complex with a surface lipoprotein",
+   "first_published": "2023-09-20",
+   "keywords": [
+    "Vitamin B12 Transport Complex Outer membrane",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Abellon-Ruiz, J.",
+    "Jana, K.",
+    "Silale, A.",
+    "Basle, A.",
+    "Kleinekathofer, U.",
+    "van den Berg, B."
+   ],
+   "resolution": 3.72,
+   "entities": [
+    {
+     "chains": "D,E,F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8A6D0",
+       "key": "UniProt|Q8A6D0"
+      }
+     ],
+     "type": "Protein",
+     "description": "YncE family protein"
+    },
+    {
+     "chains": "A,B,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8A6D1",
+       "key": "UniProt|Q8A6D1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Putative TonB-linked outer membrane receptor"
+    }
+   ],
+   "primary_citation": {
+    "title": "BtuB TonB-dependent transporters and BtuG surface lipoproteins form stable complexes for vitamin B 12 uptake in gut Bacteroides.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-023-40427-2",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 22,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8buz": {
   "ref": {
    "title": "Structure of Adenylyl cyclase 8 bound to stimulatory G-protein, Ca2+/Calmodulin, Forskolin and MANT-GTP",
@@ -67999,6 +68075,714 @@
     "chainID": "R",
     "type": "membrane spanning",
     "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8g4x": {
+  "ref": {
+   "title": "Native GABA-A receptor from the mouse brain, meta-alpha1-alpha3-beta2-gamma2 subtype, in complex with GABA and allopregnanolone",
+   "first_published": "2023-09-20",
+   "keywords": [
+    "ligand-gated ion channel",
+    "cys-loop receptor",
+    "neurotransmitter receptor",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Sun, C.",
+    "Gouaux, E."
+   ],
+   "resolution": 2.56,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P26049",
+       "key": "UniProt|P26049"
+      }
+     ],
+     "type": "Protein",
+     "description": "Gamma-aminobutyric acid receptor subunit alpha-3"
+    },
+    {
+     "chains": "L",
+     "refs": [],
+     "type": "Protein",
+     "description": "Light Chain of 8E3 Fab"
+    },
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "Heavy Chain of 8E3 Fab"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P22723",
+       "key": "UniProt|P22723"
+      }
+     ],
+     "type": "Protein",
+     "description": "Gamma-aminobutyric acid receptor subunit gamma-2"
+    },
+    {
+     "chains": "B,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63137",
+       "key": "UniProt|P63137"
+      }
+     ],
+     "type": "Protein",
+     "description": "Gamma-aminobutyric acid receptor subunit beta-2"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62812",
+       "key": "UniProt|P62812"
+      }
+     ],
+     "type": "Protein",
+     "description": "Gamma-aminobutyric acid receptor subunit alpha-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "Y4B",
+     "description": "allopregnanolone"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "ABU",
+     "description": "GAMMA-AMINO-BUTANOIC ACID"
+    },
+    {
+     "ligand_id": "PIO",
+     "description": "[(2R)-2-octanoyloxy-3-[oxidanyl-[(1R,2R,3S,4R,5R,6S)-2,3,6-tris(oxidanyl)-4,5-diphosphonooxy-cyclohexyl]oxy-phosphoryl]oxy-propyl] octanoate"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures reveal native GABA A receptor assemblies and pharmacology.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-023-06556-w",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8g5f": {
+  "ref": {
+   "title": "Native GABA-A receptor from the mouse brain, ortho-alpha1-alpha3-beta2-gamma2 subtype, in complex with GABA and allopregnanolone",
+   "first_published": "2023-09-20",
+   "keywords": [
+    "ligand-gated ion channel",
+    "cys-loop receptor",
+    "neurotransmitter receptor",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Sun, C.",
+    "Gouaux, E."
+   ],
+   "resolution": 2.64,
+   "entities": [
+    {
+     "chains": "K",
+     "refs": [],
+     "type": "Protein",
+     "description": "Light Chain of 8E3 Fab"
+    },
+    {
+     "chains": "J",
+     "refs": [],
+     "type": "Protein",
+     "description": "Heavy Chain of 8E3 Fab"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P22723",
+       "key": "UniProt|P22723"
+      }
+     ],
+     "type": "Protein",
+     "description": "Gamma-aminobutyric acid receptor subunit gamma-2"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62812",
+       "key": "UniProt|P62812"
+      }
+     ],
+     "type": "Protein",
+     "description": "Gamma-aminobutyric acid receptor subunit alpha-1"
+    },
+    {
+     "chains": "B,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63137",
+       "key": "UniProt|P63137"
+      }
+     ],
+     "type": "Protein",
+     "description": "Gamma-aminobutyric acid receptor subunit beta-2"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P26049",
+       "key": "UniProt|P26049"
+      }
+     ],
+     "type": "Protein",
+     "description": "Gamma-aminobutyric acid receptor subunit alpha-3"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PIO",
+     "description": "[(2R)-2-octanoyloxy-3-[oxidanyl-[(1R,2R,3S,4R,5R,6S)-2,3,6-tris(oxidanyl)-4,5-diphosphonooxy-cyclohexyl]oxy-phosphoryl]oxy-propyl] octanoate"
+    },
+    {
+     "ligand_id": "Y4B",
+     "description": "allopregnanolone"
+    },
+    {
+     "ligand_id": "ABU",
+     "description": "GAMMA-AMINO-BUTANOIC ACID"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures reveal native GABA A receptor assemblies and pharmacology.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-023-06556-w",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8g5g": {
+  "ref": {
+   "title": "Native GABA-A receptor from the mouse brain, meta-alpha1-alpha3-beta2-gamma2 subtype, in complex with GABA, Zolpidem, and endogenous neurosteroid",
+   "first_published": "2023-09-20",
+   "keywords": [
+    "ligand-gated ion channel",
+    "cys-loop receptor",
+    "neurotransmitter receptor",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Sun, C.",
+    "Gouaux, E."
+   ],
+   "resolution": 2.94,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P26049",
+       "key": "UniProt|P26049"
+      }
+     ],
+     "type": "Protein",
+     "description": "Gamma-aminobutyric acid receptor subunit alpha-3"
+    },
+    {
+     "chains": "L",
+     "refs": [],
+     "type": "Protein",
+     "description": "Light Chain of 8E3 Fab"
+    },
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "Heavy Chain of 8E3 Fab"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P22723",
+       "key": "UniProt|P22723"
+      }
+     ],
+     "type": "Protein",
+     "description": "Gamma-aminobutyric acid receptor subunit gamma-2"
+    },
+    {
+     "chains": "B,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63137",
+       "key": "UniProt|P63137"
+      }
+     ],
+     "type": "Protein",
+     "description": "Gamma-aminobutyric acid receptor subunit beta-2"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62812",
+       "key": "UniProt|P62812"
+      }
+     ],
+     "type": "Protein",
+     "description": "Gamma-aminobutyric acid receptor subunit alpha-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PIO",
+     "description": "[(2R)-2-octanoyloxy-3-[oxidanyl-[(1R,2R,3S,4R,5R,6S)-2,3,6-tris(oxidanyl)-4,5-diphosphonooxy-cyclohexyl]oxy-phosphoryl]oxy-propyl] octanoate"
+    },
+    {
+     "ligand_id": "Y4B",
+     "description": "allopregnanolone"
+    },
+    {
+     "ligand_id": "ABU",
+     "description": "GAMMA-AMINO-BUTANOIC ACID"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "R5R",
+     "description": "Zolpidem"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures reveal native GABA A receptor assemblies and pharmacology.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-023-06556-w",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8g5h": {
+  "ref": {
+   "title": "Native GABA-A receptor from the mouse brain, ortho-alpha1-alpha3-beta2-gamma2 subtype, in complex with GABA, Zolpidem, and endogenous neurosteroid",
+   "first_published": "2023-09-20",
+   "keywords": [
+    "ligand-gated ion channel",
+    "cys-loop receptor",
+    "neurotransmitter receptor",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Sun, C.",
+    "Gouaux, E."
+   ],
+   "resolution": 2.89,
+   "entities": [
+    {
+     "chains": "B,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63137",
+       "key": "UniProt|P63137"
+      }
+     ],
+     "type": "Protein",
+     "description": "Gamma-aminobutyric acid receptor subunit beta-2"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62812",
+       "key": "UniProt|P62812"
+      }
+     ],
+     "type": "Protein",
+     "description": "Gamma-aminobutyric acid receptor subunit alpha-1"
+    },
+    {
+     "chains": "J",
+     "refs": [],
+     "type": "Protein",
+     "description": "Heavy Chain of 8E3 Fab"
+    },
+    {
+     "chains": "K",
+     "refs": [],
+     "type": "Protein",
+     "description": "Light Chain of 8E3 Fab"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P26049",
+       "key": "UniProt|P26049"
+      }
+     ],
+     "type": "Protein",
+     "description": "Gamma-aminobutyric acid receptor subunit alpha-3"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P22723",
+       "key": "UniProt|P22723"
+      }
+     ],
+     "type": "Protein",
+     "description": "Gamma-aminobutyric acid receptor subunit gamma-2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "Y4B",
+     "description": "allopregnanolone"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "R5R",
+     "description": "Zolpidem"
+    },
+    {
+     "ligand_id": "PIO",
+     "description": "[(2R)-2-octanoyloxy-3-[oxidanyl-[(1R,2R,3S,4R,5R,6S)-2,3,6-tris(oxidanyl)-4,5-diphosphonooxy-cyclohexyl]oxy-phosphoryl]oxy-propyl] octanoate"
+    },
+    {
+     "ligand_id": "ABU",
+     "description": "GAMMA-AMINO-BUTANOIC ACID"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures reveal native GABA A receptor assemblies and pharmacology.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-023-06556-w",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -72634,6 +73418,109 @@
   "chains": [
    {
     "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8ghj": {
+  "ref": {
+   "title": "Crystal structure of human AQP2 T125M mutant",
+   "first_published": "2023-09-20",
+   "keywords": [
+    "Aquaporin",
+    "water channel",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Horsefield, S.",
+    "Hagstroemer, C.J."
+   ],
+   "resolution": 3.9,
+   "entities": [
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P41181",
+       "key": "UniProt|P41181"
+      }
+     ],
+     "type": "Protein",
+     "description": "Aquaporin-2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CD",
+     "description": "CADMIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural and functional analysis of aquaporin-2 mutants involved in nephrogenic diabetes insipidus.",
+    "journal": "Sci Rep",
+    "DOI": "10.1038/s41598-023-41616-1",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
     "type": "membrane spanning",
     "tm_alpha": 6,
     "tm_beta": 0,
