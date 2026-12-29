@@ -64815,6 +64815,116 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8jp3": {
+  "ref": {
+   "title": "FCP trimer in diatom Thalassiosira pseudonana",
+   "first_published": "2024-06-12",
+   "keywords": [
+    "FCP trimer",
+    "PHOTOSYNTHESIS"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Feng, Y.",
+    "Li, Z.",
+    "Zhou, C.C.",
+    "Liu, C.",
+    "Shen, J.R.",
+    "Wang, W."
+   ],
+   "resolution": 2.73,
+   "entities": [
+    {
+     "chains": "A,B,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "B8BS67",
+       "key": "UniProt|B8BS67"
+      }
+     ],
+     "type": "Protein",
+     "description": "Fucoxanthin chlorophyll a/c protein 8"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A86",
+     "description": "(3S,3'S,5R,5'R,6S,6'R,8'R)-3,5'-dihydroxy-8-oxo-6',7'-didehydro-5,5',6,6',7,8-hexahydro-5,6-epoxy-beta,beta-caroten-3'-\nyl acetate"
+    },
+    {
+     "ligand_id": "CLA",
+     "description": "CHLOROPHYLL A"
+    },
+    {
+     "ligand_id": "KC2",
+     "description": "Chlorophyll c2"
+    },
+    {
+     "ligand_id": "KC1",
+     "description": "Chlorophyll c1"
+    },
+    {
+     "ligand_id": "LMG",
+     "description": "1,2-DISTEAROYL-MONOGALACTOSYL-DIGLYCERIDE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural and spectroscopic insights into fucoxanthin chlorophyll a/c-binding proteins of diatoms in diverse oligomeric states.",
+    "journal": "Plant Commun.",
+    "DOI": "10.1016/j.xplc.2024.101041",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8jps": {
   "ref": {
    "title": "Structure of Duffy Antigen Receptor for Chemokines (DARC)/ACKR1 in complex with the chemokine, CCL7 (Composite map)",
@@ -67508,6 +67618,84 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8kcx": {
+  "ref": {
+   "title": "Cryo-EM structure of human SIDT1",
+   "first_published": "2024-06-12",
+   "keywords": [
+    "Membrane protein"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Hirano, Y.",
+    "Ohto, U.",
+    "Shimizu, T."
+   ],
+   "resolution": 2.96,
+   "entities": [
+    {
+     "chains": "A,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9NXL6",
+       "key": "UniProt|Q9NXL6"
+      }
+     ],
+     "type": "Protein",
+     "description": "SID1 transmembrane family member 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ZN",
+     "description": "ZINC ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM analysis reveals human SID-1 transmembrane family member 1 dynamics underlying lipid hydrolytic activity.",
+    "journal": "Commun Biol",
+    "DOI": "10.1038/s42003-024-06346-8",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 9,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 9,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8ket": {
   "ref": {
    "title": "Cryo-EM structure of HRD1-SEL1LFL-XTP3B complex",
@@ -68667,6 +68855,117 @@
    }
   ],
   "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8p2w": {
+  "ref": {
+   "title": "Structure of human SIT1 (focussed map / refinement)",
+   "first_published": "2024-06-12",
+   "keywords": [
+    "COVID-19 receptor",
+    "amino acid transport",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Li, H.Z.",
+    "Pike, A.C.W.",
+    "Chi, G.",
+    "Hansen, J.S.",
+    "Lee, S.G.",
+    "Rodstrom, K.E.J.",
+    "Bushell, S.R.",
+    "Speedman, D.",
+    "Evans, A.",
+    "Wang, D.",
+    "He, D.",
+    "Shrestha, L.",
+    "Nasrallah, C.",
+    "Chalk, R.",
+    "Moreira, T.",
+    "MacLean, E.M.",
+    "Marsden, B.",
+    "Bountra, C.",
+    "Burgess-Brown, N.A.",
+    "Dafforn, T.R.",
+    "Carpenter, E.P.",
+    "Sauer, D.B."
+   ],
+   "resolution": 3.76,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9NP91",
+       "key": "UniProt|Q9NP91"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium- and chloride-dependent transporter XTRP3"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9BYF1",
+       "key": "UniProt|Q9BYF1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Processed angiotensin-converting enzyme 2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure and function of the SIT1 proline transporter in complex with the COVID-19 receptor ACE2.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-48921-x",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -70930,6 +71229,92 @@
    }
   ],
   "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8qpf": {
+  "ref": {
+   "title": "Ammonium Transporter Amt1 from Shewanella denitrificans",
+   "first_published": "2024-06-12",
+   "keywords": [
+    "Ammonium Transporter Amt1",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Gschell, M.",
+    "Zhang, L.",
+    "Einsle, O.",
+    "Andrade, S."
+   ],
+   "resolution": 2.53,
+   "entities": [
+    {
+     "chains": "A,B,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q12R70",
+       "key": "UniProt|Q12R70"
+      }
+     ],
+     "type": "Protein",
+     "description": "Ammonium transporter"
+    }
+   ],
+   "primary_citation": {
+    "title": "How sensor Amt-like proteins integrate ammonium signals.",
+    "journal": "Sci Adv",
+    "DOI": "10.1126/sciadv.adm9441",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -77298,6 +77683,93 @@
     "chainID": "B",
     "type": "membrane spanning",
     "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8t46": {
+  "ref": {
+   "title": "Transporter associated with antigen processing (TAP) in the apo state",
+   "first_published": "2024-06-12",
+   "keywords": [
+    "ABC transporter",
+    "antigen processing",
+    "peptide transporter",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Lee, J.",
+    "Oldham, M.L.",
+    "Chen, J."
+   ],
+   "resolution": 3.6,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q03519",
+       "key": "UniProt|Q03519"
+      }
+     ],
+     "type": "Protein",
+     "description": "Antigen peptide transporter 2"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q03518",
+       "key": "UniProt|Q03518"
+      }
+     ],
+     "type": "Protein",
+     "description": "Antigen peptide transporter 1"
+    }
+   ],
+   "primary_citation": {
+    "title": "Principles of peptide selection by the transporter associated with antigen processing.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2320879121",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -95317,6 +95789,115 @@
    }
   ],
   "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8x8n": {
+  "ref": {
+   "title": "Cryo-EM structure of the octreotide-bound Somatostatin receptor 5-Gi protein complex",
+   "first_published": "2024-06-12",
+   "keywords": [
+    "Cryo-EM",
+    "GPCR",
+    "Somatostatin receptor 5",
+    "octreotide",
+    "Gi",
+    "complex",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Xu, H.E.",
+    "You, C.",
+    "Zhao, L.",
+    "Li, J."
+   ],
+   "resolution": 2.9,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [],
+     "type": "Protein",
+     "description": "octreotide"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P35346",
+       "key": "UniProt|P35346"
+      }
+     ],
+     "type": "Protein",
+     "description": "Somatostatin receptor type 5"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "E",
+     "refs": [],
+     "type": "Protein",
+     "description": "ScFv16"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for activation of somatostatin receptor 5 by cyclic neuropeptide agonists.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2321710121",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
