@@ -73891,6 +73891,127 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8hqc": {
+  "ref": {
+   "title": "Structure of a GPCR-G protein in complex with a natural peptide agonist",
+   "first_published": "2023-10-18",
+   "keywords": [
+    "GPCR",
+    "G protein",
+    "SIGNALING PROTEIN",
+    "SIGNALING PROTEIN-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Saha, S.",
+    "Maharana, J.",
+    "Yadav, M.K.",
+    "Sarma, P.",
+    "Chami, M.",
+    "Banerjee, R.",
+    "Shukla, A.K."
+   ],
+   "resolution": 3.89,
+   "entities": [
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "Antibody fragment"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P01031",
+       "key": "UniProt|P01031"
+      }
+     ],
+     "type": "Protein",
+     "description": "C5a anaphylatoxin"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P09471",
+       "key": "UniProt|P09471"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(o) subunit alpha"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P30993",
+       "key": "UniProt|P30993"
+      }
+     ],
+     "type": "Protein",
+     "description": "C5a anaphylatoxin chemotactic receptor 1"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular basis of anaphylatoxin binding, activation, and signaling bias at complement receptors.",
+    "journal": "Cell",
+    "DOI": "10.1016/j.cell.2023.09.020",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8hrx": {
   "ref": {
    "title": "Cryo-EM structure of human NTCP-myr-preS1-YN9048Fab complex",
@@ -74620,6 +74741,467 @@
     "type": "membrane spanning",
     "tm_alpha": 0,
     "tm_beta": 16,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8i95": {
+  "ref": {
+   "title": "Structure of EP54-C3aR-Go complex",
+   "first_published": "2023-10-18",
+   "keywords": [
+    "GPCR",
+    "G protein",
+    "SIGNALING PROTEIN-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Yadav, M.K.",
+    "Yadav, R.",
+    "Maharana, J.",
+    "Sarma, P.",
+    "Banerjee, R.",
+    "Shukla, A.K.",
+    "Gati, C."
+   ],
+   "resolution": 2.88,
+   "entities": [
+    {
+     "chains": "D",
+     "refs": [],
+     "type": "Protein",
+     "description": "EP54 ligand"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q16581",
+       "key": "UniProt|Q16581"
+      }
+     ],
+     "type": "Protein",
+     "description": "C3a anaphylatoxin chemotactic receptor"
+    },
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "Antibody fragment - ScFv16"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P09471",
+       "key": "UniProt|P09471"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(o) subunit alpha"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular basis of anaphylatoxin binding, activation, and signaling bias at complement receptors.",
+    "journal": "Cell",
+    "DOI": "10.1016/j.cell.2023.09.020",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8i9a": {
+  "ref": {
+   "title": "Structure of EP54-C3aR-Gq complex",
+   "first_published": "2023-10-18",
+   "keywords": [
+    "GPCR",
+    "G protein",
+    "SIGNALING PROTEIN-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Yadav, M.K.",
+    "Yadav, R.",
+    "Maharana, J.",
+    "Sarma, P.",
+    "Banerjee, R.",
+    "Shukla, A.K.",
+    "Gati, C."
+   ],
+   "resolution": 3.57,
+   "entities": [
+    {
+     "chains": "D",
+     "refs": [],
+     "type": "Protein",
+     "description": "EP54 ligand"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q16581",
+       "key": "UniProt|Q16581"
+      }
+     ],
+     "type": "Protein",
+     "description": "C3a anaphylatoxin chemotactic receptor"
+    },
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "Antibody fragment - ScFv16"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(q) subunit alpha"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular basis of anaphylatoxin binding, activation, and signaling bias at complement receptors.",
+    "journal": "Cell",
+    "DOI": "10.1016/j.cell.2023.09.020",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8i9l": {
+  "ref": {
+   "title": "Structure of C3a-C3aR-Go complex (Composite map)",
+   "first_published": "2023-10-18",
+   "keywords": [
+    "GPCR",
+    "G protein",
+    "SIGNALING PROTEIN-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Yadav, M.K.",
+    "Yadav, R.",
+    "Maharana, J.",
+    "Sarma, P.",
+    "Banerjee, R.",
+    "Shukla, A.K.",
+    "Gati, C."
+   ],
+   "resolution": 3.18,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P09471",
+       "key": "UniProt|P09471"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(o) subunit alpha"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "Antibody fragment - ScFv16"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q16581",
+       "key": "UniProt|Q16581"
+      }
+     ],
+     "type": "Protein",
+     "description": "C3a anaphylatoxin chemotactic receptor"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P01024",
+       "key": "UniProt|P01024"
+      }
+     ],
+     "type": "Protein",
+     "description": "C3a anaphylatoxin"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular basis of anaphylatoxin binding, activation, and signaling bias at complement receptors.",
+    "journal": "Cell",
+    "DOI": "10.1016/j.cell.2023.09.020",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8i9s": {
+  "ref": {
+   "title": "Structure of Apo-C3aR-Go complex (Titan)",
+   "first_published": "2023-10-18",
+   "keywords": [
+    "GPCR",
+    "G protein",
+    "SIGNALING PROTEIN-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Yadav, M.K.",
+    "Yadav, R.",
+    "Maharana, J.",
+    "Sarma, P.",
+    "Banerjee, R.",
+    "Shukla, A.K.",
+    "Gati, C."
+   ],
+   "resolution": 3.26,
+   "entities": [
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "Antibody fragment - ScFv16"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P09471",
+       "key": "UniProt|P09471"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(o) subunit alpha"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q16581",
+       "key": "UniProt|Q16581"
+      }
+     ],
+     "type": "Protein",
+     "description": "C3a anaphylatoxin chemotactic receptor"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular basis of anaphylatoxin binding, activation, and signaling bias at complement receptors.",
+    "journal": "Cell",
+    "DOI": "10.1016/j.cell.2023.09.020",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
     "source": "screen"
    }
   ],
@@ -75750,6 +76332,124 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8ijl": {
+  "ref": {
+   "title": "Cyo-EM structure of wildtype non-gastric proton pump in the presence of Na+, AlF and ADP",
+   "first_published": "2023-10-18",
+   "keywords": [
+    "P-type ATPase",
+    "P2-type ATPase",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Abe, K."
+   ],
+   "resolution": 2.62,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P07340",
+       "key": "UniProt|P07340"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium/potassium-transporting ATPase subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P54708",
+       "key": "UniProt|P54708"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium/potassium-transporting ATPase subunit alpha"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "Q7G",
+     "description": "2-{[(4-O-alpha-D-glucopyranosyl-alpha-D-glucopyranosyl)oxy]methyl}-4-{[(3beta,9beta,14beta,17beta,25R)-spirost-5-en-3-yl]oxy}butyl 4-O-alpha-D-glucopyranosyl-alpha-D-glucopyranoside"
+    },
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "PCW",
+     "description": "1,2-DIOLEOYL-SN-GLYCERO-3-PHOSPHOCHOLINE"
+    },
+    {
+     "ligand_id": "ADP",
+     "description": "ADENOSINE-5'-DIPHOSPHATE"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "ALF",
+     "description": "TETRAFLUOROALUMINATE ION"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "An unusual conformation from Na + -sensitive non-gastric proton pump mutants reveals molecular mechanisms of cooperative Na + -binding.",
+    "journal": "Biochim Biophys Acta Mol Cell Res",
+    "DOI": "10.1016/j.bbamcr.2023.119543",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8ikh": {
   "ref": {
    "title": "Cryo-EM structure of human receptor with G proteins",
@@ -76541,6 +77241,234 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8itl": {
+  "ref": {
+   "title": "Cryo-EM structure of GIPR splice variant 1 (SV1) in complex with Gs protein",
+   "first_published": "2023-10-18",
+   "keywords": [
+    "Cryo-electron microscopy; G protein-coupled receptor;splice variant; receptor activation.",
+    "STRUCTURAL PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhao, F.H.",
+    "Hang, K.N.",
+    "Zhou, Q.T.",
+    "Shao, L.J.",
+    "Li, H.",
+    "Li, W.Z.",
+    "Lin, S.",
+    "Dai, A.T.",
+    "Cai, X.Q.",
+    "Liu, Y.Y.",
+    "Xu, Y.N.",
+    "Feng, W.B.",
+    "Yang, D.H.",
+    "Wang, M.W."
+   ],
+   "resolution": 3.23,
+   "entities": [
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody-35"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63212",
+       "key": "UniProt|P63212"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P54311",
+       "key": "UniProt|P54311"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P04896",
+       "key": "UniProt|P04896"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P48546",
+       "key": "UniProt|P48546"
+      }
+     ],
+     "type": "Protein",
+     "description": "Gastric inhibitory polypeptide receptor"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular basis of signal transduction mediated by the human GIPR splice variants.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2306145120",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8itm": {
+  "ref": {
+   "title": "Cryo-EM structure of GIPR splice variant 2 (SV2) in complex with Gs protein",
+   "first_published": "2023-10-18",
+   "keywords": [
+    "Cryo-electron microscopy; G protein-coupled receptor; splice variant; receptor activation.",
+    "STRUCTURAL PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhao, F.H.",
+    "Hang, K.N.",
+    "Zhou, Q.T.",
+    "Shao, L.J.",
+    "Li, H.",
+    "Li, W.Z.",
+    "Lin, S.",
+    "Dai, A.T.",
+    "Cai, X.Q.",
+    "Liu, Y.Y.",
+    "Xu, Y.N.",
+    "Feng, W.B.",
+    "Yang, D.H.",
+    "Wang, M.W."
+   ],
+   "resolution": 3.13,
+   "entities": [
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody-35"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63212",
+       "key": "UniProt|P63212"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P54311",
+       "key": "UniProt|P54311"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P04896",
+       "key": "UniProt|P04896"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P48546",
+       "key": "UniProt|P48546"
+      }
+     ],
+     "type": "Protein",
+     "description": "Gastric inhibitory polypeptide receptor"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular basis of signal transduction mediated by the human GIPR splice variants.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2306145120",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -79119,6 +80047,119 @@
     "chainID": "F",
     "type": "membrane spanning",
     "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8j6d": {
+  "ref": {
+   "title": "Structure of EP141-C3aR-Go complex",
+   "first_published": "2023-10-18",
+   "keywords": [
+    "GPCR",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Yadav, M.K.",
+    "Yadav, R.",
+    "Maharana, J.",
+    "Sarma, P.",
+    "Banerjee, R.",
+    "Shukla, A.K.",
+    "Gati, C."
+   ],
+   "resolution": 3.1,
+   "entities": [
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "Antibody fragment - ScFv16"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "D",
+     "refs": [],
+     "type": "Protein",
+     "description": "EP141 peptide agonist"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q16581",
+       "key": "UniProt|Q16581"
+      }
+     ],
+     "type": "Protein",
+     "description": "C3a anaphylatoxin chemotactic receptor"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P09471",
+       "key": "UniProt|P09471"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(o) subunit alpha"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular basis of anaphylatoxin binding, activation, and signaling bias at complement receptors.",
+    "journal": "Cell",
+    "DOI": "10.1016/j.cell.2023.09.020",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -85961,6 +87002,102 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8jv5": {
+  "ref": {
+   "title": "Cryo-EM structure of the zebrafish P2X4 receptor in complex with BX430",
+   "first_published": "2023-10-18",
+   "keywords": [
+    "ATP",
+    "allosteric modulator",
+    "channel",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Hattori, M.",
+    "Shen, C."
+   ],
+   "resolution": 3.23,
+   "entities": [
+    {
+     "chains": "A,B,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "F8W463",
+       "key": "UniProt|F8W463"
+      }
+     ],
+     "type": "Protein",
+     "description": "P2X purinoceptor"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "P73",
+     "description": "1-[2,6-bis(bromanyl)-4-propan-2-yl-phenyl]-3-pyridin-3-yl-urea"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into the allosteric inhibition of P2X4 receptors.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-023-42164-y",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8jww": {
   "ref": {
    "title": "top segment of the bacteriophage M13 mini variant",
@@ -87846,6 +88983,127 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8jzz": {
+  "ref": {
+   "title": "Structure of human C5a-desArg bound human C5aR1 in complex with Go",
+   "first_published": "2023-10-18",
+   "keywords": [
+    "GPCR",
+    "Cell Signaling",
+    "Immune system",
+    "SIGNALING PROTEIN-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Yadav, M.K.",
+    "Yadav, R.",
+    "Maharana, J.",
+    "Sarma, P.",
+    "Banerjee, R.",
+    "Shukla, A.K.",
+    "Gati, C."
+   ],
+   "resolution": 3.31,
+   "entities": [
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P01031",
+       "key": "UniProt|P01031"
+      }
+     ],
+     "type": "Protein",
+     "description": "C5a anaphylatoxin"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P21730",
+       "key": "UniProt|P21730"
+      }
+     ],
+     "type": "Protein",
+     "description": "C5a anaphylatoxin chemotactic receptor 1"
+    },
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "Antibody fragment ScFv16"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P09471",
+       "key": "UniProt|P09471"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(o) subunit alpha"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular basis of anaphylatoxin binding, activation, and signaling bias at complement receptors.",
+    "journal": "Cell",
+    "DOI": "10.1016/j.cell.2023.09.020",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8k13": {
   "ref": {
    "title": "SID1 transmembrane family member 1",
@@ -88617,6 +89875,253 @@
    },
    {
     "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8k3t": {
+  "ref": {
+   "title": "S. cerevisiae Chs1 in complex with UDP",
+   "first_published": "2023-10-18",
+   "keywords": [
+    "ANTIFUNGAL PROTEIN-INHIBITOR complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Bai, L.",
+    "Chen, D."
+   ],
+   "resolution": 3.57,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P08004",
+       "key": "UniProt|P08004"
+      }
+     ],
+     "type": "Protein",
+     "description": "Chitin synthase 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "POV",
+     "description": "(2S)-3-(hexadecanoyloxy)-2-[(9Z)-octadec-9-enoyloxy]propyl 2-(trimethylammonio)ethyl phosphate"
+    },
+    {
+     "ligand_id": "UDP",
+     "description": "URIDINE-5'-DIPHOSPHATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure, catalysis, chitin transport, and selective inhibition of chitin synthase.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-023-40479-4",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8k3v": {
+  "ref": {
+   "title": "S. cerevisiae Chs1 in complex with UDP-GlcNAc",
+   "first_published": "2023-10-18",
+   "keywords": [
+    "ANTIFUNGAL PROTEIN-INHIBITOR complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Bai, L.",
+    "Chen, D."
+   ],
+   "resolution": 3.1,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P08004",
+       "key": "UniProt|P08004"
+      }
+     ],
+     "type": "Protein",
+     "description": "Chitin synthase 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "UD1",
+     "description": "URIDINE-DIPHOSPHATE-N-ACETYLGLUCOSAMINE"
+    },
+    {
+     "ligand_id": "POV",
+     "description": "(2S)-3-(hexadecanoyloxy)-2-[(9Z)-octadec-9-enoyloxy]propyl 2-(trimethylammonio)ethyl phosphate"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure, catalysis, chitin transport, and selective inhibition of chitin synthase.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-023-40479-4",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8k3x": {
+  "ref": {
+   "title": "S. cerevisiae Chs1 in complex with Nikkomycin Z",
+   "first_published": "2023-10-18",
+   "keywords": [
+    "ANTIFUNGAL PROTEIN-INHIBITOR complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Bai, L.",
+    "Chen, D."
+   ],
+   "resolution": 2.86,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P08004",
+       "key": "UniProt|P08004"
+      }
+     ],
+     "type": "Protein",
+     "description": "Chitin synthase 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "BGI",
+     "description": "(2S)-{[(2S,3S,4S)-2-amino-4-hydroxy-4-(5-hydroxypyridin-2-yl)-3-methylbutanoyl]amino}[(2R,3S,4R,5R)-5-(2,4-dioxo-3,4-dihydropyrimidin-1(2H)-yl)-3,4-dihydroxyoxolan-2-yl]acetic acid (non-preferred name)"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure, catalysis, chitin transport, and selective inhibition of chitin synthase.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-023-40479-4",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
     "type": "membrane spanning",
     "tm_alpha": 6,
     "tm_beta": 0,
@@ -91787,6 +93292,121 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8kh5": {
+  "ref": {
+   "title": "Cryo-EM structure of the GPR174-Gs complex bound to endogenous lysoPS",
+   "first_published": "2023-10-18",
+   "keywords": [
+    "GPCR",
+    "Gs",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Nie, Y.",
+    "Qiu, Z.",
+    "Zheng, S.",
+    "Chen, S."
+   ],
+   "resolution": 2.83,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9BXC1",
+       "key": "UniProt|Q9BXC1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Probable G-protein coupled receptor 174"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "E",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody 35"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "LPS",
+     "description": "O-{HYDROXY[((2R)-2-HYDROXY-3-{[(1S)-1-HYDROXYPENTADECYL]OXY}PROPYL)OXY]PHOSPHORYL}-L-SERINE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Specific binding of GPR174 by endogenous lysophosphatidylserine leads to high constitutive G s signaling.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-023-41654-3",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -96153,6 +97773,112 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8q4h": {
+  "ref": {
+   "title": "a membrane-bound menaquinol:organohalide oxidoreductase complex RDH complex",
+   "first_published": "2023-10-18",
+   "keywords": [
+    "RDH menaquinol:organohalide oxidoreductase",
+    "ELECTRON TRANSPORT"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Dongchun, N.",
+    "Ekundayo, B.",
+    "Henning, S.",
+    "Julien, M.",
+    "Holliger, C.",
+    "Cimmino, L."
+   ],
+   "resolution": 2.83,
+   "entities": [
+    {
+     "chains": "C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8GJ30",
+       "key": "UniProt|Q8GJ30"
+      }
+     ],
+     "type": "Protein",
+     "description": "Probable tetrachloroethene reductive dehalogenase membrane anchor protein"
+    },
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8GJ31",
+       "key": "UniProt|Q8GJ31"
+      }
+     ],
+     "type": "Protein",
+     "description": "Tetrachloroethene reductive dehalogenase"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "JYF",
+     "description": "(~{Z})-1,2-bis(chloranyl)ethene"
+    },
+    {
+     "ligand_id": "B12",
+     "description": "COBALAMIN"
+    },
+    {
+     "ligand_id": "SF4",
+     "description": "IRON/SULFUR CLUSTER"
+    },
+    {
+     "ligand_id": "MQ7",
+     "description": "MENAQUINONE-7"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure of a membrane-bound menaquinol:organohalide oxidoreductase.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-023-42927-7",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8q73": {
   "ref": {
    "title": "Copper-transporting ATPase HMA4 in E1 state apo",
@@ -96850,6 +98576,241 @@
    }
   ],
   "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8qec": {
+  "ref": {
+   "title": "S. cerevisia Niemann-Pick type C protein NCR1 in GDN at pH 5.5",
+   "first_published": "2023-10-18",
+   "keywords": [
+    "sterol transport",
+    "vacuole",
+    "lysosome",
+    "LIPID TRANSPORT",
+    "membrane protein"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Frain, K.M.",
+    "Dedic, E.",
+    "Nel, L.",
+    "Olesen, E.",
+    "Stokes, D.",
+    "Panyella Pedersen, B."
+   ],
+   "resolution": 3.3,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q12200",
+       "key": "UniProt|Q12200"
+      }
+     ],
+     "type": "Protein",
+     "description": "NPC intracellular sterol transporter 1-related protein 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "Y01",
+     "description": "CHOLESTEROL HEMISUCCINATE"
+    },
+    {
+     "ligand_id": "ERG",
+     "description": "ERGOSTEROL"
+    },
+    {
+     "ligand_id": "Q7G",
+     "description": "2-{[(4-O-alpha-D-glucopyranosyl-alpha-D-glucopyranosyl)oxy]methyl}-4-{[(3beta,9beta,14beta,17beta,25R)-spirost-5-en-3-yl]oxy}butyl 4-O-alpha-D-glucopyranosyl-alpha-D-glucopyranoside"
+    }
+   ],
+   "primary_citation": {
+    "title": "Conformational changes in the Niemann-Pick type C1 protein NCR1 drive sterol translocation.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2315575121",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8qed": {
+  "ref": {
+   "title": "S. cerevisia Niemann-Pick type C protein NCR1 in LMNG at pH 5.5",
+   "first_published": "2023-10-18",
+   "keywords": [
+    "sterol transport",
+    "vacuole",
+    "lysosome",
+    "LIPID TRANSPORT",
+    "membrane protein"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Frain, K.M.",
+    "Nel, L.",
+    "Dedic, E.",
+    "Olesen, E.",
+    "Stokes, D.",
+    "Panyella Pedersen, B."
+   ],
+   "resolution": 3.27,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q12200",
+       "key": "UniProt|Q12200"
+      }
+     ],
+     "type": "Protein",
+     "description": "NPC intracellular sterol transporter 1-related protein 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ERG",
+     "description": "ERGOSTEROL"
+    },
+    {
+     "ligand_id": "PTY",
+     "description": "PHOSPHATIDYLETHANOLAMINE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Conformational changes in the Niemann-Pick type C1 protein NCR1 drive sterol translocation.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2315575121",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8qee": {
+  "ref": {
+   "title": "S. cerevisia Niemann-Pick type C protein NCR1 in Peptidisc at pH 7.5",
+   "first_published": "2023-10-18",
+   "keywords": [
+    "sterol transport",
+    "vacuole",
+    "lysosome",
+    "LIPID TRANSPORT",
+    "membrane protein"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Frain, K.M.",
+    "Dedic, E.",
+    "Nel, L.",
+    "Olesen, E.",
+    "Stokes, D.",
+    "Panyella Pedersen, B."
+   ],
+   "resolution": 2.43,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q12200",
+       "key": "UniProt|Q12200"
+      }
+     ],
+     "type": "Protein",
+     "description": "NPC intracellular sterol transporter 1-related protein 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "Y01",
+     "description": "CHOLESTEROL HEMISUCCINATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Conformational changes in the Niemann-Pick type C1 protein NCR1 drive sterol translocation.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2315575121",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
