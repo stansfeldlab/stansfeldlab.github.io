@@ -62476,6 +62476,258 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "7yfc": {
+  "ref": {
+   "title": "Cryo-EM structure of the histamine-bound histamine H4 receptor and Gq complex",
+   "first_published": "2023-10-25",
+   "keywords": [
+    "GPCR",
+    "Aminergic receptor",
+    "Histamine receptor",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Im, D.",
+    "Iwata, S.",
+    "Asada, H."
+   ],
+   "resolution": 3.0,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9H3N8",
+       "key": "UniProt|Q9H3N8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Histamine H4 receptor"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nb35"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "C",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Engineered G-alpha-q"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "HSM",
+     "description": "HISTAMINE"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into the agonists binding and receptor selectivity of human histamine H 4 receptor.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-023-42260-z",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7yfd": {
+  "ref": {
+   "title": "Cryo-EM structure of the imetit-bound histamine H4 receptor and Gq complex",
+   "first_published": "2023-10-25",
+   "keywords": [
+    "GPCR",
+    "Aminergic receptor",
+    "Histamine receptor",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Im, D.",
+    "Iwata, S.",
+    "Asada, H."
+   ],
+   "resolution": 3.1,
+   "entities": [
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nb35"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9H3N8",
+       "key": "UniProt|Q9H3N8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Histamine H4 receptor"
+    },
+    {
+     "chains": "C",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Engineered G-alpha-q"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "ITF",
+     "description": "2-(1~{H}-imidazol-5-yl)ethyl carbamimidothioate"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into the agonists binding and receptor selectivity of human histamine H 4 receptor.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-023-42260-z",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8b21": {
   "ref": {
    "title": "Time-resolved structure of K+-dependent Na+-PPase from Thermotoga maritima 0-60-seconds post reaction initiation with Na+",
@@ -64077,6 +64329,123 @@
     "chainID": "D",
     "type": "membrane spanning",
     "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8f1c": {
+  "ref": {
+   "title": "Voltage-gated potassium channel Kv3.1 with novel positive modulator (9M)-9-{5-chloro-6-[(3,3-dimethyl-2,3-dihydro-1-benzofuran-4-yl)oxy]-4-methylpyridin-3-yl}-2-methyl-7,9-dihydro-8H-purin-8-one (compound 4)",
+   "first_published": "2023-10-25",
+   "keywords": [
+    "ion channel",
+    "positive modulator",
+    "voltage gated",
+    "voltage gated potassium channel",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Chen, Y.",
+    "Ishchenko, A."
+   ],
+   "resolution": 2.92,
+   "entities": [
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P48547",
+       "key": "UniProt|P48547"
+      }
+     ],
+     "type": "Protein",
+     "description": "Potassium voltage-gated channel subfamily C member 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ZN",
+     "description": "ZINC ION"
+    },
+    {
+     "ligand_id": "X9T",
+     "description": "(9M)-9-{5-chloro-6-[(3,3-dimethyl-2,3-dihydro-1-benzofuran-4-yl)oxy]-4-methylpyridin-3-yl}-2-methyl-7,9-dihydro-8H-purin-8-one"
+    },
+    {
+     "ligand_id": "POV",
+     "description": "(2S)-3-(hexadecanoyloxy)-2-[(9Z)-octadec-9-enoyloxy]propyl 2-(trimethylammonio)ethyl phosphate"
+    },
+    {
+     "ligand_id": "K",
+     "description": "POTASSIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Identification and structural and biophysical characterization of a positive modulator of human Kv3.1 channels.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2220029120",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -72247,6 +72616,98 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8h1r": {
+  "ref": {
+   "title": "Crystal structure of LptDE-YifL complex",
+   "first_published": "2023-10-25",
+   "keywords": [
+    "Lipopolysaccharide",
+    "Lipoprotein",
+    "LptDE",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Luo, Q.",
+    "Huang, Y."
+   ],
+   "resolution": 2.98,
+   "entities": [
+    {
+     "chains": "C,F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ADN6",
+       "key": "UniProt|P0ADN6"
+      }
+     ],
+     "type": "Protein",
+     "description": "Uncharacterized lipoprotein YifL"
+    },
+    {
+     "chains": "B,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9HX32",
+       "key": "UniProt|Q9HX32"
+      }
+     ],
+     "type": "Protein",
+     "description": "LPS-assembly lipoprotein LptE"
+    },
+    {
+     "chains": "A,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9I5U2",
+       "key": "UniProt|Q9I5U2"
+      }
+     ],
+     "type": "Protein",
+     "description": "LPS-assembly protein LptD"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PCJ",
+     "description": "(2R)-3-{[(2S)-3-HYDROXY-2-(PALMITOYLAMINO)PROPYL]THIO}PROPANE-1,2-DIYL DIHEXADECANOATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Surface lipoprotein sorting by crosstalk between Lpt and Lol pathways in gram-negative bacteria",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-025-59660-y",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 26,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8h8d": {
   "ref": {
    "title": "Structure of Xenopus tropicalis acid-sensitive outwardly rectifying channel ASOR trimer bound with tRNA (intermediate state)",
@@ -77990,6 +78451,179 @@
     "chainID": "G",
     "type": "membrane spanning",
     "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8j0d": {
+  "ref": {
+   "title": "FCP heterodimer, Lhca2, and Lhcf5 together as the M1 side binds to the PSII core in the diatom Thalassiosira pseudonana",
+   "first_published": "2023-10-25",
+   "keywords": [
+    "FCP",
+    "heterodimer",
+    "PHOTOSYNTHESIS"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Li, Z.",
+    "Feng, Y.",
+    "Wang, W.",
+    "Shen, J.R."
+   ],
+   "resolution": 3.19,
+   "entities": [
+    {
+     "chains": "6",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "B8CEV5",
+       "key": "UniProt|B8CEV5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Fucoxanthin chlorophyll a/c protein 5"
+    },
+    {
+     "chains": "5",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "B8BX92",
+       "key": "UniProt|B8BX92"
+      }
+     ],
+     "type": "Protein",
+     "description": "Fucoxanthin chlorophyll a/c protein 6"
+    },
+    {
+     "chains": "4",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "B8BVI1",
+       "key": "UniProt|B8BVI1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Fucoxanthin-chlorophyll a-c binding protein, plastid"
+    },
+    {
+     "chains": "3",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "B8BUU4",
+       "key": "UniProt|B8BUU4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Fucoxanthin chl a/c protein, lhca clade"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "KC1",
+     "description": "Chlorophyll c1"
+    },
+    {
+     "ligand_id": "DD6",
+     "description": "(3S,3'R,5R,6S,7cis)-7',8'-didehydro-5,6-dihydro-5,6-epoxy-beta,beta-carotene-3,3'-diol"
+    },
+    {
+     "ligand_id": "LMG",
+     "description": "1,2-DISTEAROYL-MONOGALACTOSYL-DIGLYCERIDE"
+    },
+    {
+     "ligand_id": "LHG",
+     "description": "1,2-DIPALMITOYL-PHOSPHATIDYL-GLYCEROLE"
+    },
+    {
+     "ligand_id": "DGD",
+     "description": "DIGALACTOSYL DIACYL GLYCEROL (DGDG)"
+    },
+    {
+     "ligand_id": "LMT",
+     "description": "DODECYL-BETA-D-MALTOSIDE"
+    },
+    {
+     "ligand_id": "A86",
+     "description": "(3S,3'S,5R,5'R,6S,6'R,8'R)-3,5'-dihydroxy-8-oxo-6',7'-didehydro-5,5',6,6',7,8-hexahydro-5,6-epoxy-beta,beta-caroten-3'-\nyl acetate"
+    },
+    {
+     "ligand_id": "CLA",
+     "description": "CHLOROPHYLL A"
+    },
+    {
+     "ligand_id": "KC2",
+     "description": "Chlorophyll c2"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure of a diatom photosystem II supercomplex containing a member of Lhcx family and dimeric FCPII.",
+    "journal": "Sci Adv",
+    "DOI": "10.1126/sciadv.adi8446",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "3"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "4"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "5"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "6"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "3",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "4",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "5",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "6",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -88115,6 +88749,116 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8k4n": {
+  "ref": {
+   "title": "Structure of GPR34-Gi complex",
+   "first_published": "2023-10-25",
+   "keywords": [
+    "LysoPS",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wong, T.S.",
+    "Zeng, Z.C.",
+    "Xiong, T.T.",
+    "Gan, S.Y.",
+    "He, G.D.",
+    "Du, Y."
+   ],
+   "resolution": 2.83,
+   "entities": [
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9UPC5",
+       "key": "UniProt|Q9UPC5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Probable G-protein coupled receptor 34"
+    },
+    {
+     "chains": "E",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "VF0",
+     "description": "(2R)-2-azanyl-3-[oxidanyl-[(2R)-2-oxidanyl-3-tetradec-9-enoyloxy-propoxy]phosphoryl]oxy-propanoic acid"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of GPR34-Gi complex",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8k4o": {
   "ref": {
    "title": "Cryo-EM structure of Kaposi's Sarcoma-Associated Herpesvirus-G Protein-Coupled Receptor (KSHV-GPCR)in complex with CXC chemokine CXCL1",
@@ -94593,6 +95337,93 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8px9": {
+  "ref": {
+   "title": "Structure of the antibacterial peptide ABC transporter McjD, solved at wavelength 2.75 A",
+   "first_published": "2023-10-25",
+   "keywords": [
+    "Membrane protein",
+    "ABC transporter"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "El Omari, K.",
+    "Duman, R.",
+    "Mykhaylyk, V.",
+    "Orr, C.",
+    "Bountra, K.",
+    "Beis, K.",
+    "Wagner, A."
+   ],
+   "resolution": 2.8,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9X2W0",
+       "key": "UniProt|Q9X2W0"
+      }
+     ],
+     "type": "Protein",
+     "description": "Microcin-J25 export ATP-binding/permease protein McjD"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ANP",
+     "description": "PHOSPHOAMINOPHOSPHONIC ACID-ADENYLATE ESTER"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Experimental phasing opportunities for macromolecular crystallography at very long wavelengths.",
+    "journal": "Commun Chem",
+    "DOI": "10.1038/s42004-023-01014-0",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8pxb": {
   "ref": {
    "title": "Cryo-EM structure of horse NHE9 with a extracellular loop",
@@ -94856,6 +95687,105 @@
    }
   ],
   "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8pyz": {
+  "ref": {
+   "title": "Structure of Ompk36GD from Klebsiella pneumonia, solved at wavelength 4.13 A",
+   "first_published": "2023-10-25",
+   "keywords": [
+    "Membrane protein",
+    "carbapenemase"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Duman, R.",
+    "El Omari, K.",
+    "Mykhaylyk, V.",
+    "Orr, C.",
+    "Kwong, H.",
+    "Beis, K.",
+    "Wagner, A."
+   ],
+   "resolution": 2.7,
+   "entities": [
+    {
+     "chains": "C,E,F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "D6QLY1",
+       "key": "UniProt|D6QLY1"
+      }
+     ],
+     "type": "Protein",
+     "description": "OmpK36"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "C8E",
+     "description": "(HYDROXYETHYLOXY)TRI(ETHYLOXY)OCTANE"
+    },
+    {
+     "ligand_id": "LDA",
+     "description": "LAURYL DIMETHYLAMINE-N-OXIDE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Experimental phasing opportunities for macromolecular crystallography at very long wavelengths.",
+    "journal": "Commun Chem",
+    "DOI": "10.1038/s42004-023-01014-0",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "F"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 16,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 16,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 16,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -97769,6 +98699,97 @@
    ],
    "primary_citation": {
     "title": "Cryo-EM structure of human SLC15A4 dimer in outward open state in MSP1D1 nanodisc",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8qsl": {
+  "ref": {
+   "title": "Cryo-EM structure of human SLC15A4 dimer in outward open state in LMNG",
+   "first_published": "2023-10-25",
+   "keywords": [
+    "Solute carrier",
+    "transporter",
+    "SLC",
+    "MFS",
+    "major facilitator superfamily",
+    "lysosome",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Rehan, S.",
+    "Matsuoka, R.",
+    "Jazayeri, A.",
+    "Duerr, K.L."
+   ],
+   "resolution": 2.81,
+   "entities": [
+    {
+     "chains": "A,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8N697",
+       "key": "UniProt|Q8N697"
+      }
+     ],
+     "type": "Protein",
+     "description": "Solute carrier family 15 member 4"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "Y01",
+     "description": "CHOLESTEROL HEMISUCCINATE"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "PGT",
+     "description": "(1S)-2-{[{[(2R)-2,3-DIHYDROXYPROPYL]OXY}(HYDROXY)PHOSPHORYL]OXY}-1-[(PALMITOYLOXY)METHYL]ETHYL STEARATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of human SLC15A4 dimer in outward open state in LMNG",
     "journal": "To Be Published"
    },
    "sim_chains_meta": [
@@ -114486,6 +115507,104 @@
     "chainID": "R",
     "type": "membrane spanning",
     "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8u4v": {
+  "ref": {
+   "title": "Cryo-EM structure of human claudin-4 complex with Clostridium perfringens enterotoxin C-terminal domain, sFab COP-1, and Nanobody",
+   "first_published": "2023-10-25",
+   "keywords": [
+    "Claudin",
+    "Fab",
+    "Toxin",
+    "Nanobody",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Vecchio, A.J."
+   ],
+   "resolution": 2.99,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O14493",
+       "key": "UniProt|O14493"
+      }
+     ],
+     "type": "Protein",
+     "description": "Claudin-4"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P01558",
+       "key": "UniProt|P01558"
+      }
+     ],
+     "type": "Protein",
+     "description": "Heat-labile enterotoxin B chain"
+    },
+    {
+     "chains": "L",
+     "refs": [],
+     "type": "Protein",
+     "description": "COP-1 sFab Light Chain"
+    },
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "COP-1 sFab Heavy Chain"
+    },
+    {
+     "chains": "K",
+     "refs": [],
+     "type": "Protein",
+     "description": "Anti-fab nanobody"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "AV0",
+     "description": "Lauryl Maltose Neopentyl Glycol"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural and biophysical insights into targeting of claudin-4 by a synthetic antibody fragment.",
+    "journal": "Commun Biol",
+    "DOI": "10.1038/s42003-024-06437-6",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
     "tm_beta": 0,
     "source": "screen"
    }
