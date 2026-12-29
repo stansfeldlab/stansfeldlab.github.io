@@ -63841,6 +63841,129 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8jjp": {
+  "ref": {
+   "title": "G protein-coupled receptor 1",
+   "first_published": "2024-08-21",
+   "keywords": [
+    "G protein-coupled receptor 1",
+    "chemerin receptor 2",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Liu, A.",
+    "Liu, Y.",
+    "Chen, G.",
+    "Ye, F."
+   ],
+   "resolution": 2.9,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    },
+    {
+     "chains": "L",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q99969",
+       "key": "UniProt|Q99969"
+      }
+     ],
+     "type": "Protein",
+     "description": "Retinoic acid receptor responder protein 2"
+    },
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P46091",
+       "key": "UniProt|P46091"
+      }
+     ],
+     "type": "Protein",
+     "description": "Chemerin-like receptor 2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure of G protein-coupled receptor GPR1 bound to full-length chemerin adipokine reveals a chemokine-like reverse binding mode.",
+    "journal": "Plos Biol.",
+    "DOI": "10.1371/journal.pbio.3002838",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8jps": {
   "ref": {
    "title": "Structure of Duffy Antigen Receptor for Chemokines (DARC)/ACKR1 in complex with the chemokine, CCL7 (Composite map)",
@@ -64142,6 +64265,116 @@
   "chains": [
    {
     "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8k4o": {
+  "ref": {
+   "title": "Cryo-EM structure of Kaposi's Sarcoma-Associated Herpesvirus-G Protein-Coupled Receptor (KSHV-GPCR)in complex with CXC chemokine CXCL1",
+   "first_published": "2024-07-24",
+   "keywords": [
+    "Kaposi's Sarcoma Herpesvirus GPCR",
+    "KSHV-GPCR",
+    "chemokine",
+    "VIRAL PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Liu, Y.Z.",
+    "Liu, A.J."
+   ],
+   "resolution": 3.01,
+   "entities": [
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein subunit gamma"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I) subunit alpha-1"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P09341",
+       "key": "UniProt|P09341"
+      }
+     ],
+     "type": "Protein",
+     "description": "Growth-regulated alpha protein"
+    },
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q98146",
+       "key": "UniProt|Q98146"
+      }
+     ],
+     "type": "Protein",
+     "description": "G protein-coupled receptor"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into KSHV-GPCR constitutive activation and CXCL1 chemokine recognition.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2403217121",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "E",
     "type": "membrane spanning",
     "tm_alpha": 7,
     "tm_beta": 0,
@@ -65524,6 +65757,73 @@
     "chainID": "R",
     "type": "membrane spanning",
     "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8kgv": {
+  "ref": {
+   "title": "Molecular mechanism of prostaglandin transporter SLCO2A1",
+   "first_published": "2024-08-21",
+   "keywords": [
+    "SLCO family",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Li, Y.H.",
+    "Qu, Q.H.",
+    "Zhu, Z.N.",
+    "Chao, Y.L.",
+    "Zhou, Z.X."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q92959",
+       "key": "UniProt|Q92959"
+      }
+     ],
+     "type": "Protein",
+     "description": "Solute carrier organic anion transporter family member 2A1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular mechanism of prostaglandin transporter SLCO2A1",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -76057,6 +76357,113 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8u02": {
+  "ref": {
+   "title": "CryoEM structure of D2 dopamine receptor in complex with GoA KE mutant and dopamine",
+   "first_published": "2024-08-21",
+   "keywords": [
+    "GPCR",
+    "Dopamine",
+    "DRD2",
+    "Dominant Negative",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Krumm, B.E.",
+    "Kapolka, N.J.",
+    "Fay, J.F.",
+    "Roth, B.L."
+   ],
+   "resolution": 3.28,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P09471",
+       "key": "UniProt|P09471"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(o) subunit alpha"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P14416",
+       "key": "UniProt|P14416"
+      }
+     ],
+     "type": "Protein",
+     "description": "D(2) dopamine receptor"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "LDP",
+     "description": "L-DOPAMINE"
+    }
+   ],
+   "primary_citation": {
+    "title": "A neurodevelopmental disorder mutation locks G proteins in the transitory pre-activated state.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-50964-z",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8u54": {
   "ref": {
    "title": "The mTORC1 cholesterol sensor LYCHOS (GPR155)",
@@ -77659,6 +78066,381 @@
     "chainID": "B",
     "type": "membrane spanning",
     "tm_alpha": 14,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8ug5": {
+  "ref": {
+   "title": "Caenorhabditis elegans Otopetrin 8 (CeOtop8) in pH 5.0",
+   "first_published": "2024-08-21",
+   "keywords": [
+    "Proton channel",
+    "Otop",
+    "C.elegans",
+    "Otopetrin",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Gan, N.",
+    "Jiang, Y."
+   ],
+   "resolution": 2.91,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "G5EDX5",
+       "key": "UniProt|G5EDX5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Otopetrin-2"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural mechanism of proton conduction in otopetrin proton channel.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-51803-x",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8ug6": {
+  "ref": {
+   "title": "Mus musculus Otopetrin 2 (mOTOP2) in pH 5.0",
+   "first_published": "2024-08-21",
+   "keywords": [
+    "Proton channel",
+    "Otop2",
+    "Otopetrin",
+    "Mus musculus",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Gan, N.",
+    "Jiang, Y."
+   ],
+   "resolution": 3.06,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q80SX5",
+       "key": "UniProt|Q80SX5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Proton channel OTOP2"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural mechanism of proton conduction in otopetrin proton channel.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-51803-x",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8ug7": {
+  "ref": {
+   "title": "Mus musculus Otopetrin 2 (mOTOP2) in pH 8.0",
+   "first_published": "2024-08-21",
+   "keywords": [
+    "Proton channel",
+    "Otop2",
+    "Otopetrin",
+    "Mus musculus",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Gan, N.",
+    "Jiang, Y."
+   ],
+   "resolution": 2.95,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q80SX5",
+       "key": "UniProt|Q80SX5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Proton channel OTOP2"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural mechanism of proton conduction in otopetrin proton channel.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-51803-x",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8ug8": {
+  "ref": {
+   "title": "Mus musculus Otopetrin 2 (mOTOP2) in pH 7.0, intermediate state",
+   "first_published": "2024-08-21",
+   "keywords": [
+    "Proton channel",
+    "Otop2",
+    "Otopetrin",
+    "Mus musculus",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Gan, N.",
+    "Jiang, Y."
+   ],
+   "resolution": 3.79,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q80SX5",
+       "key": "UniProt|Q80SX5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Proton channel OTOP2"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural mechanism of proton conduction in otopetrin proton channel.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-51803-x",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8uga": {
+  "ref": {
+   "title": "Mus musculus Otopetrin 2 (mOTOP2) M374W in pH 8.0",
+   "first_published": "2024-08-21",
+   "keywords": [
+    "Proton channel",
+    "Otop2",
+    "Otopetrin",
+    "Mus musculus",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Gan, N.",
+    "Jiang, Y."
+   ],
+   "resolution": 3.12,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q80SX5",
+       "key": "UniProt|Q80SX5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Proton channel OTOP2"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural mechanism of proton conduction in otopetrin proton channel.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-51803-x",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -88673,6 +89455,126 @@
    }
   ],
   "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8xgm": {
+  "ref": {
+   "title": "Cryo-EM structure of human GPR1 bound to chemerin",
+   "first_published": "2024-08-21",
+   "keywords": [
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Liu, A.J.",
+    "Liu, Y.Z.",
+    "Ye, R.D."
+   ],
+   "resolution": 3.29,
+   "entities": [
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFV16"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P46091",
+       "key": "UniProt|P46091"
+      }
+     ],
+     "type": "Protein",
+     "description": "G-protein coupled receptor 1"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein subunit gamma"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q99969",
+       "key": "UniProt|Q99969"
+      }
+     ],
+     "type": "Protein",
+     "description": "Retinoic acid receptor responder protein 2"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure of G protein-coupled receptor GPR1 bound to full-length chemerin adipokine reveals a chemokine-like reverse binding mode.",
+    "journal": "Plos Biol.",
+    "DOI": "10.1371/journal.pbio.3002838",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -108091,6 +108993,86 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8zsb": {
+  "ref": {
+   "title": "Cryo-EM structure of human ZnT1, in the absence of zinc, determined in outward-facing conformation",
+   "first_published": "2024-08-21",
+   "keywords": [
+    "Copper uptake",
+    "Cuproptosis",
+    "ZnT family",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Ma, J.",
+    "Zheng, S."
+   ],
+   "resolution": 3.26,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9Y6M5",
+       "key": "UniProt|Q9Y6M5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Proton-coupled zinc antiporter SLC30A1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ZN",
+     "description": "ZINC ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Zinc transporter 1 functions in copper uptake and cuproptosis.",
+    "journal": "Cell Metab.",
+    "DOI": "10.1016/j.cmet.2024.07.009",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8zt1": {
   "ref": {
    "title": "sStructure of calcium preference ATP-gated channel P2X1 in complex with BTFA",
@@ -119483,6 +120465,200 @@
    }
   ],
   "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9chq": {
+  "ref": {
+   "title": "Cryo-EM structure of the human ether-a-go-go related K+ channel (hERG) in 3 mM K+",
+   "first_published": "2024-08-21",
+   "keywords": [
+    "Ion channel",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Lau, C.H.Y.",
+    "Hunter, M.J.",
+    "Vandenberg, J.I."
+   ],
+   "resolution": 3.0,
+   "entities": [
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q12809",
+       "key": "UniProt|Q12809"
+      }
+     ],
+     "type": "Protein",
+     "description": "Potassium voltage-gated channel subfamily H member 2"
+    }
+   ],
+   "primary_citation": {
+    "title": "Potassium dependent structural changes in the selectivity filter of HERG potassium channels.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-51208-w",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9chs": {
+  "ref": {
+   "title": "Cryo-EM structure of the human ether-a-go-go related K+ channel (hERG) in 3 mM K+ without symmetry",
+   "first_published": "2024-08-21",
+   "keywords": [
+    "Ion channel",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Lau, C.H.Y.",
+    "Hunter, M.J.",
+    "Vandenberg, J.I."
+   ],
+   "resolution": 3.4,
+   "entities": [
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q12809",
+       "key": "UniProt|Q12809"
+      }
+     ],
+     "type": "Protein",
+     "description": "Potassium voltage-gated channel subfamily H member 2"
+    }
+   ],
+   "primary_citation": {
+    "title": "Potassium dependent structural changes in the selectivity filter of HERG potassium channels.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-51208-w",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -152799,6 +153975,127 @@
    }
   ],
   "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9ijd": {
+  "ref": {
+   "title": "Carazolol-activated human beta3 adrenergic receptor",
+   "first_published": "2024-08-21",
+   "keywords": [
+    "Complex",
+    "beta3AR",
+    "MEMBRANE PROTEIN/IMMUNE SYSTEM",
+    "MEMBRANE PROTEIN-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zheng, S.",
+    "Zhang, S.",
+    "Dai, S.",
+    "Chen, K.",
+    "Gao, K.",
+    "Lin, B.",
+    "Liu, X."
+   ],
+   "resolution": 2.76,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63212",
+       "key": "UniProt|P63212"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P04896",
+       "key": "UniProt|P04896"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P13945",
+       "key": "UniProt|P13945"
+      }
+     ],
+     "type": "Protein",
+     "description": "Beta-3 adrenergic receptor"
+    },
+    {
+     "chains": "D",
+     "refs": [],
+     "type": "Protein",
+     "description": "Single-chain Fv16"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Camelid antibody VHH fragment"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P54311",
+       "key": "UniProt|P54311"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CAU",
+     "description": "(2S)-1-(9H-Carbazol-4-yloxy)-3-(isopropylamino)propan-2-ol"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular Mechanism of the beta 3 AR Agonist Activity of a beta-Blocker.",
+    "journal": "Chempluschem",
+    "DOI": "10.1002/cplu.202400288",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
