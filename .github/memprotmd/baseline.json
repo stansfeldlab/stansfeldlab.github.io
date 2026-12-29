@@ -63358,6 +63358,67 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "7t3o": {
+  "ref": {
+   "title": "Rat vesicular glutamate transporter 2 (VGLUT2) in low Cl condition",
+   "first_published": "2022-12-14",
+   "keywords": [
+    "synaptic vesicle",
+    "neurotransmitter",
+    "glutamate transport",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Li, F.",
+    "Stroud, R.M.",
+    "Edwards, R.H."
+   ],
+   "resolution": 3.3,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9JI12",
+       "key": "UniProt|Q9JI12"
+      }
+     ],
+     "type": "Protein",
+     "description": "Vesicular glutamate transporter 2"
+    }
+   ],
+   "primary_citation": {
+    "title": "Substrate Recognition, Directional Flux, and Allostery in a Synaptic Vesicle Glutamate Transporter",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "7t8x": {
   "ref": {
    "title": "Cryo-EM structure of ACh-bound M2R-Go signaling complex in S1 state",
@@ -66873,6 +66934,298 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7w7t": {
+  "ref": {
+   "title": "The E1-BeF3- 2Ca2+ of SERCA2b",
+   "first_published": "2022-12-14",
+   "keywords": [
+    "calcium",
+    "METAL TRANSPORT"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, Y.",
+    "Watanabe, S.",
+    "Tsutsumi, A.",
+    "Inaba, K."
+   ],
+   "resolution": 3.4,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P16615",
+       "key": "UniProt|P16615"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sarcoplasmic/endoplasmic reticulum calcium ATPase 2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "BEF",
+     "description": "BERYLLIUM TRIFLUORIDE ION"
+    },
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Multiple sub-state structures of SERCA2b reveal conformational overlap at transition steps during the catalytic cycle.",
+    "journal": "Cell Rep",
+    "DOI": "10.1016/j.celrep.2022.111760",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7w7u": {
+  "ref": {
+   "title": "The 'Ca2+-unbound' BeF3- of SERCA2b",
+   "first_published": "2022-12-14",
+   "keywords": [
+    "calcium",
+    "METAL TRANSPORT"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, Y.",
+    "Watanabe, S.",
+    "Tsutsumi, A.",
+    "Inaba, K."
+   ],
+   "resolution": 3.0,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P16615",
+       "key": "UniProt|P16615"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sarcoplasmic/endoplasmic reticulum calcium ATPase 2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "BEF",
+     "description": "BERYLLIUM TRIFLUORIDE ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Multiple sub-state structures of SERCA2b reveal conformational overlap at transition steps during the catalytic cycle.",
+    "journal": "Cell Rep",
+    "DOI": "10.1016/j.celrep.2022.111760",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7w7v": {
+  "ref": {
+   "title": "'late' E2P of SERCA2b",
+   "first_published": "2022-12-14",
+   "keywords": [
+    "calcium",
+    "METAL TRANSPORT"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, Y.",
+    "Watanabe, S.",
+    "Tsutsumi, A.",
+    "Inaba, K."
+   ],
+   "resolution": 3.0,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P16615",
+       "key": "UniProt|P16615"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sarcoplasmic/endoplasmic reticulum calcium ATPase 2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "BEF",
+     "description": "BERYLLIUM TRIFLUORIDE ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Multiple sub-state structures of SERCA2b reveal conformational overlap at transition steps during the catalytic cycle.",
+    "journal": "Cell Rep",
+    "DOI": "10.1016/j.celrep.2022.111760",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7w7w": {
+  "ref": {
+   "title": "E2 Pi of SERCA2b",
+   "first_published": "2022-12-14",
+   "keywords": [
+    "calcium",
+    "METAL TRANSPORT"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, Y.",
+    "Watanabe, S.",
+    "Tsutsumi, A.",
+    "Inaba, K."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P16615",
+       "key": "UniProt|P16615"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sarcoplasmic/endoplasmic reticulum calcium ATPase 2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ALF",
+     "description": "TETRAFLUOROALUMINATE ION"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Multiple sub-state structures of SERCA2b reveal conformational overlap at transition steps during the catalytic cycle.",
+    "journal": "Cell Rep",
+    "DOI": "10.1016/j.celrep.2022.111760",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -73322,6 +73675,178 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 14,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7y5g": {
+  "ref": {
+   "title": "Cryo-EM structure of a eukaryotic ZnT8 in the presence of zinc",
+   "first_published": "2022-12-14",
+   "keywords": [
+    "Zinc transporter",
+    "SLC30",
+    "ZnT",
+    "CDF",
+    "Proton-coupled antiporter",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, S.",
+    "Fu, C.",
+    "Luo, Y.",
+    "Sun, Z.",
+    "Su, Z.",
+    "Zhou, X."
+   ],
+   "resolution": 3.85,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q5XHB4",
+       "key": "UniProt|Q5XHB4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Zinc transporter 8"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ZN",
+     "description": "ZINC ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of a eukaryotic zinc transporter at a low pH suggests its Zn 2+ -releasing mechanism.",
+    "journal": "J.Struct.Biol.",
+    "DOI": "10.1016/j.jsb.2022.107926",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7y5h": {
+  "ref": {
+   "title": "Cryo-EM structure of a eukaryotic ZnT8 at a low pH",
+   "first_published": "2022-12-14",
+   "keywords": [
+    "Zinc transporter",
+    "SLC30",
+    "ZnT",
+    "CDF",
+    "Proton-coupled antiporter",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, S.",
+    "Fu, C.",
+    "Luo, Y.",
+    "Sun, Z.",
+    "Su, Z.",
+    "Zhou, X."
+   ],
+   "resolution": 3.72,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q5XHB4",
+       "key": "UniProt|Q5XHB4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Zinc transporter 8"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ZN",
+     "description": "ZINC ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of a eukaryotic zinc transporter at a low pH suggests its Zn 2+ -releasing mechanism.",
+    "journal": "J.Struct.Biol.",
+    "DOI": "10.1016/j.jsb.2022.107926",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -91441,6 +91966,164 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8dmm": {
+  "ref": {
+   "title": "Structure of the vanadate-trapped MsbA bound to KDL",
+   "first_published": "2022-12-14",
+   "keywords": [
+    "ABC transporter",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Liu, C.",
+    "Lyu, J.",
+    "Laganowsky, A.D.",
+    "Zhao, M."
+   ],
+   "resolution": 3.47,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P60752",
+       "key": "UniProt|P60752"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding transport protein MsbA"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "KDL",
+     "description": "(2~{R},4~{R},5~{R},6~{R})-6-[(1~{R})-1,2-bis(oxidanyl)ethyl]-2-[(2~{R},4~{R},5~{R},6~{R})-6-[(1~{R})-1,2-bis(oxidanyl)ethyl]-2-carboxy-2-[[(2~{R},3~{S},4~{R},5~{R},6~{R})-5-[[(3~{R})-3-dodecanoyloxytetradecanoyl]amino]-6-[[(2~{R},3~{S},4~{R},5~{R},6~{R})-3-oxidanyl-5-[[(3~{R})-3-oxidanyltetradecanoyl]amino]-4-[(3~{R})-3-oxidanyltetradecanoyl]oxy-6-phosphonooxy-oxan-2-yl]methoxy]-3-phosphonooxy-4-[(3~{R})-3-tetradecanoyloxytetradecanoyl]oxy-oxan-2-yl]methoxy]-5-oxidanyl-oxan-4-yl]oxy-4,5-bis(oxidanyl)oxane-2-carboxylic acid"
+    },
+    {
+     "ligand_id": "AOV",
+     "description": "ADP ORTHOVANADATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for lipid and copper regulation of the ABC transporter MsbA.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-022-34905-2",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8dmo": {
+  "ref": {
+   "title": "Structure of open, inward-facing MsbA from E. coli",
+   "first_published": "2022-12-14",
+   "keywords": [
+    "ABC transporter",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Liu, C.",
+    "Lyu, J.",
+    "Laganowsky, A.D.",
+    "Zhao, M."
+   ],
+   "resolution": 3.9,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P60752",
+       "key": "UniProt|P60752"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding transport protein MsbA"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for lipid and copper regulation of the ABC transporter MsbA.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-022-34905-2",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8dn5": {
   "ref": {
    "title": "Cryo-EM structure of human Glycine Receptor alpha1-beta heteromer, glycine-bound state1(open state)",
@@ -97758,6 +98441,556 @@
   "chains": [
    {
     "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8f7q": {
+  "ref": {
+   "title": "Gi bound mu-opioid receptor in complex with beta-endorphin",
+   "first_published": "2022-12-14",
+   "keywords": [
+    "mu opioid receptor",
+    "G protein coupled receptor",
+    "beta-endorphin",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wang, Y.",
+    "Zhuang, Y.",
+    "DiBerto, J.F.",
+    "Zhou, X.E.",
+    "Schmitz, G.P.",
+    "Yuan, Q.",
+    "Jain, M.K.",
+    "Liu, W.",
+    "Melcher, K.",
+    "Jiang, Y.",
+    "Roth, B.L.",
+    "Xu, H.E."
+   ],
+   "resolution": 3.22,
+   "entities": [
+    {
+     "chains": "M,R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P35372",
+       "key": "UniProt|P35372"
+      }
+     ],
+     "type": "Protein",
+     "description": "Mu-type opioid receptor"
+    },
+    {
+     "chains": "P,Q",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P01189",
+       "key": "UniProt|P01189"
+      }
+     ],
+     "type": "Protein",
+     "description": "Beta-endorphin"
+    },
+    {
+     "chains": "A,F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P54311",
+       "key": "UniProt|P54311"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63212",
+       "key": "UniProt|P63212"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "E",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structures of the entire human opioid receptor family.",
+    "journal": "Cell",
+    "DOI": "10.1016/j.cell.2022.12.026",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "M"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "M",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8f7r": {
+  "ref": {
+   "title": "Gi bound mu-opioid receptor in complex with endomorphin",
+   "first_published": "2022-12-14",
+   "keywords": [
+    "mu opioid receptor",
+    "G protein coupled receptor",
+    "endomorphin",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wang, Y.",
+    "Zhuang, Y.",
+    "DiBerto, J.F.",
+    "Zhou, X.E.",
+    "Schmitz, G.P.",
+    "Yuan, Q.",
+    "Jain, M.K.",
+    "Liu, W.",
+    "Melcher, K.",
+    "Jiang, Y.",
+    "Roth, B.L.",
+    "Xu, H.E."
+   ],
+   "resolution": 3.28,
+   "entities": [
+    {
+     "chains": "M,R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P35372",
+       "key": "UniProt|P35372"
+      }
+     ],
+     "type": "Protein",
+     "description": "Mu-type opioid receptor"
+    },
+    {
+     "chains": "P,Q",
+     "refs": [],
+     "type": "Protein",
+     "description": "endomorphin"
+    },
+    {
+     "chains": "A,F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P54311",
+       "key": "UniProt|P54311"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63212",
+       "key": "UniProt|P63212"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "E",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structures of the entire human opioid receptor family.",
+    "journal": "Cell",
+    "DOI": "10.1016/j.cell.2022.12.026",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "M"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "M",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8f7s": {
+  "ref": {
+   "title": "Gi bound delta-opioid receptor in complex with deltorphin",
+   "first_published": "2022-12-14",
+   "keywords": [
+    "delta opioid receptor",
+    "G protein coupled receptor",
+    "deltorphin",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wang, Y.",
+    "Zhuang, Y.",
+    "DiBerto, J.F.",
+    "Zhou, X.E.",
+    "Schmitz, G.P.",
+    "Yuan, Q.",
+    "Jain, M.K.",
+    "Liu, W.",
+    "Melcher, K.",
+    "Jiang, Y.",
+    "Roth, B.L.",
+    "Xu, H.E."
+   ],
+   "resolution": 3.0,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63212",
+       "key": "UniProt|P63212"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P54311",
+       "key": "UniProt|P54311"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A,F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    },
+    {
+     "chains": "P,Q",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P21850",
+       "key": "UniProt|P21850"
+      }
+     ],
+     "type": "Protein",
+     "description": "deltorphin"
+    },
+    {
+     "chains": "D,R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P41143",
+       "key": "UniProt|P41143"
+      }
+     ],
+     "type": "Protein",
+     "description": "Delta-type opioid receptor"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "PLM",
+     "description": "PALMITIC ACID"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structures of the entire human opioid receptor family.",
+    "journal": "Cell",
+    "DOI": "10.1016/j.cell.2022.12.026",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8f7x": {
+  "ref": {
+   "title": "Gi bound nociceptin receptor in complex with nociceptin peptide",
+   "first_published": "2022-12-14",
+   "keywords": [
+    "mu opioid receptor",
+    "G protein coupled receptor",
+    "beta-endorphin",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wang, Y.",
+    "Zhuang, Y.",
+    "DiBerto, J.F.",
+    "Zhou, X.E.",
+    "Schmitz, G.P.",
+    "Yuan, Q.",
+    "Jain, M.K.",
+    "Liu, W.",
+    "Melcher, K.",
+    "Jiang, Y.",
+    "Roth, B.L.",
+    "Xu, H.E."
+   ],
+   "resolution": 3.28,
+   "entities": [
+    {
+     "chains": "E",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63212",
+       "key": "UniProt|P63212"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P54311",
+       "key": "UniProt|P54311"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    },
+    {
+     "chains": "P",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q13519",
+       "key": "UniProt|Q13519"
+      }
+     ],
+     "type": "Protein",
+     "description": "Nociceptin"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P41146",
+       "key": "UniProt|P41146"
+      }
+     ],
+     "type": "Protein",
+     "description": "Nociceptin receptor"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structures of the entire human opioid receptor family.",
+    "journal": "Cell",
+    "DOI": "10.1016/j.cell.2022.12.026",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
     "type": "membrane spanning",
     "tm_alpha": 7,
     "tm_beta": 0,
