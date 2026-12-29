@@ -62702,6 +62702,113 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "7qha": {
+  "ref": {
+   "title": "Cryo-EM structure of the Tripartite ATP-independent Periplasmic (TRAP) transporter SiaQM from Photobacterium profundum in amphipol",
+   "first_published": "2022-12-21",
+   "keywords": [
+    "TRAP",
+    "elevator",
+    "secondary transporter",
+    "sialic acid",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "North, R.A.",
+    "Davies, J.S.",
+    "Morado, D.",
+    "Dobson, R.C.J."
+   ],
+   "resolution": 2.97,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "B5Z8H1",
+       "key": "UniProt|B5Z8H1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Megabody c7HopQ"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q6LPW1",
+       "key": "UniProt|Q6LPW1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Putative TRAP-type C4-dicarboxylate transport system, large permease component"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q6LPW0",
+       "key": "UniProt|Q6LPW0"
+      }
+     ],
+     "type": "Protein",
+     "description": "Putative TRAP-type C4-dicarboxylate transport system, small permease component"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure and mechanism of a tripartite ATP-independent periplasmic TRAP transporter.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-023-36590-1",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "7t2g": {
   "ref": {
    "title": "CryoEM structure of mu-opioid receptor - Gi protein complex bound to mitragynine pseudoindoxyl (MP)",
@@ -65971,6 +66078,164 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "7uuy": {
+  "ref": {
+   "title": "Structure of the sodium/iodide symporter (NIS)",
+   "first_published": "2022-12-21",
+   "keywords": [
+    "NIS",
+    "iodide",
+    "symporter",
+    "cryo-EM",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Ravera, S.",
+    "Nicola, J.P.",
+    "Salazar-De Simone, G.",
+    "Sigworth, F.",
+    "Karakas, E.",
+    "Amzel, L.M.",
+    "Bianchet, M.",
+    "Carrasco, N."
+   ],
+   "resolution": 3.3,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q63008",
+       "key": "UniProt|Q63008"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium/iodide cotransporter"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "3PH",
+     "description": "1,2-DIACYL-GLYCEROL-3-SN-PHOSPHATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into the mechanism of the sodium/iodide symporter.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-022-05530-2",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 13,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7uuz": {
+  "ref": {
+   "title": "Structure of the sodium/iodide symporter (NIS) in complex with perrhenate and sodium",
+   "first_published": "2022-12-21",
+   "keywords": [
+    "NIS",
+    "iodide",
+    "symporter",
+    "cryo-EM",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Ravera, S.",
+    "Nicola, J.P.",
+    "Salazar-De Simone, G.",
+    "Sigworth, F.",
+    "Karakas, E.",
+    "Amzel, L.M.",
+    "Bianchet, M.",
+    "Carrasco, N."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q63008",
+       "key": "UniProt|Q63008"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium/iodide cotransporter"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "3PH",
+     "description": "1,2-DIACYL-GLYCEROL-3-SN-PHOSPHATE"
+    },
+    {
+     "ligand_id": "REO",
+     "description": "PERRHENATE"
+    },
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into the mechanism of the sodium/iodide symporter.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-022-05530-2",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 13,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "7vku": {
   "ref": {
    "title": "Cryo-EM structure of SAM-Tom40 intermediate complex",
@@ -66290,6 +66555,224 @@
   "chains": [
    {
     "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7wcm": {
+  "ref": {
+   "title": "Cryo-EM structure of GPR119-Gs Complex with small molecule agonist MBX-2982",
+   "first_published": "2022-12-21",
+   "keywords": [
+    "GPCR",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Qiao, A.N.",
+    "Wu, S.",
+    "Ye, S."
+   ],
+   "resolution": 2.33,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8TDV5",
+       "key": "UniProt|Q8TDV5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Glucose-dependent insulinotropic receptor"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nb35"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "8VP",
+     "description": "2-[1-(5-ethylpyrimidin-2-yl)piperidin-4-yl]-4-[[4-(1,2,3,4-tetrazol-1-yl)phenoxy]methyl]-1,3-thiazole"
+    }
+   ],
+   "primary_citation": {
+    "title": "Activation and signaling mechanism revealed by GPR119-G s complex structures.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-022-34696-6",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7wcn": {
+  "ref": {
+   "title": "Cryo-EM structure of GPR119-Gs Complex with small molecule agonist AR231453",
+   "first_published": "2022-12-21",
+   "keywords": [
+    "gpcr",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Qiao, A.N.",
+    "Wu, S.",
+    "Ye, S."
+   ],
+   "resolution": 2.87,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nb35"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8TDV5",
+       "key": "UniProt|Q8TDV5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Glucose-dependent insulinotropic receptor"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "8WL",
+     "description": "N-(2-fluoranyl-4-methylsulfonyl-phenyl)-5-nitro-6-[4-(3-propan-2-yl-1,2,4-oxadiazol-5-yl)piperidin-1-yl]pyrimidin-4-amine"
+    }
+   ],
+   "primary_citation": {
+    "title": "Activation and signaling mechanism revealed by GPR119-G s complex structures.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-022-34696-6",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
     "type": "membrane spanning",
     "tm_alpha": 7,
     "tm_beta": 0,
@@ -69111,6 +69594,1097 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7xma": {
+  "ref": {
+   "title": "Crystal structure of Bovine heart cytochrome c oxidase, apo structure with DMSO",
+   "first_published": "2022-12-21",
+   "keywords": [
+    "respiratory enzyme",
+    "membrane protein",
+    "heme protein",
+    "apo structure",
+    "OXIDOREDUCTASE"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Nishida, Y.",
+    "Shinzawa-Itoh, K.",
+    "Mizuno, N.",
+    "Kumasaka, T.",
+    "Yoshikawa, S.",
+    "Tsukihara, T.",
+    "Takashima, S.",
+    "Shintani, Y."
+   ],
+   "resolution": 2.2,
+   "entities": [
+    {
+     "chains": "I,V",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P04038",
+       "key": "UniProt|P04038"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 6C"
+    },
+    {
+     "chains": "H,U",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P00429",
+       "key": "UniProt|P00429"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 6B1"
+    },
+    {
+     "chains": "G,T",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P07471",
+       "key": "UniProt|P07471"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 6A2, mitochondrial"
+    },
+    {
+     "chains": "F,S",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P00428",
+       "key": "UniProt|P00428"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 5B, mitochondrial"
+    },
+    {
+     "chains": "E,R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P00426",
+       "key": "UniProt|P00426"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 5A"
+    },
+    {
+     "chains": "D,Q",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P00423",
+       "key": "UniProt|P00423"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 4 isoform 1"
+    },
+    {
+     "chains": "C,P",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P00415",
+       "key": "UniProt|P00415"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 3"
+    },
+    {
+     "chains": "B,O",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q6EMS9",
+       "key": "UniProt|Q6EMS9"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 2,Cytochrome c oxidase subunit 1"
+    },
+    {
+     "chains": "M,Z",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P10175",
+       "key": "UniProt|P10175"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 8B"
+    },
+    {
+     "chains": "L,Y",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P00430",
+       "key": "UniProt|P00430"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 7C, mitochondrial"
+    },
+    {
+     "chains": "K,X",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P13183",
+       "key": "UniProt|P13183"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 7B"
+    },
+    {
+     "chains": "J,W",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P07470",
+       "key": "UniProt|P07470"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 7A1"
+    },
+    {
+     "chains": "A,N",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P00396",
+       "key": "UniProt|P00396"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "HEA",
+     "description": "HEME-A"
+    },
+    {
+     "ligand_id": "CU",
+     "description": "COPPER (II) ION"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    },
+    {
+     "ligand_id": "PER",
+     "description": "PEROXIDE ION"
+    },
+    {
+     "ligand_id": "PGV",
+     "description": "(1R)-2-{[{[(2S)-2,3-DIHYDROXYPROPYL]OXY}(HYDROXY)PHOSPHORYL]OXY}-1-[(PALMITOYLOXY)METHYL]ETHYL (11E)-OCTADEC-11-ENOATE"
+    },
+    {
+     "ligand_id": "TGL",
+     "description": "TRISTEAROYLGLYCEROL"
+    },
+    {
+     "ligand_id": "CUA",
+     "description": "DINUCLEAR COPPER ION"
+    },
+    {
+     "ligand_id": "CDL",
+     "description": "CARDIOLIPIN"
+    },
+    {
+     "ligand_id": "CHD",
+     "description": "CHOLIC ACID"
+    },
+    {
+     "ligand_id": "PEK",
+     "description": "(1S)-2-{[(2-AMINOETHOXY)(HYDROXY)PHOSPHORYL]OXY}-1-[(STEAROYLOXY)METHYL]ETHYL (5E,8E,11E,14E)-ICOSA-5,8,11,14-TETRAENOATE"
+    },
+    {
+     "ligand_id": "PSC",
+     "description": "(7R,17E,20E)-4-HYDROXY-N,N,N-TRIMETHYL-9-OXO-7-[(PALMITOYLOXY)METHYL]-3,5,8-TRIOXA-4-PHOSPHAHEXACOSA-17,20-DIEN-1-AMINIUM 4-OXIDE"
+    },
+    {
+     "ligand_id": "ZN",
+     "description": "ZINC ION"
+    },
+    {
+     "ligand_id": "DMU",
+     "description": "DECYL-BETA-D-MALTOPYRANOSIDE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Identifying antibiotics based on structural differences in the conserved allostery from mitochondrial heme-copper oxidases.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-022-34771-y",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "G"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "I"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "J"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "K"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "L"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "M"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "G",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "I",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "J",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "K",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "L",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "M",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7xmb": {
+  "ref": {
+   "title": "Crystal structure of Bovine heart cytochrome c oxidase, the structure complexed with an allosteric inhibitor T113",
+   "first_published": "2022-12-21",
+   "keywords": [
+    "respiratory enzyme",
+    "membrane protein",
+    "heme protein",
+    "allosteric inhibitor",
+    "OXIDOREDUCTASE"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Nishida, Y.",
+    "Shinzawa-Itoh, K.",
+    "Mizuno, N.",
+    "Kumasaka, T.",
+    "Yoshikawa, S.",
+    "Tsukihara, T.",
+    "Shintani, Y.",
+    "Takashima, S."
+   ],
+   "resolution": 2.2,
+   "entities": [
+    {
+     "chains": "A,N",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P00396",
+       "key": "UniProt|P00396"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 1"
+    },
+    {
+     "chains": "B,O",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P00396",
+       "key": "UniProt|P00396"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P68530",
+       "key": "UniProt|P68530"
+      }
+     ],
+     "type": "Protein",
+     "description": "CYTOCHROME C OXIDASE"
+    },
+    {
+     "chains": "C,P",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P00415",
+       "key": "UniProt|P00415"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 3"
+    },
+    {
+     "chains": "D,Q",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P00423",
+       "key": "UniProt|P00423"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 4 isoform 1"
+    },
+    {
+     "chains": "E,R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P00426",
+       "key": "UniProt|P00426"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 5A"
+    },
+    {
+     "chains": "F,S",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P00428",
+       "key": "UniProt|P00428"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 5B, mitochondrial"
+    },
+    {
+     "chains": "G,T",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P07471",
+       "key": "UniProt|P07471"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 6A2, mitochondrial"
+    },
+    {
+     "chains": "H,U",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P00429",
+       "key": "UniProt|P00429"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 6B1"
+    },
+    {
+     "chains": "I,V",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P04038",
+       "key": "UniProt|P04038"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 6C"
+    },
+    {
+     "chains": "J,W",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P07470",
+       "key": "UniProt|P07470"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 7A1"
+    },
+    {
+     "chains": "K,X",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P13183",
+       "key": "UniProt|P13183"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 7B"
+    },
+    {
+     "chains": "L,Y",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P00430",
+       "key": "UniProt|P00430"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 7C, mitochondrial"
+    },
+    {
+     "chains": "M,Z",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P10175",
+       "key": "UniProt|P10175"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 8B"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "HEA",
+     "description": "HEME-A"
+    },
+    {
+     "ligand_id": "CU",
+     "description": "COPPER (II) ION"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    },
+    {
+     "ligand_id": "PER",
+     "description": "PEROXIDE ION"
+    },
+    {
+     "ligand_id": "TGL",
+     "description": "TRISTEAROYLGLYCEROL"
+    },
+    {
+     "ligand_id": "J6X",
+     "description": "2-(4-methyl-1,3-thiazol-2-yl)-1-benzothiophen-3-ol"
+    },
+    {
+     "ligand_id": "CUA",
+     "description": "DINUCLEAR COPPER ION"
+    },
+    {
+     "ligand_id": "CHD",
+     "description": "CHOLIC ACID"
+    },
+    {
+     "ligand_id": "PSC",
+     "description": "(7R,17E,20E)-4-HYDROXY-N,N,N-TRIMETHYL-9-OXO-7-[(PALMITOYLOXY)METHYL]-3,5,8-TRIOXA-4-PHOSPHAHEXACOSA-17,20-DIEN-1-AMINIUM 4-OXIDE"
+    },
+    {
+     "ligand_id": "PEK",
+     "description": "(1S)-2-{[(2-AMINOETHOXY)(HYDROXY)PHOSPHORYL]OXY}-1-[(STEAROYLOXY)METHYL]ETHYL (5E,8E,11E,14E)-ICOSA-5,8,11,14-TETRAENOATE"
+    },
+    {
+     "ligand_id": "PGV",
+     "description": "(1R)-2-{[{[(2S)-2,3-DIHYDROXYPROPYL]OXY}(HYDROXY)PHOSPHORYL]OXY}-1-[(PALMITOYLOXY)METHYL]ETHYL (11E)-OCTADEC-11-ENOATE"
+    },
+    {
+     "ligand_id": "CDL",
+     "description": "CARDIOLIPIN"
+    },
+    {
+     "ligand_id": "DMU",
+     "description": "DECYL-BETA-D-MALTOPYRANOSIDE"
+    },
+    {
+     "ligand_id": "ZN",
+     "description": "ZINC ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Identifying antibiotics based on structural differences in the conserved allostery from mitochondrial heme-copper oxidases.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-022-34771-y",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "G"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "I"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "J"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "K"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "L"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "M"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "G",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "I",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "J",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "K",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "L",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "M",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7xmc": {
+  "ref": {
+   "title": "Cryo-EM structure of Cytochrome bo3 from Escherichia coli, apo structure with DMSO",
+   "first_published": "2022-12-21",
+   "keywords": [
+    "respiratory enzyme",
+    "membrane protein",
+    "heme protein",
+    "apo structure",
+    "OXIDOREDUCTASE"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Nishida, Y.",
+    "Shigematsu, H.",
+    "Iwamoto, T.",
+    "Takashima, S.",
+    "Shintani, Y."
+   ],
+   "resolution": 3.09,
+   "entities": [
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABJ6",
+       "key": "UniProt|P0ABJ6"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome bo(3) ubiquinol oxidase subunit 4"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABJ3",
+       "key": "UniProt|P0ABJ3"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome bo(3) ubiquinol oxidase subunit 3"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABJ1",
+       "key": "UniProt|P0ABJ1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Ubiquinol oxidase subunit 2"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABI8",
+       "key": "UniProt|P0ABI8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome bo(3) ubiquinol oxidase subunit 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PEE",
+     "description": "1,2-dioleoyl-sn-glycero-3-phosphoethanolamine"
+    },
+    {
+     "ligand_id": "UNX",
+     "description": "UNKNOWN ATOM OR ION"
+    },
+    {
+     "ligand_id": "CU",
+     "description": "COPPER (II) ION"
+    },
+    {
+     "ligand_id": "HEM",
+     "description": "PROTOPORPHYRIN IX CONTAINING FE"
+    },
+    {
+     "ligand_id": "HEO",
+     "description": "HEME O"
+    }
+   ],
+   "primary_citation": {
+    "title": "Identifying antibiotics based on structural differences in the conserved allostery from mitochondrial heme-copper oxidases.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-022-34771-y",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 15,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7xmd": {
+  "ref": {
+   "title": "Cryo-EM structure of Cytochrome bo3 from Escherichia coli, the structure complexed with an allosteric inhibitor N4",
+   "first_published": "2022-12-21",
+   "keywords": [
+    "respiratory enzyme",
+    "membrane protein",
+    "heme protein",
+    "allosteric inhibitor",
+    "OXIDOREDUCTASE"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Nishida, Y.",
+    "Shigematsu, H.",
+    "Iwamoto, T.",
+    "Takashima, S.",
+    "Shintani, Y."
+   ],
+   "resolution": 2.99,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABJ1",
+       "key": "UniProt|P0ABJ1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Ubiquinol oxidase subunit 2"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABJ3",
+       "key": "UniProt|P0ABJ3"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome bo(3) ubiquinol oxidase subunit 3"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABJ6",
+       "key": "UniProt|P0ABJ6"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome bo(3) ubiquinol oxidase subunit 4"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABI8",
+       "key": "UniProt|P0ABI8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome bo(3) ubiquinol oxidase subunit 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PEE",
+     "description": "1,2-dioleoyl-sn-glycero-3-phosphoethanolamine"
+    },
+    {
+     "ligand_id": "JYR",
+     "description": "methyl 3-oxidanyl-5-[oxidanyl(oxidanylidene)-$l^{4}-azanyl]-1-benzothiophene-2-carboxylate"
+    },
+    {
+     "ligand_id": "CU",
+     "description": "COPPER (II) ION"
+    },
+    {
+     "ligand_id": "HEM",
+     "description": "PROTOPORPHYRIN IX CONTAINING FE"
+    },
+    {
+     "ligand_id": "HEO",
+     "description": "HEME O"
+    },
+    {
+     "ligand_id": "UNX",
+     "description": "UNKNOWN ATOM OR ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Identifying antibiotics based on structural differences in the conserved allostery from mitochondrial heme-copper oxidases.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-022-34771-y",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 15,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -89723,6 +91297,229 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8edw": {
+  "ref": {
+   "title": "Cryo-EM Structure of human ABCA7 in BPL/Ch Nanodiscs",
+   "first_published": "2022-12-21",
+   "keywords": [
+    "ABC transporter",
+    "Lipid Transporter",
+    "ABC exporter",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Alam, A.",
+    "Le, L.T.M.",
+    "Thompson, J.R."
+   ],
+   "resolution": 3.6,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8IZY2",
+       "key": "UniProt|Q8IZY2"
+      }
+     ],
+     "type": "Protein",
+     "description": "Phospholipid-transporting ATPase ABCA7"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "AGS",
+     "description": "PHOSPHOTHIOPHOSPHORIC ACID-ADENYLATE ESTER"
+    },
+    {
+     "ligand_id": "UNL",
+     "description": "Unknown ligand"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures of human ABCA7 provide insights into its phospholipid translocation mechanisms.",
+    "journal": "Embo J.",
+    "DOI": "10.15252/embj.2022111065",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 15,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8ee6": {
+  "ref": {
+   "title": "Cryo-EM Structure of human ABCA7 in PE/Ch nanodiscs",
+   "first_published": "2022-12-21",
+   "keywords": [
+    "ABC transporter",
+    "Lipid Transporter",
+    "ABC exporter",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Alam, A.",
+    "Le, L.T.M.",
+    "Thompson, J.R."
+   ],
+   "resolution": 4.0,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8IZY2",
+       "key": "UniProt|Q8IZY2"
+      }
+     ],
+     "type": "Protein",
+     "description": "Phospholipid-transporting ATPase ABCA7"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "AGS",
+     "description": "PHOSPHOTHIOPHOSPHORIC ACID-ADENYLATE ESTER"
+    },
+    {
+     "ligand_id": "UNL",
+     "description": "Unknown ligand"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures of human ABCA7 provide insights into its phospholipid translocation mechanisms.",
+    "journal": "Embo J.",
+    "DOI": "10.15252/embj.2022111065",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 15,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8eeb": {
+  "ref": {
+   "title": "Cryo-EM structure of human ABCA7 in Digitonin",
+   "first_published": "2022-12-21",
+   "keywords": [
+    "ABC transporter",
+    "Lipid Transporter",
+    "ABC exporter",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Alam, A.",
+    "Le, L.T.M.",
+    "Thompson, J.R."
+   ],
+   "resolution": 3.9,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8IZY2",
+       "key": "UniProt|Q8IZY2"
+      }
+     ],
+     "type": "Protein",
+     "description": "Phospholipid-transporting ATPase ABCA7"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures of human ABCA7 provide insights into its phospholipid translocation mechanisms.",
+    "journal": "Embo J.",
+    "DOI": "10.15252/embj.2022111065",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 15,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8eeq": {
   "ref": {
    "title": "CryoEM structures of bAE1 captured in multiple states.",
@@ -90183,6 +91980,83 @@
     "chainID": "R",
     "type": "membrane spanning",
     "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8eop": {
+  "ref": {
+   "title": "Cryo-EM Structure of Nanodisc reconstituted human ABCA7 EQ mutant in ATP bound closed state",
+   "first_published": "2022-12-21",
+   "keywords": [
+    "ABC transporter",
+    "Lipid Transporter",
+    "ABC exporter",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Alam, A.",
+    "Le, L.T.M.",
+    "Thompson, J.R."
+   ],
+   "resolution": 3.7,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8IZY2",
+       "key": "UniProt|Q8IZY2"
+      }
+     ],
+     "type": "Protein",
+     "description": "Phospholipid-transporting ATPase ABCA7"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "ATP",
+     "description": "ADENOSINE-5'-TRIPHOSPHATE"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures of human ABCA7 provide insights into its phospholipid translocation mechanisms.",
+    "journal": "Embo J.",
+    "DOI": "10.15252/embj.2022111065",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 15,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -108688,6 +110562,131 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8gz3": {
+  "ref": {
+   "title": "Structure of human phagocyte NADPH oxidase in the resting state",
+   "first_published": "2022-12-21",
+   "keywords": [
+    "NOX2",
+    "p22",
+    "CYBA",
+    "CYBB",
+    "TP1170",
+    "NOX",
+    "OXIDOREDUCTASE"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Chen, L.",
+    "Liu, R."
+   ],
+   "resolution": 3.3,
+   "entities": [
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Green Fluorescent Protein, Anti-Fab (kappa) nanobody[TP1170] chimera"
+    },
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "7D5 Fab heavy chain"
+    },
+    {
+     "chains": "L",
+     "refs": [],
+     "type": "Protein",
+     "description": "7D5 Fab light chain"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P04839",
+       "key": "UniProt|P04839"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome b-245 heavy chain"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P13498",
+       "key": "UniProt|P13498"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome b-245 light chain"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "HEM",
+     "description": "PROTOPORPHYRIN IX CONTAINING FE"
+    },
+    {
+     "ligand_id": "FAD",
+     "description": "FLAVIN-ADENINE DINUCLEOTIDE"
+    },
+    {
+     "ligand_id": "LBN",
+     "description": "1-palmitoyl-2-oleoyl-sn-glycero-3-phosphocholine"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure of human phagocyte NADPH oxidase in the resting state.",
+    "journal": "Elife",
+    "DOI": "10.7554/eLife.83743",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8h1r": {
   "ref": {
    "title": "Crystal structure of LptDE-YifL complex",
@@ -109318,6 +111317,126 @@
   "chains": [
    {
     "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8ha0": {
+  "ref": {
+   "title": "Molecular recognition of two endogenous hormones by the human parathyroid hormone receptor-1",
+   "first_published": "2022-12-21",
+   "keywords": [
+    "PTH1R",
+    "GPCR",
+    "LIPID BINDING PROTEIN-HORMONE-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhao, L.",
+    "Xu, H.E.",
+    "Yuan, Q."
+   ],
+   "resolution": 2.62,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q03431",
+       "key": "UniProt|Q03431"
+      }
+     ],
+     "type": "Protein",
+     "description": "Parathyroid hormone/parathyroid hormone-related peptide receptor"
+    },
+    {
+     "chains": "P",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P01270",
+       "key": "UniProt|P01270"
+      }
+     ],
+     "type": "Protein",
+     "description": "Parathyroid hormone"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody 35"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63212",
+       "key": "UniProt|P63212"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P54311",
+       "key": "UniProt|P54311"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein g(s) subunit alpha"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "PLM",
+     "description": "PALMITIC ACID"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular recognition of two endogenous hormones by the human parathyroid hormone receptor-1.",
+    "journal": "Acta Pharmacol.Sin.",
+    "DOI": "10.1038/s41401-022-01032-z",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
     "type": "membrane spanning",
     "tm_alpha": 7,
     "tm_beta": 0,
