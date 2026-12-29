@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        id: [21jt]
+        id: [2ic8, 1py6, 6b3r, 21jt]
     defaults:
       run:
         shell: bash -el {0}
@@ -43,9 +43,5 @@ jobs:
           i=${{ matrix.id }}; mkdir -p out w; PATIENT=true tools/memprotmd-weekly/mempro_one.sh $i 0 $PWD/out $PWD/tools; cat out/$i/error.txt 2>/dev/null; tail -3 out/$i/log.txt
           gunzip -c out/$i/martinize/cg.pdb.gz > w/cg.pdb
           export PATH_TO_MARTINI=$(python -c "import ccd2md.FuncConv_hdf5 as f; print(f.newmartini)")
-          date; mempro -f w/cg.pdb -o w/mf > w/mf.log 2>&1 || tail -5 w/mf.log; date; mempro -f w/cg.pdb -c -o w/mc > w/mc.log 2>&1 || tail -5 w/mc.log; date
-          grep -h "Potential Energy\|curvature\|side\|Turned\|turned" w/m?/Rank_1/info_rank_1.txt | sed "s/^/RR $i /"
-          python zz/unbend.py w/mc/Rank_1/oriented_rank_1.pdb w/mc/Rank_1/info_rank_1.txt w/un.pdb
-          MemPrOD -f w/mf/Rank_1/oriented_rank_1.pdb -notopo -o w/df > w/df.log 2>&1 || tail -5 w/df.log; date
-          MemPrOD -f w/un.pdb -notopo -o w/dc > w/dc.log 2>&1 || tail -5 w/dc.log; date
-          python zz/show.py $i w
+          mempro -f w/cg.pdb -c -o w/mc > w/mc.log 2>&1 || tail -5 w/mc.log; mempro -f w/cg.pdb -o w/mf > w/mf.log 2>&1
+          for k in mc mf; do cat w/$k/Rank_1/info_rank_1.txt | sed "s/^/RR $i $k /"; gzip -9c w/$k/Rank_1/oriented_rank_1.pdb | base64 -w 8000 | awk -v n=$i-$k '{print "F|" n "|" NR "|" $0}'; done
