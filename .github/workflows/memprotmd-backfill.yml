@@ -12,7 +12,7 @@ on:
         required: false
         default: ''
       weeks:
-        description: Weeks to start at once (default 1)
+        description: Weeks to start at once (default, as many as there is room for)
         required: false
         default: ''
 permissions:
@@ -42,6 +42,7 @@ jobs:
           python3 -I tools/memprotmd-backfill/next_week.py weeks.txt ${FIRST:+--first "$FIRST"} ${WEEKS:+--weeks "$WEEKS"} \
             | tee -a "$GITHUB_STEP_SUMMARY"
           [ -s weeks.txt ] || exit 0
-          dates=$(paste -sd' ' weeks.txt)
-          gh workflow run memprotmd-weekly.yml -R "$GITHUB_REPOSITORY" --ref main -f releases="$dates" -F build=true
-          echo "Screening $dates" | tee -a "$GITHUB_STEP_SUMMARY"
+          while read -r date; do       # a run each, so that one slow week does not hold up another's builds
+            gh workflow run memprotmd-weekly.yml -R "$GITHUB_REPOSITORY" --ref main -f releases="$date" -F build=true < /dev/null
+            echo "Screening $date" | tee -a "$GITHUB_STEP_SUMMARY"
+          done < <(grep . weeks.txt)
