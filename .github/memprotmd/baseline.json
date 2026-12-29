@@ -79980,6 +79980,109 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "7y89": {
+  "ref": {
+   "title": "Structure of the GPR17-Gi complex",
+   "first_published": "2022-10-12",
+   "keywords": [
+    "classA GPCR",
+    "complex",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Ye, F.",
+    "Chen, G."
+   ],
+   "resolution": 3.02,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q13304",
+       "key": "UniProt|Q13304"
+      }
+     ],
+     "type": "Protein",
+     "description": "Uracil nucleotide/cysteinyl leukotriene receptor"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of G-protein-coupled receptor GPR17 in complex with inhibitory G protein.",
+    "journal": "MedComm (2020)",
+    "DOI": "10.1002/mco2.159",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "7yac": {
   "ref": {
    "title": "Paltusotine-bound SSTR2-Gi complex",
@@ -84590,6 +84693,309 @@
     "chainID": "B",
     "type": "membrane spanning",
     "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7zcu": {
+  "ref": {
+   "title": "PucA-LH2 complex from Rps. palustris",
+   "first_published": "2022-10-12",
+   "keywords": [
+    "light harvesting complex 2",
+    "LH2",
+    "Rps. palustris",
+    "photosynthesis",
+    "purple bacteria",
+    "cryo-EM",
+    "single particle analysis"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Qian, P.",
+    "Cogdell, R.J."
+   ],
+   "resolution": 2.7,
+   "entities": [
+    {
+     "chains": "S",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q6N9P5",
+       "key": "UniProt|Q6N9P5"
+      }
+     ],
+     "type": "Protein",
+     "description": "PucA-LH2-gamma"
+    },
+    {
+     "chains": "B,D,F,H,J,L,N,P,R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P35106",
+       "key": "UniProt|P35106"
+      }
+     ],
+     "type": "Protein",
+     "description": "Light-harvesting protein B-800-850 beta chain"
+    },
+    {
+     "chains": "A,C,E,G,I,K,M,O,Q",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P35101",
+       "key": "UniProt|P35101"
+      }
+     ],
+     "type": "Protein",
+     "description": "Light-harvesting protein B-800-850 alpha chain"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "IRM",
+     "description": "1,2-Dihydro-psi,psi-caroten-1-ol"
+    },
+    {
+     "ligand_id": "BCL",
+     "description": "BACTERIOCHLOROPHYLL A"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures of light-harvesting 2 complexes from Rhodopseudomonas palustris reveal the molecular origin of absorption tuning.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2210109119",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "G"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "H"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "I"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "J"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "K"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "L"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "M"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "N"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "O"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "P"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "Q"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "G",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "H",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "I",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "J",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "K",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "L",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "M",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "N",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "O",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "P",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "Q",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -102778,16 +103184,10 @@
    "resolution": 3.2,
    "entities": [
     {
-     "chains": "A,F",
-     "refs": [
-      {
-       "db": "UniProt",
-       "accession": "P63096",
-       "key": "UniProt|P63096"
-      }
-     ],
+     "chains": "E",
+     "refs": [],
      "type": "Protein",
-     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+     "description": "scFv16"
     },
     {
      "chains": "C",
@@ -102802,12 +103202,6 @@
      "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
     },
     {
-     "chains": "E",
-     "refs": [],
-     "type": "Protein",
-     "description": "scFv16"
-    },
-    {
      "chains": "B",
      "refs": [
       {
@@ -102818,6 +103212,18 @@
      ],
      "type": "Protein",
      "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A,F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
     },
     {
      "chains": "M,R",
@@ -102979,12 +103385,12 @@
    ],
    "ligands": [
     {
-     "ligand_id": "CLR",
-     "description": "CHOLESTEROL"
-    },
-    {
      "ligand_id": "8QY",
      "description": "N-[(2S)-2-(dimethylamino)-3-(4-hydroxyphenyl)propyl]-N'-[(2S)-1-(thiophen-3-yl)propan-2-yl]urea"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
     }
    ],
    "primary_citation": {
