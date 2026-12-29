@@ -85528,6 +85528,456 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8xve": {
+  "ref": {
+   "title": "Cryo-EM structure of ETBR bound with BQ3020",
+   "first_published": "2024-08-28",
+   "keywords": [
+    "GPCR",
+    "COMPLEX",
+    "ETB",
+    "BQ3020",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Hou, J.Y.",
+    "Liu, S.H.",
+    "Wu, L.J.",
+    "Liu, Z.J.",
+    "Hua, T."
+   ],
+   "resolution": 3.0,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      }
+     ],
+     "type": "Protein",
+     "description": "Isoform Gnas-2 of Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody 35"
+    },
+    {
+     "chains": "P",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P05305",
+       "key": "UniProt|P05305"
+      }
+     ],
+     "type": "Protein",
+     "description": "BQ3020"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P24530",
+       "key": "UniProt|P24530"
+      },
+      {
+       "db": "UniProt",
+       "accession": "Q59310",
+       "key": "UniProt|Q59310"
+      }
+     ],
+     "type": "Protein",
+     "description": "Exo-alpha-sialidase,Endothelin receptor type B"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of antagonist selectivity in endothelin receptors.",
+    "journal": "Cell Discov",
+    "DOI": "10.1038/s41421-024-00705-9",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8xvh": {
+  "ref": {
+   "title": "Cryo-EM structure of ETBR bound with Endothelin1",
+   "first_published": "2024-08-28",
+   "keywords": [
+    "GPCR",
+    "COMPLEX",
+    "ETB",
+    "ENDOTHELIN-1",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Hou, J.Y.",
+    "Liu, S.H.",
+    "Wu, L.J.",
+    "Liu, Z.J.",
+    "Hua, T."
+   ],
+   "resolution": 3.26,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P24530",
+       "key": "UniProt|P24530"
+      },
+      {
+       "db": "UniProt",
+       "accession": "Q59310",
+       "key": "UniProt|Q59310"
+      }
+     ],
+     "type": "Protein",
+     "description": "Exo-alpha-sialidase,Endothelin receptor type B"
+    },
+    {
+     "chains": "T",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P05305",
+       "key": "UniProt|P05305"
+      }
+     ],
+     "type": "Protein",
+     "description": "Endothelin-1"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody 35"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      }
+     ],
+     "type": "Protein",
+     "description": "Isoform Gnas-2 of Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of antagonist selectivity in endothelin receptors.",
+    "journal": "Cell Discov",
+    "DOI": "10.1038/s41421-024-00705-9",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8xvj": {
+  "ref": {
+   "title": "Cryo-EM structure of ETAR bound with Macitentan",
+   "first_published": "2024-08-28",
+   "keywords": [
+    "GPCR",
+    "COMPLEX",
+    "ETA",
+    "MACITENTAN",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Hou, J.Y.",
+    "Liu, S.H.",
+    "Wu, L.J.",
+    "Liu, Z.J.",
+    "Hua, T."
+   ],
+   "resolution": 3.26,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABE7",
+       "key": "UniProt|P0ABE7"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P16218",
+       "key": "UniProt|P16218"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P25101",
+       "key": "UniProt|P25101"
+      }
+     ],
+     "type": "Protein",
+     "description": "Endoglucanase H,Endothelin-1 receptor,Soluble cytochrome b562"
+    },
+    {
+     "chains": "L",
+     "refs": [],
+     "type": "Protein",
+     "description": "anti-BRIL Fab Light chain"
+    },
+    {
+     "chains": "K",
+     "refs": [],
+     "type": "Protein",
+     "description": "anti-Fab Nanobody"
+    },
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "anti-BRIL Fab Heavy chain"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1D5I",
+     "description": "Macitentan"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of antagonist selectivity in endothelin receptors.",
+    "journal": "Cell Discov",
+    "DOI": "10.1038/s41421-024-00705-9",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8xvk": {
+  "ref": {
+   "title": "Cryo-EM structure of ETAR bound with Ambrisentan",
+   "first_published": "2024-08-28",
+   "keywords": [
+    "GPCR",
+    "COMPLEX",
+    "ETA",
+    "AMBRISENTAN",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Hou, J.Y.",
+    "Liu, S.H.",
+    "Wu, L.J.",
+    "Liu, Z.J.",
+    "Hua, T."
+   ],
+   "resolution": 3.21,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABE7",
+       "key": "UniProt|P0ABE7"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P16218",
+       "key": "UniProt|P16218"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P25101",
+       "key": "UniProt|P25101"
+      }
+     ],
+     "type": "Protein",
+     "description": "Endoglucanase H,Endothelin-1 receptor,Soluble cytochrome b562"
+    },
+    {
+     "chains": "L",
+     "refs": [],
+     "type": "Protein",
+     "description": "anti-BRIL Fab Light chain"
+    },
+    {
+     "chains": "K",
+     "refs": [],
+     "type": "Protein",
+     "description": "anti-Fab Nanobody"
+    },
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "anti-BRIL Fab Heavy chain"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1D5J",
+     "description": "Ambrisentan"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of antagonist selectivity in endothelin receptors.",
+    "journal": "Cell Discov",
+    "DOI": "10.1038/s41421-024-00705-9",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8xwo": {
   "ref": {
    "title": "Vibrio harveyi chitoporin in complex with minocycline",
@@ -99963,6 +100413,158 @@
    }
   ],
   "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8zmf": {
+  "ref": {
+   "title": "Crystal structure of an inverse agonist antipsychotic drug derivative-bound 5-HT2C",
+   "first_published": "2024-08-28",
+   "keywords": [
+    "class A G protein-coupled receptor",
+    "inverse agonist",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Oguma, T.",
+    "Asada, H.",
+    "Sekiguchi, Y.",
+    "Imono, M.",
+    "Iwata, S.",
+    "Kusakabe, K."
+   ],
+   "resolution": 3.6,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABE7",
+       "key": "UniProt|P0ABE7"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P28335",
+       "key": "UniProt|P28335"
+      }
+     ],
+     "type": "Protein",
+     "description": "5-hydroxytryptamine receptor 2C,Soluble cytochrome b562"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1L10",
+     "description": "1-[(4-fluorophenyl)methyl]-1-[(8~{S})-5-methyl-5-azaspiro[2.5]octan-8-yl]-3-[[4-(2-methylpropoxy)phenyl]methyl]urea"
+    }
+   ],
+   "primary_citation": {
+    "title": "Dual 5-HT 2A and 5-HT 2C Receptor Inverse Agonist That Affords In Vivo Antipsychotic Efficacy with Minimal hERG Inhibition for the Treatment of Dementia-Related Psychosis.",
+    "journal": "J.Med.Chem.",
+    "DOI": "10.1021/acs.jmedchem.4c01244",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8zmg": {
+  "ref": {
+   "title": "Crystal structure of an inverse agonist antipsychotic drug pimavanserin-bound 5-HT2A",
+   "first_published": "2024-08-28",
+   "keywords": [
+    "class A G protein-coupled receptor",
+    "inverse agonist",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Oguma, T.",
+    "Asada, H.",
+    "Sekiguchi, Y.",
+    "Imono, M.",
+    "Iwata, S.",
+    "Kusakabe, K."
+   ],
+   "resolution": 3.4,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABE7",
+       "key": "UniProt|P0ABE7"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P28223",
+       "key": "UniProt|P28223"
+      }
+     ],
+     "type": "Protein",
+     "description": "5-hydroxytryptamine receptor 2A,Soluble cytochrome b562"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1L11",
+     "description": "Pimavanserin"
+    }
+   ],
+   "primary_citation": {
+    "title": "Dual 5-HT 2A and 5-HT 2C Receptor Inverse Agonist That Affords In Vivo Antipsychotic Efficacy with Minimal hERG Inhibition for the Treatment of Dementia-Related Psychosis.",
+    "journal": "J.Med.Chem.",
+    "DOI": "10.1021/acs.jmedchem.4c01244",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
