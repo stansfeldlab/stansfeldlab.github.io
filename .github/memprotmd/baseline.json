@@ -62395,6 +62395,87 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "7x1i": {
+  "ref": {
+   "title": "Cryo-EM structure of human BTR1 in the outward-facing state.",
+   "first_published": "2023-11-01",
+   "keywords": [
+    "SLC4A11",
+    "BTR1",
+    "SLC transporter",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Yin, Y.",
+    "Lu, Y.",
+    "Zuo, P."
+   ],
+   "resolution": 2.94,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8NBS3",
+       "key": "UniProt|Q8NBS3"
+      }
+     ],
+     "type": "Protein",
+     "description": "Isoform 1 of Solute carrier family 4 member 11"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PT5",
+     "description": "[(2R)-1-octadecanoyloxy-3-[oxidanyl-[(1R,2R,3S,4R,5R,6S)-2,3,6-tris(oxidanyl)-4,5-diphosphonooxy-cyclohexyl]oxy-phospho\nryl]oxy-propan-2-yl] (8Z)-icosa-5,8,11,14-tetraenoate"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into the conformational changes of BTR1/SLC4A11 in complex with PIP 2.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-023-41924-0",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 14,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 14,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8b21": {
   "ref": {
    "title": "Time-resolved structure of K+-dependent Na+-PPase from Thermotoga maritima 0-60-seconds post reaction initiation with Na+",
@@ -64106,6 +64187,117 @@
     "chainID": "B",
     "type": "membrane spanning",
     "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8flk": {
+  "ref": {
+   "title": "Cryo-EM structure of STING oligomer bound to cGAMP and NVS-STG2",
+   "first_published": "2023-11-01",
+   "keywords": [
+    "STING",
+    "innate immunity",
+    "molecular glue",
+    "IMMUNE SYSTEM"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Li, J.",
+    "Canham, S.M.",
+    "Zhang, X.",
+    "Bai, X.",
+    "Feng, Y."
+   ],
+   "resolution": 4.0,
+   "entities": [
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q86WV6",
+       "key": "UniProt|Q86WV6"
+      }
+     ],
+     "type": "Protein",
+     "description": "Stimulator of interferon genes protein"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "1SY",
+     "description": "cGAMP"
+    },
+    {
+     "ligand_id": "Y6H",
+     "description": "4-({[4-(2-tert-butyl-5,5-dimethyl-1,3-dioxan-2-yl)phenyl]methyl}amino)-3-methoxybenzoic acid"
+    }
+   ],
+   "primary_citation": {
+    "title": "Activation of human STING by a molecular glue-like compound.",
+    "journal": "Nat.Chem.Biol.",
+    "DOI": "10.1038/s41589-023-01434-y",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -66775,6 +66967,124 @@
     "journal": "Nature",
     "DOI": "10.1038/s41586-024-07403-2",
     "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8g05": {
+  "ref": {
+   "title": "Cryo-EM structure of an orphan GPCR-Gi protein signaling complex",
+   "first_published": "2023-11-01",
+   "keywords": [
+    "GPCR",
+    "agonist",
+    "6-OAU",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, X.",
+    "Wang, Y.J.",
+    "Li, X.",
+    "Liu, G.B.",
+    "Gong, W.M.",
+    "Zhang, C."
+   ],
+   "resolution": 3.0,
+   "entities": [
+    {
+     "chains": "E",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9NQS5",
+       "key": "UniProt|Q9NQS5"
+      }
+     ],
+     "type": "Protein",
+     "description": "G-protein coupled receptor 84"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "YI9",
+     "description": "6-(octylamino)pyrimidine-2,4(3H,5H)-dione"
+    }
+   ],
+   "primary_citation": {
+    "title": "Pro-phagocytic function and structural basis of GPR84 signaling.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-023-41201-0",
+    "year": "2023"
    },
    "sim_chains_meta": [
     {
@@ -76596,6 +76906,124 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8izb": {
+  "ref": {
+   "title": "Lysophosphatidylserine receptor GPR174-Gs complex",
+   "first_published": "2023-11-01",
+   "keywords": [
+    "Complex",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Gong, W.",
+    "Liu, G.",
+    "Li, X.",
+    "Zhang, X."
+   ],
+   "resolution": 3.06,
+   "entities": [
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody35"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9BXC1",
+       "key": "UniProt|Q9BXC1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Probable G-protein coupled receptor 174"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "UBL",
+     "description": "[(2R)-2-oxidanyl-3-phosphonooxy-propyl] (Z)-octadec-9-enoate"
+    },
+    {
+     "ligand_id": "SER",
+     "description": "SERINE"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for ligand recognition and signaling of the lysophosphatidylserine receptors GPR34 and GPR174.",
+    "journal": "Plos Biol.",
+    "DOI": "10.1371/journal.pbio.3002387",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -95378,6 +95806,97 @@
     "chainID": "B",
     "type": "membrane spanning",
     "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8qsk": {
+  "ref": {
+   "title": "Cryo-EM structure of human SLC15A4 dimer in outward open state in MSP1D1 nanodisc",
+   "first_published": "2023-11-01",
+   "keywords": [
+    "Solute carrier",
+    "transporter",
+    "SLC",
+    "MFS",
+    "major facilitator superfamily",
+    "lysosome",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Rehan, S.",
+    "Matsuoka, R.",
+    "Jazayeri, A.",
+    "Duerr, K.L."
+   ],
+   "resolution": 3.3,
+   "entities": [
+    {
+     "chains": "A,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8N697",
+       "key": "UniProt|Q8N697"
+      }
+     ],
+     "type": "Protein",
+     "description": "Solute carrier family 15 member 4"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PGT",
+     "description": "(1S)-2-{[{[(2R)-2,3-DIHYDROXYPROPYL]OXY}(HYDROXY)PHOSPHORYL]OXY}-1-[(PALMITOYLOXY)METHYL]ETHYL STEARATE"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "Y01",
+     "description": "CHOLESTEROL HEMISUCCINATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of human SLC15A4 dimer in outward open state in MSP1D1 nanodisc",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
     "tm_beta": 0,
     "source": "screen"
    }
