@@ -94973,6 +94973,88 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8z9x": {
+  "ref": {
+   "title": "Cryo-EM structure of Phytanoyl-CoA-bound human very long-chain fatty acid ABC transporter ABCD3",
+   "first_published": "2024-09-18",
+   "keywords": [
+    "very long-chain fatty",
+    "Peroxisome",
+    "ABC transporter",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Li, Y.",
+    "Chen, Y.X.",
+    "Zhou, C.Z.",
+    "Hou, W.T."
+   ],
+   "resolution": 2.96,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P28288",
+       "key": "UniProt|P28288"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding cassette sub-family D member 3"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1L1A",
+     "description": "phytanoyl-CoA"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into human ABCD3-mediated peroxisomal acyl-CoA translocation.",
+    "journal": "Cell Discov",
+    "DOI": "10.1038/s41421-024-00722-8",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8z9y": {
   "ref": {
    "title": "Cryo-EM Structure of the Arabidopsis thaliana TIC Complex",
@@ -101559,6 +101641,460 @@
    }
   ],
   "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8zyn": {
+  "ref": {
+   "title": "Cryo-EM Structure of inhibitor-free hERG Channel",
+   "first_published": "2024-09-18",
+   "keywords": [
+    "drug toxicity",
+    "potassium ion",
+    "hERG",
+    "cryo-EM",
+    "MEMBRANE PROTEIN",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Miyashita, Y.",
+    "Moriya, T.",
+    "Kato, T.",
+    "Kawasaki, M.",
+    "Yasuda, Y.",
+    "Adachi, N.",
+    "Suzuki, K.",
+    "Ogasawara, S.",
+    "Saito, T.",
+    "Senda, T.",
+    "Murata, T."
+   ],
+   "resolution": 3.27,
+   "entities": [
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q12809",
+       "key": "UniProt|Q12809"
+      }
+     ],
+     "type": "Protein",
+     "description": "Potassium voltage-gated channel subfamily H member 2"
+    }
+   ],
+   "primary_citation": {
+    "title": "Improved higher resolution cryo-EM structures reveal the binding modes of hERG channel inhibitors.",
+    "journal": "Structure",
+    "DOI": "10.1016/j.str.2024.08.021",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8zyo": {
+  "ref": {
+   "title": "Cryo-EM Structure of astemizole-bound hERG Channel",
+   "first_published": "2024-09-18",
+   "keywords": [
+    "drug toxicity",
+    "potassium ion",
+    "hERG",
+    "cryo-EM",
+    "MEMBRANE PROTEIN",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Miyashita, Y.",
+    "Moriya, T.",
+    "Kato, T.",
+    "Kawasaki, M.",
+    "Yasuda, Y.",
+    "Adachi, N.",
+    "Suzuki, K.",
+    "Ogasawara, S.",
+    "Saito, T.",
+    "Senda, T.",
+    "Murata, T."
+   ],
+   "resolution": 3.29,
+   "entities": [
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q12809",
+       "key": "UniProt|Q12809"
+      }
+     ],
+     "type": "Protein",
+     "description": "Potassium voltage-gated channel subfamily H member 2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "XB7",
+     "description": "1-[(4-fluorophenyl)methyl]-N-{1-[2-(4-methoxyphenyl)ethyl]piperidin-4-yl}-1H-benzimidazol-2-amine"
+    }
+   ],
+   "primary_citation": {
+    "title": "Improved higher resolution cryo-EM structures reveal the binding modes of hERG channel inhibitors.",
+    "journal": "Structure",
+    "DOI": "10.1016/j.str.2024.08.021",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8zyp": {
+  "ref": {
+   "title": "Cryo-EM Structure of E-4031-bound hERG Channel",
+   "first_published": "2024-09-18",
+   "keywords": [
+    "drug toxicity",
+    "potassium ion",
+    "hERG",
+    "cryo-EM",
+    "MEMBRANE PROTEIN",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Miyashita, Y.",
+    "Moriya, T.",
+    "Kato, T.",
+    "Kawasaki, M.",
+    "Yasuda, Y.",
+    "Adachi, N.",
+    "Suzuki, K.",
+    "Ogasawara, S.",
+    "Saito, T.",
+    "Senda, T.",
+    "Murata, T."
+   ],
+   "resolution": 3.19,
+   "entities": [
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q12809",
+       "key": "UniProt|Q12809"
+      }
+     ],
+     "type": "Protein",
+     "description": "Potassium voltage-gated channel subfamily H member 2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1L2J",
+     "description": "~{N}-[4-[1-[2-(6-methylpyridin-2-yl)ethyl]piperidin-4-yl]carbonylphenyl]methanesulfonamide"
+    }
+   ],
+   "primary_citation": {
+    "title": "Improved higher resolution cryo-EM structures reveal the binding modes of hERG channel inhibitors.",
+    "journal": "Structure",
+    "DOI": "10.1016/j.str.2024.08.021",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8zyq": {
+  "ref": {
+   "title": "Cryo-EM Structure of pimozide-bound hERG Channel",
+   "first_published": "2024-09-18",
+   "keywords": [
+    "drug toxicity",
+    "potassium ion",
+    "hERG",
+    "cryo-EM",
+    "MEMBRANE PROTEIN",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Miyashita, Y.",
+    "Moriya, T.",
+    "Kato, T.",
+    "Kawasaki, M.",
+    "Yasuda, Y.",
+    "Adachi, N.",
+    "Suzuki, K.",
+    "Ogasawara, S.",
+    "Saito, T.",
+    "Senda, T.",
+    "Murata, T."
+   ],
+   "resolution": 3.18,
+   "entities": [
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q12809",
+       "key": "UniProt|Q12809"
+      }
+     ],
+     "type": "Protein",
+     "description": "Potassium voltage-gated channel subfamily H member 2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "1II",
+     "description": "3-[1-[4,4-bis(4-fluorophenyl)butyl]piperidin-4-yl]-1~{H}-benzimidazol-2-one"
+    }
+   ],
+   "primary_citation": {
+    "title": "Improved higher resolution cryo-EM structures reveal the binding modes of hERG channel inhibitors.",
+    "journal": "Structure",
+    "DOI": "10.1016/j.str.2024.08.021",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -119628,6 +120164,188 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9eqg": {
+  "ref": {
+   "title": "CryoEM structure of human full-length alpha1beta3gamma2L GABA(A)R in complex with GABA and puerarin",
+   "first_published": "2024-09-18",
+   "keywords": [
+    "GABA(A) receptor",
+    "Inhibitory synapse",
+    "GABA",
+    "Puerarin",
+    "Fat regulation",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Kasaragod, V.B.",
+    "Aricescu, A.R."
+   ],
+   "resolution": 2.4,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P18507",
+       "key": "UniProt|P18507"
+      }
+     ],
+     "type": "Protein",
+     "description": "Gamma-aminobutyric acid receptor subunit gamma-2"
+    },
+    {
+     "chains": "B,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P28472",
+       "key": "UniProt|P28472"
+      }
+     ],
+     "type": "Protein",
+     "description": "Gamma-aminobutyric acid receptor subunit beta-3"
+    },
+    {
+     "chains": "A,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P14867",
+       "key": "UniProt|P14867"
+      }
+     ],
+     "type": "Protein",
+     "description": "Gamma-aminobutyric acid receptor subunit alpha-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PGW",
+     "description": "(1R)-2-{[(S)-{[(2S)-2,3-dihydroxypropyl]oxy}(hydroxy)phosphoryl]oxy}-1-[(hexadecanoyloxy)methyl]ethyl\n(9Z)-octadec-9-enoate"
+    },
+    {
+     "ligand_id": "D10",
+     "description": "DECANE"
+    },
+    {
+     "ligand_id": "HEX",
+     "description": "HEXANE"
+    },
+    {
+     "ligand_id": "PT5",
+     "description": "[(2R)-1-octadecanoyloxy-3-[oxidanyl-[(1R,2R,3S,4R,5R,6S)-2,3,6-tris(oxidanyl)-4,5-diphosphonooxy-cyclohexyl]oxy-phospho\nryl]oxy-propan-2-yl] (8Z)-icosa-5,8,11,14-tetraenoate"
+    },
+    {
+     "ligand_id": "PLM",
+     "description": "PALMITIC ACID"
+    },
+    {
+     "ligand_id": "CL",
+     "description": "CHLORIDE ION"
+    },
+    {
+     "ligand_id": "ABU",
+     "description": "GAMMA-AMINO-BUTANOIC ACID"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "A1H6W",
+     "description": "Puerarin"
+    },
+    {
+     "ligand_id": "PX2",
+     "description": "1,2-DILAUROYL-SN-GLYCERO-3-PHOSPHATE"
+    },
+    {
+     "ligand_id": "R16",
+     "description": "HEXADECANE"
+    }
+   ],
+   "primary_citation": {
+    "title": "A brain-to-gut signal controls intestinal fat absorption.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-024-07929-5",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9es7": {
   "ref": {
    "title": "Cryo-EM structure of Spinacia oleracea cytochrome b6f complex with water molecules at 1.94 A resolution",
@@ -121703,6 +122421,121 @@
    }
   ],
   "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9f34": {
+  "ref": {
+   "title": "Cryo-EM structure of Dopamine 3 receptor:Go complex bound to bitopic FOB02-04A - Conformation B",
+   "first_published": "2024-09-18",
+   "keywords": [
+    "GPCR",
+    "complex",
+    "bitopic",
+    "membrane protein"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Arroyo-Urea, S.",
+    "Garcia-Nafria, J."
+   ],
+   "resolution": 3.09,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P35462",
+       "key": "UniProt|P35462"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P42212",
+       "key": "UniProt|P42212"
+      }
+     ],
+     "type": "Protein",
+     "description": "Green fluorescent protein,D(3) dopamine receptor"
+    },
+    {
+     "chains": "E",
+     "refs": [],
+     "type": "Protein",
+     "description": "Antibody scFv16"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P54311",
+       "key": "UniProt|P54311"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P09471",
+       "key": "UniProt|P09471"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(o) subunit alpha"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1H9N",
+     "description": "N-[2-[(1R,2S)-2-[[(2S,5S)-2-(6-azanylpyridin-3-yl)-5-methyl-morpholin-4-yl]methyl]cyclopropyl]ethyl]-1H-indole-2-carboxamide"
+    }
+   ],
+   "primary_citation": {
+    "title": "A bitopic agonist bound to the dopamine 3 receptor reveals a selectivity site.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-51993-4",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -145422,6 +146255,148 @@
    }
   ],
   "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9iuk": {
+  "ref": {
+   "title": "The structure of Candida albicans Cdr1 in apo state",
+   "first_published": "2024-09-18",
+   "keywords": [
+    "ABC transporters",
+    "Pleiotropic drug resistance",
+    "Membrane protein",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Peng, Y.",
+    "Sun, H.",
+    "Yan, Z.F."
+   ],
+   "resolution": 3.38,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q5ANA3",
+       "key": "UniProt|Q5ANA3"
+      }
+     ],
+     "type": "Protein",
+     "description": "Pleiotropic ABC efflux transporter of multiple drugs CDR1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1L26",
+     "description": "Pip2(20:4/18:0)"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures of Candida albicans Cdr1 reveal azole-substrate recognition and inhibitor blocking mechanisms.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-52107-w",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9iul": {
+  "ref": {
+   "title": "The structure of Candida albicans Cdr1 in fluconazole-bound state",
+   "first_published": "2024-09-18",
+   "keywords": [
+    "ABC transporters",
+    "Pleiotropic drug resistance",
+    "Membrane protein",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Peng, Y.",
+    "Sun, H.",
+    "Yan, Z.F."
+   ],
+   "resolution": 3.3,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q5ANA3",
+       "key": "UniProt|Q5ANA3"
+      }
+     ],
+     "type": "Protein",
+     "description": "Pleiotropic ABC efflux transporter of multiple drugs CDR1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1L26",
+     "description": "Pip2(20:4/18:0)"
+    },
+    {
+     "ligand_id": "TPF",
+     "description": "2-(2,4-DIFLUOROPHENYL)-1,3-DI(1H-1,2,4-TRIAZOL-1-YL)PROPAN-2-OL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures of Candida albicans Cdr1 reveal azole-substrate recognition and inhibitor blocking mechanisms.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-52107-w",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
