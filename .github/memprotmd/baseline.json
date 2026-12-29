@@ -54193,6 +54193,120 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "7fcv": {
+  "ref": {
+   "title": "Cryo-EM structure of the Potassium channel AKT1 mutant from Arabidopsis thaliana",
+   "first_published": "2022-11-09",
+   "keywords": [
+    "Complex",
+    "Potassium channel",
+    "Membrane protein",
+    "PLANT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Yang, G.H.",
+    "Lu, Y.M.",
+    "Jia, Y.T.",
+    "Zhang, Y.M.",
+    "Tang, R.F.",
+    "Xu, X.",
+    "Li, X.M.",
+    "Lei, J.L."
+   ],
+   "resolution": 2.9,
+   "entities": [
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q38998",
+       "key": "UniProt|Q38998"
+      }
+     ],
+     "type": "Protein",
+     "description": "Potassium channel AKT1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "K",
+     "description": "POTASSIUM ION"
+    },
+    {
+     "ligand_id": "PTY",
+     "description": "PHOSPHATIDYLETHANOLAMINE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for the activity regulation of a potassium channel AKT1 from Arabidopsis.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-022-33420-8",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "7fdy": {
   "ref": {
    "title": "Structure of OmpF1",
@@ -66282,6 +66396,154 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "7tdd": {
+  "ref": {
+   "title": "AtTPC1 D454N-EDTA state II",
+   "first_published": "2022-10-12",
+   "keywords": [
+    "ion channel",
+    "voltage activation",
+    "VGIC",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Dickinson, M.S.",
+    "Stroud, R.M."
+   ],
+   "resolution": 3.5,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q94KI8",
+       "key": "UniProt|Q94KI8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Two pore calcium channel protein 1"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular basis of multistep voltage activation in plant two-pore channel 1.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2110936119",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7tde": {
+  "ref": {
+   "title": "AtTPC1 DDE mutant with 1 mM Ca2+",
+   "first_published": "2022-10-12",
+   "keywords": [
+    "ion channel",
+    "voltage activation",
+    "VGIC",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Dickinson, M.S.",
+    "Stroud, R.M."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q94KI8",
+       "key": "UniProt|Q94KI8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Two pore calcium channel protein 1"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular basis of multistep voltage activation in plant two-pore channel 1.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2110936119",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "7tdt": {
   "ref": {
    "title": "Cryo-EM structure of nanodisc-embedded human ABCA1",
@@ -66880,6 +67142,132 @@
   "chains": [
    {
     "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7try": {
+  "ref": {
+   "title": "Cryo-EM structure of corticotropin releasing factor receptor 2 bound to Urocortin 1 and coupled with heterotrimeric G11 protein",
+   "first_published": "2022-11-09",
+   "keywords": [
+    "GPCR",
+    "corticotropin releasing factor receptor 2",
+    "Urocortin 1",
+    "G11 protein",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhao, L.-H.",
+    "Lin, J.",
+    "Mao, C.",
+    "Zhou, X.E.",
+    "Ji, S.",
+    "Shen, D.",
+    "Xiao, P.",
+    "Melcher, K.",
+    "Zhang, Y.",
+    "Yu, X.",
+    "Xu, H.E."
+   ],
+   "resolution": 3.7,
+   "entities": [
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFV16"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A9X9ZA26",
+       "key": "UniProt|A0A9X9ZA26"
+      }
+     ],
+     "type": "Protein",
+     "description": "G protein gamma subunit"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P54311",
+       "key": "UniProt|P54311"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P29992",
+       "key": "UniProt|P29992"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein subunit alpha-11"
+    },
+    {
+     "chains": "U",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P55089",
+       "key": "UniProt|P55089"
+      }
+     ],
+     "type": "Protein",
+     "description": "Urocortin"
+    },
+    {
+     "chains": "P",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q13324",
+       "key": "UniProt|Q13324"
+      }
+     ],
+     "type": "Protein",
+     "description": "Corticotropin-releasing factor receptor 2"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure insights into selective coupling of G protein subtypes by a class B G protein-coupled receptor.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-022-33851-3",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "P"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "P",
     "type": "membrane spanning",
     "tm_alpha": 7,
     "tm_beta": 0,
@@ -70357,6 +70745,79 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "7w7s": {
+  "ref": {
+   "title": "High resolution structure of a fish aquaporin reveals a novel extracellular fold.",
+   "first_published": "2022-10-12",
+   "keywords": [
+    "Aquaporin",
+    "fish",
+    "Anabas testudineus",
+    "Pichia pastoris",
+    "transport protein",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Zeng, J.",
+    "Schmitz, F.",
+    "Isaksson, S.",
+    "Glas, J.",
+    "Arbab, O.",
+    "Andersson, M.",
+    "Sundell, K.",
+    "Eriksson, L.",
+    "Swaminathan, K.",
+    "Tornroth-Horsefield, S.",
+    "Hedfalk, K."
+   ],
+   "resolution": 1.9,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "M1K561",
+       "key": "UniProt|M1K561"
+      }
+     ],
+     "type": "Protein",
+     "description": "Aquaporin 1"
+    }
+   ],
+   "primary_citation": {
+    "title": "High-resolution structure of a fish aquaporin reveals a novel extracellular fold.",
+    "journal": "Life Sci Alliance",
+    "DOI": "10.26508/lsa.202201491",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "7w7t": {
   "ref": {
    "title": "The E1-BeF3- 2Ca2+ of SERCA2b",
@@ -72245,6 +72706,117 @@
     "chainID": "B",
     "type": "membrane spanning",
     "tm_alpha": 15,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7wsw": {
+  "ref": {
+   "title": "Cryo-EM structure of the Potassium channel AKT1 from Arabidopsis thaliana",
+   "first_published": "2022-11-09",
+   "keywords": [
+    "Complex",
+    "Potassium channel",
+    "Membrane protein"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Yang, G.H.",
+    "Lu, Y.M.",
+    "Zhang, Y.M.",
+    "Jia, Y.T.",
+    "Li, X.M.",
+    "Lei, J.L."
+   ],
+   "resolution": 3.4,
+   "entities": [
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q38998",
+       "key": "UniProt|Q38998"
+      }
+     ],
+     "type": "Protein",
+     "description": "Potassium channel AKT1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "K",
+     "description": "POTASSIUM ION"
+    },
+    {
+     "ligand_id": "PTY",
+     "description": "PHOSPHATIDYLETHANOLAMINE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for the activity regulation of a potassium channel AKT1 from Arabidopsis.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-022-33420-8",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -75917,6 +76489,345 @@
     "chainID": "B",
     "type": "membrane spanning",
     "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7xp4": {
+  "ref": {
+   "title": "Cryo-EM structure of a class T GPCR in apo state",
+   "first_published": "2022-10-12",
+   "keywords": [
+    "G protein-coupled receptor",
+    "taste type 2 receptors",
+    "cryo-electron microscopy structure",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Liu, Z.J.",
+    "Hua, T.",
+    "Xu, W.X.",
+    "Wu, L.J."
+   ],
+   "resolution": 3.01,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P16218",
+       "key": "UniProt|P16218"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P59540",
+       "key": "UniProt|P59540"
+      }
+     ],
+     "type": "Protein",
+     "description": "Endoglucanase H,Taste receptor type 2 member 46,Endoglucanase H,Taste receptor type 2 member 46,Bitter taste receptor T2R46"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody 35"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(t) subunit alpha-3"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for strychnine activation of human bitter taste receptor TAS2R46.",
+    "journal": "Science",
+    "DOI": "10.1126/science.abo1633",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7xp5": {
+  "ref": {
+   "title": "Cryo-EM structure of a class T GPCR in ligand-free state",
+   "first_published": "2022-10-12",
+   "keywords": [
+    "G protein-coupled receptor",
+    "taste type 2 receptors",
+    "cryo-electron microscopy structure",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Liu, Z.J.",
+    "Hua, T.",
+    "Xu, W.X.",
+    "Wu, L.J."
+   ],
+   "resolution": 3.08,
+   "entities": [
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody 35"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(t) subunit alpha-3"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P16218",
+       "key": "UniProt|P16218"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P59540",
+       "key": "UniProt|P59540"
+      }
+     ],
+     "type": "Protein",
+     "description": "Endoglucanase H,Taste receptor type 2 member 46,Bitter taste receptor T2R46"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for strychnine activation of human bitter taste receptor TAS2R46.",
+    "journal": "Science",
+    "DOI": "10.1126/science.abo1633",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7xp6": {
+  "ref": {
+   "title": "Cryo-EM structure of a class T GPCR in active state",
+   "first_published": "2022-10-12",
+   "keywords": [
+    "G protein-coupled receptor",
+    "taste type 2 receptors",
+    "cryo-electron microscopy structure",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Liu, Z.J.",
+    "Hua, T.",
+    "Xu, W.X.",
+    "Wu, L.J."
+   ],
+   "resolution": 3.01,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P16218",
+       "key": "UniProt|P16218"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P59540",
+       "key": "UniProt|P59540"
+      }
+     ],
+     "type": "Protein",
+     "description": "Endoglucanase H,Taste receptor type 2 member 46,Endoglucanase H,Taste receptor type 2 member 46,Bitter taste receptor T2R46"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody 35"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(t) subunit alpha-3"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "SY9",
+     "description": "STRYCHNINE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for strychnine activation of human bitter taste receptor TAS2R46.",
+    "journal": "Science",
+    "DOI": "10.1126/science.abo1633",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -101531,6 +102442,586 @@
    }
   },
   "chains": [],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8ef5": {
+  "ref": {
+   "title": "Fentanyl-bound mu-opioid receptor-Gi complex",
+   "first_published": "2022-11-09",
+   "keywords": [
+    "mu-opioid receptor",
+    "G protein",
+    "fentanyl",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhuang, Y.",
+    "Wang, Y.",
+    "Guo, S.",
+    "Zhou, X.E.",
+    "Rao, Q.",
+    "He, X.",
+    "He, B.",
+    "Liu, J.",
+    "Zhou, Q.",
+    "Wang, X.",
+    "Liu, W.",
+    "Jiang, X.",
+    "Yang, D.",
+    "Chen, X.",
+    "Jiang, Y.",
+    "Jiang, H.",
+    "Shen, J.",
+    "Melcher, K.",
+    "Wang, M.",
+    "Xie, X.",
+    "Xu, H.E."
+   ],
+   "resolution": 3.3,
+   "entities": [
+    {
+     "chains": "E",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63212",
+       "key": "UniProt|P63212"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P54311",
+       "key": "UniProt|P54311"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A,F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    },
+    {
+     "chains": "M,R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P35372",
+       "key": "UniProt|P35372"
+      }
+     ],
+     "type": "Protein",
+     "description": "Mu-type opioid receptor"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "7V7",
+     "description": "N-phenyl-N-[1-(2-phenylethyl)piperidin-4-yl]propanamide"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular recognition of morphine and fentanyl by the human mu-opioid receptor.",
+    "journal": "Cell",
+    "DOI": "10.1016/j.cell.2022.09.041",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "M"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "M",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8ef6": {
+  "ref": {
+   "title": "Morphine-bound mu-opioid receptor-Gi complex",
+   "first_published": "2022-11-09",
+   "keywords": [
+    "mu-opioid receptor",
+    "G protein",
+    "morphine",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhuang, Y.",
+    "Wang, Y.",
+    "Guo, S.",
+    "Zhou, X.E.",
+    "Rao, Q.",
+    "He, X.",
+    "He, B.",
+    "Liu, J.",
+    "Zhou, Q.",
+    "Wang, X.",
+    "Liu, W.",
+    "Jiang, X.",
+    "Yang, D.",
+    "Chen, X.",
+    "Jiang, Y.",
+    "Jiang, H.",
+    "Shen, J.",
+    "Melcher, K.",
+    "Wang, M.",
+    "Xie, X.",
+    "Xu, H.E."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "E",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFV16"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63212",
+       "key": "UniProt|P63212"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P54311",
+       "key": "UniProt|P54311"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A,F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    },
+    {
+     "chains": "M,R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P35372",
+       "key": "UniProt|P35372"
+      }
+     ],
+     "type": "Protein",
+     "description": "Mu-type opioid receptor"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "MOI",
+     "description": "(7R,7AS,12BS)-3-METHYL-2,3,4,4A,7,7A-HEXAHYDRO-1H-4,12-METHANO[1]BENZOFURO[3,2-E]ISOQUINOLINE-7,9-DIOL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular recognition of morphine and fentanyl by the human mu-opioid receptor.",
+    "journal": "Cell",
+    "DOI": "10.1016/j.cell.2022.09.041",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "M"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "M",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8efl": {
+  "ref": {
+   "title": "SR17018-bound mu-opioid receptor-Gi complex",
+   "first_published": "2022-11-09",
+   "keywords": [
+    "mu-opioid receptor",
+    "G protein",
+    "fentanyl",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhuang, Y.",
+    "Wang, Y.",
+    "Guo, S.",
+    "Zhou, X.E.",
+    "Rao, Q.",
+    "He, X.",
+    "He, B.",
+    "Liu, J.",
+    "Zhou, Q.",
+    "Wang, X.",
+    "Liu, W.",
+    "Jiang, X.",
+    "Yang, D.",
+    "Chen, X.",
+    "Jiang, Y.",
+    "Jiang, H.",
+    "Shen, J.",
+    "Melcher, K.",
+    "Wang, M.",
+    "Xie, X.",
+    "Xu, H.E."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "A,F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "E",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P54311",
+       "key": "UniProt|P54311"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "M,R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P35372",
+       "key": "UniProt|P35372"
+      }
+     ],
+     "type": "Protein",
+     "description": "Mu-type opioid receptor"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "WH9",
+     "description": "5,6-dichloro-1-{1-[(4-chlorophenyl)methyl]piperidin-4-yl}-1,3-dihydro-2H-benzimidazol-2-one"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular recognition of morphine and fentanyl by the human mu-opioid receptor.",
+    "journal": "Cell",
+    "DOI": "10.1016/j.cell.2022.09.041",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "M"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "M",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8efo": {
+  "ref": {
+   "title": "PZM21-bound mu-opioid receptor-Gi complex",
+   "first_published": "2022-11-09",
+   "keywords": [
+    "mu-opioid receptor",
+    "G protein",
+    "fentanyl",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhuang, Y.",
+    "Wang, Y.",
+    "Guo, S.",
+    "Zhou, X.E.",
+    "Rao, Q.",
+    "He, X.",
+    "He, B.",
+    "Liu, J.",
+    "Zhou, Q.",
+    "Wang, X.",
+    "Liu, W.",
+    "Jiang, X.",
+    "Yang, D.",
+    "Chen, X.",
+    "Jiang, Y.",
+    "Jiang, H.",
+    "Shen, J.",
+    "Melcher, K.",
+    "Wang, M.",
+    "Xie, X.",
+    "Xu, H.E."
+   ],
+   "resolution": 2.8,
+   "entities": [
+    {
+     "chains": "E",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63212",
+       "key": "UniProt|P63212"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P54311",
+       "key": "UniProt|P54311"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A,F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    },
+    {
+     "chains": "M,R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P35372",
+       "key": "UniProt|P35372"
+      }
+     ],
+     "type": "Protein",
+     "description": "Mu-type opioid receptor"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "8QY",
+     "description": "N-[(2S)-2-(dimethylamino)-3-(4-hydroxyphenyl)propyl]-N'-[(2S)-1-(thiophen-3-yl)propan-2-yl]urea"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular recognition of morphine and fentanyl by the human mu-opioid receptor.",
+    "journal": "Cell",
+    "DOI": "10.1016/j.cell.2022.09.041",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "M"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "M",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
   "added": "2026-12-29",
   "datasets": {
    "mempro": "validated",
