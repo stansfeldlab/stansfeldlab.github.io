@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        id: [2ic8, 1py6, 6b3r, 21jt]
+        id: [21jt, 6b3r, 1py6]
     defaults:
       run:
         shell: bash -el {0}
@@ -34,14 +34,20 @@ jobs:
           fp=$(ssh-keygen -lf ~/.ssh/github_host | awk '{print $2}')
           [ "$fp" = "SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU" ] || { echo "::error::unexpected github.com host key $fp"; exit 1; }
           export GIT_SSH_COMMAND="ssh -i ~/.ssh/ccd2at -o IdentitiesOnly=yes -o UserKnownHostsFile=$HOME/.ssh/github_host"
-          pip install --quiet "ccd2md[membrane] @ git+ssh://git@github.com/pstansfeld/CCD2AT.git@v1.6.0" \
+          pip install --quiet "ccd2md[membrane] @ git+ssh://git@github.com/pstansfeld/CCD2AT.git@curved-deformations" \
             vermouth==0.15.0 mempro==0.9.8 memprod==0.5.1 cg2at-lite==0.9.7 pdb2pqr gemmi numpy
-          pip install --quiet --no-deps --force-reinstall cg2at-lite==0.9.7 mempro==0.9.8
+          pip install --quiet --no-deps --force-reinstall cg2at-lite==0.9.7 'git+https://github.com/pstansfeld/MemPrO@curved-deformations' 'git+https://github.com/pstansfeld/MemPrOD@curved-membranes'
           rm -f ~/.ssh/ccd2at
       - run: |
           set +e; set -uo pipefail
           i=${{ matrix.id }}; mkdir -p out w; PATIENT=true tools/memprotmd-weekly/mempro_one.sh $i 0 $PWD/out $PWD/tools; cat out/$i/error.txt 2>/dev/null; tail -3 out/$i/log.txt
           gunzip -c out/$i/martinize/cg.pdb.gz > w/cg.pdb
           export PATH_TO_MARTINI=$(python -c "import ccd2md.FuncConv_hdf5 as f; print(f.newmartini)")
-          mempro -f w/cg.pdb -c -o w/mc > w/mc.log 2>&1 || tail -5 w/mc.log; mempro -f w/cg.pdb -o w/mf > w/mf.log 2>&1
-          for k in mc mf; do cat w/$k/Rank_1/info_rank_1.txt | sed "s/^/RR $i $k /"; gzip -9c w/$k/Rank_1/oriented_rank_1.pdb | base64 -w 8000 | awk -v n=$i-$k '{print "F|" n "|" NR "|" $0}'; done
+          mempro -f w/cg.pdb -c -res "$(python -c "from ccd2md.FuncConv import ptm_residues; print(','.join(ptm_residues('w/cg.pdb')))")" -o w/mc > w/mc.log 2>&1 || tail -5 w/mc.log
+          grep -h "Energy\|curvature\|Sided" w/mc/Rank_1/info_rank_1.txt | sed "s/^/RR $i /"; date
+          mkdir b; cp out/$i/prepared.pdb b/; cd b
+          timeout 200m ccd2cg prepared.pdb sys.pdb -mem -u DPPC:1 -l DPPC:1 -mpin ../w/mc -mdef -rCGeq -ncpu 4 > log 2>&1; echo "RR $i exit $?"; date
+          grep -a "WARNING\|ERROR\|INFO\|Curved mem\|Enclosed\|lipids in upper\|Lipid area\|Fatal\|Potential Energy  =\|Maximum force\|Z change\|rel_\|Traceback\|Error" log | cut -c1-260 | sort | uniq -c | head -60 | sed "s/^/RR /"; tail -25 log | cut -c1-200
+          find . -name "*.gro" -printf "RR %p %s\n"; r=$(ls -d *_MemPrO/Rank_1)
+          python ../zz/fin.py $i $r $r/CG_System_rank_1/CG-system.gro $(ls -t *.gro | head -1)
+          tar cz -C $r Deformations/Deformations.pdb Deformations/Membrane_Data oriented_rank_1.pdb info_rank_1.txt | base64 -w 8000 | awk -v n=$i '{print "F|" n "|" NR "|" $0}'
