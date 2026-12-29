@@ -62809,6 +62809,112 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "7rsh": {
+  "ref": {
+   "title": "SthK Y26F Closed State",
+   "first_published": "2022-11-23",
+   "keywords": [
+    "Cyclic nucleotide-gated ion channel",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Gao, X.",
+    "Nimigean, C."
+   ],
+   "resolution": 3.0,
+   "entities": [
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "G0GA88",
+       "key": "UniProt|G0GA88"
+      }
+     ],
+     "type": "Protein",
+     "description": "SthK"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PGW",
+     "description": "(1R)-2-{[(S)-{[(2S)-2,3-dihydroxypropyl]oxy}(hydroxy)phosphoryl]oxy}-1-[(hexadecanoyloxy)methyl]ethyl\n(9Z)-octadec-9-enoate"
+    },
+    {
+     "ligand_id": "CMP",
+     "description": "ADENOSINE-3',5'-CYCLIC-MONOPHOSPHATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Gating intermediates reveal inhibitory role of the voltage sensor in a cyclic nucleotide-modulated ion channel.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-022-34673-z",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "7t2g": {
   "ref": {
    "title": "CryoEM structure of mu-opioid receptor - Gi protein complex bound to mitragynine pseudoindoxyl (MP)",
@@ -67638,6 +67744,255 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "7wsr": {
+  "ref": {
+   "title": "Cryo-EM structure of the barley Yellow stripe 1 transporter",
+   "first_published": "2022-11-30",
+   "keywords": [
+    "iron-phytosiderophore transporter",
+    "METAL TRANSPORT"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Yamagata, A."
+   ],
+   "resolution": 2.9,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "M0XJI0",
+       "key": "UniProt|M0XJI0"
+      }
+     ],
+     "type": "Protein",
+     "description": "Iron-phytosiderophore transporter"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "Y01",
+     "description": "CHOLESTEROL HEMISUCCINATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Uptake mechanism of iron-phytosiderophore from the soil based on the structure of yellow stripe transporter.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-022-34930-1",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 15,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 15,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7wst": {
+  "ref": {
+   "title": "Cryo-EM structure of the barley Yellow stripe 1 transporter in complex with Fe(III)-DMA",
+   "first_published": "2022-11-30",
+   "keywords": [
+    "iron-phytosiderophore transporter",
+    "deoxymugineic acid",
+    "METAL TRANSPORT"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Yamagata, A."
+   ],
+   "resolution": 2.7,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "M0XJI0",
+       "key": "UniProt|M0XJI0"
+      }
+     ],
+     "type": "Protein",
+     "description": "Iron-phytosiderophore transporter"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "554",
+     "description": "(2~{S})-1-[(3~{S})-3-[[(3~{S})-3,4-bis(oxidanyl)-4-oxidanylidene-butyl]amino]-4-oxidanyl-4-oxidanylidene-butyl]azetidine-2-carboxylic acid"
+    },
+    {
+     "ligand_id": "FE",
+     "description": "FE (III) ION"
+    },
+    {
+     "ligand_id": "Y01",
+     "description": "CHOLESTEROL HEMISUCCINATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Uptake mechanism of iron-phytosiderophore from the soil based on the structure of yellow stripe transporter.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-022-34930-1",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 15,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 15,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7wsu": {
+  "ref": {
+   "title": "Cryo-EM structure of the barley Yellow stripe 1 transporter in complex with Fe(III)-PDMA",
+   "first_published": "2022-11-30",
+   "keywords": [
+    "iron-phytosiderophore transporter",
+    "proline 2'-deoxymugineic acid",
+    "METAL TRANSPORT"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Yamagata, A."
+   ],
+   "resolution": 2.9,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "M0XJI0",
+       "key": "UniProt|M0XJI0"
+      }
+     ],
+     "type": "Protein",
+     "description": "Iron-phytosiderophore transporter"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "Y01",
+     "description": "CHOLESTEROL HEMISUCCINATE"
+    },
+    {
+     "ligand_id": "FE",
+     "description": "FE (III) ION"
+    },
+    {
+     "ligand_id": "5ZS",
+     "description": "(2~{S})-1-[(3~{S})-3-[[(3~{S})-3,4-bis(oxidanyl)-4-oxidanylidene-butyl]amino]-4-oxidanyl-4-oxidanylidene-butyl]pyrrolidine-2-carboxylic acid"
+    }
+   ],
+   "primary_citation": {
+    "title": "Uptake mechanism of iron-phytosiderophore from the soil based on the structure of yellow stripe transporter.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-022-34930-1",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 15,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 15,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "7x07": {
   "ref": {
    "title": "Cryo-EM structure of human ABCD1 in the presence of C26:0",
@@ -70685,6 +71040,218 @@
     "chainID": "D",
     "type": "membrane spanning",
     "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7xmf": {
+  "ref": {
+   "title": "Cryo-EM structure of human NaV1.7/beta1/beta2-Nav1.7-IN2",
+   "first_published": "2022-11-30",
+   "keywords": [
+    "Sodium channel",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, J.T.",
+    "Jiang, D.H."
+   ],
+   "resolution": 3.07,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O60939",
+       "key": "UniProt|O60939"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium channel subunit beta-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q07699",
+       "key": "UniProt|Q07699"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium channel subunit beta-1,Green fluorescent protein"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q15858",
+       "key": "UniProt|Q15858"
+      }
+     ],
+     "type": "Protein",
+     "description": "Isoform 3 of Sodium channel protein type 9 subunit alpha,Green fluorescent protein"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "G2W",
+     "description": "3-[[4-[3-(4-fluoranyl-2-methyl-phenoxy)azetidin-1-yl]pyrimidin-2-yl]amino]-~{N}-methyl-benzamide"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for Na V 1.7 inhibition by pore blockers.",
+    "journal": "Nat.Struct.Mol.Biol.",
+    "DOI": "10.1038/s41594-022-00860-1",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 24,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7xmg": {
+  "ref": {
+   "title": "Cryo-EM structure of human NaV1.7/beta1/beta2-TCN-1752",
+   "first_published": "2022-11-30",
+   "keywords": [
+    "Sodium channel",
+    "PROTEIN TRANSPORT"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Jiang, D.H.",
+    "Zhang, J.T."
+   ],
+   "resolution": 3.09,
+   "entities": [
+    {
+     "chains": "F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O60939",
+       "key": "UniProt|O60939"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium channel subunit beta-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q07699",
+       "key": "UniProt|Q07699"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium channel subunit beta-1,Green fluorescent protein"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q15858",
+       "key": "UniProt|Q15858"
+      }
+     ],
+     "type": "Protein",
+     "description": "Isoform 3 of Sodium channel protein type 9 subunit alpha,Green fluorescent protein"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "G4I",
+     "description": "(1~{Z})-~{N}-[2-methyl-3-[(~{E})-[6-[4-[[4-(trifluoromethyloxy)phenyl]methoxy]piperidin-1-yl]-1~{H}-1,3,5-triazin-2-ylidene]amino]phenyl]ethanimidic acid"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for Na V 1.7 inhibition by pore blockers.",
+    "journal": "Nat.Struct.Mol.Biol.",
+    "DOI": "10.1038/s41594-022-00860-1",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 24,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -91284,6 +91851,333 @@
     "chainID": "B",
     "type": "membrane spanning",
     "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8e9w": {
+  "ref": {
+   "title": "CryoEM structure of miniGq-coupled hM3Dq in complex with DCZ",
+   "first_published": "2022-11-30",
+   "keywords": [
+    "GPCR",
+    "Deschloroclozapine",
+    "DCZ",
+    "active state",
+    "hM3Dq",
+    "hM3R",
+    "DREADD",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, S.",
+    "Fay, J.F.",
+    "Roth, B.L."
+   ],
+   "resolution": 2.69,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P20309",
+       "key": "UniProt|P20309"
+      }
+     ],
+     "type": "Protein",
+     "description": "Muscarinic acetylcholine receptor M3"
+    },
+    {
+     "chains": "B",
+     "refs": [],
+     "type": "Protein",
+     "description": "miniGq"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "E",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "WEC",
+     "description": "11-(4-methylpiperazin-1-yl)-5H-dibenzo[b,e][1,4]diazepine"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular basis for selective activation of DREADD-based chemogenetics.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-022-05489-0",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8e9y": {
+  "ref": {
+   "title": "CryoEM structure of miniGq-coupled hM3Dq in complex with CNO",
+   "first_published": "2022-11-30",
+   "keywords": [
+    "GPCR",
+    "CNO",
+    "active state",
+    "MEMBRANE PROTEIN",
+    "hM3R",
+    "DREADD"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, S.",
+    "Fay, J.F.",
+    "Roth, B.L."
+   ],
+   "resolution": 2.79,
+   "entities": [
+    {
+     "chains": "E",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "B",
+     "refs": [],
+     "type": "Protein",
+     "description": "miniGq"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P20309",
+       "key": "UniProt|P20309"
+      }
+     ],
+     "type": "Protein",
+     "description": "Muscarinic acetylcholine receptor M3"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "WE9",
+     "description": "8-chloro-11-(4-methyl-4-oxo-4lambda~5~-piperazin-1-yl)-5H-dibenzo[b,e][1,4]diazepine"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular basis for selective activation of DREADD-based chemogenetics.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-022-05489-0",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8e9z": {
+  "ref": {
+   "title": "CryoEM structure of miniGq-coupled hM3R in complex with Iperoxo",
+   "first_published": "2022-11-30",
+   "keywords": [
+    "GPCR",
+    "IXO",
+    "active state",
+    "MEMBRANE PROTEIN",
+    "hM3R",
+    "Iperoxo"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, S.",
+    "Fay, J.F.",
+    "Roth, B.L."
+   ],
+   "resolution": 2.69,
+   "entities": [
+    {
+     "chains": "E",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "B",
+     "refs": [],
+     "type": "Protein",
+     "description": "miniGq"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P20309",
+       "key": "UniProt|P20309"
+      }
+     ],
+     "type": "Protein",
+     "description": "Muscarinic acetylcholine receptor M3"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "Y01",
+     "description": "CHOLESTEROL HEMISUCCINATE"
+    },
+    {
+     "ligand_id": "IXO",
+     "description": "4-(4,5-dihydro-1,2-oxazol-3-yloxy)-N,N,N-trimethylbut-2-yn-1-aminium"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular basis for selective activation of DREADD-based chemogenetics.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-022-05489-0",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
     "tm_beta": 0,
     "source": "screen"
    }
