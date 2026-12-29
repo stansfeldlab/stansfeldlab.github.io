@@ -63718,6 +63718,128 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8i48": {
+  "ref": {
+   "title": "Cryo-EM structure of nanodisc (PE:PS:PC) reconstituted GLIC at pH 4 in closed state",
+   "first_published": "2024-04-17",
+   "keywords": [
+    "pentameric ligand-gated ion channels",
+    "cis-loop",
+    "cryo-EM",
+    "nanodisc",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Bharambe, N.",
+    "Li, Z.",
+    "Basak, S."
+   ],
+   "resolution": 2.74,
+   "entities": [
+    {
+     "chains": "A,B,C,D,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q7NDN8",
+       "key": "UniProt|Q7NDN8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Proton-gated ion channel"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CL",
+     "description": "CHLORIDE ION"
+    },
+    {
+     "ligand_id": "PEE",
+     "description": "1,2-dioleoyl-sn-glycero-3-phosphoethanolamine"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures of prokaryotic ligand-gated ion channel GLIC provide insights into gating in a lipid environment.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-47370-w",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8ida": {
   "ref": {
    "title": "Overall structure of the LAT1-4F2hc bound with tyrosine",
@@ -63979,6 +64101,111 @@
     "chainID": "B",
     "type": "membrane spanning",
     "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8j23": {
+  "ref": {
+   "title": "Cryo-EM structure of FFAR2 complex in apo state",
+   "first_published": "2024-04-17",
+   "keywords": [
+    "FFAR2",
+    "GPCR",
+    "Complex",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Tai, L.",
+    "Li, F.",
+    "Sun, X.",
+    "Tang, W.",
+    "Wang, J."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "F",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFV16"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O15552",
+       "key": "UniProt|O15552"
+      }
+     ],
+     "type": "Protein",
+     "description": "Free fatty acid receptor 2"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular recognition and activation mechanism of short chain fatty acid receptors FFAR2 and FFAR3",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -65850,6 +66077,128 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8jj3": {
+  "ref": {
+   "title": "Cryo-EM structure of nanodisc (PE:PS:PC) reconstituted GLIC at pH 2.5",
+   "first_published": "2024-04-17",
+   "keywords": [
+    "pentameric ligand-gated ion channels",
+    "cis-loop",
+    "cryo-EM",
+    "nanodisc",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Bharambe, N.",
+    "Li, Z.",
+    "Basak, S."
+   ],
+   "resolution": 2.6476,
+   "entities": [
+    {
+     "chains": "A,B,C,D,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q7NDN8",
+       "key": "UniProt|Q7NDN8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Proton-gated ion channel"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CL",
+     "description": "CHLORIDE ION"
+    },
+    {
+     "ligand_id": "PEE",
+     "description": "1,2-dioleoyl-sn-glycero-3-phosphoethanolamine"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures of prokaryotic ligand-gated ion channel GLIC provide insights into gating in a lipid environment.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-47370-w",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8jjp": {
   "ref": {
    "title": "G protein-coupled receptor 1",
@@ -67368,6 +67717,91 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8k1j": {
+  "ref": {
+   "title": "Human TWIK-related acid-sensitive potassium channel TASK3 at pH 7.4,200 mM KCl",
+   "first_published": "2024-04-17",
+   "keywords": [
+    "Acid-sensitive",
+    "potassium ion channel",
+    "C-type",
+    "gating mechanism",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Chen, S.",
+    "Lin, H."
+   ],
+   "resolution": 3.0,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9NPC2",
+       "key": "UniProt|Q9NPC2"
+      }
+     ],
+     "type": "Protein",
+     "description": "Potassium channel subfamily K member 9"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "Y01",
+     "description": "CHOLESTEROL HEMISUCCINATE"
+    },
+    {
+     "ligand_id": "K",
+     "description": "POTASSIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "C-type inactivation and proton modulation mechanisms of the TASK3 channel.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2320345121",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8k1m": {
   "ref": {
    "title": "mycobacterial efflux pump, apo state",
@@ -67529,6 +67963,261 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8k1q": {
+  "ref": {
+   "title": "Human TWIK-related acid-sensitive potassium channel TASK3 at pH 6.0, 5 mM KCl and 135 mM NaCl",
+   "first_published": "2024-04-17",
+   "keywords": [
+    "Acid-sensitive",
+    "potassium ion channel",
+    "C-type",
+    "gating mechanism",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Chen, S.",
+    "Lin, H."
+   ],
+   "resolution": 3.68,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9NPC2",
+       "key": "UniProt|Q9NPC2"
+      }
+     ],
+     "type": "Protein",
+     "description": "Potassium channel subfamily K member 9"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "K",
+     "description": "POTASSIUM ION"
+    },
+    {
+     "ligand_id": "Y01",
+     "description": "CHOLESTEROL HEMISUCCINATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "C-type inactivation and proton modulation mechanisms of the TASK3 channel.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2320345121",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8k1v": {
+  "ref": {
+   "title": "Human TWIK-related acid-sensitive potassium channel TASK3 at pH 7.4, 5 mM KCl and 135 mM NaCl",
+   "first_published": "2024-04-17",
+   "keywords": [
+    "Acid-sensitive",
+    "potassium ion channel",
+    "C-type",
+    "gating mechanism",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Chen, S.",
+    "Lin, H."
+   ],
+   "resolution": 3.48,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9NPC2",
+       "key": "UniProt|Q9NPC2"
+      }
+     ],
+     "type": "Protein",
+     "description": "Potassium channel subfamily K member 9"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "K",
+     "description": "POTASSIUM ION"
+    },
+    {
+     "ligand_id": "Y01",
+     "description": "CHOLESTEROL HEMISUCCINATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "C-type inactivation and proton modulation mechanisms of the TASK3 channel.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2320345121",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8k1z": {
+  "ref": {
+   "title": "Human TWIK-related acid-sensitive potassium channel TASK3 at pH 6.0, 200 mM KCl",
+   "first_published": "2024-04-17",
+   "keywords": [
+    "Acid-sensitive",
+    "potassium ion channel",
+    "C-type",
+    "gating mechanism",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Chen, S.",
+    "Lin, H."
+   ],
+   "resolution": 3.41,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9NPC2",
+       "key": "UniProt|Q9NPC2"
+      }
+     ],
+     "type": "Protein",
+     "description": "Potassium channel subfamily K member 9"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "K",
+     "description": "POTASSIUM ION"
+    },
+    {
+     "ligand_id": "Y01",
+     "description": "CHOLESTEROL HEMISUCCINATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "C-type inactivation and proton modulation mechanisms of the TASK3 channel.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2320345121",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -76075,6 +76764,75 @@
    }
   ],
   "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8r8t": {
+  "ref": {
+   "title": "Cryo-EM structure of the inward-facing ethanolamine-bound FLVCR1",
+   "first_published": "2024-04-17",
+   "keywords": [
+    "MFS",
+    "ethanolamine transport",
+    "human transporter",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Weng, T.-H.",
+    "Wu, D.",
+    "Safarian, S."
+   ],
+   "resolution": 2.9,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9Y5Y0",
+       "key": "UniProt|Q9Y5Y0"
+      }
+     ],
+     "type": "Protein",
+     "description": "Heme transporter FLVCR1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ETA",
+     "description": "ETHANOLAMINE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular mechanism of choline and ethanolamine transport in humans.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-024-07444-7",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -95949,6 +96707,550 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8w6c": {
+  "ref": {
+   "title": "CryoEM structure of NaDC1 with Citrate",
+   "first_published": "2024-04-17",
+   "keywords": [
+    "Citrate",
+    "transporter",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Chi, X.",
+    "Chen, Y.",
+    "Li, Y.",
+    "Dai, L.",
+    "Zhang, Y.",
+    "Shen, Y.",
+    "Chen, Y.",
+    "Shi, T.",
+    "Yang, H.",
+    "Wang, Z.",
+    "Yan, R."
+   ],
+   "resolution": 2.7,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q13183",
+       "key": "UniProt|Q13183"
+      }
+     ],
+     "type": "Protein",
+     "description": "Solute carrier family 13 member 2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    },
+    {
+     "ligand_id": "Y01",
+     "description": "CHOLESTEROL HEMISUCCINATE"
+    },
+    {
+     "ligand_id": "CIT",
+     "description": "CITRIC ACID"
+    },
+    {
+     "ligand_id": "3PH",
+     "description": "1,2-DIACYL-GLYCEROL-3-SN-PHOSPHATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures of the human NaS1 and NaDC1 transporters revealed the elevator transport and allosteric regulation mechanism.",
+    "journal": "Sci Adv",
+    "DOI": "10.1126/sciadv.adl3685",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 13,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 13,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8w6d": {
+  "ref": {
+   "title": "CryoEM structure of NaDC1 in apo state",
+   "first_published": "2024-04-17",
+   "keywords": [
+    "NaDC1",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Chi, X.",
+    "Chen, Y.",
+    "Li, Y.",
+    "Zhang, Y.",
+    "Shen, Y.",
+    "Chen, Y.",
+    "Wang, Z.",
+    "Yan, R."
+   ],
+   "resolution": 2.5,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q13183",
+       "key": "UniProt|Q13183"
+      }
+     ],
+     "type": "Protein",
+     "description": "Solute carrier family 13 member 2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "Y01",
+     "description": "CHOLESTEROL HEMISUCCINATE"
+    },
+    {
+     "ligand_id": "3PH",
+     "description": "1,2-DIACYL-GLYCEROL-3-SN-PHOSPHATE"
+    },
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures of the human NaS1 and NaDC1 transporters revealed the elevator transport and allosteric regulation mechanism.",
+    "journal": "Sci Adv",
+    "DOI": "10.1126/sciadv.adl3685",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 13,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 13,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8w6h": {
+  "ref": {
+   "title": "NaS1 with sulfate - IN/IN state",
+   "first_published": "2024-04-17",
+   "keywords": [
+    "sulfate",
+    "NaS1",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Chi, X.",
+    "Chen, Y.",
+    "Li, Y.",
+    "Zhang, Y.",
+    "Shen, Y.",
+    "Chen, Y.",
+    "Wang, Z.",
+    "Yan, R."
+   ],
+   "resolution": 3.1,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9BZW2",
+       "key": "UniProt|Q9BZW2"
+      }
+     ],
+     "type": "Protein",
+     "description": "Solute carrier family 13 member 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    },
+    {
+     "ligand_id": "SO4",
+     "description": "SULFATE ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures of the human NaS1 and NaDC1 transporters revealed the elevator transport and allosteric regulation mechanism.",
+    "journal": "Sci Adv",
+    "DOI": "10.1126/sciadv.adl3685",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8w6n": {
+  "ref": {
+   "title": "NaS1 with sulfate in IN/OUT state",
+   "first_published": "2024-04-17",
+   "keywords": [
+    "NaS1",
+    "sulfate",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Chi, X.",
+    "Chen, Y.",
+    "Li, Y.",
+    "Zhang, Y.",
+    "Shen, Y.",
+    "Chen, Y.",
+    "Wang, Z.",
+    "Yan, R."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9BZW2",
+       "key": "UniProt|Q9BZW2"
+      }
+     ],
+     "type": "Protein",
+     "description": "Solute carrier family 13 member 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    },
+    {
+     "ligand_id": "SO4",
+     "description": "SULFATE ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures of the human NaS1 and NaDC1 transporters revealed the elevator transport and allosteric regulation mechanism.",
+    "journal": "Sci Adv",
+    "DOI": "10.1126/sciadv.adl3685",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8w6o": {
+  "ref": {
+   "title": "NaS1 in IN/IN state",
+   "first_published": "2024-04-17",
+   "keywords": [
+    "NaS1",
+    "apo state",
+    "IN/IN state",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Chi, X.",
+    "Chen, Y.",
+    "Li, Y.",
+    "Zhang, Y.",
+    "Shen, Y.",
+    "Chen, Y.",
+    "Wang, Z.",
+    "Yan, R."
+   ],
+   "resolution": 2.9,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9BZW2",
+       "key": "UniProt|Q9BZW2"
+      }
+     ],
+     "type": "Protein",
+     "description": "Solute carrier family 13 member 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures of the human NaS1 and NaDC1 transporters revealed the elevator transport and allosteric regulation mechanism.",
+    "journal": "Sci Adv",
+    "DOI": "10.1126/sciadv.adl3685",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8w6t": {
+  "ref": {
+   "title": "NaS1 in IN/OUT state",
+   "first_published": "2024-04-17",
+   "keywords": [
+    "NaS1",
+    "IN/OUT state",
+    "apo state",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Chi, X.",
+    "Chen, Y.",
+    "Li, Y.",
+    "Zhang, Y.",
+    "Shen, Y.",
+    "Chen, Y.",
+    "Wang, Z.",
+    "Yan, R."
+   ],
+   "resolution": 3.0,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9BZW2",
+       "key": "UniProt|Q9BZW2"
+      }
+     ],
+     "type": "Protein",
+     "description": "Solute carrier family 13 member 1"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures of the human NaS1 and NaDC1 transporters revealed the elevator transport and allosteric regulation mechanism.",
+    "journal": "Sci Adv",
+    "DOI": "10.1126/sciadv.adl3685",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8wci": {
   "ref": {
    "title": "Cryo-EM structure of the inhibitor-bound Vo complex from Enterococcus hirae",
@@ -96346,6 +97648,128 @@
    },
    {
     "chainID": "9",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8wcr": {
+  "ref": {
+   "title": "Cryo-EM structure of nanodisc (PE:PS:PC) reconstituted GLIC at pH 4 in open state",
+   "first_published": "2024-04-17",
+   "keywords": [
+    "pentameric ligand-gated ion channels",
+    "cis-loop",
+    "cryo-EM",
+    "nanodisc",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Bharambe, N.",
+    "Li, Z.",
+    "Basak, S."
+   ],
+   "resolution": 2.74,
+   "entities": [
+    {
+     "chains": "A,B,C,D,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q7NDN8",
+       "key": "UniProt|Q7NDN8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Proton-gated ion channel"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PEE",
+     "description": "1,2-dioleoyl-sn-glycero-3-phosphoethanolamine"
+    },
+    {
+     "ligand_id": "CL",
+     "description": "CHLORIDE ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures of prokaryotic ligand-gated ion channel GLIC provide insights into gating in a lipid environment.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-47370-w",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
     "type": "membrane spanning",
     "tm_alpha": 3,
     "tm_beta": 0,
@@ -110623,6 +112047,92 @@
    }
   ],
   "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8y6h": {
+  "ref": {
+   "title": "P-glycoprotein in complex with UIC2 Fab and triple elacridar molecules in LMNG detergent",
+   "first_published": "2024-04-17",
+   "keywords": [
+    "ABC transporter",
+    "elacridar",
+    "P-glycoprotein",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Hamaguchi-Suzuki, N.",
+    "Adachi, N.",
+    "Moriya, T.",
+    "Kawasaki, M.",
+    "Suzuki, K.",
+    "Anzai, N.",
+    "Senda, T.",
+    "Murata, T."
+   ],
+   "resolution": 2.49,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [],
+     "type": "Protein",
+     "description": "UIC2 Fab heavy chain"
+    },
+    {
+     "chains": "B",
+     "refs": [],
+     "type": "Protein",
+     "description": "UIC2 Fab light chain"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P08183",
+       "key": "UniProt|P08183"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-dependent translocase ABCB1,mNeonGreen"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "R0Z",
+     "description": "elacridar"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of P-glycoprotein bound to triple elacridar inhibitor molecules.",
+    "journal": "Biochem.Biophys.Res.Commun.",
+    "DOI": "10.1016/j.bbrc.2024.149855",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
