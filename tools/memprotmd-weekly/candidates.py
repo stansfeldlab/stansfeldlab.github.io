@@ -2,7 +2,7 @@
 """Entries from a weekly membrane screen (.github/membrane-screen/replay_integral.py --release) to test with MemPrO.
 
 Reads the screen's chain_evidence.jsonl and writes:
-  candidates.tsv   'integral candidate' and 'needs review' entries not already on the MemProtMD site, with whether
+  candidates.tsv   smallest first, 'integral candidate' and 'needs review' entries not already on the MemProtMD site, with whether
                    each is a beta-barrel (run with MemPrO's outer-membrane thickness), its observed residues (in
                    the screen's assembly) and whether it is in Oxford's queue;
   incomplete.tsv   entries the screen could not finish ('awaiting prediction', 'input failure'): never counted as
@@ -59,6 +59,7 @@ def main(evidence, outdir):
         rows.append(dict(pdb=r['pdb'].lower(), call=r['call'], barrel=int(beta > helix), helical_spans=helix,
                          beta_spans=beta, residues=residues, oxford_queue=r['pipeline'], title=r['title'],
                          fragment=int(fragment(r))))
+    rows.sort(key=lambda r: (r['residues'], r['pdb']))      # smallest first: the screen and the builds keep this order
     for name, data, fields in (('candidates.tsv', rows, ['pdb', 'call', 'barrel', 'helical_spans', 'beta_spans',
                                                           'residues', 'oxford_queue', 'title', 'fragment']),
                                ('incomplete.tsv', incomplete, ['pdb', 'call', 'error'])):
