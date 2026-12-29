@@ -63893,6 +63893,117 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8hk7": {
+  "ref": {
+   "title": "Structure of PKD2-F604P (Polycystin-2, TRPP2) with ML-SA1",
+   "first_published": "2024-03-27",
+   "keywords": [
+    "membrane protein"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Chen, M.Y.",
+    "Su, Q.",
+    "Wang, Z.F.",
+    "Yu, Y."
+   ],
+   "resolution": 3.0,
+   "entities": [
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q13563",
+       "key": "UniProt|Q13563"
+      }
+     ],
+     "type": "Protein",
+     "description": "Polycystin-2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "AQV",
+     "description": "2-{2-oxo-2-[(4S)-2,2,4-trimethyl-3,4-dihydroquinolin-1(2H)-yl]ethyl}-1H-isoindole-1,3(2H)-dione"
+    },
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular and structural basis of the dual regulation of the polycystin-2 ion channel by small-molecule ligands.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2316230121",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8i48": {
   "ref": {
    "title": "Cryo-EM structure of nanodisc (PE:PS:PC) reconstituted GLIC at pH 4 in closed state",
@@ -64376,6 +64487,118 @@
    },
    {
     "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8iu2": {
+  "ref": {
+   "title": "Cryo-EM structure of Long-wave-sensitive opsin 1",
+   "first_published": "2024-03-27",
+   "keywords": [
+    "long-wave-sensitive opsin 1",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Peng, Q.",
+    "Cheng, X.Y.",
+    "Li, J.",
+    "Lu, Q.Y.",
+    "Li, Y.Y.",
+    "Zhang, J."
+   ],
+   "resolution": 3.35,
+   "entities": [
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv Recombinant Human Monoclonal Antibody (scFv16)"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63212",
+       "key": "UniProt|P63212"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P04000",
+       "key": "UniProt|P04000"
+      }
+     ],
+     "type": "Protein",
+     "description": "Long-wave-sensitive opsin 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "RET",
+     "description": "RETINAL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-electron microscopy structures of human cone visual pigments",
+    "journal": "Science",
+    "DOI": "10.1126/science.adz8141",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
     "type": "membrane spanning",
     "tm_alpha": 7,
     "tm_beta": 0,
@@ -68266,6 +68489,386 @@
     "title": "Structural basis for antiepileptic drugs and botulinum neurotoxin recognition of SV2A.",
     "journal": "Nat Commun",
     "DOI": "10.1038/s41467-024-47322-4",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8jtt": {
+  "ref": {
+   "title": "hOCT1 in complex with metformin in outward occluded conformation",
+   "first_published": "2024-03-27",
+   "keywords": [
+    "SLC",
+    "transporter",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, S.",
+    "Zhu, A.",
+    "Kong, F.",
+    "Chen, J.",
+    "Lan, B.",
+    "He, G.",
+    "Gao, K.",
+    "Cheng, L.",
+    "Yan, C.",
+    "Chen, L.",
+    "Liu, X."
+   ],
+   "resolution": 3.87,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O15245",
+       "key": "UniProt|O15245"
+      }
+     ],
+     "type": "Protein",
+     "description": "Solute carrier family 22 member 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "MF8",
+     "description": "Metformin"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into human organic cation transporter 1 transport and inhibition.",
+    "journal": "Cell Discov",
+    "DOI": "10.1038/s41421-024-00664-1",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8jtw": {
+  "ref": {
+   "title": "hOCT1 in complex with nb5660 in inward facing partially open 1 conformation",
+   "first_published": "2024-03-27",
+   "keywords": [
+    "SLC",
+    "transporter",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, S.",
+    "Zhu, A.",
+    "Kong, F.",
+    "Chen, J.",
+    "Lan, B.",
+    "He, G.",
+    "Gao, K.",
+    "Cheng, L.",
+    "Yan, C.",
+    "Chen, L.",
+    "Liu, X."
+   ],
+   "resolution": 3.23,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [],
+     "type": "Protein",
+     "description": "nanobody 56"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O15245",
+       "key": "UniProt|O15245"
+      }
+     ],
+     "type": "Protein",
+     "description": "Solute carrier family 22 member 1"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into human organic cation transporter 1 transport and inhibition.",
+    "journal": "Cell Discov",
+    "DOI": "10.1038/s41421-024-00664-1",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8jtx": {
+  "ref": {
+   "title": "hOCT1 in complex with nb5660 in inward facing fully open conformation",
+   "first_published": "2024-03-27",
+   "keywords": [
+    "SLC",
+    "transporter",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, S.",
+    "Zhu, A.",
+    "Kong, F.",
+    "Chen, J.",
+    "Lan, B.",
+    "He, G.",
+    "Gao, K.",
+    "Cheng, L.",
+    "Yan, C.",
+    "Chen, L.",
+    "Liu, X."
+   ],
+   "resolution": 3.28,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [],
+     "type": "Protein",
+     "description": "nanobody 56"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O15245",
+       "key": "UniProt|O15245"
+      }
+     ],
+     "type": "Protein",
+     "description": "Solute carrier family 22 member 1"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into human organic cation transporter 1 transport and inhibition.",
+    "journal": "Cell Discov",
+    "DOI": "10.1038/s41421-024-00664-1",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8jty": {
+  "ref": {
+   "title": "hOCT1 in complex with nb5660 in inward facing partially open 2 conformation",
+   "first_published": "2024-03-27",
+   "keywords": [
+    "SLC",
+    "transporter",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, S.",
+    "Zhu, A.",
+    "Kong, F.",
+    "Chen, J.",
+    "Lan, B.",
+    "He, G.",
+    "Gao, K.",
+    "Cheng, L.",
+    "Yan, C.",
+    "Chen, L.",
+    "Liu, X."
+   ],
+   "resolution": 3.26,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [],
+     "type": "Protein",
+     "description": "nanobody 56"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O15245",
+       "key": "UniProt|O15245"
+      }
+     ],
+     "type": "Protein",
+     "description": "Solute carrier family 22 member 1"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into human organic cation transporter 1 transport and inhibition.",
+    "journal": "Cell Discov",
+    "DOI": "10.1038/s41421-024-00664-1",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8jtz": {
+  "ref": {
+   "title": "hOCT1 in complex with spironolactone in outward facing partially occluded conformation",
+   "first_published": "2024-03-27",
+   "keywords": [
+    "SLC",
+    "transporter",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, S.",
+    "Zhu, A.",
+    "Kong, F.",
+    "Chen, J.",
+    "Lan, B.",
+    "He, G.",
+    "Gao, K.",
+    "Cheng, L.",
+    "Yan, C.",
+    "Chen, L.",
+    "Liu, X."
+   ],
+   "resolution": 3.27,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O15245",
+       "key": "UniProt|O15245"
+      }
+     ],
+     "type": "Protein",
+     "description": "Solute carrier family 22 member 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "SNL",
+     "description": "SPIRONOLACTONE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into human organic cation transporter 1 transport and inhibition.",
+    "journal": "Cell Discov",
+    "DOI": "10.1038/s41421-024-00664-1",
     "year": "2024"
    },
    "sim_chains_meta": [
@@ -80926,6 +81529,117 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8rqf": {
+  "ref": {
+   "title": "Cryo-EM structure of human NTCP-Bulevirtide complex",
+   "first_published": "2024-03-27",
+   "keywords": [
+    "Hepatitis B/D virus receptor",
+    "bile salt transporter",
+    "drugs",
+    "inhibitor",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Liu, H.",
+    "Zakrzewicz, D.",
+    "Nosol, K.",
+    "Irobalieva, R.N.",
+    "Mukherjee, S.",
+    "Bang-Soerensen, R.",
+    "Goldmann, N.",
+    "Kunz, S.",
+    "Rossi, L.",
+    "Kossiakoff, A.A.",
+    "Urban, S.",
+    "Glebe, D.",
+    "Geyer, J.",
+    "Locher, K.P."
+   ],
+   "resolution": 3.41,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q76R62",
+       "key": "UniProt|Q76R62"
+      }
+     ],
+     "type": "Protein",
+     "description": "Polymerase"
+    },
+    {
+     "chains": "K",
+     "refs": [],
+     "type": "Protein",
+     "description": "Fab-specific nanobody"
+    },
+    {
+     "chains": "L",
+     "refs": [],
+     "type": "Protein",
+     "description": "Light chain of Fab3"
+    },
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "Heavy chain of Fab3"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q14973",
+       "key": "UniProt|Q14973"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium/bile acid cotransporter"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "BJU",
+     "description": "N-tetradecanoylglycine"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure of antiviral drug bulevirtide bound to hepatitis B and D virus receptor protein NTCP.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-46706-w",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 9,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8rqp": {
   "ref": {
    "title": "In meso structure of the alginate exporter, AlgE, from Pseudomonas aeruginosa in 7.10 monoacylglycerol",
@@ -89708,6 +90422,252 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8twv": {
+  "ref": {
+   "title": "ELIC5 with Propylamine in spNW15 nanodiscs with 2:1:1 POPC:POPE:POPG",
+   "first_published": "2024-03-27",
+   "keywords": [
+    "ELIC",
+    "ion channel",
+    "pLGIC",
+    "Structural Protein",
+    "Membrane Protein",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Dalal, V.",
+    "Arcario, M.J.",
+    "Petroff II, J.T.",
+    "Deitzen, N.M.",
+    "Tan, B.K.",
+    "Brannigan, G.",
+    "Cheng, W.W.L."
+   ],
+   "resolution": 3.4,
+   "entities": [
+    {
+     "chains": "A,B,C,D,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "E0SJQ4",
+       "key": "UniProt|E0SJQ4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Gamma-aminobutyric-acid receptor subunit beta-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "3CN",
+     "description": "3-AMINOPROPANE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Lipid nanodisc scaffold and size alter the structure of a pentameric ligand-gated ion channel.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-023-44366-w",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8twz": {
+  "ref": {
+   "title": "ELIC with Propylamine in spNW15 nanodiscs with 2:1:1 POPC:POPE:POPG",
+   "first_published": "2024-03-27",
+   "keywords": [
+    "ELIC",
+    "ion channel",
+    "pLGIC",
+    "Structural Protein",
+    "Membrane Protein",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Dalal, V.",
+    "Arcario, M.J.",
+    "Petroff II, J.T.",
+    "Deitzen, N.M.",
+    "Tan, B.K.",
+    "Brannigan, G.",
+    "Cheng, W.W.L."
+   ],
+   "resolution": 3.17,
+   "entities": [
+    {
+     "chains": "A,B,C,D,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "E0SJQ4",
+       "key": "UniProt|E0SJQ4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Erwinia chrysanthemi ligand-gated ion channel"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "3CN",
+     "description": "3-AMINOPROPANE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Lipid nanodisc scaffold and size alter the structure of a pentameric ligand-gated ion channel.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-023-44366-w",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -115663,6 +116623,118 @@
    }
   ],
   "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8xzg": {
+  "ref": {
+   "title": "Cryo-EM structure of the [Pyr1]-apelin-13-bound human APLNR-Gi complex",
+   "first_published": "2024-03-27",
+   "keywords": [
+    "APLNR",
+    "apelin",
+    "Class A GPCR",
+    "Structural protein",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wang, W.",
+    "Ji, S.",
+    "Zhang, Y."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P35414",
+       "key": "UniProt|P35414"
+      }
+     ],
+     "type": "Protein",
+     "description": "Apelin receptor"
+    },
+    {
+     "chains": "L",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9ULZ1",
+       "key": "UniProt|Q9ULZ1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Apelin-13"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure-based design of non-hypertrophic apelin receptor modulator.",
+    "journal": "Cell",
+    "DOI": "10.1016/j.cell.2024.02.004",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
