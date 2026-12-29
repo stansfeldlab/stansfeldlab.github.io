@@ -62702,6 +62702,239 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "7t2g": {
+  "ref": {
+   "title": "CryoEM structure of mu-opioid receptor - Gi protein complex bound to mitragynine pseudoindoxyl (MP)",
+   "first_published": "2022-12-07",
+   "keywords": [
+    "GPCR",
+    "mu-opioid receptor",
+    "lofentanil (LFT)",
+    "mitragynine pseudoindoxyl (MP)",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Seven, A.B.",
+    "Qu, Q.",
+    "Robertson, M.J.",
+    "Wang, H.",
+    "Kobilka, B.K.",
+    "Skiniotis, G."
+   ],
+   "resolution": 2.5,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABE7",
+       "key": "UniProt|P0ABE7"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P42866",
+       "key": "UniProt|P42866"
+      }
+     ],
+     "type": "Protein",
+     "description": "Soluble cytochrome b562,Mu-type opioid receptor"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "EIG",
+     "description": "Mitragynine pseudoindoxyl"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Insights into distinct signaling profiles of the mu OR activated by diverse agonists.",
+    "journal": "Nat.Chem.Biol.",
+    "DOI": "10.1038/s41589-022-01208-y",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7t2h": {
+  "ref": {
+   "title": "CryoEM structure of mu-opioid receptor - Gi protein complex bound to lofentanil (LFT)",
+   "first_published": "2022-12-07",
+   "keywords": [
+    "GPCR",
+    "mu-opioid receptor",
+    "lofentanil (LFT)",
+    "mitragynine pseudoindoxyl (MP)",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Seven, A.B.",
+    "Qu, Q.",
+    "Huang, W.",
+    "Robertson, M.J.",
+    "Kobilka, B.K.",
+    "Skiniotis, G."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P42866",
+       "key": "UniProt|P42866"
+      }
+     ],
+     "type": "Protein",
+     "description": "Mu-type opioid receptor"
+    },
+    {
+     "chains": "E",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "EID",
+     "description": "Lofentanil"
+    }
+   ],
+   "primary_citation": {
+    "title": "Insights into distinct signaling profiles of the mu OR activated by diverse agonists.",
+    "journal": "Nat.Chem.Biol.",
+    "DOI": "10.1038/s41589-022-01208-y",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "7t8x": {
   "ref": {
    "title": "Cryo-EM structure of ACh-bound M2R-Go signaling complex in S1 state",
@@ -77680,6 +77913,269 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7znu": {
+  "ref": {
+   "title": "cryo-EM structure of CGT ABC transporter in detergent micelle",
+   "first_published": "2022-12-07",
+   "keywords": [
+    "cyclic-beta-glucan",
+    "ABC transporter",
+    "CGT",
+    "Brucella",
+    "SUGAR BINDING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Jaroslaw, S.",
+    "Dong, C.N.",
+    "Frank, L.",
+    "Na, W.",
+    "Renato, Z.",
+    "Seunho, J.",
+    "Henning, S.",
+    "Christoph, D."
+   ],
+   "resolution": 4.0,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q2YQ73",
+       "key": "UniProt|Q2YQ73"
+      }
+     ],
+     "type": "Protein",
+     "description": "Beta-(1-->2)glucan export ATP-binding/permease protein NdvA"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "VO4",
+     "description": "VANADATE ION"
+    },
+    {
+     "ligand_id": "ADP",
+     "description": "ADENOSINE-5'-DIPHOSPHATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Mechanism of cyclic beta-glucan export by ABC transporter Cgt of Brucella.",
+    "journal": "Nat.Struct.Mol.Biol.",
+    "DOI": "10.1038/s41594-022-00868-7",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7zo9": {
+  "ref": {
+   "title": "cryo-EM structure of CGT ABC transporter in vanadate trapped state",
+   "first_published": "2022-12-07",
+   "keywords": [
+    "cyclic-beta-glucan",
+    "ABC transporter",
+    "CGT",
+    "Brucella",
+    "SUGAR BINDING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Jaroslaw, S.",
+    "Dong, C.N.",
+    "Frank, L.",
+    "Na, W.",
+    "Renato, Z.",
+    "Seunho, J.",
+    "Henning, S.",
+    "Christoph, D."
+   ],
+   "resolution": 3.5,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q2YQ73",
+       "key": "UniProt|Q2YQ73"
+      }
+     ],
+     "type": "Protein",
+     "description": "Beta-(1-->2)glucan export ATP-binding/permease protein NdvA"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "VO4",
+     "description": "VANADATE ION"
+    },
+    {
+     "ligand_id": "ADP",
+     "description": "ADENOSINE-5'-DIPHOSPHATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Mechanism of cyclic beta-glucan export by ABC transporter Cgt of Brucella.",
+    "journal": "Nat.Struct.Mol.Biol.",
+    "DOI": "10.1038/s41594-022-00868-7",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7zoa": {
+  "ref": {
+   "title": "cryo-EM structure of CGT ABC transporter in presence of CBG substrate",
+   "first_published": "2022-12-07",
+   "keywords": [
+    "cyclic-beta-glucan",
+    "ABC transporter",
+    "CGT",
+    "Brucella",
+    "SUGAR BINDING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Jaroslaw, S.",
+    "Dong, C.N.",
+    "Frank, L.",
+    "Na, W.",
+    "Renato, Z.",
+    "Seunho, J.",
+    "Henning, S.",
+    "Christoph, D."
+   ],
+   "resolution": 4.0,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q2YQ73",
+       "key": "UniProt|Q2YQ73"
+      }
+     ],
+     "type": "Protein",
+     "description": "Beta-(1-->2)glucan export ATP-binding/permease protein NdvA"
+    }
+   ],
+   "primary_citation": {
+    "title": "Mechanism of cyclic beta-glucan export by ABC transporter Cgt of Brucella.",
+    "journal": "Nat.Struct.Mol.Biol.",
+    "DOI": "10.1038/s41594-022-00868-7",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -106773,6 +107269,89 @@
     "chainID": "R",
     "type": "membrane spanning",
     "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8h5e": {
+  "ref": {
+   "title": "Crystal structure of the MgtE TM domain in complex with Ca2+ ions at 2.5 angstrom resolution",
+   "first_published": "2022-12-07",
+   "keywords": [
+    "Channels",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Teng, X.",
+    "Sheng, D.",
+    "Hattori, M."
+   ],
+   "resolution": 2.5,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q5SMG8",
+       "key": "UniProt|Q5SMG8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Magnesium transporter MgtE"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    },
+    {
+     "ligand_id": "OLC",
+     "description": "(2R)-2,3-dihydroxypropyl (9Z)-octadec-9-enoate"
+    }
+   ],
+   "primary_citation": {
+    "title": "Ion selectivity mechanism of the MgtE channel for Mg 2+ over Ca 2 .",
+    "journal": "Iscience",
+    "DOI": "10.1016/j.isci.2022.105565",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
     "tm_beta": 0,
     "source": "screen"
    }
