@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        id: [1py6]
+        id: [21jt, 6b3r]
     defaults:
       run:
         shell: bash -el {0}
@@ -41,13 +41,9 @@ jobs:
       - run: |
           set +e; set -uo pipefail
           i=${{ matrix.id }}; mkdir -p out w; PATIENT=true tools/memprotmd-weekly/mempro_one.sh $i 0 $PWD/out $PWD/tools; cat out/$i/error.txt 2>/dev/null; tail -3 out/$i/log.txt
-          gunzip -c out/$i/martinize/cg.pdb.gz > w/cg.pdb
-          export PATH_TO_MARTINI=$(python -c "import ccd2md.FuncConv_hdf5 as f; print(f.newmartini)")
-          mempro -f w/cg.pdb -c -res "$(python -c "from ccd2md.FuncConv import ptm_residues; print(','.join(ptm_residues('w/cg.pdb')))")" -o w/mc > w/mc.log 2>&1 || tail -5 w/mc.log
-          grep -h "Energy\|curvature\|Sided" w/mc/Rank_1/info_rank_1.txt | sed "s/^/RR $i /"; date
-          mkdir b; cp out/$i/prepared.pdb b/; cd b
-          timeout 200m ccd2cg prepared.pdb sys.pdb -mem -u DPPC:1 -l DPPC:1 -ncpu 4 -mpin ../w/mc -mdef -rCGeq > log 2>&1; echo "RR $i exit $?"; date
-          grep -a "WARNING\|ERROR\|INFO\|Curved mem\|Enclosed\|lipids in upper\|Lipid area\|Fatal\|Potential Energy  =\|Maximum force\|Z change\|rel_\|Traceback\|Error" log | cut -c1-260 | sort | uniq -c | head -60 | sed "s/^/RR /"; grep -n -A14 'Error in user input\|Fatal error' log | cut -c1-200; grep -a 'gmx mdrun\|gmx grompp' log | sort -u | head; tail -12 log | cut -c1-200
+          mkdir b; cp out/$i/prepared.pdb b/; cd b; date
+          (timeout 230m ccd2at_hdf5 prepared.pdb sys.pdb -mem -u DPPC:1 -l DPPC:1 -mpin ../zz/pose/$i -mdin ../zz/pose/$i/Rank_1/Deformations -mzin ../out/$i/martinize -rCGeq > log 2>&1; echo "RR $i exit $?" > done) &
+          for n in $(seq 460); do sleep 30; [ -e done ] && break; e=$(find . -name "*CGeq_lip.gro" -size +1M | head -1); [ -n "$e" ] && { sleep 60; pkill -f ccd2at_hdf5; pkill gmx; break; }; done; date; cat done 2>/dev/null
+          grep -a "WARNING: \(You\|-m\|The\)\|ERROR\|INFO: \(MemPr\|marti\|The\)\|Curvature\|Enclosed\|lipids in upper\|Lipid area\|Fatal\|Potential Energy  =\|Maximum force\|LINCS WARN\|Traceback\|Error\|Performance" log | cut -c1-240 | sed "s/Step .*LINCS/LINCS/" | sort | uniq -c | head -50 | sed "s/^/RR /"; grep -n -A12 'Error in user input\|Fatal error' log | cut -c1-200; tail -8 log | cut -c1-200
           find . -name "*.gro" -printf "RR %p %s\n"; r=$(ls -d *_MemPrO/Rank_1)
-          python ../zz/fin.py $i $r $r/CG_System_rank_1/CG-system.gro $(ls -t *.gro | head -1)
-          tar cz -C $r Deformations/Deformations.pdb Deformations/Membrane_Data oriented_rank_1.pdb info_rank_1.txt | base64 -w 8000 | awk -v n=$i '{print "F|" n "|" NR "|" $0}'
+          python ../zz/fin.py $i $r $(find $r -name CG-system.gro | head -1) $(find . -name "*CGEM.gro" | head -1) $(find . -name "*CGeq_lip.gro" | head -1)

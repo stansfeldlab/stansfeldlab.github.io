@@ -26,7 +26,7 @@ for row,f in enumerate(fs):
     print('RR',i,os.path.basename(f),'box',box.round(0),'protein rmsd to the pose %.1f A'%fitd,'beads',len(a))
     for lo,hi in ((0,10),(10,20),(20,40)):
         m=inside&(d>=lo)&(d<hi); print('RR   %2d-%2d A from the protein: %d up %d low; height %.1f / %.1f, MemPrOD %.1f / %.1f; correlation %.2f'%(lo,hi,(m&up).sum(),(m&~up).sum(),U[m&up,2].mean(),U[m&~up,2].mean(),pred[m&up].mean(),pred[m&~up].mean(),np.corrcoef(U[m,2]-np.where(up[m],U[m&up,2].mean(),U[m&~up,2].mean()),pred[m]-np.where(up[m],pred[m&up].mean(),pred[m&~up].mean()))[0,1]))
-    core=wa&(np.abs(unroll(Q,k)[:,2])<8); cu=unroll(Q[core],k); dw=cKDTree(PU[near,:2]).query(cu[:,:2])[0] if core.any() else np.array([]); print('RR   water beads in the membrane core more than 15 A from the protein:',int((dw>15).sum()))
+    uq=unroll(Q,k); core=wa&(np.abs(uq[:,2])<6)&(np.hypot(uq[:,0],uq[:,1])<np.hypot(PU[near,0],PU[near,1]).max()*0.8); cu=uq[core]; dw=cKDTree(PU[near,:2]).query(cu[:,:2])[0] if core.any() else np.array([]); print('RR   water beads in the membrane core more than 15 A from the protein:',int((dw>15).sum()))
     for c,(p,q) in enumerate(((0,1),(1,0))):
         g=ax[row][c]
         for m,col,sz in ((wa,'#cfe3f5',1),(tl,'#d9d2b0',2),(po,'#1f4fa8',6)):
