@@ -159,8 +159,8 @@ jobs:
         id: plan
         env:
           ONLY: ${{ inputs.only }}
-          PAST: ${{ github.event_name == 'workflow_dispatch' && !inputs.patient && !inputs.large }}
-          WEDNESDAY: ${{ github.event_name == 'schedule' }}
+          PAST: false
+          WEDNESDAY: ${{ !inputs.large }}
           LARGE: 2000            # residues
         run: |
           set -euo pipefail
@@ -349,8 +349,8 @@ jobs:
           GH_REPO: ${{ github.repository }}
           REF: ${{ github.ref_name }}
           PATIENT: ${{ inputs.patient && true || false }}
-          PAST: ${{ github.event_name == 'workflow_dispatch' && !inputs.patient && !inputs.large }}
-          WEDNESDAY: ${{ github.event_name == 'schedule' }}
+          PAST: false
+          WEDNESDAY: ${{ !inputs.large }}
           RELEASES: ${{ needs.detect.outputs.releases }}
           LIST: 247              # the issue that lists them
         run: |
