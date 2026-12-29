@@ -64414,6 +64414,171 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8dn5": {
+  "ref": {
+   "title": "Cryo-EM structure of human Glycine Receptor alpha1-beta heteromer, glycine-bound state1(open state)",
+   "first_published": "2023-10-11",
+   "keywords": [
+    "glycine receptor subunit alpha-1",
+    "glycine receptor subunit beta",
+    "Green fluorescent protein",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Liu, X.",
+    "Wang, W."
+   ],
+   "resolution": 3.63,
+   "entities": [
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P42212",
+       "key": "UniProt|P42212"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P48167",
+       "key": "UniProt|P48167"
+      }
+     ],
+     "type": "Protein",
+     "description": "Glycine receptor subunit beta,Green fluorescent protein,Glycine receptor beta"
+    },
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P23415",
+       "key": "UniProt|P23415"
+      }
+     ],
+     "type": "Protein",
+     "description": "Glycine receptor subunit alpha-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NBU",
+     "description": "N-BUTANE"
+    },
+    {
+     "ligand_id": "UND",
+     "description": "UNDECANE"
+    },
+    {
+     "ligand_id": "HEX",
+     "description": "HEXANE"
+    },
+    {
+     "ligand_id": "HP6",
+     "description": "HEPTANE"
+    },
+    {
+     "ligand_id": "DD9",
+     "description": "nonane"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "GLY",
+     "description": "GLYCINE"
+    },
+    {
+     "ligand_id": "OCT",
+     "description": "N-OCTANE"
+    },
+    {
+     "ligand_id": "D10",
+     "description": "DECANE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Asymmetric gating of a human hetero-pentameric glycine receptor.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-023-42051-6",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8erc": {
   "ref": {
    "title": "Human Membrane-bound O-acyltransferase 7",
@@ -72842,6 +73007,80 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8h1s": {
+  "ref": {
+   "title": "Crystal structure of apo-LptDE complex",
+   "first_published": "2023-10-11",
+   "keywords": [
+    "Lipopolysaccharide",
+    "Lipoprotein",
+    "LptDE",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Luo, Q.",
+    "Huang, Y."
+   ],
+   "resolution": 3.28,
+   "entities": [
+    {
+     "chains": "B,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9HX32",
+       "key": "UniProt|Q9HX32"
+      }
+     ],
+     "type": "Protein",
+     "description": "LPS-assembly lipoprotein LptE"
+    },
+    {
+     "chains": "A,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9I5U2",
+       "key": "UniProt|Q9I5U2"
+      }
+     ],
+     "type": "Protein",
+     "description": "LPS-assembly protein LptD"
+    }
+   ],
+   "primary_citation": {
+    "title": "Surface lipoprotein sorting by crosstalk between Lpt and Lol pathways in gram-negative bacteria",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-025-59660-y",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 26,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8h8d": {
   "ref": {
    "title": "Structure of Xenopus tropicalis acid-sensitive outwardly rectifying channel ASOR trimer bound with tRNA (intermediate state)",
@@ -73230,6 +73469,87 @@
     "chainID": "B",
     "type": "membrane spanning",
     "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8hf7": {
+  "ref": {
+   "title": "Cryo-EM structure of ComA bound to its mature substrate CSP peptide",
+   "first_published": "2023-10-11",
+   "keywords": [
+    "ABC transport",
+    "PCAT",
+    "HYDROLASE",
+    "TRANSLOCASE"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Yu, L.",
+    "Xin, X.",
+    "Min, L."
+   ],
+   "resolution": 3.8,
+   "entities": [
+    {
+     "chains": "C,D",
+     "refs": [],
+     "type": "Protein",
+     "description": "Competence-stimulating peptide type 1"
+    },
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A0H2ZPI8",
+       "key": "UniProt|A0A0H2ZPI8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Competence factor transporting ATP-binding protein/permease ComA"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of peptide secretion for Quorum sensing by ComA.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-023-42852-9",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -74131,6 +74451,232 @@
   "chains": [
    {
     "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8hqe": {
+  "ref": {
+   "title": "Cryo-EM structure of the apo-GPR132-Gi",
+   "first_published": "2023-10-11",
+   "keywords": [
+    "GPCR",
+    "GPR132",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wang, J.L.",
+    "Ding, J.H.",
+    "Sun, J.P.",
+    "Yu, X."
+   ],
+   "resolution": 2.97,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABE7",
+       "key": "UniProt|P0ABE7"
+      },
+      {
+       "db": "UniProt",
+       "accession": "Q9UNW8",
+       "key": "UniProt|Q9UNW8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Soluble cytochrome b562,Probable G-protein coupled receptor 132"
+    },
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    }
+   ],
+   "primary_citation": {
+    "title": "Functional screening and rational design of compounds targeting GPR132 to treat diabetes.",
+    "journal": "Nat Metab",
+    "DOI": "10.1038/s42255-023-00899-4",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8hqn": {
+  "ref": {
+   "title": "Activation mechanism of GPR132 by 9(S)-HODE",
+   "first_published": "2023-10-11",
+   "keywords": [
+    "GPCR",
+    "GPR132",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wang, J.L.",
+    "Ding, J.H.",
+    "Sun, J.P.",
+    "Yu, X."
+   ],
+   "resolution": 3.0,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABE7",
+       "key": "UniProt|P0ABE7"
+      },
+      {
+       "db": "UniProt",
+       "accession": "Q9UNW8",
+       "key": "UniProt|Q9UNW8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Soluble cytochrome b562,Probable G-protein coupled receptor 132"
+    },
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "9HO",
+     "description": "(9S,10E,12Z)-9-hydroxyoctadeca-10,12-dienoic acid"
+    }
+   ],
+   "primary_citation": {
+    "title": "Functional screening and rational design of compounds targeting GPR132 to treat diabetes.",
+    "journal": "Nat Metab",
+    "DOI": "10.1038/s42255-023-00899-4",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
     "type": "membrane spanning",
     "tm_alpha": 7,
     "tm_beta": 0,
@@ -90538,6 +91084,92 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8k4b": {
+  "ref": {
+   "title": "Cryo-EM structure of nucleotide-bound ComA with ZinC ion",
+   "first_published": "2023-10-11",
+   "keywords": [
+    "ABC transport",
+    "PCAT",
+    "MEMBRANE PROTEIN",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Yu, L.",
+    "Xin, X.",
+    "Min, L.",
+    "Feng, H."
+   ],
+   "resolution": 3.9,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A0H2ZPI8",
+       "key": "UniProt|A0A0H2ZPI8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Competence factor transporting ATP-binding protein/permease ComA"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ZN",
+     "description": "ZINC ION"
+    },
+    {
+     "ligand_id": "ATP",
+     "description": "ADENOSINE-5'-TRIPHOSPHATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of peptide secretion for Quorum sensing by ComA.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-023-42852-9",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8k4n": {
   "ref": {
    "title": "Structure of GPR34-Gi complex",
@@ -91867,6 +92499,90 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8k7a": {
+  "ref": {
+   "title": "Cryo-EM structure of nucleotide-bound ComA E647Q mutant with Mg2+",
+   "first_published": "2023-10-11",
+   "keywords": [
+    "ABC transporter",
+    "PCAT",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Yu, L.",
+    "Xin, X.",
+    "Min, L."
+   ],
+   "resolution": 4.2,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59653",
+       "key": "UniProt|P59653"
+      }
+     ],
+     "type": "Protein",
+     "description": "Transport/processing ATP-binding protein ComA"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ATP",
+     "description": "ADENOSINE-5'-TRIPHOSPHATE"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of peptide secretion for Quorum sensing by ComA.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-023-42852-9",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -109633,6 +110349,94 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8sun": {
+  "ref": {
+   "title": "TMEM16F 1PBC",
+   "first_published": "2023-10-11",
+   "keywords": [
+    "Ca2+-activated ion channels",
+    "lipid scramblases",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wu, H.",
+    "Feng, S.",
+    "Cheng, Y."
+   ],
+   "resolution": 3.12,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q6P9J9",
+       "key": "UniProt|Q6P9J9"
+      }
+     ],
+     "type": "Protein",
+     "description": "Anoctamin-6"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "JRF",
+     "description": "1-Hydroxy-3-(trifluoromethyl)pyrido[1,2-a]benzimidazole-4-carbonitrile"
+    },
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Identification of a drug binding pocket in TMEM16F calcium-activated ion channel and lipid scramblase.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-023-40410-x",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8swn": {
   "ref": {
    "title": "Bovine multidrug resistance protein 4 (MRP4) E1202Q mutant bound to ATP in MSP lipid nanodisc",
@@ -112003,6 +112807,85 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8t6j": {
+  "ref": {
+   "title": "CDPPB-bound inactive mGlu5",
+   "first_published": "2023-10-11",
+   "keywords": [
+    "GPCR",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Krishna Kumar, K.",
+    "Wang, H.",
+    "Kobilka, B.K."
+   ],
+   "resolution": 3.5,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P41594",
+       "key": "UniProt|P41594"
+      }
+     ],
+     "type": "Protein",
+     "description": "Metabotropic glutamate receptor 5"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "YKU",
+     "description": "3-cyano-N-(1,3-diphenyl-1H-pyrazol-5-yl)benzamide"
+    }
+   ],
+   "primary_citation": {
+    "title": "Stepwise activation of a metabotropic glutamate receptor.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-024-07327-x",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8t6l": {
   "ref": {
    "title": "Cryo-EM structure of rat cardiac sodium channel NaV1.5 with batrachotoxin analog BTX-B",
@@ -112083,6 +112966,91 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 24,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8t8m": {
+  "ref": {
+   "title": "Quis-bound intermediate mGlu5",
+   "first_published": "2023-10-11",
+   "keywords": [
+    "GPCR",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Krishna Kumar, K.",
+    "Wang, H.",
+    "Kobilka, B.K."
+   ],
+   "resolution": 3.0,
+   "entities": [
+    {
+     "chains": "C,D",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nb43"
+    },
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P41594",
+       "key": "UniProt|P41594"
+      }
+     ],
+     "type": "Protein",
+     "description": "Metabotropic glutamate receptor 5"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "QUS",
+     "description": "(S)-2-AMINO-3-(3,5-DIOXO-[1,2,4]OXADIAZOLIDIN-2-YL)-PROPIONIC ACID"
+    }
+   ],
+   "primary_citation": {
+    "title": "Stepwise activation of a metabotropic glutamate receptor.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-024-07327-x",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -112177,6 +113145,95 @@
     "chainID": "B",
     "type": "membrane spanning",
     "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8tao": {
+  "ref": {
+   "title": "Quis and CDPPB bound active mGlu5",
+   "first_published": "2023-10-11",
+   "keywords": [
+    "GPCR",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Krishna Kumar, K.",
+    "Wang, H.",
+    "Kobilka, B.K."
+   ],
+   "resolution": 2.9,
+   "entities": [
+    {
+     "chains": "C,D",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nb43"
+    },
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P41594",
+       "key": "UniProt|P41594"
+      }
+     ],
+     "type": "Protein",
+     "description": "Metabotropic glutamate receptor 5"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "YKU",
+     "description": "3-cyano-N-(1,3-diphenyl-1H-pyrazol-5-yl)benzamide"
+    },
+    {
+     "ligand_id": "QUS",
+     "description": "(S)-2-AMINO-3-(3,5-DIOXO-[1,2,4]OXADIAZOLIDIN-2-YL)-PROPIONIC ACID"
+    }
+   ],
+   "primary_citation": {
+    "title": "Stepwise activation of a metabotropic glutamate receptor.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-024-07327-x",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
     "tm_beta": 0,
     "source": "screen"
    }
