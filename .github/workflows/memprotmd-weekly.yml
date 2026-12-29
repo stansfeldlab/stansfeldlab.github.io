@@ -1,5 +1,5 @@
 name: MemProtMD weekly new membrane proteins
-run-name: "MemProtMD weekly: ${{ inputs.releases || 'the latest Wednesday' }}"
+run-name: "MemProtMD weekly: ${{ inputs.releases || 'the latest Wednesday' }}${{ inputs.large && ' (large)' || '' }}"
 # The weekly pipeline: detection, the MemPrO insertion check, and CCD2MD DPPC builds of the entries that pass.
 # Entries whose builds pass the fit and pose checks are then published and listed on the site automatically.
 #   detect   the membrane screen (.github/membrane-screen/replay_integral.py --release) on each release date, with
@@ -15,6 +15,8 @@ run-name: "MemProtMD weekly: ${{ inputs.releases || 'the latest Wednesday' }}"
 #            CCD2MD DPPC build around the MemPrO pose accepted here, assembled against its frame), 20 to a run. Those runs publish the
 #            entries that pass select_entries.py (memprotmd-systems-publish.yml), which lists them on the site
 #            (memprotmd-baseline.yml, memprotmd-update.yml, thumbnails, memprotmd-orientation.yml); others are held.
+# Entries go smallest first. In the Wednesday run those over 2,000 residues go to a run of their own ('large': the same
+# release and the same screen, screen_run_id), so that the others are built without waiting hours for them.
 # Runs on Wednesdays at 05:30 UTC, after the wwPDB release at 00:00 UTC, on that day's release; or by hand on any
 # release dates.
 on:
@@ -40,19 +42,32 @@ on:
         type: boolean
         required: false
         default: false
+      large:
+        description: "The Wednesday run starts this itself: its entries over 2,000 residues (in 'only'), at any size"
+        type: boolean
+        required: false
+        default: false
+      screen_run_id:
+        description: "Take the membrane screen from this weekly run instead of repeating it"
+        required: false
+        default: ''
 permissions:
   contents: read
 concurrency:
   # per set of releases, so that past weeks can be screened side by side
-  group: memprotmd-weekly-${{ inputs.releases || 'scheduled' }}
+  group: memprotmd-weekly-${{ inputs.releases || 'scheduled' }}-${{ inputs.large && inputs.only || '' }}
   cancel-in-progress: false
 jobs:
   detect:
     runs-on: ubuntu-24.04
     timeout-minutes: 350
+    permissions:
+      contents: read
+      actions: read
     outputs:
       chunks: ${{ steps.plan.outputs.chunks }}
       held: ${{ steps.plan.outputs.held }}
+      large: ${{ steps.plan.outputs.large }}
       releases: ${{ steps.dates.outputs.releases }}
     steps:
       - uses: actions/checkout@v5
@@ -74,7 +89,19 @@ jobs:
           for d in $r; do [[ "$d" =~ ^20[0-9]{2}-[01][0-9]-[0-3][0-9]$ ]] && date -u -d "$d" >/dev/null || { echo "::error::not a date: $d"; exit 1; }; done
           echo "releases=$r" >> "$GITHUB_OUTPUT"
           echo "Release dates: $r"
+      - name: The membrane screen of an earlier run
+        if: inputs.screen_run_id != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ inputs.screen_run_id }}
+        run: |
+          set -euo pipefail
+          [[ "$RUN" =~ ^[0-9]+$ ]] || { echo "::error::screen_run_id must be a run number"; exit 1; }
+          [ "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN" --jq .path)" = .github/workflows/memprotmd-weekly.yml ] || { echo "::error::run $RUN is not a weekly run"; exit 1; }
+          gh run download "$RUN" -R "$GITHUB_REPOSITORY" -n screen -D weekly
+          ls weekly/screen
       - name: Install DSSP
+        if: inputs.screen_run_id == ''
         uses: mamba-org/setup-micromamba@f457c30a868e4760d3a6fcea5f25dc655b8edf39 # v3.2.1
         with:
           environment-name: dssp
@@ -83,10 +110,12 @@ jobs:
           cache-environment: true
       # kept between runs, as DeepTMHMM2 otherwise downloads its weights each time, and one busy server lost whole weeks
       - uses: actions/cache@v4
+        if: inputs.screen_run_id == ''
         with:
           path: ~/.cache/deeptmhmm2
           key: deeptmhmm2-526f6c60f93c
       - name: DeepTMHMM2 weights
+        if: inputs.screen_run_id == ''
         run: |
           set -euo pipefail
           mkdir -p ~/.cache/deeptmhmm2 && cd ~/.cache/deeptmhmm2
@@ -98,6 +127,7 @@ jobs:
           done
           ls -l
       - name: Membrane screen on each release
+        if: inputs.screen_run_id == ''
         env:
           RELEASES: ${{ steps.dates.outputs.releases }}
         working-directory: .github/membrane-screen
@@ -129,7 +159,8 @@ jobs:
         id: plan
         env:
           ONLY: ${{ inputs.only }}
-          PAST: ${{ github.event_name == 'workflow_dispatch' && !inputs.patient }}
+          PAST: ${{ github.event_name == 'workflow_dispatch' && !inputs.patient && !inputs.large }}
+          WEDNESDAY: ${{ github.event_name == 'schedule' }}
           LARGE: 2000            # residues
         run: |
           set -euo pipefail
@@ -139,17 +170,17 @@ jobs:
             mv only.tsv weekly/candidates.tsv
           fi
           # past weeks: larger structures are held here, before MemPrO and everything after it, and listed (job 'held').
-          # New Wednesday releases go through at any size
-          if [ "$PAST" = true ]; then
+          # New Wednesday releases go through at any size, the large ones in a run of their own (job 'large')
+          if [ "$PAST" = true ] || [ "$WEDNESDAY" = true ]; then
             awk -F'\t' -v m="$LARGE" 'NR==1{for(i=1;i<=NF;i++)if($i=="residues")c=i; print > "keep.tsv"; next} $c+0>m{print $1" "$c; next} {print > "keep.tsv"}' weekly/candidates.tsv > held.txt
             mv keep.tsv weekly/candidates.tsv
             cp held.txt weekly/held.txt
-            echo "held=$(paste -sd';' held.txt)" >> "$GITHUB_OUTPUT"
+            if [ "$PAST" = true ]; then echo "held=$(paste -sd';' held.txt)"; else echo "large=$(cut -d' ' -f1 held.txt | paste -sd' ')"; fi >> "$GITHUB_OUTPUT"
           fi
-          # chunks of 3 entries, each "id:barrel id:barrel ..."; an entry over 5,000 residues has a chunk of its own
+          # chunks of 3 entries, each "id:barrel id:barrel ..."; an entry over 2,000 residues has a chunk of its own
           # (and the longer time limit: the complex I supercomplexes of 2026-12-16 took over 45 min in martinize2)
-          { tail -n +2 weekly/candidates.tsv | awk -F'\t' '$6 <= 5000 {printf "%s:%s\n", $1, $3}' | paste -d' ' - - -
-            tail -n +2 weekly/candidates.tsv | awk -F'\t' '$6 > 5000 {printf "%s:%s\n", $1, $3}'; } > chunks.txt
+          { tail -n +2 weekly/candidates.tsv | awk -F'\t' '$6 <= 2000 {printf "%s:%s\n", $1, $3}' | paste -d' ' - - -
+            tail -n +2 weekly/candidates.tsv | awk -F'\t' '$6 > 2000 {printf "%s:%s\n", $1, $3}'; } > chunks.txt
           chunks=$(sed 's/ *$//' chunks.txt | python3 -c 'import json,sys; print(json.dumps([l.strip() for l in sys.stdin if l.strip()]))')
           echo "chunks=$chunks" >> "$GITHUB_OUTPUT"
           { echo "### Screen"; echo; for d in weekly/screen/*/snapshot.json; do
@@ -160,6 +191,25 @@ jobs:
           name: screen
           path: weekly
           retention-days: 90
+  large:
+    needs: detect
+    if: needs.detect.outputs.large != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Screen the large structures in a run of their own
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LARGE: ${{ needs.detect.outputs.large }}
+          RELEASES: ${{ needs.detect.outputs.releases }}
+          REF: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          gh workflow run memprotmd-weekly.yml -R "$GITHUB_REPOSITORY" --ref "$REF" -f releases="$RELEASES" -f only="$LARGE" \
+            -F large=true -f screen_run_id="$GITHUB_RUN_ID" -F build=true
+          echo "Over 2,000 residues, in a run of their own: $LARGE" | tee -a "$GITHUB_STEP_SUMMARY"
   held:
     needs: detect
     if: needs.detect.outputs.held != ''
@@ -227,7 +277,7 @@ jobs:
         env:
           CHUNK: ${{ matrix.chunk }}
           PATIENT: ${{ inputs.patient }}
-          HOLD_OVER: ${{ github.event_name == 'workflow_dispatch' && !inputs.patient && '2000' || '' }}     # residues in the assembly
+          HOLD_OVER: ${{ !inputs.patient && !inputs.large && '2000' || '' }}     # residues in the assembly
         run: |
           set -uo pipefail
           mkdir -p results
@@ -281,7 +331,7 @@ jobs:
           path: weekly
           retention-days: 90
   systems:
-    needs: report
+    needs: [detect, report]
     if: always() && needs.report.result == 'success' && (github.event_name != 'workflow_dispatch' || inputs.build)
     runs-on: ubuntu-24.04
     permissions:
@@ -299,8 +349,9 @@ jobs:
           GH_REPO: ${{ github.repository }}
           REF: ${{ github.ref_name }}
           PATIENT: ${{ inputs.patient && true || false }}
-          PAST: ${{ github.event_name == 'workflow_dispatch' && !inputs.patient }}
-          RELEASES: ${{ inputs.releases }}
+          PAST: ${{ github.event_name == 'workflow_dispatch' && !inputs.patient && !inputs.large }}
+          WEDNESDAY: ${{ github.event_name == 'schedule' }}
+          RELEASES: ${{ needs.detect.outputs.releases }}
           LIST: 247              # the issue that lists them
         run: |
           set -euo pipefail
@@ -320,6 +371,14 @@ jobs:
               { echo "Release $RELEASES, assemblies held before MemPrO, so not yet known to be integral (weekly run $GITHUB_RUN_ID):"; echo; cat large.txt; } > large.md
               cat large.md >> "$GITHUB_STEP_SUMMARY"
               gh issue comment "$LIST" --body-file large.md || echo "::warning::the list could not be added to issue $LIST"
+            fi
+          fi
+          # the Wednesday run: the assemblies over the limit follow in a run of their own
+          if [ "$WEDNESDAY" = true ]; then
+            later=$(awk -F'\t' 'NR==1{for(i=1;i<=NF;i++)if($i=="reason")c=i;next} c&&$c~/^held: /{print $1}' weekly/insertion.tsv | paste -sd' ')
+            if [ -n "$later" ]; then
+              gh workflow run memprotmd-weekly.yml --ref "$REF" -f releases="$RELEASES" -f only="$later" -F large=true -f screen_run_id="$GITHUB_RUN_ID" -F build=true
+              echo "Assemblies over 2,000 residues, in a run of their own: $later" >> "$GITHUB_STEP_SUMMARY"
             fi
           fi
           [ -s ids.txt ] || { echo "No 'continue' entries to build." >> "$GITHUB_STEP_SUMMARY"; exit 0; }
