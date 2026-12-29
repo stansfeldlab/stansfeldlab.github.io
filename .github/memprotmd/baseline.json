@@ -62728,6 +62728,90 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "7yuf": {
+  "ref": {
+   "title": "apo human SPNS2",
+   "first_published": "2023-09-06",
+   "keywords": [
+    "transporter",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "He, Y.",
+    "Duan, Y."
+   ],
+   "resolution": 3.29,
+   "entities": [
+    {
+     "chains": "K",
+     "refs": [],
+     "type": "Protein",
+     "description": "antiFab nanobody"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8IVW8",
+       "key": "UniProt|Q8IVW8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sphingosine-1-phosphate transporter SPNS2"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Tc-Nb8"
+    },
+    {
+     "chains": "L",
+     "refs": [],
+     "type": "Protein",
+     "description": "NbFab L-chain"
+    },
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "NbFab H-chain"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of Sphingosine-1-phosphate transport via human SPNS2.",
+    "journal": "Cell Res.",
+    "DOI": "10.1038/s41422-023-00913-0",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8b21": {
   "ref": {
    "title": "Time-resolved structure of K+-dependent Na+-PPase from Thermotoga maritima 0-60-seconds post reaction initiation with Na+",
@@ -64292,6 +64376,139 @@
     "chainID": "M",
     "type": "membrane spanning",
     "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8cea": {
+  "ref": {
+   "title": "Cytochrome c maturation complex CcmABCD, E154Q",
+   "first_published": "2023-09-06",
+   "keywords": [
+    "Cytochrome c maturation",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Ilcu, L.",
+    "Zhang, L.",
+    "Einsle, O."
+   ],
+   "resolution": 3.94,
+   "entities": [
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABM5",
+       "key": "UniProt|P0ABM5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Heme exporter protein D"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABM1",
+       "key": "UniProt|P0ABM1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Heme exporter protein C"
+    },
+    {
+     "chains": "B,b",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABL8",
+       "key": "UniProt|P0ABL8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Heme exporter protein B"
+    },
+    {
+     "chains": "A,a",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P33931",
+       "key": "UniProt|P33931"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c biogenesis ATP-binding export protein CcmA"
+    }
+   ],
+   "primary_citation": {
+    "title": "Architecture of the Heme-translocating CcmABCD/E complex required for Cytochrome c maturation.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-023-40881-y",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "b"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "b",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -74378,6 +74595,78 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8h87": {
+  "ref": {
+   "title": "Cryo-EM structure of the potassium-selective channelrhodopsin HcKCR2 in lipid nanodisc",
+   "first_published": "2023-09-06",
+   "keywords": [
+    "Membrane Protein",
+    "Cryo-EM"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Tajima, S.",
+    "Kim, Y.",
+    "Yamashita, K.",
+    "Fukuda, M.",
+    "Deisseroth, K.",
+    "Kato, H.E."
+   ],
+   "resolution": 2.53,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [],
+     "type": "Protein",
+     "description": "HcKCR2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "RET",
+     "description": "RETINAL"
+    },
+    {
+     "ligand_id": "PSC",
+     "description": "(7R,17E,20E)-4-HYDROXY-N,N,N-TRIMETHYL-9-OXO-7-[(PALMITOYLOXY)METHYL]-3,5,8-TRIOXA-4-PHOSPHAHEXACOSA-17,20-DIEN-1-AMINIUM 4-OXIDE"
+    },
+    {
+     "ligand_id": "PLM",
+     "description": "PALMITIC ACID"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for ion selectivity in potassium-selective channelrhodopsins.",
+    "journal": "Cell",
+    "DOI": "10.1016/j.cell.2023.08.009",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8h8d": {
   "ref": {
    "title": "Structure of Xenopus tropicalis acid-sensitive outwardly rectifying channel ASOR trimer bound with tRNA (intermediate state)",
@@ -75796,6 +76085,113 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8hlv": {
+  "ref": {
+   "title": "Bry-LHCII homotrimer of Bryopsis corticulans",
+   "first_published": "2023-09-06",
+   "keywords": [
+    "light-harvesting complexes",
+    "siphonaxanthin",
+    "siphonein",
+    "PHOTOSYNTHESIS"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Li, Z.H.",
+    "Shen, J.R.",
+    "Wang, W.D."
+   ],
+   "resolution": 2.55,
+   "entities": [
+    {
+     "chains": "A,B,C",
+     "refs": [],
+     "type": "Protein",
+     "description": "Siphonaxanthin chlorophyll a/b binding light-harvesting complex II, Bry-Lhcb1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "0UR",
+     "description": "Siphonein"
+    },
+    {
+     "ligand_id": "0IE",
+     "description": "Siphonaxanthin"
+    },
+    {
+     "ligand_id": "NEX",
+     "description": "(1R,3R)-6-{(3E,5E,7E,9E,11E,13E,15E,17E)-18-[(1S,4R,6R)-4-HYDROXY-2,2,6-TRIMETHYL-7-OXABICYCLO[4.1.0]HEPT-1-YL]-3,7,12,16-TETRAMETHYLOCTADECA-1,3,5,7,9,11,13,15,17-NONAENYLIDENE}-1,5,5-TRIMETHYLCYCLOHEXANE-1,3-DIOL"
+    },
+    {
+     "ligand_id": "CHL",
+     "description": "CHLOROPHYLL B"
+    },
+    {
+     "ligand_id": "CLA",
+     "description": "CHLOROPHYLL A"
+    },
+    {
+     "ligand_id": "LHG",
+     "description": "1,2-DIPALMITOYL-PHOSPHATIDYL-GLYCEROLE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural and functional properties of different types of siphonous LHCII trimers from an intertidal green alga Bryopsis corticulans.",
+    "journal": "Structure",
+    "DOI": "10.1016/j.str.2023.08.001",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8hn8": {
   "ref": {
    "title": "Cryo-EM structure of ligand histamine-bound Histamine H4 receptor Gi complex",
@@ -76089,6 +76485,248 @@
     "chainID": "R",
     "type": "membrane spanning",
     "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8hpl": {
+  "ref": {
+   "title": "LpqY-SugABC in state 1",
+   "first_published": "2023-09-06",
+   "keywords": [
+    "Trehalose",
+    "ABC transporter",
+    "tuberculosis",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Liang, J.",
+    "Yang, X.",
+    "Zhang, B.",
+    "Rao, Z.",
+    "Liu, F."
+   ],
+   "resolution": 4.29,
+   "entities": [
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0R2C3",
+       "key": "UniProt|A0R2C3"
+      }
+     ],
+     "type": "Protein",
+     "description": "Bacterial extracellular solute-binding protein"
+    },
+    {
+     "chains": "C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0R2C0",
+       "key": "UniProt|A0R2C0"
+      }
+     ],
+     "type": "Protein",
+     "description": "ABC transporter, ATP-binding protein SugC"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0R2C1",
+       "key": "UniProt|A0R2C1"
+      }
+     ],
+     "type": "Protein",
+     "description": "ABC transporter, permease protein SugB"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0R2C2",
+       "key": "UniProt|A0R2C2"
+      }
+     ],
+     "type": "Protein",
+     "description": "ABC sugar transporter, permease component"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ATP",
+     "description": "ADENOSINE-5'-TRIPHOSPHATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into trehalose capture and translocation by mycobacterial LpqY-SugABC.",
+    "journal": "Structure",
+    "DOI": "10.1016/j.str.2023.07.014",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8hpr": {
+  "ref": {
+   "title": "LpqY-SugABC in state 4",
+   "first_published": "2023-09-06",
+   "keywords": [
+    "Trehalose",
+    "ABC transporter",
+    "tuberculosis",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Liang, J.",
+    "Yang, X.",
+    "Zhang, B.",
+    "Rao, Z.",
+    "Liu, F."
+   ],
+   "resolution": 3.75,
+   "entities": [
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0R2C3",
+       "key": "UniProt|A0R2C3"
+      }
+     ],
+     "type": "Protein",
+     "description": "Bacterial extracellular solute-binding protein"
+    },
+    {
+     "chains": "C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0R2C0",
+       "key": "UniProt|A0R2C0"
+      }
+     ],
+     "type": "Protein",
+     "description": "ABC transporter, ATP-binding protein SugC"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0R2C1",
+       "key": "UniProt|A0R2C1"
+      }
+     ],
+     "type": "Protein",
+     "description": "ABC transporter, permease protein SugB"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0R2C2",
+       "key": "UniProt|A0R2C2"
+      }
+     ],
+     "type": "Protein",
+     "description": "ABC sugar transporter, permease component"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "ATP",
+     "description": "ADENOSINE-5'-TRIPHOSPHATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into trehalose capture and translocation by mycobacterial LpqY-SugABC.",
+    "journal": "Structure",
+    "DOI": "10.1016/j.str.2023.07.014",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -80935,6 +81573,342 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8iwz": {
+  "ref": {
+   "title": "Cryo-EM structure of unprotonated LHCII in detergent solution at low pH value",
+   "first_published": "2023-09-06",
+   "keywords": [
+    "LHCII",
+    "Light-harvesting complex",
+    "Photosystem II",
+    "PLANT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Ruan, M.X.",
+    "Ding, W."
+   ],
+   "resolution": 2.52,
+   "entities": [
+    {
+     "chains": "G,N,Y",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P12333",
+       "key": "UniProt|P12333"
+      }
+     ],
+     "type": "Protein",
+     "description": "Chlorophyll a-b binding protein, chloroplastic"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CHL",
+     "description": "CHLOROPHYLL B"
+    },
+    {
+     "ligand_id": "CLA",
+     "description": "CHLOROPHYLL A"
+    },
+    {
+     "ligand_id": "LUT",
+     "description": "(3R,3'R,6S)-4,5-DIDEHYDRO-5,6-DIHYDRO-BETA,BETA-CAROTENE-3,3'-DIOL"
+    },
+    {
+     "ligand_id": "NEX",
+     "description": "(1R,3R)-6-{(3E,5E,7E,9E,11E,13E,15E,17E)-18-[(1S,4R,6R)-4-HYDROXY-2,2,6-TRIMETHYL-7-OXABICYCLO[4.1.0]HEPT-1-YL]-3,7,12,16-TETRAMETHYLOCTADECA-1,3,5,7,9,11,13,15,17-NONAENYLIDENE}-1,5,5-TRIMETHYLCYCLOHEXANE-1,3-DIOL"
+    },
+    {
+     "ligand_id": "LHG",
+     "description": "1,2-DIPALMITOYL-PHOSPHATIDYL-GLYCEROLE"
+    },
+    {
+     "ligand_id": "XAT",
+     "description": "(3S,5R,6S,3'S,5'R,6'S)-5,6,5',6'-DIEPOXY-5,6,5',6'- TETRAHYDRO-BETA,BETA-CAROTENE-3,3'-DIOL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures of LHCII in photo-active and photo-protecting states reveal allosteric regulation of light harvesting and excess energy dissipation.",
+    "journal": "Nat.Plants",
+    "DOI": "10.1038/s41477-023-01500-2",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "N"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "G"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "Y"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "N",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "G",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "Y",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8ix1": {
+  "ref": {
+   "title": "Cryo-EM structure of protonated LHCII nanodisc at low pH value",
+   "first_published": "2023-09-06",
+   "keywords": [
+    "LHCII",
+    "Light-harvesting complex",
+    "PHOTOSYNTHESIS",
+    "PLANT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Ruan, M.X.",
+    "Ding, W."
+   ],
+   "resolution": 2.63,
+   "entities": [
+    {
+     "chains": "G,N,Y",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P12333",
+       "key": "UniProt|P12333"
+      }
+     ],
+     "type": "Protein",
+     "description": "Chlorophyll a-b binding protein, chloroplastic"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "LHG",
+     "description": "1,2-DIPALMITOYL-PHOSPHATIDYL-GLYCEROLE"
+    },
+    {
+     "ligand_id": "NEX",
+     "description": "(1R,3R)-6-{(3E,5E,7E,9E,11E,13E,15E,17E)-18-[(1S,4R,6R)-4-HYDROXY-2,2,6-TRIMETHYL-7-OXABICYCLO[4.1.0]HEPT-1-YL]-3,7,12,16-TETRAMETHYLOCTADECA-1,3,5,7,9,11,13,15,17-NONAENYLIDENE}-1,5,5-TRIMETHYLCYCLOHEXANE-1,3-DIOL"
+    },
+    {
+     "ligand_id": "XAT",
+     "description": "(3S,5R,6S,3'S,5'R,6'S)-5,6,5',6'-DIEPOXY-5,6,5',6'- TETRAHYDRO-BETA,BETA-CAROTENE-3,3'-DIOL"
+    },
+    {
+     "ligand_id": "LUT",
+     "description": "(3R,3'R,6S)-4,5-DIDEHYDRO-5,6-DIHYDRO-BETA,BETA-CAROTENE-3,3'-DIOL"
+    },
+    {
+     "ligand_id": "CLA",
+     "description": "CHLOROPHYLL A"
+    },
+    {
+     "ligand_id": "CHL",
+     "description": "CHLOROPHYLL B"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures of LHCII in photo-active and photo-protecting states reveal allosteric regulation of light harvesting and excess energy dissipation.",
+    "journal": "Nat.Plants",
+    "DOI": "10.1038/s41477-023-01500-2",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "G"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "N"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "Y"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "G",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "N",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "Y",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8ix2": {
+  "ref": {
+   "title": "Cryo-EM structure of unprotonated LHCII nanodisc at low pH value",
+   "first_published": "2023-09-06",
+   "keywords": [
+    "LHCII",
+    "Light-harvesting complex",
+    "Photosynthesis",
+    "PLANT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Ruan, M.X.",
+    "Ding, W."
+   ],
+   "resolution": 2.8,
+   "entities": [
+    {
+     "chains": "G,N,Y",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P12333",
+       "key": "UniProt|P12333"
+      }
+     ],
+     "type": "Protein",
+     "description": "Chlorophyll a-b binding protein, chloroplastic"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CHL",
+     "description": "CHLOROPHYLL B"
+    },
+    {
+     "ligand_id": "CLA",
+     "description": "CHLOROPHYLL A"
+    },
+    {
+     "ligand_id": "LUT",
+     "description": "(3R,3'R,6S)-4,5-DIDEHYDRO-5,6-DIHYDRO-BETA,BETA-CAROTENE-3,3'-DIOL"
+    },
+    {
+     "ligand_id": "NEX",
+     "description": "(1R,3R)-6-{(3E,5E,7E,9E,11E,13E,15E,17E)-18-[(1S,4R,6R)-4-HYDROXY-2,2,6-TRIMETHYL-7-OXABICYCLO[4.1.0]HEPT-1-YL]-3,7,12,16-TETRAMETHYLOCTADECA-1,3,5,7,9,11,13,15,17-NONAENYLIDENE}-1,5,5-TRIMETHYLCYCLOHEXANE-1,3-DIOL"
+    },
+    {
+     "ligand_id": "LHG",
+     "description": "1,2-DIPALMITOYL-PHOSPHATIDYL-GLYCEROLE"
+    },
+    {
+     "ligand_id": "XAT",
+     "description": "(3S,5R,6S,3'S,5'R,6'S)-5,6,5',6'-DIEPOXY-5,6,5',6'- TETRAHYDRO-BETA,BETA-CAROTENE-3,3'-DIOL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures of LHCII in photo-active and photo-protecting states reveal allosteric regulation of light harvesting and excess energy dissipation.",
+    "journal": "Nat.Plants",
+    "DOI": "10.1038/s41477-023-01500-2",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "N"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "G"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "Y"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "N",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "G",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "Y",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -87367,6 +88341,361 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8jhy": {
+  "ref": {
+   "title": "Cryo-EM structure of compound 9n bound ketone body receptor HCAR2-Gi signaling complex",
+   "first_published": "2023-09-06",
+   "keywords": [
+    "Complex",
+    "Agonist",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhao, C.",
+    "Tian, X.W.",
+    "Liu, Y.",
+    "Cheng, L.",
+    "Yan, W.",
+    "Shao, Z.H."
+   ],
+   "resolution": 2.87,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8TDS4",
+       "key": "UniProt|Q8TDS4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Hydroxycarboxylic acid receptor 2"
+    },
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "IX8",
+     "description": "7-methyl-N-[(2R)-1-phenoxypropan-2-yl]-3-(4-propan-2-ylphenyl)pyrazolo[1,5-a]pyrimidine-6-carboxamide"
+    }
+   ],
+   "primary_citation": {
+    "title": "Biased allosteric activation of ketone body receptor HCAR2 suppresses inflammation.",
+    "journal": "Mol.Cell",
+    "DOI": "10.1016/j.molcel.2023.07.030",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8jii": {
+  "ref": {
+   "title": "Cryo-EM structure of compound 9n and niacin bound ketone body receptor HCAR2-Gi signaling complex",
+   "first_published": "2023-09-06",
+   "keywords": [
+    "Complex",
+    "Agonist",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhao, C.",
+    "Tian, X.W.",
+    "Liu, Y.",
+    "Cheng, L.",
+    "Yan, W.",
+    "Shao, Z.H."
+   ],
+   "resolution": 3.17,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8TDS4",
+       "key": "UniProt|Q8TDS4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Hydroxycarboxylic acid receptor 2"
+    },
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NIO",
+     "description": "NICOTINIC ACID"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "IX8",
+     "description": "7-methyl-N-[(2R)-1-phenoxypropan-2-yl]-3-(4-propan-2-ylphenyl)pyrazolo[1,5-a]pyrimidine-6-carboxamide"
+    }
+   ],
+   "primary_citation": {
+    "title": "Biased allosteric activation of ketone body receptor HCAR2 suppresses inflammation.",
+    "journal": "Mol.Cell",
+    "DOI": "10.1016/j.molcel.2023.07.030",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8jim": {
+  "ref": {
+   "title": "Cryo-EM structure of MMF bound ketone body receptor HCAR2-Gi signaling complex",
+   "first_published": "2023-09-06",
+   "keywords": [
+    "Complex",
+    "Agonist",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhao, C.",
+    "Tian, X.W.",
+    "Liu, Y.",
+    "Cheng, L.",
+    "Yan, W.",
+    "Shao, Z.H."
+   ],
+   "resolution": 2.98,
+   "entities": [
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8TDS4",
+       "key": "UniProt|Q8TDS4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Hydroxycarboxylic acid receptor 2"
+    },
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "AW9",
+     "description": "(2Z)-4-methoxy-4-oxobut-2-enoic acid"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Biased allosteric activation of ketone body receptor HCAR2 suppresses inflammation.",
+    "journal": "Mol.Cell",
+    "DOI": "10.1016/j.molcel.2023.07.030",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8jiq": {
   "ref": {
    "title": "Cryo-EM structure of the GLP-1R/GCGR dual agonist Peptide 15-bound human GCGR-Gs complex",
@@ -87473,6 +88802,136 @@
     "chainID": "R",
     "type": "membrane spanning",
     "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8jir": {
+  "ref": {
+   "title": "Cryo-EM structure of the GLP-1R/GCGR dual agonist SAR425899-bound human GLP-1R-Gs complex",
+   "first_published": "2023-09-06",
+   "keywords": [
+    "G protein-coupled receptor",
+    "ligand recognition",
+    "receptor activation",
+    "unimolecular dual agonist",
+    "STRUCTURAL PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Yang, L.",
+    "Zhou, Q.T.",
+    "Dai, A.T.",
+    "Zhao, F.H.",
+    "Chang, R.L.",
+    "Ying, T.L.",
+    "Wu, B.L.",
+    "Yang, D.H.",
+    "Wang, M.W.",
+    "Cong, Z.T."
+   ],
+   "resolution": 2.57,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P54311",
+       "key": "UniProt|P54311"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P43220",
+       "key": "UniProt|P43220"
+      }
+     ],
+     "type": "Protein",
+     "description": "Glucagon-like peptide 1 receptor"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody 35"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63212",
+       "key": "UniProt|P63212"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "P",
+     "refs": [],
+     "type": "Protein",
+     "description": "SAR425899"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "D6M",
+     "description": "N-hexadecanoyl-L-glutamic acid"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural analysis of the dual agonism at GLP-1R and GCGR.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2303696120",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -88856,6 +90315,69 @@
   "chains": [
    {
     "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8jmt": {
+  "ref": {
+   "title": "Structure of the adhesion GPCR ADGRL3 in the apo state",
+   "first_published": "2023-09-06",
+   "keywords": [
+    "ADGRL3",
+    "Apo form",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Tao, Y.",
+    "Guo, Q.",
+    "He, B.",
+    "Zhong, Y."
+   ],
+   "resolution": 3.36,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9HAR2",
+       "key": "UniProt|Q9HAR2"
+      }
+     ],
+     "type": "Protein",
+     "description": "Adhesion G protein-coupled receptor L3,Soluble cytochrome b562"
+    }
+   ],
+   "primary_citation": {
+    "title": "A method for structure determination of GPCRs in various states.",
+    "journal": "Nat.Chem.Biol.",
+    "DOI": "10.1038/s41589-023-01389-0",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 7,
     "tm_beta": 0,
@@ -94016,6 +95538,95 @@
     "chainID": "B",
     "type": "membrane spanning",
     "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8k3u": {
+  "ref": {
+   "title": "S. cerevisiae Chs1 in complex with UDP and GlcNAc",
+   "first_published": "2023-09-06",
+   "keywords": [
+    "ANTIFUNGAL PROTEIN-INHIBITOR complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Bai, L.",
+    "Chen, D."
+   ],
+   "resolution": 3.06,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P08004",
+       "key": "UniProt|P08004"
+      }
+     ],
+     "type": "Protein",
+     "description": "Chitin synthase 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "UDP",
+     "description": "URIDINE-5'-DIPHOSPHATE"
+    },
+    {
+     "ligand_id": "POV",
+     "description": "(2S)-3-(hexadecanoyloxy)-2-[(9Z)-octadec-9-enoyloxy]propyl 2-(trimethylammonio)ethyl phosphate"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure, catalysis, chitin transport, and selective inhibition of chitin synthase.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-023-40479-4",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -113830,6 +115441,92 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8sur": {
+  "ref": {
+   "title": "TMEM16F bound with Niclosamide",
+   "first_published": "2023-09-06",
+   "keywords": [
+    "Ca2+-activated ion channels and lipid scramblases",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Feng, S.",
+    "Cheng, Y."
+   ],
+   "resolution": 3.1,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q6P9J9",
+       "key": "UniProt|Q6P9J9"
+      }
+     ],
+     "type": "Protein",
+     "description": "Anoctamin-6"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "VUT",
+     "description": "5-chloro-N-(2-chloro-4-nitrophenyl)-2-hydroxybenzamide"
+    }
+   ],
+   "primary_citation": {
+    "title": "Identification of a drug binding pocket in TMEM16F calcium-activated ion channel and lipid scramblase.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-023-40410-x",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8swn": {
   "ref": {
    "title": "Bovine multidrug resistance protein 4 (MRP4) E1202Q mutant bound to ATP in MSP lipid nanodisc",
@@ -116602,6 +118299,259 @@
     "journal": "Elife",
     "DOI": "10.7554/eLife.90648",
     "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8tag": {
+  "ref": {
+   "title": "TMEM16F, with Calcium and PIP2, no inhibitor",
+   "first_published": "2023-09-06",
+   "keywords": [
+    "Calcium-activated",
+    "ion channels",
+    "lipid scramblases",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Feng, S.",
+    "Cheng, Y."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q6P9J9",
+       "key": "UniProt|Q6P9J9"
+      }
+     ],
+     "type": "Protein",
+     "description": "Anoctamin-6"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Identification of a drug binding pocket in TMEM16F calcium-activated ion channel and lipid scramblase.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-023-40410-x",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8tai": {
+  "ref": {
+   "title": "TMEM16F, with Calcium and PIP2, no inhibitor, Cl2",
+   "first_published": "2023-09-06",
+   "keywords": [
+    "Calcium-activated ion channels",
+    "lipid scramblases",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wu, H.",
+    "Feng, S.",
+    "Cheng, Y."
+   ],
+   "resolution": 3.1,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q6P9J9",
+       "key": "UniProt|Q6P9J9"
+      }
+     ],
+     "type": "Protein",
+     "description": "Anoctamin-6"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Identification of a drug binding pocket in TMEM16F calcium-activated ion channel and lipid scramblase.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-023-40410-x",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8tal": {
+  "ref": {
+   "title": "TMEM16F, with Calcium and PIP2, no inhibitor, Cl1",
+   "first_published": "2023-09-06",
+   "keywords": [
+    "Calcium-activated",
+    "ion channels",
+    "lipid scramblases",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wu, H.",
+    "Feng, S.",
+    "Cheng, Y."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q6P9J9",
+       "key": "UniProt|Q6P9J9"
+      }
+     ],
+     "type": "Protein",
+     "description": "Anoctamin-6"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Identification of a drug binding pocket in TMEM16F calcium-activated ion channel and lipid scramblase.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-023-40410-x",
+    "year": "2023"
    },
    "sim_chains_meta": [
     {
