@@ -65901,6 +65901,125 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "7yjm": {
+  "ref": {
+   "title": "Cryo-EM structure of the monomeric atSPT-ORM1 complex",
+   "first_published": "2023-04-05",
+   "keywords": [
+    "ceramide",
+    "TRANSFERASE-INHIBITOR COMPLEX"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Xie, T.",
+    "Liu, P.",
+    "Gong, X."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A8MSB8",
+       "key": "UniProt|A8MSB8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Transmembrane protein, putative (DUF3317)"
+    },
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q94IB8",
+       "key": "UniProt|Q94IB8"
+      }
+     ],
+     "type": "Protein",
+     "description": "atLCB1"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9C5I0",
+       "key": "UniProt|Q9C5I0"
+      }
+     ],
+     "type": "Protein",
+     "description": "ORMDL family protein"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9LSZ9",
+       "key": "UniProt|Q9LSZ9"
+      }
+     ],
+     "type": "Protein",
+     "description": "Long chain base biosynthesis protein 2a"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q94IB8",
+       "key": "UniProt|Q94IB8"
+      }
+     ],
+     "type": "Protein",
+     "description": "atLCB1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "Z1T",
+     "description": "N-[(2S,3R,4E)-1,3-dihydroxyoctadec-4-en-2-yl]tetracosanamide"
+    },
+    {
+     "ligand_id": "PLP",
+     "description": "PYRIDOXAL-5'-PHOSPHATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Mechanism of sphingolipid homeostasis revealed by structural analysis of Arabidopsis SPT-ORM1 complex.",
+    "journal": "Sci Adv",
+    "DOI": "10.1126/sciadv.adg0728",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "7ym8": {
   "ref": {
    "title": "Cryo-EM structure of Nb29-alpha1AAR-miniGsq complex bound to oxymetazoline",
@@ -67134,6 +67253,99 @@
     "type": "membrane spanning",
     "tm_alpha": 0,
     "tm_beta": 22,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8afa": {
+  "ref": {
+   "title": "Cryo-EM structure of a substrate-bound glutamate transporter homologue GltTk encapsulated within a nanodisc",
+   "first_published": "2023-04-05",
+   "keywords": [
+    "Glutamate",
+    "transporter",
+    "mutant",
+    "nanodisc",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Whittaker, J.J.",
+    "Guskov, A."
+   ],
+   "resolution": 3.25,
+   "entities": [
+    {
+     "chains": "A,B,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q5JID0",
+       "key": "UniProt|Q5JID0"
+      }
+     ],
+     "type": "Protein",
+     "description": "Proton/glutamate symporter, SDF family"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ASP",
+     "description": "ASPARTIC ACID"
+    }
+   ],
+   "primary_citation": {
+    "title": "Mutation in glutamate transporter homologue GltTk provides insights into pathologic mechanism of episodic ataxia 6.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-023-37503-y",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
     "source": "screen"
    }
   ],
@@ -75335,6 +75547,82 @@
     "chainID": "R",
     "type": "membrane spanning",
     "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8f6t": {
+  "ref": {
+   "title": "Cryo-EM structure of alkane 1-monooxygenase AlkB-AlkG complex from Fontimonas thermophila",
+   "first_published": "2023-04-05",
+   "keywords": [
+    "Electron transfer complex",
+    "iron-sulfur cluster",
+    "histidine-diiron center",
+    "hydrophobic alkane binding pocket",
+    "OXIDOREDUCTASE"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Chai, J.",
+    "Guo, G.",
+    "McSweeney, S.",
+    "Shanklin, J.",
+    "Liu, Q."
+   ],
+   "resolution": 2.76,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A1I2I8Z9",
+       "key": "UniProt|A0A1I2I8Z9"
+      }
+     ],
+     "type": "Protein",
+     "description": "Alkane 1-monooxygenase"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "D12",
+     "description": "DODECANE"
+    },
+    {
+     "ligand_id": "FE",
+     "description": "FE (III) ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for enzymatic terminal C-H bond functionalization of alkanes.",
+    "journal": "Nat.Struct.Mol.Biol.",
+    "DOI": "10.1038/s41594-023-00958-0",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
     "tm_beta": 0,
     "source": "screen"
    }
