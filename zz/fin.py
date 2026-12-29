@@ -3,7 +3,7 @@ import sys,glob,os,io,base64,re
 import numpy as np
 from memprod.MemPrOD import unroll,roll
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
-i,rank=sys.argv[1:3]; k=float(np.load(rank+'/Deformations/Membrane_Data/Curvature.npz')['arr_0']) if os.path.exists(rank+'/Deformations/Membrane_Data/Curvature.npz') else 0.0
+i,rank=sys.argv[1:3]; kf=rank+'/Deformations/Membrane_Data/Curvature.npz'; k=np.ravel(np.load(kf)['arr_0'])[[0,-1]] if os.path.exists(kf) else 0.0
 def pdb(f): 
     L=[l for l in open(f) if l[:4]=='ATOM' and l[17:20]!='DUM']; return L,np.array([[float(l[30:38]),float(l[38:46]),float(l[46:54])] for l in L])
 def gro(f):

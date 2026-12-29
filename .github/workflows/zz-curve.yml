@@ -1,18 +1,17 @@
 name: zz curve
 on:
   push:
-    branches: [curve-try, curve-try2, curve-panel]
+    branches: [curve-try]
 permissions:
   contents: read
 jobs:
   c:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 340
     strategy:
       fail-fast: false
-      max-parallel: 10
       matrix:
-        id: [21jt, 6b3r, 6kg7, 6b2z, 2oau, 6mgv, 4wis, 4dx5, 1k4c, 1j4n, 1ots, 2omf, 3j5p, 1l7v, 2a65, 1xfh, 1bgy, 3wu2, 3rhw, 1okc, 1u7g, 2wit]
+        id: [21jt, 6b2z, 6b3r, 1okc]
     defaults:
       run:
         shell: bash -el {0}
@@ -37,15 +36,18 @@ jobs:
           export GIT_SSH_COMMAND="ssh -i ~/.ssh/ccd2at -o IdentitiesOnly=yes -o UserKnownHostsFile=$HOME/.ssh/github_host"
           pip install --quiet "ccd2md[membrane] @ git+ssh://git@github.com/pstansfeld/CCD2AT.git@curved-deformations" \
             vermouth==0.15.0 mempro==0.9.8 memprod==0.5.1 cg2at-lite==0.9.7 pdb2pqr gemmi numpy
-          pip install --quiet --no-deps --force-reinstall cg2at-lite==0.9.7 'git+https://github.com/pstansfeld/MemPrO@curved-deformations' 'git+https://github.com/pstansfeld/MemPrOD@curved-membranes'
+          pip install --quiet --no-deps --force-reinstall cg2at-lite==0.9.7 'git+https://github.com/pstansfeld/MemPrO@curvature-shapes' 'git+https://github.com/pstansfeld/MemPrOD@curvature-shapes'
           rm -f ~/.ssh/ccd2at
       - run: |
           set +e; set -uo pipefail
           i=${{ matrix.id }}; mkdir -p out w; PATIENT=true tools/memprotmd-weekly/mempro_one.sh $i 0 $PWD/out $PWD/tools; cat out/$i/error.txt 2>/dev/null; tail -3 out/$i/log.txt
           gunzip -c out/$i/martinize/cg.pdb.gz > w/cg.pdb
-          pip install --quiet --no-deps --force-reinstall 'git+https://github.com/pstansfeld/MemPrO@curvature-shapes'
-          r="$(python -c "from ccd2md.FuncConv import ptm_residues; print(','.join(ptm_residues('w/cg.pdb')))")"
-          for n in 1 2; do t=$(date +%s); mempro -f w/cg.pdb -c -res "$r" -o w/s$n > w/s$n.log 2>&1; echo "RR $i run $n exit $? $(( $(date +%s)-t ))s"; grep "symmetry\|rror" w/s$n.log | cut -c1-200 | sed "s/^/RR $i /"; grep -h "Potential Energy\|x and y\|Membrane shape" w/s$n/Rank_1/info_rank_1.txt | cut -c1-420 | sed "s/^/RR $i /"; done
-          mempro -f w/cg.pdb -res "$r" -o w/f > w/f.log 2>&1; grep -h "Potential Energy" w/f/Rank_1/info_rank_1.txt | sed "s/^/RR $i without -c /"
-          gzip -9c w/cg.pdb | base64 -w 8000 | awk -v n=$i-cg '{print "F|" n "|" NR "|" $0}'
-          gzip -9c w/s1/Rank_1/oriented_rank_1.pdb | base64 -w 8000 | awk -v n=$i-pose '{print "F|" n "|" NR "|" $0}'
+          export PATH_TO_MARTINI=$(python -c "import ccd2md.FuncConv_hdf5 as f; print(f.newmartini)")
+          mempro -f w/cg.pdb -c -res "$(python -c "from ccd2md.FuncConv import ptm_residues; print(','.join(ptm_residues('w/cg.pdb')))")" -o w/mc > w/mc.log 2>&1 || tail -5 w/mc.log
+          grep -h "Energy\|urvature\|Sided\|shape" w/mc/Rank_1/info_rank_1.txt | sed "s/^/RR $i /"
+          mkdir b; cp out/$i/prepared.pdb b/; cd b; date
+          (timeout 300m ccd2at_hdf5 prepared.pdb sys.pdb -mem -u DPPC:1 -l DPPC:1 -mpin ../w/mc -mdef -mzin ../out/$i/martinize -rCGeq > log 2>&1; echo "RR $i exit $?" > done) &
+          for n in $(seq 600); do sleep 30; [ -e done ] && break; e=$(find . -name "*CGeq_lip.gro" -size +1M | head -1); [ -n "$e" ] && { sleep 60; pkill -f ccd2at_hdf5; pkill gmx; break; }; done; date; cat done 2>/dev/null
+          grep -a "WARNING: \(You\|-m\|The\)\|ERROR\|INFO: \(MemPr\|marti\|The\)\|Curvature\|Enclosed\|lipids in upper\|Lipid area\|Fatal\|Potential Energy  =\|Maximum force\|LINCS WARN\|Traceback\|Error\|Performance" log | cut -c1-240 | sed "s/Step .*LINCS/LINCS/" | sort | uniq -c | head -50 | sed "s/^/RR /"; grep -n -A12 'Error in user input\|Fatal error' log | cut -c1-200; tail -8 log | cut -c1-200
+          find . -name "*.gro" -printf "RR %p %s\n"; r=$(ls -d *_MemPrO/Rank_1)
+          python ../zz/fin.py $i $r $(find $r -name CG-system.gro | head -1) $(find . -name "*CGEM.gro" | head -1) $(find . -name "*CGeq_lip.gro" | head -1)
