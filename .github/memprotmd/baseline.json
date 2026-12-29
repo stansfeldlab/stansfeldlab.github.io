@@ -62654,6 +62654,126 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "7xxh": {
+  "ref": {
+   "title": "Cryo-EM structure of the purinergic receptor P2Y1R in complex with 2MeSADP and G11",
+   "first_published": "2023-06-07",
+   "keywords": [
+    "G protein-coupled receptor",
+    "purinergic receptor",
+    "P2Y1R",
+    "ligand binding",
+    "signal transduction",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Tan, Q.",
+    "Li, B.",
+    "Han, S.",
+    "Zhao, Q.",
+    "Wu, B."
+   ],
+   "resolution": 2.9,
+   "entities": [
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "scfv16"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P29992",
+       "key": "UniProt|P29992"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(11) subunit alpha"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P47900",
+       "key": "UniProt|P47900"
+      }
+     ],
+     "type": "Protein",
+     "description": "P2Y purinoceptor 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "6AD",
+     "description": "2-(methylsulfanyl)adenosine 5'-(trihydrogen diphosphate)"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into signal transduction of the purinergic receptors P2Y1R and P2Y12R.",
+    "journal": "Protein Cell",
+    "DOI": "10.1093/procel/pwac025",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "7y1j": {
   "ref": {
    "title": "Structure of SUR2A in complex with Mg-ATP and repaglinide in the inward-facing conformation.",
@@ -62971,6 +63091,111 @@
     "chainID": "B",
     "type": "membrane spanning",
     "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7y3g": {
+  "ref": {
+   "title": "Cryo-EM structure of a class A orphan GPCR",
+   "first_published": "2023-06-07",
+   "keywords": [
+    "Orphan G protein coupled-receptor",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Liu, Z.J.",
+    "Hua, T.",
+    "Li, H.",
+    "Zhang, J.Y.",
+    "Luo, F."
+   ],
+   "resolution": 2.77,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody 35"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P47775",
+       "key": "UniProt|P47775"
+      }
+     ],
+     "type": "Protein",
+     "description": "G-protein coupled receptor 12"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insight into the constitutive activity of human orphan receptor GPR12.",
+    "journal": "Sci Bull (Beijing)",
+    "DOI": "10.1016/j.scib.2022.12.023",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -64451,6 +64676,85 @@
     "type": "membrane spanning",
     "tm_alpha": 11,
     "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8aa4": {
+  "ref": {
+   "title": "SusC components of the dextran utilisation system (utilisome)",
+   "first_published": "2023-06-07",
+   "keywords": [
+    "Membrane protein transporter",
+    "glycan transporter",
+    "SusCD",
+    "utilisome",
+    "TonB dependent transporter",
+    "TBDT",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "White, J.B.R.",
+    "Silale, A.",
+    "Ranson, N.A.",
+    "van den Berg, B."
+   ],
+   "resolution": 3.1,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8A365",
+       "key": "UniProt|Q8A365"
+      }
+     ],
+     "type": "Protein",
+     "description": "SusC homolog"
+    }
+   ],
+   "primary_citation": {
+    "title": "Outer membrane utilisomes mediate glycan uptake in gut Bacteroidetes.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-023-06146-w",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 22,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 22,
     "source": "screen"
    }
   ],
@@ -75175,6 +75479,115 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8g8w": {
+  "ref": {
+   "title": "Molecular mechanism of nucleotide inhibition of human uncoupling protein 1",
+   "first_published": "2023-06-07",
+   "keywords": [
+    "SLC25",
+    "mitochondrial carrier",
+    "uncoupling",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Gogoi, P.",
+    "Jones, S.A.",
+    "Ruprecht, J.J.",
+    "King, M.S.",
+    "Lee, Y.",
+    "Zogg, T.",
+    "Pardon, E.",
+    "Chand, D.",
+    "Steimle, S.",
+    "Copeman, D.",
+    "Cotrim, C.A.",
+    "Steyaert, J.",
+    "Crichton, P.G.",
+    "Moiseenkova-Bell, V.",
+    "Kunji, E.R.S."
+   ],
+   "resolution": 3.8,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0AEX9",
+       "key": "UniProt|P0AEX9"
+      }
+     ],
+     "type": "Protein",
+     "description": "Pro-Macrobody 65, Maltose/maltodextrin-binding periplasmic protein chimera"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0AEX9",
+       "key": "UniProt|P0AEX9"
+      }
+     ],
+     "type": "Protein",
+     "description": "Pro-macrobody 71, Maltose/maltodextrin-binding periplasmic protein chimera"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P25874",
+       "key": "UniProt|P25874"
+      }
+     ],
+     "type": "Protein",
+     "description": "Mitochondrial brown fat uncoupling protein 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "GTP",
+     "description": "GUANOSINE-5'-TRIPHOSPHATE"
+    },
+    {
+     "ligand_id": "CDL",
+     "description": "CARDIOLIPIN"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of purine nucleotide inhibition of human uncoupling protein 1.",
+    "journal": "Sci Adv",
+    "DOI": "10.1126/sciadv.adh4251",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8ga0": {
   "ref": {
    "title": "CLC-ec1 E202Y at pH 4.5 100mM Cl Turn",
@@ -84829,6 +85242,93 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8i6q": {
+  "ref": {
+   "title": "Cryo-EM structure of Pseudomonas aeruginosa FtsE(WT)X complex in peptidisc",
+   "first_published": "2023-06-07",
+   "keywords": [
+    "Type VII ABC transporter",
+    "divisome",
+    "PG hydrolysis",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Xin, X.",
+    "Jianwei, L.",
+    "Min, L."
+   ],
+   "resolution": 4.23,
+   "entities": [
+    {
+     "chains": "B,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A069QBX1",
+       "key": "UniProt|A0A069QBX1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cell division ATP-binding protein FtsE"
+    },
+    {
+     "chains": "A,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A072ZG76",
+       "key": "UniProt|A0A072ZG76"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cell division protein FtsX"
+    }
+   ],
+   "primary_citation": {
+    "title": "Mechanistic insights into the regulation of cell wall hydrolysis by FtsEX and EnvC at the bacterial division site.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2301897120",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8i7w": {
   "ref": {
    "title": "Cryo-EM structure of GSK256073 bound human hydroxy-carboxylic acid receptor 2 in complex with Gi heterotrimer",
@@ -88578,6 +89078,262 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8irs": {
+  "ref": {
+   "title": "Dopamine Receptor D2R-Gi-Rotigotine complex",
+   "first_published": "2023-06-07",
+   "keywords": [
+    "Dopamine",
+    "Dopamine receptor",
+    "GPCR",
+    "D2R",
+    "Gi",
+    "Rotigotine",
+    "Polypharmacology Parkinson's disease",
+    "Restless legs syndrome",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Xu, P.",
+    "Huang, S.",
+    "Zhuang, Y.",
+    "Mao, C.",
+    "Zhang, Y.",
+    "Wang, Y.",
+    "Li, H.",
+    "Jiang, Y.",
+    "Zhang, Y.",
+    "Xu, H.E."
+   ],
+   "resolution": 3.0,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "E",
+     "refs": [],
+     "type": "Protein",
+     "description": "ScFv16"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABE7",
+       "key": "UniProt|P0ABE7"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P14416",
+       "key": "UniProt|P14416"
+      }
+     ],
+     "type": "Protein",
+     "description": "Soluble cytochrome b562,D(2) dopamine receptor"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "R5F",
+     "description": "Rotigotine"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural genomics of the human dopamine receptor system.",
+    "journal": "Cell Res.",
+    "DOI": "10.1038/s41422-023-00808-0",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8irt": {
+  "ref": {
+   "title": "Dopamine Receptor D3R-Gi-Rotigotine complex",
+   "first_published": "2023-06-07",
+   "keywords": [
+    "Dopamine",
+    "Dopamine receptor",
+    "GPCR",
+    "D3R",
+    "Gi",
+    "Rotigotine",
+    "Polypharmacology Parkinson's disease",
+    "Restless legs syndrome",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Xu, P.",
+    "Huang, S.",
+    "Zhuang, Y.",
+    "Mao, C.",
+    "Zhang, Y.",
+    "Wang, Y.",
+    "Li, H.",
+    "Jiang, Y.",
+    "Zhang, Y.",
+    "Xu, H.E."
+   ],
+   "resolution": 2.7,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "E",
+     "refs": [],
+     "type": "Protein",
+     "description": "ScFv16"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABE7",
+       "key": "UniProt|P0ABE7"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P35462",
+       "key": "UniProt|P35462"
+      }
+     ],
+     "type": "Protein",
+     "description": "Soluble cytochrome b562,D(3) dopamine receptor"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "R5F",
+     "description": "Rotigotine"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural genomics of the human dopamine receptor system.",
+    "journal": "Cell Res.",
+    "DOI": "10.1038/s41422-023-00808-0",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8iru": {
   "ref": {
    "title": "Dopamine Receptor D4R-Gi-Rotigotine complex",
@@ -88655,6 +89411,141 @@
     {
      "ligand_id": "R5F",
      "description": "Rotigotine"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural genomics of the human dopamine receptor system.",
+    "journal": "Cell Res.",
+    "DOI": "10.1038/s41422-023-00808-0",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8irv": {
+  "ref": {
+   "title": "Dopamine Receptor D5R-Gs-Rotigotine complex",
+   "first_published": "2023-06-07",
+   "keywords": [
+    "Dopamine",
+    "Dopamine receptor",
+    "GPCR",
+    "D5R",
+    "Gs",
+    "Rotigotine",
+    "Parkinson's disease",
+    "Restless legs syndrome",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Xu, P.",
+    "Huang, S.",
+    "Zhuang, Y.",
+    "Mao, C.",
+    "Zhang, Y.",
+    "Wang, Y.",
+    "Li, H.",
+    "Jiang, Y.",
+    "Zhang, Y.",
+    "Xu, H.E."
+   ],
+   "resolution": 3.1,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABE7",
+       "key": "UniProt|P0ABE7"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P21918",
+       "key": "UniProt|P21918"
+      }
+     ],
+     "type": "Protein",
+     "description": "Soluble cytochrome b562,D(1B) dopamine receptor"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "R5F",
+     "description": "Rotigotine"
+    },
+    {
+     "ligand_id": "PLM",
+     "description": "PALMITIC ACID"
     },
     {
      "ligand_id": "CLR",
