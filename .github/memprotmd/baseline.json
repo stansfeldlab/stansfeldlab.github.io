@@ -63997,6 +63997,78 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8cni": {
+  "ref": {
+   "title": "PHT1 in the outward facing conformation, bound to Sb27",
+   "first_published": "2023-09-27",
+   "keywords": [
+    "PHT1",
+    "Peptide transporter",
+    "Histidine transporter",
+    "Sybody 27",
+    "SLE",
+    "SLC15A4",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Custodio, T.",
+    "Killer, M.",
+    "Loew, C."
+   ],
+   "resolution": 3.35,
+   "entities": [
+    {
+     "chains": "A,C",
+     "refs": [],
+     "type": "Protein",
+     "description": "Sybody 27"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A8V0ZFZ8",
+       "key": "UniProt|A0A8V0ZFZ8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Solute carrier family 15 member 4"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular basis of TASL recruitment by the peptide/histidine transporter 1, PHT1.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-023-41420-5",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8cqc": {
   "ref": {
    "title": "Cryo-EM structure of pentameric proteorhodopsin A18L mutant",
@@ -64327,6 +64399,68 @@
    },
    {
     "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8erc": {
+  "ref": {
+   "title": "Human Membrane-bound O-acyltransferase 7",
+   "first_published": "2023-09-27",
+   "keywords": [
+    "lipid metabolism membrane remodeling",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wang, K.",
+    "Liao, M.",
+    "Farese, R.V.",
+    "Walther, T.C."
+   ],
+   "resolution": 3.7,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q96N66",
+       "key": "UniProt|Q96N66"
+      }
+     ],
+     "type": "Protein",
+     "description": "Lysophospholipid acyltransferase 7"
+    }
+   ],
+   "primary_citation": {
+    "title": "The structure of phosphatidylinositol remodeling MBOAT7 reveals its catalytic mechanism and enables inhibitor identification.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-023-38932-5",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 5,
     "tm_beta": 0,
@@ -88983,6 +89117,156 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8jzr": {
+  "ref": {
+   "title": "Outward_facing SLC15A4 monomer",
+   "first_published": "2023-09-27",
+   "keywords": [
+    "endolysosomal transporter",
+    "PROTEIN TRANSPORT"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, S.S.",
+    "Chen, X.D.",
+    "Xie, M."
+   ],
+   "resolution": 3.25,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8N697",
+       "key": "UniProt|Q8N697"
+      }
+     ],
+     "type": "Protein",
+     "description": "SLC15A4-ALFA tag-SLC15A4-twin-strep tag fusion protein"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for recruitment of TASL by SLC15A4 in human endolysosomal TLR signaling.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-023-42210-9",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8jzs": {
+  "ref": {
+   "title": "Outward-facing SLC15A4 dimer",
+   "first_published": "2023-09-27",
+   "keywords": [
+    "endolysosomal transporter",
+    "PROTEIN TRANSPORT"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, S.S.",
+    "Chen, X.D.",
+    "Xie, M."
+   ],
+   "resolution": 2.95,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8N697",
+       "key": "UniProt|Q8N697"
+      }
+     ],
+     "type": "Protein",
+     "description": "SLC15A4-TSLAA/EGPF tag protein"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for recruitment of TASL by SLC15A4 in human endolysosomal TLR signaling.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-023-42210-9",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8jzz": {
   "ref": {
    "title": "Structure of human C5a-desArg bound human C5aR1 in complex with Go",
@@ -96381,6 +96665,104 @@
    }
   ],
   "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8phw": {
+  "ref": {
+   "title": "Human OATP1B1",
+   "first_published": "2023-09-27",
+   "keywords": [
+    "organic anion",
+    "E1S",
+    "E-3-S",
+    "estrone-3-sulphate",
+    "SLCO1B1",
+    "uptake",
+    "drug",
+    "transporter",
+    "polypeptide",
+    "liver",
+    "hepatocyte",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Ciuta, A.-D.",
+    "Nosol, K.",
+    "Kowal, J.",
+    "Mukherjee, S.",
+    "Ramirez, A.S.",
+    "Stieger, B.",
+    "Kossiakoff, A.A.",
+    "Locher, K.P."
+   ],
+   "resolution": 3.6,
+   "entities": [
+    {
+     "chains": "L",
+     "refs": [],
+     "type": "Protein",
+     "description": "Fab18 (light chain, variable region)"
+    },
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "Fab18 (heavy chain, variable region)"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9Y6L6",
+       "key": "UniProt|Q9Y6L6"
+      }
+     ],
+     "type": "Protein",
+     "description": "Solute carrier organic anion transporter family member 1B1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "Y01",
+     "description": "CHOLESTEROL HEMISUCCINATE"
+    },
+    {
+     "ligand_id": "FY5",
+     "description": "estrone 3-sulfate"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure of human drug transporters OATP1B1 and OATP1B3.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-023-41552-8",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -107530,6 +107912,112 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8sda": {
+  "ref": {
+   "title": "CryoEM structure of rat Kv2.1(1-598) L403A mutant in nanodiscs",
+   "first_published": "2023-09-27",
+   "keywords": [
+    "voltage-dependent potassium channel",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Tan, X.",
+    "Swartz, K.J."
+   ],
+   "resolution": 3.32,
+   "entities": [
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P15387",
+       "key": "UniProt|P15387"
+      }
+     ],
+     "type": "Protein",
+     "description": "Potassium voltage-gated channel subfamily B member 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "K",
+     "description": "POTASSIUM ION"
+    },
+    {
+     "ligand_id": "POV",
+     "description": "(2S)-3-(hexadecanoyloxy)-2-[(9Z)-octadec-9-enoyloxy]propyl 2-(trimethylammonio)ethyl phosphate"
+    }
+   ],
+   "primary_citation": {
+    "title": "Inactivation of the Kv2.1 channel through electromechanical coupling.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-023-06582-8",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8sg4": {
   "ref": {
    "title": "E1435Q Ycf1 mutant in dephosphorylated state",
@@ -109400,6 +109888,95 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8t07": {
+  "ref": {
+   "title": "Structure of mouse Myomaker mutant-Y118A bound to Fab18G7",
+   "first_published": "2023-09-27",
+   "keywords": [
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Long, T.",
+    "Li, X."
+   ],
+   "resolution": 3.38,
+   "entities": [
+    {
+     "chains": "D,F",
+     "refs": [],
+     "type": "Protein",
+     "description": "18G7 Fab light chain"
+    },
+    {
+     "chains": "C,E",
+     "refs": [],
+     "type": "Protein",
+     "description": "18G7 Fab heavy chain"
+    },
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9D1N4",
+       "key": "UniProt|Q9D1N4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Protein myomaker"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ZN",
+     "description": "ZINC ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures of Myomaker reveal a molecular basis for myoblast fusion.",
+    "journal": "Nat.Struct.Mol.Biol.",
+    "DOI": "10.1038/s41594-023-01110-8",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -133276,6 +133853,86 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8wbx": {
+  "ref": {
+   "title": "Cryo-EM structure of the ABCG25 bound to ABA",
+   "first_published": "2023-09-27",
+   "keywords": [
+    "exporter",
+    "complex",
+    "transporter",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Xin, J.",
+    "Yan, K.G."
+   ],
+   "resolution": 3.23,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q84TH5",
+       "key": "UniProt|Q84TH5"
+      }
+     ],
+     "type": "Protein",
+     "description": "ABC transporter G family member 25"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A8S",
+     "description": "(2Z,4E)-5-[(1S)-1-hydroxy-2,6,6-trimethyl-4-oxocyclohex-2-en-1-yl]-3-methylpenta-2,4-dienoic acid"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into AtABCG25, an angiosperm-specific abscisic acid exporter.",
+    "journal": "Plant Commun.",
+    "DOI": "10.1016/j.xplc.2023.100776",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8wc3": {
   "ref": {
    "title": "Cryo-EM structure of the SEP363856-bound mTAAR1-Gs complex",
@@ -135024,6 +135681,80 @@
     "chainID": "D",
     "type": "membrane spanning",
     "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8wd6": {
+  "ref": {
+   "title": "Cryo-EM structure of the ABCG25",
+   "first_published": "2023-09-27",
+   "keywords": [
+    "exporter",
+    "complex",
+    "transporter",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Xin, J.",
+    "Yan, K.G."
+   ],
+   "resolution": 2.87,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q84TH5",
+       "key": "UniProt|Q84TH5"
+      }
+     ],
+     "type": "Protein",
+     "description": "ABC transporter G family member 25"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into AtABCG25, an angiosperm-specific abscisic acid exporter.",
+    "journal": "Plant Commun.",
+    "DOI": "10.1016/j.xplc.2023.100776",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
     "tm_beta": 0,
     "source": "screen"
    }
