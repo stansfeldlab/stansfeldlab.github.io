@@ -63064,6 +63064,67 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "7xw0": {
+  "ref": {
+   "title": "Crystal structure of pOmpT",
+   "first_published": "2023-05-31",
+   "keywords": [
+    "out membrane protein",
+    "protease",
+    "HYDROLASE"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Jiang, L.Y.",
+    "Ran, T.T.",
+    "Gao, S.",
+    "Wang, W.W."
+   ],
+   "resolution": 2.95,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q3L7I1",
+       "key": "UniProt|Q3L7I1"
+      }
+     ],
+     "type": "Protein",
+     "description": "OmpT"
+    }
+   ],
+   "primary_citation": {
+    "title": "Crystal structure of pOmpT",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 10,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "7xxh": {
   "ref": {
    "title": "Cryo-EM structure of the purinergic receptor P2Y1R in complex with 2MeSADP and G11",
@@ -65604,6 +65665,281 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7yni": {
+  "ref": {
+   "title": "Structure of human SGLT1-MAP17 complex bound with substrate 4D4FDG in the occluded conformation",
+   "first_published": "2023-05-31",
+   "keywords": [
+    "glucose transporter",
+    "SGLT",
+    "sodium glucose transporter",
+    "membrane protein",
+    "PROTEIN TRANSPORT"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Chen, L.",
+    "Niu, Y.",
+    "Cui, W."
+   ],
+   "resolution": 3.26,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q13113",
+       "key": "UniProt|Q13113"
+      }
+     ],
+     "type": "Protein",
+     "description": "PDZK1-interacting protein 1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P13866",
+       "key": "UniProt|P13866"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium/glucose cotransporter 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "KQC",
+     "description": "(2R,3R,4R,5S,6R)-5-fluoranyl-6-(hydroxymethyl)oxane-2,3,4-triol"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structures of human SGLT in the occluded state reveal conformational changes during sugar transport.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-023-38720-1",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 14,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7ynj": {
+  "ref": {
+   "title": "Structure of human SGLT2-MAP17 complex bound with substrate AMG in the occluded conformation",
+   "first_published": "2023-05-31",
+   "keywords": [
+    "glucose transporter",
+    "SGLT",
+    "sodium glucose transporter",
+    "membrane protein",
+    "PROTEIN TRANSPORT"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Chen, L.",
+    "Niu, Y.",
+    "Cui, W."
+   ],
+   "resolution": 3.33,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q13113",
+       "key": "UniProt|Q13113"
+      }
+     ],
+     "type": "Protein",
+     "description": "PDZK1-interacting protein 1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P31639",
+       "key": "UniProt|P31639"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium/glucose cotransporter 2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "GYP",
+     "description": "methyl alpha-D-glucopyranoside"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structures of human SGLT in the occluded state reveal conformational changes during sugar transport.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-023-38720-1",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7ynk": {
+  "ref": {
+   "title": "Structure of human SGLT2-MAP17 complex in the apo state in the inward-facing conformation",
+   "first_published": "2023-05-31",
+   "keywords": [
+    "glucose transporter",
+    "SGLT",
+    "sodium glucose transporter",
+    "membrane protein",
+    "PROTEIN TRANSPORT"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Chen, L.",
+    "Niu, Y."
+   ],
+   "resolution": 3.48,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q13113",
+       "key": "UniProt|Q13113"
+      }
+     ],
+     "type": "Protein",
+     "description": "PDZK1-interacting protein 1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P31639",
+       "key": "UniProt|P31639"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium/glucose cotransporter 2"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structures of human SGLT in the occluded state reveal conformational changes during sugar transport.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-023-38720-1",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 13,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -72959,6 +73295,75 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8et9": {
+  "ref": {
+   "title": "Cryo-EM structure of the organic cation transporter 2 in complex with 1-methyl-4-phenylpyridinium",
+   "first_published": "2023-05-31",
+   "keywords": [
+    "Cation",
+    "transport",
+    "membrane protein",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Suo, Y.",
+    "Wright, N.J.",
+    "Lee, S.-Y."
+   ],
+   "resolution": 3.61,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O15244",
+       "key": "UniProt|O15244"
+      }
+     ],
+     "type": "Protein",
+     "description": "OCT2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "WRF",
+     "description": "1-methyl-4-phenylpyridin-1-ium"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular basis of polyspecific drug and xenobiotic recognition by OCT1 and OCT2.",
+    "journal": "Nat.Struct.Mol.Biol.",
+    "DOI": "10.1038/s41594-023-01017-4",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -87577,6 +87982,120 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8hj5": {
+  "ref": {
+   "title": "Cryo-EM structure of Gq-coupled MRGPRX1 bound with Compound-16",
+   "first_published": "2023-05-31",
+   "keywords": [
+    "GPCR",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Gan, B.",
+    "Yu, L.Y.",
+    "Ren, R.B."
+   ],
+   "resolution": 3.0,
+   "entities": [
+    {
+     "chains": "E",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nb35"
+    },
+    {
+     "chains": "F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABE7",
+       "key": "UniProt|P0ABE7"
+      },
+      {
+       "db": "UniProt",
+       "accession": "Q96LB2",
+       "key": "UniProt|Q96LB2"
+      }
+     ],
+     "type": "Protein",
+     "description": "Soluble cytochrome b562,Mas-related G-protein coupled receptor member X1,LgBit"
+    },
+    {
+     "chains": "C",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(q) subunit alpha"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "U2U",
+     "description": "N-{2-[(1-aminoisoquinolin-6-yl)oxy]-4-methylphenyl}-2-methoxybenzene-1-sulfonamide"
+    }
+   ],
+   "primary_citation": {
+    "title": "Mechanism of agonist-induced activation of the human itch receptor MRGPRX1.",
+    "journal": "Plos Biol.",
+    "DOI": "10.1371/journal.pbio.3001975",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8hk3": {
   "ref": {
    "title": "C3aR-Gi-apo protein complex",
@@ -92155,6 +92674,87 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8if8": {
+  "ref": {
+   "title": "Arabinosyltransferase AftA",
+   "first_published": "2023-05-31",
+   "keywords": [
+    "Arabinosyltransferase",
+    "AftA",
+    "Mycobacterium tuberculosis",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Gong, Y.C.",
+    "Rao, Z.H.",
+    "Zhang, L."
+   ],
+   "resolution": 3.1,
+   "entities": [
+    {
+     "chains": "B,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P9WN03",
+       "key": "UniProt|P9WN03"
+      }
+     ],
+     "type": "Protein",
+     "description": "Galactan 5-O-arabinofuranosyltransferase"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure of the priming arabinosyltransferase AftA required for AG biosynthesis of Mycobacterium tuberculosis.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2302858120",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 13,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 13,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8igq": {
   "ref": {
    "title": "Cryo-EM structure of Mycobacterium tuberculosis ADP bound FtsEX/RipC complex in peptidisc",
@@ -94400,6 +95000,121 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8itf": {
+  "ref": {
+   "title": "Cryo-EM structure of the DMCHA-bound mTAAR9-Gs complex",
+   "first_published": "2023-05-31",
+   "keywords": [
+    "DMCHA",
+    "mTAAR9",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Sun, J.P.",
+    "Li, Q.",
+    "Yang, F.",
+    "Xu, Y.F.",
+    "Guo, L.L.",
+    "Lian, S.",
+    "Zhang, M.H.",
+    "Rong, N.K."
+   ],
+   "resolution": 3.46,
+   "entities": [
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody-35"
+    },
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q5QD04",
+       "key": "UniProt|Q5QD04"
+      }
+     ],
+     "type": "Protein",
+     "description": "Trace amine-associated receptor 9"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "8IA",
+     "description": "~{N},~{N}-dimethylcyclohexanamine"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of amine odorant perception by a mammal olfactory receptor.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-023-06106-4",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8itl": {
   "ref": {
    "title": "Cryo-EM structure of GIPR splice variant 1 (SV1) in complex with Gs protein",
@@ -94839,6 +95554,360 @@
     "chainID": "R",
     "type": "membrane spanning",
     "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8iw1": {
+  "ref": {
+   "title": "Cryo-EM structure of the PEA-bound mTAAR9-Golf complex",
+   "first_published": "2023-05-31",
+   "keywords": [
+    "PEA",
+    "mTAAR9",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Sun, J.P.",
+    "Li, Q.",
+    "Yang, F.",
+    "Xu, Y.F.",
+    "Guo, L.L.",
+    "Lian, S.",
+    "Zhang, M.H.",
+    "Rong, N.K."
+   ],
+   "resolution": 3.4,
+   "entities": [
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q5QD04",
+       "key": "UniProt|Q5QD04"
+      }
+     ],
+     "type": "Protein",
+     "description": "Trace amine-associated receptor 9"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P38405",
+       "key": "UniProt|P38405"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1,Guanine nucleotide-binding protein G(olf) subunit alpha"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of amine odorant perception by a mammal olfactory receptor.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-023-06106-4",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8iw4": {
+  "ref": {
+   "title": "Cryo-EM structure of the SPE-bound mTAAR9-Gs complex",
+   "first_published": "2023-05-31",
+   "keywords": [
+    "SPE",
+    "mTAAR9",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Sun, J.P.",
+    "Li, Q.",
+    "Yang, F.",
+    "Xu, Y.F.",
+    "Guo, L.L.",
+    "Lian, S.",
+    "Zhang, M.H.",
+    "Rong, N.K."
+   ],
+   "resolution": 3.49,
+   "entities": [
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q5QD04",
+       "key": "UniProt|Q5QD04"
+      }
+     ],
+     "type": "Protein",
+     "description": "Trace amine-associated receptor 9"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "SPD",
+     "description": "SPERMIDINE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of amine odorant perception by a mammal olfactory receptor.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-023-06106-4",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8iw7": {
+  "ref": {
+   "title": "Cryo-EM structure of the PEA-bound mTAAR9-Gs complex",
+   "first_published": "2023-05-31",
+   "keywords": [
+    "PEA",
+    "mTAAR9",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Sun, J.P.",
+    "Li, Q.",
+    "Yang, F.",
+    "Xu, Y.F.",
+    "Guo, L.L.",
+    "Lian, S.",
+    "Zhang, M.H.",
+    "Rong, N.K."
+   ],
+   "resolution": 2.97,
+   "entities": [
+    {
+     "chains": "Y",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein subunit alpha isoforms short"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q5QD04",
+       "key": "UniProt|Q5QD04"
+      }
+     ],
+     "type": "Protein",
+     "description": "Trace amine-associated receptor 9"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PEA",
+     "description": "2-PHENYLETHYLAMINE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of amine odorant perception by a mammal olfactory receptor.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-023-06106-4",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
     "tm_beta": 0,
     "source": "screen"
    }
