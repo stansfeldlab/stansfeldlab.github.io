@@ -62747,6 +62747,91 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8gls": {
+  "ref": {
+   "title": "Complex of human cystic fibrosis transmembrane conductance regulator (CFTR) and Z1834339853",
+   "first_published": "2024-06-26",
+   "keywords": [
+    "transporter",
+    "ion channel",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Liu, F.",
+    "Chen, J."
+   ],
+   "resolution": 3.8,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [],
+     "type": "Protein",
+     "description": "human cystic fibrosis transmembrane conductance regulator"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P13569",
+       "key": "UniProt|P13569"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cystic fibrosis transmembrane conductance regulator"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ZRH",
+     "description": "(2S)-1-(3-amino-6-fluoro-1H-indazol-1-yl)-2-methyl-3-phenoxypropan-1-one"
+    },
+    {
+     "ligand_id": "POV",
+     "description": "(2S)-3-(hexadecanoyloxy)-2-[(9Z)-octadec-9-enoyloxy]propyl 2-(trimethylammonio)ethyl phosphate"
+    },
+    {
+     "ligand_id": "ATP",
+     "description": "ADENOSINE-5'-TRIPHOSPHATE"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure-based discovery of CFTR potentiators and inhibitors.",
+    "journal": "Cell",
+    "DOI": "10.1016/j.cell.2024.04.046",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8gmg": {
   "ref": {
    "title": "CryoEM structure of P-Glycoprotein in Apo state",
@@ -68797,6 +68882,138 @@
    }
   ],
   "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8q73": {
+  "ref": {
+   "title": "Copper-transporting ATPase HMA4 in E1 state apo",
+   "first_published": "2024-06-26",
+   "keywords": [
+    "P-ATPase",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Guo, Z.",
+    "Gourdon, P.",
+    "Wang, K."
+   ],
+   "resolution": 3.58,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q6H7M3",
+       "key": "UniProt|Q6H7M3"
+      }
+     ],
+     "type": "Protein",
+     "description": "Copper-transporting ATPase HMA4"
+    }
+   ],
+   "primary_citation": {
+    "title": "Diverse roles of the metal binding domains and transport mechanism of copper transporting P-type ATPases.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-47001-4",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8q76": {
+  "ref": {
+   "title": "Copper-transporting ATPase HMA4 in E2P state with BeF",
+   "first_published": "2024-06-26",
+   "keywords": [
+    "P-ATPase",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Guo, Z.",
+    "Gourdon, P.",
+    "Wang, K."
+   ],
+   "resolution": 3.29,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q6H7M3",
+       "key": "UniProt|Q6H7M3"
+      }
+     ],
+     "type": "Protein",
+     "description": "Copper-transporting ATPase HMA4"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "BEF",
+     "description": "BERYLLIUM TRIFLUORIDE ION"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Diverse roles of the metal binding domains and transport mechanism of copper transporting P-type ATPases.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-47001-4",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -79847,6 +80064,240 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8ue2": {
+  "ref": {
+   "title": "Structure of TREK-1CG*:ML335",
+   "first_published": "2024-06-26",
+   "keywords": [
+    "membrane preotein",
+    "ML335",
+    "trek1",
+    "trek-1",
+    "malemide",
+    "trek-1 ligand",
+    "crystal",
+    "trans-membrane protein",
+    "transmembrane protein",
+    "k2p",
+    "two pore potassium channel",
+    "potassium channel",
+    "KCNK2",
+    "Potassium channel subfamily K member 2",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Mondal, A.",
+    "Lee, H.",
+    "Minor, D.L."
+   ],
+   "resolution": 3.0,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P97438",
+       "key": "UniProt|P97438"
+      }
+     ],
+     "type": "Protein",
+     "description": "Potassium channel subfamily K member 2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CD",
+     "description": "CADMIUM ION"
+    },
+    {
+     "ligand_id": "Q6F",
+     "description": "N-[(2,4-dichlorophenyl)methyl]-4-[(methylsulfonyl)amino]benzamide"
+    },
+    {
+     "ligand_id": "D10",
+     "description": "DECANE"
+    },
+    {
+     "ligand_id": "R16",
+     "description": "HEXADECANE"
+    },
+    {
+     "ligand_id": "K",
+     "description": "POTASSIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Development of covalent chemogenetic K 2P channel activators.",
+    "journal": "Cell Chem Biol",
+    "DOI": "10.1016/j.chembiol.2024.06.006",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8uf6": {
+  "ref": {
+   "title": "Structure of Trek-1(K2P2.1) with ML336",
+   "first_published": "2024-06-26",
+   "keywords": [
+    "membrane preotein",
+    "ML335",
+    "trek1",
+    "trek-1",
+    "malemide",
+    "trek-1 ligand",
+    "crystal",
+    "trans-membrane protein",
+    "transmembrane protein",
+    "k2p",
+    "two pore potassium channel",
+    "potassium channel",
+    "KCNK2",
+    "Potassium channel subfamily K member 2",
+    "MEMBRANE PROTEIN",
+    "ML336",
+    "LH9"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Lolicato, M.",
+    "Mondal, A.",
+    "Minor, D.L."
+   ],
+   "resolution": 2.9,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P97438",
+       "key": "UniProt|P97438"
+      }
+     ],
+     "type": "Protein",
+     "description": "Potassium channel subfamily K member 2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "OCT",
+     "description": "N-OCTANE"
+    },
+    {
+     "ligand_id": "D12",
+     "description": "DODECANE"
+    },
+    {
+     "ligand_id": "CD",
+     "description": "CADMIUM ION"
+    },
+    {
+     "ligand_id": "1PE",
+     "description": "PENTAETHYLENE GLYCOL"
+    },
+    {
+     "ligand_id": "16C",
+     "description": "N-((E,2S,3R)-1,3-DIHYDROXYOCTADEC-4-EN-2-YL)PALMITAMIDE"
+    },
+    {
+     "ligand_id": "K",
+     "description": "POTASSIUM ION"
+    },
+    {
+     "ligand_id": "D10",
+     "description": "DECANE"
+    },
+    {
+     "ligand_id": "WRZ",
+     "description": "N-[(2,4-dichlorophenyl)methyl]-4-propanamidobenzamide"
+    },
+    {
+     "ligand_id": "R16",
+     "description": "HEXADECANE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Development of covalent chemogenetic K 2P channel activators.",
+    "journal": "Cell Chem Biol",
+    "DOI": "10.1016/j.chembiol.2024.06.006",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8ufd": {
   "ref": {
    "title": "Multidrug efflux pump MtEfpA bound with inhibitor BRD8000.3",
@@ -80573,6 +81024,74 @@
    }
   ],
   "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8us4": {
+  "ref": {
+   "title": "C2221 Crystal structure of TamA (Barrel only) from Pseudomonas aeruginosa at 3.15 Ang",
+   "first_published": "2024-06-26",
+   "keywords": [
+    "Omp85",
+    "protein translocation",
+    "membrane protein"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Mellouk, A.",
+    "Moraes, T.F.",
+    "Calmettes, C."
+   ],
+   "resolution": 3.15,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9I0U1",
+       "key": "UniProt|Q9I0U1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Translocation and assembly module subunit TamA"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PT",
+     "description": "PLATINUM (II) ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "POTRA domains of the TamA insertase interact with the outer membrane and modulate membrane properties.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2402543121",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 14,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -81660,6 +82179,87 @@
    }
   ],
   "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8v38": {
+  "ref": {
+   "title": "Structure of the human systemic RNAi defective transmembrane protein 1 (hSIDT1)",
+   "first_published": "2024-06-26",
+   "keywords": [
+    "RNA interference",
+    "transmembrane protein",
+    "cholesterol or dsRNA uptake family.",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Navratna, V.",
+    "Kumar, A.",
+    "Rana, J.K.",
+    "Mosalaganti, S."
+   ],
+   "resolution": 3.5,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A5P9VSM8",
+       "key": "UniProt|A0A5P9VSM8"
+      },
+      {
+       "db": "UniProt",
+       "accession": "Q9NXL6",
+       "key": "UniProt|Q9NXL6"
+      }
+     ],
+     "type": "Protein",
+     "description": "SID1 transmembrane family member 1,RNA-directed RNA polymerase L"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure of the human systemic RNAi defective transmembrane protein 1 (hSIDT1) reveals the conformational flexibility of its lipid binding domain.",
+    "journal": "Life Sci Alliance",
+    "DOI": "10.26508/lsa.202402624",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -83449,6 +84049,353 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8vkj": {
+  "ref": {
+   "title": "Cryo-EM structure of human HGSNAT bound with Acetyl-CoA",
+   "first_published": "2024-06-26",
+   "keywords": [
+    "Membrane protein",
+    "Lysosome",
+    "Transmembrane acetyltransferase",
+    "Acetyl-CoA",
+    "Heperan sulfate"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Li, F.",
+    "Zhao, B."
+   ],
+   "resolution": 2.92,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q68CP4",
+       "key": "UniProt|Q68CP4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Heparan-alpha-glucosaminide N-acetyltransferase"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ACO",
+     "description": "ACETYL COENZYME *A"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural and mechanistic insights into a lysosomal membrane enzyme HGSNAT involved in Sanfilippo syndrome.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-49614-1",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8vlg": {
+  "ref": {
+   "title": "Cryo-EM structure of human HGSNAT bound with Acetyl-CoA and substrate analog",
+   "first_published": "2024-06-26",
+   "keywords": [
+    "Membrane protein",
+    "Lysosome",
+    "Transmembrane acetyltransferase",
+    "Acetyl-CoA",
+    "substrate",
+    "Heperan sulfate",
+    "Transferase-substrate analog complex",
+    "TRANSFERASE-SUBSTRATE complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Li, F.",
+    "Zhao, B."
+   ],
+   "resolution": 3.15,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q68CP4",
+       "key": "UniProt|Q68CP4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Heparan-alpha-glucosaminide N-acetyltransferase"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1ACY",
+     "description": "4-methyl-2-oxo-2H-1-benzopyran-7-yl 2-amino-2-deoxy-beta-D-glucopyranoside"
+    },
+    {
+     "ligand_id": "ACO",
+     "description": "ACETYL COENZYME *A"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural and mechanistic insights into a lysosomal membrane enzyme HGSNAT involved in Sanfilippo syndrome.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-49614-1",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8vli": {
+  "ref": {
+   "title": "Cryo-EM structure of human HGSNAT bound with CoA and product analog",
+   "first_published": "2024-06-26",
+   "keywords": [
+    "Membrane protein",
+    "Lysosome",
+    "Transmembrane acetyltransferase",
+    "CoA",
+    "product",
+    "Heperan sulfate",
+    "TRANSFERASE-INHIBITOR complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Li, F.",
+    "Zhao, B."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q68CP4",
+       "key": "UniProt|Q68CP4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Heparan-alpha-glucosaminide N-acetyltransferase"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1AC0",
+     "description": "4-methyl-2-oxo-2H-1-benzopyran-7-yl 2-acetamido-2-deoxy-beta-D-glucopyranoside"
+    },
+    {
+     "ligand_id": "COA",
+     "description": "COENZYME A"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural and mechanistic insights into a lysosomal membrane enzyme HGSNAT involved in Sanfilippo syndrome.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-49614-1",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8vlv": {
+  "ref": {
+   "title": "Cryo-EM structure of human HGSNAT in inactive state",
+   "first_published": "2024-06-26",
+   "keywords": [
+    "Membrane protein",
+    "Lysosome",
+    "Transmembrane acetyltransferase",
+    "TRANSFERASE"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Li, F."
+   ],
+   "resolution": 3.49,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q68CP4",
+       "key": "UniProt|Q68CP4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Heparan-alpha-glucosaminide N-acetyltransferase"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural and mechanistic insights into a lysosomal membrane enzyme HGSNAT involved in Sanfilippo syndrome.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-49614-1",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8vlw": {
   "ref": {
    "title": "TolQ-TolR inner membrane protein complex from Acinetobacter baumannii",
@@ -83589,6 +84536,86 @@
    }
   ],
   "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8vly": {
+  "ref": {
+   "title": "Cryo-EM structure of human HGSNAT in transition state",
+   "first_published": "2024-06-26",
+   "keywords": [
+    "Membrane protein",
+    "Lysosome",
+    "Transmembrane acetyltransferase",
+    "TRANSFERASE"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Li, F.",
+    "Zhao, B."
+   ],
+   "resolution": 3.61,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q68CP4",
+       "key": "UniProt|Q68CP4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Heparan-alpha-glucosaminide N-acetyltransferase"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural and mechanistic insights into a lysosomal membrane enzyme HGSNAT involved in Sanfilippo syndrome.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-49614-1",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -119416,6 +120443,91 @@
     "chainID": "G",
     "type": "membrane spanning",
     "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9b71": {
+  "ref": {
+   "title": "Cryo-EM structure of MraY in complex with analogue 3",
+   "first_published": "2024-06-26",
+   "keywords": [
+    "inhibitor",
+    "antibiotics",
+    "TRANSFERASE"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Hao, A.",
+    "Lee, S.-Y."
+   ],
+   "resolution": 2.7,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O66465",
+       "key": "UniProt|O66465"
+      }
+     ],
+     "type": "Protein",
+     "description": "Phospho-N-acetylmuramoyl-pentapeptide-transferase"
+    },
+    {
+     "chains": "G,H",
+     "refs": [],
+     "type": "Protein",
+     "description": "MraYAA Nanobody"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1AI2",
+     "description": "(2~{S},3~{S})-3-[(2~{S},3~{R},4~{S},5~{R})-5-(aminomethyl)-3,4-bis(oxidanyl)oxolan-2-yl]oxy-3-[(2~{S},3~{S},4~{R},5~{R})-5-[2,4-bis(oxidanylidene)pyrimidin-1-yl]-3,4-bis(oxidanyl)oxolan-2-yl]-2-[[4-[[[(2~{S})-5-carbamimidamido-2-(hexadecanoylamino)pentanoyl]amino]methyl]phenyl]methylamino]propanoic acid"
+    }
+   ],
+   "primary_citation": {
+    "title": "Development of a natural product optimization strategy for inhibitors against MraY, a promising antibacterial target.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-49484-7",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
     "tm_beta": 0,
     "source": "screen"
    }
