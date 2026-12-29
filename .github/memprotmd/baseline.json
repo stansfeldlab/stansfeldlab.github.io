@@ -64094,6 +64094,576 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8frl": {
+  "ref": {
+   "title": "Acinetobacter baylyi LptB2FG bound to lipopolysaccharide and a macrocyclic peptide",
+   "first_published": "2024-01-03",
+   "keywords": [
+    "lipopolysaccharide",
+    "ABC",
+    "ATPase",
+    "antibiotic",
+    "macrocyclic peptide",
+    "gram-negative bacteria",
+    "ESKAPE",
+    "LIPID TRANSPORT"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Pahil, K.S.",
+    "Gilman, M.S.A.",
+    "Kruse, A.C.",
+    "Kahne, D."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q6FFD6",
+       "key": "UniProt|Q6FFD6"
+      }
+     ],
+     "type": "Protein",
+     "description": "LPS export ABC transporter permease LptG"
+    },
+    {
+     "chains": "F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q6FFD7",
+       "key": "UniProt|Q6FFD7"
+      }
+     ],
+     "type": "Protein",
+     "description": "Lipopolysaccharide export system permease protein LptF"
+    },
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q6FC66",
+       "key": "UniProt|Q6FC66"
+      }
+     ],
+     "type": "Protein",
+     "description": "Lipopolysaccharide export system ATP-binding protein LptB"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "LMT",
+     "description": "DODECYL-BETA-D-MALTOSIDE"
+    },
+    {
+     "ligand_id": "JSG",
+     "description": "(2~{R},4~{R},5~{R},6~{R})-6-[(1~{R})-1,2-bis(oxidanyl)ethyl]-2-[(2~{R},4~{R},5~{R},6~{R})-6-[(1~{R})-1,2-bis(oxidanyl)ethyl]-5-[(2~{S},3~{S},4~{R},5~{R},6~{R})-6-[(1~{S})-1,2-bis(oxidanyl)ethyl]-4-[(2~{R},3~{S},4~{R},5~{S},6~{R})-6-[(1~{S})-2-[(2~{S},3~{S},4~{S},5~{S},6~{R})-6-[(1~{S})-1,2-bis(oxidanyl)ethyl]-3,4,5-tris(oxidanyl)oxan-2-yl]oxy-1-oxidanyl-ethyl]-3,4-bis(oxidanyl)-5-phosphonooxy-oxan-2-yl]oxy-3-oxidanyl-5-phosphonooxy-oxan-2-yl]oxy-2-carboxy-2-[[(2~{R},3~{S},4~{R},5~{R},6~{R})-5-[[(3~{R})-3-dodecanoyloxytetradecanoyl]amino]-6-[[(2~{R},3~{S},4~{R},5~{R},6~{R})-3-oxidanyl-5-[[(3~{R})-3-oxidanyltetradecanoyl]amino]-4-[(3~{R})-3-oxidanyltetradecanoyl]oxy-6-phosphonooxy-oxan-2-yl]methoxy]-3-phosphonooxy-4-[(3~{R})-3-tetradecanoyloxytetradecanoyl]oxy-oxan-2-yl]methoxy]oxan-4-yl]oxy-4,5-bis(oxidanyl)oxane-2-carboxylic acid"
+    },
+    {
+     "ligand_id": "Y75",
+     "description": "(7S,10S,13S,17P)-10-(4-aminobutyl)-7-(3-aminopropyl)-17-(6-aminopyridin-3-yl)-20-chloro-13-[(1H-indol-3-yl)methyl]-12-methyl-6,7,9,10,12,13,15,16-octahydropyrido[2,3-b][1,5,8,11,14]benzothiatetraazacycloheptadecine-8,11,14(5H)-trione"
+    }
+   ],
+   "primary_citation": {
+    "title": "A new antibiotic traps lipopolysaccharide in its intermembrane transporter.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-023-06799-7",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "G"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "G",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8frm": {
+  "ref": {
+   "title": "Acinetobacter baylyi LptB2FG bound to lipopolysaccharide.",
+   "first_published": "2024-01-03",
+   "keywords": [
+    "lipopolysaccharide",
+    "ABC",
+    "ATPase",
+    "antibiotic",
+    "macrocyclic peptide",
+    "gram-negative bacteria",
+    "ESKAPE",
+    "LIPID TRANSPORT"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Pahil, K.S.",
+    "Gilman, M.S.A.",
+    "Kruse, A.C.",
+    "Kahne, D."
+   ],
+   "resolution": 3.14,
+   "entities": [
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q6FFD6",
+       "key": "UniProt|Q6FFD6"
+      }
+     ],
+     "type": "Protein",
+     "description": "LPS export ABC transporter permease LptG"
+    },
+    {
+     "chains": "F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q6FFD7",
+       "key": "UniProt|Q6FFD7"
+      }
+     ],
+     "type": "Protein",
+     "description": "Lipopolysaccharide export system permease protein LptF"
+    },
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q6FC66",
+       "key": "UniProt|Q6FC66"
+      }
+     ],
+     "type": "Protein",
+     "description": "Lipopolysaccharide export system ATP-binding protein LptB"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "JSG",
+     "description": "(2~{R},4~{R},5~{R},6~{R})-6-[(1~{R})-1,2-bis(oxidanyl)ethyl]-2-[(2~{R},4~{R},5~{R},6~{R})-6-[(1~{R})-1,2-bis(oxidanyl)ethyl]-5-[(2~{S},3~{S},4~{R},5~{R},6~{R})-6-[(1~{S})-1,2-bis(oxidanyl)ethyl]-4-[(2~{R},3~{S},4~{R},5~{S},6~{R})-6-[(1~{S})-2-[(2~{S},3~{S},4~{S},5~{S},6~{R})-6-[(1~{S})-1,2-bis(oxidanyl)ethyl]-3,4,5-tris(oxidanyl)oxan-2-yl]oxy-1-oxidanyl-ethyl]-3,4-bis(oxidanyl)-5-phosphonooxy-oxan-2-yl]oxy-3-oxidanyl-5-phosphonooxy-oxan-2-yl]oxy-2-carboxy-2-[[(2~{R},3~{S},4~{R},5~{R},6~{R})-5-[[(3~{R})-3-dodecanoyloxytetradecanoyl]amino]-6-[[(2~{R},3~{S},4~{R},5~{R},6~{R})-3-oxidanyl-5-[[(3~{R})-3-oxidanyltetradecanoyl]amino]-4-[(3~{R})-3-oxidanyltetradecanoyl]oxy-6-phosphonooxy-oxan-2-yl]methoxy]-3-phosphonooxy-4-[(3~{R})-3-tetradecanoyloxytetradecanoyl]oxy-oxan-2-yl]methoxy]oxan-4-yl]oxy-4,5-bis(oxidanyl)oxane-2-carboxylic acid"
+    }
+   ],
+   "primary_citation": {
+    "title": "A new antibiotic traps lipopolysaccharide in its intermembrane transporter.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-023-06799-7",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "G"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "G",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8frn": {
+  "ref": {
+   "title": "Acinetobacter baylyi LptB2FG bound to lipopolysaccharide and Zosurabalpin",
+   "first_published": "2024-01-03",
+   "keywords": [
+    "lipopolysaccharide",
+    "ABC",
+    "ATPase",
+    "antibiotic",
+    "macrocyclic peptide",
+    "gram-negative bacteria",
+    "ESKAPE",
+    "LIPID TRANSPORT"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Pahil, K.S.",
+    "Gilman, M.S.A.",
+    "Kruse, A.C.",
+    "Kahne, D."
+   ],
+   "resolution": 3.3,
+   "entities": [
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q6FFD6",
+       "key": "UniProt|Q6FFD6"
+      }
+     ],
+     "type": "Protein",
+     "description": "LPS export ABC transporter permease LptG"
+    },
+    {
+     "chains": "F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q6FFD7",
+       "key": "UniProt|Q6FFD7"
+      }
+     ],
+     "type": "Protein",
+     "description": "Lipopolysaccharide export system permease protein LptF"
+    },
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q6FC66",
+       "key": "UniProt|Q6FC66"
+      }
+     ],
+     "type": "Protein",
+     "description": "Lipopolysaccharide export system ATP-binding protein LptB"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "LMT",
+     "description": "DODECYL-BETA-D-MALTOSIDE"
+    },
+    {
+     "ligand_id": "VB6",
+     "description": "Zosurabalpin"
+    },
+    {
+     "ligand_id": "JSG",
+     "description": "(2~{R},4~{R},5~{R},6~{R})-6-[(1~{R})-1,2-bis(oxidanyl)ethyl]-2-[(2~{R},4~{R},5~{R},6~{R})-6-[(1~{R})-1,2-bis(oxidanyl)ethyl]-5-[(2~{S},3~{S},4~{R},5~{R},6~{R})-6-[(1~{S})-1,2-bis(oxidanyl)ethyl]-4-[(2~{R},3~{S},4~{R},5~{S},6~{R})-6-[(1~{S})-2-[(2~{S},3~{S},4~{S},5~{S},6~{R})-6-[(1~{S})-1,2-bis(oxidanyl)ethyl]-3,4,5-tris(oxidanyl)oxan-2-yl]oxy-1-oxidanyl-ethyl]-3,4-bis(oxidanyl)-5-phosphonooxy-oxan-2-yl]oxy-3-oxidanyl-5-phosphonooxy-oxan-2-yl]oxy-2-carboxy-2-[[(2~{R},3~{S},4~{R},5~{R},6~{R})-5-[[(3~{R})-3-dodecanoyloxytetradecanoyl]amino]-6-[[(2~{R},3~{S},4~{R},5~{R},6~{R})-3-oxidanyl-5-[[(3~{R})-3-oxidanyltetradecanoyl]amino]-4-[(3~{R})-3-oxidanyltetradecanoyl]oxy-6-phosphonooxy-oxan-2-yl]methoxy]-3-phosphonooxy-4-[(3~{R})-3-tetradecanoyloxytetradecanoyl]oxy-oxan-2-yl]methoxy]oxan-4-yl]oxy-4,5-bis(oxidanyl)oxane-2-carboxylic acid"
+    }
+   ],
+   "primary_citation": {
+    "title": "A new antibiotic traps lipopolysaccharide in its intermembrane transporter.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-023-06799-7",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "G"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "G",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8fro": {
+  "ref": {
+   "title": "Acinetobacter baylyi LptB2FG bound to lipopolysaccharide and a macrocyclic peptide",
+   "first_published": "2024-01-03",
+   "keywords": [
+    "lipopolysaccharide",
+    "ABC",
+    "ATPase",
+    "antibiotic",
+    "macrocyclic peptide",
+    "gram-negative bacteria",
+    "ESKAPE",
+    "LIPID TRANSPORT"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Pahil, K.S.",
+    "Gilman, M.S.A.",
+    "Kruse, A.C.",
+    "Kahne, D."
+   ],
+   "resolution": 3.25,
+   "entities": [
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q6FFD6",
+       "key": "UniProt|Q6FFD6"
+      }
+     ],
+     "type": "Protein",
+     "description": "LPS export ABC transporter permease LptG"
+    },
+    {
+     "chains": "F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q6FFD7",
+       "key": "UniProt|Q6FFD7"
+      }
+     ],
+     "type": "Protein",
+     "description": "Lipopolysaccharide export system permease protein LptF"
+    },
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q6FC66",
+       "key": "UniProt|Q6FC66"
+      }
+     ],
+     "type": "Protein",
+     "description": "Lipopolysaccharide export system ATP-binding protein LptB"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "MG3",
+     "description": "(7S,10S,13S)-10-(4-aminobutyl)-7-(3-aminopropyl)-17,20-dichloro-13-[(1H-indol-3-yl)methyl]-12-methyl-6,7,9,10,12,13,15,16-octahydropyrido[2,3-b][1,5,8,11,14]benzothiatetraazacycloheptadecine-8,11,14(5H)-trione"
+    },
+    {
+     "ligand_id": "JSG",
+     "description": "(2~{R},4~{R},5~{R},6~{R})-6-[(1~{R})-1,2-bis(oxidanyl)ethyl]-2-[(2~{R},4~{R},5~{R},6~{R})-6-[(1~{R})-1,2-bis(oxidanyl)ethyl]-5-[(2~{S},3~{S},4~{R},5~{R},6~{R})-6-[(1~{S})-1,2-bis(oxidanyl)ethyl]-4-[(2~{R},3~{S},4~{R},5~{S},6~{R})-6-[(1~{S})-2-[(2~{S},3~{S},4~{S},5~{S},6~{R})-6-[(1~{S})-1,2-bis(oxidanyl)ethyl]-3,4,5-tris(oxidanyl)oxan-2-yl]oxy-1-oxidanyl-ethyl]-3,4-bis(oxidanyl)-5-phosphonooxy-oxan-2-yl]oxy-3-oxidanyl-5-phosphonooxy-oxan-2-yl]oxy-2-carboxy-2-[[(2~{R},3~{S},4~{R},5~{R},6~{R})-5-[[(3~{R})-3-dodecanoyloxytetradecanoyl]amino]-6-[[(2~{R},3~{S},4~{R},5~{R},6~{R})-3-oxidanyl-5-[[(3~{R})-3-oxidanyltetradecanoyl]amino]-4-[(3~{R})-3-oxidanyltetradecanoyl]oxy-6-phosphonooxy-oxan-2-yl]methoxy]-3-phosphonooxy-4-[(3~{R})-3-tetradecanoyloxytetradecanoyl]oxy-oxan-2-yl]methoxy]oxan-4-yl]oxy-4,5-bis(oxidanyl)oxane-2-carboxylic acid"
+    }
+   ],
+   "primary_citation": {
+    "title": "A new antibiotic traps lipopolysaccharide in its intermembrane transporter.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-023-06799-7",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "G"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "G",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8frp": {
+  "ref": {
+   "title": "Acinetobacter baylyi LptB2FGC",
+   "first_published": "2024-01-03",
+   "keywords": [
+    "lipopolysaccharide",
+    "ABC",
+    "ATPase",
+    "antibiotic",
+    "macrocyclic peptide",
+    "gram-negative bacteria",
+    "ESKAPE",
+    "LIPID TRANSPORT"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Pahil, K.S.",
+    "Gilman, M.S.A.",
+    "Kruse, A.C.",
+    "Kahne, D."
+   ],
+   "resolution": 3.8,
+   "entities": [
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q6FFD6",
+       "key": "UniProt|Q6FFD6"
+      }
+     ],
+     "type": "Protein",
+     "description": "LPS export ABC transporter permease LptG"
+    },
+    {
+     "chains": "F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q6FFD7",
+       "key": "UniProt|Q6FFD7"
+      }
+     ],
+     "type": "Protein",
+     "description": "Lipopolysaccharide export system permease protein LptF"
+    },
+    {
+     "chains": "C",
+     "refs": [],
+     "type": "Protein",
+     "description": "Lipopolysaccharide export system protein LptC"
+    },
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q6FC66",
+       "key": "UniProt|Q6FC66"
+      }
+     ],
+     "type": "Protein",
+     "description": "Lipopolysaccharide export system ATP-binding protein LptB"
+    }
+   ],
+   "primary_citation": {
+    "title": "A new antibiotic traps lipopolysaccharide in its intermembrane transporter.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-023-06799-7",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "G"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "G",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8fy8": {
   "ref": {
    "title": "5-MeO-DMT-bound serotonin 1A (5-HT1A) receptor-Gi1 protein complex",
@@ -65021,6 +65591,230 @@
     "chainID": "B",
     "type": "membrane spanning",
     "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8gcm": {
+  "ref": {
+   "title": "Cryo-EM Structure of the Prostaglandin E Receptor EP4 Coupled to G Protein",
+   "first_published": "2024-01-03",
+   "keywords": [
+    "GPCR complex",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Huang, S.M.",
+    "Xiong, M.Y.",
+    "Liu, L.",
+    "Mu, J.",
+    "Sheng, C.",
+    "Sun, J."
+   ],
+   "resolution": 3.5,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "E",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P35408",
+       "key": "UniProt|P35408"
+      }
+     ],
+     "type": "Protein",
+     "description": "Prostaglandin E2 receptor EP4 subtype"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "YX9",
+     "description": "(5S)-5-[(3R)-4,4-difluoro-3-hydroxy-4-phenylbutyl]-1-[6-(1H-tetrazol-5-yl)hexyl]pyrrolidin-2-one"
+    }
+   ],
+   "primary_citation": {
+    "title": "Single hormone or synthetic agonist induces G s /G i coupling selectivity of EP receptors via distinct binding modes and propagating paths.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2216329120",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8gcp": {
+  "ref": {
+   "title": "Cryo-EM Structure of the Prostaglandin E2 Receptor 4 Coupled to G Protein",
+   "first_published": "2024-01-03",
+   "keywords": [
+    "GPCR complex",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Huang, S.M.",
+    "Xiong, M.Y.",
+    "Liu, L.",
+    "Mu, J.",
+    "Sheng, C.",
+    "Sun, J."
+   ],
+   "resolution": 3.1,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P35408",
+       "key": "UniProt|P35408"
+      }
+     ],
+     "type": "Protein",
+     "description": "Prostaglandin E2 receptor EP4 subtype"
+    },
+    {
+     "chains": "E",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein subunit gamma"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "P2E",
+     "description": "(Z)-7-[(1R,2R,3R)-3-hydroxy-2-[(E,3S)-3-hydroxyoct-1-enyl]-5-oxo-cyclopentyl]hept-5-enoic acid"
+    }
+   ],
+   "primary_citation": {
+    "title": "Single hormone or synthetic agonist induces G s /G i coupling selectivity of EP receptors via distinct binding modes and propagating paths.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2216329120",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -70572,6 +71366,222 @@
    }
   },
   "chains": [],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8ija": {
+  "ref": {
+   "title": "Cryo-EM structure of human HCAR2-Gi complex with niacin",
+   "first_published": "2024-01-03",
+   "keywords": [
+    "complex",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Pan, X.",
+    "Fang, Y."
+   ],
+   "resolution": 2.69,
+   "entities": [
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8TDS4",
+       "key": "UniProt|Q8TDS4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Hydroxycarboxylic acid receptor 2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NIO",
+     "description": "NICOTINIC ACID"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into ligand recognition and selectivity of the human hydroxycarboxylic acid receptor HCAR2.",
+    "journal": "Cell Discov",
+    "DOI": "10.1038/s41421-023-00610-7",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8ijd": {
+  "ref": {
+   "title": "Cryo-EM structure of human HCAR2-Gi complex with MK-6892",
+   "first_published": "2024-01-03",
+   "keywords": [
+    "complex",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Pan, X.",
+    "Fang, Y."
+   ],
+   "resolution": 3.25,
+   "entities": [
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8TDS4",
+       "key": "UniProt|Q8TDS4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Hydroxycarboxylic acid receptor 2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "FI7",
+     "description": "2-[[2,2-dimethyl-3-[3-(5-oxidanylpyridin-2-yl)-1,2,4-oxadiazol-5-yl]propanoyl]amino]cyclohexene-1-carboxylic acid"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into ligand recognition and selectivity of the human hydroxycarboxylic acid receptor HCAR2.",
+    "journal": "Cell Discov",
+    "DOI": "10.1038/s41421-023-00610-7",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
   "added": "2026-12-29",
   "datasets": {
    "mempro": "validated",
@@ -76147,6 +77157,73 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8jp0": {
+  "ref": {
+   "title": "structure of human sodium-calciumexchanger NCX1",
+   "first_published": "2024-01-03",
+   "keywords": [
+    "sodium/calcium exchanger",
+    "membrane protein",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Dong, Y.",
+    "Zhao, Y."
+   ],
+   "resolution": 3.5,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P32418",
+       "key": "UniProt|P32418"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium/calcium exchanger 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "EKY",
+     "description": "2-{4-[(2,5-difluorophenyl)methoxy]phenoxy}-5-ethoxyaniline"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insight into the allosteric inhibition of human sodium-calcium exchanger NCX1 by XIP and SEA0400.",
+    "journal": "Embo J.",
+    "DOI": "10.1038/s44318-023-00013-0",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8jp3": {
   "ref": {
    "title": "FCP trimer in diatom Thalassiosira pseudonana",
@@ -77355,6 +78432,564 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8jww": {
+  "ref": {
+   "title": "top segment of the bacteriophage M13 mini variant",
+   "first_published": "2024-01-03",
+   "keywords": [
+    "M13",
+    "VIRAL PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Xiang, Y.",
+    "Jia, Q."
+   ],
+   "resolution": 3.5,
+   "entities": [
+    {
+     "chains": "BA,F,IA,L,S",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P69535",
+       "key": "UniProt|P69535"
+      }
+     ],
+     "type": "Protein",
+     "description": "Tail virion protein G7P"
+    },
+    {
+     "chains": "D,GA,J,Q,Y",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P69538",
+       "key": "UniProt|P69538"
+      }
+     ],
+     "type": "Protein",
+     "description": "Tail virion protein G9P"
+    },
+    {
+     "chains": "A,AA,B,C,CA,DA,E,EA,FA,G,H,HA,I,JA,K,M,N,O,P,R,T,V,W,X,Z",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P69541",
+       "key": "UniProt|P69541"
+      }
+     ],
+     "type": "Protein",
+     "description": "Capsid protein G8P"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of a bacteriophage M13 mini variant",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "Z"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "H"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "G"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "I"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "J"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "K"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "L"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "M"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "N"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "O"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "P"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "Q"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "S"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "T"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "V"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "W"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "X"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "Y"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "AA"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "BA"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "CA"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "DA"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "EA"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "FA"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "GA"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "HA"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "IA"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "JA"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "Z",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "H",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "G",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "I",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "J",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "K",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "L",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "M",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "N",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "O",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "P",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "Q",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "S",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "T",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "V",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "W",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "X",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "Y",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "AA",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "BA",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "CA",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "DA",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "EA",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "FA",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "GA",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "HA",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "IA",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "JA",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8jx7": {
+  "ref": {
+   "title": "Cryo-EM structure of human ABC transporter ABCC2",
+   "first_published": "2024-01-03",
+   "keywords": [
+    "ATP-dependent transporter",
+    "conjugated organic anions transporter",
+    "ATP hydrolyzes",
+    "TRANSPORT PROTEIN",
+    "bilirubin",
+    "ABC transporter"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Mao, Y.X.",
+    "Chen, Z.P.",
+    "Wang, L.",
+    "Hou, W.T.",
+    "Chen, Y.X.",
+    "Zhou, C.Z."
+   ],
+   "resolution": 3.6,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q92887",
+       "key": "UniProt|Q92887"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding cassette sub-family C member 2"
+    }
+   ],
+   "primary_citation": {
+    "title": "Transport mechanism of human bilirubin transporter ABCC2 tuned by the inter-module regulatory domain.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-45337-5",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 17,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8jxo": {
   "ref": {
    "title": "Cryo-EM structure of BlCHR2 class one",
@@ -77512,6 +79147,84 @@
     "chainID": "C",
     "type": "membrane spanning",
     "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8jxq": {
+  "ref": {
+   "title": "Cryo-EM structure of bilirubin ditaurate (BDT) bound human ABC transporter ABCC2",
+   "first_published": "2024-01-03",
+   "keywords": [
+    "ATP-dependent transporter",
+    "conjugated organic anions transporter",
+    "ATP hydrolyzes",
+    "TRANSPORT PROTEIN",
+    "bilirubin",
+    "ABC transporter"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Mao, Y.X.",
+    "Chen, Z.P.",
+    "Wang, L.",
+    "Hou, W.T.",
+    "Chen, Y.X.",
+    "Zhou, C.Z."
+   ],
+   "resolution": 3.32,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q92887",
+       "key": "UniProt|Q92887"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding cassette sub-family C member 2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "FEI",
+     "description": "2-[3-[5-[(E)-(4-ethenyl-3-methyl-5-oxidanylidene-pyrrol-2-ylidene)methyl]-2-[[5-[(3-ethenyl-4-methyl-5-oxidanylidene-pyrrol-2-ylidene)methyl]-4-methyl-3-[3-oxidanylidene-3-(2-sulfoethylamino)propyl]-1H-pyrrol-2-yl]methyl]-4-methyl-1H-pyrrol-3-yl]propanoylamino]ethanesulfonic acid"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Transport mechanism of human bilirubin transporter ABCC2 tuned by the inter-module regulatory domain.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-45337-5",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 16,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -77864,6 +79577,88 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8jxu": {
+  "ref": {
+   "title": "Cryo-EM structure of human ABC transporter ABCC2 under active turnover condition",
+   "first_published": "2024-01-03",
+   "keywords": [
+    "ATP-dependent transporter",
+    "conjugated organic anions transporter",
+    "ATP hydrolyzes",
+    "TRANSPORT PROTEIN",
+    "bilirubin",
+    "ABC transporter"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Mao, Y.X.",
+    "Chen, Z.P.",
+    "Wang, L.",
+    "Hou, W.T.",
+    "Chen, Y.X.",
+    "Zhou, C.Z."
+   ],
+   "resolution": 3.55,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q92887",
+       "key": "UniProt|Q92887"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding cassette sub-family C member 2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ADP",
+     "description": "ADENOSINE-5'-DIPHOSPHATE"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "ATP",
+     "description": "ADENOSINE-5'-TRIPHOSPHATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Transport mechanism of human bilirubin transporter ABCC2 tuned by the inter-module regulatory domain.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-45337-5",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 17,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8jxv": {
   "ref": {
    "title": "Clozapine-bound H4R/Gi complex",
@@ -78175,6 +79970,142 @@
     "chainID": "R",
     "type": "membrane spanning",
     "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8jy4": {
+  "ref": {
+   "title": "Cryo-EM structure of human ABC transporter ABCC2 in apo' state",
+   "first_published": "2024-01-03",
+   "keywords": [
+    "ATP-dependent transporter",
+    "conjugated organic anions transporter",
+    "ATP hydrolyzes",
+    "TRANSPORT PROTEIN",
+    "bilirubin",
+    "ABC transporter"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Mao, Y.X.",
+    "Chen, Z.P.",
+    "Wang, L.",
+    "Hou, W.T.",
+    "Chen, Y.X.",
+    "Zhou, C.Z."
+   ],
+   "resolution": 3.58,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q92887",
+       "key": "UniProt|Q92887"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding cassette sub-family C member 2"
+    }
+   ],
+   "primary_citation": {
+    "title": "Transport mechanism of human bilirubin transporter ABCC2 tuned by the inter-module regulatory domain.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-45337-5",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 15,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8jy5": {
+  "ref": {
+   "title": "Cryo-EM structure of human ABC transporter ABCC2 in apo\" state",
+   "first_published": "2024-01-03",
+   "keywords": [
+    "ATP-dependent transporter",
+    "conjugated organic anions transporter",
+    "ATP hydrolyzes",
+    "TRANSPORT PROTEIN",
+    "bilirubin",
+    "ABC transporter"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Mao, Y.X.",
+    "Chen, Z.P.",
+    "Wang, L.",
+    "Hou, W.T.",
+    "Chen, Y.X.",
+    "Zhou, C.Z."
+   ],
+   "resolution": 4.17,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q92887",
+       "key": "UniProt|Q92887"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding cassette sub-family C member 2"
+    }
+   ],
+   "primary_citation": {
+    "title": "Transport mechanism of human bilirubin transporter ABCC2 tuned by the inter-module regulatory domain.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-45337-5",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 17,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -80336,6 +82267,96 @@
     "chainID": "R",
     "type": "membrane spanning",
     "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8kae": {
+  "ref": {
+   "title": "16d-bound human SPNS2",
+   "first_published": "2024-01-03",
+   "keywords": [
+    "transporter",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "He, Y.",
+    "Duan, Y."
+   ],
+   "resolution": 3.18,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8IVW8",
+       "key": "UniProt|Q8IVW8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sphingosine-1-phosphate transporter SPNS2"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Tc-nb 8"
+    },
+    {
+     "chains": "L",
+     "refs": [],
+     "type": "Protein",
+     "description": "NbFab chain L"
+    },
+    {
+     "chains": "K",
+     "refs": [],
+     "type": "Protein",
+     "description": "anti-Fab nb"
+    },
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "NbFab-H chain"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "YUX",
+     "description": "3-[3-(4-decylphenyl)-1,2,4-oxadiazol-5-yl]propan-1-amine"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of Sphingosine-1-phosphate transport via human SPNS2.",
+    "journal": "Cell Res.",
+    "DOI": "10.1038/s41422-023-00913-0",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -104795,6 +106816,236 @@
     "chainID": "B",
     "type": "membrane spanning",
     "tm_alpha": 14,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8ufg": {
+  "ref": {
+   "title": "Acinetobacter baylyi LptB2FG bound to Acinetobacter baylyi lipopolysaccharide",
+   "first_published": "2024-01-03",
+   "keywords": [
+    "lipopolysaccharide",
+    "ABC",
+    "ATPase",
+    "antibiotic",
+    "macrocyclic peptide",
+    "gram-negative bacteria",
+    "ESKAPE",
+    "LIPID TRANSPORT"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Pahil, K.S.",
+    "Gilman, M.S.A.",
+    "Baidin, V.",
+    "Kruse, A.C.",
+    "Kahne, D."
+   ],
+   "resolution": 3.1,
+   "entities": [
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q6FFD6",
+       "key": "UniProt|Q6FFD6"
+      }
+     ],
+     "type": "Protein",
+     "description": "LPS export ABC transporter permease LptG"
+    },
+    {
+     "chains": "F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q6FFD7",
+       "key": "UniProt|Q6FFD7"
+      }
+     ],
+     "type": "Protein",
+     "description": "Lipopolysaccharide export system permease protein LptF"
+    },
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q6FC66",
+       "key": "UniProt|Q6FC66"
+      }
+     ],
+     "type": "Protein",
+     "description": "Lipopolysaccharide export system ATP-binding protein LptB"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "WJR",
+     "description": "(2~{R},4~{R},5~{R},6~{R})-2-[(2~{R},4~{R},5~{R},6~{R})-5-[(2~{S},4~{R},5~{R},6~{R})-4-[(2~{R},3~{R},4~{R},5~{S},6~{S})-3-acetamido-6-carboxy-4,5-bis(oxidanyl)oxan-2-yl]oxy-6-[(1~{R})-1,2-bis(oxidanyl)ethyl]-2-carboxy-5-oxidanyl-oxan-2-yl]oxy-6-[(1~{R})-1,2-bis(oxidanyl)ethyl]-2-carboxy-2-[[(2~{R},3~{S},4~{R},5~{R},6~{R})-4-[(3~{S})-3-dodecanoyloxydodecanoyl]oxy-6-[[(2~{R},3~{S},4~{R},5~{R},6~{R})-5-[[(3~{R})-3-heptanoyloxyundecanoyl]amino]-3-oxidanyl-4-[(3~{R})-3-oxidanyloctanoyl]oxy-6-phosphonooxy-oxan-2-yl]methoxy]-5-[[(3~{S})-3-[(3~{R})-3-oxidanyldecanoyl]oxydecanoyl]amino]-3-phosphonooxy-oxan-2-yl]methoxy]oxan-4-yl]oxy-6-[(1~{R})-1,2-bis(oxidanyl)ethyl]-4,5-bis(oxidanyl)oxane-2-carboxylic acid"
+    },
+    {
+     "ligand_id": "LMT",
+     "description": "DODECYL-BETA-D-MALTOSIDE"
+    }
+   ],
+   "primary_citation": {
+    "title": "A new antibiotic traps lipopolysaccharide in its intermembrane transporter.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-023-06799-7",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "G"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "G",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8ufh": {
+  "ref": {
+   "title": "Acinetobacter baylyi LptB2FG bound to Acinetobacter baylyi lipopolysaccharide and a macrocyclic peptide",
+   "first_published": "2024-01-03",
+   "keywords": [
+    "lipopolysaccharide",
+    "ABC",
+    "ATPase",
+    "antibiotic",
+    "macrocyclic peptide",
+    "gram-negative bacteria",
+    "ESKAPE",
+    "Lipid transport"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Pahil, K.S.",
+    "Gilman, M.S.A.",
+    "Baidin, V.",
+    "Kruse, A.C.",
+    "Kahne, D."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q6FFD6",
+       "key": "UniProt|Q6FFD6"
+      }
+     ],
+     "type": "Protein",
+     "description": "LPS export ABC transporter permease LptG"
+    },
+    {
+     "chains": "F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q6FFD7",
+       "key": "UniProt|Q6FFD7"
+      }
+     ],
+     "type": "Protein",
+     "description": "Lipopolysaccharide export system permease protein LptF"
+    },
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q6FC66",
+       "key": "UniProt|Q6FC66"
+      }
+     ],
+     "type": "Protein",
+     "description": "Lipopolysaccharide export system ATP-binding protein LptB"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "Y75",
+     "description": "(7S,10S,13S,17P)-10-(4-aminobutyl)-7-(3-aminopropyl)-17-(6-aminopyridin-3-yl)-20-chloro-13-[(1H-indol-3-yl)methyl]-12-methyl-6,7,9,10,12,13,15,16-octahydropyrido[2,3-b][1,5,8,11,14]benzothiatetraazacycloheptadecine-8,11,14(5H)-trione"
+    },
+    {
+     "ligand_id": "WJW",
+     "description": "(2~{R},4~{R},5~{R},6~{R})-2-[(2~{R},4~{R},5~{R},6~{R})-5-[(2~{S},4~{R},5~{R},6~{R})-4-[(2~{R},3~{R},4~{R},5~{S},6~{S})-3-acetamido-6-carboxy-4,5-bis(oxidanyl)oxan-2-yl]oxy-6-[(1~{R})-1,2-bis(oxidanyl)ethyl]-2-carboxy-5-oxidanyl-oxan-2-yl]oxy-6-[(1~{R})-1,2-bis(oxidanyl)ethyl]-2-carboxy-2-[[(2~{R},3~{S},4~{R},5~{R},6~{R})-4-[(3~{S})-3-dodecanoyloxydodecanoyl]oxy-6-[[(2~{R},3~{S},4~{R},5~{R},6~{R})-5-[[(3~{R})-3-heptanoyloxynonanoyl]amino]-3-oxidanyl-4-[(3~{R})-3-oxidanyloctanoyl]oxy-6-phosphonooxy-oxan-2-yl]methoxy]-5-[[(3~{S})-3-[(3~{R})-3-oxidanyldodecanoyl]oxydecanoyl]amino]-3-phosphonooxy-oxan-2-yl]methoxy]oxan-4-yl]oxy-6-[(1~{R})-1,2-bis(oxidanyl)ethyl]-4,5-bis(oxidanyl)oxane-2-carboxylic acid"
+    }
+   ],
+   "primary_citation": {
+    "title": "A new antibiotic traps lipopolysaccharide in its intermembrane transporter.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-023-06799-7",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "G"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "G",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
     "tm_beta": 0,
     "source": "screen"
    }
