@@ -64912,6 +64912,104 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "7vku": {
+  "ref": {
+   "title": "Cryo-EM structure of SAM-Tom40 intermediate complex",
+   "first_published": "2023-01-04",
+   "keywords": [
+    "Mitochondrial protein assembly gate",
+    "TRANSLOCASE"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Takeda, H.",
+    "Tsutsumi, A.",
+    "Kikkawa, M.",
+    "Endo, T."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P53969",
+       "key": "UniProt|P53969"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sorting assembly machinery 50 kDa subunit"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P14693",
+       "key": "UniProt|P14693"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sorting assembly machinery 35 kDa subunit"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P50110",
+       "key": "UniProt|P50110"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sorting assembly machinery 37 kDa subunit"
+    },
+    {
+     "chains": "X",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P23644",
+       "key": "UniProt|P23644"
+      }
+     ],
+     "type": "Protein",
+     "description": "Mitochondrial import receptor subunit TOM40"
+    }
+   ],
+   "primary_citation": {
+    "title": "Author Correction: A multipoint guidance mechanism for beta-barrel folding on the SAM complex.",
+    "journal": "Nat.Struct.Mol.Biol.",
+    "DOI": "10.1038/s41594-023-00926-8",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 16,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "7w3z": {
   "ref": {
    "title": "Cryo-EM Structure of Human Gastrin Releasing Peptide Receptor in complex with the agonist Gastrin Releasing Peptide and Gq heterotrimers",
