@@ -123900,6 +123900,77 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8x64": {
+  "ref": {
+   "title": "CryoEM structure of the histamine H1 receptor-BRIL/Anti BRIL Fab complex with desloratadine",
+   "first_published": "2024-01-17",
+   "keywords": [
+    "GPCR",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wang, D.D.",
+    "Guo, Q."
+   ],
+   "resolution": 3.4,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABE7",
+       "key": "UniProt|P0ABE7"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P35367",
+       "key": "UniProt|P35367"
+      }
+     ],
+     "type": "Protein",
+     "description": "Histamine H1 receptor,Soluble cytochrome b562"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "Y5R",
+     "description": "desloratadine"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular mechanism of antihistamines recognition and regulation of the histamine H 1 receptor.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-023-44477-4",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8x6x": {
   "ref": {
    "title": "Structure of the multidrug efflux pump EfpA from M. tuberculosis complexed with lipids",
