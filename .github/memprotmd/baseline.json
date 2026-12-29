@@ -64390,6 +64390,104 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8k4p": {
+  "ref": {
+   "title": "Cryo-EM structure of an active Kaposi's Sarcoma-Associated Herpesvirus-G Protein-Coupled Receptor (KSHV-GPCR) in complex with Gi protein",
+   "first_published": "2024-07-24",
+   "keywords": [
+    "Kaposi's Sarcoma-Associated Herpesvirus-G Protein-Coupled Receptor",
+    "KSHV-GPCR",
+    "HHV8",
+    "VIRAL PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Liu, Y.Z.",
+    "Liu, A.J."
+   ],
+   "resolution": 2.81,
+   "entities": [
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein subunit gamma"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q98146",
+       "key": "UniProt|Q98146"
+      }
+     ],
+     "type": "Protein",
+     "description": "G protein-coupled receptor"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into KSHV-GPCR constitutive activation and CXCL1 chemokine recognition.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2403217121",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8k4s": {
   "ref": {
    "title": "CryoEM structure of Gq coupled MRGPRX4 with agonist DCA-3P",
@@ -66856,6 +66954,92 @@
    }
   ],
   "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8pvr": {
+  "ref": {
+   "title": "Cryo-EM structure of horse Nhe9 bound to PI(3,5)P2",
+   "first_published": "2024-07-24",
+   "keywords": [
+    "Na+/H+ exchanger",
+    "membrane protein",
+    "SLC9A9",
+    "ion transporter",
+    "PI(3",
+    "5)P2",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Kokane, S.",
+    "Meier, P.",
+    "Gulati, A.",
+    "Delemotte, L.",
+    "Drew, D."
+   ],
+   "resolution": 3.06,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "F7B113",
+       "key": "UniProt|F7B113"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium/hydrogen exchanger 9"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "EUJ",
+     "description": "(2R)-3-{[(S)-hydroxy{[(1S,2R,3R,4S,5S,6R)-2,4,6-trihydroxy-3,5-bis(phosphonooxy)cyclohexyl]oxy}phosphoryl]oxy}propane-1,2-diyl dioctanoate"
+    }
+   ],
+   "primary_citation": {
+    "title": "PIP 2 -mediated oligomerization of the endosomal sodium/proton exchanger NHE9.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-025-58247-x",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 13,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 13,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -90790,6 +90974,76 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8xok": {
+  "ref": {
+   "title": "Cryo-EM structure of human ABCC4",
+   "first_published": "2024-07-24",
+   "keywords": [
+    "ABC transporter MRP",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, P.F.",
+    "Liu, Z."
+   ],
+   "resolution": 2.84,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O15439",
+       "key": "UniProt|O15439"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding cassette sub-family C member 4"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PLM",
+     "description": "PALMITIC ACID"
+    },
+    {
+     "ligand_id": "DU0",
+     "description": "2-[2-[(1~{S},2~{S},4~{S},5'~{R},6~{R},7~{S},8~{R},9~{S},12~{S},13~{R},16~{S})-5',7,9,13-tetramethylspiro[5-oxapentacyclo[10.8.0.0^{2,9}.0^{4,8}.0^{13,18}]icos-18-ene-6,2'-oxane]-16-yl]oxyethyl]propane-1,3-diol"
+    }
+   ],
+   "primary_citation": {
+    "title": "The ATP-bound inward-open conformation of ABCC4 reveals asymmetric ATP binding for substrate transport.",
+    "journal": "Febs Lett.",
+    "DOI": "10.1002/1873-3468.14955",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8xor": {
   "ref": {
    "title": "Cryo-EM structure of the tethered agonist-bound human PAR1-Gq complex",
@@ -109060,6 +109314,494 @@
     "chainID": "B",
     "type": "membrane spanning",
     "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8zsj": {
+  "ref": {
+   "title": "Cryo-EM structure of the apo hTAAR1-Gs complex",
+   "first_published": "2024-07-24",
+   "keywords": [
+    "GPCR",
+    "TAAR1",
+    "Cryo-EM",
+    "MEMBRANE PROTEIN/IMMUNE SYSTEM",
+    "MEMBRANE PROTEIN-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Jiang, K.X.",
+    "Zheng, Y.",
+    "Xu, F."
+   ],
+   "resolution": 2.8,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABE7",
+       "key": "UniProt|P0ABE7"
+      },
+      {
+       "db": "UniProt",
+       "accession": "Q96RJ0",
+       "key": "UniProt|Q96RJ0"
+      }
+     ],
+     "type": "Protein",
+     "description": "Soluble cytochrome b562,Trace amine-associated receptor 1"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nb35"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P04899",
+       "key": "UniProt|P04899"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "The versatile binding landscape of the TAAR1 pocket for LSD and other antipsychotic drug molecules.",
+    "journal": "Cell Rep",
+    "DOI": "10.1016/j.celrep.2024.114505",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8zsp": {
+  "ref": {
+   "title": "Cryo-EM structure of the LSD-bound hTAAR1-Gs complex",
+   "first_published": "2024-07-24",
+   "keywords": [
+    "GPCR",
+    "TAAR1",
+    "Cryo-EM",
+    "MEMBRANE PROTEIN/IMMUNE SYSTEM",
+    "MEMBRANE PROTEIN-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Jiang, K.X.",
+    "Zheng, Y.",
+    "Xu, F."
+   ],
+   "resolution": 3.14,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P04899",
+       "key": "UniProt|P04899"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nb35"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABE7",
+       "key": "UniProt|P0ABE7"
+      },
+      {
+       "db": "UniProt",
+       "accession": "Q96RJ0",
+       "key": "UniProt|Q96RJ0"
+      }
+     ],
+     "type": "Protein",
+     "description": "Soluble cytochrome b562,Trace amine-associated receptor 1"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "7LD",
+     "description": "(8alpha)-N,N-diethyl-6-methyl-9,10-didehydroergoline-8-carboxamide"
+    }
+   ],
+   "primary_citation": {
+    "title": "The versatile binding landscape of the TAAR1 pocket for LSD and other antipsychotic drug molecules.",
+    "journal": "Cell Rep",
+    "DOI": "10.1016/j.celrep.2024.114505",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8zss": {
+  "ref": {
+   "title": "Cryo-EM structure of the RO5263397-bound hTAAR1-Gs complex",
+   "first_published": "2024-07-24",
+   "keywords": [
+    "GPCR",
+    "TAAR1",
+    "Cryo-EM",
+    "MEMBRANE PROTEIN/IMMUNE SYSTEM",
+    "MEMBRANE PROTEIN-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Jiang, K.X.",
+    "Zheng, Y.",
+    "Xu, F."
+   ],
+   "resolution": 3.07,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABE7",
+       "key": "UniProt|P0ABE7"
+      },
+      {
+       "db": "UniProt",
+       "accession": "Q96RJ0",
+       "key": "UniProt|Q96RJ0"
+      }
+     ],
+     "type": "Protein",
+     "description": "Soluble cytochrome b562,Trace amine-associated receptor 1"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nb35"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P04899",
+       "key": "UniProt|P04899"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1D8X",
+     "description": "(4~{S})-4-(3-fluoranyl-2-methyl-phenyl)-1,3-oxazolidin-2-amine"
+    }
+   ],
+   "primary_citation": {
+    "title": "The versatile binding landscape of the TAAR1 pocket for LSD and other antipsychotic drug molecules.",
+    "journal": "Cell Rep",
+    "DOI": "10.1016/j.celrep.2024.114505",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8zsv": {
+  "ref": {
+   "title": "Cryo-EM structure of the RO5263397-bound mTAAR1-Gs complex",
+   "first_published": "2024-07-24",
+   "keywords": [
+    "GPCR",
+    "TAAR1",
+    "Cryo-EM",
+    "MEMBRANE PROTEIN/IMMUNE SYSTEM",
+    "MEMBRANE PROTEIN-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Jiang, K.X.",
+    "Zheng, Y.",
+    "Xu, F."
+   ],
+   "resolution": 2.96,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABE7",
+       "key": "UniProt|P0ABE7"
+      },
+      {
+       "db": "UniProt",
+       "accession": "Q923Y8",
+       "key": "UniProt|Q923Y8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Soluble cytochrome b562,Trace amine-associated receptor 1"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nb35"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P04899",
+       "key": "UniProt|P04899"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1D8X",
+     "description": "(4~{S})-4-(3-fluoranyl-2-methyl-phenyl)-1,3-oxazolidin-2-amine"
+    }
+   ],
+   "primary_citation": {
+    "title": "The versatile binding landscape of the TAAR1 pocket for LSD and other antipsychotic drug molecules.",
+    "journal": "Cell Rep",
+    "DOI": "10.1016/j.celrep.2024.114505",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -133395,6 +134137,118 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9euo": {
+  "ref": {
+   "title": "Outward-open structure of Drosophila dopamine transporter bound to an atypical non-competitive inhibitor",
+   "first_published": "2024-07-24",
+   "keywords": [
+    "SLC6A3",
+    "Dopamine transporter",
+    "atypical inhibitors",
+    "neurotransmitter sodium symporters",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Pedersen, C.N.",
+    "Yang, F.",
+    "Ita, S.",
+    "Xu, Y.",
+    "Akunuri, R.",
+    "Trampari, S.",
+    "Neumann, C.M.T.",
+    "Desdorf, L.M.",
+    "Schioett, B.",
+    "Salvino, J.M.",
+    "Mortensen, O.V.",
+    "Nissen, P.",
+    "Shahsavar, A."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "9D5 ANTIBODY, HEAVY CHAIN"
+    },
+    {
+     "chains": "L",
+     "refs": [],
+     "type": "Protein",
+     "description": "9D5 ANTIBODY, LIGHT CHAIN"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q7K4Y6",
+       "key": "UniProt|Q7K4Y6"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium-dependent dopamine transporter"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1H8F",
+     "description": "N-[3-(6-chloranyl-1,3,4,9-tetrahydropyrido[3,4-b]indol-2-yl)propyl]butanamide"
+    },
+    {
+     "ligand_id": "Y01",
+     "description": "CHOLESTEROL HEMISUCCINATE"
+    },
+    {
+     "ligand_id": "144",
+     "description": "TRIS-HYDROXYMETHYL-METHYL-AMMONIUM"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    },
+    {
+     "ligand_id": "CL",
+     "description": "CHLORIDE ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of the dopamine transporter with a novel atypical non-competitive inhibitor bound to the orthosteric site.",
+    "journal": "J.Neurochem.",
+    "DOI": "10.1111/jnc.16179",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9ew2": {
   "ref": {
    "title": "High resolution structure of FZD7 in complex with miniGs protein",
@@ -153975,6 +154829,244 @@
    }
   ],
   "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9iiw": {
+  "ref": {
+   "title": "A local Cryo-EM structure of Bitter taste receptor TAS2R14",
+   "first_published": "2024-07-24",
+   "keywords": [
+    "GPCR",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Yuan, Q.",
+    "Duan, J.",
+    "Tao, L.",
+    "Xu, E.H."
+   ],
+   "resolution": 3.15,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9NYV8",
+       "key": "UniProt|Q9NYV8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Taste receptor type 2 member 14"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1AEI",
+     "description": "4-methyl-N-[(2M)-2-(1H-tetrazol-5-yl)phenyl]-6-(trifluoromethyl)pyrimidin-2-amine"
+    }
+   ],
+   "primary_citation": {
+    "title": "Bitter taste receptor TAS2R14 activation and G protein assembly by an intracellular agonist.",
+    "journal": "Cell Res.",
+    "DOI": "10.1038/s41422-024-00995-4",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9iix": {
+  "ref": {
+   "title": "A Cryo-EM structure of Bitter taste receptor TAS2R14 with Ggust",
+   "first_published": "2024-07-24",
+   "keywords": [
+    "GPCR",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Yuan, Q.",
+    "Duan, J.",
+    "Tao, L.",
+    "Xu, E.H."
+   ],
+   "resolution": 2.89,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9NYV8",
+       "key": "UniProt|Q9NYV8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Taste receptor type 2 member 14"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "D",
+     "refs": [],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein mini g(s) subunit alpha-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1AEI",
+     "description": "4-methyl-N-[(2M)-2-(1H-tetrazol-5-yl)phenyl]-6-(trifluoromethyl)pyrimidin-2-amine"
+    }
+   ],
+   "primary_citation": {
+    "title": "Bitter taste receptor TAS2R14 activation and G protein assembly by an intracellular agonist.",
+    "journal": "Cell Res.",
+    "DOI": "10.1038/s41422-024-00995-4",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9ija": {
+  "ref": {
+   "title": "A local Cryo-EM structure of Bitter taste receptor TAS2R14 with Gi complex",
+   "first_published": "2024-07-24",
+   "keywords": [
+    "GPCR",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Yuan, Q.",
+    "Duan, J.",
+    "Tao, L.",
+    "Xu, E.H."
+   ],
+   "resolution": 3.05,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9NYV8",
+       "key": "UniProt|Q9NYV8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Taste receptor type 2 member 14"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1AEI",
+     "description": "4-methyl-N-[(2M)-2-(1H-tetrazol-5-yl)phenyl]-6-(trifluoromethyl)pyrimidin-2-amine"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Bitter taste receptor TAS2R14 activation and G protein assembly by an intracellular agonist.",
+    "journal": "Cell Res.",
+    "DOI": "10.1038/s41422-024-00995-4",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
