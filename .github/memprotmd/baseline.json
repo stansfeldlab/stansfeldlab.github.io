@@ -66871,34 +66871,16 @@
    "resolution": 3.24,
    "entities": [
     {
-     "chains": "S",
-     "refs": [],
-     "type": "Protein",
-     "description": "scFv16"
-    },
-    {
-     "chains": "E",
+     "chains": "A",
      "refs": [
       {
        "db": "UniProt",
-       "accession": "P30874",
-       "key": "UniProt|P30874"
+       "accession": "P63096",
+       "key": "UniProt|P63096"
       }
      ],
      "type": "Protein",
-     "description": "Somatostatin receptor type 2"
-    },
-    {
-     "chains": "C",
-     "refs": [
-      {
-       "db": "UniProt",
-       "accession": "P59768",
-       "key": "UniProt|P59768"
-      }
-     ],
-     "type": "Protein",
-     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
     },
     {
      "chains": "B",
@@ -66913,16 +66895,34 @@
      "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
     },
     {
-     "chains": "A",
+     "chains": "C",
      "refs": [
       {
        "db": "UniProt",
-       "accession": "P63096",
-       "key": "UniProt|P63096"
+       "accession": "P59768",
+       "key": "UniProt|P59768"
       }
      ],
      "type": "Protein",
-     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P30874",
+       "key": "UniProt|P30874"
+      }
+     ],
+     "type": "Protein",
+     "description": "Somatostatin receptor type 2"
+    },
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
     }
    ],
    "ligands": [
@@ -68816,46 +68816,16 @@
    "resolution": 2.81,
    "entities": [
     {
-     "chains": "S",
-     "refs": [],
-     "type": "Protein",
-     "description": "scFV16"
-    },
-    {
-     "chains": "G",
+     "chains": "L",
      "refs": [
       {
        "db": "UniProt",
-       "accession": "P59768",
-       "key": "UniProt|P59768"
+       "accession": "Q99969",
+       "key": "UniProt|Q99969"
       }
      ],
      "type": "Protein",
-     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
-    },
-    {
-     "chains": "B",
-     "refs": [
-      {
-       "db": "UniProt",
-       "accession": "P62873",
-       "key": "UniProt|P62873"
-      }
-     ],
-     "type": "Protein",
-     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
-    },
-    {
-     "chains": "C",
-     "refs": [
-      {
-       "db": "UniProt",
-       "accession": "P63096",
-       "key": "UniProt|P63096"
-      }
-     ],
-     "type": "Protein",
-     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+     "description": "Retinoic acid receptor responder protein 2"
     },
     {
      "chains": "A",
@@ -68870,16 +68840,46 @@
      "description": "Chemerin-like receptor 1"
     },
     {
-     "chains": "L",
+     "chains": "C",
      "refs": [
       {
        "db": "UniProt",
-       "accession": "Q99969",
-       "key": "UniProt|Q99969"
+       "accession": "P63096",
+       "key": "UniProt|P63096"
       }
      ],
      "type": "Protein",
-     "description": "Retinoic acid receptor responder protein 2"
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFV16"
     }
    ],
    "ligands": [
@@ -70652,10 +70652,6 @@
    ],
    "ligands": [
     {
-     "ligand_id": "MG",
-     "description": "MAGNESIUM ION"
-    },
-    {
      "ligand_id": "ATP",
      "description": "ADENOSINE-5'-TRIPHOSPHATE"
     },
@@ -70666,6 +70662,10 @@
     {
      "ligand_id": "ADP",
      "description": "ADENOSINE-5'-DIPHOSPHATE"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
     }
    ],
    "primary_citation": {
@@ -70964,12 +70964,12 @@
    ],
    "ligands": [
     {
-     "ligand_id": "ANP",
-     "description": "PHOSPHOAMINOPHOSPHONIC ACID-ADENYLATE ESTER"
-    },
-    {
      "ligand_id": "MG",
      "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "ANP",
+     "description": "PHOSPHOAMINOPHOSPHONIC ACID-ADENYLATE ESTER"
     }
    ],
    "primary_citation": {
@@ -71034,18 +71034,6 @@
    "resolution": 2.94,
    "entities": [
     {
-     "chains": "C",
-     "refs": [
-      {
-       "db": "UniProt",
-       "accession": "P23886",
-       "key": "UniProt|P23886"
-      }
-     ],
-     "type": "Protein",
-     "description": "ATP-binding/permease protein CydC"
-    },
-    {
      "chains": "D",
      "refs": [
       {
@@ -71056,20 +71044,32 @@
      ],
      "type": "Protein",
      "description": "ATP-binding/permease protein CydD"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P23886",
+       "key": "UniProt|P23886"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding/permease protein CydC"
     }
    ],
    "ligands": [
     {
-     "ligand_id": "ANP",
-     "description": "PHOSPHOAMINOPHOSPHONIC ACID-ADENYLATE ESTER"
+     "ligand_id": "ISW",
+     "description": "{3,3'-[(9S)-8,13-diethenyl-3,7,12,17-tetramethyl-9,10-dihydroporphyrin-2,18-diyl-kappa~4~N~21~,N~22~,N~23~,N~24~]dipropanoato(2-)}iron"
     },
     {
      "ligand_id": "MG",
      "description": "MAGNESIUM ION"
     },
     {
-     "ligand_id": "ISW",
-     "description": "{3,3'-[(9S)-8,13-diethenyl-3,7,12,17-tetramethyl-9,10-dihydroporphyrin-2,18-diyl-kappa~4~N~21~,N~22~,N~23~,N~24~]dipropanoato(2-)}iron"
+     "ligand_id": "ANP",
+     "description": "PHOSPHOAMINOPHOSPHONIC ACID-ADENYLATE ESTER"
     }
    ],
    "primary_citation": {
@@ -71258,6 +71258,876 @@
     {
      "ligand_id": "MG",
      "description": "MAGNESIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Dissecting the conformational complexity and mechanism of a bacterial heme transporter.",
+    "journal": "Nat.Chem.Biol.",
+    "DOI": "10.1038/s41589-023-01314-5",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7zdl": {
+  "ref": {
+   "title": "IF(heme/coordinated) conformation of CydDC in AMP-PNP(CydC)/AMP-PNP(CydD) bound state (Dataset-8)",
+   "first_published": "2023-04-19",
+   "keywords": [
+    "ABC transporter",
+    "CydDC",
+    "Heme transporter",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wu, D.",
+    "Safarian, S."
+   ],
+   "resolution": 3.35,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P23886",
+       "key": "UniProt|P23886"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding/permease protein CydC"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P29018",
+       "key": "UniProt|P29018"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding/permease protein CydD"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ANP",
+     "description": "PHOSPHOAMINOPHOSPHONIC ACID-ADENYLATE ESTER"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "HEB",
+     "description": "HEME B/C"
+    }
+   ],
+   "primary_citation": {
+    "title": "Dissecting the conformational complexity and mechanism of a bacterial heme transporter.",
+    "journal": "Nat.Chem.Biol.",
+    "DOI": "10.1038/s41589-023-01314-5",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7zdr": {
+  "ref": {
+   "title": "IF(apo/as isolated) conformation of CydDC mutant (H85A.C) in AMP-PNP(CydD) bound state (Dataset-16)",
+   "first_published": "2023-04-19",
+   "keywords": [
+    "ABC transporter",
+    "CydDC",
+    "Heme transporter",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wu, D.",
+    "Safarian, S."
+   ],
+   "resolution": 3.05,
+   "entities": [
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P29018",
+       "key": "UniProt|P29018"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding/permease protein CydD"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P23886",
+       "key": "UniProt|P23886"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding/permease protein CydC"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "ANP",
+     "description": "PHOSPHOAMINOPHOSPHONIC ACID-ADENYLATE ESTER"
+    }
+   ],
+   "primary_citation": {
+    "title": "Dissecting the conformational complexity and mechanism of a bacterial heme transporter.",
+    "journal": "Nat.Chem.Biol.",
+    "DOI": "10.1038/s41589-023-01314-5",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7zds": {
+  "ref": {
+   "title": "IF(apo/as isolated) conformation of CydDC mutant (E500Q.C) (Dataset-18)",
+   "first_published": "2023-04-19",
+   "keywords": [
+    "ABC transporter",
+    "CydDC",
+    "Heme transporter",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wu, D.",
+    "Safarian, S."
+   ],
+   "resolution": 3.26,
+   "entities": [
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P29018",
+       "key": "UniProt|P29018"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding/permease protein CydD"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P23886",
+       "key": "UniProt|P23886"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding/permease protein CydC"
+    }
+   ],
+   "primary_citation": {
+    "title": "Dissecting the conformational complexity and mechanism of a bacterial heme transporter.",
+    "journal": "Nat.Chem.Biol.",
+    "DOI": "10.1038/s41589-023-01314-5",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7zdt": {
+  "ref": {
+   "title": "Occ(apo/return) conformation of CydDC mutant (E500Q.C) in ATP(CydC) bound state (Dataset-18)",
+   "first_published": "2023-04-19",
+   "keywords": [
+    "ABC transporter",
+    "CydDC",
+    "Heme transporter",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wu, D.",
+    "Safarian, S."
+   ],
+   "resolution": 2.71,
+   "entities": [
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P29018",
+       "key": "UniProt|P29018"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding/permease protein CydD"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P23886",
+       "key": "UniProt|P23886"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding/permease protein CydC"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ATP",
+     "description": "ADENOSINE-5'-TRIPHOSPHATE"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Dissecting the conformational complexity and mechanism of a bacterial heme transporter.",
+    "journal": "Nat.Chem.Biol.",
+    "DOI": "10.1038/s41589-023-01314-5",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7zdu": {
+  "ref": {
+   "title": "Occ(apo/return) conformation of CydDC mutant (E500Q.C) in ATP(CydC)/ATP(CydD) bound state (Dataset-19)",
+   "first_published": "2023-04-19",
+   "keywords": [
+    "ABC transporter",
+    "CydDC",
+    "Heme transporter",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wu, D.",
+    "Safarian, S."
+   ],
+   "resolution": 2.98,
+   "entities": [
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P29018",
+       "key": "UniProt|P29018"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding/permease protein CydD"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P23886",
+       "key": "UniProt|P23886"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding/permease protein CydC"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ATP",
+     "description": "ADENOSINE-5'-TRIPHOSPHATE"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Dissecting the conformational complexity and mechanism of a bacterial heme transporter.",
+    "journal": "Nat.Chem.Biol.",
+    "DOI": "10.1038/s41589-023-01314-5",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7zdv": {
+  "ref": {
+   "title": "IF(apo/as isolated) conformation of CydDC mutant (E500Q.C) in AMP-PNP(CydD) bound state (Dataset-20)",
+   "first_published": "2023-04-19",
+   "keywords": [
+    "ABC transporter",
+    "CydDC",
+    "Heme transporter",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wu, D.",
+    "Safarian, S."
+   ],
+   "resolution": 3.05,
+   "entities": [
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P29018",
+       "key": "UniProt|P29018"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding/permease protein CydD"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P23886",
+       "key": "UniProt|P23886"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding/permease protein CydC"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "ANP",
+     "description": "PHOSPHOAMINOPHOSPHONIC ACID-ADENYLATE ESTER"
+    }
+   ],
+   "primary_citation": {
+    "title": "Dissecting the conformational complexity and mechanism of a bacterial heme transporter.",
+    "journal": "Nat.Chem.Biol.",
+    "DOI": "10.1038/s41589-023-01314-5",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7zdw": {
+  "ref": {
+   "title": "IF(heme/confined) conformation of CydDC mutant (E500Q.C) in AMP-PNP(CydD) bound state (Dataset-22)",
+   "first_published": "2023-04-19",
+   "keywords": [
+    "ABC transporter",
+    "CydDC",
+    "Heme transporter",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wu, D.",
+    "Safarian, S."
+   ],
+   "resolution": 3.35,
+   "entities": [
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P29018",
+       "key": "UniProt|P29018"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding/permease protein CydD"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P23886",
+       "key": "UniProt|P23886"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding/permease protein CydC"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "HEB",
+     "description": "HEME B/C"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "ANP",
+     "description": "PHOSPHOAMINOPHOSPHONIC ACID-ADENYLATE ESTER"
+    }
+   ],
+   "primary_citation": {
+    "title": "Dissecting the conformational complexity and mechanism of a bacterial heme transporter.",
+    "journal": "Nat.Chem.Biol.",
+    "DOI": "10.1038/s41589-023-01314-5",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7ze5": {
+  "ref": {
+   "title": "Occ(apo/return) conformation of CydDC mutant (E500Q.C) in ATP(CydC)/AMP-PNP(CydD) bound state (Dataset-23)",
+   "first_published": "2023-04-19",
+   "keywords": [
+    "ABC transporter",
+    "CydDC",
+    "Heme transporter",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wu, D.",
+    "Safarian, S."
+   ],
+   "resolution": 2.94,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P23886",
+       "key": "UniProt|P23886"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding/permease protein CydC"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P29018",
+       "key": "UniProt|P29018"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding/permease protein CydD"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "ATP",
+     "description": "ADENOSINE-5'-TRIPHOSPHATE"
+    },
+    {
+     "ligand_id": "ANP",
+     "description": "PHOSPHOAMINOPHOSPHONIC ACID-ADENYLATE ESTER"
+    }
+   ],
+   "primary_citation": {
+    "title": "Dissecting the conformational complexity and mechanism of a bacterial heme transporter.",
+    "journal": "Nat.Chem.Biol.",
+    "DOI": "10.1038/s41589-023-01314-5",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7zec": {
+  "ref": {
+   "title": "IF(heme/confined) conformation of CydDC in ATP(CydD) bound state (Dataset-15)",
+   "first_published": "2023-04-19",
+   "keywords": [
+    "ABC transporter",
+    "CydDC",
+    "Heme transporter",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wu, D.",
+    "Safarian, S."
+   ],
+   "resolution": 3.05,
+   "entities": [
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P29018",
+       "key": "UniProt|P29018"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding/permease protein CydD"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P23886",
+       "key": "UniProt|P23886"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding/permease protein CydC"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "ATP",
+     "description": "ADENOSINE-5'-TRIPHOSPHATE"
+    },
+    {
+     "ligand_id": "HEB",
+     "description": "HEME B/C"
     }
    ],
    "primary_citation": {
@@ -84503,28 +85373,28 @@
    ],
    "ligands": [
     {
-     "ligand_id": "GLY",
-     "description": "GLYCINE"
-    },
-    {
-     "ligand_id": "NAG",
-     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
-    },
-    {
-     "ligand_id": "IVM",
-     "description": "(2aE,4E,5'S,6S,6'R,7S,8E,11R,13R,15S,17aR,20R,20aR,20bS)-6'-[(2S)-butan-2-yl]-20,20b-dihydroxy-5',6,8,19-tetramethyl-17\n-oxo-3',4',5',6,6',10,11,14,15,17,17a,20,20a,20b-tetradecahydro-2H,7H-spiro[11,15-methanofuro[4,3,2-pq][2,6]benzodioxacy\nclooctadecine-13,2'-pyran]-7-yl 2,6-dideoxy-4-O-(2,6-dideoxy-3-O-methyl-alpha-L-arabino-hexopyranosyl)-3-O-methyl-alpha-L-arabino-hexopyranoside"
-    },
-    {
-     "ligand_id": "PX4",
-     "description": "1,2-DIMYRISTOYL-SN-GLYCERO-3-PHOSPHOCHOLINE"
+     "ligand_id": "D10",
+     "description": "DECANE"
     },
     {
      "ligand_id": "PLM",
      "description": "PALMITIC ACID"
     },
     {
-     "ligand_id": "D10",
-     "description": "DECANE"
+     "ligand_id": "PX4",
+     "description": "1,2-DIMYRISTOYL-SN-GLYCERO-3-PHOSPHOCHOLINE"
+    },
+    {
+     "ligand_id": "IVM",
+     "description": "(2aE,4E,5'S,6S,6'R,7S,8E,11R,13R,15S,17aR,20R,20aR,20bS)-6'-[(2S)-butan-2-yl]-20,20b-dihydroxy-5',6,8,19-tetramethyl-17\n-oxo-3',4',5',6,6',10,11,14,15,17,17a,20,20a,20b-tetradecahydro-2H,7H-spiro[11,15-methanofuro[4,3,2-pq][2,6]benzodioxacy\nclooctadecine-13,2'-pyran]-7-yl 2,6-dideoxy-4-O-(2,6-dideoxy-3-O-methyl-alpha-L-arabino-hexopyranosyl)-3-O-methyl-alpha-L-arabino-hexopyranoside"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "GLY",
+     "description": "GLYCINE"
     }
    ],
    "primary_citation": {
