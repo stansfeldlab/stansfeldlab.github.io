@@ -2,7 +2,7 @@ import unittest
 
 import datetime
 
-from next_week import ROOM, SCREENS, choose, machines, running, tried, wednesdays, settle
+from next_week import ROOM, SCREENS, as_many, choose, machines, running, tried, wednesdays, settle
 
 
 class T(unittest.TestCase):
@@ -38,6 +38,12 @@ class T(unittest.TestCase):
         self.assertEqual(settle([run[0], 'cancelled', *run[2:]], lambda *a: [['success']])[1], 'success')
         self.assertEqual(settle(run, lambda *a: [['skipped']])[1], 'failure')
         self.assertEqual(settle(run, lambda *a: [])[1], 'failure')
+
+    def test_several_weeks_when_there_is_room(self):
+        self.assertEqual(as_many(0, 30), 3)
+        self.assertEqual(as_many(4, 30), 1)
+        self.assertEqual(as_many(0, 2), 1)
+        self.assertEqual(len(choose(['2026-07-29', '2026-07-22', '2026-07-15', '2026-07-08'], {}, 1, 30)[0]), 3)
 
     def test_choose(self):
         dates = ['2026-07-29', '2026-07-22', '2026-07-15']

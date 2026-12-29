@@ -15,6 +15,9 @@ Nothing is started while
   * builds of new entries leave less than ROOM of GitHub's machines free. The CCD2MD fill (tools/memprotmd-fill) is
     not counted: it keeps to one batch while past weeks are screened, so the two share the machines.
 
+Several weeks are started together when there is room (as_many): GitHub runs the timer late, up to 40 minutes, and
+one week a check then left the machines idle (28 December 2026, two hours).
+
 Usage: next_week.py OUT.txt [--first YYYY-MM-DD] [--weeks N]        (GH_TOKEN and GITHUB_REPOSITORY set)
 Writes the dates to screen to OUT.txt (empty if none), and a line saying why to stdout.
 """
@@ -31,6 +34,7 @@ ROOM = 2                               # free machines to start a screen: its fi
 STALE = 4                              # hours after which a running screen no longer holds the backfill up
 RETRIES = 2
 SCREENS = 5                            # weeks under way at once, so that builds do not run dry while weeks are screened
+EACH = 8                               # free machines for each week started in one check
 SLOTS = 10                             # max-parallel of a build run in memprotmd-systems.yml
 FILL = 'MemProtMD fill'
 TITLE = 'MemProtMD weekly'
@@ -80,7 +84,13 @@ def running(runs, now):
                for status, started in runs)
 
 
-def choose(dates, done, busy, free, weeks):
+def as_many(busy, free):
+    """Weeks to start in one check: up to SCREENS under way, with EACH free machines for every one started."""
+    return max(1, min(SCREENS - busy, free // EACH))
+
+
+def choose(dates, done, busy, free, weeks=None):
+    weeks = weeks or as_many(busy, free)
     if busy >= SCREENS:
         return [], f'{busy} weekly screens are already running'
     if free < ROOM:
@@ -122,6 +132,6 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('out')
     ap.add_argument('--first', default=FIRST.isoformat())
-    ap.add_argument('--weeks', type=int, default=1)
+    ap.add_argument('--weeks', type=int, help='default: as many as there is room for')
     a = ap.parse_args()
     main(a.out, a.first, a.weeks)
