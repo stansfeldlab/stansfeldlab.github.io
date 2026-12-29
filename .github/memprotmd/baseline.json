@@ -62756,6 +62756,134 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8bgi": {
+  "ref": {
+   "title": "GABA-A receptor a5 homomer - a5V1 - Flumazenil",
+   "first_published": "2023-11-08",
+   "keywords": [
+    "pLGIC GABA Neurotransmission",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Miller, P.S.",
+    "Malinauskas, T.M.",
+    "Omari, K.E.",
+    "Aricescu, A.R."
+   ],
+   "resolution": 2.56,
+   "entities": [
+    {
+     "chains": "A,B,C,D,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P31644",
+       "key": "UniProt|P31644"
+      }
+     ],
+     "type": "Protein",
+     "description": "Gamma-aminobutyric acid receptor subunit alpha-5"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "SO4",
+     "description": "SULFATE ION"
+    },
+    {
+     "ligand_id": "FYP",
+     "description": "ethyl 8-fluoro-5-methyl-6-oxo-5,6-dihydro-4H-imidazo[1,5-a][1,4]benzodiazepine-3-carboxylate"
+    },
+    {
+     "ligand_id": "P9N",
+     "description": "Pregnanolone"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "The molecular basis of drug selectivity for alpha 5 subunit-containing GABA A receptors.",
+    "journal": "Nat.Struct.Mol.Biol.",
+    "DOI": "10.1038/s41594-023-01133-1",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8buz": {
   "ref": {
    "title": "Structure of Adenylyl cyclase 8 bound to stimulatory G-protein, Ca2+/Calmodulin, Forskolin and MANT-GTP",
@@ -62834,6 +62962,93 @@
     "type": "membrane spanning",
     "tm_alpha": 12,
     "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8bym": {
+  "ref": {
+   "title": "Outer membrane attachment porin OmpM1 from Veillonella parvula",
+   "first_published": "2023-11-08",
+   "keywords": [
+    "Porin",
+    "outer membrane",
+    "attachment",
+    "peptidoglycan-binding",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Silale, A.",
+    "van den Berg, B."
+   ],
+   "resolution": 3.15,
+   "entities": [
+    {
+     "chains": "A,B,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A100YN03",
+       "key": "UniProt|A0A100YN03"
+      }
+     ],
+     "type": "Protein",
+     "description": "S-layer homology domain-containing protein"
+    }
+   ],
+   "primary_citation": {
+    "title": "Dual function of OmpM as outer membrane tether and nutrient uptake channel in diderm Firmicutes.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-023-42601-y",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 16,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 16,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 16,
     "source": "screen"
    }
   ],
@@ -71620,6 +71835,213 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8hd0": {
+  "ref": {
+   "title": "Cell divisome sPG hydrolysis machinery FtsEX-EnvC",
+   "first_published": "2023-11-08",
+   "keywords": [
+    "bacterial cell divison",
+    "divisome PG hydrolysis",
+    "ABC transporter",
+    "Regulator",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, Z.",
+    "Chen, Y."
+   ],
+   "resolution": 3.11,
+   "entities": [
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P37690",
+       "key": "UniProt|P37690"
+      }
+     ],
+     "type": "Protein",
+     "description": "Murein hydrolase activator EnvC"
+    },
+    {
+     "chains": "C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0AC30",
+       "key": "UniProt|P0AC30"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cell division protein FtsX"
+    },
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A9R7",
+       "key": "UniProt|P0A9R7"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cell division ATP-binding protein FtsE"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ATP",
+     "description": "ADENOSINE-5'-TRIPHOSPHATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insight into the septal peptidoglycan hydrolysis machinery of bacterial cell division",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8hdh": {
+  "ref": {
+   "title": "Structure of human SGLT2-MAP17 complex with Canagliflozin",
+   "first_published": "2023-11-08",
+   "keywords": [
+    "Ion transport",
+    "Sodium transport",
+    "Sugar transport",
+    "Symport",
+    "Transport",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Hiraizumi, M.",
+    "Kishida, H.",
+    "Miyaguchi, I.",
+    "Nureki, O."
+   ],
+   "resolution": 3.1,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q13113",
+       "key": "UniProt|Q13113"
+      }
+     ],
+     "type": "Protein",
+     "description": "PDZK1-interacting protein 1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P31639",
+       "key": "UniProt|P31639"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium/glucose cotransporter 2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    },
+    {
+     "ligand_id": "L3R",
+     "description": "(2~{S},3~{R},4~{R},5~{S},6~{R})-2-[3-[[5-(4-fluorophenyl)thiophen-2-yl]methyl]-4-methyl-phenyl]-6-(hydroxymethyl)oxane-3,4,5-triol"
+    }
+   ],
+   "primary_citation": {
+    "title": "Transport and inhibition mechanism of the human SGLT2-MAP17 glucose transporter.",
+    "journal": "Nat.Struct.Mol.Biol.",
+    "DOI": "10.1038/s41594-023-01134-0",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 14,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8hff": {
   "ref": {
    "title": "Cryo-EM structure of human norepinephrine transporter NET in the presence of norepinephrine in an inward-open state at resolution of 2.9 angstrom.",
@@ -79191,6 +79613,90 @@
    }
   ],
   "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8jd9": {
+  "ref": {
+   "title": "Cyro-EM structure of the Na+/H+ antipoter SOS1 from Arabidopsis thaliana,class1",
+   "first_published": "2023-11-08",
+   "keywords": [
+    "Sodium",
+    "Proton",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Yang, G.H.",
+    "Zhang, Y.M.",
+    "Zhou, J.Q.",
+    "Jia, Y.T.",
+    "Xu, X.",
+    "Fu, P.",
+    "Wu, H.Y."
+   ],
+   "resolution": 2.87,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9LKW9",
+       "key": "UniProt|Q9LKW9"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium/hydrogen exchanger 7"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PC1",
+     "description": "1,2-DIACYL-SN-GLYCERO-3-PHOSPHOCHOLINE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for the activity regulation of Salt Overly Sensitive 1 in Arabidopsis salt tolerance.",
+    "journal": "Nat.Plants",
+    "DOI": "10.1038/s41477-023-01550-6",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 13,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 13,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -90689,6 +91195,338 @@
     "chainID": "C",
     "type": "membrane spanning",
     "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8pd2": {
+  "ref": {
+   "title": "Ligand-free SpSLC9C1 in lipid nanodiscs, protomer state 1",
+   "first_published": "2023-11-08",
+   "keywords": [
+    "SLC9",
+    "NHE",
+    "sperm-specific",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Kalienkova, V.",
+    "Peter, M.",
+    "Rheinberger, J.",
+    "Paulino, C."
+   ],
+   "resolution": 3.25,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A3RL54",
+       "key": "UniProt|A3RL54"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sperm-specific sodium proton exchanger"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structures of a sperm-specific solute carrier gated by voltage and cAMP.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-023-06629-w",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 15,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8pd3": {
+  "ref": {
+   "title": "Ligand-free SpSLC9C1 in lipid nanodiscs, protomer state 2",
+   "first_published": "2023-11-08",
+   "keywords": [
+    "SLC9",
+    "NHE",
+    "sperm-specific",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Kalienkova, V.",
+    "Peter, M.",
+    "Rheinberger, J.",
+    "Paulino, C."
+   ],
+   "resolution": 3.3,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A3RL54",
+       "key": "UniProt|A3RL54"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sperm-specific sodium proton exchanger"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structures of a sperm-specific solute carrier gated by voltage and cAMP.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-023-06629-w",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 16,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8pd5": {
+  "ref": {
+   "title": "Ligand-free SpSLC9C1 in lipid nanodiscs, protomer state 3",
+   "first_published": "2023-11-08",
+   "keywords": [
+    "SLC9",
+    "NHE",
+    "sperm-specific",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Kalienkova, V.",
+    "Peter, M.",
+    "Rheinberger, J.",
+    "Paulino, C."
+   ],
+   "resolution": 3.4,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A3RL54",
+       "key": "UniProt|A3RL54"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sperm-specific sodium proton exchanger"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structures of a sperm-specific solute carrier gated by voltage and cAMP.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-023-06629-w",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 14,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8pd9": {
+  "ref": {
+   "title": "cAMP-bound SpSLC9C1 in lipid nanodiscs, protomer state 1",
+   "first_published": "2023-11-08",
+   "keywords": [
+    "SLC9",
+    "NHE",
+    "sperm-specific",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Kalienkova, V.",
+    "Peter, M.",
+    "Rheinberger, J.",
+    "Paulino, C."
+   ],
+   "resolution": 3.6,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A3RL54",
+       "key": "UniProt|A3RL54"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sperm-specific sodium proton exchanger"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CMP",
+     "description": "ADENOSINE-3',5'-CYCLIC-MONOPHOSPHATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structures of a sperm-specific solute carrier gated by voltage and cAMP.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-023-06629-w",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 15,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8pdv": {
+  "ref": {
+   "title": "cGMP-bound SpSLC9C1 in lipid nanodiscs, protomer",
+   "first_published": "2023-11-08",
+   "keywords": [
+    "SLC9",
+    "NHE",
+    "sperm-specific",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Kalienkova, V.",
+    "Peter, M.",
+    "Rheinberger, J.",
+    "Paulino, C."
+   ],
+   "resolution": 3.26,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A3RL54",
+       "key": "UniProt|A3RL54"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sperm-specific sodium proton exchanger"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PCG",
+     "description": "CYCLIC GUANOSINE MONOPHOSPHATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structures of a sperm-specific solute carrier gated by voltage and cAMP.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-023-06629-w",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 15,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -130924,6 +131762,125 @@
   "chains": [
    {
     "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8wrb": {
+  "ref": {
+   "title": "Lysophosphatidylserine receptor GPR34-Gi complex",
+   "first_published": "2023-11-08",
+   "keywords": [
+    "Complex",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Gong, W.",
+    "Liu, G.",
+    "Li, X.",
+    "Wang, Y.",
+    "Zhang, X."
+   ],
+   "resolution": 2.91,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9UPC5",
+       "key": "UniProt|Q9UPC5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Probable G-protein coupled receptor 34,Tag"
+    },
+    {
+     "chains": "E",
+     "refs": [],
+     "type": "Protein",
+     "description": "Antibody fragment scFv16"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "UBL",
+     "description": "[(2R)-2-oxidanyl-3-phosphonooxy-propyl] (Z)-octadec-9-enoate"
+    },
+    {
+     "ligand_id": "SER",
+     "description": "SERINE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for ligand recognition and signaling of the lysophosphatidylserine receptors GPR34 and GPR174.",
+    "journal": "Plos Biol.",
+    "DOI": "10.1371/journal.pbio.3002387",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
     "type": "membrane spanning",
     "tm_alpha": 7,
     "tm_beta": 0,
