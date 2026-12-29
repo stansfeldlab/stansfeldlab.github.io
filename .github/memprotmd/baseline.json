@@ -63337,6 +63337,91 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8gk7": {
+  "ref": {
+   "title": "MsbA bound to cerastecin C",
+   "first_published": "2024-04-24",
+   "keywords": [
+    "MsbA",
+    "antibacterial",
+    "inhibitor",
+    "cerastecin",
+    "ANTIMICROBIAL PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Chen, Y.",
+    "Klein, D."
+   ],
+   "resolution": 3.32,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A6F8TGG1",
+       "key": "UniProt|A0A6F8TGG1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Lipid A export ATP-binding/permease protein MsbA"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ZQF",
+     "description": "2-[(4-butylbenzene-1-sulfonyl)amino]-5-[(3-{4-[(4-butylbenzene-1-sulfonyl)amino]-3-carboxyanilino}-3-oxopropyl)carbamoyl]benzoic acid"
+    },
+    {
+     "ligand_id": "ANP",
+     "description": "PHOSPHOAMINOPHOSPHONIC ACID-ADENYLATE ESTER"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cerastecins inhibit membrane lipooligosaccharide transport in drug-resistant Acinetobacter baumannii.",
+    "journal": "Nat Microbiol",
+    "DOI": "10.1038/s41564-024-01667-0",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8gls": {
   "ref": {
    "title": "Complex of human cystic fibrosis transmembrane conductance regulator (CFTR) and Z1834339853",
@@ -71047,6 +71132,153 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8oqy": {
+  "ref": {
+   "title": "Structure of apo form of human gamma-secretase PSEN1 APH-1B isoform reconstituted into lipid nanodisc",
+   "first_published": "2024-04-24",
+   "keywords": [
+    "intramembrane proteolysis",
+    "protease",
+    "di-aspartyl protease",
+    "Alzheimer's disease",
+    "complex",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Odorcic, I.",
+    "Chavez Gutierrez, L.",
+    "Efremov, R.G."
+   ],
+   "resolution": 3.3,
+   "entities": [
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9NZ42",
+       "key": "UniProt|Q9NZ42"
+      }
+     ],
+     "type": "Protein",
+     "description": "Gamma-secretase subunit PEN-2"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8WW43",
+       "key": "UniProt|Q8WW43"
+      }
+     ],
+     "type": "Protein",
+     "description": "Gamma-secretase subunit APH-1B"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P49768",
+       "key": "UniProt|P49768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Presenilin-1 CTF12"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q92542",
+       "key": "UniProt|Q92542"
+      }
+     ],
+     "type": "Protein",
+     "description": "Nicastrin"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PC1",
+     "description": "1,2-DIACYL-SN-GLYCERO-3-PHOSPHOCHOLINE"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Apo and A beta 46-bound gamma-secretase structures provide insights into amyloid-beta processing by the APH-1B isoform.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-48776-2",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8p13": {
   "ref": {
    "title": "Cryo-EM structure of Rhodopsin-Gi bound with antibody fragments scFv16 and Fab79, conformation 1",
@@ -74051,6 +74283,165 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8qqk": {
+  "ref": {
+   "title": "Cryo-EM structure of E. coli cytochrome bo3 quinol oxidase assembled in peptidiscs",
+   "first_published": "2024-04-24",
+   "keywords": [
+    "E. coli",
+    "membrane protein",
+    "Ni-NTA resin",
+    "cytochrome bo3 quinol oxidase; ubiquinone-8 release; peptidisc; single particle analysis; cryo-EM"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Gao, Y.",
+    "Zhang, Y.",
+    "Hakke, S.",
+    "Peters, P.J.",
+    "Ravelli, R.B.G."
+   ],
+   "resolution": 2.8,
+   "entities": [
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABJ6",
+       "key": "UniProt|P0ABJ6"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome bo(3) ubiquinol oxidase subunit 4"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABJ3",
+       "key": "UniProt|P0ABJ3"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome bo(3) ubiquinol oxidase subunit 3"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABJ1",
+       "key": "UniProt|P0ABJ1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome bo(3) ubiquinol oxidase subunit 2"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABI8",
+       "key": "UniProt|P0ABI8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome bo(3) ubiquinol oxidase subunit 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "POV",
+     "description": "(2S)-3-(hexadecanoyloxy)-2-[(9Z)-octadec-9-enoyloxy]propyl 2-(trimethylammonio)ethyl phosphate"
+    },
+    {
+     "ligand_id": "3PE",
+     "description": "1,2-Distearoyl-sn-glycerophosphoethanolamine"
+    },
+    {
+     "ligand_id": "HEM",
+     "description": "PROTOPORPHYRIN IX CONTAINING FE"
+    },
+    {
+     "ligand_id": "CU",
+     "description": "COPPER (II) ION"
+    },
+    {
+     "ligand_id": "HEO",
+     "description": "HEME O"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of cytochrome bo 3 quinol oxidase assembled in peptidiscs reveals an \"open\" conformation for potential ubiquinone-8 release.",
+    "journal": "Biochim Biophys Acta Bioenerg",
+    "DOI": "10.1016/j.bbabio.2024.149045",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 15,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8qqm": {
   "ref": {
    "title": "nicotinic acetylcholine receptor in intact synaptic membrane",
@@ -76764,6 +77155,94 @@
    }
   ],
   "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8r34": {
+  "ref": {
+   "title": "CryoEM structure of the symmetric Pho90 dimer from yeast with substrates.",
+   "first_published": "2024-04-24",
+   "keywords": [
+    "Phosphate transporter",
+    "Plasma membrane protein",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Schneider, S.",
+    "Kuehlbrandt, W.",
+    "Yildiz, O."
+   ],
+   "resolution": 2.62,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P39535",
+       "key": "UniProt|P39535"
+      }
+     ],
+     "type": "Protein",
+     "description": "Low-affinity phosphate transporter PHO90"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "3PH",
+     "description": "1,2-DIACYL-GLYCEROL-3-SN-PHOSPHATE"
+    },
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    },
+    {
+     "ligand_id": "PO4",
+     "description": "PHOSPHATE ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Complementary structures of the yeast phosphate transporter Pho90 provide insights into its transport mechanism.",
+    "journal": "Structure",
+    "DOI": "10.1016/j.str.2024.04.005",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -80147,6 +80626,166 @@
    }
   ],
   "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8sgi": {
+  "ref": {
+   "title": "Cryo-EM structure of human NCX1 in complex with SEA0400",
+   "first_published": "2024-04-24",
+   "keywords": [
+    "Na/Ca exchanger",
+    "sodium calcium exchanger",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Xue, J.",
+    "Jiang, Y."
+   ],
+   "resolution": 2.9,
+   "entities": [
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "Fab heavy chain"
+    },
+    {
+     "chains": "L",
+     "refs": [],
+     "type": "Protein",
+     "description": "Fab light chain"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P32418",
+       "key": "UniProt|P32418"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium/calcium exchanger 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "EKY",
+     "description": "2-{4-[(2,5-difluorophenyl)methoxy]phenoxy}-5-ethoxyaniline"
+    },
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    },
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural mechanisms of PIP 2 activation and SEA0400 inhibition in human cardiac sodium-calcium exchanger NCX1.",
+    "journal": "Elife",
+    "DOI": "10.7554/eLife.105396",
+    "year": "2025"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8sjy": {
+  "ref": {
+   "title": "Structure of lens aquaporin-0 array in sphingomyelin/cholesterol bilayer (1SM:2Chol)",
+   "first_published": "2024-04-24",
+   "keywords": [
+    "aquaporin",
+    "lens",
+    "cholesterol",
+    "lipid raft",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON CRYSTALLOGRAPHY",
+   "primary_authors": [
+    "Chiu, P.-L.",
+    "Walz, T."
+   ],
+   "resolution": 2.35,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q6J8I9",
+       "key": "UniProt|Q6J8I9"
+      }
+     ],
+     "type": "Protein",
+     "description": "Lens fiber major intrinsic protein"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "HWP",
+     "description": "[(E,2S,3R)-2-(hexadecanoylamino)-3-oxidanyl-octadec-4-enyl] 2-(trimethylazaniumyl)ethyl phosphate"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure and dynamics of cholesterol-mediated aquaporin-0 arrays and implications for lipid rafts.",
+    "journal": "Elife",
+    "DOI": "10.7554/eLife.90851",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -87664,6 +88303,107 @@
    }
   ],
   "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8u7y": {
+  "ref": {
+   "title": "Structural Basis of Human NOX5 Activation",
+   "first_published": "2024-04-24",
+   "keywords": [
+    "enzyme",
+    "oxidase",
+    "activation mechanism",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Cui, C.",
+    "Jiang, M.",
+    "Sun, J."
+   ],
+   "resolution": 4.06,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q96PH1",
+       "key": "UniProt|Q96PH1"
+      }
+     ],
+     "type": "Protein",
+     "description": "NADPH oxidase 5"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "FAD",
+     "description": "FLAVIN-ADENINE DINUCLEOTIDE"
+    },
+    {
+     "ligand_id": "D12",
+     "description": "DODECANE"
+    },
+    {
+     "ligand_id": "D10",
+     "description": "DECANE"
+    },
+    {
+     "ligand_id": "NAP",
+     "description": "NADP NICOTINAMIDE-ADENINE-DINUCLEOTIDE PHOSPHATE"
+    },
+    {
+     "ligand_id": "HEB",
+     "description": "HEME B/C"
+    },
+    {
+     "ligand_id": "ZN",
+     "description": "ZINC ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of human NOX5 activation.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-48467-y",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -102439,6 +103179,231 @@
    }
   ],
   "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8x16": {
+  "ref": {
+   "title": "Cryo-EM structure of adenosine receptor A3AR bound to CF101",
+   "first_published": "2024-04-24",
+   "keywords": [
+    "GPCR",
+    "adenosine A3 receptor",
+    "ligand selectivity",
+    "CF101",
+    "MEMBRANE PROTEIN",
+    "MEMBRANE PROTEIN-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Cai, H.",
+    "Xu, Y.",
+    "Xu, H.E."
+   ],
+   "resolution": 3.29,
+   "entities": [
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63212",
+       "key": "UniProt|P63212"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P54311",
+       "key": "UniProt|P54311"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63097",
+       "key": "UniProt|P63097"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0DMS8",
+       "key": "UniProt|P0DMS8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Adenosine receptor A3"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "Q8L",
+     "description": "Piclidenoson"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures of adenosine receptor A 3 AR bound to selective agonists.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-47207-6",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8x17": {
+  "ref": {
+   "title": "Cryo-EM structure of adenosine receptor A3AR bound to CF102",
+   "first_published": "2024-04-24",
+   "keywords": [
+    "GPCR",
+    "adenosine A3 receptor",
+    "ligand selectivity",
+    "CF102",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Cai, H.",
+    "Xu, Y.",
+    "Xu, H.E."
+   ],
+   "resolution": 3.19,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63097",
+       "key": "UniProt|P63097"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    },
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63212",
+       "key": "UniProt|P63212"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0DMS8",
+       "key": "UniProt|P0DMS8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Adenosine receptor A3"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P54311",
+       "key": "UniProt|P54311"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "XS0",
+     "description": "namodenoson"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures of adenosine receptor A 3 AR bound to selective agonists.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-47207-6",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -121161,6 +122126,115 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8yy8": {
+  "ref": {
+   "title": "Fzd7 -Gs complex",
+   "first_published": "2024-04-24",
+   "keywords": [
+    "GPCR",
+    "Class F",
+    "Frizzled",
+    "Fzd7",
+    "Frizzled 7",
+    "MEMBRANE PROTEIN",
+    "Fzd7-Gs complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Chen, B.",
+    "Xu, L.",
+    "Han, G.W.",
+    "Xu, F."
+   ],
+   "resolution": 3.22,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      }
+     ],
+     "type": "Protein",
+     "description": "minGas"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nb35"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O75084",
+       "key": "UniProt|O75084"
+      }
+     ],
+     "type": "Protein",
+     "description": "Frizzled-7"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of constitutively active human Frizzled 7 in complex with heterotrimeric G s .",
+    "journal": "Cell Res.",
+    "DOI": "10.1038/s41422-021-00525-6",
+    "year": "2021"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8yyw": {
   "ref": {
    "title": "Cryo-EM structure of OXGR1 bound to alpha-ketoglutarate and Gq proteins",
@@ -133442,6 +134516,163 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9auc": {
+  "ref": {
+   "title": "Human Amylin1 Receptor in Complex with Gs and human Calcitonin Gene-Related Peptide",
+   "first_published": "2024-04-24",
+   "keywords": [
+    "Amylin receptor",
+    "GPCR",
+    "RAMP3",
+    "Calcitonin Gene-Related Peptide",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Cao, J.",
+    "Belousoff, M.J.",
+    "Wootten, D.L.",
+    "Sexton, P.M."
+   ],
+   "resolution": 2.4,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody 35"
+    },
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O60894",
+       "key": "UniProt|O60894"
+      }
+     ],
+     "type": "Protein",
+     "description": "Receptor activity-modifying protein 1"
+    },
+    {
+     "chains": "P",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P06881",
+       "key": "UniProt|P06881"
+      }
+     ],
+     "type": "Protein",
+     "description": "Calcitonin gene-related peptide 1"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P30988",
+       "key": "UniProt|P30988"
+      }
+     ],
+     "type": "Protein",
+     "description": "Calcitonin receptor"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PLM",
+     "description": "PALMITIC ACID"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "Y01",
+     "description": "CHOLESTEROL HEMISUCCINATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM Structure of the Human Amylin 1 Receptor in Complex with CGRP and Gs Protein.",
+    "journal": "Biochemistry",
+    "DOI": "10.1021/acs.biochem.4c00114",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9ay0": {
   "ref": {
    "title": "Cryo-EM structure of GSSG-bound Ycf1",
@@ -133556,6 +134787,451 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9ayg": {
+  "ref": {
+   "title": "Cryo-EM structure of apo state human Cav3.2",
+   "first_published": "2024-04-24",
+   "keywords": [
+    "Cav3.2",
+    "voltage gated calcium channel",
+    "cryo-EM",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Fan, X.",
+    "Huang, J.",
+    "Yan, N."
+   ],
+   "resolution": 3.0,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O95180",
+       "key": "UniProt|O95180"
+      }
+     ],
+     "type": "Protein",
+     "description": "Voltage-dependent T-type calcium channel subunit alpha-1H"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "JL3",
+     "description": "[(2~{R})-3-[2-azanylethoxy(oxidanyl)phosphoryl]oxy-2-pentadecanoyloxy-propyl] pentadecanoate"
+    },
+    {
+     "ligand_id": "Y01",
+     "description": "CHOLESTEROL HEMISUCCINATE"
+    },
+    {
+     "ligand_id": "LPE",
+     "description": "1-O-OCTADECYL-SN-GLYCERO-3-PHOSPHOCHOLINE"
+    },
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for human Ca v 3.2 inhibition by selective antagonists.",
+    "journal": "Cell Res.",
+    "DOI": "10.1038/s41422-024-00959-8",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 24,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9ayh": {
+  "ref": {
+   "title": "Cryo-EM structure of human Cav3.2 with TTA-A2",
+   "first_published": "2024-04-24",
+   "keywords": [
+    "Cav3.2",
+    "voltage gated calcium channel",
+    "cryo-EM",
+    "TRANSPORT PROTEIN",
+    "TTA-A2"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Fan, X.",
+    "Huang, J.",
+    "Yan, N."
+   ],
+   "resolution": 3.1,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O95180",
+       "key": "UniProt|O95180"
+      }
+     ],
+     "type": "Protein",
+     "description": "Voltage-dependent T-type calcium channel subunit alpha-1H"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "JL3",
+     "description": "[(2~{R})-3-[2-azanylethoxy(oxidanyl)phosphoryl]oxy-2-pentadecanoyloxy-propyl] pentadecanoate"
+    },
+    {
+     "ligand_id": "Y01",
+     "description": "CHOLESTEROL HEMISUCCINATE"
+    },
+    {
+     "ligand_id": "LPE",
+     "description": "1-O-OCTADECYL-SN-GLYCERO-3-PHOSPHOCHOLINE"
+    },
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "A1AHH",
+     "description": "2-(4-cyclopropylphenyl)-N-{(1R)-1-[5-(2,2,2-trifluoroethoxy)pyridin-2-yl]ethyl}acetamide"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for human Ca v 3.2 inhibition by selective antagonists.",
+    "journal": "Cell Res.",
+    "DOI": "10.1038/s41422-024-00959-8",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 24,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9ayj": {
+  "ref": {
+   "title": "Cryo-EM structure of human Cav3.2 with TTA-P2",
+   "first_published": "2024-04-24",
+   "keywords": [
+    "Cav3.2",
+    "voltage gated calcium channel",
+    "cryo-EM",
+    "TRANSPORT PROTEIN",
+    "TTA-P2"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Fan, X.",
+    "Huang, J.",
+    "Yan, N."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O95180",
+       "key": "UniProt|O95180"
+      }
+     ],
+     "type": "Protein",
+     "description": "Voltage-dependent T-type calcium channel subunit alpha-1H"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1AHI",
+     "description": "3,5-dichloro-N-[(1-{[(4S)-2,2-dimethyloxan-4-yl]methyl}-4-fluoropiperidin-4-yl)methyl]benzamide"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    },
+    {
+     "ligand_id": "LPE",
+     "description": "1-O-OCTADECYL-SN-GLYCERO-3-PHOSPHOCHOLINE"
+    },
+    {
+     "ligand_id": "Y01",
+     "description": "CHOLESTEROL HEMISUCCINATE"
+    },
+    {
+     "ligand_id": "JL3",
+     "description": "[(2~{R})-3-[2-azanylethoxy(oxidanyl)phosphoryl]oxy-2-pentadecanoyloxy-propyl] pentadecanoate"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for human Ca v 3.2 inhibition by selective antagonists.",
+    "journal": "Cell Res.",
+    "DOI": "10.1038/s41422-024-00959-8",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 24,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9ayk": {
+  "ref": {
+   "title": "Cryo-EM structure of human Cav3.2 with ML218",
+   "first_published": "2024-04-24",
+   "keywords": [
+    "Cav3.2",
+    "voltage gated calcium channel",
+    "cryo-EM",
+    "TRANSPORT PROTEIN",
+    "ML218"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Fan, X.",
+    "Huang, J.",
+    "Yan, N."
+   ],
+   "resolution": 3.0,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O95180",
+       "key": "UniProt|O95180"
+      }
+     ],
+     "type": "Protein",
+     "description": "Voltage-dependent T-type calcium channel subunit alpha-1H"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1AHJ",
+     "description": "3,5-dichloro-N-{[(1R,5S,6r)-3-(3,3-dimethylbutyl)-3-azabicyclo[3.1.0]hexan-6-yl]methyl}benzamide"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "LPE",
+     "description": "1-O-OCTADECYL-SN-GLYCERO-3-PHOSPHOCHOLINE"
+    },
+    {
+     "ligand_id": "Y01",
+     "description": "CHOLESTEROL HEMISUCCINATE"
+    },
+    {
+     "ligand_id": "JL3",
+     "description": "[(2~{R})-3-[2-azanylethoxy(oxidanyl)phosphoryl]oxy-2-pentadecanoyloxy-propyl] pentadecanoate"
+    },
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for human Ca v 3.2 inhibition by selective antagonists.",
+    "journal": "Cell Res.",
+    "DOI": "10.1038/s41422-024-00959-8",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 24,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9ayl": {
+  "ref": {
+   "title": "Cryo-EM structure of human Cav3.2 with ACT-709478",
+   "first_published": "2024-04-24",
+   "keywords": [
+    "Cav3.2",
+    "voltage gated calcium channel",
+    "cryo-EM",
+    "TRANSPORT PROTEIN",
+    "ACT-709478"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Fan, X.",
+    "Huang, J.",
+    "Yan, N."
+   ],
+   "resolution": 2.8,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O95180",
+       "key": "UniProt|O95180"
+      }
+     ],
+     "type": "Protein",
+     "description": "Voltage-dependent T-type calcium channel subunit alpha-1H"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1AHK",
+     "description": "N-{1-[(5-cyanopyridin-2-yl)methyl]-1H-pyrazol-3-yl}-2-{4-[1-(trifluoromethyl)cyclopropyl]phenyl}acetamide"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    },
+    {
+     "ligand_id": "LPE",
+     "description": "1-O-OCTADECYL-SN-GLYCERO-3-PHOSPHOCHOLINE"
+    },
+    {
+     "ligand_id": "JL3",
+     "description": "[(2~{R})-3-[2-azanylethoxy(oxidanyl)phosphoryl]oxy-2-pentadecanoyloxy-propyl] pentadecanoate"
+    },
+    {
+     "ligand_id": "Y01",
+     "description": "CHOLESTEROL HEMISUCCINATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for human Ca v 3.2 inhibition by selective antagonists.",
+    "journal": "Cell Res.",
+    "DOI": "10.1038/s41422-024-00959-8",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 24,
     "tm_beta": 0,
     "source": "screen"
    }
