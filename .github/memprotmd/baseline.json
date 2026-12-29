@@ -62395,6 +62395,230 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "7trk": {
+  "ref": {
+   "title": "Human M4 muscarinic acetylcholine receptor complex with Gi1 and the agonist iperoxo",
+   "first_published": "2023-05-17",
+   "keywords": [
+    "7 transmembrane receptor",
+    "SIGNALING PROTEIN-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Vuckovic, Z.",
+    "Mobbs, J.I.",
+    "Belousoff, M.J.",
+    "Glukhova, A.",
+    "Sexton, P.M.",
+    "Danev, R.",
+    "Thal, D.M."
+   ],
+   "resolution": 2.8,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P08173",
+       "key": "UniProt|P08173"
+      }
+     ],
+     "type": "Protein",
+     "description": "Muscarinic acetylcholine receptor M4"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "Antibody fragment scFv16"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "IXO",
+     "description": "4-(4,5-dihydro-1,2-oxazol-3-yloxy)-N,N,N-trimethylbut-2-yn-1-aminium"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural and dynamic mechanisms of allostery at the M4 muscarinic acetylcholine receptor",
+    "journal": "Elife",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7trs": {
+  "ref": {
+   "title": "Human M4 muscarinic acetylcholine receptor complex with Gi1 and the endogenous agonist acetylcholine",
+   "first_published": "2023-05-17",
+   "keywords": [
+    "7 transmembrane receptor",
+    "SIGNALING PROTEIN-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Vuckovic, Z.",
+    "Mobbs, J.I.",
+    "Belousoff, M.J.",
+    "Glukhova, A.",
+    "Sexton, P.M.",
+    "Danev, R.",
+    "Thal, D.M."
+   ],
+   "resolution": 2.8,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P08173",
+       "key": "UniProt|P08173"
+      }
+     ],
+     "type": "Protein",
+     "description": "Muscarinic acetylcholine receptor M4"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    },
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "Antibody fragment scFv16"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ACH",
+     "description": "ACETYLCHOLINE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural and dynamic mechanisms of allostery at the M4 muscarinic acetylcholine receptor",
+    "journal": "Elife",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "7ty6": {
   "ref": {
    "title": "Cryo-EM structure of human Anion Exchanger 1 bound to 4,4'-Diisothiocyanatodihydrostilbene-2,2'-Disulfonic Acid (H2DIDS)",
