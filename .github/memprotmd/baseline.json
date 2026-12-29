@@ -64280,6 +64280,297 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8k1m": {
+  "ref": {
+   "title": "mycobacterial efflux pump, apo state",
+   "first_published": "2024-07-17",
+   "keywords": [
+    "ABC transporter",
+    "efflux pump",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wang, Y.",
+    "Wu, F.",
+    "Zhang, L.",
+    "Rao, Z."
+   ],
+   "resolution": 2.9,
+   "entities": [
+    {
+     "chains": "C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O86311",
+       "key": "UniProt|O86311"
+      }
+     ],
+     "type": "Protein",
+     "description": "Multidrug efflux system ATP-binding protein Rv1218c"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O05318",
+       "key": "UniProt|O05318"
+      }
+     ],
+     "type": "Protein",
+     "description": "Multidrug efflux system permease protein Rv1217c"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "L9Q",
+     "description": "(1S)-2-{[(S)-(2-aminoethoxy)(hydroxy)phosphoryl]oxy}-1-[(octadecanoyloxy)methyl]ethyl (9Z)-octadec-9-enoate"
+    },
+    {
+     "ligand_id": "CDL",
+     "description": "CARDIOLIPIN"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures of a mycobacterial ABC transporter that mediates rifampicin resistance.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2403421121",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8k1o": {
+  "ref": {
+   "title": "mycobacterial efflux pump, AMPPNP bound state",
+   "first_published": "2024-07-17",
+   "keywords": [
+    "ABC transporter",
+    "efflux pump",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wang, Y.",
+    "Wu, F.",
+    "Zhang, L.",
+    "Rao, Z."
+   ],
+   "resolution": 2.9,
+   "entities": [
+    {
+     "chains": "B,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O86311",
+       "key": "UniProt|O86311"
+      }
+     ],
+     "type": "Protein",
+     "description": "Multidrug efflux system ATP-binding protein Rv1218c"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O05318",
+       "key": "UniProt|O05318"
+      }
+     ],
+     "type": "Protein",
+     "description": "Multidrug efflux system permease protein Rv1217c"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "ANP",
+     "description": "PHOSPHOAMINOPHOSPHONIC ACID-ADENYLATE ESTER"
+    },
+    {
+     "ligand_id": "CDL",
+     "description": "CARDIOLIPIN"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures of a mycobacterial ABC transporter that mediates rifampicin resistance.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2403421121",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8k3z": {
+  "ref": {
+   "title": "Cryo-EM structure of CXCR4 in complex with CXCL12",
+   "first_published": "2024-07-17",
+   "keywords": [
+    "Chemokine receptor",
+    "CXCR4",
+    "IMMUNE SYSTEM"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Liu, Y.Z.",
+    "Liu, A.J.",
+    "Liao, Q.W.",
+    "Ye, R.D."
+   ],
+   "resolution": 2.81,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    },
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P48061",
+       "key": "UniProt|P48061"
+      }
+     ],
+     "type": "Protein",
+     "description": "Stromal cell-derived factor 1"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P61073",
+       "key": "UniProt|P61073"
+      }
+     ],
+     "type": "Protein",
+     "description": "C-X-C chemokine receptor type 4"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of monomeric CXCL12-bound CXCR4 in the active state.",
+    "journal": "Cell Rep",
+    "DOI": "10.1016/j.celrep.2024.114578",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8k4o": {
   "ref": {
    "title": "Cryo-EM structure of Kaposi's Sarcoma-Associated Herpesvirus-G Protein-Coupled Receptor (KSHV-GPCR)in complex with CXC chemokine CXCL1",
@@ -80110,6 +80401,86 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8v7z": {
+  "ref": {
+   "title": "Phosphorylated, ATP-bound, E1371Q human cystic fibrosis transmembrane conductance regulator (E1371Q-CFTR)",
+   "first_published": "2024-07-17",
+   "keywords": [
+    "cystic fibrosis",
+    "chloride channel",
+    "hydrolysis-deficient mutant",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Gao, X.",
+    "Hwang, T."
+   ],
+   "resolution": 3.4,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P13569",
+       "key": "UniProt|P13569"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cystic fibrosis transmembrane conductance regulator"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "ATP",
+     "description": "ADENOSINE-5'-TRIPHOSPHATE"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "POV",
+     "description": "(2S)-3-(hexadecanoyloxy)-2-[(9Z)-octadec-9-enoyloxy]propyl 2-(trimethylammonio)ethyl phosphate"
+    }
+   ],
+   "primary_citation": {
+    "title": "Allosteric inhibition of CFTR gating by CFTRinh-172 binding in the pore.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-024-50641-1",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8v8s": {
   "ref": {
    "title": "Structure of human AQP4 in lipid nanodisc",
@@ -84028,6 +84399,111 @@
    }
   ],
   "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8w1v": {
+  "ref": {
+   "title": "The beta2 adrenergic receptor bound to a bitopic ligand",
+   "first_published": "2024-07-17",
+   "keywords": [
+    "signal transduction",
+    "bitopic ligand",
+    "SIGNALING PROTEIN",
+    "GPCR",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Gaiser, B.",
+    "Danielsen, M.",
+    "Xu, X.",
+    "Jorgensen, K.",
+    "Fronik, P.",
+    "Marcher-Rorsted, E.",
+    "Wrobe, T.",
+    "Hirata, K.",
+    "Liu, X.",
+    "Mathiesen, J.",
+    "Pedersen, D."
+   ],
+   "resolution": 3.0,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P00720",
+       "key": "UniProt|P00720"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P07550",
+       "key": "UniProt|P07550"
+      }
+     ],
+     "type": "Protein",
+     "description": "Beta-2 adrenergic receptor,Endolysin"
+    },
+    {
+     "chains": "D,F",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody60"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1AE2",
+     "description": "(2S)-1-[(3-{1-[4-(4-{(2S)-2-hydroxy-3-[(propan-2-yl)amino]propoxy}phenyl)butyl]-1H-1,2,3-triazol-4-yl}propyl)amino]-3-(2-propylphenoxy)propan-2-ol"
+    },
+    {
+     "ligand_id": "AV0",
+     "description": "Lauryl Maltose Neopentyl Glycol"
+    }
+   ],
+   "primary_citation": {
+    "title": "Bitopic Ligands Support the Presence of a Metastable Binding Site at the beta 2 Adrenergic Receptor.",
+    "journal": "J.Med.Chem.",
+    "DOI": "10.1021/acs.jmedchem.4c00578",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -91044,6 +91520,166 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8xol": {
+  "ref": {
+   "title": "Cryo-EM structure of human ABCC4 with ANP bound in NBD1",
+   "first_published": "2024-07-17",
+   "keywords": [
+    "ABC transporter MRP",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, P.F.",
+    "Liu, Z."
+   ],
+   "resolution": 3.02,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O15439",
+       "key": "UniProt|O15439"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding cassette sub-family C member 4"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ANP",
+     "description": "PHOSPHOAMINOPHOSPHONIC ACID-ADENYLATE ESTER"
+    },
+    {
+     "ligand_id": "DU0",
+     "description": "2-[2-[(1~{S},2~{S},4~{S},5'~{R},6~{R},7~{S},8~{R},9~{S},12~{S},13~{R},16~{S})-5',7,9,13-tetramethylspiro[5-oxapentacyclo[10.8.0.0^{2,9}.0^{4,8}.0^{13,18}]icos-18-ene-6,2'-oxane]-16-yl]oxyethyl]propane-1,3-diol"
+    },
+    {
+     "ligand_id": "PLM",
+     "description": "PALMITIC ACID"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "The ATP-bound inward-open conformation of ABCC4 reveals asymmetric ATP binding for substrate transport.",
+    "journal": "Febs Lett.",
+    "DOI": "10.1002/1873-3468.14955",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8xom": {
+  "ref": {
+   "title": "Cryo-EM structure of human ABCC4 in complex with ANP-bound in NBD1 and METHOTREXATE",
+   "first_published": "2024-07-17",
+   "keywords": [
+    "ABC transporter MRP",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, P.F.",
+    "Liu, Z."
+   ],
+   "resolution": 3.05,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O15439",
+       "key": "UniProt|O15439"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding cassette sub-family C member 4"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "PLM",
+     "description": "PALMITIC ACID"
+    },
+    {
+     "ligand_id": "DU0",
+     "description": "2-[2-[(1~{S},2~{S},4~{S},5'~{R},6~{R},7~{S},8~{R},9~{S},12~{S},13~{R},16~{S})-5',7,9,13-tetramethylspiro[5-oxapentacyclo[10.8.0.0^{2,9}.0^{4,8}.0^{13,18}]icos-18-ene-6,2'-oxane]-16-yl]oxyethyl]propane-1,3-diol"
+    },
+    {
+     "ligand_id": "MTX",
+     "description": "METHOTREXATE"
+    },
+    {
+     "ligand_id": "ANP",
+     "description": "PHOSPHOAMINOPHOSPHONIC ACID-ADENYLATE ESTER"
+    }
+   ],
+   "primary_citation": {
+    "title": "The ATP-bound inward-open conformation of ABCC4 reveals asymmetric ATP binding for substrate transport.",
+    "journal": "Febs Lett.",
+    "DOI": "10.1002/1873-3468.14955",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8xor": {
   "ref": {
    "title": "Cryo-EM structure of the tethered agonist-bound human PAR1-Gq complex",
@@ -91249,6 +91885,170 @@
     "chainID": "R",
     "type": "membrane spanning",
     "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8xpu": {
+  "ref": {
+   "title": "Overall structure of the LAT1-4F2hc bound with JPH203",
+   "first_published": "2024-07-17",
+   "keywords": [
+    "Transporter",
+    "SLC family",
+    "inhibitor",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Hu, Z.",
+    "Yan, R."
+   ],
+   "resolution": 3.3,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q01650",
+       "key": "UniProt|Q01650"
+      }
+     ],
+     "type": "Protein",
+     "description": "Large neutral amino acids transporter small subunit 1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P08195",
+       "key": "UniProt|P08195"
+      }
+     ],
+     "type": "Protein",
+     "description": "Isoform 5 of Amino acid transporter heavy chain SLC3A2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "VRW",
+     "description": "Nanvuranlat"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for the inhibition mechanism of LAT1-4F2hc complex by JPH203.",
+    "journal": "Cell Discov",
+    "DOI": "10.1038/s41421-024-00697-6",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8xqa": {
+  "ref": {
+   "title": "Structure of the sea urchin spSLC9C1 in state-3 w/ cAMP dimer",
+   "first_published": "2024-07-17",
+   "keywords": [
+    "Sodium-hydrogen exchanger",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Qu, H.",
+    "Zheng, X."
+   ],
+   "resolution": 3.54,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A3RL54",
+       "key": "UniProt|A3RL54"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sperm-specific sodium proton exchanger"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structures of a sperm-specific sodium-hydrogen exchanger.",
+    "journal": "Cell Insight",
+    "DOI": "10.1016/j.cellin.2024.100177",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 13,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 13,
     "tm_beta": 0,
     "source": "screen"
    }
