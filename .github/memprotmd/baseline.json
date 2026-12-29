@@ -91513,6 +91513,244 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8xqp": {
+  "ref": {
+   "title": "Structure of human class T GPCR TAS2R14-Gustducin complex with Aristolochic acid A.",
+   "first_published": "2024-07-10",
+   "keywords": [
+    "GPCR",
+    "Gustducin",
+    "Tas2R14",
+    "GOQ",
+    "Bitter receptor.",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Hu, X.L.",
+    "Wu, L.J.",
+    "Hua, T.",
+    "Liu, Z.J."
+   ],
+   "resolution": 3.29,
+   "entities": [
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q59310",
+       "key": "UniProt|Q59310"
+      },
+      {
+       "db": "UniProt",
+       "accession": "Q9NYV8",
+       "key": "UniProt|Q9NYV8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Exo-alpha-sialidase,Taste receptor type 2 member 14,LgBiT"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A8MTJ3",
+       "key": "UniProt|A8MTJ3"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(t) subunit alpha-3"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "GOQ",
+     "description": "8-methoxy-6-nitro-naphtho[1,2-e][1,3]benzodioxole-5-carboxylic acid"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Bitter taste TAS2R14 activation by intracellular tastants and cholesterol.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-024-07569-9",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8xqr": {
+  "ref": {
+   "title": "Structure 2 of human class T GPCR TAS2R14-miniGs/gust complex with Flufenamic acid.",
+   "first_published": "2024-07-10",
+   "keywords": [
+    "GPCR Tas2R14 miniGsg FLF Bitter receptor",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Hu, X.L.",
+    "Wu, L.J.",
+    "Hua, T.",
+    "Liu, Z.J."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q59310",
+       "key": "UniProt|Q59310"
+      },
+      {
+       "db": "UniProt",
+       "accession": "Q9NYV8",
+       "key": "UniProt|Q9NYV8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Exo-alpha-sialidase,Taste receptor type 2 member 14,LgBiT"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody 35"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(t) subunit alpha-3"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "FLF",
+     "description": "2-[[3-(TRIFLUOROMETHYL)PHENYL]AMINO] BENZOIC ACID"
+    }
+   ],
+   "primary_citation": {
+    "title": "Bitter taste TAS2R14 activation by intracellular tastants and cholesterol.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-024-07569-9",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8xsm": {
   "ref": {
    "title": "transporter",
@@ -98492,6 +98730,129 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8yky": {
+  "ref": {
+   "title": "Structure of human class T GPCR TAS2R14-Ggustducin complex with agonist 28.1",
+   "first_published": "2024-07-10",
+   "keywords": [
+    "GPCR",
+    "TAS2R14",
+    "Ggustducin",
+    "28.1",
+    "SIGNALING PROTEIN",
+    "TASTE RECEPTOR."
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Hu, X.L.",
+    "Wu, L.J.",
+    "Hua, T.",
+    "Liu, Z.J."
+   ],
+   "resolution": 2.99,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A8MTJ3",
+       "key": "UniProt|A8MTJ3"
+      }
+     ],
+     "type": "Protein",
+     "description": "G alpha gustducin protein"
+    },
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "ScFv16 protein"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q59310",
+       "key": "UniProt|Q59310"
+      },
+      {
+       "db": "UniProt",
+       "accession": "Q9NYV8",
+       "key": "UniProt|Q9NYV8"
+      }
+     ],
+     "type": "Protein",
+     "description": "exo-alpha-sialidase,Taste receptor type 2 member 14,LgBit"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1AEI",
+     "description": "4-methyl-N-[(2M)-2-(1H-tetrazol-5-yl)phenyl]-6-(trifluoromethyl)pyrimidin-2-amine"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Bitter taste TAS2R14 activation by intracellular tastants and cholesterol.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-024-07569-9",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8ymk": {
   "ref": {
    "title": "Localized reconstruction of Hepatitis B virus surface antigen dimer in the subviral particle with D2 symmetry from dataset A0",
@@ -105390,6 +105751,127 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8zbe": {
+  "ref": {
+   "title": "cryo-EM structure of the octreotide-bound SSTR5-Gi complex",
+   "first_published": "2024-07-10",
+   "keywords": [
+    "SSTR5",
+    "octreoitde",
+    "structural protein",
+    "MEMBRANE PROTEIN/IMMUNE SYSTEM",
+    "MEMBRANE PROTEIN-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Li, Y.G.",
+    "Meng, X.Y.",
+    "Yang, X.R.",
+    "Ling, S.L.",
+    "Shi, P.",
+    "Tian, C.L.",
+    "Yang, F."
+   ],
+   "resolution": 3.24,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P54311",
+       "key": "UniProt|P54311"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "P",
+     "refs": [],
+     "type": "Protein",
+     "description": "octreotide"
+    },
+    {
+     "chains": "E",
+     "refs": [],
+     "type": "Protein",
+     "description": "ScFv16"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A9X9ZA26",
+       "key": "UniProt|A0A9X9ZA26"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein subunit gamma"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P07550",
+       "key": "UniProt|P07550"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P35346",
+       "key": "UniProt|P35346"
+      }
+     ],
+     "type": "Protein",
+     "description": "Beta-2 adrenergic receptor,Somatostatin receptor type 5,lgbit (fusion protein)"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into somatostatin receptor 5 bound with cyclic peptides.",
+    "journal": "Acta Pharmacol.Sin.",
+    "DOI": "10.1038/s41401-024-01314-8",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8zbw": {
   "ref": {
    "title": "Cryo-EM structure of formyl peptide receptor 2/C1R receptor in complex with Gi",
@@ -105703,6 +106185,127 @@
    }
   ],
   "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8zcj": {
+  "ref": {
+   "title": "Cryo-EM structure of the pasireotide-bound SSTR5-Gi complex",
+   "first_published": "2024-07-10",
+   "keywords": [
+    "pasireotide",
+    "SSTR5",
+    "Cryo-EM",
+    "MEMBRANE PROTEIN/IMMUNE SYSTEM",
+    "MEMBRANE PROTEIN-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Li, Y.G.",
+    "Meng, X.Y.",
+    "Yang, X.R.",
+    "Ling, S.L.",
+    "Shi, P.",
+    "Tian, C.L.",
+    "Yang, F."
+   ],
+   "resolution": 3.09,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [],
+     "type": "Protein",
+     "description": "004-DTR-LYS-TYR-PHA-HYP"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P07550",
+       "key": "UniProt|P07550"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P35346",
+       "key": "UniProt|P35346"
+      }
+     ],
+     "type": "Protein",
+     "description": "Beta-2 adrenergic receptor,Somatostatin receptor type 5,lgbit (fusion protein)"
+    },
+    {
+     "chains": "E",
+     "refs": [],
+     "type": "Protein",
+     "description": "ScFv16"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63212",
+       "key": "UniProt|P63212"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P54311",
+       "key": "UniProt|P54311"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into somatostatin receptor 5 bound with cyclic peptides.",
+    "journal": "Acta Pharmacol.Sin.",
+    "DOI": "10.1038/s41401-024-01314-8",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "G"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "G",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -109041,6 +109644,134 @@
    }
   ],
   "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8zqe": {
+  "ref": {
+   "title": "Cryo-EM structure of the GPR15L(C11)-bound GPR15 complex",
+   "first_published": "2024-07-10",
+   "keywords": [
+    "Cryo-EM",
+    "GPCR",
+    "GPR15L",
+    "GPR15",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, Z.Y.",
+    "Zheng, Y.",
+    "Xu, F."
+   ],
+   "resolution": 2.9,
+   "entities": [
+    {
+     "chains": "L",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q6UWK7",
+       "key": "UniProt|Q6UWK7"
+      }
+     ],
+     "type": "Protein",
+     "description": "Protein GPR15LG"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABE7",
+       "key": "UniProt|P0ABE7"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P0AEX9",
+       "key": "UniProt|P0AEX9"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P49685",
+       "key": "UniProt|P49685"
+      }
+     ],
+     "type": "Protein",
+     "description": "GPR15"
+    },
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular recognition of the atypical chemokine-like peptide GPR15L by its cognate receptor GPR15.",
+    "journal": "Cell Discov",
+    "DOI": "10.1038/s41421-024-00698-5",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
