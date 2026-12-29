@@ -67194,6 +67194,102 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "7zdk": {
+  "ref": {
+   "title": "IF(apo/asym) conformation of CydDC in AMP-PNP(CydC)/AMP-PNP(CydD) bound state (Dataset-8)",
+   "first_published": "2023-04-19",
+   "keywords": [
+    "ABC transporter",
+    "CydDC",
+    "Heme transporter",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wu, D.",
+    "Safarian, S."
+   ],
+   "resolution": 3.01,
+   "entities": [
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P29018",
+       "key": "UniProt|P29018"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding/permease protein CydD"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P23886",
+       "key": "UniProt|P23886"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding/permease protein CydC"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ANP",
+     "description": "PHOSPHOAMINOPHOSPHONIC ACID-ADENYLATE ESTER"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Dissecting the conformational complexity and mechanism of a bacterial heme transporter.",
+    "journal": "Nat.Chem.Biol.",
+    "DOI": "10.1038/s41589-023-01314-5",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "7zk4": {
   "ref": {
    "title": "The ABCB1 L335C mutant (mABCB1) in the outward facing state",
@@ -67799,20 +67895,20 @@
    ],
    "ligands": [
     {
-     "ligand_id": "OLA",
-     "description": "OLEIC ACID"
-    },
-    {
-     "ligand_id": "OLC",
-     "description": "(2R)-2,3-dihydroxypropyl (9Z)-octadec-9-enoate"
+     "ligand_id": "UNX",
+     "description": "UNKNOWN ATOM OR ION"
     },
     {
      "ligand_id": "PEG",
      "description": "DI(HYDROXYETHYL)ETHER"
     },
     {
-     "ligand_id": "UNX",
-     "description": "UNKNOWN ATOM OR ION"
+     "ligand_id": "OLC",
+     "description": "(2R)-2,3-dihydroxypropyl (9Z)-octadec-9-enoate"
+    },
+    {
+     "ligand_id": "OLA",
+     "description": "OLEIC ACID"
     }
    ],
    "primary_citation": {
@@ -68391,18 +68487,6 @@
    "resolution": 2.9,
    "entities": [
     {
-     "chains": "C,G",
-     "refs": [
-      {
-       "db": "UniProt",
-       "accession": "Q3IY11",
-       "key": "UniProt|Q3IY11"
-      }
-     ],
-     "type": "Protein",
-     "description": "Cytochrome c1"
-    },
-    {
      "chains": "D,H",
      "refs": [
       {
@@ -68413,6 +68497,18 @@
      ],
      "type": "Protein",
      "description": "Cytochrome b-c1 subunit IV"
+    },
+    {
+     "chains": "C,G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q3IY11",
+       "key": "UniProt|Q3IY11"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c1"
     },
     {
      "chains": "B,F",
@@ -68441,24 +68537,24 @@
    ],
    "ligands": [
     {
-     "ligand_id": "FES",
-     "description": "FE2/S2 (INORGANIC) CLUSTER"
-    },
-    {
-     "ligand_id": "PEE",
-     "description": "1,2-dioleoyl-sn-glycero-3-phosphoethanolamine"
-    },
-    {
-     "ligand_id": "HEM",
-     "description": "PROTOPORPHYRIN IX CONTAINING FE"
+     "ligand_id": "U10",
+     "description": "UBIQUINONE-10"
     },
     {
      "ligand_id": "HEC",
      "description": "HEME C"
     },
     {
-     "ligand_id": "U10",
-     "description": "UBIQUINONE-10"
+     "ligand_id": "HEM",
+     "description": "PROTOPORPHYRIN IX CONTAINING FE"
+    },
+    {
+     "ligand_id": "PEE",
+     "description": "1,2-dioleoyl-sn-glycero-3-phosphoethanolamine"
+    },
+    {
+     "ligand_id": "FES",
+     "description": "FE2/S2 (INORGANIC) CLUSTER"
     }
    ],
    "primary_citation": {
@@ -68652,20 +68748,20 @@
    ],
    "ligands": [
     {
-     "ligand_id": "PEE",
-     "description": "1,2-dioleoyl-sn-glycero-3-phosphoethanolamine"
+     "ligand_id": "U10",
+     "description": "UBIQUINONE-10"
     },
     {
      "ligand_id": "HEC",
      "description": "HEME C"
     },
     {
-     "ligand_id": "U10",
-     "description": "UBIQUINONE-10"
-    },
-    {
      "ligand_id": "HEM",
      "description": "PROTOPORPHYRIN IX CONTAINING FE"
+    },
+    {
+     "ligand_id": "PEE",
+     "description": "1,2-dioleoyl-sn-glycero-3-phosphoethanolamine"
     },
     {
      "ligand_id": "FES",
@@ -68808,16 +68904,16 @@
    "resolution": 3.03,
    "entities": [
     {
-     "chains": "A",
+     "chains": "C",
      "refs": [
       {
        "db": "UniProt",
-       "accession": "Q6LPW0",
-       "key": "UniProt|Q6LPW0"
+       "accession": "Q8GDI9",
+       "key": "UniProt|Q8GDI9"
       }
      ],
      "type": "Protein",
-     "description": "Putative TRAP-type C4-dicarboxylate transport system, small permease component"
+     "description": "Megabody c7HopQ"
     },
     {
      "chains": "B",
@@ -68832,46 +68928,46 @@
      "description": "Putative TRAP-type C4-dicarboxylate transport system, large permease component"
     },
     {
-     "chains": "C",
+     "chains": "A",
      "refs": [
       {
        "db": "UniProt",
-       "accession": "Q8GDI9",
-       "key": "UniProt|Q8GDI9"
+       "accession": "Q6LPW0",
+       "key": "UniProt|Q6LPW0"
       }
      ],
      "type": "Protein",
-     "description": "Megabody c7HopQ"
+     "description": "Putative TRAP-type C4-dicarboxylate transport system, small permease component"
     }
    ],
    "ligands": [
     {
-     "ligand_id": "OCT",
-     "description": "N-OCTANE"
-    },
-    {
-     "ligand_id": "PTY",
-     "description": "PHOSPHATIDYLETHANOLAMINE"
-    },
-    {
-     "ligand_id": "TWT",
-     "description": "DOCOSANE"
-    },
-    {
-     "ligand_id": "D10",
-     "description": "DECANE"
+     "ligand_id": "TRD",
+     "description": "TRIDECANE"
     },
     {
      "ligand_id": "NA",
      "description": "SODIUM ION"
     },
     {
-     "ligand_id": "HEX",
-     "description": "HEXANE"
+     "ligand_id": "D10",
+     "description": "DECANE"
     },
     {
-     "ligand_id": "TRD",
-     "description": "TRIDECANE"
+     "ligand_id": "TWT",
+     "description": "DOCOSANE"
+    },
+    {
+     "ligand_id": "PTY",
+     "description": "PHOSPHATIDYLETHANOLAMINE"
+    },
+    {
+     "ligand_id": "OCT",
+     "description": "N-OCTANE"
+    },
+    {
+     "ligand_id": "HEX",
+     "description": "HEXANE"
     }
    ],
    "primary_citation": {
@@ -74470,12 +74566,12 @@
    ],
    "ligands": [
     {
-     "ligand_id": "CPS",
-     "description": "3-[(3-CHOLAMIDOPROPYL)DIMETHYLAMMONIO]-1-PROPANESULFONATE"
-    },
-    {
      "ligand_id": "PX4",
      "description": "1,2-DIMYRISTOYL-SN-GLYCERO-3-PHOSPHOCHOLINE"
+    },
+    {
+     "ligand_id": "CPS",
+     "description": "3-[(3-CHOLAMIDOPROPYL)DIMETHYLAMMONIO]-1-PROPANESULFONATE"
     }
    ],
    "primary_citation": {
@@ -76947,20 +77043,20 @@
    ],
    "ligands": [
     {
-     "ligand_id": "Y01",
-     "description": "CHOLESTEROL HEMISUCCINATE"
-    },
-    {
-     "ligand_id": "X7L",
-     "description": "N-[6-(cyclopentylmethoxy)-1,3-benzothiazol-2-yl]-4-{[(1S,2S)-2-(dimethylamino)cyclohexyl]amino}-2-fluorobenzene-1-sulfonamide"
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
     },
     {
      "ligand_id": "PEE",
      "description": "1,2-dioleoyl-sn-glycero-3-phosphoethanolamine"
     },
     {
-     "ligand_id": "NAG",
-     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+     "ligand_id": "Y01",
+     "description": "CHOLESTEROL HEMISUCCINATE"
+    },
+    {
+     "ligand_id": "X7L",
+     "description": "N-[6-(cyclopentylmethoxy)-1,3-benzothiazol-2-yl]-4-{[(1S,2S)-2-(dimethylamino)cyclohexyl]amino}-2-fluorobenzene-1-sulfonamide"
     }
    ],
    "primary_citation": {
@@ -77151,20 +77247,20 @@
    ],
    "ligands": [
     {
-     "ligand_id": "NAG",
-     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
-    },
-    {
-     "ligand_id": "X7W",
-     "description": "5-chloro-4-({(1S,2S,4S)-2-(dimethylamino)-4-[3-(trifluoromethyl)phenyl]cyclohexyl}amino)-2-fluoro-N-(pyrimidin-4-yl)benzene-1-sulfonamide"
+     "ligand_id": "Y01",
+     "description": "CHOLESTEROL HEMISUCCINATE"
     },
     {
      "ligand_id": "PEE",
      "description": "1,2-dioleoyl-sn-glycero-3-phosphoethanolamine"
     },
     {
-     "ligand_id": "Y01",
-     "description": "CHOLESTEROL HEMISUCCINATE"
+     "ligand_id": "X7W",
+     "description": "5-chloro-4-({(1S,2S,4S)-2-(dimethylamino)-4-[3-(trifluoromethyl)phenyl]cyclohexyl}amino)-2-fluoro-N-(pyrimidin-4-yl)benzene-1-sulfonamide"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
     }
    ],
    "primary_citation": {
@@ -77671,16 +77767,16 @@
      "description": "beta-D-mannopyranose"
     },
     {
-     "ligand_id": "Y01",
-     "description": "CHOLESTEROL HEMISUCCINATE"
+     "ligand_id": "XHO",
+     "description": "(R)-ranolazine"
     },
     {
      "ligand_id": "6OU",
      "description": "[(2~{R})-1-[2-azanylethoxy(oxidanyl)phosphoryl]oxy-3-hexadecanoyloxy-propan-2-yl] (~{Z})-octadec-9-enoate"
     },
     {
-     "ligand_id": "XHO",
-     "description": "(R)-ranolazine"
+     "ligand_id": "Y01",
+     "description": "CHOLESTEROL HEMISUCCINATE"
     }
    ],
    "primary_citation": {
@@ -81756,28 +81852,28 @@
    "resolution": 2.9,
    "entities": [
     {
-     "chains": "A",
+     "chains": "R",
      "refs": [
       {
        "db": "UniProt",
-       "accession": "P63092",
-       "key": "UniProt|P63092"
+       "accession": "P47871",
+       "key": "UniProt|P47871"
       }
      ],
      "type": "Protein",
-     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+     "description": "Glucagon receptor"
     },
     {
-     "chains": "B",
-     "refs": [
-      {
-       "db": "UniProt",
-       "accession": "P62873",
-       "key": "UniProt|P62873"
-      }
-     ],
+     "chains": "P",
+     "refs": [],
      "type": "Protein",
-     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+     "description": "Glucagon derivative ZP3780"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nb35"
     },
     {
      "chains": "G",
@@ -81792,28 +81888,28 @@
      "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
     },
     {
-     "chains": "N",
-     "refs": [],
-     "type": "Protein",
-     "description": "Nb35"
-    },
-    {
-     "chains": "P",
-     "refs": [],
-     "type": "Protein",
-     "description": "Glucagon derivative ZP3780"
-    },
-    {
-     "chains": "R",
+     "chains": "B",
      "refs": [
       {
        "db": "UniProt",
-       "accession": "P47871",
-       "key": "UniProt|P47871"
+       "accession": "P62873",
+       "key": "UniProt|P62873"
       }
      ],
      "type": "Protein",
-     "description": "Glucagon receptor"
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
     }
    ],
    "primary_citation": {
@@ -92695,6 +92791,110 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8hj2": {
+  "ref": {
+   "title": "GPR21 wt with G15 complex",
+   "first_published": "2023-03-15",
+   "keywords": [
+    "GPCR",
+    "orphan receptor",
+    "STRUCTURAL PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Chen, B.",
+    "Lin, X.",
+    "Xu, F."
+   ],
+   "resolution": 3.8,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q99679",
+       "key": "UniProt|Q99679"
+      }
+     ],
+     "type": "Protein",
+     "description": "Probable G-protein coupled receptor 21"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nb35"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures of orphan GPR21 signaling complexes.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-023-35882-w",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8hj5": {
   "ref": {
    "title": "Cryo-EM structure of Gq-coupled MRGPRX1 bound with Compound-16",
@@ -96639,6 +96839,478 @@
   "chains": [
    {
     "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8id4": {
+  "ref": {
+   "title": "Cryo-EM structure of the linoleic acid bound GPR120-Gi complex",
+   "first_published": "2023-03-15",
+   "keywords": [
+    "GPCR",
+    "GPR120",
+    "complex",
+    "fatty acid hormones",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Mao, C.",
+    "Xiao, P.",
+    "Tao, X.",
+    "Qin, J.",
+    "He, Q.",
+    "Zhang, C.",
+    "Yu, X.",
+    "Zhang, Y.",
+    "Sun, J."
+   ],
+   "resolution": 3.1,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q5NUL3",
+       "key": "UniProt|Q5NUL3"
+      }
+     ],
+     "type": "Protein",
+     "description": "Free fatty acid receptor 4"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "Y",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "EIC",
+     "description": "LINOLEIC ACID"
+    }
+   ],
+   "primary_citation": {
+    "title": "Unsaturated bond recognition leads to biased signal in a fatty acid receptor.",
+    "journal": "Science",
+    "DOI": "10.1126/science.add6220",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8id6": {
+  "ref": {
+   "title": "Cryo-EM structure of the oleic acid bound GPR120-Gi complex",
+   "first_published": "2023-03-15",
+   "keywords": [
+    "GPCR",
+    "GPR120",
+    "complex",
+    "fatty acid hormones",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Mao, C.",
+    "Xiao, P.",
+    "Tao, X.",
+    "Qin, J.",
+    "He, Q.",
+    "Zhang, C.",
+    "Yu, X.",
+    "Zhang, Y.",
+    "Sun, J."
+   ],
+   "resolution": 2.8,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    },
+    {
+     "chains": "Y",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q5NUL3",
+       "key": "UniProt|Q5NUL3"
+      }
+     ],
+     "type": "Protein",
+     "description": "Free fatty acid receptor 4"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "OLA",
+     "description": "OLEIC ACID"
+    }
+   ],
+   "primary_citation": {
+    "title": "Unsaturated bond recognition leads to biased signal in a fatty acid receptor.",
+    "journal": "Science",
+    "DOI": "10.1126/science.add6220",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8id8": {
+  "ref": {
+   "title": "Cryo-EM structure of the TUG891 bound GPR120-Gi complex",
+   "first_published": "2023-03-15",
+   "keywords": [
+    "GPCR",
+    "GPR120",
+    "complex",
+    "fatty acid hormones",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Mao, C.",
+    "Xiao, P.",
+    "Tao, X.",
+    "Qin, J.",
+    "He, Q.",
+    "Zhang, C.",
+    "Yu, X.",
+    "Zhang, Y.",
+    "Sun, J."
+   ],
+   "resolution": 3.0,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q5NUL3",
+       "key": "UniProt|Q5NUL3"
+      }
+     ],
+     "type": "Protein",
+     "description": "Free fatty acid receptor 4"
+    },
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "Y",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "YN9",
+     "description": "3-{4-[(4-fluoro-4'-methyl[1,1'-biphenyl]-2-yl)methoxy]phenyl}propanoic acid"
+    }
+   ],
+   "primary_citation": {
+    "title": "Unsaturated bond recognition leads to biased signal in a fatty acid receptor.",
+    "journal": "Science",
+    "DOI": "10.1126/science.add6220",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8id9": {
+  "ref": {
+   "title": "Cryo-EM structure of the eicosapentaenoic acid bound GPR120-Gi complex",
+   "first_published": "2023-03-15",
+   "keywords": [
+    "GPCR",
+    "GPR120",
+    "complex",
+    "fatty acid hormones",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Mao, C.",
+    "Xiao, P.",
+    "Tao, X.",
+    "Qin, J.",
+    "He, Q.",
+    "Zhang, C.",
+    "Yu, X.",
+    "Zhang, Y.",
+    "Sun, J."
+   ],
+   "resolution": 3.0,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q5NUL3",
+       "key": "UniProt|Q5NUL3"
+      }
+     ],
+     "type": "Protein",
+     "description": "Free fatty acid receptor 4"
+    },
+    {
+     "chains": "Y",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "EPA",
+     "description": "5,8,11,14,17-EICOSAPENTAENOIC ACID"
+    }
+   ],
+   "primary_citation": {
+    "title": "Unsaturated bond recognition leads to biased signal in a fatty acid receptor.",
+    "journal": "Science",
+    "DOI": "10.1126/science.add6220",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
     "type": "membrane spanning",
     "tm_alpha": 7,
     "tm_beta": 0,
