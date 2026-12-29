@@ -75065,6 +75065,82 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8a7x": {
+  "ref": {
+   "title": "NaK C-DI F92A mutant soaked in Cs+",
+   "first_published": "2023-02-01",
+   "keywords": [
+    "ION CHANNEL",
+    "PROKARYOTE",
+    "MEMBRANE PROTEIN",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Minniberger, S.",
+    "Plested, A.J.R."
+   ],
+   "resolution": 2.1,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q81HW2",
+       "key": "UniProt|Q81HW2"
+      }
+     ],
+     "type": "Protein",
+     "description": "Potassium channel protein"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "MPD",
+     "description": "(4S)-2-METHYL-2,4-PENTANEDIOL"
+    },
+    {
+     "ligand_id": "K",
+     "description": "POTASSIUM ION"
+    },
+    {
+     "ligand_id": "CS",
+     "description": "CESIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Asymmetry and Ion Selectivity Properties of Bacterial Channel NaK Mutants Derived from Ionotropic Glutamate Receptors.",
+    "journal": "J.Mol.Biol.",
+    "DOI": "10.1016/j.jmb.2023.167970",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8aa4": {
   "ref": {
    "title": "SusC components of the dextran utilisation system (utilisome)",
@@ -84882,6 +84958,105 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8eq4": {
+  "ref": {
+   "title": "Human PAC in nanodisc at pH 4.0 with PI(4,5)P2 diC8",
+   "first_published": "2023-02-01",
+   "keywords": [
+    "PAC",
+    "TMEM206",
+    "ASOR",
+    "PAORAC",
+    "ion channels",
+    "chloride channel",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Ruan, Z.",
+    "Lu, W."
+   ],
+   "resolution": 2.71,
+   "entities": [
+    {
+     "chains": "A,B,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9H813",
+       "key": "UniProt|Q9H813"
+      }
+     ],
+     "type": "Protein",
+     "description": "Proton-activated chloride channel"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PIO",
+     "description": "[(2R)-2-octanoyloxy-3-[oxidanyl-[(1R,2R,3S,4R,5R,6S)-2,3,6-tris(oxidanyl)-4,5-diphosphonooxy-cyclohexyl]oxy-phosphoryl]oxy-propyl] octanoate"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Inhibition of the proton-activated chloride channel PAC by PIP 2.",
+    "journal": "Elife",
+    "DOI": "10.7554/eLife.83935",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8erc": {
   "ref": {
    "title": "Human Membrane-bound O-acyltransferase 7",
@@ -88181,6 +88356,105 @@
     "chainID": "P",
     "type": "membrane spanning",
     "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8fbl": {
+  "ref": {
+   "title": "Human PAC in nanodisc at pH 4.0 with PI(4,5)P2 diC8",
+   "first_published": "2023-02-01",
+   "keywords": [
+    "PAC",
+    "TMEM206",
+    "ASOR",
+    "PAORAC",
+    "ion channels",
+    "chloride channel",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Ruan, Z.",
+    "Lu, W."
+   ],
+   "resolution": 2.7,
+   "entities": [
+    {
+     "chains": "A,B,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9H813",
+       "key": "UniProt|Q9H813"
+      }
+     ],
+     "type": "Protein",
+     "description": "Proton-activated chloride channel"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PIO",
+     "description": "[(2R)-2-octanoyloxy-3-[oxidanyl-[(1R,2R,3S,4R,5R,6S)-2,3,6-tris(oxidanyl)-4,5-diphosphonooxy-cyclohexyl]oxy-phosphoryl]oxy-propyl] octanoate"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Inhibition of the proton-activated chloride channel PAC by PIP 2.",
+    "journal": "Elife",
+    "DOI": "10.7554/eLife.83935",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
     "tm_beta": 0,
     "source": "screen"
    }
