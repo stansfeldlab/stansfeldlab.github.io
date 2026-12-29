@@ -114604,6 +114604,117 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8zrk": {
+  "ref": {
+   "title": "Cryo-EM structure of GPR119-Gs Complex with small molecule agonist GSK-1292263",
+   "first_published": "2024-06-19",
+   "keywords": [
+    "GPR119",
+    "GSK-1292263",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wong, T.S.",
+    "Xiong, T.T.",
+    "Zeng, Z.C.",
+    "Gan, S.Y.",
+    "Qiu, C.",
+    "Du, Y."
+   ],
+   "resolution": 2.82,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8TDV5",
+       "key": "UniProt|Q8TDV5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Glucose-dependent insulinotropic receptor"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "nanobody35"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1D8Y",
+     "description": "GSK-1292263"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of GPR119-Gs complex",
+    "journal": "To be published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8zrn": {
   "ref": {
    "title": "Structure of abt",
