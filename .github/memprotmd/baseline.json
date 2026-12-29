@@ -63217,6 +63217,238 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8blo": {
+  "ref": {
+   "title": "Human Urea Transporter UT-A (N-Terminal Domain Model)",
+   "first_published": "2023-10-04",
+   "keywords": [
+    "SLC14A2",
+    "UT2",
+    "UT-A",
+    "Urea Transporter",
+    "Inhibitor",
+    "Solute Carrier",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Chi, G.",
+    "Pike, A.C.W.",
+    "Maclean, E.M.",
+    "Mukhopadhyay, S.M.M.",
+    "Bohstedt, T.",
+    "Scacioc, A.",
+    "Wang, D.",
+    "McKinley, G.",
+    "Fernandez-Cid, A.",
+    "Arrowsmith, C.H.",
+    "Bountra, C.",
+    "Edwards, A.",
+    "Burgess-Brown, N.A.",
+    "van Putte, W.",
+    "Duerr, K."
+   ],
+   "resolution": 2.9,
+   "entities": [
+    {
+     "chains": "A,B,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q15849",
+       "key": "UniProt|Q15849"
+      }
+     ],
+     "type": "Protein",
+     "description": "Urea transporter 2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "LMN",
+     "description": "Lauryl Maltose Neopentyl Glycol"
+    },
+    {
+     "ligand_id": "PLD",
+     "description": "di-heneicosanoyl phosphatidyl choline"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural characterization of human urea transporters UT-A and UT-B and their inhibition.",
+    "journal": "Sci Adv",
+    "DOI": "10.1126/sciadv.adg8229",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 9,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 9,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 9,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8blp": {
+  "ref": {
+   "title": "Human Urea Transporter UT-B/UT1 in Complex with Inhibitor UTBinh-14",
+   "first_published": "2023-10-04",
+   "keywords": [
+    "SLC14A1",
+    "UT1",
+    "UT-B",
+    "Urea Transporter",
+    "Inhibitor",
+    "Solute Carrier",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Chi, G.",
+    "Dietz, L.",
+    "Pike, A.C.W.",
+    "Maclean, E.M.",
+    "Mukhopadhyay, S.M.M.",
+    "Bohstedt, T.",
+    "Wang, D.",
+    "Scacioc, A.",
+    "McKinley, G.",
+    "Arrowsmith, C.H.",
+    "Edwards, A.",
+    "Bountra, C.",
+    "Fernandez-Cid, A.",
+    "Burgess-Brown, N.A.",
+    "Duerr, K.L."
+   ],
+   "resolution": 2.6,
+   "entities": [
+    {
+     "chains": "A,B,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q13336",
+       "key": "UniProt|Q13336"
+      }
+     ],
+     "type": "Protein",
+     "description": "Urea transporter 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PTY",
+     "description": "PHOSPHATIDYLETHANOLAMINE"
+    },
+    {
+     "ligand_id": "LMT",
+     "description": "DODECYL-BETA-D-MALTOSIDE"
+    },
+    {
+     "ligand_id": "5D3",
+     "description": "10-(4-ethylphenyl)sulfonyl-~{N}-(thiophen-2-ylmethyl)-5-thia-1,8,11,12-tetrazatricyclo[7.3.0.0^{2,6}]dodeca-2(6),3,7,9,11-pentaen-7-amine"
+    },
+    {
+     "ligand_id": "Y01",
+     "description": "CHOLESTEROL HEMISUCCINATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural characterization of human urea transporters UT-A and UT-B and their inhibition.",
+    "journal": "Sci Adv",
+    "DOI": "10.1126/sciadv.adg8229",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 9,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 9,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 9,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8buz": {
   "ref": {
    "title": "Structure of Adenylyl cyclase 8 bound to stimulatory G-protein, Ca2+/Calmodulin, Forskolin and MANT-GTP",
@@ -73482,6 +73714,172 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8hf4": {
+  "ref": {
+   "title": "Cryo-EM structure of nucleotide-bound ComA at outward-facing state with EC gate closed conformation",
+   "first_published": "2023-10-04",
+   "keywords": [
+    "ABC transport",
+    "PCAT",
+    "MEMBRANE PROTEIN",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Yu, L.",
+    "Xin, X.",
+    "Min, L."
+   ],
+   "resolution": 2.8,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59653",
+       "key": "UniProt|P59653"
+      }
+     ],
+     "type": "Protein",
+     "description": "Transport/processing ATP-binding protein ComA"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "AGS",
+     "description": "PHOSPHOTHIOPHOSPHORIC ACID-ADENYLATE ESTER"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of peptide secretion for Quorum sensing by ComA.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-023-42852-9",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8hf5": {
+  "ref": {
+   "title": "Cryo-EM structure of nucleotide-bound ComA at outward-facing state with EC gate open conformation",
+   "first_published": "2023-10-04",
+   "keywords": [
+    "ABC transport",
+    "PCAT",
+    "MEMBRANE PROTEIN",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Yu, L.",
+    "Xin, X.",
+    "Min, L."
+   ],
+   "resolution": 2.9,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59653",
+       "key": "UniProt|P59653"
+      }
+     ],
+     "type": "Protein",
+     "description": "Transport/processing ATP-binding protein ComA"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "AGS",
+     "description": "PHOSPHOTHIOPHOSPHORIC ACID-ADENYLATE ESTER"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of peptide secretion for Quorum sensing by ComA.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-023-42852-9",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8hf7": {
   "ref": {
    "title": "Cryo-EM structure of ComA bound to its mature substrate CSP peptide",
@@ -76103,6 +76501,188 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8idb": {
+  "ref": {
+   "title": "Cryo-EM structure of Mycobacterium tuberculosis FtsEX complex in peptidisc",
+   "first_published": "2023-10-04",
+   "keywords": [
+    "complex",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Li, J.",
+    "Xu, X.",
+    "Luo, M."
+   ],
+   "resolution": 3.9,
+   "entities": [
+    {
+     "chains": "C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P9WG19",
+       "key": "UniProt|P9WG19"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cell division protein FtsX"
+    },
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O05779",
+       "key": "UniProt|O05779"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cell division ATP-binding protein FtsE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Regulation of the cell division hydrolase RipC by the FtsEX system in Mycobacterium tuberculosis.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-023-43770-6",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8idc": {
+  "ref": {
+   "title": "Cryo-EM structure of Mycobacterium tuberculosis FtsEX/RipC complex in peptidisc",
+   "first_published": "2023-10-04",
+   "keywords": [
+    "complex",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Li, J.",
+    "Xu, X.",
+    "Luo, M."
+   ],
+   "resolution": 3.9,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O05779",
+       "key": "UniProt|O05779"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cell division ATP-binding protein FtsE"
+    },
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P9WHU3",
+       "key": "UniProt|P9WHU3"
+      }
+     ],
+     "type": "Protein",
+     "description": "NlpC/P60 family protein"
+    },
+    {
+     "chains": "C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P9WG19",
+       "key": "UniProt|P9WG19"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cell division protein FtsX"
+    }
+   ],
+   "primary_citation": {
+    "title": "Regulation of the cell division hydrolase RipC by the FtsEX system in Mycobacterium tuberculosis.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-023-43770-6",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8ied": {
   "ref": {
    "title": "Cryo-EM structure of GPR156-miniGo-scFv16 complex",
@@ -76787,6 +77367,109 @@
    }
   },
   "chains": [],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8igq": {
+  "ref": {
+   "title": "Cryo-EM structure of Mycobacterium tuberculosis ADP bound FtsEX/RipC complex in peptidisc",
+   "first_published": "2023-10-04",
+   "keywords": [
+    "complex",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Li, J.",
+    "Xu, X.",
+    "Luo, M."
+   ],
+   "resolution": 5.7,
+   "entities": [
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P9WHU3",
+       "key": "UniProt|P9WHU3"
+      }
+     ],
+     "type": "Protein",
+     "description": "Probable endopeptidase MT2245"
+    },
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O05779",
+       "key": "UniProt|O05779"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cell division ATP-binding protein FtsE"
+    },
+    {
+     "chains": "C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P9WG19",
+       "key": "UniProt|P9WG19"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cell division protein FtsX"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ADP",
+     "description": "ADENOSINE-5'-DIPHOSPHATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Regulation of the cell division hydrolase RipC by the FtsEX system in Mycobacterium tuberculosis.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-023-43770-6",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
   "added": "2026-12-29",
   "datasets": {
    "mempro": "validated",
@@ -89663,6 +90346,203 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8jz7": {
+  "ref": {
+   "title": "Cryo-EM structure of MK-6892-bound HCAR2 in complex with Gi protein",
+   "first_published": "2023-10-04",
+   "keywords": [
+    "Complex",
+    "Agonist",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhao, C.",
+    "Tian, X.W.",
+    "Liu, Y.",
+    "Cheng, L.",
+    "Yan, W.",
+    "Shao, Z.H."
+   ],
+   "resolution": 2.6,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    },
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8TDS4",
+       "key": "UniProt|Q8TDS4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Hydroxycarboxylic acid receptor 2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "FI7",
+     "description": "2-[[2,2-dimethyl-3-[3-(5-oxidanylpyridin-2-yl)-1,2,4-oxadiazol-5-yl]propanoyl]amino]cyclohexene-1-carboxylic acid"
+    }
+   ],
+   "primary_citation": {
+    "title": "Orthosteric ligand selectivity and allosteric probe dependence at Hydroxycarboxylic acid receptor HCAR2.",
+    "journal": "Signal Transduct Target Ther",
+    "DOI": "10.1038/s41392-023-01625-y",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8jzn": {
+  "ref": {
+   "title": "Structure of a fungal 1,3-beta-glucan synthase",
+   "first_published": "2023-10-04",
+   "keywords": [
+    "Transferase",
+    "fungi",
+    "drug target"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhao, C.",
+    "You, Z.",
+    "Chen, D.",
+    "Hang, J.",
+    "Wang, Z.",
+    "Meng, J.",
+    "Wang, L.",
+    "Zhao, P.",
+    "Qiao, J.",
+    "Yun, C.",
+    "Bai, L."
+   ],
+   "resolution": 2.47,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P38631",
+       "key": "UniProt|P38631"
+      }
+     ],
+     "type": "Protein",
+     "description": "1,3-beta-glucan synthase component FKS1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "POV",
+     "description": "(2S)-3-(hexadecanoyloxy)-2-[(9Z)-octadec-9-enoyloxy]propyl 2-(trimethylammonio)ethyl phosphate"
+    },
+    {
+     "ligand_id": "AV0",
+     "description": "Lauryl Maltose Neopentyl Glycol"
+    },
+    {
+     "ligand_id": "ERG",
+     "description": "ERGOSTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure of a fungal 1,3-beta-glucan synthase.",
+    "journal": "Sci Adv",
+    "DOI": "10.1126/sciadv.adh7820",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 14,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8jzr": {
   "ref": {
    "title": "Outward_facing SLC15A4 monomer",
@@ -92556,6 +93436,102 @@
     "title": "Structural basis of peptide secretion for Quorum sensing by ComA.",
     "journal": "Nat Commun",
     "DOI": "10.1038/s41467-023-42852-9",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8k7c": {
+  "ref": {
+   "title": "Outward-facing structure of human ABCB6 W546A mutant (ADP/VO4-bound)",
+   "first_published": "2023-10-04",
+   "keywords": [
+    "ATP-Binding Cassette transporter",
+    "mitochondrial transporter",
+    "outward-facing state",
+    "ADP/VO4-bound",
+    "ABCB6",
+    "MEMBRANE PROTEIN",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Jin, M.S.",
+    "Lee, S.S.",
+    "Park, J.G.",
+    "Jang, E.",
+    "Choi, S.H.",
+    "Kim, S.",
+    "Kim, J.W."
+   ],
+   "resolution": 3.9,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9NP58",
+       "key": "UniProt|Q9NP58"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding cassette sub-family B member 6"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ADP",
+     "description": "ADENOSINE-5'-DIPHOSPHATE"
+    },
+    {
+     "ligand_id": "VO4",
+     "description": "VANADATE ION"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "W546 stacking disruption traps the human porphyrin transporter ABCB6 in an outward-facing transient state.",
+    "journal": "Commun Biol",
+    "DOI": "10.1038/s42003-023-05339-3",
     "year": "2023"
    },
    "sim_chains_meta": [
@@ -113232,6 +114208,202 @@
    },
    {
     "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8tb0": {
+  "ref": {
+   "title": "Cryo-EM Structure of GPR61-G protein complex stabilized by scFv16",
+   "first_published": "2023-10-04",
+   "keywords": [
+    "GPR61",
+    "GPCR",
+    "Signaling complex",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Lees, J.A.",
+    "Dias, J.M.",
+    "Han, S."
+   ],
+   "resolution": 3.47,
+   "entities": [
+    {
+     "chains": "F",
+     "refs": [],
+     "type": "Protein",
+     "description": "Single-chain Fv16"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABE7",
+       "key": "UniProt|P0ABE7"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      },
+      {
+       "db": "UniProt",
+       "accession": "Q9BZJ8",
+       "key": "UniProt|Q9BZJ8"
+      }
+     ],
+     "type": "Protein",
+     "description": "GPR61 fused to dominant negative G alpha S/I N18 chimera"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    }
+   ],
+   "primary_citation": {
+    "title": "An inverse agonist of orphan receptor GPR61 acts by a G protein-competitive allosteric mechanism.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-023-41646-3",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8tb7": {
+  "ref": {
+   "title": "Cryo-EM Structure of GPR61-",
+   "first_published": "2023-10-04",
+   "keywords": [
+    "GPCR",
+    "inverse agonist",
+    "membrane protein",
+    "BRIL",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Lees, J.A.",
+    "Dias, J.M.",
+    "Han, S."
+   ],
+   "resolution": 2.94,
+   "entities": [
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Fab hinge-binding nanobody"
+    },
+    {
+     "chains": "L",
+     "refs": [],
+     "type": "Protein",
+     "description": "Fab24 BAK5 light chain"
+    },
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "Fab24 BAK5 heavy chain"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABE7",
+       "key": "UniProt|P0ABE7"
+      },
+      {
+       "db": "UniProt",
+       "accession": "Q9BZJ8",
+       "key": "UniProt|Q9BZJ8"
+      }
+     ],
+     "type": "Protein",
+     "description": "G-protein coupled receptor 61,Soluble cytochrome b562"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ZOB",
+     "description": "6-{[(3,5-difluoropyridin-4-yl)methyl]amino}-N-(4-ethoxy-6-methylpyrimidin-2-yl)-2-methoxy-N-(2-methoxyethyl)pyridine-3-sulfonamide"
+    }
+   ],
+   "primary_citation": {
+    "title": "An inverse agonist of orphan receptor GPR61 acts by a G protein-competitive allosteric mechanism.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-023-41646-3",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
     "type": "membrane spanning",
     "tm_alpha": 7,
     "tm_beta": 0,
