@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        id: [21jt, 6b3r, 1py6]
+        id: [1py6]
     defaults:
       run:
         shell: bash -el {0}
@@ -46,8 +46,8 @@ jobs:
           mempro -f w/cg.pdb -c -res "$(python -c "from ccd2md.FuncConv import ptm_residues; print(','.join(ptm_residues('w/cg.pdb')))")" -o w/mc > w/mc.log 2>&1 || tail -5 w/mc.log
           grep -h "Energy\|curvature\|Sided" w/mc/Rank_1/info_rank_1.txt | sed "s/^/RR $i /"; date
           mkdir b; cp out/$i/prepared.pdb b/; cd b
-          timeout 200m ccd2cg prepared.pdb sys.pdb -mem -u DPPC:1 -l DPPC:1 -mpin ../w/mc -mdef -rCGeq -ncpu 4 > log 2>&1; echo "RR $i exit $?"; date
-          grep -a "WARNING\|ERROR\|INFO\|Curved mem\|Enclosed\|lipids in upper\|Lipid area\|Fatal\|Potential Energy  =\|Maximum force\|Z change\|rel_\|Traceback\|Error" log | cut -c1-260 | sort | uniq -c | head -60 | sed "s/^/RR /"; tail -25 log | cut -c1-200
+          timeout 200m ccd2cg prepared.pdb sys.pdb -mem -u DPPC:1 -l DPPC:1 -ncpu 4 -mpin ../w/mc -mdef -rCGeq > log 2>&1; echo "RR $i exit $?"; date
+          grep -a "WARNING\|ERROR\|INFO\|Curved mem\|Enclosed\|lipids in upper\|Lipid area\|Fatal\|Potential Energy  =\|Maximum force\|Z change\|rel_\|Traceback\|Error" log | cut -c1-260 | sort | uniq -c | head -60 | sed "s/^/RR /"; grep -n -A14 'Error in user input\|Fatal error' log | cut -c1-200; grep -a 'gmx mdrun\|gmx grompp' log | sort -u | head; tail -12 log | cut -c1-200
           find . -name "*.gro" -printf "RR %p %s\n"; r=$(ls -d *_MemPrO/Rank_1)
           python ../zz/fin.py $i $r $r/CG_System_rank_1/CG-system.gro $(ls -t *.gro | head -1)
           tar cz -C $r Deformations/Deformations.pdb Deformations/Membrane_Data oriented_rank_1.pdb info_rank_1.txt | base64 -w 8000 | awk -v n=$i '{print "F|" n "|" NR "|" $0}'
