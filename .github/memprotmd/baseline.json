@@ -65034,6 +65034,224 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8gd9": {
+  "ref": {
+   "title": "Cryo-EM Structure of the Prostaglandin E2 Receptor 4 Coupled to G Protein",
+   "first_published": "2024-01-10",
+   "keywords": [
+    "GPCR complex",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Shenming, H.",
+    "Mengyao, X.",
+    "Lei, L.",
+    "Yang, D.",
+    "Sheng, C.",
+    "Jinpeng, S."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P35408",
+       "key": "UniProt|P35408"
+      }
+     ],
+     "type": "Protein",
+     "description": "Prostaglandin E2 receptor EP4 subtype"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "NB35"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein subunit gamma"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "Z2C",
+     "description": "4-({2-[(1R,2R,3R,5S)-3,5-dihydroxy-2-{(3S)-3-hydroxy-4-[3-(methoxymethyl)phenyl]butyl}cyclopentyl]ethyl}sulfanyl)butanoic acid"
+    }
+   ],
+   "primary_citation": {
+    "title": "Single hormone or synthetic agonist induces G s /G i coupling selectivity of EP receptors via distinct binding modes and propagating paths.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2216329120",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8gdc": {
+  "ref": {
+   "title": "Cryo-EM Structure of the Prostaglandin E2 Receptor 3 Coupled to G Protein",
+   "first_published": "2024-01-10",
+   "keywords": [
+    "GPCR complex",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Shenming, H.",
+    "Mengyao, X.",
+    "Lei, L.",
+    "Yang, D.",
+    "Shiyi, G.",
+    "Jinpeng, S."
+   ],
+   "resolution": 3.5,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein subunit gamma"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P43115",
+       "key": "UniProt|P43115"
+      }
+     ],
+     "type": "Protein",
+     "description": "Prostaglandin E2 receptor EP3 subtype"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "P2E",
+     "description": "(Z)-7-[(1R,2R,3R)-3-hydroxy-2-[(E,3S)-3-hydroxyoct-1-enyl]-5-oxo-cyclopentyl]hept-5-enoic acid"
+    }
+   ],
+   "primary_citation": {
+    "title": "Single hormone or synthetic agonist induces G s /G i coupling selectivity of EP receptors via distinct binding modes and propagating paths.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2216329120",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8gdz": {
   "ref": {
    "title": "CryoEM structure of beta-2-adrenergic receptor in complex with nucleotide-free Gs heterotrimer (#1 of 20)",
@@ -70480,6 +70698,115 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8ikl": {
+  "ref": {
+   "title": "Cryo-EM structure of the CD97-G13 complex",
+   "first_published": "2024-01-24",
+   "keywords": [
+    "adhension GPCR",
+    "CD97",
+    "G13",
+    "complex",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Mao, C.",
+    "Zhao, R.",
+    "Dong, Y.",
+    "Gao, M.",
+    "Chen, L.",
+    "Zhang, C.",
+    "Xiao, P."
+   ],
+   "resolution": 2.33,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P48960",
+       "key": "UniProt|P48960"
+      }
+     ],
+     "type": "Protein",
+     "description": "Adhesion G protein-coupled receptor E5"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P08754",
+       "key": "UniProt|P08754"
+      },
+      {
+       "db": "UniProt",
+       "accession": "Q14344",
+       "key": "UniProt|Q14344"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(13) subunit alpha isoforms short"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "Y",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    }
+   ],
+   "primary_citation": {
+    "title": "Conformational transitions and activation of the adhesion receptor CD97.",
+    "journal": "Mol.Cell",
+    "DOI": "10.1016/j.molcel.2023.12.020",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8io3": {
   "ref": {
    "title": "Cryo-EM structure of human HCN3 channel with cilobradine",
@@ -71677,6 +72004,119 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 16,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8j22": {
+  "ref": {
+   "title": "Cryo-EM structure of FFAR2 complex bound with TUG-1375",
+   "first_published": "2024-01-24",
+   "keywords": [
+    "FFAR2",
+    "Complex",
+    "GPCR",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Tai, L.",
+    "Li, F.",
+    "Sun, X.",
+    "Tang, W.",
+    "Wang, J."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "F",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFV16"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O15552",
+       "key": "UniProt|O15552"
+      }
+     ],
+     "type": "Protein",
+     "description": "Free fatty acid receptor 2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "9UJ",
+     "description": "(2R,4R)-2-(2-chlorophenyl)-3-[4-(3,5-dimethyl-1,2-oxazol-4-yl)phenyl]carbonyl-1,3-thiazolidine-4-carboxylic acid"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular recognition and activation mechanism of short-chain fatty acid receptors FFAR2/3.",
+    "journal": "Cell Res.",
+    "DOI": "10.1038/s41422-023-00914-z",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -93969,6 +94409,111 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8t3q": {
+  "ref": {
+   "title": "Cryo-EM structure of the DHA bound FFA4-Gq complex",
+   "first_published": "2024-01-24",
+   "keywords": [
+    "GPCR",
+    "agonist",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, X.",
+    "Tikhonova, I.",
+    "Milligan, G.",
+    "Zhang, C."
+   ],
+   "resolution": 3.14,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q5NUL3",
+       "key": "UniProt|Q5NUL3"
+      }
+     ],
+     "type": "Protein",
+     "description": "Free fatty acid receptor 4"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(q)"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "HXA",
+     "description": "DOCOSA-4,7,10,13,16,19-HEXAENOIC ACID"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for the ligand recognition and signaling of free fatty acid receptors.",
+    "journal": "Sci Adv",
+    "DOI": "10.1126/sciadv.adj2384",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8t3r": {
   "ref": {
    "title": "Cryo-EM Analysis of AE1 Structure in 100 mM NaCl Buffer: Form1",
@@ -94045,6 +94590,119 @@
     "chainID": "B",
     "type": "membrane spanning",
     "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8t3s": {
+  "ref": {
+   "title": "Cryo-EM structure of the Butyrate bound FFA2-Gq complex",
+   "first_published": "2024-01-24",
+   "keywords": [
+    "GPCR",
+    "agonist",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, X.",
+    "Tikhonova, I.",
+    "Milligan, G.",
+    "Zhang, C."
+   ],
+   "resolution": 3.07,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O15552",
+       "key": "UniProt|O15552"
+      }
+     ],
+     "type": "Protein",
+     "description": "Free fatty acid receptor 2"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(q) subunit alpha"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PLM",
+     "description": "PALMITIC ACID"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "BUA",
+     "description": "butanoic acid"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for the ligand recognition and signaling of free fatty acid receptors.",
+    "journal": "Sci Adv",
+    "DOI": "10.1126/sciadv.adj2384",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -102403,6 +103061,163 @@
    }
   ],
   "added": "2026-12-28",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8ucs": {
+  "ref": {
+   "title": "Cryo-EM structure of the flagellar MotAB stator bound to FliG",
+   "first_published": "2024-01-24",
+   "keywords": [
+    "flagella chemotaxis motility type III secretion system",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Deme, J.C.",
+    "Johnson, S.",
+    "Lea, S.M."
+   ],
+   "resolution": 2.4,
+   "entities": [
+    {
+     "chains": "H,I,J",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A7X5SWG7",
+       "key": "UniProt|A0A7X5SWG7"
+      }
+     ],
+     "type": "Protein",
+     "description": "Flagellar motor switch protein FliG"
+    },
+    {
+     "chains": "C,D,E,F,G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A7U4JQH9",
+       "key": "UniProt|A0A7U4JQH9"
+      }
+     ],
+     "type": "Protein",
+     "description": "Motility protein A"
+    },
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A1V9IL35",
+       "key": "UniProt|A0A1V9IL35"
+      }
+     ],
+     "type": "Protein",
+     "description": "OmpA family protein"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of directional switching by the bacterial flagellum.",
+    "journal": "Nat Microbiol",
+    "DOI": "10.1038/s41564-024-01630-z",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "G"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "G",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -115917,6 +116732,172 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8wej": {
+  "ref": {
+   "title": "Structure of human phagocyte NADPH oxidase in the activated state",
+   "first_published": "2024-01-24",
+   "keywords": [
+    "NOX2",
+    "p22",
+    "CYBA",
+    "CYBB",
+    "TP1170",
+    "NOX",
+    "p67",
+    "Rac",
+    "p47",
+    "OXIDOREDUCTASE"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Chen, L.",
+    "Liu, X."
+   ],
+   "resolution": 2.79,
+   "entities": [
+    {
+     "chains": "L",
+     "refs": [],
+     "type": "Protein",
+     "description": "7D5 Fab light chain"
+    },
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "7D5 Fab heavy chain"
+    },
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63000",
+       "key": "UniProt|P63000"
+      }
+     ],
+     "type": "Protein",
+     "description": "Rac family small GTPase 1"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P19878",
+       "key": "UniProt|P19878"
+      }
+     ],
+     "type": "Protein",
+     "description": "Neutrophil cytosolic factor 2 (65kDa, chronic granulomatous disease, autosomal 2), isoform CRA_a"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P14598",
+       "key": "UniProt|P14598"
+      }
+     ],
+     "type": "Protein",
+     "description": "Neutrophil cytosol factor 1"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P04839",
+       "key": "UniProt|P04839"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome b-245 heavy chain"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P13498",
+       "key": "UniProt|P13498"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome b-245 light chain"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "HEM",
+     "description": "PROTOPORPHYRIN IX CONTAINING FE"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "NDP",
+     "description": "NADPH DIHYDRO-NICOTINAMIDE-ADENINE-DINUCLEOTIDE PHOSPHATE"
+    },
+    {
+     "ligand_id": "FDA",
+     "description": "DIHYDROFLAVINE-ADENINE DINUCLEOTIDE"
+    },
+    {
+     "ligand_id": "GTP",
+     "description": "GUANOSINE-5'-TRIPHOSPHATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure of human phagocyte NADPH oxidase in the activated state.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-024-07056-1",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8wfl": {
   "ref": {
    "title": "human glycine transporter 1 in complex with PF-03463275 in outward facing conformation",
@@ -118972,6 +119953,65 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8wua": {
+  "ref": {
+   "title": "cryo-EM structure of human TMEM63A",
+   "first_published": "2024-01-24",
+   "keywords": [
+    "mechanically activated (MA) ion channel",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Yang, D."
+   ],
+   "resolution": 3.6,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O94886",
+       "key": "UniProt|O94886"
+      }
+     ],
+     "type": "Protein",
+     "description": "CSC1-like protein 1"
+    }
+   ],
+   "primary_citation": {
+    "title": "A monomeric structure of human TMEM63A protein.",
+    "journal": "Proteins",
+    "DOI": "10.1002/prot.26660",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8wv0": {
   "ref": {
    "title": "Outer membrane porin of Burkholderia pseudomallei (BpsOmp38)",
@@ -121284,6 +122324,125 @@
     "chainID": "R",
     "type": "membrane spanning",
     "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8x2l": {
+  "ref": {
+   "title": "Structure of human phagocyte NADPH oxidase in the resting state in the presence of 2 mM NADPH",
+   "first_published": "2024-01-24",
+   "keywords": [
+    "NOX2",
+    "p22",
+    "CYBA",
+    "CYBB",
+    "TP1170",
+    "NOX",
+    "OXIDOREDUCTASE"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Chen, L.",
+    "Liu, X."
+   ],
+   "resolution": 2.99,
+   "entities": [
+    {
+     "chains": "L",
+     "refs": [],
+     "type": "Protein",
+     "description": "7D5 Fab light chain"
+    },
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "7D5 Fab heavy chain"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P04839",
+       "key": "UniProt|P04839"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome b-245 heavy chain"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P13498",
+       "key": "UniProt|P13498"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome b-245 light chain"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "HEM",
+     "description": "PROTOPORPHYRIN IX CONTAINING FE"
+    },
+    {
+     "ligand_id": "FAD",
+     "description": "FLAVIN-ADENINE DINUCLEOTIDE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure of human phagocyte NADPH oxidase in the activated state.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-024-07056-1",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
     "tm_beta": 0,
     "source": "screen"
    }
