@@ -62747,6 +62747,508 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8fp4": {
+  "ref": {
+   "title": "GluA2 flip Q isoform of AMPA receptor in complex with gain-of-function TARP gamma-2, with 500mM NaCl, 330uM CTZ, and 100mM glutamate (Open-Na610)",
+   "first_published": "2024-02-28",
+   "keywords": [
+    "ionotropic glutamate receptor",
+    "ligand gated ion channel",
+    "AMPA receptor",
+    "TARP gamma-2",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Nakagawa, T."
+   ],
+   "resolution": 2.4,
+   "entities": [
+    {
+     "chains": "E,F,G,H",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O88602",
+       "key": "UniProt|O88602"
+      }
+     ],
+     "type": "Protein",
+     "description": "Voltage-dependent calcium channel gamma-2 subunit"
+    },
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P19491",
+       "key": "UniProt|P19491"
+      }
+     ],
+     "type": "Protein",
+     "description": "Glutamate receptor 2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CL",
+     "description": "CHLORIDE ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "The open gate of the AMPA receptor forms a Ca 2+ binding site critical in regulating ion transport.",
+    "journal": "Nat.Struct.Mol.Biol.",
+    "DOI": "10.1038/s41594-024-01228-3",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "G"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "H"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "G",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "H",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8fp9": {
+  "ref": {
+   "title": "GluA2 flip Q isoform of AMPA receptor in complex with gain-of-function TARP gamma-2, with 10mM CaCl2, 150mM NaCl, 1mM MgCl2, 330uM CTZ, and 100mM glutamate (Open-CaNaMg)",
+   "first_published": "2024-02-28",
+   "keywords": [
+    "ionotropic glutamate receptors",
+    "AMPA receptors",
+    "ion channel",
+    "ligand-gated ion channel",
+    "auxiliary subunit",
+    "stargazing",
+    "TARP gamma2",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Nakagawa, T."
+   ],
+   "resolution": 2.44,
+   "entities": [
+    {
+     "chains": "E,F,G,H",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O88602",
+       "key": "UniProt|O88602"
+      }
+     ],
+     "type": "Protein",
+     "description": "Voltage-dependent calcium channel gamma-2 subunit"
+    },
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P19491",
+       "key": "UniProt|P19491"
+      }
+     ],
+     "type": "Protein",
+     "description": "Glutamate receptor 2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    },
+    {
+     "ligand_id": "CL",
+     "description": "CHLORIDE ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "The open gate of the AMPA receptor forms a Ca 2+ binding site critical in regulating ion transport.",
+    "journal": "Nat.Struct.Mol.Biol.",
+    "DOI": "10.1038/s41594-024-01228-3",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "G"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "H"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "G",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "H",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8fpg": {
+  "ref": {
+   "title": "GluA2 flip Q isoform of AMPA receptor in complex with gain-of-function TARP gamma-2, with 10mM CaCl2, 150mM NaCl, 1mM MgCl2, 330uM CTZ, and 100uM CNQX (Closed-CaNaMg)",
+   "first_published": "2024-02-28",
+   "keywords": [
+    "ionotropic glutamate receptors",
+    "AMPA receptors",
+    "ion channel",
+    "ligand-gated ion channel",
+    "auxiliary subunit",
+    "stargazing",
+    "TARP gamma2",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Nakagawa, T."
+   ],
+   "resolution": 2.32,
+   "entities": [
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P19491",
+       "key": "UniProt|P19491"
+      }
+     ],
+     "type": "Protein",
+     "description": "Glutamate receptor 2"
+    },
+    {
+     "chains": "E,F,G,H",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O88602",
+       "key": "UniProt|O88602"
+      }
+     ],
+     "type": "Protein",
+     "description": "Voltage-dependent calcium channel gamma-2 subunit"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CL",
+     "description": "CHLORIDE ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "The open gate of the AMPA receptor forms a Ca 2+ binding site critical in regulating ion transport.",
+    "journal": "Nat.Struct.Mol.Biol.",
+    "DOI": "10.1038/s41594-024-01228-3",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "H"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "G"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "H",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "G",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8fy8": {
   "ref": {
    "title": "5-MeO-DMT-bound serotonin 1A (5-HT1A) receptor-Gi1 protein complex",
@@ -71831,12 +72333,12 @@
    ],
    "ligands": [
     {
-     "ligand_id": "PO4",
-     "description": "PHOSPHATE ION"
-    },
-    {
      "ligand_id": "HSM",
      "description": "HISTAMINE"
+    },
+    {
+     "ligand_id": "PO4",
+     "description": "PHOSPHATE ION"
     }
    ],
    "primary_citation": {
@@ -77231,16 +77733,16 @@
    ],
    "ligands": [
     {
-     "ligand_id": "Y01",
-     "description": "CHOLESTEROL HEMISUCCINATE"
+     "ligand_id": "JJI",
+     "description": "(4S,11S,18S)-4-[[(2,4-dinitrophenyl)disulfanyl]methyl]-11,18-dimethyl-6,13,20-trithia-3,10,17,22,23,24-hexazatetracyclo[17.2.1.1^{5,8}.1^{12,15}]tetracosa-1(21),5(24),7,12(23),14,19(22)-hexaene-2,9,16-trione"
     },
     {
      "ligand_id": "JIZ",
      "description": "(4~{S},11~{S},18~{S})-4,11-dimethyl-18-(sulfanylmethyl)-6,13,20-trithia-3,10,17,22,23,24-hexazatetracyclo[17.2.1.1^{5,8}.1^{12,15}]tetracosa-1(21),5(24),7,12(23),14,19(22)-hexaene-2,9,16-trione"
     },
     {
-     "ligand_id": "JJI",
-     "description": "(4S,11S,18S)-4-[[(2,4-dinitrophenyl)disulfanyl]methyl]-11,18-dimethyl-6,13,20-trithia-3,10,17,22,23,24-hexazatetracyclo[17.2.1.1^{5,8}.1^{12,15}]tetracosa-1(21),5(24),7,12(23),14,19(22)-hexaene-2,9,16-trione"
+     "ligand_id": "Y01",
+     "description": "CHOLESTEROL HEMISUCCINATE"
     }
    ],
    "primary_citation": {
@@ -90869,12 +91371,12 @@
    ],
    "ligands": [
     {
-     "ligand_id": "YHR",
-     "description": "reserpine"
-    },
-    {
      "ligand_id": "LNR",
      "description": "L-NOREPINEPHRINE"
+    },
+    {
+     "ligand_id": "YHR",
+     "description": "reserpine"
     }
    ],
    "primary_citation": {
@@ -91041,12 +91543,12 @@
    ],
    "ligands": [
     {
-     "ligand_id": "YHR",
-     "description": "reserpine"
-    },
-    {
      "ligand_id": "SRO",
      "description": "SEROTONIN"
+    },
+    {
+     "ligand_id": "YHR",
+     "description": "reserpine"
     }
    ],
    "primary_citation": {
@@ -98910,12 +99412,12 @@
    ],
    "ligands": [
     {
-     "ligand_id": "G1I",
-     "description": "(5R,6R)-6-(methylamino)-5,6,7,8-tetrahydronaphthalene-1,2,5-triol"
-    },
-    {
      "ligand_id": "GTP",
      "description": "GUANOSINE-5'-TRIPHOSPHATE"
+    },
+    {
+     "ligand_id": "G1I",
+     "description": "(5R,6R)-6-(methylamino)-5,6,7,8-tetrahydronaphthalene-1,2,5-triol"
     }
    ],
    "primary_citation": {
@@ -98969,28 +99471,16 @@
    "resolution": 3.3,
    "entities": [
     {
-     "chains": "R",
+     "chains": "A",
      "refs": [
       {
        "db": "UniProt",
-       "accession": "P07550",
-       "key": "UniProt|P07550"
+       "accession": "P63092",
+       "key": "UniProt|P63092"
       }
      ],
      "type": "Protein",
-     "description": "Beta-2 adrenergic receptor"
-    },
-    {
-     "chains": "G",
-     "refs": [
-      {
-       "db": "UniProt",
-       "accession": "P59768",
-       "key": "UniProt|P59768"
-      }
-     ],
-     "type": "Protein",
-     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
     },
     {
      "chains": "B",
@@ -99005,16 +99495,28 @@
      "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
     },
     {
-     "chains": "A",
+     "chains": "G",
      "refs": [
       {
        "db": "UniProt",
-       "accession": "P63092",
-       "key": "UniProt|P63092"
+       "accession": "P59768",
+       "key": "UniProt|P59768"
       }
      ],
      "type": "Protein",
-     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P07550",
+       "key": "UniProt|P07550"
+      }
+     ],
+     "type": "Protein",
+     "description": "Beta-2 adrenergic receptor"
     }
    ],
    "ligands": [
@@ -99078,28 +99580,16 @@
    "resolution": 3.3,
    "entities": [
     {
-     "chains": "R",
+     "chains": "A",
      "refs": [
       {
        "db": "UniProt",
-       "accession": "P07550",
-       "key": "UniProt|P07550"
+       "accession": "P63092",
+       "key": "UniProt|P63092"
       }
      ],
      "type": "Protein",
-     "description": "Beta-2 adrenergic receptor"
-    },
-    {
-     "chains": "G",
-     "refs": [
-      {
-       "db": "UniProt",
-       "accession": "P59768",
-       "key": "UniProt|P59768"
-      }
-     ],
-     "type": "Protein",
-     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
     },
     {
      "chains": "B",
@@ -99114,26 +99604,38 @@
      "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
     },
     {
-     "chains": "A",
+     "chains": "G",
      "refs": [
       {
        "db": "UniProt",
-       "accession": "P63092",
-       "key": "UniProt|P63092"
+       "accession": "P59768",
+       "key": "UniProt|P59768"
       }
      ],
      "type": "Protein",
-     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P07550",
+       "key": "UniProt|P07550"
+      }
+     ],
+     "type": "Protein",
+     "description": "Beta-2 adrenergic receptor"
     }
    ],
    "ligands": [
     {
-     "ligand_id": "G1I",
-     "description": "(5R,6R)-6-(methylamino)-5,6,7,8-tetrahydronaphthalene-1,2,5-triol"
-    },
-    {
      "ligand_id": "GTP",
      "description": "GUANOSINE-5'-TRIPHOSPHATE"
+    },
+    {
+     "ligand_id": "G1I",
+     "description": "(5R,6R)-6-(methylamino)-5,6,7,8-tetrahydronaphthalene-1,2,5-triol"
     }
    ],
    "primary_citation": {
@@ -99405,28 +99907,16 @@
    "resolution": 3.3,
    "entities": [
     {
-     "chains": "A",
+     "chains": "R",
      "refs": [
       {
        "db": "UniProt",
-       "accession": "P63092",
-       "key": "UniProt|P63092"
+       "accession": "P07550",
+       "key": "UniProt|P07550"
       }
      ],
      "type": "Protein",
-     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
-    },
-    {
-     "chains": "B",
-     "refs": [
-      {
-       "db": "UniProt",
-       "accession": "P62873",
-       "key": "UniProt|P62873"
-      }
-     ],
-     "type": "Protein",
-     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+     "description": "Beta-2 adrenergic receptor"
     },
     {
      "chains": "G",
@@ -99441,16 +99931,28 @@
      "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
     },
     {
-     "chains": "R",
+     "chains": "B",
      "refs": [
       {
        "db": "UniProt",
-       "accession": "P07550",
-       "key": "UniProt|P07550"
+       "accession": "P62873",
+       "key": "UniProt|P62873"
       }
      ],
      "type": "Protein",
-     "description": "Beta-2 adrenergic receptor"
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
     }
    ],
    "ligands": [
@@ -99564,12 +100066,12 @@
    ],
    "ligands": [
     {
-     "ligand_id": "GTP",
-     "description": "GUANOSINE-5'-TRIPHOSPHATE"
-    },
-    {
      "ligand_id": "G1I",
      "description": "(5R,6R)-6-(methylamino)-5,6,7,8-tetrahydronaphthalene-1,2,5-triol"
+    },
+    {
+     "ligand_id": "GTP",
+     "description": "GUANOSINE-5'-TRIPHOSPHATE"
     }
    ],
    "primary_citation": {
@@ -99623,28 +100125,16 @@
    "resolution": 3.6,
    "entities": [
     {
-     "chains": "R",
+     "chains": "A",
      "refs": [
       {
        "db": "UniProt",
-       "accession": "P07550",
-       "key": "UniProt|P07550"
+       "accession": "P63092",
+       "key": "UniProt|P63092"
       }
      ],
      "type": "Protein",
-     "description": "Beta-2 adrenergic receptor"
-    },
-    {
-     "chains": "G",
-     "refs": [
-      {
-       "db": "UniProt",
-       "accession": "P59768",
-       "key": "UniProt|P59768"
-      }
-     ],
-     "type": "Protein",
-     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
     },
     {
      "chains": "B",
@@ -99659,26 +100149,38 @@
      "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
     },
     {
-     "chains": "A",
+     "chains": "G",
      "refs": [
       {
        "db": "UniProt",
-       "accession": "P63092",
-       "key": "UniProt|P63092"
+       "accession": "P59768",
+       "key": "UniProt|P59768"
       }
      ],
      "type": "Protein",
-     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P07550",
+       "key": "UniProt|P07550"
+      }
+     ],
+     "type": "Protein",
+     "description": "Beta-2 adrenergic receptor"
     }
    ],
    "ligands": [
     {
-     "ligand_id": "G1I",
-     "description": "(5R,6R)-6-(methylamino)-5,6,7,8-tetrahydronaphthalene-1,2,5-triol"
-    },
-    {
      "ligand_id": "GTP",
      "description": "GUANOSINE-5'-TRIPHOSPHATE"
+    },
+    {
+     "ligand_id": "G1I",
+     "description": "(5R,6R)-6-(methylamino)-5,6,7,8-tetrahydronaphthalene-1,2,5-triol"
     }
    ],
    "primary_citation": {
@@ -99732,28 +100234,16 @@
    "resolution": 3.8,
    "entities": [
     {
-     "chains": "R",
+     "chains": "A",
      "refs": [
       {
        "db": "UniProt",
-       "accession": "P07550",
-       "key": "UniProt|P07550"
+       "accession": "P63092",
+       "key": "UniProt|P63092"
       }
      ],
      "type": "Protein",
-     "description": "Beta-2 adrenergic receptor"
-    },
-    {
-     "chains": "G",
-     "refs": [
-      {
-       "db": "UniProt",
-       "accession": "P59768",
-       "key": "UniProt|P59768"
-      }
-     ],
-     "type": "Protein",
-     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
     },
     {
      "chains": "B",
@@ -99768,26 +100258,38 @@
      "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
     },
     {
-     "chains": "A",
+     "chains": "G",
      "refs": [
       {
        "db": "UniProt",
-       "accession": "P63092",
-       "key": "UniProt|P63092"
+       "accession": "P59768",
+       "key": "UniProt|P59768"
       }
      ],
      "type": "Protein",
-     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P07550",
+       "key": "UniProt|P07550"
+      }
+     ],
+     "type": "Protein",
+     "description": "Beta-2 adrenergic receptor"
     }
    ],
    "ligands": [
     {
-     "ligand_id": "G1I",
-     "description": "(5R,6R)-6-(methylamino)-5,6,7,8-tetrahydronaphthalene-1,2,5-triol"
-    },
-    {
      "ligand_id": "GTP",
      "description": "GUANOSINE-5'-TRIPHOSPHATE"
+    },
+    {
+     "ligand_id": "G1I",
+     "description": "(5R,6R)-6-(methylamino)-5,6,7,8-tetrahydronaphthalene-1,2,5-triol"
     }
    ],
    "primary_citation": {
@@ -100113,12 +100615,12 @@
    ],
    "ligands": [
     {
-     "ligand_id": "G1I",
-     "description": "(5R,6R)-6-(methylamino)-5,6,7,8-tetrahydronaphthalene-1,2,5-triol"
-    },
-    {
      "ligand_id": "GTP",
      "description": "GUANOSINE-5'-TRIPHOSPHATE"
+    },
+    {
+     "ligand_id": "G1I",
+     "description": "(5R,6R)-6-(methylamino)-5,6,7,8-tetrahydronaphthalene-1,2,5-triol"
     }
    ],
    "primary_citation": {
@@ -111811,28 +112313,28 @@
    ],
    "ligands": [
     {
-     "ligand_id": "ZN",
-     "description": "ZINC ION"
-    },
-    {
-     "ligand_id": "CLR",
-     "description": "CHOLESTEROL"
-    },
-    {
-     "ligand_id": "OLA",
-     "description": "OLEIC ACID"
-    },
-    {
-     "ligand_id": "SPL",
-     "description": "OCTANOIC ACID (2-HYDROXY-1-HYDROXYMETHYL-HEPTADEC-3-ENYL)-AMIDE"
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
     },
     {
      "ligand_id": "NAG",
      "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
     },
     {
-     "ligand_id": "CA",
-     "description": "CALCIUM ION"
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "SPL",
+     "description": "OCTANOIC ACID (2-HYDROXY-1-HYDROXYMETHYL-HEPTADEC-3-ENYL)-AMIDE"
+    },
+    {
+     "ligand_id": "OLA",
+     "description": "OLEIC ACID"
+    },
+    {
+     "ligand_id": "ZN",
+     "description": "ZINC ION"
     }
    ],
    "primary_citation": {
@@ -111914,28 +112416,28 @@
    ],
    "ligands": [
     {
-     "ligand_id": "SPL",
-     "description": "OCTANOIC ACID (2-HYDROXY-1-HYDROXYMETHYL-HEPTADEC-3-ENYL)-AMIDE"
-    },
-    {
-     "ligand_id": "OLA",
-     "description": "OLEIC ACID"
-    },
-    {
-     "ligand_id": "CLR",
-     "description": "CHOLESTEROL"
-    },
-    {
-     "ligand_id": "NAG",
-     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+     "ligand_id": "ZN",
+     "description": "ZINC ION"
     },
     {
      "ligand_id": "CA",
      "description": "CALCIUM ION"
     },
     {
-     "ligand_id": "ZN",
-     "description": "ZINC ION"
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "OLA",
+     "description": "OLEIC ACID"
+    },
+    {
+     "ligand_id": "SPL",
+     "description": "OCTANOIC ACID (2-HYDROXY-1-HYDROXYMETHYL-HEPTADEC-3-ENYL)-AMIDE"
     }
    ],
    "primary_citation": {
@@ -112017,16 +112519,16 @@
    ],
    "ligands": [
     {
-     "ligand_id": "NAG",
-     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+     "ligand_id": "ZN",
+     "description": "ZINC ION"
     },
     {
      "ligand_id": "CLR",
      "description": "CHOLESTEROL"
     },
     {
-     "ligand_id": "ZN",
-     "description": "ZINC ION"
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
     }
    ],
    "primary_citation": {
@@ -112112,12 +112614,12 @@
      "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
     },
     {
-     "ligand_id": "ZN",
-     "description": "ZINC ION"
-    },
-    {
      "ligand_id": "CLR",
      "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "ZN",
+     "description": "ZINC ION"
     }
    ],
    "primary_citation": {
@@ -113133,6 +113635,106 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8wu1": {
+  "ref": {
+   "title": "Cryo-EM structure of CB1-beta-arrestin1 complex",
+   "first_published": "2024-03-20",
+   "keywords": [
+    "cannabinoid receptor",
+    "arrestin",
+    "biased signal",
+    "class A GPCR",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Liao, Y.",
+    "Zhang, H.",
+    "Shen, Q.",
+    "Cai, C."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P17870",
+       "key": "UniProt|P17870"
+      }
+     ],
+     "type": "Protein",
+     "description": "Beta-arrestin-1"
+    },
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "Fab30 heavy chain"
+    },
+    {
+     "chains": "L",
+     "refs": [],
+     "type": "Protein",
+     "description": "Fab30 light chain"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P21554",
+       "key": "UniProt|P21554"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P30518",
+       "key": "UniProt|P30518"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cannabinoid receptor 1,Vasopressin V2 receptor"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "KCA",
+     "description": "methyl N-{1-[(4-fluorophenyl)methyl]-1H-indazole-3-carbonyl}-3-methyl-L-valinate"
+    }
+   ],
+   "primary_citation": {
+    "title": "Snapshot of the cannabinoid receptor 1-arrestin complex unravels the biased signaling mechanism.",
+    "journal": "Cell",
+    "DOI": "10.1016/j.cell.2023.11.017",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -124329,6 +124931,117 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8xzf": {
+  "ref": {
+   "title": "Cryo-EM structure of the WN561-bound human APLNR-Gi complex",
+   "first_published": "2024-03-20",
+   "keywords": [
+    "APLNR",
+    "Class A GPCR",
+    "Synthetic peptide",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wang, W.",
+    "Ji, S.",
+    "Zhang, Y."
+   ],
+   "resolution": 3.0,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P35414",
+       "key": "UniProt|P35414"
+      }
+     ],
+     "type": "Protein",
+     "description": "Apelin receptor"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "L",
+     "refs": [],
+     "type": "Protein",
+     "description": "WN561"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure-based design of non-hypertrophic apelin receptor modulator.",
+    "journal": "Cell",
+    "DOI": "10.1016/j.cell.2024.02.004",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8xzg": {
   "ref": {
    "title": "Cryo-EM structure of the [Pyr1]-apelin-13-bound human APLNR-Gi complex",
@@ -124407,6 +125120,118 @@
      ],
      "type": "Protein",
      "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure-based design of non-hypertrophic apelin receptor modulator.",
+    "journal": "Cell",
+    "DOI": "10.1016/j.cell.2024.02.004",
+    "year": "2024"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8xzi": {
+  "ref": {
+   "title": "Cryo-EM structure of the CMF-019-bound human APLNR-Gi complex",
+   "first_published": "2024-03-20",
+   "keywords": [
+    "APLNR",
+    "CMF-019",
+    "Class A GPCR",
+    "G-protein-biased small molecule agonist",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wang, W.",
+    "Ji, S.",
+    "Zhang, Y."
+   ],
+   "resolution": 2.7,
+   "entities": [
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P35414",
+       "key": "UniProt|P35414"
+      }
+     ],
+     "type": "Protein",
+     "description": "Apelin receptor"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1D5N",
+     "description": "(3~{S})-5-methyl-3-[[1-pentan-3-yl-2-(thiophen-2-ylmethyl)benzimidazol-5-yl]carbonylamino]hexanoic acid"
     }
    ],
    "primary_citation": {
