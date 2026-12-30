@@ -3,7 +3,7 @@
 
   mempro/web.pdb        the atomistic protein in MemPrO's frame (superposed on MemPrO's oriented coarse-grained
                         backbone, as Mol* draws no cartoon from beads) and the two membrane planes as DUM beads (the
-                        two surfaces of a curved membrane, MemPrO -c)
+                        two surfaces of a curved membrane, MemPrO -c; four planes for two membranes, -dm)
   memprod/web.pdb       the same protein and MemPrOD's phosphate surfaces (DUM, one residue per bead, chain M);
   memprod/web-deformation.json
                         per bead: the change in local leaflet height from the far field, mapped to 0-1
@@ -485,17 +485,24 @@ def build_views(key, entry, prepared, oriented, info, deformations, system, refe
     if not m:
         raise ValueError(f'no membrane thickness in {info}')
     half = float(m.group(1)) / 2
+    membranes = [(0.0, half)]                             # (centre, half-thickness)
+    apart = re.search(r'Iter-Membrane distance[^:]*:\s*([\d.]+)', open(info).read())
+    if apart and float(apart.group(1)):                   # MemPrO -dm: the inner membrane below, the outer above
+        outer = re.search(r'Outer Membrane Thickness[^:]*:\s*([\d.]+)', open(info).read())
+        membranes = [(-float(apart.group(1)) / 2, half), (float(apart.group(1)) / 2, float(outer.group(1)) / 2)]
+        report['membranes'] = 2
     gx, gy = np.meshgrid(np.arange(lo[0], hi[0] + 1e-6, GRID), np.arange(lo[1], hi[1] + 1e-6, GRID))
     plane = np.c_[gx.ravel(), gy.ravel()]
     near = cKDTree(pxyz[:, :2]).query(plane)[0] < 2.0     # leave a hole where the protein crosses
-    if any(bend):                                         # only where it crosses this surface, which rises past the rest
+    around = any(bend) or len(membranes) > 1
+    if around:                                            # only where it crosses this surface, not wherever it is above
         near = np.zeros(len(plane), bool)
         solid = cKDTree(pxyz)
     text, n = prot_ref, 0
-    for z, ch in ((half, 'U'), (-half, 'L')):
+    for z, ch in [(c + s * h, ch) for c, h in membranes for s, ch in ((1, 'U'), (-1, 'L'))]:
         sheet = np.c_[plane, curved.surface(plane, z, bend)]
         keep = ~near & np.isfinite(sheet[:, 2])
-        if any(bend):
+        if around:
             keep[keep] = solid.query(sheet[keep])[0] > 4.0
         for p in sheet[keep]:
             n += 1
@@ -506,19 +513,20 @@ def build_views(key, entry, prepared, oriented, info, deformations, system, refe
     # MemPrOD: the deformed surfaces, coloured by the change in leaflet height from the far field
     dum = np.array([xyz(l) for l in atoms(deformations) if l[17:21].strip() == 'DUM'])
     rise = curved.height(dum, bend)                       # z in a flat membrane
-    mid = rise.mean()
-    for _ in range(5):
-        mid = (np.median(rise[rise > mid]) + np.median(rise[rise <= mid])) / 2
     dist = cKDTree(pxyz).query(dum)[0]
-    far = {}
-    for upper in (True, False):
-        sel = (rise > mid) == upper
-        bulk = sel & (dist > 25)
-        far[upper] = float(np.median(rise[bulk if bulk.any() else sel]))
+    changes = np.zeros(len(dum))                          # > 0: thicker
+    which = np.argmin([np.abs(rise - c) for c, _ in membranes], axis=0)
+    for k in range(len(membranes)):
+        own = which == k
+        mid = rise[own].mean()
+        for _ in range(5):
+            mid = (np.median(rise[own & (rise > mid)]) + np.median(rise[own & (rise <= mid)])) / 2
+        for way in (1, -1):
+            sel = own & ((rise > mid) == (way > 0))
+            bulk = sel & (dist > 25)
+            changes[sel] = way * (rise[sel] - np.median(rise[bulk if bulk.any() else sel]))
     text, values = prot_ref, []
-    for i, p in enumerate(dum, 1):
-        upper = bool(rise[i - 1] > mid)
-        change = (rise[i - 1] - far[upper]) if upper else (far[upper] - rise[i - 1])   # > 0: thicker
+    for i, (p, change) in enumerate(zip(dum, changes), 1):
         values.append({'auth_asym_id': 'M', 'auth_seq_id': i,
                        'value': round(float(np.clip(0.5 + change / (2 * DEFORM_RANGE), 0, 1)), 3)})
         text += line(i, 'DUM', 'DUM', 'M', i, p @ r1 + t1, change)
