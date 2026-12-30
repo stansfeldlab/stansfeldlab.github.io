@@ -87513,6 +87513,81 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "7kgv": {
+  "ref": {
+   "title": "Crystal structure of sodium-coupled neutral amino acid transporter SLC38A9 in the N-terminal plugged form",
+   "first_published": "2020-12-23",
+   "keywords": [
+    "SLC38A9",
+    "MEMBRANE PROTEIN",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Lei, H.",
+    "Mu, X.",
+    "Hattne, J.",
+    "Gonen, T."
+   ],
+   "resolution": 3.4,
+   "entities": [
+    {
+     "chains": "E,F",
+     "refs": [],
+     "type": "Protein",
+     "description": "Monoclonal antibody Fab light chain"
+    },
+    {
+     "chains": "C,D",
+     "refs": [],
+     "type": "Protein",
+     "description": "Monoclonal antibody Fab heavy chain"
+    },
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q08BA4",
+       "key": "UniProt|Q08BA4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium-coupled neutral amino acid transporter 9"
+    }
+   ],
+   "primary_citation": {
+    "title": "A conformational change in the N terminus of SLC38A9 signals mTORC1 activation.",
+    "journal": "Structure",
+    "DOI": "10.1016/j.str.2020.11.014",
+    "year": "2021"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "7khm": {
   "ref": {
    "title": "Crystal structure of hDHHS20 bound to palmitoyl CoA",
