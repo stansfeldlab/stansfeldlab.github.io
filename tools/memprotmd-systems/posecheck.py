@@ -12,7 +12,7 @@ info_rank_1.txt:
              MAX_EXCESS. A pose that moved to an energy as good is accepted. Turning the protein over (sidedness)
              does not count as moving: sidecheck.py looks after that.
   tilt       with or without a reference: with at least MIN_HELICES hydrophobic helices, their common axis should be
-             within MAX_TILT of the membrane normal.
+             within MAX_TILT of the membrane normal; in a curved membrane (MemPrO -c), of the normal at each helix.
   symmetry   with or without a reference: the rotation axis that relates two identical chains should be within
              MAX_AXIS of the membrane normal or, for an antiparallel dimer, of the membrane plane.
   deformed   helical proteins, where MemPrOD's Energy.txt is beside the pose (Deformations/): its contact energy per
@@ -49,6 +49,9 @@ import re
 import sys
 
 import numpy as np
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'memprotmd-weekly'))
+import curved  # noqa: E402
 
 MAX_ANGLE = 15.0      # deg
 MAX_SHIFT = 7.0       # A
@@ -105,8 +108,9 @@ def deformed_contact(oriented, info):
     return float(contact.group(1)) / residues if contact else None
 
 
-def helix_axes(xyz, names):
-    """Unit axis of the most hydrophobic WINDOW residues of every hydrophobic helix that long."""
+def helix_axes(xyz, names, curvature=(0.0, 0.0)):
+    """Unit axis of the most hydrophobic WINDOW residues of every hydrophobic helix that long. In a curved membrane each
+    is turned as the membrane's normal at the helix is turned onto z."""
     n = len(xyz)
     step = np.linalg.norm(np.diff(xyz, axis=0), axis=1)
     turn3, turn4 = (np.linalg.norm(xyz[k:] - xyz[:-k], axis=1) for k in (3, 4))
@@ -115,7 +119,7 @@ def helix_axes(xyz, names):
     for i in range(n - 4):
         if 3.8 < turn3[i] < 6.3 and 4.8 < turn4[i] < 7.4 and (step[i:i + 4] < 4.6).all():
             helical[i:i + 5] = True
-    axes, i = [], 0
+    axes, centres, i = [], [], 0
     while i < n:
         j = i
         if helical[i]:
@@ -127,7 +131,13 @@ def helix_axes(xyz, names):
                 if max(mean) >= 1:
                     v = xyz[k + WINDOW - 4:k + WINDOW].mean(0) - xyz[k:k + 4].mean(0)
                     axes.append(v / np.linalg.norm(v))
+                    centres.append(xyz[k:k + WINDOW].mean(0))
         i = j + 1
+    if axes and any(curvature):
+        for i, n in enumerate(curved.normals(centres, curvature)):
+            c = np.cross(n, [0, 0, 1.0])
+            k = np.array([[0, -c[2], c[1]], [c[2], 0, -c[0]], [-c[1], c[0], 0]])
+            axes[i] = (np.eye(3) + k + k @ k / (1 + n[2])) @ axes[i]
     return np.array(axes).reshape(-1, 3)
 
 
@@ -186,9 +196,11 @@ def moved(ref, xyz):
 def check(oriented, info, reference=None):
     xyz, names = read_beads(oriented)
     energy, residues = read_info(info)
-    axes = helix_axes(xyz, names)
+    curvature = curved.curvature(info)
+    axes = helix_axes(xyz, names, curvature)
     record = {'ok': True, 'reasons': [], 'energy': energy, 'membrane_residues': residues, 'helices': len(axes),
-              'helix_tilt_deg': round(tilt(axes), 1) if len(axes) else None, 'reference': None}
+              'helix_tilt_deg': round(tilt(axes), 1) if len(axes) else None, 'reference': None,
+              'curvature': list(curvature)}
     if len(axes) >= MIN_HELICES and record['helix_tilt_deg'] > MAX_TILT:
         record['reasons'].append(f"{len(axes)} helices tilted {record['helix_tilt_deg']} deg (over {MAX_TILT:g})")
     symmetry = symmetry_axis(oriented)
