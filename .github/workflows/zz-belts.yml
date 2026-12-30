@@ -1,0 +1,16 @@
+name: zz two belts
+on:
+  push:
+    branches: [two-belts]
+permissions:
+  contents: read
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: '3.12'}
+      - run: pip install --quiet numpy gemmi==0.7.5 && python zz/belts.py
+        env: {OPENBLAS_NUM_THREADS: 1}
