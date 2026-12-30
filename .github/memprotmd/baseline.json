@@ -74922,6 +74922,104 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "7pyr": {
+  "ref": {
+   "title": "Crystal structure of the adenosine A2A receptor (A2A-PSB1-bRIL) in complex with preladenant conjugate PSB-2115",
+   "first_published": "2022-03-02",
+   "keywords": [
+    "GPCR",
+    "MEMBRANE PROTEIN",
+    "A2A",
+    "G protein-coupled receptor",
+    "adenosine receptor",
+    "preladenant"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Claff, T.",
+    "Klapschinski, T.A.",
+    "Tiruttani Subhramanyam, U.K.",
+    "Vaassen, V.J.",
+    "Schlegel, J.G.",
+    "Vielmuth, C.",
+    "Voss, J.H.",
+    "Labahn, J.",
+    "Muller, C.E."
+   ],
+   "resolution": 2.6,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABE7",
+       "key": "UniProt|P0ABE7"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P29274",
+       "key": "UniProt|P29274"
+      }
+     ],
+     "type": "Protein",
+     "description": "Adenosine receptor A2a,Soluble cytochrome b562,Adenosine receptor A2a"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "8IM",
+     "description": "2-[2-[2-[2-[2-[2-[4-[4-[2-[7-azanyl-4-(furan-2-yl)-3,5,6,8,10,11-hexazatricyclo[7.3.0.0^{2,6}]dodeca-1(9),2,4,7,11-pentaen-10-yl]ethyl]piperazin-1-yl]phenoxy]ethanoylamino]ethoxy]ethoxy]ethoxy]ethoxy]-~{N}-[5-[2,2-bis(fluoranyl)-4,6,10,12-tetramethyl-1,3-diaza-2$l^{4}-boratricyclo[7.3.0.0^{3,7}]dodeca-4,6,9,11-tetraen-8-yl]pentyl]ethanamide"
+    },
+    {
+     "ligand_id": "OLA",
+     "description": "OLEIC ACID"
+    },
+    {
+     "ligand_id": "PEG",
+     "description": "DI(HYDROXYETHYL)ETHER"
+    },
+    {
+     "ligand_id": "OLC",
+     "description": "(2R)-2,3-dihydroxypropyl (9Z)-octadec-9-enoate"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Single Stabilizing Point Mutation Enables High-Resolution Co-Crystal Structures of the Adenosine A 2A Receptor with Preladenant Conjugates.",
+    "journal": "Angew.Chem.Int.Ed.Engl.",
+    "DOI": "10.1002/anie.202115545",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "7pzf": {
   "ref": {
    "title": "Crystal structure of the OmpK36 TD insertion chimera from Klebsiella pneumonia",
@@ -93547,6 +93645,192 @@
     "type": "membrane spanning",
     "tm_alpha": 0,
     "tm_beta": 19,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7vd6": {
+  "ref": {
+   "title": "Structure of S1M1-type FCPII complex from diatom",
+   "first_published": "2022-03-02",
+   "keywords": [
+    "Photosystem",
+    "PSII",
+    "ELECTRON TRANSPORT"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Nagao, R.",
+    "Kato, K.",
+    "Akita, F.",
+    "Miyazaki, N.",
+    "Shen, J.R."
+   ],
+   "resolution": 2.8,
+   "entities": [
+    {
+     "chains": "21",
+     "refs": [],
+     "type": "Protein",
+     "description": "Fcpb7, Fucoxanthin chlorophyll a/c-binding protein"
+    },
+    {
+     "chains": "20",
+     "refs": [],
+     "type": "Protein",
+     "description": "Fcpb6, Fucoxanthin chlorophyll a/c-binding protein"
+    },
+    {
+     "chains": "19",
+     "refs": [],
+     "type": "Protein",
+     "description": "Fcpb5, Fucoxanthin chlorophyll a/c-binding protein"
+    },
+    {
+     "chains": "17",
+     "refs": [],
+     "type": "Protein",
+     "description": "Fcpb4, Fucoxanthin chlorophyll a/c-binding protein"
+    },
+    {
+     "chains": "16",
+     "refs": [],
+     "type": "Protein",
+     "description": "Fcpb3, Fucoxanthin chlorophyll a/c-binding protein"
+    },
+    {
+     "chains": "12",
+     "refs": [],
+     "type": "Protein",
+     "description": "Fcpb2, Fucoxanthin chlorophyll a/c-binding protein"
+    },
+    {
+     "chains": "11,13,14,15,18",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A679BXP6",
+       "key": "UniProt|A0A679BXP6"
+      }
+     ],
+     "type": "Protein",
+     "description": "Chlorophyll a/b-binding protein"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CLA",
+     "description": "CHLOROPHYLL A"
+    },
+    {
+     "ligand_id": "KC1",
+     "description": "Chlorophyll c1"
+    },
+    {
+     "ligand_id": "A86",
+     "description": "(3S,3'S,5R,5'R,6S,6'R,8'R)-3,5'-dihydroxy-8-oxo-6',7'-didehydro-5,5',6,6',7,8-hexahydro-5,6-epoxy-beta,beta-caroten-3'-\nyl acetate"
+    },
+    {
+     "ligand_id": "LMG",
+     "description": "1,2-DISTEAROYL-MONOGALACTOSYL-DIGLYCERIDE"
+    },
+    {
+     "ligand_id": "UNL",
+     "description": "Unknown ligand"
+    },
+    {
+     "ligand_id": "DD6",
+     "description": "(3S,3'R,5R,6S,7cis)-7',8'-didehydro-5,6-dihydro-5,6-epoxy-beta,beta-carotene-3,3'-diol"
+    },
+    {
+     "ligand_id": "SQD",
+     "description": "1,2-DI-O-ACYL-3-O-[6-DEOXY-6-SULFO-ALPHA-D-GLUCOPYRANOSYL]-SN-GLYCEROL"
+    },
+    {
+     "ligand_id": "LHG",
+     "description": "1,2-DIPALMITOYL-PHOSPHATIDYL-GLYCEROLE"
+    },
+    {
+     "ligand_id": "LMU",
+     "description": "DODECYL-ALPHA-D-MALTOSIDE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for different types of hetero-tetrameric light-harvesting complexes in a diatom PSII-FCPII supercomplex",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-022-29294-5",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "12"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "16"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "19"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "20"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "21"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "12",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "16",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "19",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "20",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "21",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
     "source": "screen"
    }
   ],
