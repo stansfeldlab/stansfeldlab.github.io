@@ -59004,6 +59004,104 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "7ewp": {
+  "ref": {
+   "title": "Cryo-EM structure of human GPR158 in complex with RGS7-Gbeta5 in a 2:1:1 ratio",
+   "first_published": "2021-12-01",
+   "keywords": [
+    "GPCR",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Kim, Y.",
+    "Jeong, E.",
+    "Jeong, J.",
+    "Cho, Y."
+   ],
+   "resolution": 4.3,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q5T848",
+       "key": "UniProt|Q5T848"
+      }
+     ],
+     "type": "Protein",
+     "description": "Probable G-protein coupled receptor 158"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O14775",
+       "key": "UniProt|O14775"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein subunit beta-5"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P49802",
+       "key": "UniProt|P49802"
+      }
+     ],
+     "type": "Protein",
+     "description": "Regulator of G-protein signaling 7"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure of the class C orphan GPCR GPR158 in complex with RGS7-G beta 5.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-021-27147-1",
+    "year": "2021"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "7ezc": {
   "ref": {
    "title": "Adenosine A2a receptor mutant-I92N",
