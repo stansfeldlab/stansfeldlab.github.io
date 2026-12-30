@@ -13,8 +13,7 @@ jobs:
       max-parallel: 5
       matrix:
         include:
-          - {id: 7vcf, mt: "-la off", build: 0}
-          - {id: 7vcf, mt: "-la off -ng 60 -ni 200", build: 0}
+          - {id: 7vcf, mt: "-la off -ng 60 -ni 200", build: 1}
     defaults:
       run:
         shell: bash -el {0}
