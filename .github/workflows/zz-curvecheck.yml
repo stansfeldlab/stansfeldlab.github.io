@@ -4,6 +4,7 @@ on:
     branches: [curve-check]
 permissions:
   contents: read
+  actions: read
 jobs:
   c:
     runs-on: ubuntu-latest
