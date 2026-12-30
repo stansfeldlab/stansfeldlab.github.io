@@ -82440,6 +82440,158 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "7sl8": {
+  "ref": {
+   "title": "CryoEM structure of SGLT1 at 3.4 A resolution",
+   "first_published": "2021-12-15",
+   "keywords": [
+    "transporter",
+    "TRANSPORT PROTEIN-IMMUNE SYSTEM complex",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Qu, Q.",
+    "Han, L.",
+    "Panova, O.",
+    "Feng, L.",
+    "Skiniotis, G."
+   ],
+   "resolution": 3.4,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [],
+     "type": "Protein",
+     "description": "nanobody Nb1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P13866",
+       "key": "UniProt|P13866"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium/glucose cotransporter 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure and mechanism of the SGLT family of glucose transporters.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-021-04211-w",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 14,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7sla": {
+  "ref": {
+   "title": "CryoEM structure of SGLT1 at 3.15 Angstrom resolution",
+   "first_published": "2021-12-15",
+   "keywords": [
+    "Membrane transporter",
+    "TRANSPORT PROTEIN-IMMUNE SYSTEM complex",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Qu, Q.",
+    "Han, L.",
+    "Panova, O.",
+    "Feng, L.",
+    "Skiniotis, G."
+   ],
+   "resolution": 3.15,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P13866",
+       "key": "UniProt|P13866"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium/glucose cotransporter 1"
+    },
+    {
+     "chains": "B",
+     "refs": [],
+     "type": "Protein",
+     "description": "nanobody Nb1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "Y01",
+     "description": "CHOLESTEROL HEMISUCCINATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure and mechanism of the SGLT family of glucose transporters.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-021-04211-w",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 14,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "7spt": {
   "ref": {
    "title": "Crystal structure of exofacial state human glucose transporter GLUT3",
@@ -84059,12 +84211,6 @@
    "resolution": 3.9,
    "entities": [
     {
-     "chains": "B",
-     "refs": [],
-     "type": "Protein",
-     "description": "Cystic fibrosis transmembrane conductance regulator"
-    },
-    {
      "chains": "A",
      "refs": [
       {
@@ -84073,6 +84219,12 @@
        "key": "UniProt|P13569"
       }
      ],
+     "type": "Protein",
+     "description": "Cystic fibrosis transmembrane conductance regulator"
+    },
+    {
+     "chains": "B",
+     "refs": [],
      "type": "Protein",
      "description": "Cystic fibrosis transmembrane conductance regulator"
     }
@@ -96474,6 +96626,103 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7vsi": {
+  "ref": {
+   "title": "Structure of human SGLT2-MAP17 complex bound with empagliflozin",
+   "first_published": "2021-12-15",
+   "keywords": [
+    "glucose transporter",
+    "SGLT2",
+    "SGLT",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Chen, L.",
+    "Niu, Y.",
+    "Liu, R."
+   ],
+   "resolution": 2.95,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q13113",
+       "key": "UniProt|Q13113"
+      }
+     ],
+     "type": "Protein",
+     "description": "PDZK1-interacting protein 1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P31639",
+       "key": "UniProt|P31639"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium/glucose cotransporter 2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PLM",
+     "description": "PALMITIC ACID"
+    },
+    {
+     "ligand_id": "7R3",
+     "description": "(2S,3R,4R,5S,6R)-2-[4-chloranyl-3-[[4-[(3S)-oxolan-3-yl]oxyphenyl]methyl]phenyl]-6-(hydroxymethyl)oxane-3,4,5-triol"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of inhibition of the human SGLT2-MAP17 glucose transporter.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-021-04212-9",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 14,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
     "tm_beta": 0,
     "source": "screen"
    }
