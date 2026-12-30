@@ -67594,6 +67594,85 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "6xlp": {
+  "ref": {
+   "title": "Structure of the essential inner membrane lipopolysaccharide-PbgA complex",
+   "first_published": "2020-08-26",
+   "keywords": [
+    "lipopolysaccharide",
+    "LPS; membrane protein",
+    "LIPID BINDING PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Payandeh, J.",
+    "Clairefeuille, T."
+   ],
+   "resolution": 2.0,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0AD27",
+       "key": "UniProt|P0AD27"
+      }
+     ],
+     "type": "Protein",
+     "description": "LPS binding protein"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "SO4",
+     "description": "SULFATE ION"
+    },
+    {
+     "ligand_id": "OLB",
+     "description": "(2S)-2,3-dihydroxypropyl (9Z)-octadec-9-enoate"
+    },
+    {
+     "ligand_id": "PG4",
+     "description": "TETRAETHYLENE GLYCOL"
+    },
+    {
+     "ligand_id": "3PE",
+     "description": "1,2-Distearoyl-sn-glycerophosphoethanolamine"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure of the essential inner membrane lipopolysaccharide-PbgA complex.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-020-2597-x",
+    "year": "2020"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "6ye4": {
   "ref": {
    "title": "Structure of ExbB pentamer from Serratia marcescens by single particle cryo electron microscopy",
