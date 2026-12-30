@@ -10,6 +10,8 @@ name: MemProtMD systems
 # ready_source 'cif' is for a new entry, not yet on the site (memprotmd-weekly.yml): ready.pdb is made from the
 # deposited CIF (tools/memprotmd-ready/from_cif.py), only the DPPC build is made, and the entry is assembled against
 # the prepared protein in MemPrO's frame, as there is no MemProtMD snapshot.
+# A new helical entry runs MemPrO with -c, which bends the membrane only where a flat one does not fit the protein (the weekly
+# check does the same: tools/memprotmd-weekly/curved.py); MemPrOD and CCD2MD then use the curved membrane.
 # A beta-barrel (the site's topology group 'beta', or listed in barrel_ids) runs MemPrO from its outer-membrane
 # thickness (-mp -mt 24) in every build (both are built from MemPrO's prediction): with CCD2MD's MemPrO search, 279 of
 # 316 calibration barrels passed the insertion rule from MemPrO's default of 28 A and 301 from 24 A (run 51025814532).
@@ -189,6 +191,7 @@ jobs:
                   if os.environ['READY_SOURCE'] != 'cif':
                       raise SystemExit(f'{i} crosses two membranes: build it with ready_source cif')
               if os.environ['READY_SOURCE'] == 'cif':
+                  mp = mp or '-c'        # MemPrO bends the membrane only where a flat one does not fit the protein
                   # a new entry: no Oxford storage, no entry record for a physiological preset; DPPC only
                   builds.append({'id': i, 'storage': '', 'membrane': 'dppc', 'expect_flip': '', 'mempro': mp,
                                  'strands': strands.get(i, '') if mp == '-mt 24' else ''})
@@ -291,6 +294,7 @@ jobs:
             tools/ccd2md-test
             tools/memprotmd-layout
             tools/memprotmd-views
+            tools/memprotmd-weekly/curved.py
             tools/memprotmd-systems
             tools/memprotmd-ready
             tools/memprotmd-assemble
@@ -455,7 +459,7 @@ jobs:
             return "$code"
           }
           : > command.txt
-          case "$MEMPRO_EXTRA" in ""|"-mt 24"|"-dm -mt_o 24"|"-dm -mt_o 28") ;; *) echo "::error::unexpected MemPrO options $MEMPRO_EXTRA"; exit 1;; esac
+          case "$MEMPRO_EXTRA" in ""|-c|"-mt 24"|"-dm -mt_o 24"|"-dm -mt_o 28") ;; *) echo "::error::unexpected MemPrO options $MEMPRO_EXTRA"; exit 1;; esac
           mp=${MEMPRO_EXTRA:+-mp $MEMPRO_EXTRA}      # a beta-barrel (-mt 24) or two membranes (-dm)
           given="$GITHUB_WORKSPACE/plan/pose/$ID"      # the pose the weekly check accepted, if any: used as it is
           mz=                                       # martinize2's output for this protein, where it was kept
@@ -649,6 +653,7 @@ jobs:
           sparse-checkout: |
             tools/memprotmd-layout
             tools/memprotmd-views
+            tools/memprotmd-weekly/curved.py
             tools/memprotmd-systems
       - uses: actions/setup-python@v5
         with:

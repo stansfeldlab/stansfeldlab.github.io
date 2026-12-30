@@ -47,6 +47,7 @@ sys.path.insert(0, os.path.join(HERE, '..', 'memprotmd-layout'))
 sys.path.insert(0, os.path.join(HERE, '..', 'memprotmd-views'))
 import layout  # noqa: E402
 import web_views  # noqa: E402
+import curved  # noqa: E402  (on the path since web_views)
 
 AA_MDP = ['em.mdp', '10ns-pr-membrane.mdp', '500ns-membrane.mdp']
 FORCEFIELD = 'charmm36-ccd2md.ff'
@@ -251,6 +252,9 @@ def main():
                                           '(ffbonded_combined.itp cut to the parameters the system uses)'}
         if name == 'ccd2md/dppc' and ' -dm ' in builds[name]['command'].splitlines()[-1] + ' ':
             meta['membrane']['membranes'] = 2          # two bilayers (lists/double.tsv)
+        if name == 'ccd2md/dppc' and any(curved.curvature(os.path.join(rank, 'info_rank_1.txt'))):
+            # MemPrO -c: 1/A along x and y, above 0 where the membrane falls away from the protein's axis (+z up)
+            meta['membrane']['curvature'] = list(curved.curvature(os.path.join(rank, 'info_rank_1.txt')))
         if name == 'ccd2md/dppc':
             meta['membrane'].update(leaflets={'upper': 'DPPC:1', 'lower': 'DPPC:1'},
                                     built_lipids=report['ccd2md_dppc']['lipid_molecules'])

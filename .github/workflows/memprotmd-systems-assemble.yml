@@ -45,6 +45,7 @@ jobs:
           sparse-checkout: |
             tools/memprotmd-layout
             tools/memprotmd-views
+            tools/memprotmd-weekly/curved.py
             tools/memprotmd-systems
       - uses: actions/setup-python@v5
         with:
