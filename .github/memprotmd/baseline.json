@@ -62769,6 +62769,72 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "6kkk": {
+  "ref": {
+   "title": "Crystal structure of Drug:Proton Antiporter-1 (DHA1) Family SotB, in the inward open conformation (H115A mutant)",
+   "first_published": "2020-07-29",
+   "keywords": [
+    "MFS Transporter",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Xiao, Q.J.",
+    "Deng, D."
+   ],
+   "resolution": 3.5,
+   "entities": [
+    {
+     "chains": "A,B,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P31122",
+       "key": "UniProt|P31122"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sugar efflux transporter"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "BNG",
+     "description": "nonyl beta-D-glucopyranoside"
+    }
+   ],
+   "primary_citation": {
+    "title": "Visualizing the nonlinear changes of a drug-proton antiporter from inward-open to occluded state.",
+    "journal": "Biochem.Biophys.Res.Commun.",
+    "DOI": "10.1016/j.bbrc.2020.11.096",
+    "year": "2021"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "6lm1": {
   "ref": {
    "title": "The crystal structure of cyanorhodopsin (CyR) N4075R from cyanobacteria Tolypothrix sp. NIES-4075",
@@ -66833,6 +66899,325 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "6wm5": {
+  "ref": {
+   "title": "Structure of a phosphatidylinositol-phosphate synthase (PIPS) from Mycobacterium kansasii",
+   "first_published": "2020-05-27",
+   "keywords": [
+    "CDP-alcohol phosphotransferase",
+    "Structural Genomics",
+    "PSI-Biology",
+    "New York Consortium on Membrane Protein Structure",
+    "NYCOMPS",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Belcher Dufrisne, M.",
+    "Jorge, C.D.",
+    "Timoteo, C.G.",
+    "Petrou, V.I.",
+    "Ashraf, K.U.",
+    "Banerjee, S.",
+    "Clarke, O.B.",
+    "Santos, H.",
+    "Mancia, F.",
+    "New York Consortium on Membrane Protein Structure (NYCOMPS)"
+   ],
+   "resolution": 1.961,
+   "entities": [
+    {
+     "chains": "A,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O27985",
+       "key": "UniProt|O27985"
+      },
+      {
+       "db": "UniProt",
+       "accession": "U5WZP7",
+       "key": "UniProt|U5WZP7"
+      }
+     ],
+     "type": "Protein",
+     "description": "AfCTD-Phosphatidylinositol-phosphate synthase (PIPS) fusion"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "FLC",
+     "description": "CITRATE ANION"
+    },
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    },
+    {
+     "ligand_id": "PO4",
+     "description": "PHOSPHATE ION"
+    },
+    {
+     "ligand_id": "TCE",
+     "description": "3,3',3''-phosphanetriyltripropanoic acid"
+    },
+    {
+     "ligand_id": "GOL",
+     "description": "GLYCEROL"
+    },
+    {
+     "ligand_id": "XP4",
+     "description": "1,2-DIMYRISTOYL-SN-GLYCERO-3-PHOSPHATE"
+    },
+    {
+     "ligand_id": "8K6",
+     "description": "Octadecane"
+    },
+    {
+     "ligand_id": "OLC",
+     "description": "(2R)-2,3-dihydroxypropyl (9Z)-octadec-9-enoate"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural and Functional Characterization of Phosphatidylinositol-Phosphate Biosynthesis in Mycobacteria.",
+    "journal": "J.Mol.Biol.",
+    "DOI": "10.1016/j.jmb.2020.04.028",
+    "year": "2020"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6wmv": {
+  "ref": {
+   "title": "Structure of a phosphatidylinositol-phosphate synthase (PIPS) from Mycobacterium kansasii with evidence of substrate binding",
+   "first_published": "2020-05-27",
+   "keywords": [
+    "CDP-alcohol phosphotransferase",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Belcher Dufrisne, M.",
+    "Jorge, C.D.",
+    "Timoteo, C.G.",
+    "Petrou, V.I.",
+    "Ashraf, K.U.",
+    "Banerjee, S.",
+    "Clarke, O.B.",
+    "Santos, H.",
+    "Mancia, F."
+   ],
+   "resolution": 2.142,
+   "entities": [
+    {
+     "chains": "A,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O27985",
+       "key": "UniProt|O27985"
+      },
+      {
+       "db": "UniProt",
+       "accession": "U5WZP7",
+       "key": "UniProt|U5WZP7"
+      }
+     ],
+     "type": "Protein",
+     "description": "AfCTD-Phosphatidylinositol-phosphate synthase (PIPS) fusion"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "8K6",
+     "description": "Octadecane"
+    },
+    {
+     "ligand_id": "C5P",
+     "description": "CYTIDINE-5'-MONOPHOSPHATE"
+    },
+    {
+     "ligand_id": "GOL",
+     "description": "GLYCEROL"
+    },
+    {
+     "ligand_id": "OLC",
+     "description": "(2R)-2,3-dihydroxypropyl (9Z)-octadec-9-enoate"
+    },
+    {
+     "ligand_id": "1PE",
+     "description": "PENTAETHYLENE GLYCOL"
+    },
+    {
+     "ligand_id": "TCE",
+     "description": "3,3',3''-phosphanetriyltripropanoic acid"
+    },
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    },
+    {
+     "ligand_id": "LIP",
+     "description": "L-MYO-INOSITOL-1-PHOSPHATE"
+    },
+    {
+     "ligand_id": "FLC",
+     "description": "CITRATE ANION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural and Functional Characterization of Phosphatidylinositol-Phosphate Biosynthesis in Mycobacteria.",
+    "journal": "J.Mol.Biol.",
+    "DOI": "10.1016/j.jmb.2020.04.028",
+    "year": "2020"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6wp8": {
+  "ref": {
+   "title": "Proton-pumping mutant of Mastigocladopsis repens rhodopsin chloride pump",
+   "first_published": "2020-07-29",
+   "keywords": [
+    "retinal protein",
+    "proton pump",
+    "ion pump",
+    "membrane protein"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Besaw, J.E.",
+    "Ernst, O.P.",
+    "Ou, W.",
+    "Morizumi, T."
+   ],
+   "resolution": 2.5,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A7M4DUE4",
+       "key": "UniProt|A0A7M4DUE4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Proton-pumping rhodopsin chloride pump"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "RET",
+     "description": "RETINAL"
+    },
+    {
+     "ligand_id": "BOG",
+     "description": "octyl beta-D-glucopyranoside"
+    }
+   ],
+   "primary_citation": {
+    "title": "The crystal structures of a chloride-pumping microbial rhodopsin and its proton-pumping mutant illuminate proton transfer determinants.",
+    "journal": "J.Biol.Chem.",
+    "DOI": "10.1074/jbc.RA120.014118",
+    "year": "2020"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "6wti": {
   "ref": {
    "title": "The Cryo-EM structure of the ubiquinol oxidase from Escherichia coli",
@@ -68774,6 +69159,92 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "6xl3": {
+  "ref": {
+   "title": "Mastigocladopsis repens rhodopsin chloride pump",
+   "first_published": "2020-07-29",
+   "keywords": [
+    "retinal protein",
+    "proton pump",
+    "ion pump",
+    "membrane protein"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Besaw, J.E.",
+    "Ernst, O.P.",
+    "Ou, W.",
+    "Morizumi, T."
+   ],
+   "resolution": 2.33,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A7M4DUE9",
+       "key": "UniProt|A0A7M4DUE9"
+      }
+     ],
+     "type": "Protein",
+     "description": "Mastigocladopsis repens rhodopsin chloride pump"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "D10",
+     "description": "DECANE"
+    },
+    {
+     "ligand_id": "BOG",
+     "description": "octyl beta-D-glucopyranoside"
+    },
+    {
+     "ligand_id": "C14",
+     "description": "TETRADECANE"
+    },
+    {
+     "ligand_id": "CL",
+     "description": "CHLORIDE ION"
+    },
+    {
+     "ligand_id": "RET",
+     "description": "RETINAL"
+    }
+   ],
+   "primary_citation": {
+    "title": "The crystal structures of a chloride-pumping microbial rhodopsin and its proton-pumping mutant illuminate proton transfer determinants.",
+    "journal": "J.Biol.Chem.",
+    "DOI": "10.1074/jbc.RA120.014118",
+    "year": "2020"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "6xlp": {
   "ref": {
    "title": "Structure of the essential inner membrane lipopolysaccharide-PbgA complex",
@@ -69000,6 +69471,188 @@
     "chainID": "B",
     "type": "membrane spanning",
     "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6xqn": {
+  "ref": {
+   "title": "Structure of a mitochondrial calcium uniporter holocomplex (MICU1, MICU2, MCU, EMRE) in low Ca2+",
+   "first_published": "2020-07-29",
+   "keywords": [
+    "ion channel",
+    "calcium channel",
+    "mitochondrial calcium uniporter",
+    "MCU",
+    "EMRE",
+    "mitochondria",
+    "TRANSPORT PROTEIN-CALCIUM BINDING PROTEIN complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Long, S.B.",
+    "Wang, C.",
+    "Baradaran, R.",
+    "Jacewicz, A.",
+    "Delgado, B."
+   ],
+   "resolution": 3.3,
+   "entities": [
+    {
+     "chains": "J",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8IYU8",
+       "key": "UniProt|Q8IYU8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Calcium uptake protein 2, mitochondrial"
+    },
+    {
+     "chains": "I",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9BPX6",
+       "key": "UniProt|Q9BPX6"
+      }
+     ],
+     "type": "Protein",
+     "description": "Calcium uptake protein 1, mitochondrial"
+    },
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "D6WIX5",
+       "key": "UniProt|D6WIX5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Calcium uniporter protein"
+    },
+    {
+     "chains": "E,G,H",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "D6X268",
+       "key": "UniProt|D6X268"
+      }
+     ],
+     "type": "Protein",
+     "description": "Protein EMRE homolog, mitochondrial-like Protein"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structures reveal gatekeeping of the mitochondrial Ca 2+ uniporter by MICU1-MICU2.",
+    "journal": "Elife",
+    "DOI": "10.7554/eLife.59991",
+    "year": "2020"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "G"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "H"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "G",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "H",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
     "tm_beta": 0,
     "source": "screen"
    }
