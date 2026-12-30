@@ -26,6 +26,10 @@ is how the 3D view's files number them.
 In a curved membrane (metadata.json membrane.curvature) heights are measured along its normal, in MemPrO's frame, which is
 that of the 3D view's file for these entries; no permeation path is looked for.
 
+With two membranes (metadata.json membrane.membranes) each chain's heights are from the centre of the membrane it sits in.
+Where the same protein is in both (a gap junction), the copies in the upper one are turned over, so that the gap is up in
+every chain; no permeation path is looked for.
+
 An entry's file is made again when its build changes, and removed once its simulation is on the site.
 
   python snapshot.py SITE [--only=pdb_000022re,...] [--force]
@@ -202,7 +206,48 @@ def laid_flat(prot, lip, bend):
     return [(r, [(a, flat(x)) for a, x in at]) for r, at in prot], [(n, k, a, flat(x)) for n, k, a, x in lip]
 
 
-def table(system, author_map, full, way=True, channel=False, bend=(0.0, 0.0)):
+def two_bilayers(prot, lip, cid, same):
+    """(each residue's bilayer centre, whether its chain is turned over, mean thickness, lipid atoms facing up)"""
+    owner, z = np.array([a[0] for a in lip]), np.array([a[3][2] for a in lip])
+    mean = np.bincount(owner, z) / np.maximum(1, np.bincount(owner))
+    order = np.sort(mean)
+    k = int(np.argmax(np.diff(order)))
+    if order[k + 1] - order[k] < 15:
+        raise ValueError('the two membranes are not apart')
+    high = mean[owner] > (order[k] + order[k + 1]) / 2
+    upper, mids, thick = np.zeros(len(lip), bool), [], []
+    for side in (False, True):
+        part = [a for a, h in zip(lip, high) if h == side]
+        number = {o: i for i, o in enumerate(dict.fromkeys(a[0] for a in part))}
+        mid, t, up = bilayer([(number[a[0]],) + a[1:] for a in part])
+        upper[high == side] = up
+        mids.append(mid)
+        thick.append(t)
+    ca = np.array([dict(at).get('CA', (np.nan,) * 3)[2] for _, at in prot])
+    # a chain copy (one name can cover several, in both membranes) is a run of residues in the file
+    copy, begun = [], set()
+    for i, c in enumerate(cid):
+        if not i or c != cid[i - 1] or np.linalg.norm(np.subtract(prot[i][1][0][1], prot[i - 1][1][0][1])) > 40:
+            begun.add(i)
+        copy.append(len(begun))
+    copy, where = np.array(copy), {}
+    for n in np.unique(copy):
+        h = ca[copy == n]
+        inside = [int(np.sum(np.abs(h - m) < 15)) for m in mids]
+        where[n] = int(np.argmax(inside)) if max(inside) else int(np.nanargmin([np.nanmedian(np.abs(h - m)) for m in mids]))
+    side = np.array([where[n] for n in copy])
+    found = collections.defaultdict(set)
+    for c, s, h in zip(cid, side, ca):
+        if abs(h - mids[s]) < 15:
+            found[same[c]].add(s)
+    both = {c for c, s in found.items() if len(s) == 2}
+    turned = np.array([s == 1 and same[c] in both for c, s in zip(cid, side)])
+    if both:
+        upper[high] = ~upper[high]
+    return np.array(mids)[side], turned, float(np.mean(thick)), upper
+
+
+def table(system, author_map, full, way=True, channel=False, bend=(0.0, 0.0), double=False):
     """The file for one entry, from its system as shown (PDB), build/author-map.tsv and the full system (PDB)."""
     prot, lip = read_system(system)
     names = list(csv.DictReader(io.StringIO(author_map), delimiter='\t'))
@@ -213,16 +258,22 @@ def table(system, author_map, full, way=True, channel=False, bend=(0.0, 0.0)):
     shape, way = (prot, lip), way and not any(bend)
     if any(bend):
         prot, lip = laid_flat(prot, lip, bend)
-    mid, thick, upper = bilayer(lip)
     chain = [int(m['output_chain']) for m in names]
-    ss, close = dssp(shape[0], chain), lipids_near(*shape, upper)      # as built, curved or not
-    close['solvent'] = water_near(full, [p[0] for p in prot])
     cid = [m['auth_asym_id'] or '?' for m in names]
     num = [m['auth_seq_id'] + (m['pdbx_PDB_ins_code'] or '').strip('?. ') for m in names]
     first = collections.defaultdict(set)
     for c, k, (res, _) in zip(cid, num, prot):
         first[c].add((k, res))
     same, total = copies(first), collections.defaultdict(list)
+    turned = np.zeros(len(prot), bool)
+    if double:
+        way = False
+        mids, turned, thick, upper = two_bilayers(prot, lip, cid, same)
+    else:
+        mid, thick, upper = bilayer(lip)
+        mids = np.full(len(prot), mid)
+    ss, close = dssp(shape[0], chain), lipids_near(*shape, upper)      # as built, curved or not
+    close['solvent'] = water_near(full, [p[0] for p in prot])
     for i, (c, k) in enumerate(zip(cid, num)):
         total[same[c], k].append(i)
     th = {'bulk_mid': 0, 'annular_mid': 0, 'bulk_thickness': round(thick, 1), 'annular_thickness': round(thick, 1), 'snapshot': True}
@@ -235,13 +286,14 @@ def table(system, author_map, full, way=True, channel=False, bend=(0.0, 0.0)):
             if cid[i] == c and (n, num[i]) not in place:       # symmetry copies share a chain's name: the first is drawn
                 place[n, num[i]] = len(at)
                 at.append(i)
-        ca = [dict(prot[i][1]).get('CA') for i in at]
-        rows = [{'dssp': ss[i], 'z': None if p is None else p[2] - mid} for i, p in zip(at, ca)]
+        ca = [None if p is None else (p[0] - centre[0], (p[1] - centre[1]) * (-1 if turned[i] else 1),
+                                      (p[2] - mids[i]) * (-1 if turned[i] else 1)) for i in at for p in [dict(prot[i][1]).get('CA')]]
+        rows = [{'dssp': ss[i], 'z': None if p is None else p[2]} for i, p in zip(at, ca)]
         kinds = [s[3] for s in tm_spans(rows, th)]       # T helix, h half helix, B strand
         helices, strands = kinds.count('T'), kinds.count('B')
         o = {'id': c, 'copies': round(cid.count(c) / len(at)), 'tm_alpha': helices, 'tm_beta': strands,
              'res': ''.join(ONE[prot[i][0]] for i in at), 'num': runs([num[i] for i in at]), 'ss': ''.join(ss[i] for i in at),
-             'xyz': pack([None if p is None else v for p in ca for v in ((None,) * 3 if p is None else (p[0] - centre[0], p[1] - centre[1], p[2] - mid))])}
+             'xyz': pack([None if p is None else v for p in ca for v in ((None,) * 3 if p is None else p)])}
         level = {}
         for k, v in close.items():
             level[k] = [int(round(20 * float(np.mean(v[total[same[c], num[i]]])))) for i in at]
@@ -413,13 +465,14 @@ def work(args):
         run = '%s|%s' % (VERSION, next((f['sha256'][:16] for f in meta.get('files', []) if f['path'] == view), (meta.get('build') or {}).get('run')))
         if run == have:
             return pid, run, 'same'
+        double = (meta.get('membrane') or {}).get('membranes') == 2
         bend = tuple((meta.get('membrane') or {}).get('curvature') or (0.0, 0.0))
         system, names, full = (get(base + f) for f in (view, 'build/author-map.tsv', meta.get('coordinate_target') or 'structure.pdb'))
         if not system or not names or not full:
             return pid, None, 'a file is missing'
-        out = table(system.decode('utf-8', 'replace'), names.decode(), full.decode('utf-8', 'replace'), way, channel, bend)
+        out = table(system.decode('utf-8', 'replace'), names.decode(), full.decode('utf-8', 'replace'), way, channel, bend, double)
         text = lambda f: (get(BUCKET + pid + '/' + f) or b'').decode('utf-8', 'replace')
-        out['place'] = placement(text('mempro/info_rank_1.txt'), json.loads(text(BUILT + '/build/posecheck.json') or '{}'), '' if any(bend) else text('memprod/web.pdb'))
+        out['place'] = placement(text('mempro/info_rank_1.txt'), json.loads(text(BUILT + '/build/posecheck.json') or '{}'), '' if any(bend) or double else text('memprod/web.pdb'))
         out['entry'] = pid
         with open(path, 'w') as f:
             json.dump(out, f, separators=(',', ':'))
