@@ -55,6 +55,17 @@ class T(unittest.TestCase):
         self.assertEqual(choose(dates, done, 0, ROOM - 1, 1)[0], [])                    # the machines are busy
         self.assertEqual(choose(dates, {d: ['success'] for d in dates}, 0, 20, 1), ([], 'every week is screened'))
 
+    def test_early_weeks_share_a_run(self):
+        old = wednesdays(datetime.date(1999, 1, 6), datetime.date(1999, 6, 30))
+        got = choose(old, {}, 0, 30, 2)[0]
+        self.assertEqual([len(x.split()) for x in got], [8, 8])
+        self.assertEqual(' '.join(got).split(), old[:16])
+        got = choose(old, {old[0]: ['failure']}, 0, 30, 2)[0]
+        self.assertEqual([len(x.split()) for x in got], [1, 8])          # the failed one by itself
+        across = wednesdays(datetime.date(2009, 12, 16), datetime.date(2010, 1, 13))
+        self.assertEqual([len(x.split()) for x in choose(across, {}, 0, 30, 3)[0]], [1, 1, 3])
+        self.assertEqual(choose(['2012-01-04', '2011-12-28'], {}, 0, 30, 1)[0], ['2012-01-04'])
+
 
 if __name__ == '__main__':
     unittest.main()

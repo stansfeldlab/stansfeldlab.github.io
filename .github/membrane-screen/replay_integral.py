@@ -37,15 +37,19 @@ def download(url, attempts=5):
         time.sleep(2 ** attempt)
 
 
-def release_ids(day):
+def release_ids(day, days=1):
+    """Experimental entries first released on day, or in the days up to and including it."""
     tomorrow = day + timedelta(days=1)
+    since = tomorrow - timedelta(days=days)
     query = {
         "query": {"type": "terminal", "service": "text", "parameters": {
             "attribute": "rcsb_accession_info.initial_release_date", "operator": "range",
-            "value": {"from": day.isoformat(), "to": tomorrow.isoformat(),
+            "value": {"from": since.isoformat(), "to": tomorrow.isoformat(),
                       "include_lower": True, "include_upper": False}}},
         "return_type": "entry", "request_options": {"return_all_hits": True}}
     raw = download("https://search.rcsb.org/rcsbsearch/v2/query?" + urlencode({"json": json.dumps(query)}))
+    if not raw and days > 1:
+        return []               # the first decades have weeks without a release
     if not raw:
         raise ValueError(f"No experimental entries found on {day}")
     result = json.loads(raw)
@@ -182,6 +186,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("ids", type=Path)
     ap.add_argument("--release", type=date.fromisoformat, help="Discover entries first released on this date")
+    ap.add_argument("--days", type=int, default=1, help="With --release: take the days up to that date too")
     ap.add_argument("--require-bulk", action="store_true")
     ap.add_argument("--cache", required=True, type=Path)
     ap.add_argument("--predictions", type=Path, nargs="+", default=[], help="DeepTMHMM2 predictions.json for pending.fasta")
@@ -189,7 +194,10 @@ def main():
     directory = args.ids.parent
     if args.release:
         directory.mkdir(parents=True, exist_ok=True)
-        args.ids.write_text("".join(pid+"\n" for pid in release_ids(args.release)))
+        args.ids.write_text("".join(pid+"\n" for pid in release_ids(args.release, args.days)))
+        if not args.ids.read_text():
+            print("No entries in the", args.days, "days to", args.release)
+            return
     ids = args.ids.read_text().split()
     structures, errors = cached_many(ids, structure, args.cache / "structures", 6)
     accs = {acc for r in structures.values() for c in r["chains"].values() for acc in c["mapping"]}
