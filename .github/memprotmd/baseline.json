@@ -71296,6 +71296,160 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "7n0k": {
+  "ref": {
+   "title": "Cryo-EM structure of TACAN in the apo form (TMEM120A)",
+   "first_published": "2021-09-15",
+   "keywords": [
+    "lipid metabolism",
+    "coenzyme A",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Niu, Y.",
+    "Tao, X.",
+    "MacKinnon, R."
+   ],
+   "resolution": 3.5,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8C1E7",
+       "key": "UniProt|Q8C1E7"
+      }
+     ],
+     "type": "Protein",
+     "description": "Ion channel TACAN"
+    }
+   ],
+   "primary_citation": {
+    "title": "Analysis of the mechanosensor channel functionality of TACAN.",
+    "journal": "Elife",
+    "DOI": "10.7554/eLife.71188",
+    "year": "2021"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7n0l": {
+  "ref": {
+   "title": "Cryo-EM structure of TACAN in the H196A H197A mutant form (TMEM120A)",
+   "first_published": "2021-09-15",
+   "keywords": [
+    "lipid metabolism",
+    "coenzyme A",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Niu, Y.",
+    "Tao, X.",
+    "MacKinnon, R."
+   ],
+   "resolution": 2.8,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8C1E7",
+       "key": "UniProt|Q8C1E7"
+      }
+     ],
+     "type": "Protein",
+     "description": "Ion channel TACAN"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "COA",
+     "description": "COENZYME A"
+    }
+   ],
+   "primary_citation": {
+    "title": "Analysis of the mechanosensor channel functionality of TACAN.",
+    "journal": "Elife",
+    "DOI": "10.7554/eLife.71188",
+    "year": "2021"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "7n8p": {
   "ref": {
    "title": "CLC-ec1 at pH 4.5 100mM Cl Swap",
