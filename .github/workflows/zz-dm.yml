@@ -1,0 +1,64 @@
+name: zz dm
+on:
+  push:
+    branches: [dm-try]
+permissions:
+  contents: read
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        include:
+          - {id: 2zw3, mt: -mt_o 28, build: 1}
+          - {id: 8c9h, mt: -mt_o 28, build: 1}
+          - {id: 9j3d, mt: "", build: 1}
+          - {id: 3m9i, mt: -mt_o 28, build: 0}
+          - {id: 1vgo, mt: -mt_o 28, build: 0}
+          - {id: 9jk8, mt: -mt_o 28, build: 0}
+          - {id: 8zar, mt: "", build: 0}
+          - {id: 9v53, mt: "", build: 0}
+    defaults:
+      run:
+        shell: bash -el {0}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: mamba-org/setup-micromamba@f457c30a868e4760d3a6fcea5f25dc655b8edf39 # v3.2.1
+        with:
+          environment-name: ccd2md
+          create-args: python=3.12 gromacs=2025.4 rdkit pip
+          init-shell: bash
+          cache-environment: true
+      - name: Install CCD2MD v1.6.0 and the pinned versions the systems builds use
+        env:
+          DEPLOY_KEY: ${{ secrets.CCD2AT_DEPLOY_KEY }}
+        run: |
+          set -euo pipefail
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/ccd2at && chmod 600 ~/.ssh/ccd2at
+          ssh-keyscan -t ed25519 github.com 2>/dev/null > ~/.ssh/github_host
+          fp=$(ssh-keygen -lf ~/.ssh/github_host | awk '{print $2}')
+          [ "$fp" = "SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU" ] || { echo "::error::unexpected github.com host key $fp"; exit 1; }
+          export GIT_SSH_COMMAND="ssh -i ~/.ssh/ccd2at -o IdentitiesOnly=yes -o UserKnownHostsFile=$HOME/.ssh/github_host"
+          pip install --quiet "ccd2md[membrane] @ git+ssh://git@github.com/pstansfeld/CCD2AT.git@e0e50d458ab31deaff8d423460d8977869938ee1" \
+            vermouth==0.15.0 mempro==0.10.0 memprod==0.6.0 cg2at-lite==0.9.7 pdb2pqr gemmi numpy
+          pip install --quiet --no-deps --force-reinstall cg2at-lite==0.9.7 mempro==0.10.0
+          rm -f ~/.ssh/ccd2at
+      - run: |
+          set +e; set -uo pipefail
+          i=${{ matrix.id }}; mkdir -p out w; PATIENT=true tools/memprotmd-weekly/mempro_one.sh $i 0 $PWD/out $PWD/tools; cat out/$i/error.txt 2>/dev/null; tail -3 out/$i/log.txt
+          grep -h "Energy" out/$i/info_rank_1.txt | sed "s/^/RR $i single: /"
+          gunzip -c out/$i/martinize/cg.pdb.gz > w/cg.pdb
+          export PATH_TO_MARTINI=$(python -c "import ccd2md.FuncConv_hdf5 as f; print(f.newmartini)")
+          date; mempro -f w/cg.pdb -dm ${{ matrix.mt }} -res "$(python -c "from ccd2md.FuncConv import ptm_residues; print(','.join(ptm_residues('w/cg.pdb')))")" -o w/dm > w/dm.log 2>&1 || tail -8 w/dm.log; date
+          grep -v "^[A-Z]*$" w/dm/Rank_1/info_rank_1.txt | cut -c1-260 | sed "s/^/RR $i dm: /"; head -8 w/dm/orientation.txt | sed "s/^/RR $i dm /"
+          if [ "${{ matrix.build }}" = 1 ]; then
+          mkdir b; cp out/$i/prepared.pdb b/; cd b
+          (timeout 300m ccd2at_hdf5 prepared.pdb sys.pdb -mem -u DPPC:1 -l DPPC:1 -uo DPPC:1 -lo DPPC:1 -mpin ../w/dm -mdef -mzin ../out/$i/martinize -rCGeq > log 2>&1; echo "RR $i exit $?" > done) &
+          for n in $(seq 600); do sleep 30; [ -e done ] && break; e=$(find . -name "*CGeq_lip.gro" -size +1M | head -1); [ -n "$e" ] && { sleep 60; pkill -f ccd2at_hdf5; pkill gmx; break; }; done; date; cat done 2>/dev/null
+          grep -a "WARNING\|ERROR\|Lipid area\|Fatal\|Potential Energy  =\|Maximum force\|LINCS WARN\|Traceback\|Error" log | cut -c1-240 | sed "s/Step .*LINCS/LINCS/" | sort | uniq -c | head -40 | sed "s/^/RR /"; grep -n -A12 'Error in user input\|Fatal error' log | cut -c1-200; tail -8 log | cut -c1-200; cd ..; fi
+          r=$(ls -d b/*_MemPrO/Rank_1 2>/dev/null)
+          python zz/pic.py $i w/dm/Rank_1/oriented_rank_1.pdb "$(find b -name CG-system.gro 2>/dev/null | head -1)" "$(find b -name "*CGeq_lip.gro" 2>/dev/null | head -1)"
