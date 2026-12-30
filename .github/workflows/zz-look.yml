@@ -1,0 +1,21 @@
+name: zz look
+on:
+  push:
+    branches: [look]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - run: echo "id=$(cat zz/run)" >> "$GITHUB_OUTPUT"
+        id: r
+      - uses: actions/download-artifact@v4
+        with: { name: systems, path: sys, run-id: '${{ steps.r.outputs.id }}', github-token: '${{ github.token }}' }
+      - run: |
+          pip install -q numpy scipy matplotlib gemmi
+          for f in $(find sys -name "*.tar*" -o -name "*.zip"); do echo "$f"; tar -xf "$f" -C "$(dirname "$f")"; done
+          find sys | head -40; python zz/look.py
