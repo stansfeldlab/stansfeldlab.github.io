@@ -63284,6 +63284,81 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "7df8": {
+  "ref": {
+   "title": "full length hNPC1L1-Apo",
+   "first_published": "2021-08-04",
+   "keywords": [
+    "cholesterol",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Hu, M.",
+    "Sun, S.",
+    "Sui, S."
+   ],
+   "resolution": 3.03,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9UHC9",
+       "key": "UniProt|Q9UHC9"
+      }
+     ],
+     "type": "Protein",
+     "description": "NPC1-like intracellular cholesterol transporter 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "LMT",
+     "description": "DODECYL-BETA-D-MALTOSIDE"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into the mechanism of human NPC1L1-mediated cholesterol uptake.",
+    "journal": "Sci Adv",
+    "DOI": "10.1126/sciadv.abg3188",
+    "year": "2021"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "7dfw": {
   "ref": {
    "title": "Cryo_EM structure of delta N-NPC1L1-CLR",
@@ -78455,6 +78530,76 @@
    }
   ],
   "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7obw": {
+  "ref": {
+   "title": "Crystal structure of the ferric enterobactin receptor (PfeA) from Pseudomonas aeruginosa in complex with TCV-L6",
+   "first_published": "2021-08-04",
+   "keywords": [
+    "siderophore transporter",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Moynie, L.",
+    "Naismith, J.H."
+   ],
+   "resolution": 2.66,
+   "entities": [
+    {
+     "chains": "AAA",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q05098",
+       "key": "UniProt|Q05098"
+      }
+     ],
+     "type": "Protein",
+     "description": "Ferric enterobactin receptor"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "V82",
+     "description": "[4-[[[(2~{S})-2-[[2,3-bis(oxidanyl)phenyl]carbonylamino]-3-[[(2~{S})-2-[[2,3-bis(oxidanyl)phenyl]carbonylamino]-3-[2-[[2,3-bis(oxidanyl)phenyl]carbonylamino]ethanoylamino]propanoyl]amino]propanoyl]amino]methyl]-1,2,3-triazol-1-yl]methyl 4-[4-[(5~{S})-5-(acetamidomethyl)-2-oxidanylidene-1,3-oxazolidin-3-yl]-2-fluoranyl-phenyl]piperazine-1-carboxylate"
+    },
+    {
+     "ligand_id": "FE",
+     "description": "FE (III) ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Hijacking of the Enterobactin Pathway by a Synthetic Catechol Vector Designed for Oxazolidinone Antibiotic Delivery in Pseudomonas aeruginosa .",
+    "journal": "Acs Infect Dis.",
+    "DOI": "10.1021/acsinfecdis.2c00202",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "AAA"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "AAA",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 22,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
