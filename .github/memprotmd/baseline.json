@@ -65458,6 +65458,666 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "6xi0": {
+  "ref": {
+   "title": "R. capsulatus cyt bc1 (CIII2) at 3.3A",
+   "first_published": "2020-12-30",
+   "keywords": [
+    "cytochrome bc1 membrane protein complex ubiquinone:cytochrome c oxidoreductase Complex III",
+    "OXIDOREDUCTASE"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Steimle, S.",
+    "Van Eeuwen, T.",
+    "Ozturk, Y.",
+    "Kim, H.J.",
+    "Braitbard, M.",
+    "Selamoglu, N.",
+    "Garcia, B.A.",
+    "Schneidman-Duhovny, D.",
+    "Murakami, K.",
+    "Daldal, F."
+   ],
+   "resolution": 3.3,
+   "entities": [
+    {
+     "chains": "D,Q",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "D5ANZ4",
+       "key": "UniProt|D5ANZ4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c1"
+    },
+    {
+     "chains": "C,P",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "D5ANZ3",
+       "key": "UniProt|D5ANZ3"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome b"
+    },
+    {
+     "chains": "E,R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "D5ANZ2",
+       "key": "UniProt|D5ANZ2"
+      }
+     ],
+     "type": "Protein",
+     "description": "Ubiquinol-cytochrome c reductase iron-sulfur subunit"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "HEC",
+     "description": "HEME C"
+    },
+    {
+     "ligand_id": "FES",
+     "description": "FE2/S2 (INORGANIC) CLUSTER"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures of engineered active bc 1 -cbb 3 type CIII 2 CIV super-complexes and electronic communication between the complexes.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-021-21051-4",
+    "year": "2021"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "P"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "Q"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "P",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "Q",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6xkt": {
+  "ref": {
+   "title": "R. capsulatus cyt bc1 with both FeS proteins in c position (CIII2 c-c)",
+   "first_published": "2020-12-30",
+   "keywords": [
+    "cytochrome bc1",
+    "membrane protein complex",
+    "ubiquinone:cytochrome c oxidoreductase",
+    "Complex III",
+    "OXIDOREDUCTASE",
+    "TRANSLOCASE-Oxidoreductase complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Steimle, S.",
+    "Van Eeuwen, T.",
+    "Ozturk, Y.",
+    "Kim, H.J.",
+    "Braitbard, M.",
+    "Selamoglu, N.",
+    "Garcia, B.A.",
+    "Schneidman-Duhovny, D.",
+    "Murakami, K.",
+    "Daldal, F."
+   ],
+   "resolution": 3.75,
+   "entities": [
+    {
+     "chains": "E,R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "D5ANZ2",
+       "key": "UniProt|D5ANZ2"
+      }
+     ],
+     "type": "Protein",
+     "description": "Ubiquinol-cytochrome c reductase iron-sulfur subunit"
+    },
+    {
+     "chains": "D,Q",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "D5ANZ4",
+       "key": "UniProt|D5ANZ4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c1"
+    },
+    {
+     "chains": "C,P",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "D5ANZ3",
+       "key": "UniProt|D5ANZ3"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome b"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "HEC",
+     "description": "HEME C"
+    },
+    {
+     "ligand_id": "FES",
+     "description": "FE2/S2 (INORGANIC) CLUSTER"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures of engineered active bc 1 -cbb 3 type CIII 2 CIV super-complexes and electronic communication between the complexes.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-021-21051-4",
+    "year": "2021"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "P"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "Q"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "P",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "Q",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6xku": {
+  "ref": {
+   "title": "R. capsulatus cyt bc1 with one FeS protein in b position and one in c position (CIII2 b-c)",
+   "first_published": "2020-12-30",
+   "keywords": [
+    "cytochrome bc1",
+    "membrane protein complex",
+    "ubiquinone:cytochrome c oxidoreductase",
+    "Complex III",
+    "OXIDOREDUCTASE",
+    "TRANSLOCASE-Oxidoreductase complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Steimle, S.",
+    "Van Eeuwen, T.",
+    "Ozturk, Y.",
+    "Kim, H.J.",
+    "Braitbard, M.",
+    "Selamoglu, N.",
+    "Garcia, B.A.",
+    "Schneidman-Duhovny, D.",
+    "Murakami, K.",
+    "Daldal, F."
+   ],
+   "resolution": 4.2,
+   "entities": [
+    {
+     "chains": "D,Q",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "D5ANZ4",
+       "key": "UniProt|D5ANZ4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c1"
+    },
+    {
+     "chains": "C,P",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "D5ANZ3",
+       "key": "UniProt|D5ANZ3"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome b"
+    },
+    {
+     "chains": "E,R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "D5ANZ2",
+       "key": "UniProt|D5ANZ2"
+      }
+     ],
+     "type": "Protein",
+     "description": "Ubiquinol-cytochrome c reductase iron-sulfur subunit"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "FES",
+     "description": "FE2/S2 (INORGANIC) CLUSTER"
+    },
+    {
+     "ligand_id": "HEC",
+     "description": "HEME C"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures of engineered active bc 1 -cbb 3 type CIII 2 CIV super-complexes and electronic communication between the complexes.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-021-21051-4",
+    "year": "2021"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "P"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "Q"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "P",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "Q",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6xkv": {
+  "ref": {
+   "title": "R. capsulatus cyt bc1 with both FeS proteins in b position (CIII2 b-b)",
+   "first_published": "2020-12-30",
+   "keywords": [
+    "cytochrome bc1",
+    "membrane protein complex",
+    "ubiquinone:cytochrome c oxidoreductase",
+    "Complex III",
+    "OXIDOREDUCTASE",
+    "TRANSLOCASE-Oxidoreductase complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Steimle, S.",
+    "Van Eeuwen, T.",
+    "Ozturk, Y.",
+    "Kim, H.J.",
+    "Braitbard, M.",
+    "Selamoglu, N.",
+    "Garcia, B.A.",
+    "Schneidman-Duhovny, D.",
+    "Murakami, K.",
+    "Daldal, F."
+   ],
+   "resolution": 3.5,
+   "entities": [
+    {
+     "chains": "E,R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "D5ANZ2",
+       "key": "UniProt|D5ANZ2"
+      }
+     ],
+     "type": "Protein",
+     "description": "Ubiquinol-cytochrome c reductase iron-sulfur subunit"
+    },
+    {
+     "chains": "D,Q",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "D5ANZ4",
+       "key": "UniProt|D5ANZ4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c1"
+    },
+    {
+     "chains": "C,P",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "D5ANZ3",
+       "key": "UniProt|D5ANZ3"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome b"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "FES",
+     "description": "FE2/S2 (INORGANIC) CLUSTER"
+    },
+    {
+     "ligand_id": "HEC",
+     "description": "HEME C"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures of engineered active bc 1 -cbb 3 type CIII 2 CIV super-complexes and electronic communication between the complexes.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-021-21051-4",
+    "year": "2021"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "P"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "Q"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "P",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "Q",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "6ye4": {
   "ref": {
    "title": "Structure of ExbB pentamer from Serratia marcescens by single particle cryo electron microscopy",
@@ -67840,6 +68500,174 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7d8z": {
+  "ref": {
+   "title": "human potassium-chloride co-transporter KCC2",
+   "first_published": "2020-12-30",
+   "keywords": [
+    "potassium-chloride",
+    "co-transporter",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Xie, Y.",
+    "Chang, S.",
+    "Zhao, C.",
+    "Ye, S.",
+    "Guo, J."
+   ],
+   "resolution": 3.4,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9H2X9",
+       "key": "UniProt|Q9H2X9"
+      }
+     ],
+     "type": "Protein",
+     "description": "potassium-chloride cotransporter 2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structures and an activation mechanism of human potassium-chloride cotransporters.",
+    "journal": "Sci Adv",
+    "DOI": "10.1126/sciadv.abc5883",
+    "year": "2020"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7d99": {
+  "ref": {
+   "title": "human potassium-chloride co-transporter KCC4",
+   "first_published": "2020-12-30",
+   "keywords": [
+    "potassium-chloride",
+    "co-transporter",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Xie, Y.",
+    "Chang, S.",
+    "Zhao, C.",
+    "Ye, S.",
+    "Guo, J."
+   ],
+   "resolution": 2.9,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9Y666",
+       "key": "UniProt|Q9Y666"
+      }
+     ],
+     "type": "Protein",
+     "description": "potassium-chloride co-transporter KCC4"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CL",
+     "description": "CHLORIDE ION"
+    },
+    {
+     "ligand_id": "K",
+     "description": "POTASSIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structures and an activation mechanism of human potassium-chloride cotransporters.",
+    "journal": "Sci Adv",
+    "DOI": "10.1126/sciadv.abc5883",
+    "year": "2020"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
     "tm_beta": 0,
     "source": "screen"
    }
