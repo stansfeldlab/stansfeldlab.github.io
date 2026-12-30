@@ -243,6 +243,8 @@ def main():
                                   'path': 'topology/' + FORCEFIELD + '/',
                                   'note': 'the files forcefield.itp includes, as CCD2MD made them for this system '
                                           '(ffbonded_combined.itp cut to the parameters the system uses)'}
+        if name == 'ccd2md/dppc' and ' -dm ' in builds[name]['command'].splitlines()[-1] + ' ':
+            meta['membrane']['membranes'] = 2          # two bilayers (lists/double.tsv)
         if name == 'ccd2md/dppc':
             meta['membrane'].update(leaflets={'upper': 'DPPC:1', 'lower': 'DPPC:1'},
                                     built_lipids=report['ccd2md_dppc']['lipid_molecules'])
