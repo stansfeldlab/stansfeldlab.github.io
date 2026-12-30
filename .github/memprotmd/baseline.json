@@ -54234,6 +54234,312 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "7f03": {
+  "ref": {
+   "title": "Cytochrome c-type biogenesis protein CcmABCD from E. coli in complex with ANP",
+   "first_published": "2022-11-09",
+   "keywords": [
+    "ATP-binding exporter",
+    "Heme transmembrane transporter",
+    "Cytochrome c biogenesis protein.",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Li, J.",
+    "Zheng, W.",
+    "Gu, M.",
+    "Zhang, K.",
+    "Zhu, J.P."
+   ],
+   "resolution": 3.29,
+   "entities": [
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABM5",
+       "key": "UniProt|P0ABM5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Heme exporter protein D"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABM1",
+       "key": "UniProt|P0ABM1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Heme exporter protein C"
+    },
+    {
+     "chains": "B,F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABL8",
+       "key": "UniProt|P0ABL8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Heme exporter protein B"
+    },
+    {
+     "chains": "A,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P33931",
+       "key": "UniProt|P33931"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c biogenesis ATP-binding export protein CcmA"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "3PE",
+     "description": "1,2-Distearoyl-sn-glycerophosphoethanolamine"
+    },
+    {
+     "ligand_id": "ANP",
+     "description": "PHOSPHOAMINOPHOSPHONIC ACID-ADENYLATE ESTER"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structures of the CcmABCD heme release complex at multiple states.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-022-34136-5",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7f04": {
+  "ref": {
+   "title": "Cytochrome c-type biogenesis protein CcmABCD from E. coli in complex with Heme and ATP.",
+   "first_published": "2022-11-09",
+   "keywords": [
+    "ATP-binding exporter",
+    "Heme transmembrane transporter",
+    "Cytochrome c biogenesis protein.",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Li, J.",
+    "Zheng, W.",
+    "Gu, M.",
+    "Zhang, K.",
+    "Zhu, J.P."
+   ],
+   "resolution": 2.86,
+   "entities": [
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABM5",
+       "key": "UniProt|P0ABM5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Heme exporter protein D"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABM1",
+       "key": "UniProt|P0ABM1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Heme exporter protein C"
+    },
+    {
+     "chains": "B,F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABL8",
+       "key": "UniProt|P0ABL8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Heme exporter protein B"
+    },
+    {
+     "chains": "A,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P33931",
+       "key": "UniProt|P33931"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c biogenesis ATP-binding export protein CcmA"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "3PE",
+     "description": "1,2-Distearoyl-sn-glycerophosphoethanolamine"
+    },
+    {
+     "ligand_id": "HEM",
+     "description": "PROTOPORPHYRIN IX CONTAINING FE"
+    },
+    {
+     "ligand_id": "ATP",
+     "description": "ADENOSINE-5'-TRIPHOSPHATE"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structures of the CcmABCD heme release complex at multiple states.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-022-34136-5",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "7f6g": {
   "ref": {
    "title": "Cryo-EM structure of human angiotensin receptor AT1R in complex Gq proteins and Sar1-AngII",
@@ -67434,6 +67740,126 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "7ts0": {
+  "ref": {
+   "title": "Cryo-EM structure of corticotropin releasing factor receptor 2 bound to Urocortin 1 and coupled with heterotrimeric Go protein",
+   "first_published": "2022-11-09",
+   "keywords": [
+    "GPCR",
+    "corticotropin releasing factor receptor 2",
+    "Urocortin 1",
+    "Go protein",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhao, L.-H.",
+    "Lin, J.",
+    "Mao, C.",
+    "Zhou, X.E.",
+    "Ji, S.",
+    "Shen, D.",
+    "Xiao, P.",
+    "Melcher, K.",
+    "Zhang, Y.",
+    "Yu, X.",
+    "Xu, H.E."
+   ],
+   "resolution": 2.8,
+   "entities": [
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFV16"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A9X9ZA26",
+       "key": "UniProt|A0A9X9ZA26"
+      }
+     ],
+     "type": "Protein",
+     "description": "G protein gamma subunit"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P54311",
+       "key": "UniProt|P54311"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [],
+     "type": "Protein",
+     "description": "Dominant negative Go alpha subunit"
+    },
+    {
+     "chains": "U",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P55089",
+       "key": "UniProt|P55089"
+      }
+     ],
+     "type": "Protein",
+     "description": "Urocortin"
+    },
+    {
+     "chains": "P",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q13324",
+       "key": "UniProt|Q13324"
+      }
+     ],
+     "type": "Protein",
+     "description": "Corticotropin-releasing factor receptor 2,Corticotropin-releasing factor receptor 2,Corticotropin-releasing factor receptor 2,Corticotropin-releasing factor receptor 2,Human corticotropin releasing factor receptor 2"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure insights into selective coupling of G protein subtypes by a class B G protein-coupled receptor.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-022-33851-3",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "P"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "P",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "7tu9": {
   "ref": {
    "title": "Alpha1/BetaB Heteromeric Glycine Receptor in Strychnine-Bound State",
@@ -69816,6 +70242,294 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "7vfj": {
+  "ref": {
+   "title": "Cytochrome c-type biogenesis protein CcmABCD",
+   "first_published": "2022-11-09",
+   "keywords": [
+    "ATP-binding exporter",
+    "heme transmembrane transporter",
+    "Cytochrome c biogenesis protein.",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhu, J.P.",
+    "Zhang, K.",
+    "Li, J.",
+    "Zheng, W.",
+    "Gu, M."
+   ],
+   "resolution": 3.98,
+   "entities": [
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABM5",
+       "key": "UniProt|P0ABM5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Heme exporter protein D"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABM1",
+       "key": "UniProt|P0ABM1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Heme exporter protein C"
+    },
+    {
+     "chains": "B,F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABL8",
+       "key": "UniProt|P0ABL8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Heme exporter protein B"
+    },
+    {
+     "chains": "A,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P33931",
+       "key": "UniProt|P33931"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c biogenesis ATP-binding export protein CcmA"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structures of the CcmABCD heme release complex at multiple states.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-022-34136-5",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7vfp": {
+  "ref": {
+   "title": "Cytochrome c-type biogenesis protein CcmABCD from E. coli in complex with heme and single ATP",
+   "first_published": "2022-11-09",
+   "keywords": [
+    "ATP-binding exporter",
+    "Heme transmembrane transporter",
+    "Cytochrome c biogenesis protein",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Li, J.",
+    "Zheng, W.",
+    "Gu, M.",
+    "Zhang, K.",
+    "Zhu, J.P."
+   ],
+   "resolution": 4.03,
+   "entities": [
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABM5",
+       "key": "UniProt|P0ABM5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Heme exporter protein D"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABM1",
+       "key": "UniProt|P0ABM1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Heme exporter protein C"
+    },
+    {
+     "chains": "B,F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABL8",
+       "key": "UniProt|P0ABL8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Heme exporter protein B"
+    },
+    {
+     "chains": "A,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P33931",
+       "key": "UniProt|P33931"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c biogenesis ATP-binding export protein CcmA"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ATP",
+     "description": "ADENOSINE-5'-TRIPHOSPHATE"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "HEM",
+     "description": "PROTOPORPHYRIN IX CONTAINING FE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structures of the CcmABCD heme release complex at multiple states.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-022-34136-5",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "7vku": {
   "ref": {
    "title": "Cryo-EM structure of SAM-Tom40 intermediate complex",
@@ -69980,6 +70694,388 @@
    }
   ],
   "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7vtz": {
+  "ref": {
+   "title": "Chitoporin from Escherichia coli",
+   "first_published": "2022-11-09",
+   "keywords": [
+    "Outer membrane protein Chitoporin specific porin",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Amornloetwattana, R.",
+    "Soysa, H.S.M.",
+    "Suginta, W.",
+    "van den Berg, B."
+   ],
+   "resolution": 2.1,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P75733",
+       "key": "UniProt|P75733"
+      }
+     ],
+     "type": "Protein",
+     "description": "Chitoporin"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "LMT",
+     "description": "DODECYL-BETA-D-MALTOSIDE"
+    },
+    {
+     "ligand_id": "PT",
+     "description": "PLATINUM (II) ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure-based classification of bacterial chitooligosaccharide-specific outer membrane porins (ChiPs).",
+    "journal": "J.Biol.Chem.",
+    "DOI": "10.1016/j.jbc.2026.113441",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 18,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7vu0": {
+  "ref": {
+   "title": "Chitoporin from Escherichia coli",
+   "first_published": "2022-11-09",
+   "keywords": [
+    "Outer membrane protein Chitoporin specific channel",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Suginta, W.",
+    "Soysa, H.S.M.",
+    "Amornloetwattana, R.",
+    "van den Berg, B."
+   ],
+   "resolution": 1.85,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P75733",
+       "key": "UniProt|P75733"
+      }
+     ],
+     "type": "Protein",
+     "description": "Chitoporin"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "C8E",
+     "description": "(HYDROXYETHYLOXY)TRI(ETHYLOXY)OCTANE"
+    },
+    {
+     "ligand_id": "DMU",
+     "description": "DECYL-BETA-D-MALTOPYRANOSIDE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure-based classification of bacterial chitooligosaccharide-specific outer membrane porins (ChiPs).",
+    "journal": "J.Biol.Chem.",
+    "DOI": "10.1016/j.jbc.2026.113441",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 18,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7vu1": {
+  "ref": {
+   "title": "Chitoporin from Escherichia coli complex with chitohexaose",
+   "first_published": "2022-11-09",
+   "keywords": [
+    "Outer membrane protein Chitoporin specific porin",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Suginta, W.",
+    "Soysa, H.S.M.",
+    "Amornloetwattana, R.",
+    "van den Berg, B."
+   ],
+   "resolution": 1.9,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P75733",
+       "key": "UniProt|P75733"
+      }
+     ],
+     "type": "Protein",
+     "description": "Chitoporin"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "C8E",
+     "description": "(HYDROXYETHYLOXY)TRI(ETHYLOXY)OCTANE"
+    },
+    {
+     "ligand_id": "DMU",
+     "description": "DECYL-BETA-D-MALTOPYRANOSIDE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure-based classification of bacterial chitooligosaccharide-specific outer membrane porins (ChiPs).",
+    "journal": "J.Biol.Chem.",
+    "DOI": "10.1016/j.jbc.2026.113441",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 18,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7vu2": {
+  "ref": {
+   "title": "Chitoporin from Serratia marcescens",
+   "first_published": "2022-11-09",
+   "keywords": [
+    "Outer membrane protein Chitoporin Specific porin",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Amornloetwattana, R.",
+    "Robinson, R.C.",
+    "van den Berg, B.",
+    "Suginta, W."
+   ],
+   "resolution": 1.85,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A1L6QVN1",
+       "key": "UniProt|A0A1L6QVN1"
+      },
+      {
+       "db": "UniProt",
+       "accession": "I7GPX7",
+       "key": "UniProt|I7GPX7"
+      }
+     ],
+     "type": "Protein",
+     "description": "Chitoporin"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "C8E",
+     "description": "(HYDROXYETHYLOXY)TRI(ETHYLOXY)OCTANE"
+    },
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    },
+    {
+     "ligand_id": "MES",
+     "description": "2-(N-MORPHOLINO)-ETHANESULFONIC ACID"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure-based classification of bacterial chitooligosaccharide-specific outer membrane porins (ChiPs).",
+    "journal": "J.Biol.Chem.",
+    "DOI": "10.1016/j.jbc.2026.113441",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 18,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7vu3": {
+  "ref": {
+   "title": "Chitoporin from Serratia marcescens in-complex with chitohexaose",
+   "first_published": "2022-11-09",
+   "keywords": [
+    "Outer membrane protein Chitoporin",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Amornloetwattana, R.",
+    "Robinson, R.C.",
+    "van den Berg, B.",
+    "Suginta, W."
+   ],
+   "resolution": 2.7,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A1L6QVN1",
+       "key": "UniProt|A0A1L6QVN1"
+      },
+      {
+       "db": "UniProt",
+       "accession": "I7GPX7",
+       "key": "UniProt|I7GPX7"
+      }
+     ],
+     "type": "Protein",
+     "description": "Chitoporin"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    },
+    {
+     "ligand_id": "C8E",
+     "description": "(HYDROXYETHYLOXY)TRI(ETHYLOXY)OCTANE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure-based classification of bacterial chitooligosaccharide-specific outer membrane porins (ChiPs).",
+    "journal": "J.Biol.Chem.",
+    "DOI": "10.1016/j.jbc.2026.113441",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 18,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -73752,6 +74848,102 @@
    }
   ],
   "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7x10": {
+  "ref": {
+   "title": "ADGRL3/miniG12 complex",
+   "first_published": "2022-11-09",
+   "keywords": [
+    "GPCR",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "He, Y.",
+    "Qian, Y."
+   ],
+   "resolution": 2.93,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q80TS3",
+       "key": "UniProt|Q80TS3"
+      }
+     ],
+     "type": "Protein",
+     "description": "Isoform 3 of Adhesion G protein-coupled receptor L3"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "E",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [],
+     "type": "Protein",
+     "description": "engineered G alpha 12 subunit"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into adhesion GPCR ADGRL3 activation and Gq, Gs, Gi, and G12 coupling.",
+    "journal": "Mol.Cell",
+    "DOI": "10.1016/j.molcel.2022.10.009",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -87327,6 +88519,214 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "7zh0": {
+  "ref": {
+   "title": "Structure of human OCT3 in lipid nanodisc",
+   "first_published": "2022-11-09",
+   "keywords": [
+    "Organic cation transporter",
+    "major-facilitator superfamily",
+    "SLC22 family",
+    "Corticosterone sensitive protein",
+    "membrane transport",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Khanppnavar, B.",
+    "Korkhov, V.",
+    "Qi, C."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O75751",
+       "key": "UniProt|O75751"
+      }
+     ],
+     "type": "Protein",
+     "description": "Solute carrier family 22 member 3"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of organic cation transporter-3 inhibition.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-022-34284-8",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7zh6": {
+  "ref": {
+   "title": "Structure of human OCT3 in complex with inhibitor Corticosterone",
+   "first_published": "2022-11-09",
+   "keywords": [
+    "Organic cation transporter",
+    "major-facilitator superfamily",
+    "SLC22 family",
+    "Corticosterone-sensitive",
+    "membrane transport",
+    "Steroid hormones",
+    "Drug transporter",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Khanppnavar, B.",
+    "Korkhov, V."
+   ],
+   "resolution": 3.67,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O75751",
+       "key": "UniProt|O75751"
+      }
+     ],
+     "type": "Protein",
+     "description": "Solute carrier family 22 member 3"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "C0R",
+     "description": "CORTICOSTERONE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of organic cation transporter-3 inhibition.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-022-34284-8",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7zha": {
+  "ref": {
+   "title": "Structure of human OCT3 in complex with inhibitor decynium-22",
+   "first_published": "2022-11-09",
+   "keywords": [
+    "Organic cation transporter",
+    "major-facilitator superfamily",
+    "SLC22 family",
+    "Corticosterone sensitive protein",
+    "membrane transport",
+    "decynium-22",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Khanppnavar, B.",
+    "Korkhov, V."
+   ],
+   "resolution": 3.55,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O75751",
+       "key": "UniProt|O75751"
+      }
+     ],
+     "type": "Protein",
+     "description": "Solute carrier family 22 member 3"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "JDW",
+     "description": "1-ethyl-2-[(1-ethylquinolin-2-yl)methyl]quinoline"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of organic cation transporter-3 inhibition.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-022-34284-8",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "7zk4": {
   "ref": {
    "title": "The ABCB1 L335C mutant (mABCB1) in the outward facing state",
@@ -90794,6 +92194,105 @@
    }
   ],
   "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8a6l": {
+  "ref": {
+   "title": "Human 4F2hc-LAT2 heterodimeric amino acid transporter in complex with anticalin D11vs",
+   "first_published": "2022-11-09",
+   "keywords": [
+    "complex",
+    "4F2hc",
+    "LAT2",
+    "anticalin",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Jeckelmann, J.M.",
+    "Fotiadis, D."
+   ],
+   "resolution": 3.18,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [],
+     "type": "Protein",
+     "description": "Anticalin D11vs"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9UHI5",
+       "key": "UniProt|Q9UHI5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Large neutral amino acids transporter small subunit 2"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P08195",
+       "key": "UniProt|P08195"
+      }
+     ],
+     "type": "Protein",
+     "description": "4F2hc cell-surface antigen heavy chain"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure of the human heterodimeric transporter 4F2hc-LAT2 in complex with Anticalin, an alternative binding protein for applications in single-particle cryo-EM.",
+    "journal": "Sci Rep",
+    "DOI": "10.1038/s41598-022-23270-1",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -103813,6 +105312,135 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8efb": {
+  "ref": {
+   "title": "Oliceridine-bound mu-opioid receptor-Gi complex",
+   "first_published": "2022-11-09",
+   "keywords": [
+    "mu-opioid receptor",
+    "G protein",
+    "oliceridine",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhuang, Y.",
+    "Wang, Y.",
+    "Guo, S.",
+    "Zhou, X.E.",
+    "Rao, Q.",
+    "He, X.",
+    "He, B.",
+    "Liu, J.",
+    "Zhou, Q.",
+    "Wang, X.",
+    "Liu, W.",
+    "Jiang, X.",
+    "Yang, D.",
+    "Chen, X.",
+    "Jiang, Y.",
+    "Jiang, H.",
+    "Shen, J.",
+    "Melcher, K.",
+    "Wang, M.",
+    "Xie, X.",
+    "Xu, H.E."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "E",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63212",
+       "key": "UniProt|P63212"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P54311",
+       "key": "UniProt|P54311"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P35372",
+       "key": "UniProt|P35372"
+      }
+     ],
+     "type": "Protein",
+     "description": "Mu-type opioid receptor"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "WH2",
+     "description": "N-[(3-methoxythiophen-2-yl)methyl]-2-[(9R)-9-(pyridin-2-yl)-6-oxaspiro[4.5]decan-9-yl]ethan-1-amine"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular recognition of morphine and fentanyl by the human mu-opioid receptor.",
+    "journal": "Cell",
+    "DOI": "10.1016/j.cell.2022.09.041",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8efl": {
   "ref": {
    "title": "SR17018-bound mu-opioid receptor-Gi complex",
@@ -104095,6 +105723,135 @@
    }
   ],
   "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8efq": {
+  "ref": {
+   "title": "DAMGO-bound mu-opioid receptor-Gi complex",
+   "first_published": "2022-11-09",
+   "keywords": [
+    "mu-opioid receptor",
+    "G protein",
+    "fentanyl",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhuang, Y.",
+    "Wang, Y.",
+    "Guo, S.",
+    "Zhou, X.E.",
+    "Rao, Q.",
+    "He, X.",
+    "He, B.",
+    "Liu, J.",
+    "Zhou, Q.",
+    "Wang, X.",
+    "Liu, W.",
+    "Jiang, X.",
+    "Yang, D.",
+    "Chen, X.",
+    "Jiang, Y.",
+    "Jiang, H.",
+    "Shen, J.",
+    "Melcher, K.",
+    "Wang, M.",
+    "Xie, X.",
+    "Xu, H.E."
+   ],
+   "resolution": 3.3,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P35372",
+       "key": "UniProt|P35372"
+      }
+     ],
+     "type": "Protein",
+     "description": "Mu-type opioid receptor"
+    },
+    {
+     "chains": "P",
+     "refs": [],
+     "type": "Protein",
+     "description": "DAMGO"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63212",
+       "key": "UniProt|P63212"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P54311",
+       "key": "UniProt|P54311"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ETA",
+     "description": "ETHANOLAMINE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular recognition of morphine and fentanyl by the human mu-opioid receptor.",
+    "journal": "Cell",
+    "DOI": "10.1016/j.cell.2022.09.041",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
