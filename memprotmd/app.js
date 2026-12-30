@@ -551,7 +551,7 @@
   function qsParse(t) { var o = {}; String(t || '').split('&').forEach(function (kv) { if (!kv) return; var i = kv.indexOf('='); try { o[decodeURIComponent(i < 0 ? kv : kv.slice(0, i))] = i < 0 ? '' : decodeURIComponent(kv.slice(i + 1).replace(/\+/g, ' ')); } catch (e) {} }); return o; }
   function qsBuild(o) { return Object.keys(o).filter(function (k) { return o[k] !== '' && o[k] != null; }).map(function (k) { return encodeURIComponent(k) + '=' + encodeURIComponent(o[k]).replace(/%2C/g, ',').replace(/%7C/g, '|'); }).join('&'); }
   function filterTest(F) {
-    if (!(F.m.length || F.r || F.y0 || F.y1 || F.f || F.o || F.d.length || F.x || F.s || F.l || F.p || F.a)) return null;
+    if (!(F.m.length || F.r || F.y0 || F.y1 || F.f || F.o || F.d.length || F.x || F.s || F.l || F.p || F.c || F.a)) return null;
     var md = DB.mddb || {};
     var oq = (F.o || '').trim().toLowerCase();
     var fam = null; if (F.f && colById[F.f]) { fam = {}; members(colById[F.f]).forEach(function (x) { fam[x] = 1; }); }
@@ -563,6 +563,7 @@
       if (F.s === 'static' && !PEND[row[0]] && !HAS.both[row[0]]) return false;
       if (F.s === 'both' && !HAS.both[row[0]]) return false;
       if (F.l && !(HAS.lip[row[0]] && (F.l === 'any' || HAS.lip[row[0]] === F.l))) return false;
+      if (F.c && HAS.shape[row[0]] !== F.c) return false;
       if (F.p && !(HAS.pore[row[0]] && (F.p === 'any' || HAS.pore[row[0]] === F.p))) return false;
       if (F.r && !(row[4] > 0 && row[4] <= F.r)) return false;
       var y = +String(row[5] || '').slice(0, 4);
@@ -588,34 +589,37 @@
       '<optgroup label="TCDB">' + tc.map(function (c) { return opt(c, c.acc + ' ' + plain(c.title)); }).join('') + '</optgroup>';
   }
   /* data/snapshot/filters.json (snapshot.py): simulated entries that also have a CCD2MD system, entries built in
-     physiological lipids (by membrane), and permeation paths */
-  var HAS = { both: {}, pore: {}, lip: {}, n: null };
+     physiological lipids (by membrane), permeation paths, and entries built in a curved membrane or in two */
+  var HAS = { both: {}, pore: {}, lip: {}, shape: {}, n: null };
   function loadHas() {
     if (!HAS.p) HAS.p = getJSON('data/snapshot/filters.json').then(function (d) {
       HAS.n = { sim: DB.pdb.length - Object.keys(PEND).length, both: 0, any: 0, lipany: 0 };
       (d.both || []).forEach(function (k) { if (byId[k] && !PEND[k]) { HAS.both[k] = 1; HAS.n.both++; } });
       Object.keys(d.pore || {}).forEach(function (w) { HAS.n[w] = 0; d.pore[w].forEach(function (k) { if (byId[k] && PEND[k]) { HAS.pore[k] = w; HAS.n[w]++; HAS.n.any++; } }); });
       Object.keys(d.lipids || {}).forEach(function (w) { HAS.n[w] = 0; d.lipids[w].forEach(function (k) { if (byId[k]) { HAS.lip[k] = w; HAS.n[w]++; HAS.n.lipany++; } }); });
+      Object.keys(d.shape || {}).forEach(function (w) { HAS.n[w] = 0; d.shape[w].forEach(function (k) { if (byId[k]) { HAS.shape[k] = w; HAS.n[w]++; } }); });
       HAS.n['static'] = Object.keys(PEND).length + HAS.n.both;
     }).catch(function () {});
     return HAS.p;
   }
+  var SHAPES = [['curved', 'Curved membrane'], ['double', 'Two membranes']];
   var MEMB = [['sim', 'Simulated'], ['static', 'Static model (CCD2MD)'], ['both', 'Both']], LIPS = [['any', 'Physiological'], ['gram_negative_outer', 'Gram-negative outer membrane'], ['gram_negative_inner', 'Gram-negative inner membrane']], PATHS = [['any', 'Any'], ['wide', 'Wide enough for water'], ['closed', 'Closed']];
   function pageSearch() {
     var on = {}, shown = 30; SOURCES.forEach(function (s) { on[s[0]] = true; });
     var Q = qsParse(route.query), years = [];
     DB.pdb.forEach(function (r) { var y = +String(r[5] || '').slice(0, 4); if (y && years.indexOf(y) < 0) years.push(y); }); years.sort();
     var F = { m: (Q.m || '').split(',').filter(function (x) { return METHODS.some(function (m) { return m[0] === x; }); }), r: +Q.r || 0, y0: +Q.y0 || 0, y1: +Q.y1 || 0, f: Q.f && colById[Q.f] ? Q.f : '',
-      o: Q.o || '', d: (Q.d || '').split(',').filter(function (x) { return DOMAINS.some(function (d) { return d[0] === x; }); }), x: Q.x === '1' ? 1 : 0, s: MEMB.some(function (x) { return x[0] === Q.s; }) ? Q.s : '', p: PATHS.some(function (x) { return x[0] === Q.p; }) ? Q.p : '', l: LIPS.some(function (x) { return x[0] === Q.l; }) ? Q.l : '', a: Q.all === '1' ? 1 : 0 };
+      o: Q.o || '', d: (Q.d || '').split(',').filter(function (x) { return DOMAINS.some(function (d) { return d[0] === x; }); }), x: Q.x === '1' ? 1 : 0, s: MEMB.some(function (x) { return x[0] === Q.s; }) ? Q.s : '', p: PATHS.some(function (x) { return x[0] === Q.p; }) ? Q.p : '', l: LIPS.some(function (x) { return x[0] === Q.l; }) ? Q.l : '', c: SHAPES.some(function (x) { return x[0] === Q.c; }) ? Q.c : '', a: Q.all === '1' ? 1 : 0 };
     var nMd = Object.keys(DB.mddb || {}).length;
     if (pending) { Q.q = pending; pending = ''; }
     function yopts(sel, blank) { return '<option value="">' + blank + '</option>' + years.map(function (y) { return '<option' + (y === sel ? ' selected' : '') + '>' + y + '</option>'; }).join(''); }
-    var active = F.m.length || F.r || F.y0 || F.y1 || F.f || F.o || F.d.length || F.x || F.s || F.l || F.p || F.a;
+    var active = F.m.length || F.r || F.y0 || F.y1 || F.f || F.o || F.d.length || F.x || F.s || F.l || F.p || F.c || F.a;
     show('search/text', '<div class="stack"><div class="pagehead"><h1>Search integral membrane proteins</h1><p class="muted" style="max-width:44rem">' + num(DB.pdb.length) + ' structures, each set in a lipid bilayer. Look them up by protein, family, organism, author or PDB code, or <a href="' + href('search/sequence') + '">by sequence</a>, then filter by membrane, lipids or permeation path.</p></div>' +
       '<input class="field big" id="ts-q" type="search" placeholder="Protein, family, process or PDB code" aria-label="Search term" autocomplete="off">' +
       '<div class="chips" id="ts-src" role="group" aria-label="Sources">' + SOURCES.map(function (s) { return '<button class="chip" type="button" aria-pressed="true" data-db="' + s[0] + '">' + s[1] + '</button>'; }).join('') + '</div>' +
       '<details class="filters"' + (active ? ' open' : '') + '><summary>Filter structures <span class="muted" id="f-sum"></span></summary><div class="fbody">' +
         '<div class="frow"><span class="eyebrow">Membrane</span><div class="chips" role="group" aria-label="How the membrane was modelled">' + MEMB.map(function (x) { return '<button class="chip" type="button" data-s="' + x[0] + '" aria-pressed="' + (F.s === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div></div>' +
+        '<div class="frow" id="f-shape"' + (F.c ? '' : ' hidden') + '><span class="eyebrow">Shape</span><div class="chips" role="group" aria-label="Shape of the membrane">' + SHAPES.map(function (x) { return '<button class="chip" type="button" data-c="' + x[0] + '" aria-pressed="' + (F.c === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div></div>' +
         '<div class="frow"><span class="eyebrow">Lipids</span><div class="chips" role="group" aria-label="Lipid composition">' + LIPS.map(function (x) { return '<button class="chip" type="button" data-l="' + x[0] + '" aria-pressed="' + (F.l === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div></div>' +
         '<div class="frow"><span class="eyebrow">Permeation path</span><div class="chips" role="group" aria-label="Permeation path">' + PATHS.map(function (x) { return '<button class="chip" type="button" data-p="' + x[0] + '" aria-pressed="' + (F.p === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div></div>' +
         '<div class="frow"><span class="eyebrow">Method</span><div class="chips" role="group" aria-label="Experimental method">' + METHODS.map(function (m) { return '<button class="chip" type="button" data-m="' + m[0] + '" aria-pressed="' + (F.m.indexOf(m[0]) >= 0) + '">' + m[1] + '</button>'; }).join('') + '</div></div>' +
@@ -631,13 +635,13 @@
       '<p class="small muted" id="ts-msg">Try <a href="#" data-try="GPCR">GPCR</a>, <a href="#" data-try="porin">porin</a>, <a href="#" data-try="&quot;ion channel&quot; -sodium">"ion channel" -sodium</a> or <a href="#" data-try="1a0s">1a0s</a>. Search matches whole words: use quotes for an exact phrase, and a minus sign to leave a word out.</p><div class="panel" id="ts-panel" hidden><div class="rowlist" id="ts-res"></div><p style="margin-top:1rem"><button class="btn ghost" id="ts-more" type="button" hidden>Show more</button></p></div></div>', 'Search');
     var q = document.getElementById('ts-q'), msg = document.getElementById('ts-msg'), tip = msg.innerHTML;
     q.value = Q.q || '';
-    function state() { return qsBuild({ q: q.value.trim(), m: F.m.join(','), r: F.r || '', y0: F.y0 || '', y1: F.y1 || '', f: F.f, o: F.o.trim(), d: F.d.join(','), x: F.x ? 1 : '', s: F.s, l: F.l, p: F.p, all: F.a ? 1 : '' }); }
+    function state() { return qsBuild({ q: q.value.trim(), m: F.m.join(','), r: F.r || '', y0: F.y0 || '', y1: F.y1 || '', f: F.f, o: F.o.trim(), d: F.d.join(','), x: F.x ? 1 : '', s: F.s, l: F.l, p: F.p, c: F.c, all: F.a ? 1 : '' }); }
     function sync() { var t = state(); try { history.replaceState(null, '', location.pathname + location.search + '#/search/text' + (t ? '?' + t : '')); } catch (e) {} }
     function run() {
       var v = q.value.trim(), test = filterTest(F), r = v || test ? search(v, shown, on, test) : [];
       document.getElementById('ts-src').hidden = !!test;
       var sum = [F.m.length ? F.m.map(function (k) { return METHODS.filter(function (m) { return m[0] === k; })[0][1]; }).join(', ') : '', F.r ? '≤ ' + F.r.toFixed(1) + ' Å' : '', F.y0 || F.y1 ? (F.y0 || '…') + '–' + (F.y1 || '…') : '', F.f ? plain(colById[F.f].title) : '', F.o.trim() ? F.o.trim() : '', F.d.length ? F.d.map(function (k) { return DOMAINS.filter(function (d) { return d[0] === k; })[0][1]; }).join(', ') : '', F.x ? 'Also in MDDB' : '',
-        F.s ? { sim: 'Simulated', 'static': 'Static model', both: 'Simulated and static model' }[F.s] : '', F.l ? (F.l === 'any' ? 'Physiological lipids' : LIPS.filter(function (x) { return x[0] === F.l; })[0][1]) : '', F.p ? 'Permeation path' + (F.p === 'any' ? '' : ': ' + PATHS.filter(function (x) { return x[0] === F.p; })[0][1].toLowerCase()) : ''].filter(Boolean);
+        F.s ? { sim: 'Simulated', 'static': 'Static model', both: 'Simulated and static model' }[F.s] : '', F.c ? SHAPES.filter(function (x) { return x[0] === F.c; })[0][1] : '', F.l ? (F.l === 'any' ? 'Physiological lipids' : LIPS.filter(function (x) { return x[0] === F.l; })[0][1]) : '', F.p ? 'Permeation path' + (F.p === 'any' ? '' : ': ' + PATHS.filter(function (x) { return x[0] === F.p; })[0][1].toLowerCase()) : ''].filter(Boolean);
       if (!sum.length && F.a) sum.push('All structures, newest first');
       document.getElementById('f-sum').textContent = sum.length ? '· ' + sum.join(' · ') : '';
       var au = v && !test ? authorHits(v, 6) : [];
@@ -655,7 +659,7 @@
     each('[data-db]', function (b) { b.addEventListener('click', function () { var d = b.getAttribute('data-db'); on[d] = !on[d]; b.setAttribute('aria-pressed', on[d]); run(); }); });
     each('[data-m]', function (b) { b.addEventListener('click', function () { var k = b.getAttribute('data-m'), i = F.m.indexOf(k); if (i < 0) F.m.push(k); else F.m.splice(i, 1); b.setAttribute('aria-pressed', i < 0); shown = 30; run(); }); });
     each('[data-dom]', function (b) { b.addEventListener('click', function () { var k = b.getAttribute('data-dom'), i = F.d.indexOf(k); if (i < 0) F.d.push(k); else F.d.splice(i, 1); b.setAttribute('aria-pressed', i < 0); shown = 30; run(); }); });
-    [['data-s', 's'], ['data-l', 'l'], ['data-p', 'p']].forEach(function (x) {
+    [['data-s', 's'], ['data-l', 'l'], ['data-p', 'p'], ['data-c', 'c']].forEach(function (x) {
       each('[' + x[0] + ']', function (b) { b.addEventListener('click', function () {
         var k = b.getAttribute(x[0]); F[x[1]] = F[x[1]] === k ? '' : k;
         each('[' + x[0] + ']', function (c) { c.setAttribute('aria-pressed', c.getAttribute(x[0]) === F[x[1]]); });
@@ -664,8 +668,9 @@
     });
     loadHas().then(function () {
       if (!HAS.n || !document.getElementById('ts-res')) return;
-      each('[data-s], [data-l], [data-p]', function (b) { var l = b.getAttribute('data-l'), n = HAS.n[l === 'any' ? 'lipany' : l || b.getAttribute('data-s') || b.getAttribute('data-p')]; if (b.textContent.indexOf(' · ') < 0) b.textContent += ' · ' + num(n || 0); });
-      if (F.s || F.l || F.p) run();
+      document.getElementById('f-shape').hidden = !(HAS.n.curved || HAS.n['double'] || F.c);     /* until the first is built */
+      each('[data-s], [data-l], [data-p], [data-c]', function (b) { var l = b.getAttribute('data-l'), n = HAS.n[l === 'any' ? 'lipany' : l || b.getAttribute('data-s') || b.getAttribute('data-p') || b.getAttribute('data-c')]; if (b.textContent.indexOf(' · ') < 0) b.textContent += ' · ' + num(n || 0); });
+      if (F.s || F.l || F.p || F.c) run();
     });
     var fx = document.getElementById('f-mddb');
     if (fx) fx.addEventListener('click', function () { F.x = F.x ? 0 : 1; fx.setAttribute('aria-pressed', !!F.x); shown = 30; run(); });
@@ -675,8 +680,8 @@
       document.getElementById(x[0]).addEventListener('change', function (e) { F[x[1]] = x[1] === 'f' ? e.target.value : +e.target.value || 0; shown = 30; run(); });
     });
     document.getElementById('f-clear').addEventListener('click', function () {
-      F = { m: [], r: 0, y0: 0, y1: 0, f: '', o: '', d: [], x: 0, s: '', l: '', p: '', a: 0 };
-      each('[data-m], [data-dom], [data-s], [data-l], [data-p], #f-mddb', function (b) { b.setAttribute('aria-pressed', 'false'); });
+      F = { m: [], r: 0, y0: 0, y1: 0, f: '', o: '', d: [], x: 0, s: '', l: '', p: '', c: '', a: 0 };
+      each('[data-m], [data-dom], [data-s], [data-l], [data-p], [data-c], #f-mddb', function (b) { b.setAttribute('aria-pressed', 'false'); });
       ['f-res', 'f-y0', 'f-y1', 'f-fam', 'f-org'].forEach(function (id) { document.getElementById(id).value = ''; });
       shown = 30; run();
     });

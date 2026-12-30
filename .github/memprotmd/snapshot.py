@@ -485,6 +485,8 @@ def work(args):
         text = lambda f: (get(BUCKET + pid + '/' + f) or b'').decode('utf-8', 'replace')
         out['place'] = placement(text('mempro/info_rank_1.txt'), json.loads(text(BUILT + '/build/posecheck.json') or '{}'), '' if any(bend) or double else text('memprod/web.pdb'))
         out['entry'] = pid
+        if shape(meta):
+            out['shape'] = shape(meta)
         with open(path, 'w') as f:
             json.dump(out, f, separators=(',', ':'))
         return pid, run, None
@@ -517,27 +519,38 @@ def bucket_json(name):
     return None
 
 
-def built(pid):
-    """(whether the entry has a CCD2MD system, the membrane of its physiological one: its preset, or '')."""
+def shape(meta):
+    """'double' for a system built in two membranes, 'curved' for one in a curved membrane, '' for a flat one."""
+    membrane = meta.get('membrane') or {}
+    return 'double' if membrane.get('membranes') == 2 else 'curved' if any(membrane.get('curvature') or ()) else ''
+
+
+def built(pid, simulated=False):
+    """(whether the entry has a CCD2MD system, the membrane of its physiological one: its preset, or '', and the shape of the
+    membrane of its DPPC one, which is read here only for a simulated entry: the others have it in their snapshot table)."""
     sets = {k for k, d in ((bucket_json(pid + '/metadata.json') or {}).get('datasets') or {}).items() if d.get('status') == 'validated'}
     lipids = ''
     if 'ccd2md/physiological' in sets:
         lipids = ((bucket_json(pid + '/ccd2md/physiological/metadata.json') or {}).get('membrane') or {}).get('preset') or ''
-    return any(k.startswith('ccd2md/') for k in sets), lipids
+    form = shape(bucket_json(pid + '/' + BUILT + '/metadata.json') or {}) if simulated and BUILT in sets else ''
+    return any(k.startswith('ccd2md/') for k in sets), lipids, form
 
 
 def write_filters(site, base, pending, new):
     """filters.json, for the search page: simulated entries that also have a CCD2MD system, entries with a system in
-    physiological lipids by membrane, and the permeation paths."""
+    physiological lipids by membrane, the permeation paths, and entries built in a curved membrane or in two."""
     path, old = os.path.join(base, 'filters.json'), {}
     if os.path.exists(path):
         old = json.load(open(path))
     ids, waiting = [r[0] for r in json.load(open(os.path.join(site, 'data', 'index.json')))['pdb']], set(pending)
     both = set(old.get('both') or []) & (set(ids) - waiting)
     lipids = {p: m for m, ps in (old.get('lipids') or {}).items() for p in ps if p in set(ids)}
-    ask = [p for p in ids if p not in lipids]
+    shapes = {'curved': [], 'double': []}
+    ask = [p for p in ids if p not in lipids or p not in waiting]
     with ThreadPoolExecutor(12) as ex:
-        for p, (yes, membrane) in zip(ask, ex.map(built, ask)):
+        for p, (yes, membrane, form) in zip(ask, ex.map(built, ask, [p not in waiting for p in ask])):
+            if form:
+                shapes[form].append(p)
             if yes and p not in waiting:
                 both.add(p)
             if membrane:
@@ -546,15 +559,18 @@ def write_filters(site, base, pending, new):
     pore = {'wide': [], 'narrow': [], 'closed': []}
     for p in sorted(new):
         try:
-            o = json.load(open(os.path.join(base, p + '.json'))).get('pore')
+            t = json.load(open(os.path.join(base, p + '.json')))
         except (OSError, ValueError):
             continue
+        if t.get('shape') in shapes:
+            shapes[t['shape']].append(p)
+        o = t.get('pore')
         if o:
             pore['closed' if o.get('closed') else 'wide' if o['min'] >= 1.4 else 'narrow'].append(p)
     with open(path, 'w') as f:
-        json.dump({'both': sorted(both), 'lipids': by_membrane, 'pore': pore}, f, separators=(',', ':'))
-    print('Search filters: %d simulated entries also have a CCD2MD system; physiological lipids: %s; permeation paths: %s'
-          % (len(both), *(', '.join('%d %s' % (len(v), k) for k, v in d.items()) or 'none' for d in (by_membrane, pore))))
+        json.dump({'both': sorted(both), 'lipids': by_membrane, 'pore': pore, 'shape': {k: sorted(v) for k, v in shapes.items()}}, f, separators=(',', ':'))
+    print('Search filters: %d simulated entries also have a CCD2MD system; physiological lipids: %s; permeation paths: %s; membranes: %s'
+          % (len(both), *(', '.join('%d %s' % (len(v), k) for k, v in d.items()) or 'none' for d in (by_membrane, pore, shapes))))
 
 
 def main(site, only=None, force=False):

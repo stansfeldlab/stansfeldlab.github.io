@@ -4,6 +4,7 @@ import math
 import os
 import re
 import subprocess
+import tempfile
 import sys
 import unittest
 
@@ -110,6 +111,29 @@ class T(unittest.TestCase):
             self.assertTrue(S.is_channel(yes), yes)
         for no in (chain('GLP-1 receptor', 'G protein-coupled receptor'), chain('mGlu2', 'Metabotropic glutamate receptor 2'), chain('LAT1')):
             self.assertFalse(S.is_channel(no), no)
+
+    def test_filters_by_the_membranes_shape(self):
+        self.assertEqual([S.shape(m) for m in ({}, {'membrane': {'curvature': [0.01, 0.01]}}, {'membrane': {'curvature': [0, 0]}}, {'membrane': {'membranes': 2}})],
+                         ['', 'curved', '', 'double'])
+        files = {'s1/metadata.json': {'datasets': {S.BUILT: {'status': 'validated'}}}, 's1/' + S.BUILT + '/metadata.json': {'membrane': {'membranes': 2}},
+                 's2/metadata.json': {'datasets': {S.BUILT: {'status': 'validated'}}}}
+        keep, S.bucket_json = S.bucket_json, lambda name: files.get(name, {})
+        try:
+            with tempfile.TemporaryDirectory() as d:
+                base = os.path.join(d, 'data', 'snapshot')
+                os.makedirs(base)
+                with open(os.path.join(d, 'data', 'index.json'), 'w') as f:
+                    json.dump({'pdb': [['s1'], ['s2'], ['p1'], ['p2']]}, f)
+                for p, o in (('p1', {'shape': 'curved'}), ('p2', {'pore': {'min': 2.0}})):
+                    with open(os.path.join(base, p + '.json'), 'w') as f:
+                        json.dump(o, f)
+                S.write_filters(d, base, ['p1', 'p2'], {'p1': 1, 'p2': 1})
+                with open(os.path.join(base, 'filters.json')) as f:
+                    got = json.load(f)
+        finally:
+            S.bucket_json = keep
+        self.assertEqual(got['shape'], {'curved': ['p1'], 'double': ['s1']})
+        self.assertEqual((got['both'], got['pore']['wide']), (['s1', 's2'], ['p2']))
 
     def test_out_of_range(self):
         with self.assertRaises(ValueError):
