@@ -67402,6 +67402,101 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "7ocy": {
+  "ref": {
+   "title": "Enterococcus faecalis EfrCD in complex with a nanobody",
+   "first_published": "2022-05-18",
+   "keywords": [
+    "ABC transporter",
+    "Nanobody",
+    "Enterococcus faecalis",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Ehrenbolger, K.",
+    "Hutter, C.A.J.",
+    "Meier, G.",
+    "Seeger, M.A.",
+    "Barandun, J."
+   ],
+   "resolution": 4.25,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q837P4",
+       "key": "UniProt|Q837P4"
+      }
+     ],
+     "type": "Protein",
+     "description": "ABC transporter ATP-binding protein"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q837P5",
+       "key": "UniProt|Q837P5"
+      }
+     ],
+     "type": "Protein",
+     "description": "ABC transporter ATP-binding protein"
+    }
+   ],
+   "primary_citation": {
+    "title": "Deep mutational scan of a drug efflux pump reveals its structure-function landscape.",
+    "journal": "Nat.Chem.Biol.",
+    "DOI": "10.1038/s41589-022-01205-1",
+    "year": "2023"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "7oiu": {
   "ref": {
    "title": "Inner Membrane Complex (IMC) protomer structure (TrwM/VirB3, TrwK/VirB4, TrwG/VirB8tails) from the fully-assembled R388 type IV secretion system determined by cryo-EM.",
@@ -75214,6 +75309,156 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "7rxa": {
+  "ref": {
+   "title": "afTMEM16 DE/AA mutant in C14 lipid nanodiscs in the presence of Ca2+",
+   "first_published": "2022-05-18",
+   "keywords": [
+    "TMEM16",
+    "lipid scrambling",
+    "LIPID TRANSPORT"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Feng, Z.",
+    "Accardi, A."
+   ],
+   "resolution": 3.08,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q4WA18",
+       "key": "UniProt|Q4WA18"
+      }
+     ],
+     "type": "Protein",
+     "description": "afTMEM16 lipid scramblase"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PGW",
+     "description": "(1R)-2-{[(S)-{[(2S)-2,3-dihydroxypropyl]oxy}(hydroxy)phosphoryl]oxy}-1-[(hexadecanoyloxy)methyl]ethyl\n(9Z)-octadec-9-enoate"
+    }
+   ],
+   "primary_citation": {
+    "title": "TMEM16 scramblases thin the membrane to enable lipid scrambling.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-022-30300-z",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7rxh": {
+  "ref": {
+   "title": "afTMEM16 in C18 lipid nanodiscs with MSP1E3 scaffold protein in the presence of Ca2+, monomer with extra lipids",
+   "first_published": "2022-05-18",
+   "keywords": [
+    "TMEM16",
+    "lipid scrambling",
+    "LIPID TRANSPORT"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Falzone, M.E.",
+    "Accardi, A."
+   ],
+   "resolution": 2.3,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q4WA18",
+       "key": "UniProt|Q4WA18"
+      }
+     ],
+     "type": "Protein",
+     "description": "afTMEM16 lipid scramblase"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PGW",
+     "description": "(1R)-2-{[(S)-{[(2S)-2,3-dihydroxypropyl]oxy}(hydroxy)phosphoryl]oxy}-1-[(hexadecanoyloxy)methyl]ethyl\n(9Z)-octadec-9-enoate"
+    },
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "TMEM16 scramblases thin the membrane to enable lipid scrambling.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-022-30300-z",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "7ryr": {
   "ref": {
    "title": "SthK R120A Open State 3",
@@ -76536,6 +76781,78 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7spt": {
+  "ref": {
+   "title": "Crystal structure of exofacial state human glucose transporter GLUT3",
+   "first_published": "2022-05-18",
+   "keywords": [
+    "MFS",
+    "hexose transporter",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Wang, N.",
+    "Jiang, X.",
+    "Yan, N."
+   ],
+   "resolution": 2.1,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P11169",
+       "key": "UniProt|P11169"
+      }
+     ],
+     "type": "Protein",
+     "description": "Solute carrier family 2, facilitated glucose transporter member 3"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "OLC",
+     "description": "(2R)-2,3-dihydroxypropyl (9Z)-octadec-9-enoate"
+    },
+    {
+     "ligand_id": "GLC",
+     "description": "alpha-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular basis for inhibiting human glucose transporters by exofacial inhibitors.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-022-30326-3",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
     "tm_beta": 0,
     "source": "screen"
    }
