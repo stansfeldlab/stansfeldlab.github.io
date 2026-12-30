@@ -7,10 +7,13 @@ permissions:
 jobs:
   s:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix: {k: [0, 1, 2, 3, 4, 5]}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with: {python-version: '3.12'}
-      - run: pip install --quiet numpy gemmi==0.7.5 && python zz/belts.py
+      - run: pip install --quiet numpy gemmi==0.7.5 && python zz/belts.py ${{ matrix.k }} 6
         env: {OPENBLAS_NUM_THREADS: 1}
