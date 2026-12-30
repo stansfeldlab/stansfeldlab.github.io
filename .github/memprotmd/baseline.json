@@ -57771,6 +57771,75 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "7b6w": {
+  "ref": {
+   "title": "Crystal structure of the human alpha1B adrenergic receptor in complex with inverse agonist (+)-cyclazosin",
+   "first_published": "2022-01-12",
+   "keywords": [
+    "GPCR-ligand complex",
+    "alpha1B adrenergic receptor",
+    "cyclazosin",
+    "inverse agonist",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Deluigi, M.",
+    "Morstein, L.",
+    "Hilge, M.",
+    "Schuster, M.",
+    "Merklinger, L.",
+    "Klipp, A.",
+    "Scott, D.J.",
+    "Plueckthun, A."
+   ],
+   "resolution": 2.873,
+   "entities": [
+    {
+     "chains": "AAA",
+     "refs": [],
+     "type": "Protein",
+     "description": "Alpha-1B adrenergic receptor,alpha1B adrenergic receptor,Alpha-1B adrenergic receptor,alpha1B adrenergic receptor,Alpha-1B adrenergic receptor,alpha1B adrenergic receptor,Alpha-1B adrenergic receptor,alpha1B adrenergic receptor"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "T0B",
+     "description": "[(4~{a}~{R},8~{a}~{S})-4-(4-azanyl-6,7-dimethoxy-quinazolin-2-yl)-2,3,4~{a},5,6,7,8,8~{a}-octahydroquinoxalin-1-yl]-(furan-2-yl)methanone"
+    }
+   ],
+   "primary_citation": {
+    "title": "Crystal structure of the alpha 1B -adrenergic receptor reveals molecular determinants of selective ligand recognition.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-021-27911-3",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "AAA"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "AAA",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "7dny": {
   "ref": {
    "title": "Cryo-EM structure of the human ABCB6 (coproporphyrin III-bound)",
@@ -70062,6 +70131,126 @@
     "chainID": "B",
     "type": "membrane spanning",
     "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7lll": {
+  "ref": {
+   "title": "Exendin-4-bound Glucagon-Like Peptide-1 (GLP-1) Receptor in complex with Gs protein",
+   "first_published": "2022-01-12",
+   "keywords": [
+    "Glucagon-Like Peptide-1 (GLP-1) Receptor",
+    "extendin-4",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wootten, D.",
+    "Sexton, P.M.",
+    "Belousoff, M.J.",
+    "Danev, R.",
+    "Zhang, X.",
+    "Khoshouei, M.",
+    "Venugopal, H."
+   ],
+   "resolution": 3.7,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P43220",
+       "key": "UniProt|P43220"
+      }
+     ],
+     "type": "Protein",
+     "description": "Glucagon-like peptide 1 receptor"
+    },
+    {
+     "chains": "P",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P26349",
+       "key": "UniProt|P26349"
+      }
+     ],
+     "type": "Protein",
+     "description": "Exendin-4"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nb35"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+    }
+   ],
+   "primary_citation": {
+    "title": "Dynamics of GLP-1R peptide agonist engagement are correlated with kinetics of G protein activation.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-021-27760-0",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -83838,6 +84027,81 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7svr": {
+  "ref": {
+   "title": "The complex of dephosphorylated human cystic fibrosis transmembrane conductance regulator (CFTR) and Lumacaftor (VX-809)",
+   "first_published": "2022-01-12",
+   "keywords": [
+    "ABC transporter",
+    "ion channel",
+    "folding correction",
+    "MEMBRANE PROTEIN",
+    "ATP-BINDING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Fiedorczuk, K.",
+    "Chen, J."
+   ],
+   "resolution": 3.9,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [],
+     "type": "Protein",
+     "description": "Cystic fibrosis transmembrane conductance regulator"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P13569",
+       "key": "UniProt|P13569"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cystic fibrosis transmembrane conductance regulator"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "VX8",
+     "description": "Lumacaftor"
+    }
+   ],
+   "primary_citation": {
+    "title": "Mechanism of CFTR correction by type I folding correctors.",
+    "journal": "Cell",
+    "DOI": "10.1016/j.cell.2021.12.009",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
     "tm_beta": 0,
     "source": "screen"
    }
