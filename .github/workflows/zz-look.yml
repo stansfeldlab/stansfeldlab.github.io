@@ -18,4 +18,4 @@ jobs:
       - run: |
           pip install -q numpy scipy matplotlib gemmi mdtraj
           for f in $(find sys -name "*.tar*" -o -name "*.zip"); do echo "$f"; tar -xf "$f" -C "$(dirname "$f")"; done
-          find sys | wc -l; python zz/look.py
+          find sys | wc -l; python zz/look.py; [ ! -f zz/oct ] || python zz/oct.py
