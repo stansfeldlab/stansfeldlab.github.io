@@ -3,7 +3,7 @@
 
 CCD2MD runs MemPrO's search again in every build, and the search does not always end in the same pose: 22MC
 (PSI-LHCI) was upright in the weekly check (energy -90) and 36 deg over and 18 A out of the membrane in its build
-(energy +395). Three tests, on MemPrO's oriented_rank_1.pdb (coarse-grained, membrane centred at z = 0) and
+(energy +395). Four tests, on MemPrO's oriented_rank_1.pdb (coarse-grained, membrane centred at z = 0) and
 info_rank_1.txt:
 
   reference  with the pose the weekly check accepted (--reference): the build's pose is off if it has moved (membrane
@@ -15,6 +15,9 @@ info_rank_1.txt:
              within MAX_TILT of the membrane normal.
   symmetry   with or without a reference: the rotation axis that relates two identical chains should be within
              MAX_AXIS of the membrane normal or, for an antiparallel dimer, of the membrane plane.
+  deformed   helical proteins, where MemPrOD's Energy.txt is beside the pose (Deformations/): its contact energy per
+             membrane residue should be below MAX_CONTACT once the membrane has deformed. Bending makes up for a pose
+             that is right in a curved or thinned membrane, and not for one that is wrong.
 
 Calibration (23 December 2026). Against the weekly check's poses, 6 of the 41 builds published that day are off: 22MC,
 9UQ9 and 9URA (tilted 36, 37 and 28 deg), 9URB and 9UQ6 (shifted 7-8 A at a higher energy) and 10KJ (energy only).
@@ -27,6 +30,11 @@ within 15 deg of the normal in 1,469 and of the plane in 28. The other three are
 too few hydrophobic helices for the tilt test), 9NXY (a spike trimer, 71 deg) and 9PEW (an ATP synthase dimer in a flat
 membrane, 20 deg). 7YJM and 9J9B, whose few helices are tilted 33 and 27 deg, are right, and pass.
 
+Calibration of the deformed test (29 December 2026, the 3,888 published CCD2MD entries): of the 105 whose MemPrO energy
+is above 0, 94 are below 0 in MemPrOD once the membrane has deformed. Of all 3,755 in a 28 A (helical) membrane, 10 stay
+above: 8TSS, the M13 phage segments 8IXL, 8JWW, 8JWT and 8IXJ, 30CI, 9Z9K, 9ZB4, 8Z9Y and 8YMN. In the 24 A membrane of
+the barrels MemPrOD's energy does not follow MemPrO's (rank correlation 0.0, against 0.86), so they are not tested.
+
 Usage: posecheck.py ORIENTED.pdb INFO.txt OUT.json [--reference ORIENTED.pdb[.gz] INFO.txt]
        posecheck.py --better A.json B.json    prints A or B: the one to keep (one that is ok, else the lower energy)
 Exit status 0 whatever the verdict; read "ok" in OUT.json.
@@ -35,6 +43,7 @@ import argparse
 import gzip
 import itertools
 import json
+import os
 import re
 import sys
 
@@ -49,6 +58,8 @@ MAX_TILT = 25.0       # deg
 MAX_AXIS = 15.0       # deg
 MAX_FIT = 2.5         # A: RMSD of one chain on another
 MAX_RISE = 8.0        # A along the axis from one chain to the other: more is a screw, not a rotation
+MAX_CONTACT = 0.0     # MemPrOD's units per membrane residue
+MIN_THICKNESS = 36.0  # A, as MemPrO writes it: 38 for its default membrane, 34 for the barrels' (-mt 24)
 MIN_CHAIN = 30        # residues
 CORE = 14.0           # A from the membrane centre: the residues whose heights give the shift
 WINDOW = 18           # residues of a membrane-spanning helix
@@ -74,6 +85,18 @@ def read_info(path):
     text = open(path).read()
     m = re.search(r'Transmembrane residues \(T\):\n(\S*)\n(\S*)', text)
     return float(re.search(r'Potential Energy \(rel\): (\S+)', text).group(1)), (m.group(2).count('T') if m else 0)
+
+
+def deformed_contact(oriented, info):
+    """MemPrOD's contact energy with the deformed membrane per membrane residue; None for a barrel's thinner membrane,
+    too few membrane residues or no Energy.txt beside the pose."""
+    path = os.path.join(os.path.dirname(oriented), 'Deformations', 'Energy.txt')
+    thickness = re.search(r'\(Inner\) Membrane Thickness: ([0-9.]+)', open(info).read())
+    residues = read_info(info)[1]
+    if not os.path.isfile(path) or not thickness or float(thickness.group(1)) < MIN_THICKNESS or residues < 20:
+        return None
+    contact = re.search(r'^rel_def_noblock: (\S+)', open(path).read(), re.M)
+    return float(contact.group(1)) / residues if contact else None
 
 
 def helix_axes(xyz, names):
@@ -166,6 +189,10 @@ def check(oriented, info, reference=None):
     record['symmetry_axis_deg'] = round(symmetry[1], 1) if symmetry else None
     if symmetry and MAX_AXIS < symmetry[1] < 90 - MAX_AXIS:
         record['reasons'].append(f'symmetry axis {symmetry[1]:.0f} deg from the membrane normal')
+    contact = deformed_contact(oriented, info)
+    record['deformed_contact_per_residue'] = round(contact, 2) if contact is not None else None
+    if contact is not None and contact > MAX_CONTACT:
+        record['reasons'].append(f'still unfavourable in MemPrOD\'s deformed membrane ({contact:.1f} per membrane residue)')
     if reference:
         ref, ref_names = read_beads(reference[0])
         ref_energy, ref_residues = read_info(reference[1])
@@ -184,7 +211,7 @@ def check(oriented, info, reference=None):
                 record['reasons'].append(f'energy {energy:g}, against {ref_energy:g} for the checked pose')
     record['ok'] = not record['reasons']
     record['rule'] = {'max_angle_deg': MAX_ANGLE, 'max_shift_A': MAX_SHIFT, 'min_excess': MIN_EXCESS,
-                      'max_excess': MAX_EXCESS, 'min_helices': MIN_HELICES, 'max_tilt_deg': MAX_TILT, 'max_axis_deg': MAX_AXIS}
+                      'max_excess': MAX_EXCESS, 'min_helices': MIN_HELICES, 'max_tilt_deg': MAX_TILT, 'max_axis_deg': MAX_AXIS, 'max_deformed_contact': MAX_CONTACT}
     return record
 
 
