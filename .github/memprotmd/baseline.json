@@ -63138,6 +63138,80 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "7d2k": {
+  "ref": {
+   "title": "Crystal structure of rat TRPV6 in complex with (4- phenylcyclohexyl)piperazine inhibitor Br-cis-22a",
+   "first_published": "2021-10-06",
+   "keywords": [
+    "Ion channels",
+    "TRP channels",
+    "Membrane proteins",
+    "TRANSPORT PROTEIN-INHIBITOR complex"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Singh, A.K.",
+    "Neuberger, A.",
+    "Nadezhdin, K.D.",
+    "Sobolevsky, A.I."
+   ],
+   "resolution": 3.698,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9R186",
+       "key": "UniProt|Q9R186"
+      }
+     ],
+     "type": "Protein",
+     "description": "Transient receptor potential cation channel subfamily V member 6"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "GQC",
+     "description": "1-(5-bromanylpyridin-3-yl)-4-[4-(3-methylphenyl)cyclohexyl]piperazin-4-ium"
+    },
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Inactivation-mimicking block of the epithelial calcium channel TRPV6.",
+    "journal": "Sci Adv",
+    "DOI": "10.1126/sciadv.abe1508",
+    "year": "2020"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "7dny": {
   "ref": {
    "title": "Cryo-EM structure of the human ABCB6 (coproporphyrin III-bound)",
@@ -77038,6 +77112,160 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "7met": {
+  "ref": {
+   "title": "A. baumannii MsbA in complex with TBT1 decoupler",
+   "first_published": "2021-10-06",
+   "keywords": [
+    "Membrane protein"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Thelot, F.",
+    "Liao, M."
+   ],
+   "resolution": 3.97,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A0B9X4I2",
+       "key": "UniProt|A0A0B9X4I2"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-dependent lipid A-core flippase"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "Z5G",
+     "description": "2-(4-chlorobenzamido)-4,5,6,7-tetrahydro-1-benzothiophene-3-carboxylic acid"
+    }
+   ],
+   "primary_citation": {
+    "title": "Distinct allosteric mechanisms of first-generation MsbA inhibitors.",
+    "journal": "Science",
+    "DOI": "10.1126/science.abi9009",
+    "year": "2021"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7mew": {
+  "ref": {
+   "title": "E. coli MsbA in complex with G247",
+   "first_published": "2021-10-06",
+   "keywords": [
+    "Membrane protein"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Thelot, F.",
+    "Liao, M."
+   ],
+   "resolution": 3.9,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A140NBS6",
+       "key": "UniProt|A0A140NBS6"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-dependent lipid A-core flippase"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "Z5Y",
+     "description": "(2E)-3-{1-cyclopropyl-7-[(1S)-1-(3,6-dichloro-2-fluorophenyl)ethoxy]naphthalen-2-yl}prop-2-enoic acid"
+    }
+   ],
+   "primary_citation": {
+    "title": "Distinct allosteric mechanisms of first-generation MsbA inhibitors.",
+    "journal": "Science",
+    "DOI": "10.1126/science.abi9009",
+    "year": "2021"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "7n0k": {
   "ref": {
    "title": "Cryo-EM structure of TACAN in the apo form (TMEM120A)",
@@ -79506,6 +79734,276 @@
     "chainID": "M",
     "type": "membrane spanning",
     "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7p2p": {
+  "ref": {
+   "title": "Human Signal Peptidase Complex Paralog A (SPC-A)",
+   "first_published": "2021-10-06",
+   "keywords": [
+    "Endoplasmic Reticulum",
+    "Signal peptide",
+    "Serine protease",
+    "Membrane complex",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Liaci, A.M.",
+    "Foerster, F."
+   ],
+   "resolution": 4.9,
+   "entities": [
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9Y6A9",
+       "key": "UniProt|Q9Y6A9"
+      }
+     ],
+     "type": "Protein",
+     "description": "Signal peptidase complex subunit 1"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q15005",
+       "key": "UniProt|Q15005"
+      }
+     ],
+     "type": "Protein",
+     "description": "Signal peptidase complex subunit 2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P61009",
+       "key": "UniProt|P61009"
+      }
+     ],
+     "type": "Protein",
+     "description": "Signal peptidase complex subunit 3"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P67812",
+       "key": "UniProt|P67812"
+      }
+     ],
+     "type": "Protein",
+     "description": "Signal peptidase complex catalytic subunit SEC11A"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure of the human signal peptidase complex reveals the determinants for signal peptide cleavage.",
+    "journal": "Mol.Cell",
+    "DOI": "10.1016/j.molcel.2021.07.031",
+    "year": "2021"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7p2q": {
+  "ref": {
+   "title": "Human Signal Peptidase Complex Paralog C (SPC-C)",
+   "first_published": "2021-10-06",
+   "keywords": [
+    "Endoplasmic Reticulum",
+    "Signal peptide",
+    "Serine protease",
+    "Membrane complex",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Liaci, A.M.",
+    "Foerster, F."
+   ],
+   "resolution": 4.9,
+   "entities": [
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9Y6A9",
+       "key": "UniProt|Q9Y6A9"
+      }
+     ],
+     "type": "Protein",
+     "description": "Signal peptidase complex subunit 1"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q15005",
+       "key": "UniProt|Q15005"
+      }
+     ],
+     "type": "Protein",
+     "description": "Signal peptidase complex subunit 2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P61009",
+       "key": "UniProt|P61009"
+      }
+     ],
+     "type": "Protein",
+     "description": "Signal peptidase complex subunit 3"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9BY50",
+       "key": "UniProt|Q9BY50"
+      }
+     ],
+     "type": "Protein",
+     "description": "Signal peptidase complex catalytic subunit SEC11C"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure of the human signal peptidase complex reveals the determinants for signal peptide cleavage.",
+    "journal": "Mol.Cell",
+    "DOI": "10.1016/j.molcel.2021.07.031",
+    "year": "2021"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -87095,6 +87593,117 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "7rtb": {
+  "ref": {
+   "title": "Peptide-19 bound to the Glucagon-Like Peptide-1 Receptor (GLP-1R)",
+   "first_published": "2021-10-06",
+   "keywords": [
+    "Glucagon-Like peptide-1 Receptor (GLP-1R)",
+    "Peptide-19 cryo-EM",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Johnson, R.M.",
+    "Danev, R.",
+    "Sexton, P.M.",
+    "Wootten, D."
+   ],
+   "resolution": 2.14,
+   "entities": [
+    {
+     "chains": "P",
+     "refs": [],
+     "type": "Protein",
+     "description": "Peptide-19"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P43220",
+       "key": "UniProt|P43220"
+      }
+     ],
+     "type": "Protein",
+     "description": "Glucagon-like peptide 1 receptor"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nb35"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of the dual incretin receptor agonist, peptide-19, in complex with the glucagon-like peptide-1 receptor.",
+    "journal": "Biochem.Biophys.Res.Commun.",
+    "DOI": "10.1016/j.bbrc.2021.09.016",
+    "year": "2021"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "7rtw": {
   "ref": {
    "title": "Cryo-EM structure of a TTYH3 cis-dimer",
@@ -87486,6 +88095,110 @@
     "chainID": "B",
     "type": "membrane spanning",
     "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7rxc": {
+  "ref": {
+   "title": "CryoEM structure of KDELR with Legobody",
+   "first_published": "2021-10-06",
+   "keywords": [
+    "protein A",
+    "maltose-binding protein",
+    "Fab",
+    "nanobody",
+    "STRUCTURAL PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wu, X.D.",
+    "Rapoport, T.A."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "K",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q5ZKX9",
+       "key": "UniProt|Q5ZKX9"
+      }
+     ],
+     "type": "Protein",
+     "description": "ER lumen protein-retaining receptor 2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P06654",
+       "key": "UniProt|P06654"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P99134",
+       "key": "UniProt|P99134"
+      }
+     ],
+     "type": "Protein",
+     "description": "Maltodextrin-binding protein,Immunoglobulin G-binding protein A,Immunoglobulin G-binding protein G"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nb_KR"
+    },
+    {
+     "chains": "L",
+     "refs": [],
+     "type": "Protein",
+     "description": "Fab_8D3_2 light chain"
+    },
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "Fab_8D3_2 heavy chain"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "POV",
+     "description": "(2S)-3-(hexadecanoyloxy)-2-[(9Z)-octadec-9-enoyloxy]propyl 2-(trimethylammonio)ethyl phosphate"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure determination of small proteins by nanobody-binding scaffolds (Legobodies).",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2115001118",
+    "year": "2021"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "K"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "K",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
     "tm_beta": 0,
     "source": "screen"
    }
