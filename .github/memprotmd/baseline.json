@@ -68806,6 +68806,172 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "7p2c": {
+  "ref": {
+   "title": "F(M197)H mutant structure of Photosynthetic Reaction Center From Rhodobacter Sphaeroides strain RV by fixed-target serial synchrotron crystallography (room temperature, 26keV)",
+   "first_published": "2022-04-27",
+   "keywords": [
+    "Photosynthetic reaction center",
+    "bacteriochlorophyll",
+    "Rhodobacter sphaeroides",
+    "serial crystallography",
+    "mesophase crystallization",
+    "lipid sponge phase",
+    "lipid cubic phase",
+    "spheroidene",
+    "ubiquinone",
+    "PHOTOSYNTHESIS"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Gabdulkhakov, A.G.",
+    "Selikhanov, G.K.",
+    "Guenther, S.",
+    "Meents, A.",
+    "Fufina, T.Y.",
+    "Vasilieva, L.G."
+   ],
+   "resolution": 2.04,
+   "entities": [
+    {
+     "chains": "M",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q3J1A6",
+       "key": "UniProt|Q3J1A6"
+      }
+     ],
+     "type": "Protein",
+     "description": "Reaction center protein M chain"
+    },
+    {
+     "chains": "L",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q3J1A5",
+       "key": "UniProt|Q3J1A5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Reaction center protein L chain"
+    },
+    {
+     "chains": "H",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q3J170",
+       "key": "UniProt|Q3J170"
+      }
+     ],
+     "type": "Protein",
+     "description": "Reaction center protein H chain"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "LDA",
+     "description": "LAURYL DIMETHYLAMINE-N-OXIDE"
+    },
+    {
+     "ligand_id": "OLC",
+     "description": "(2R)-2,3-dihydroxypropyl (9Z)-octadec-9-enoate"
+    },
+    {
+     "ligand_id": "MYS",
+     "description": "PENTADECANE"
+    },
+    {
+     "ligand_id": "BCL",
+     "description": "BACTERIOCHLOROPHYLL A"
+    },
+    {
+     "ligand_id": "BPH",
+     "description": "BACTERIOPHEOPHYTIN A"
+    },
+    {
+     "ligand_id": "NKP",
+     "description": "(2R)-2-hydroxy-3-(phosphonooxy)propyl (9E)-octadec-9-enoate"
+    },
+    {
+     "ligand_id": "U10",
+     "description": "UBIQUINONE-10"
+    },
+    {
+     "ligand_id": "FE",
+     "description": "FE (III) ION"
+    },
+    {
+     "ligand_id": "SPN",
+     "description": "SPEROIDENONE"
+    },
+    {
+     "ligand_id": "EDO",
+     "description": "1,2-ETHANEDIOL"
+    },
+    {
+     "ligand_id": "PO4",
+     "description": "PHOSPHATE ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "X-ray structure of the Rhodobacter sphaeroides reaction center with an M197 Phe→His substitution clarifies the properties of the mutant complex.",
+    "journal": "Iucrj",
+    "DOI": "10.1107/S2052252521013178",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "H"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "L"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "M"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "H",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "L",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "M",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "7pem": {
   "ref": {
    "title": "Cryo-EM structure of phophorylated Drs2p-Cdc50p in a PS and ATP-bound E2P state",
@@ -96102,6 +96268,124 @@
   "chains": [
    {
     "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7wuj": {
+  "ref": {
+   "title": "Tethered peptide activation mechanism of adhesion GPCRs ADGRG2 and ADGRG4",
+   "first_published": "2022-04-27",
+   "keywords": [
+    "GPCR",
+    "ADGRG4",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Guo, S.C.",
+    "Huang, S.M.",
+    "He, Q.T.",
+    "Xiao, P.",
+    "Sun, J.P.",
+    "Yu, X."
+   ],
+   "resolution": 3.3,
+   "entities": [
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody-35"
+    },
+    {
+     "chains": "Y",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8IZF6",
+       "key": "UniProt|Q8IZF6"
+      }
+     ],
+     "type": "Protein",
+     "description": "Adhesion G-protein coupled receptor G4,Uncharacterized protein"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "mini-Gs"
+    }
+   ],
+   "primary_citation": {
+    "title": "Tethered peptide activation mechanism of the adhesion GPCRs ADGRG2 and ADGRG4.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-022-04590-8",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "E",
     "type": "membrane spanning",
     "tm_alpha": 7,
     "tm_beta": 0,
