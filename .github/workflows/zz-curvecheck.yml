@@ -1,7 +1,7 @@
 name: zz zz dm turned
 on:
   push:
-    branches: [curve-check]
+    branches: [cg-out]
 permissions:
   contents: read
   actions: read
@@ -11,16 +11,18 @@ jobs:
     timeout-minutes: 340
     strategy:
       fail-fast: false
-      max-parallel: 5
+      max-parallel: 9
       matrix:
         include:
-          - {id: 21jt, run: 0}
-          - {id: 8tss, run: 0}
-          - {id: 9zb4, run: 0}
-          - {id: 8c9h, run: 52740012944}
-          - {id: 2zw3, run: 52729571805}
-          - {id: 1okc, run: 52748070646}
-          - {id: 8tss, run: 52748070646}
+          - {id: 7vcf, run: 0}
+          - {id: 7xzi, run: 0}
+          - {id: 9j3d, run: 0}
+          - {id: 8zar, run: 0}
+          - {id: 2zw3, run: 0}
+          - {id: 8c9h, run: 0}
+          - {id: 3m9i, run: 0}
+          - {id: 9jk8, run: 0}
+          - {id: 27fz, run: 0}
     defaults:
       run:
         shell: bash -el {0}
@@ -47,16 +49,7 @@ jobs:
             vermouth==0.15.0 mempro==0.10.0 memprod==0.6.0 cg2at-lite==0.9.7 pdb2pqr gemmi numpy
           pip install --quiet --no-deps --force-reinstall cg2at-lite==0.9.7 mempro==0.10.0
           rm -f ~/.ssh/ccd2at
-      - if: matrix.run == 0
-        run: |
+      - run: |
           set +e; set -uo pipefail
           i=${{ matrix.id }}; mkdir -p out; PATIENT=true tools/memprotmd-weekly/mempro_one.sh $i 0 $PWD/out $PWD/tools; cat out/$i/error.txt 2>/dev/null
-          grep -a "MemPrO -c\|\"flip\"\|^continue\|^hold\|^stop" out/$i/log.txt | sed "s/^/RR $i /"
-          grep -h "Energy\|urvature\|shape" out/$i/info_rank_1.txt | sed "s/^/RR $i /"; gunzip -c out/$i/oriented_rank_1.pdb.gz | head -1 | sed "s/^/RR $i /"; python3 -c "import json;d=json.load(open('out/$i/insertion.json'));print('RR $i',{k:d[k] for k in d if k!='rule'})"
-          python -c "import json;d=json.load(open('out/$i/sidedness.json'));print('RR $i',d['flip'],d['reason'])"
-      - if: matrix.run != 0
-        env: { GH_TOKEN: '${{ github.token }}' }
-        run: |
-          set -e; pip install -q mdtraj scipy matplotlib pyyaml
-          gh run download ${{ matrix.run }} -R $GITHUB_REPOSITORY -n build-${{ matrix.id }}-dppc -D art; find art -maxdepth 4 | head -60
-          python zz/views.py ${{ matrix.id }} art
+          gunzip -c out/$i/martinize/cg.pdb.gz | grep "^ATOM\|^TER" | xz -9e | base64 -w 20000 | awk -v i=$i '{print "G|" i "|" NR "|" $0}'
