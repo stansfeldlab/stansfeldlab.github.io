@@ -96,8 +96,9 @@ def read_system(text):
     return prot, lip
 
 
-def bilayer(lip):
-    """Centre and phosphate-to-phosphate thickness, and which lipids are in the upper leaflet."""
+def bilayer(lip, beside=None):
+    """Centre and phosphate-to-phosphate thickness, and which lipids are in the upper leaflet. BESIDE limits the first two
+    to these lipid atoms' lipids: away from the protein a curved membrane levels out, and has other heights."""
     owner = np.array([a[0] for a in lip])
     z = np.array([a[3][2] for a in lip])
     n = owner.max() + 1
@@ -110,7 +111,10 @@ def bilayer(lip):
     if np.isnan(p).any():
         raise ValueError('a lipid has no phosphorus')
     up = p > mean
-    hi, lo = float(np.median(p[up])), float(np.median(p[~up]))
+    use = np.ones(n, bool) if beside is None else np.isin(np.arange(n), owner[beside])
+    if min((up & use).sum(), (~up & use).sum()) < 5:
+        raise ValueError('too few lipids beside the protein')
+    hi, lo = float(np.median(p[up & use])), float(np.median(p[~up & use]))
     if not 25 < hi - lo < 55:
         raise ValueError('bilayer thickness %.1f Å' % (hi - lo))
     return (hi + lo) / 2, hi - lo, up[owner]
@@ -206,6 +210,13 @@ def laid_flat(prot, lip, bend):
     return [(r, [(a, flat(x)) for a, x in at]) for r, at in prot], [(n, k, a, flat(x)) for n, k, a, x in lip]
 
 
+def by_protein(prot, lip, far=15.0):
+    """Which lipid atoms are within FAR A of the protein."""
+    from scipy.spatial import cKDTree
+    atoms = np.array([x for _, at in prot for a, x in at if a == 'CA'])
+    return cKDTree(atoms).query(np.array([a[3] for a in lip]), distance_upper_bound=far)[0] < far
+
+
 def two_bilayers(prot, lip, cid, same):
     """(each residue's bilayer centre, whether its chain is turned over, mean thickness, lipid atoms facing up)"""
     owner, z = np.array([a[0] for a in lip]), np.array([a[3][2] for a in lip])
@@ -270,7 +281,7 @@ def table(system, author_map, full, way=True, channel=False, bend=(0.0, 0.0), do
         way = False
         mids, turned, thick, upper = two_bilayers(prot, lip, cid, same)
     else:
-        mid, thick, upper = bilayer(lip)
+        mid, thick, upper = bilayer(lip, by_protein(*shape) if any(bend) else None)
         mids = np.full(len(prot), mid)
     ss, close = dssp(shape[0], chain), lipids_near(*shape, upper)      # as built, curved or not
     close['solvent'] = water_near(full, [p[0] for p in prot])

@@ -1,7 +1,7 @@
 name: zz curved box
 on:
   push:
-    branches: [curve-check2]
+    branches: [curve-check3]
 permissions:
   contents: read
 jobs:
@@ -13,10 +13,8 @@ jobs:
       max-parallel: 5
       matrix:
         include:
-          - {id: 9bpg, room: 4.0, n: 1}
-          - {id: 9bpg, room: 4.0, n: 2}
-          - {id: 9bpg, room: 5.5, n: 1}
-          - {id: 9bpg, room: 5.5, n: 2}
+          - {id: 8gah, room: 4.0, n: 1}
+          - {id: 9vjm, room: 4.0, n: 1}
     defaults:
       run:
         shell: bash -el {0}
