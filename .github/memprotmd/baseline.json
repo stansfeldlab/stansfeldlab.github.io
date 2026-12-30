@@ -64512,6 +64512,99 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "6tko": {
+  "ref": {
+   "title": "Phosphorylated turkey beta1 adrenoceptor with bound agonist formoterol coupled to arrestin-2 in lipid nanodisc.",
+   "first_published": "2020-06-17",
+   "keywords": [
+    "GPCR",
+    "Arrestin",
+    "Complex",
+    "Nanodisc",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Lee, Y.",
+    "Tate, C.G."
+   ],
+   "resolution": 3.3,
+   "entities": [
+    {
+     "chains": "L",
+     "refs": [],
+     "type": "Protein",
+     "description": "Fab30 light chain"
+    },
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "Fab30 heavy chain"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P49407",
+       "key": "UniProt|P49407"
+      }
+     ],
+     "type": "Protein",
+     "description": "Beta-arrestin-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P07700",
+       "key": "UniProt|P07700"
+      }
+     ],
+     "type": "Protein",
+     "description": "Beta-1 adrenergic receptor"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "H98",
+     "description": "~{N}-[5-[(1~{R})-2-[[(2~{R})-1-(4-methoxyphenyl)propan-2-yl]amino]-1-oxidanyl-ethyl]-2-oxidanyl-phenyl]methanamide"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular basis of beta-arrestin coupling to formoterol-bound beta1-adrenoceptor.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-020-2419-1",
+    "year": "2020"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "6tmj": {
   "ref": {
    "title": "Cryo-EM structure of Toxoplasma gondii mitochondrial ATP synthase dimer, rotor-stator model",
