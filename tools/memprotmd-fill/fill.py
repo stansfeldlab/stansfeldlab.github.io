@@ -16,7 +16,8 @@ Nothing is started while
 Newest releases first. Left out: entries listed as CCD2MD-only (baseline.json) or taken off the site (not_listed.json),
 and those the newest assembly sweep puts under 'rebuild' or 'too large', whose MemProtMD protein is only part of the
 deposited assembly, and those in hold.json: published systems are never overwritten, so they wait for the right
-assembly. So are entries over LARGE residues, for a local build or a later pass. The sweep's 'check first' and 'judgement'
+assembly. Entries that cross two membranes (memprotmd-systems/lists/double.tsv) are built from the deposited assembly,
+in runs of their own: one of them here would stop its whole batch. Entries over LARGE residues wait too, for a local build or a later pass. The sweep's 'check first' and 'judgement'
 groups go last, which leaves time for someone to look at those.
 
 Usage: fill.py ENTRIES.tsv SITE_CONFIG_DIR FINDINGS_DIR OUT.json [--resume]     (GH_TOKEN and GITHUB_REPOSITORY set)
@@ -55,6 +56,9 @@ def candidates(table, config, findings):
             skip.setdefault(r['pdb'].lower(), 'part of its assembly')
     for e, why in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'hold.json'))).items():
         skip.setdefault(e, 'on hold')
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'memprotmd-systems', 'lists', 'double.tsv')) as f:
+        for r in csv.DictReader((l for l in f if l[0] != '#'), delimiter='\t'):
+            skip.setdefault(r['id'], 'in two membranes')
     doubtful = {r['pdb'].lower() for r in csv.DictReader(open(newest), delimiter='\t')
                 if r['group'] in ('check first', 'judgement')}
     rows, left = [], {}

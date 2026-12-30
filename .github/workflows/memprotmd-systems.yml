@@ -209,7 +209,8 @@ jobs:
                       rows.append(f"| {i.upper()} | not built | {saved['reason']} | |")
                       continue
               else:
-                  builds.append({'id': i, 'storage': storage[i], 'membrane': 'dppc', 'expect_flip': '', 'mempro': mp,
+                  # MemPrO bends the DPPC membrane only where a flat one does not fit the protein
+                  builds.append({'id': i, 'storage': storage[i], 'membrane': 'dppc', 'expect_flip': '', 'mempro': mp or '-c',
                                  'strands': ns})
               a = physiological.assign(f'memprotmd/data/entries/pdb_0000{i}.json')
               json.dump(a, open(f'plan/{i}-assignment.json', 'w'), indent=1)
