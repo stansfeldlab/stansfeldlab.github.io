@@ -27,6 +27,13 @@ def title_hold(title):
     return None
 
 
+def broken(rows):
+    """The entries that failed in one of the pipeline's own steps, or None if that is not enough to call the run faulty. On 30
+    December 2026 a file missing from the checkout failed every helical protein of two weeks, and the runs were green."""
+    own = [r['pdb'] for r in rows if r['decision'] == 'failed' and r['reason'] in ('curved', 'insertion', 'sidedness', 'ptm residues', 'prepare')]
+    return own if len(own) >= 2 or own and len(own) == len(rows) else None
+
+
 def main(candidates, incomplete, results, outdir, releases):
     os.makedirs(outdir, exist_ok=True)
     rows = []
@@ -85,6 +92,9 @@ def main(candidates, incomplete, results, outdir, releases):
               f'| {r["oxford_queue"]} | {title} |')
     if carried:
         print('\nNot finished by the screen: ' + ', '.join(f'{c["pdb"].upper()} ({c["call"]})' for c in carried))
+    if broken(rows):
+        print('::error::the pipeline itself failed for ' + ', '.join(broken(rows)), file=sys.stderr)
+        sys.exit(1)
 
 
 if __name__ == '__main__':

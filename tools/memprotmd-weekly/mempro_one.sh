@@ -34,7 +34,8 @@ case $code in 0) ;; 124|137) fail "mempro: timeout ($limit minutes, $n residues)
 flat=()
 if [ "$BARREL" != 1 ]; then
   python -I "$TOOLS/memprotmd-weekly/insertion.py" mp/Rank_1/info_rank_1.txt mp/Rank_1/oriented_rank_1.pdb flat.json >> log.txt 2>&1 || fail "insertion"
-  bend=$(python -I "$TOOLS/memprotmd-weekly/curved.py" mp/Rank_1/oriented_rank_1.pdb mp/Rank_1/info_rank_1.txt 2>> log.txt) || fail "curved"
+  bend=$(python -I "$TOOLS/memprotmd-weekly/curved.py" mp/Rank_1/oriented_rank_1.pdb mp/Rank_1/info_rank_1.txt 2>> log.txt) \
+    || { bend=no; echo "curved.py failed: the flat pose is kept" >> log.txt; echo "::warning::$ID: curved.py failed, so the flat pose is kept"; }
   if [[ "$bend" = yes* ]] && ! grep -q '"call": "stop"' flat.json; then
     echo "MemPrO -c: $bend" >> log.txt
     # a run that fails or takes too long leaves the flat pose, which passed or is held on its own
