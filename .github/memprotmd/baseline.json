@@ -66146,28 +66146,28 @@
    ],
    "ligands": [
     {
-     "ligand_id": "NA",
-     "description": "SODIUM ION"
-    },
-    {
-     "ligand_id": "MRD",
-     "description": "(4R)-2-METHYLPENTANE-2,4-DIOL"
-    },
-    {
-     "ligand_id": "CL",
-     "description": "CHLORIDE ION"
-    },
-    {
-     "ligand_id": "ACT",
-     "description": "ACETATE ION"
+     "ligand_id": "MPD",
+     "description": "(4S)-2-METHYL-2,4-PENTANEDIOL"
     },
     {
      "ligand_id": "K",
      "description": "POTASSIUM ION"
     },
     {
-     "ligand_id": "MPD",
-     "description": "(4S)-2-METHYL-2,4-PENTANEDIOL"
+     "ligand_id": "ACT",
+     "description": "ACETATE ION"
+    },
+    {
+     "ligand_id": "CL",
+     "description": "CHLORIDE ION"
+    },
+    {
+     "ligand_id": "MRD",
+     "description": "(4R)-2-METHYLPENTANE-2,4-DIOL"
+    },
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
     }
    ],
    "primary_citation": {
@@ -70093,28 +70093,16 @@
    "resolution": 2.25,
    "entities": [
     {
-     "chains": "CCC",
+     "chains": "MMM",
      "refs": [
       {
        "db": "UniProt",
-       "accession": "P07173",
-       "key": "UniProt|P07173"
+       "accession": "P06010",
+       "key": "UniProt|P06010"
       }
      ],
      "type": "Protein",
-     "description": "Photosynthetic reaction center cytochrome c subunit"
-    },
-    {
-     "chains": "HHH",
-     "refs": [
-      {
-       "db": "UniProt",
-       "accession": "P06008",
-       "key": "UniProt|P06008"
-      }
-     ],
-     "type": "Protein",
-     "description": "Reaction center protein H chain"
+     "description": "Reaction center protein M chain"
     },
     {
      "chains": "LLL",
@@ -70129,66 +70117,78 @@
      "description": "Reaction center protein L chain"
     },
     {
-     "chains": "MMM",
+     "chains": "HHH",
      "refs": [
       {
        "db": "UniProt",
-       "accession": "P06010",
-       "key": "UniProt|P06010"
+       "accession": "P06008",
+       "key": "UniProt|P06008"
       }
      ],
      "type": "Protein",
-     "description": "Reaction center protein M chain"
+     "description": "Reaction center protein H chain"
+    },
+    {
+     "chains": "CCC",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P07173",
+       "key": "UniProt|P07173"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosynthetic reaction center cytochrome c subunit"
     }
    ],
    "ligands": [
     {
-     "ligand_id": "HEC",
-     "description": "HEME C"
-    },
-    {
-     "ligand_id": "DGA",
-     "description": "DIACYL GLYCEROL"
-    },
-    {
-     "ligand_id": "LDA",
-     "description": "LAURYL DIMETHYLAMINE-N-OXIDE"
+     "ligand_id": "BCB",
+     "description": "BACTERIOCHLOROPHYLL B"
     },
     {
      "ligand_id": "SO4",
      "description": "SULFATE ION"
     },
     {
-     "ligand_id": "BCB",
-     "description": "BACTERIOCHLOROPHYLL B"
+     "ligand_id": "LDA",
+     "description": "LAURYL DIMETHYLAMINE-N-OXIDE"
     },
     {
-     "ligand_id": "BPB",
-     "description": "BACTERIOPHEOPHYTIN B"
+     "ligand_id": "DGA",
+     "description": "DIACYL GLYCEROL"
     },
     {
-     "ligand_id": "HTO",
-     "description": "HEPTANE-1,2,3-TRIOL"
+     "ligand_id": "HEC",
+     "description": "HEME C"
     },
     {
-     "ligand_id": "UQ2",
-     "description": "UBIQUINONE-2"
-    },
-    {
-     "ligand_id": "FE2",
-     "description": "FE (II) ION"
-    },
-    {
-     "ligand_id": "MQ9",
-     "description": "MENAQUINONE-9"
+     "ligand_id": "OLC",
+     "description": "(2R)-2,3-dihydroxypropyl (9Z)-octadec-9-enoate"
     },
     {
      "ligand_id": "NS5",
      "description": "15-cis-1,2-dihydroneurosporene"
     },
     {
-     "ligand_id": "OLC",
-     "description": "(2R)-2,3-dihydroxypropyl (9Z)-octadec-9-enoate"
+     "ligand_id": "MQ9",
+     "description": "MENAQUINONE-9"
+    },
+    {
+     "ligand_id": "FE2",
+     "description": "FE (II) ION"
+    },
+    {
+     "ligand_id": "UQ2",
+     "description": "UBIQUINONE-2"
+    },
+    {
+     "ligand_id": "HTO",
+     "description": "HEPTANE-1,2,3-TRIOL"
+    },
+    {
+     "ligand_id": "BPB",
+     "description": "BACTERIOPHEOPHYTIN B"
     }
    ],
    "primary_citation": {
@@ -70350,12 +70350,12 @@
    ],
    "ligands": [
     {
-     "ligand_id": "PTY",
-     "description": "PHOSPHATIDYLETHANOLAMINE"
-    },
-    {
      "ligand_id": "LMT",
      "description": "DODECYL-BETA-D-MALTOSIDE"
+    },
+    {
+     "ligand_id": "PTY",
+     "description": "PHOSPHATIDYLETHANOLAMINE"
     }
    ],
    "primary_citation": {
@@ -82373,12 +82373,12 @@
    ],
    "ligands": [
     {
-     "ligand_id": "UND",
-     "description": "UNDECANE"
-    },
-    {
      "ligand_id": "PC1",
      "description": "1,2-DIACYL-SN-GLYCERO-3-PHOSPHOCHOLINE"
+    },
+    {
+     "ligand_id": "UND",
+     "description": "UNDECANE"
     }
    ],
    "primary_citation": {
@@ -86837,18 +86837,6 @@
    "resolution": 2.884,
    "entities": [
     {
-     "chains": "A",
-     "refs": [
-      {
-       "db": "UniProt",
-       "accession": "Q6NEF2",
-       "key": "UniProt|Q6NEF2"
-      }
-     ],
-     "type": "Protein",
-     "description": "Putative ABC transport system, ATP-binding protein"
-    },
-    {
      "chains": "B",
      "refs": [
       {
@@ -86859,6 +86847,18 @@
      ],
      "type": "Protein",
      "description": "Putative ABC transport system integral membrane protein"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q6NEF2",
+       "key": "UniProt|Q6NEF2"
+      }
+     ],
+     "type": "Protein",
+     "description": "Putative ABC transport system, ATP-binding protein"
     }
    ],
    "ligands": [
@@ -86969,12 +86969,12 @@
    ],
    "ligands": [
     {
-     "ligand_id": "MN",
-     "description": "MANGANESE (II) ION"
-    },
-    {
      "ligand_id": "ATP",
      "description": "ADENOSINE-5'-TRIPHOSPHATE"
+    },
+    {
+     "ligand_id": "MN",
+     "description": "MANGANESE (II) ION"
     }
    ],
    "primary_citation": {
@@ -87148,18 +87148,6 @@
    "resolution": 3.0,
    "entities": [
     {
-     "chains": "B,D,F,H,J,L",
-     "refs": [
-      {
-       "db": "UniProt",
-       "accession": "Q6NEF1",
-       "key": "UniProt|Q6NEF1"
-      }
-     ],
-     "type": "Protein",
-     "description": "Putative ABC transport system integral membrane protein"
-    },
-    {
      "chains": "A,C,E,G,I,K",
      "refs": [
       {
@@ -87170,24 +87158,36 @@
      ],
      "type": "Protein",
      "description": "Putative ABC transport system, ATP-binding protein"
+    },
+    {
+     "chains": "B,D,F,H,J,L",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q6NEF1",
+       "key": "UniProt|Q6NEF1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Putative ABC transport system integral membrane protein"
     }
    ],
    "ligands": [
     {
-     "ligand_id": "PEG",
-     "description": "DI(HYDROXYETHYL)ETHER"
-    },
-    {
-     "ligand_id": "MNR",
-     "description": "PROTOPORPHYRIN IX CONTAINING MN"
+     "ligand_id": "AGA",
+     "description": "(1S)-2-{[{[(2S)-2,3-DIHYDROXYPROPYL]OXY}(HYDROXY)PHOSPHORYL]OXY}-1-[(PENTANOYLOXY)METHYL]ETHYL OCTANOATE"
     },
     {
      "ligand_id": "PGE",
      "description": "TRIETHYLENE GLYCOL"
     },
     {
-     "ligand_id": "AGA",
-     "description": "(1S)-2-{[{[(2S)-2,3-DIHYDROXYPROPYL]OXY}(HYDROXY)PHOSPHORYL]OXY}-1-[(PENTANOYLOXY)METHYL]ETHYL OCTANOATE"
+     "ligand_id": "MNR",
+     "description": "PROTOPORPHYRIN IX CONTAINING MN"
+    },
+    {
+     "ligand_id": "PEG",
+     "description": "DI(HYDROXYETHYL)ETHER"
     }
    ],
    "primary_citation": {
@@ -87258,18 +87258,6 @@
    "resolution": 2.8,
    "entities": [
     {
-     "chains": "A",
-     "refs": [
-      {
-       "db": "UniProt",
-       "accession": "Q6NEF2",
-       "key": "UniProt|Q6NEF2"
-      }
-     ],
-     "type": "Protein",
-     "description": "Putative ABC transport system, ATP-binding protein"
-    },
-    {
      "chains": "B",
      "refs": [
       {
@@ -87280,6 +87268,18 @@
      ],
      "type": "Protein",
      "description": "Putative ABC transport system integral membrane protein"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q6NEF2",
+       "key": "UniProt|Q6NEF2"
+      }
+     ],
+     "type": "Protein",
+     "description": "Putative ABC transport system, ATP-binding protein"
     }
    ],
    "ligands": [
@@ -93930,34 +93930,22 @@
    "resolution": 3.11,
    "entities": [
     {
-     "chains": "A",
+     "chains": "F",
      "refs": [
       {
        "db": "UniProt",
-       "accession": "O43603",
-       "key": "UniProt|O43603"
+       "accession": "P22466",
+       "key": "UniProt|P22466"
       }
      ],
      "type": "Protein",
-     "description": "Galanin receptor type 2"
+     "description": "Galanin"
     },
     {
-     "chains": "B",
+     "chains": "E",
      "refs": [],
      "type": "Protein",
-     "description": "Guanine nucleotide-binding protein G(q) subunit alpha"
-    },
-    {
-     "chains": "C",
-     "refs": [
-      {
-       "db": "UniProt",
-       "accession": "P62873",
-       "key": "UniProt|P62873"
-      }
-     ],
-     "type": "Protein",
-     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+     "description": "scFv16"
     },
     {
      "chains": "D",
@@ -93972,22 +93960,34 @@
      "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
     },
     {
-     "chains": "E",
-     "refs": [],
-     "type": "Protein",
-     "description": "scFv16"
-    },
-    {
-     "chains": "F",
+     "chains": "C",
      "refs": [
       {
        "db": "UniProt",
-       "accession": "P22466",
-       "key": "UniProt|P22466"
+       "accession": "P62873",
+       "key": "UniProt|P62873"
       }
      ],
      "type": "Protein",
-     "description": "Galanin"
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "B",
+     "refs": [],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(q) subunit alpha"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O43603",
+       "key": "UniProt|O43603"
+      }
+     ],
+     "type": "Protein",
+     "description": "Galanin receptor type 2"
     }
    ],
    "primary_citation": {
@@ -98524,16 +98524,16 @@
    ],
    "ligands": [
     {
-     "ligand_id": "GLU",
-     "description": "GLUTAMIC ACID"
+     "ligand_id": "PC1",
+     "description": "1,2-DIACYL-SN-GLYCERO-3-PHOSPHOCHOLINE"
     },
     {
      "ligand_id": "Y01",
      "description": "CHOLESTEROL HEMISUCCINATE"
     },
     {
-     "ligand_id": "PC1",
-     "description": "1,2-DIACYL-SN-GLYCERO-3-PHOSPHOCHOLINE"
+     "ligand_id": "GLU",
+     "description": "GLUTAMIC ACID"
     }
    ],
    "primary_citation": {
@@ -127586,20 +127586,20 @@
    ],
    "ligands": [
     {
-     "ligand_id": "CL",
-     "description": "CHLORIDE ION"
-    },
-    {
-     "ligand_id": "DU0",
-     "description": "2-[2-[(1~{S},2~{S},4~{S},5'~{R},6~{R},7~{S},8~{R},9~{S},12~{S},13~{R},16~{S})-5',7,9,13-tetramethylspiro[5-oxapentacyclo[10.8.0.0^{2,9}.0^{4,8}.0^{13,18}]icos-18-ene-6,2'-oxane]-16-yl]oxyethyl]propane-1,3-diol"
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
     },
     {
      "ligand_id": "MC3",
      "description": "1,2-DIMYRISTOYL-RAC-GLYCERO-3-PHOSPHOCHOLINE"
     },
     {
-     "ligand_id": "CA",
-     "description": "CALCIUM ION"
+     "ligand_id": "DU0",
+     "description": "2-[2-[(1~{S},2~{S},4~{S},5'~{R},6~{R},7~{S},8~{R},9~{S},12~{S},13~{R},16~{S})-5',7,9,13-tetramethylspiro[5-oxapentacyclo[10.8.0.0^{2,9}.0^{4,8}.0^{13,18}]icos-18-ene-6,2'-oxane]-16-yl]oxyethyl]propane-1,3-diol"
+    },
+    {
+     "ligand_id": "CL",
+     "description": "CHLORIDE ION"
     }
    ],
    "primary_citation": {
@@ -128584,20 +128584,20 @@
    ],
    "ligands": [
     {
-     "ligand_id": "CL",
-     "description": "CHLORIDE ION"
-    },
-    {
-     "ligand_id": "DU0",
-     "description": "2-[2-[(1~{S},2~{S},4~{S},5'~{R},6~{R},7~{S},8~{R},9~{S},12~{S},13~{R},16~{S})-5',7,9,13-tetramethylspiro[5-oxapentacyclo[10.8.0.0^{2,9}.0^{4,8}.0^{13,18}]icos-18-ene-6,2'-oxane]-16-yl]oxyethyl]propane-1,3-diol"
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
     },
     {
      "ligand_id": "MC3",
      "description": "1,2-DIMYRISTOYL-RAC-GLYCERO-3-PHOSPHOCHOLINE"
     },
     {
-     "ligand_id": "CA",
-     "description": "CALCIUM ION"
+     "ligand_id": "DU0",
+     "description": "2-[2-[(1~{S},2~{S},4~{S},5'~{R},6~{R},7~{S},8~{R},9~{S},12~{S},13~{R},16~{S})-5',7,9,13-tetramethylspiro[5-oxapentacyclo[10.8.0.0^{2,9}.0^{4,8}.0^{13,18}]icos-18-ene-6,2'-oxane]-16-yl]oxyethyl]propane-1,3-diol"
+    },
+    {
+     "ligand_id": "CL",
+     "description": "CHLORIDE ION"
     }
    ],
    "primary_citation": {
