@@ -72698,6 +72698,70 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "7s8u": {
+  "ref": {
+   "title": "Cryo-EM structure of a mammalian peptide transporter (PepT1/slc15a1) in nanodisc",
+   "first_published": "2022-07-20",
+   "keywords": [
+    "PepT1",
+    "SLC15",
+    "ECD",
+    "transporter",
+    "nanodisc",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Shen, J.",
+    "Zhou, M."
+   ],
+   "resolution": 3.7,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "F6SG69",
+       "key": "UniProt|F6SG69"
+      }
+     ],
+     "type": "Protein",
+     "description": "Solute carrier family 15 member 1"
+    }
+   ],
+   "primary_citation": {
+    "title": "Extracellular domain of PepT1 interacts with TM1 to facilitate substrate transport.",
+    "journal": "Structure",
+    "DOI": "10.1016/j.str.2022.04.011",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "7sk3": {
   "ref": {
    "title": "Cryo-EM structure of ACKR3 in complex with CXCL12, an intracellular Fab, and an extracellular Fab",
@@ -80855,6 +80919,427 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "7um4": {
+  "ref": {
+   "title": "Crystal structure of inactive 5-HT5AR in complex with AS2674723",
+   "first_published": "2022-07-20",
+   "keywords": [
+    "GPCR",
+    "inactive state",
+    "MEMBRANE PROTEIN",
+    "5-HT5AR",
+    "HTR5A"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Zhang, S.",
+    "Roth, B.L."
+   ],
+   "resolution": 2.8,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9V2J8",
+       "key": "UniProt|Q9V2J8"
+      }
+     ],
+     "type": "Protein",
+     "description": "PGS"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P47898",
+       "key": "UniProt|P47898"
+      }
+     ],
+     "type": "Protein",
+     "description": "5-hydroxytryptamine receptor 5A"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PGE",
+     "description": "TRIETHYLENE GLYCOL"
+    },
+    {
+     "ligand_id": "PEG",
+     "description": "DI(HYDROXYETHYL)ETHER"
+    },
+    {
+     "ligand_id": "PG4",
+     "description": "TETRAETHYLENE GLYCOL"
+    },
+    {
+     "ligand_id": "1PE",
+     "description": "PENTAETHYLENE GLYCOL"
+    },
+    {
+     "ligand_id": "NN6",
+     "description": "~{N}-[azanyl(azanylidene)methylidene]-5-fluoranyl-8-[2,4,6-tris(fluoranyl)phenyl]-3,4-dihydro-1~{H}-isoquinoline-2-carboxamide"
+    }
+   ],
+   "primary_citation": {
+    "title": "Inactive and active state structures template selective tools for the human 5-HT 5A receptor.",
+    "journal": "Nat.Struct.Mol.Biol.",
+    "DOI": "10.1038/s41594-022-00796-6",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7um5": {
+  "ref": {
+   "title": "CryoEM structure of Go-coupled 5-HT5AR in complex with 5-CT",
+   "first_published": "2022-07-20",
+   "keywords": [
+    "GPCR",
+    "5-CT",
+    "active state",
+    "MEMBRANE PROTEIN",
+    "5-HT5AR",
+    "HTR5A",
+    "Go"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, S.",
+    "Fay, J.F.",
+    "Roth, B.L."
+   ],
+   "resolution": 2.73,
+   "entities": [
+    {
+     "chains": "E",
+     "refs": [],
+     "type": "Protein",
+     "description": "Single-chain variable fragment scFv16"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "B",
+     "refs": [],
+     "type": "Protein",
+     "description": "miniGo protein"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P47898",
+       "key": "UniProt|P47898"
+      }
+     ],
+     "type": "Protein",
+     "description": "5-hydroxytryptamine receptor 5A"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "8K3",
+     "description": "3-(2-azanylethyl)-1H-indole-5-carboxamide"
+    }
+   ],
+   "primary_citation": {
+    "title": "Inactive and active state structures template selective tools for the human 5-HT 5A receptor.",
+    "journal": "Nat.Struct.Mol.Biol.",
+    "DOI": "10.1038/s41594-022-00796-6",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7um6": {
+  "ref": {
+   "title": "CryoEM structure of Go-coupled 5-HT5AR in complex with Lisuride",
+   "first_published": "2022-07-20",
+   "keywords": [
+    "GPCR",
+    "Lisuride",
+    "active state",
+    "MEMBRANE PROTEIN",
+    "5-HT5AR",
+    "HTR5A",
+    "Go"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, S.",
+    "Fay, J.F.",
+    "Roth, B.L."
+   ],
+   "resolution": 2.79,
+   "entities": [
+    {
+     "chains": "E",
+     "refs": [],
+     "type": "Protein",
+     "description": "Single-chain variable fragment scFv16"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "B",
+     "refs": [],
+     "type": "Protein",
+     "description": "miniGo protein"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P47898",
+       "key": "UniProt|P47898"
+      }
+     ],
+     "type": "Protein",
+     "description": "5-hydroxytryptamine receptor 5A"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "H8G",
+     "description": "N,N-diethyl-N'-[(8alpha)-6-methyl-9,10-didehydroergolin-8-yl]urea"
+    }
+   ],
+   "primary_citation": {
+    "title": "Inactive and active state structures template selective tools for the human 5-HT 5A receptor.",
+    "journal": "Nat.Struct.Mol.Biol.",
+    "DOI": "10.1038/s41594-022-00796-6",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7um7": {
+  "ref": {
+   "title": "CryoEM structure of Go-coupled 5-HT5AR in complex with Methylergometrine",
+   "first_published": "2022-07-20",
+   "keywords": [
+    "GPCR",
+    "Methylergometrine",
+    "active state",
+    "MEMBRANE PROTEIN",
+    "5-HT5AR",
+    "HTR5A",
+    "Go"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, S.",
+    "Fay, J.F.",
+    "Roth, B.L."
+   ],
+   "resolution": 2.75,
+   "entities": [
+    {
+     "chains": "E",
+     "refs": [],
+     "type": "Protein",
+     "description": "Single-chain variable fragment scFv16"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "B",
+     "refs": [],
+     "type": "Protein",
+     "description": "miniGo protein"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P47898",
+       "key": "UniProt|P47898"
+      }
+     ],
+     "type": "Protein",
+     "description": "5-hydroxytryptamine receptor 5A"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "H8D",
+     "description": "(8beta)-N-[(2S)-1-hydroxybutan-2-yl]-6-methyl-9,10-didehydroergoline-8-carboxamide"
+    }
+   ],
+   "primary_citation": {
+    "title": "Inactive and active state structures template selective tools for the human 5-HT 5A receptor.",
+    "journal": "Nat.Struct.Mol.Biol.",
+    "DOI": "10.1038/s41594-022-00796-6",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "7unm": {
   "ref": {
    "title": "Human TMEM175 in an closed state",
@@ -80916,6 +81401,511 @@
     "tm_beta": 0,
     "source": "screen"
    },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7ura": {
+  "ref": {
+   "title": "Human PORCN in complex with Palmitoleoyl-CoA",
+   "first_published": "2022-07-20",
+   "keywords": [
+    "CoA-bound",
+    "complex",
+    "TRANSFERASE",
+    "TRANSFERASE-TRANSFERASE INHIBITOR complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Liu, Y.",
+    "Qi, X.",
+    "Li, X."
+   ],
+   "resolution": 3.11,
+   "entities": [
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "2C11 heavy chain"
+    },
+    {
+     "chains": "L",
+     "refs": [],
+     "type": "Protein",
+     "description": "2C11 light chain"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9H237",
+       "key": "UniProt|Q9H237"
+      }
+     ],
+     "type": "Protein",
+     "description": "Isoform 2 of Protein-serine O-palmitoleoyltransferase porcupine"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "OH6",
+     "description": "~{S}-[2-[3-[[(2~{R})-4-[[[(2~{R},3~{R},4~{R},5~{R})-5-(6-aminopurin-9-yl)-4-oxidanyl-3-phosphonooxy-oxolan-2-yl]methoxy-oxidanyl-phosphoryl]oxy-oxidanyl-phosphoryl]oxy-3,3-dimethyl-2-oxidanyl-butanoyl]amino]propanoylamino]ethyl] (~{Z})-hexadec-9-enethioate"
+    },
+    {
+     "ligand_id": "ZN",
+     "description": "ZINC ION"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "AJP",
+     "description": "Digitonin"
+    },
+    {
+     "ligand_id": "OLA",
+     "description": "OLEIC ACID"
+    }
+   ],
+   "primary_citation": {
+    "title": "Mechanisms and inhibition of Porcupine-mediated Wnt acylation.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-022-04952-2",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7urc": {
+  "ref": {
+   "title": "Human PORCN in complex with LGK974",
+   "first_published": "2022-07-20",
+   "keywords": [
+    "Inhibitor-bound",
+    "complex",
+    "TRANSFERASE",
+    "TRANSFERASE-TRANSFERASE INHIBITOR complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Liu, Y.",
+    "Qi, X.",
+    "Li, X."
+   ],
+   "resolution": 3.14,
+   "entities": [
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "2C11 heavy chain"
+    },
+    {
+     "chains": "L",
+     "refs": [],
+     "type": "Protein",
+     "description": "2C11 light chain"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9H237",
+       "key": "UniProt|Q9H237"
+      }
+     ],
+     "type": "Protein",
+     "description": "Isoform 2 of Protein-serine O-palmitoleoyltransferase porcupine"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "O50",
+     "description": "2-[(2P)-2',3-dimethyl[2,4'-bipyridin]-5-yl]-N-[(5P)-5-(pyrazin-2-yl)pyridin-2-yl]acetamide"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "AJP",
+     "description": "Digitonin"
+    },
+    {
+     "ligand_id": "ZN",
+     "description": "ZINC ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Mechanisms and inhibition of Porcupine-mediated Wnt acylation.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-022-04952-2",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7urd": {
+  "ref": {
+   "title": "Human PORCN in complex with LGK974 and WNT3A peptide",
+   "first_published": "2022-07-20",
+   "keywords": [
+    "inhibitor-bound",
+    "substrate-bound",
+    "complex",
+    "TRANSFERASE",
+    "TRANSFERASE-TRANSFERASE INHIBITOR complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Liu, Y.",
+    "Qi, X.",
+    "Li, X."
+   ],
+   "resolution": 2.92,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9H237",
+       "key": "UniProt|Q9H237"
+      }
+     ],
+     "type": "Protein",
+     "description": "Isoform 2 of Protein-serine O-palmitoleoyltransferase porcupine"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P56704",
+       "key": "UniProt|P56704"
+      }
+     ],
+     "type": "Protein",
+     "description": "Isoform 2 of Protein Wnt-3a peptide"
+    },
+    {
+     "chains": "L",
+     "refs": [],
+     "type": "Protein",
+     "description": "2C11 light chain"
+    },
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "2C11 heavy chain"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "O50",
+     "description": "2-[(2P)-2',3-dimethyl[2,4'-bipyridin]-5-yl]-N-[(5P)-5-(pyrazin-2-yl)pyridin-2-yl]acetamide"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "AJP",
+     "description": "Digitonin"
+    },
+    {
+     "ligand_id": "OLA",
+     "description": "OLEIC ACID"
+    },
+    {
+     "ligand_id": "ZN",
+     "description": "ZINC ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Mechanisms and inhibition of Porcupine-mediated Wnt acylation.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-022-04952-2",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7ure": {
+  "ref": {
+   "title": "Human PORCN in complex with palmitoleoylated WNT3A peptide",
+   "first_published": "2022-07-20",
+   "keywords": [
+    "product-bound",
+    "complex",
+    "TRANSFERASE",
+    "TRANSFERASE-TRANSFERASE PRODUCT complex",
+    "TRANSFERASE-TRANSFERASE INHIBITOR complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Liu, Y.",
+    "Qi, X.",
+    "Li, X."
+   ],
+   "resolution": 3.19,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P56704",
+       "key": "UniProt|P56704"
+      }
+     ],
+     "type": "Protein",
+     "description": "Protein Wnt-3a"
+    },
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "2C11 heavy chain"
+    },
+    {
+     "chains": "L",
+     "refs": [],
+     "type": "Protein",
+     "description": "2C11 light chain"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9H237",
+       "key": "UniProt|Q9H237"
+      }
+     ],
+     "type": "Protein",
+     "description": "Isoform 2 of Protein-serine O-palmitoleoyltransferase porcupine"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PAM",
+     "description": "PALMITOLEIC ACID"
+    },
+    {
+     "ligand_id": "ZN",
+     "description": "ZINC ION"
+    },
+    {
+     "ligand_id": "AJP",
+     "description": "Digitonin"
+    }
+   ],
+   "primary_citation": {
+    "title": "Mechanisms and inhibition of Porcupine-mediated Wnt acylation.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-022-04952-2",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7urf": {
+  "ref": {
+   "title": "Human HHAT H379C in complex with SHH N-terminal peptide",
+   "first_published": "2022-07-20",
+   "keywords": [
+    "CoA-bound",
+    "substrate-bound",
+    "complex",
+    "TRANSFERASE",
+    "TRANSFERASE-TRANSFERASE SUBSTRATE complex",
+    "TRANSFERASE-TRANSFERASE INHIBITOR complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Liu, Y.",
+    "Qi, X.",
+    "Li, X."
+   ],
+   "resolution": 2.8,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q5VTY9",
+       "key": "UniProt|Q5VTY9"
+      }
+     ],
+     "type": "Protein",
+     "description": "Protein-cysteine N-palmitoyltransferase HHAT"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q15465",
+       "key": "UniProt|Q15465"
+      }
+     ],
+     "type": "Protein",
+     "description": "SHH-N peptide"
+    },
+    {
+     "chains": "O",
+     "refs": [],
+     "type": "Protein",
+     "description": "3H02 heavy chain"
+    },
+    {
+     "chains": "P",
+     "refs": [],
+     "type": "Protein",
+     "description": "3H02 light chain"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "AJP",
+     "description": "Digitonin"
+    },
+    {
+     "ligand_id": "PKZ",
+     "description": "Palmitoyl-CoA"
+    },
+    {
+     "ligand_id": "HEM",
+     "description": "PROTOPORPHYRIN IX CONTAINING FE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Mechanisms and inhibition of Porcupine-mediated Wnt acylation.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-022-04952-2",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
    {
     "chainID": "A",
     "type": "membrane spanning",
@@ -81224,6 +82214,752 @@
    }
   ],
   "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7uz3": {
+  "ref": {
+   "title": "Band 3-Glycophorin A complex, outward facing",
+   "first_published": "2022-07-20",
+   "keywords": [
+    "Membrane Protein",
+    "Anion Exchange",
+    "Erythrocyte",
+    "Glycoprotein",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Vallese, F.",
+    "Kim, K.",
+    "Yen, L.Y.",
+    "Johnston, J.D.",
+    "Noble, A.J.",
+    "Cali, T.",
+    "Clarke, O.B."
+   ],
+   "resolution": 2.35,
+   "entities": [
+    {
+     "chains": "C,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P02730",
+       "key": "UniProt|P02730"
+      }
+     ],
+     "type": "Protein",
+     "description": "Band 3 anion transport protein"
+    },
+    {
+     "chains": "B,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P02724",
+       "key": "UniProt|P02724"
+      }
+     ],
+     "type": "Protein",
+     "description": "Glycophorin-A"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PIO",
+     "description": "[(2R)-2-octanoyloxy-3-[oxidanyl-[(1R,2R,3S,4R,5R,6S)-2,3,6-tris(oxidanyl)-4,5-diphosphonooxy-cyclohexyl]oxy-phosphoryl]oxy-propyl] octanoate"
+    },
+    {
+     "ligand_id": "PLC",
+     "description": "DIUNDECYL PHOSPHATIDYL CHOLINE"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Architecture of the human erythrocyte ankyrin-1 complex.",
+    "journal": "Nat.Struct.Mol.Biol.",
+    "DOI": "10.1038/s41594-022-00792-w",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7uze": {
+  "ref": {
+   "title": "Erythrocyte ankyrin-1 complex class 2 local refinement of AQP1 (C4 symmetry applied)",
+   "first_published": "2022-07-20",
+   "keywords": [
+    "Membrane Protein",
+    "Anion Exchange",
+    "Erythrocyte",
+    "Glycoprotein",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Vallese, F.",
+    "Kim, K.",
+    "Yen, L.Y.",
+    "Johnston, J.D.",
+    "Noble, A.J.",
+    "Cali, T.",
+    "Clarke, O.B."
+   ],
+   "resolution": 2.4,
+   "entities": [
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P29972",
+       "key": "UniProt|P29972"
+      }
+     ],
+     "type": "Protein",
+     "description": "Aquaporin-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Architecture of the human erythrocyte ankyrin-1 complex.",
+    "journal": "Nat.Struct.Mol.Biol.",
+    "DOI": "10.1038/s41594-022-00792-w",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7uzq": {
+  "ref": {
+   "title": "Local refinement of RhAG-RhCE-ANK1(AR1-5), from consensus refinement of all classes",
+   "first_published": "2022-07-20",
+   "keywords": [
+    "Membrane Protein",
+    "Anion Exchange",
+    "Erythrocyte",
+    "Glycoprotein",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Vallese, F.",
+    "Kim, K.",
+    "Yen, L.Y.",
+    "Johnston, J.D.",
+    "Noble, A.J.",
+    "Cali, T.",
+    "Clarke, O.B."
+   ],
+   "resolution": 2.17,
+   "entities": [
+    {
+     "chains": "L,Q",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q02094",
+       "key": "UniProt|Q02094"
+      }
+     ],
+     "type": "Protein",
+     "description": "Ammonium transporter Rh type A"
+    },
+    {
+     "chains": "J",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P16157",
+       "key": "UniProt|P16157"
+      }
+     ],
+     "type": "Protein",
+     "description": "Ankyrin-1"
+    },
+    {
+     "chains": "K",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P18577",
+       "key": "UniProt|P18577"
+      }
+     ],
+     "type": "Protein",
+     "description": "Blood group Rh(CE) polypeptide"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "AJP",
+     "description": "Digitonin"
+    }
+   ],
+   "primary_citation": {
+    "title": "Architecture of the human erythrocyte ankyrin-1 complex.",
+    "journal": "Nat.Struct.Mol.Biol.",
+    "DOI": "10.1038/s41594-022-00792-w",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "K"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "L"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "Q"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "K",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "L",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "Q",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7v07": {
+  "ref": {
+   "title": "Band 3-I-TM local refinement from erythrocyte ankyrin-1 complex consensus reconstruction",
+   "first_published": "2022-07-20",
+   "keywords": [
+    "Membrane Protein",
+    "Anion Exchange",
+    "Erythrocyte",
+    "Glycoprotein",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Vallese, F.",
+    "Kim, K.",
+    "Yen, L.Y.",
+    "Johnston, J.D.",
+    "Noble, A.J.",
+    "Cali, T.",
+    "Clarke, O.B."
+   ],
+   "resolution": 2.8,
+   "entities": [
+    {
+     "chains": "C,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P02730",
+       "key": "UniProt|P02730"
+      }
+     ],
+     "type": "Protein",
+     "description": "Band 3 anion transport protein"
+    },
+    {
+     "chains": "B,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P02724",
+       "key": "UniProt|P02724"
+      }
+     ],
+     "type": "Protein",
+     "description": "Glycophorin-A"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "PLC",
+     "description": "DIUNDECYL PHOSPHATIDYL CHOLINE"
+    },
+    {
+     "ligand_id": "PIO",
+     "description": "[(2R)-2-octanoyloxy-3-[oxidanyl-[(1R,2R,3S,4R,5R,6S)-2,3,6-tris(oxidanyl)-4,5-diphosphonooxy-cyclohexyl]oxy-phosphoryl]oxy-propyl] octanoate"
+    }
+   ],
+   "primary_citation": {
+    "title": "Architecture of the human erythrocyte ankyrin-1 complex.",
+    "journal": "Nat.Struct.Mol.Biol.",
+    "DOI": "10.1038/s41594-022-00792-w",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7v0s": {
+  "ref": {
+   "title": "Local refinement of RhAG/CE trimer, class 1 of erythrocyte ankyrin-1 complex",
+   "first_published": "2022-07-20",
+   "keywords": [
+    "Membrane Protein",
+    "ankyrin complex",
+    "Erythrocyte",
+    "STRUCTURAL PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Vallese, F.",
+    "Kim, K.",
+    "Yen, L.Y.",
+    "Johnston, J.D.",
+    "Noble, A.J.",
+    "Cali, T.",
+    "Clarke, O.B."
+   ],
+   "resolution": 2.5,
+   "entities": [
+    {
+     "chains": "J",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P16157",
+       "key": "UniProt|P16157"
+      }
+     ],
+     "type": "Protein",
+     "description": "Ankyrin-1"
+    },
+    {
+     "chains": "L,Q",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q02094",
+       "key": "UniProt|Q02094"
+      }
+     ],
+     "type": "Protein",
+     "description": "Ammonium transporter Rh type A"
+    },
+    {
+     "chains": "K",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P18577",
+       "key": "UniProt|P18577"
+      }
+     ],
+     "type": "Protein",
+     "description": "Blood group Rh(CE) polypeptide"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "AJP",
+     "description": "Digitonin"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Architecture of the human erythrocyte ankyrin-1 complex.",
+    "journal": "Nat.Struct.Mol.Biol.",
+    "DOI": "10.1038/s41594-022-00792-w",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "K"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "L"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "Q"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "K",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "L",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "Q",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7v19": {
+  "ref": {
+   "title": "Local refinement of Band 3-II transmembrane domains, class 1 of erythrocyte ankyrin-1 complex",
+   "first_published": "2022-07-20",
+   "keywords": [
+    "Membrane Protein",
+    "ankyrin complex",
+    "Erythrocyte",
+    "STRUCTURAL PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Vallese, F.",
+    "Kim, K.",
+    "Yen, L.Y.",
+    "Johnston, J.D.",
+    "Noble, A.J.",
+    "Cali, T.",
+    "Clarke, O.B."
+   ],
+   "resolution": 3.3,
+   "entities": [
+    {
+     "chains": "B,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P02724",
+       "key": "UniProt|P02724"
+      }
+     ],
+     "type": "Protein",
+     "description": "Glycophorin-A"
+    },
+    {
+     "chains": "C,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P02730",
+       "key": "UniProt|P02730"
+      }
+     ],
+     "type": "Protein",
+     "description": "Band 3 anion transport protein"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PIO",
+     "description": "[(2R)-2-octanoyloxy-3-[oxidanyl-[(1R,2R,3S,4R,5R,6S)-2,3,6-tris(oxidanyl)-4,5-diphosphonooxy-cyclohexyl]oxy-phosphoryl]oxy-propyl] octanoate"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Architecture of the human erythrocyte ankyrin-1 complex.",
+    "journal": "Nat.Struct.Mol.Biol.",
+    "DOI": "10.1038/s41594-022-00792-w",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -95398,6 +97134,1053 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "7xk3": {
+  "ref": {
+   "title": "Cryo-EM structure of Na+-pumping NADH-ubiquinone oxidoreductase from Vibrio cholerae, state 1",
+   "first_published": "2022-07-20",
+   "keywords": [
+    "NADH-quinone oxidoreductase",
+    "redox-driven sodium pump",
+    "bioenergetics",
+    "Vibrio cholerae",
+    "electron transport",
+    "membrane protein complex",
+    "OXIDOREDUCTASE",
+    "TRANSLOCASE"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Kishikawa, J.",
+    "Ishikawa, M.",
+    "Masuya, T.",
+    "Murai, M.",
+    "Barquera, B.",
+    "Miyoshi, H."
+   ],
+   "resolution": 3.1,
+   "entities": [
+    {
+     "chains": "F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A5F5Y4",
+       "key": "UniProt|A5F5Y4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Na(+)-translocating NADH-quinone reductase subunit F"
+    },
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A5F5Y5",
+       "key": "UniProt|A5F5Y5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Na(+)-translocating NADH-quinone reductase subunit E"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A5F5Y6",
+       "key": "UniProt|A5F5Y6"
+      }
+     ],
+     "type": "Protein",
+     "description": "Na(+)-translocating NADH-quinone reductase subunit D"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A5F5Y7",
+       "key": "UniProt|A5F5Y7"
+      }
+     ],
+     "type": "Protein",
+     "description": "Na(+)-translocating NADH-quinone reductase subunit C"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A5F5X0",
+       "key": "UniProt|A5F5X0"
+      }
+     ],
+     "type": "Protein",
+     "description": "Na(+)-translocating NADH-quinone reductase subunit B"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A5F5X1",
+       "key": "UniProt|A5F5X1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Na(+)-translocating NADH-quinone reductase subunit A"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "LMT",
+     "description": "DODECYL-BETA-D-MALTOSIDE"
+    },
+    {
+     "ligand_id": "FAD",
+     "description": "FLAVIN-ADENINE DINUCLEOTIDE"
+    },
+    {
+     "ligand_id": "PEE",
+     "description": "1,2-dioleoyl-sn-glycero-3-phosphoethanolamine"
+    },
+    {
+     "ligand_id": "RBF",
+     "description": "RIBOFLAVIN"
+    },
+    {
+     "ligand_id": "FMN",
+     "description": "FLAVIN MONONUCLEOTIDE"
+    },
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    },
+    {
+     "ligand_id": "FES",
+     "description": "FE2/S2 (INORGANIC) CLUSTER"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures of Na + -pumping NADH-ubiquinone oxidoreductase from Vibrio cholerae.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-022-31718-1",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7xk4": {
+  "ref": {
+   "title": "Cryo-EM structure of Na+-pumping NADH-ubiquinone oxidoreductase from Vibrio cholerae, state 2",
+   "first_published": "2022-07-20",
+   "keywords": [
+    "NADH-quinone oxidoreductase",
+    "redox-driven sodium pump",
+    "bioenergetics",
+    "Vibrio cholerae",
+    "electron transport",
+    "membrane protein complex",
+    "OXIDOREDUCTASE",
+    "TRANSLOCASE"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Kishikawa, J.",
+    "Ishikawa, M.",
+    "Masuya, T.",
+    "Murai, M.",
+    "Barquera, B.",
+    "Miyoshi, H."
+   ],
+   "resolution": 3.1,
+   "entities": [
+    {
+     "chains": "F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A5F5Y4",
+       "key": "UniProt|A5F5Y4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Na(+)-translocating NADH-quinone reductase subunit F"
+    },
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A5F5Y5",
+       "key": "UniProt|A5F5Y5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Na(+)-translocating NADH-quinone reductase subunit E"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A5F5Y6",
+       "key": "UniProt|A5F5Y6"
+      }
+     ],
+     "type": "Protein",
+     "description": "Na(+)-translocating NADH-quinone reductase subunit D"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A5F5Y7",
+       "key": "UniProt|A5F5Y7"
+      }
+     ],
+     "type": "Protein",
+     "description": "Na(+)-translocating NADH-quinone reductase subunit C"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A5F5X0",
+       "key": "UniProt|A5F5X0"
+      }
+     ],
+     "type": "Protein",
+     "description": "Na(+)-translocating NADH-quinone reductase subunit B"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A5F5X1",
+       "key": "UniProt|A5F5X1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Na(+)-translocating NADH-quinone reductase subunit A"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "FMN",
+     "description": "FLAVIN MONONUCLEOTIDE"
+    },
+    {
+     "ligand_id": "RBF",
+     "description": "RIBOFLAVIN"
+    },
+    {
+     "ligand_id": "PEE",
+     "description": "1,2-dioleoyl-sn-glycero-3-phosphoethanolamine"
+    },
+    {
+     "ligand_id": "LMT",
+     "description": "DODECYL-BETA-D-MALTOSIDE"
+    },
+    {
+     "ligand_id": "FES",
+     "description": "FE2/S2 (INORGANIC) CLUSTER"
+    },
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    },
+    {
+     "ligand_id": "FAD",
+     "description": "FLAVIN-ADENINE DINUCLEOTIDE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures of Na + -pumping NADH-ubiquinone oxidoreductase from Vibrio cholerae.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-022-31718-1",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7xk5": {
+  "ref": {
+   "title": "Cryo-EM structure of Na+-pumping NADH-ubiquinone oxidoreductase from Vibrio cholerae, state 3",
+   "first_published": "2022-07-20",
+   "keywords": [
+    "NADH-quinone oxidoreductase",
+    "redox-driven sodium pump",
+    "bioenergetics",
+    "Vibrio cholerae",
+    "electron transport",
+    "membrane protein complex",
+    "OXIDOREDUCTASE",
+    "TRANSLOCASE"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Kishikawa, J.",
+    "Ishikawa, M.",
+    "Masuya, T.",
+    "Murai, M.",
+    "Barquera, B.",
+    "Miyoshi, H."
+   ],
+   "resolution": 3.1,
+   "entities": [
+    {
+     "chains": "F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A5F5Y4",
+       "key": "UniProt|A5F5Y4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Na(+)-translocating NADH-quinone reductase subunit F"
+    },
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A5F5Y5",
+       "key": "UniProt|A5F5Y5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Na(+)-translocating NADH-quinone reductase subunit E"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A5F5Y6",
+       "key": "UniProt|A5F5Y6"
+      }
+     ],
+     "type": "Protein",
+     "description": "Na(+)-translocating NADH-quinone reductase subunit D"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A5F5Y7",
+       "key": "UniProt|A5F5Y7"
+      }
+     ],
+     "type": "Protein",
+     "description": "Na(+)-translocating NADH-quinone reductase subunit C"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A5F5X0",
+       "key": "UniProt|A5F5X0"
+      }
+     ],
+     "type": "Protein",
+     "description": "Na(+)-translocating NADH-quinone reductase subunit B"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A5F5X1",
+       "key": "UniProt|A5F5X1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Na(+)-translocating NADH-quinone reductase subunit A"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PEE",
+     "description": "1,2-dioleoyl-sn-glycero-3-phosphoethanolamine"
+    },
+    {
+     "ligand_id": "RBF",
+     "description": "RIBOFLAVIN"
+    },
+    {
+     "ligand_id": "FMN",
+     "description": "FLAVIN MONONUCLEOTIDE"
+    },
+    {
+     "ligand_id": "FAD",
+     "description": "FLAVIN-ADENINE DINUCLEOTIDE"
+    },
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    },
+    {
+     "ligand_id": "FES",
+     "description": "FE2/S2 (INORGANIC) CLUSTER"
+    },
+    {
+     "ligand_id": "LMT",
+     "description": "DODECYL-BETA-D-MALTOSIDE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures of Na + -pumping NADH-ubiquinone oxidoreductase from Vibrio cholerae.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-022-31718-1",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7xk6": {
+  "ref": {
+   "title": "Cryo-EM structure of Na+-pumping NADH-ubiquinone oxidoreductase from Vibrio cholerae, with aurachin D-42",
+   "first_published": "2022-07-20",
+   "keywords": [
+    "NADH-quinone oxidoreductase",
+    "redox-driven sodium pump",
+    "bioenergetics",
+    "Vibrio cholerae",
+    "electron transport",
+    "membrane protein complex",
+    "OXIDOREDUCTASE",
+    "TRANSLOCASE"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Kishikawa, J.",
+    "Ishikawa, M.",
+    "Masuya, T.",
+    "Murai, M.",
+    "Barquera, B.",
+    "Miyoshi, H."
+   ],
+   "resolution": 3.0,
+   "entities": [
+    {
+     "chains": "F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A5F5Y4",
+       "key": "UniProt|A5F5Y4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Na(+)-translocating NADH-quinone reductase subunit F"
+    },
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A5F5Y5",
+       "key": "UniProt|A5F5Y5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Na(+)-translocating NADH-quinone reductase subunit E"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A5F5Y6",
+       "key": "UniProt|A5F5Y6"
+      }
+     ],
+     "type": "Protein",
+     "description": "Na(+)-translocating NADH-quinone reductase subunit D"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A5F5Y7",
+       "key": "UniProt|A5F5Y7"
+      }
+     ],
+     "type": "Protein",
+     "description": "Na(+)-translocating NADH-quinone reductase subunit C"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A5F5X0",
+       "key": "UniProt|A5F5X0"
+      }
+     ],
+     "type": "Protein",
+     "description": "Na(+)-translocating NADH-quinone reductase subunit B"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A5F5X1",
+       "key": "UniProt|A5F5X1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Na(+)-translocating NADH-quinone reductase subunit A"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "FMN",
+     "description": "FLAVIN MONONUCLEOTIDE"
+    },
+    {
+     "ligand_id": "RBF",
+     "description": "RIBOFLAVIN"
+    },
+    {
+     "ligand_id": "0NI",
+     "description": "Aurachin D"
+    },
+    {
+     "ligand_id": "PEE",
+     "description": "1,2-dioleoyl-sn-glycero-3-phosphoethanolamine"
+    },
+    {
+     "ligand_id": "LMT",
+     "description": "DODECYL-BETA-D-MALTOSIDE"
+    },
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    },
+    {
+     "ligand_id": "FES",
+     "description": "FE2/S2 (INORGANIC) CLUSTER"
+    },
+    {
+     "ligand_id": "FAD",
+     "description": "FLAVIN-ADENINE DINUCLEOTIDE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures of Na + -pumping NADH-ubiquinone oxidoreductase from Vibrio cholerae.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-022-31718-1",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 9,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7xk7": {
+  "ref": {
+   "title": "Cryo-EM structure of Na+-pumping NADH-ubiquinone oxidoreductase from Vibrio cholerae, with korormicin",
+   "first_published": "2022-07-20",
+   "keywords": [
+    "NADH-quinone oxidoreductase",
+    "redox-driven sodium pump",
+    "bioenergetics",
+    "Vibrio cholerae",
+    "electron transport",
+    "membrane protein complex",
+    "OXIDOREDUCTASE"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Kishikawa, J.",
+    "Ishikawa, M.",
+    "Masuya, T.",
+    "Murai, M.",
+    "Barquera, B.",
+    "Miyoshi, H."
+   ],
+   "resolution": 2.9,
+   "entities": [
+    {
+     "chains": "F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A5F5Y4",
+       "key": "UniProt|A5F5Y4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Na(+)-translocating NADH-quinone reductase subunit F"
+    },
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A5F5Y5",
+       "key": "UniProt|A5F5Y5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Na(+)-translocating NADH-quinone reductase subunit E"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A5F5Y6",
+       "key": "UniProt|A5F5Y6"
+      }
+     ],
+     "type": "Protein",
+     "description": "Na(+)-translocating NADH-quinone reductase subunit D"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A5F5Y7",
+       "key": "UniProt|A5F5Y7"
+      }
+     ],
+     "type": "Protein",
+     "description": "Na(+)-translocating NADH-quinone reductase subunit C"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A5F5X0",
+       "key": "UniProt|A5F5X0"
+      }
+     ],
+     "type": "Protein",
+     "description": "Na(+)-translocating NADH-quinone reductase subunit B"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A5F5X1",
+       "key": "UniProt|A5F5X1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Na(+)-translocating NADH-quinone reductase subunit A"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "FMN",
+     "description": "FLAVIN MONONUCLEOTIDE"
+    },
+    {
+     "ligand_id": "RBF",
+     "description": "RIBOFLAVIN"
+    },
+    {
+     "ligand_id": "IQT",
+     "description": "Korormicin"
+    },
+    {
+     "ligand_id": "PEE",
+     "description": "1,2-dioleoyl-sn-glycero-3-phosphoethanolamine"
+    },
+    {
+     "ligand_id": "LMT",
+     "description": "DODECYL-BETA-D-MALTOSIDE"
+    },
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    },
+    {
+     "ligand_id": "FES",
+     "description": "FE2/S2 (INORGANIC) CLUSTER"
+    },
+    {
+     "ligand_id": "FAD",
+     "description": "FLAVIN-ADENINE DINUCLEOTIDE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures of Na + -pumping NADH-ubiquinone oxidoreductase from Vibrio cholerae.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-022-31718-1",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 9,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "7xk8": {
   "ref": {
    "title": "Cryo-EM structure of the Neuromedin U receptor 2 (NMUR2) in complex with G Protein and its endogeneous Peptide-Agonist NMU25",
@@ -97666,6 +100449,351 @@
     "title": "Structural insights into ligand recognition and selectivity of somatostatin receptors.",
     "journal": "Cell Res.",
     "DOI": "10.1038/s41422-022-00679-x",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7xou": {
+  "ref": {
+   "title": "Structural insights into human brain gut peptide cholecystokinin receptors",
+   "first_published": "2022-07-20",
+   "keywords": [
+    "brain gut peptide receptor Class A G-protein-coupled receptor",
+    "NEUROPEPTIDE"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Ding, Y.",
+    "Zhang, H.",
+    "Liao, Y.",
+    "Chen, L.",
+    "Ji, S."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P32238",
+       "key": "UniProt|P32238"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cholecystokinin receptor type A"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody 35"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      }
+     ],
+     "type": "Protein",
+     "description": "Isoform Gnas-2 of Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+    },
+    {
+     "chains": "L",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P06307",
+       "key": "UniProt|P06307"
+      }
+     ],
+     "type": "Protein",
+     "description": "CCK-8"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into human brain-gut peptide cholecystokinin receptors.",
+    "journal": "Cell Discov",
+    "DOI": "10.1038/s41421-022-00420-3",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7xov": {
+  "ref": {
+   "title": "Structural insights into human brain gut peptide cholecystokinin receptors",
+   "first_published": "2022-07-20",
+   "keywords": [
+    "brain gut peptide receptor Class A G-protein-coupled receptor",
+    "NEUROPEPTIDE"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Ding, Y.",
+    "Zhang, H.",
+    "Liao, Y.",
+    "Chen, L.",
+    "Ji, S."
+   ],
+   "resolution": 3.0,
+   "entities": [
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody 35"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P32238",
+       "key": "UniProt|P32238"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cholecystokinin receptor type A"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      }
+     ],
+     "type": "Protein",
+     "description": "Isoform Gnas-2 of Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "IA1",
+     "description": "2-[2-[[4-(4-chloranyl-2,5-dimethoxy-phenyl)-5-(2-cyclohexylethyl)-1,3-thiazol-2-yl]carbamoyl]-5,7-dimethyl-indol-1-yl]ethanoic acid"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into human brain-gut peptide cholecystokinin receptors.",
+    "journal": "Cell Discov",
+    "DOI": "10.1038/s41421-022-00420-3",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7xow": {
+  "ref": {
+   "title": "Structural insights into human brain gut peptide cholecystokinin receptors",
+   "first_published": "2022-07-20",
+   "keywords": [
+    "brain gut peptide receptor Class A G-protein-coupled receptor",
+    "NEUROPEPTIDE"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Ding, Y.",
+    "Zhang, H.",
+    "Liao, Y.",
+    "Chen, L.",
+    "Ji, S."
+   ],
+   "resolution": 3.1,
+   "entities": [
+    {
+     "chains": "L",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P01350",
+       "key": "UniProt|P01350"
+      }
+     ],
+     "type": "Protein",
+     "description": "Gastrin"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P50148",
+       "key": "UniProt|P50148"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(q) subunit alpha"
+    },
+    {
+     "chains": "E",
+     "refs": [],
+     "type": "Protein",
+     "description": "scfv16"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P32239",
+       "key": "UniProt|P32239"
+      }
+     ],
+     "type": "Protein",
+     "description": "Gastrin/cholecystokinin type B receptor"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into human brain-gut peptide cholecystokinin receptors.",
+    "journal": "Cell Discov",
+    "DOI": "10.1038/s41421-022-00420-3",
     "year": "2022"
    },
    "sim_chains_meta": [
@@ -101318,6 +104446,394 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "7y12": {
+  "ref": {
+   "title": "Cryo-EM structure of MrgD-Gi complex with beta-alanine",
+   "first_published": "2022-07-20",
+   "keywords": [
+    "GPCR",
+    "Complex",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Suzuki, S.",
+    "Iida, M.",
+    "Kawamoto, A.",
+    "Oshima, A."
+   ],
+   "resolution": 3.1,
+   "entities": [
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFV16"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABE7",
+       "key": "UniProt|P0ABE7"
+      },
+      {
+       "db": "UniProt",
+       "accession": "Q8TDS7",
+       "key": "UniProt|Q8TDS7"
+      }
+     ],
+     "type": "Protein",
+     "description": "Soluble cytochrome b562,Mas-related G-protein coupled receptor member D"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63213",
+       "key": "UniProt|P63213"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62874",
+       "key": "UniProt|P62874"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PLM",
+     "description": "PALMITIC ACID"
+    },
+    {
+     "ligand_id": "BAL",
+     "description": "BETA-ALANINE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insight into the activation mechanism of MrgD with heterotrimeric Gi-protein revealed by cryo-EM.",
+    "journal": "Commun Biol",
+    "DOI": "10.1038/s42003-022-03668-3",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7y13": {
+  "ref": {
+   "title": "Cryo-EM structure of apo-state MrgD-Gi complex (local)",
+   "first_published": "2022-07-20",
+   "keywords": [
+    "GPCR",
+    "Complex",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Suzuki, S.",
+    "Iida, M.",
+    "Kawamoto, A.",
+    "Oshima, A."
+   ],
+   "resolution": 3.1,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABE7",
+       "key": "UniProt|P0ABE7"
+      },
+      {
+       "db": "UniProt",
+       "accession": "Q8TDS7",
+       "key": "UniProt|Q8TDS7"
+      }
+     ],
+     "type": "Protein",
+     "description": "Soluble cytochrome b562,Mas-related G-protein coupled receptor member D"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PLM",
+     "description": "PALMITIC ACID"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insight into the activation mechanism of MrgD with heterotrimeric Gi-protein revealed by cryo-EM.",
+    "journal": "Commun Biol",
+    "DOI": "10.1038/s42003-022-03668-3",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7y14": {
+  "ref": {
+   "title": "Cryo-EM structure of MrgD-Gi complex with beta-alanine (local)",
+   "first_published": "2022-07-20",
+   "keywords": [
+    "GPCR",
+    "Complex",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Suzuki, S.",
+    "Iida, M.",
+    "Kawamoto, A.",
+    "Oshima, A."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABE7",
+       "key": "UniProt|P0ABE7"
+      },
+      {
+       "db": "UniProt",
+       "accession": "Q8TDS7",
+       "key": "UniProt|Q8TDS7"
+      }
+     ],
+     "type": "Protein",
+     "description": "Soluble cytochrome b562,Mas-related G-protein coupled receptor member D"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PLM",
+     "description": "PALMITIC ACID"
+    },
+    {
+     "ligand_id": "BAL",
+     "description": "BETA-ALANINE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insight into the activation mechanism of MrgD with heterotrimeric Gi-protein revealed by cryo-EM.",
+    "journal": "Commun Biol",
+    "DOI": "10.1038/s42003-022-03668-3",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7y15": {
+  "ref": {
+   "title": "Cryo-EM structure of apo-state MrgD-Gi complex",
+   "first_published": "2022-07-20",
+   "keywords": [
+    "GPCR",
+    "Complex",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Suzuki, S.",
+    "Iida, M.",
+    "Kawamoto, A.",
+    "Oshima, A."
+   ],
+   "resolution": 2.9,
+   "entities": [
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFV16"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABE7",
+       "key": "UniProt|P0ABE7"
+      },
+      {
+       "db": "UniProt",
+       "accession": "Q8TDS7",
+       "key": "UniProt|Q8TDS7"
+      }
+     ],
+     "type": "Protein",
+     "description": "Soluble cytochrome b562,Mas-related G-protein coupled receptor member D"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63213",
+       "key": "UniProt|P63213"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62874",
+       "key": "UniProt|P62874"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PLM",
+     "description": "PALMITIC ACID"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insight into the activation mechanism of MrgD with heterotrimeric Gi-protein revealed by cryo-EM.",
+    "journal": "Commun Biol",
+    "DOI": "10.1038/s42003-022-03668-3",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "7y1f": {
   "ref": {
    "title": "Cryo-EM structure of human k-opioid receptor-Gi complex",
@@ -102191,6 +105707,387 @@
    }
   ],
   "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7y44": {
+  "ref": {
+   "title": "Re-refinement of damage free X-ray structure of bovine cytochrome c oxidase at 1.9 angstrom resolution",
+   "first_published": "2022-07-20",
+   "keywords": [
+    "respiratory enzyme",
+    "membrane protein",
+    "heme protein",
+    "OXIDOREDUCTASE"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Tsukihara, T.",
+    "Hirata, K.",
+    "Ago, H."
+   ],
+   "resolution": 1.9,
+   "entities": [
+    {
+     "chains": "I,V",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P04038",
+       "key": "UniProt|P04038"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 6C"
+    },
+    {
+     "chains": "H,U",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P00429",
+       "key": "UniProt|P00429"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 6B1"
+    },
+    {
+     "chains": "G,T",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P07471",
+       "key": "UniProt|P07471"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 6A2"
+    },
+    {
+     "chains": "F,S",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P00428",
+       "key": "UniProt|P00428"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 5B, mitochondrial"
+    },
+    {
+     "chains": "E,R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P00426",
+       "key": "UniProt|P00426"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 5A"
+    },
+    {
+     "chains": "D,Q",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P00423",
+       "key": "UniProt|P00423"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 4 isoform 1"
+    },
+    {
+     "chains": "C,P",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P00415",
+       "key": "UniProt|P00415"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 3"
+    },
+    {
+     "chains": "B,O",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P68530",
+       "key": "UniProt|P68530"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 2"
+    },
+    {
+     "chains": "M,Z",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P10175",
+       "key": "UniProt|P10175"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 8B"
+    },
+    {
+     "chains": "L,Y",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P00430",
+       "key": "UniProt|P00430"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 7C, mitochondrial"
+    },
+    {
+     "chains": "K,X",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P13183",
+       "key": "UniProt|P13183"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 7B"
+    },
+    {
+     "chains": "J,W",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P07470",
+       "key": "UniProt|P07470"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 7A1"
+    },
+    {
+     "chains": "A,N",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P00396",
+       "key": "UniProt|P00396"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "HEA",
+     "description": "HEME-A"
+    },
+    {
+     "ligand_id": "CU",
+     "description": "COPPER (II) ION"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    },
+    {
+     "ligand_id": "PER",
+     "description": "PEROXIDE ION"
+    },
+    {
+     "ligand_id": "PGV",
+     "description": "(1R)-2-{[{[(2S)-2,3-DIHYDROXYPROPYL]OXY}(HYDROXY)PHOSPHORYL]OXY}-1-[(PALMITOYLOXY)METHYL]ETHYL (11E)-OCTADEC-11-ENOATE"
+    },
+    {
+     "ligand_id": "EDO",
+     "description": "1,2-ETHANEDIOL"
+    },
+    {
+     "ligand_id": "DMU",
+     "description": "DECYL-BETA-D-MALTOPYRANOSIDE"
+    },
+    {
+     "ligand_id": "TGL",
+     "description": "TRISTEAROYLGLYCEROL"
+    },
+    {
+     "ligand_id": "CUA",
+     "description": "DINUCLEAR COPPER ION"
+    },
+    {
+     "ligand_id": "PSC",
+     "description": "(7R,17E,20E)-4-HYDROXY-N,N,N-TRIMETHYL-9-OXO-7-[(PALMITOYLOXY)METHYL]-3,5,8-TRIOXA-4-PHOSPHAHEXACOSA-17,20-DIEN-1-AMINIUM 4-OXIDE"
+    },
+    {
+     "ligand_id": "PEK",
+     "description": "(1S)-2-{[(2-AMINOETHOXY)(HYDROXY)PHOSPHORYL]OXY}-1-[(STEAROYLOXY)METHYL]ETHYL (5E,8E,11E,14E)-ICOSA-5,8,11,14-TETRAENOATE"
+    },
+    {
+     "ligand_id": "CDL",
+     "description": "CARDIOLIPIN"
+    },
+    {
+     "ligand_id": "CHD",
+     "description": "CHOLIC ACID"
+    },
+    {
+     "ligand_id": "ZN",
+     "description": "ZINC ION"
+    },
+    {
+     "ligand_id": "PO4",
+     "description": "PHOSPHATE ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Determination of damage-free crystal structure of an X-ray-sensitive protein using an XFEL.",
+    "journal": "Nat.Methods",
+    "DOI": "10.1038/nmeth.2962",
+    "year": "2014"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "G"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "I"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "J"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "K"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "L"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "M"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "G",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "I",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "J",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "K",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "L",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "M",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -126866,6 +130763,611 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "8crq": {
+  "ref": {
+   "title": "Local refinement of Band 3-I transmembrane domains, class 1 of erythrocyte ankyrin-1 complex",
+   "first_published": "2022-07-20",
+   "keywords": [
+    "Membrane Protein",
+    "ankyrin complex",
+    "Erythrocyte",
+    "anion exchange",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Vallese, F.",
+    "Kim, K.",
+    "Yen, L.Y.",
+    "Johnston, J.D.",
+    "Noble, A.J.",
+    "Cali, T.",
+    "Clarke, O.B."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "C,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P02730",
+       "key": "UniProt|P02730"
+      }
+     ],
+     "type": "Protein",
+     "description": "Band 3 anion transport protein"
+    },
+    {
+     "chains": "B,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P02724",
+       "key": "UniProt|P02724"
+      }
+     ],
+     "type": "Protein",
+     "description": "Glycophorin-A"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PIO",
+     "description": "[(2R)-2-octanoyloxy-3-[oxidanyl-[(1R,2R,3S,4R,5R,6S)-2,3,6-tris(oxidanyl)-4,5-diphosphonooxy-cyclohexyl]oxy-phosphoryl]oxy-propyl] octanoate"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Architecture of the human erythrocyte ankyrin-1 complex.",
+    "journal": "Nat.Struct.Mol.Biol.",
+    "DOI": "10.1038/s41594-022-00792-w",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8crr": {
+  "ref": {
+   "title": "Local refinement of Band 3-III transmembrane domains, class 1 of erythrocyte ankyrin-1 complex",
+   "first_published": "2022-07-20",
+   "keywords": [
+    "Membrane Protein",
+    "ankyrin complex",
+    "Erythrocyte",
+    "STRUCTURAL PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Vallese, F.",
+    "Kim, K.",
+    "Yen, L.Y.",
+    "Johnston, J.D.",
+    "Noble, A.J.",
+    "Cali, T.",
+    "Clarke, O.B."
+   ],
+   "resolution": 3.0,
+   "entities": [
+    {
+     "chains": "C,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P02730",
+       "key": "UniProt|P02730"
+      }
+     ],
+     "type": "Protein",
+     "description": "Band 3 anion transport protein"
+    },
+    {
+     "chains": "B,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P02724",
+       "key": "UniProt|P02724"
+      }
+     ],
+     "type": "Protein",
+     "description": "Glycophorin-A"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PIO",
+     "description": "[(2R)-2-octanoyloxy-3-[oxidanyl-[(1R,2R,3S,4R,5R,6S)-2,3,6-tris(oxidanyl)-4,5-diphosphonooxy-cyclohexyl]oxy-phosphoryl]oxy-propyl] octanoate"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Architecture of the human erythrocyte ankyrin-1 complex.",
+    "journal": "Nat.Struct.Mol.Biol.",
+    "DOI": "10.1038/s41594-022-00792-w",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8csx": {
+  "ref": {
+   "title": "Local refinement of RhAG/CE trimer in class 2 of erythrocyte ankyrin-1 complex",
+   "first_published": "2022-07-20",
+   "keywords": [
+    "Membrane Protein",
+    "Anion Exchange",
+    "Erythrocyte",
+    "Glycoprotein",
+    "TRANSPORT PROTEIN-STRUCTURAL PROTEIN complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Vallese, F.",
+    "Kim, K.",
+    "Yen, L.Y.",
+    "Johnston, J.D.",
+    "Noble, A.J.",
+    "Cali, T.",
+    "Clarke, O.B."
+   ],
+   "resolution": 2.4,
+   "entities": [
+    {
+     "chains": "L,Q",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q02094",
+       "key": "UniProt|Q02094"
+      }
+     ],
+     "type": "Protein",
+     "description": "Ammonium transporter Rh type A"
+    },
+    {
+     "chains": "K",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P18577",
+       "key": "UniProt|P18577"
+      }
+     ],
+     "type": "Protein",
+     "description": "Blood group Rh(CE) polypeptide"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "AJP",
+     "description": "Digitonin"
+    }
+   ],
+   "primary_citation": {
+    "title": "Architecture of the human erythrocyte ankyrin-1 complex.",
+    "journal": "Nat.Struct.Mol.Biol.",
+    "DOI": "10.1038/s41594-022-00792-w",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "K"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "L"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "Q"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "K",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "L",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "Q",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8ct2": {
+  "ref": {
+   "title": "Local refinement of AQP1 tetramer (C1; refinement mask included D1 of protein 4.2 and Ankyrin-1 AR1-5) in Class 2 of erythrocyte ankyrin-1 complex",
+   "first_published": "2022-07-20",
+   "keywords": [
+    "Membrane Protein",
+    "Anion Exchange",
+    "Erythrocyte",
+    "Glycoprotein",
+    "TRANSPORT PROTEIN-STRUCTURAL PROTEIN complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Vallese, F.",
+    "Kim, K.",
+    "Yen, L.Y.",
+    "Johnston, J.D.",
+    "Noble, A.J.",
+    "Cali, T.",
+    "Clarke, O.B."
+   ],
+   "resolution": 3.1,
+   "entities": [
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P29972",
+       "key": "UniProt|P29972"
+      }
+     ],
+     "type": "Protein",
+     "description": "Aquaporin-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Architecture of the human erythrocyte ankyrin-1 complex.",
+    "journal": "Nat.Struct.Mol.Biol.",
+    "DOI": "10.1038/s41594-022-00792-w",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8ct3": {
+  "ref": {
+   "title": "Local refinement of band3-I transmembrane region from class 2 of erythrocyte ankyrin-1 complex",
+   "first_published": "2022-07-20",
+   "keywords": [
+    "Membrane Protein",
+    "Anion Exchange",
+    "Erythrocyte",
+    "Glycoprotein",
+    "TRANSPORT PROTEIN-STRUCTURAL PROTEIN complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Vallese, F.",
+    "Kim, K.",
+    "Yen, L.Y.",
+    "Johnston, J.D.",
+    "Noble, A.J.",
+    "Cali, T.",
+    "Clarke, O.B."
+   ],
+   "resolution": 3.3,
+   "entities": [
+    {
+     "chains": "C,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P02730",
+       "key": "UniProt|P02730"
+      }
+     ],
+     "type": "Protein",
+     "description": "Band 3 anion transport protein"
+    },
+    {
+     "chains": "B,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P02724",
+       "key": "UniProt|P02724"
+      }
+     ],
+     "type": "Protein",
+     "description": "Glycophorin-A"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PIO",
+     "description": "[(2R)-2-octanoyloxy-3-[oxidanyl-[(1R,2R,3S,4R,5R,6S)-2,3,6-tris(oxidanyl)-4,5-diphosphonooxy-cyclohexyl]oxy-phosphoryl]oxy-propyl] octanoate"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Architecture of the human erythrocyte ankyrin-1 complex.",
+    "journal": "Nat.Struct.Mol.Biol.",
+    "DOI": "10.1038/s41594-022-00792-w",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "8ctc": {
   "ref": {
    "title": "Human excitatory amino acid transporter 3 (EAAT3) with bound glutamate in an intermediate outward facing state",
@@ -126955,6 +131457,74 @@
    }
   ],
   "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8ctj": {
+  "ref": {
+   "title": "Cryo-EM structure of TMEM87A",
+   "first_published": "2022-07-20",
+   "keywords": [
+    "GOLD domain",
+    "transport",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Hoel, C.M.",
+    "Zhang, L.",
+    "Brohawn, S.G."
+   ],
+   "resolution": 4.74,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8NBN3",
+       "key": "UniProt|Q8NBN3"
+      }
+     ],
+     "type": "Protein",
+     "description": "Transmembrane protein 87A"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PEE",
+     "description": "1,2-dioleoyl-sn-glycero-3-phosphoethanolamine"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure of the GOLD-domain seven-transmembrane helix protein family member TMEM87A.",
+    "journal": "Elife",
+    "DOI": "10.7554/eLife.81704",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -130560,6 +135130,262 @@
     "chainID": "D",
     "type": "membrane spanning",
     "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "8dh6": {
+  "ref": {
+   "title": "Cryo-EM structure of Saccharomyces cerevisiae cytochrome c oxidase (Complex IV) extracted in lipid nanodiscs",
+   "first_published": "2022-07-20",
+   "keywords": [
+    "cytochrome c oxidase",
+    "Complex IV",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Godoy, A.S.",
+    "Song, Y.",
+    "Cheruvara, H.",
+    "Quigley, A.",
+    "Oliva, G."
+   ],
+   "resolution": 2.94,
+   "entities": [
+    {
+     "chains": "c",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P00420",
+       "key": "UniProt|P00420"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 3"
+    },
+    {
+     "chains": "d",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P04037",
+       "key": "UniProt|P04037"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 4, mitochondrial"
+    },
+    {
+     "chains": "g",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P10174",
+       "key": "UniProt|P10174"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 7, mitochondrial"
+    },
+    {
+     "chains": "i",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P07255",
+       "key": "UniProt|P07255"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 9, mitochondrial"
+    },
+    {
+     "chains": "h",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P04039",
+       "key": "UniProt|P04039"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 8, mitochondrial"
+    },
+    {
+     "chains": "f",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P00427",
+       "key": "UniProt|P00427"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 6, mitochondrial"
+    },
+    {
+     "chains": "e",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P00424",
+       "key": "UniProt|P00424"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 5A, mitochondrial"
+    },
+    {
+     "chains": "b",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P00410",
+       "key": "UniProt|P00410"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 2"
+    },
+    {
+     "chains": "a",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P00401",
+       "key": "UniProt|P00401"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c oxidase subunit 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ZN",
+     "description": "ZINC ION"
+    },
+    {
+     "ligand_id": "PEF",
+     "description": "DI-PALMITOYL-3-SN-PHOSPHATIDYLETHANOLAMINE"
+    },
+    {
+     "ligand_id": "HEA",
+     "description": "HEME-A"
+    },
+    {
+     "ligand_id": "CU",
+     "description": "COPPER (II) ION"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of Saccharomyces cerevisiae cytochrome c oxidase (Complex IV) extracted in lipid nanodiscs",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "a"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "b"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "c"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "e"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "g"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "h"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "i"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "a",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "b",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "c",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "e",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "g",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "h",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "i",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
     "tm_beta": 0,
     "source": "screen"
    }
