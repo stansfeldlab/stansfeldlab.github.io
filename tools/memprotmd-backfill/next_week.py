@@ -2,7 +2,8 @@
 """Choose the next past release date to screen (memprotmd-backfill.yml runs this on a timer).
 
 The weekly pipeline covers 2026-08-05 onwards. This works backwards from the Wednesday before it, so that the years
-with the most membrane proteins are done first, and stops at FIRST. Each week is screened with build=true, so the
+with the most membrane proteins are done first, and stops at FIRST. The early years have few entries a week, so
+several of their weeks share a run (together). Each week is screened with build=true, so the
 entries that pass are built and published without anyone starting them.
 
 Which weeks are done is read from the runs themselves: a "MemProtMD weekly" run's name carries its release dates
@@ -19,7 +20,7 @@ Several weeks are started together when there is room (as_many): GitHub runs the
 one week a check then left the machines idle (28 December 2026, two hours).
 
 Usage: next_week.py OUT.txt [--first YYYY-MM-DD] [--weeks N]        (GH_TOKEN and GITHUB_REPOSITORY set)
-Writes the dates to screen to OUT.txt (empty if none), and a line saying why to stdout.
+Writes the dates to screen to OUT.txt, a line for each run (empty if none), and a line saying why to stdout.
 """
 import argparse
 import datetime
@@ -28,7 +29,8 @@ import re
 import subprocess
 
 LAST = datetime.date(2026, 7, 29)      # the Wednesday before the weekly pipeline's own coverage
-FIRST = datetime.date(2020, 1, 1)      # the 2020s: where the membrane protein structures are
+FIRST = datetime.date(1988, 1, 6)      # before the first membrane protein on the site (1989)
+TOGETHER = (('2000-01-01', 8), ('2010-01-01', 4))      # weeks in one run, for release dates before each of these
 MACHINES = 30                          # used at once; GitHub ran 28 of ours together with none waiting (28 Dec 2026)
 ROOM = 2                               # free machines to start a screen: its first half hour or more needs only one
 STALE = 4                              # hours after which a running screen no longer holds the backfill up
@@ -89,21 +91,30 @@ def as_many(busy, free):
     return max(1, min(SCREENS - busy, free // EACH))
 
 
+def together(d):
+    """How many weeks a run that starts with this date takes."""
+    return next((n for before, n in TOGETHER if d < before), 1)
+
+
 def choose(dates, done, busy, free, weeks=None):
     weeks = weeks or as_many(busy, free)
     if busy >= SCREENS:
         return [], f'{busy} weekly screens are already running'
     if free < ROOM:
         return [], f'{free} machines free, waiting for {ROOM}'
-    out = []
+    out = []            # one item a run: its dates, separated by spaces
     for d in dates:
         got = done.get(d, [])
         if any(c in ('success', 'in_progress', 'queued') for c in got) or len(got) >= RETRIES:
             continue
-        out.append(d)
+        # onto the last run while it has room; one that failed before is screened alone, in case it was to blame
+        if out and not got and not done.get(out[-1].split()[0]) and len(out[-1].split()) < together(out[-1].split()[0]):
+            out[-1] += ' ' + d
+            continue
         if len(out) >= weeks:
             break
-    return out, f'{len(out)} week(s) to screen' if out else 'every week is screened'
+        out.append(d)
+    return out, f'{sum(len(x.split()) for x in out)} week(s) to screen' if out else 'every week is screened'
 
 
 def main(out, first, weeks):
