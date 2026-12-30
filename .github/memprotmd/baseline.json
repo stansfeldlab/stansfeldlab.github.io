@@ -66489,6 +66489,75 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "7fif": {
+  "ref": {
+   "title": "Cryo-EM structure of the hedgehog release protein Disp from water bear (Hypsibius dujardini)",
+   "first_published": "2021-09-08",
+   "keywords": [
+    "cryo-EM",
+    "Dispatched",
+    "Hedgehog release",
+    "Hedgehog signaling",
+    "membrane protein",
+    "setrol sensing domain",
+    "water bear"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Luo, Y.",
+    "Wan, G.",
+    "Wang, Q.",
+    "Zhao, Y.",
+    "Cong, Y.",
+    "Li, D."
+   ],
+   "resolution": 6.5,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A1W0WWK2",
+       "key": "UniProt|A0A1W0WWK2"
+      }
+     ],
+     "type": "Protein",
+     "description": "Protein dispatched-like protein 1"
+    }
+   ],
+   "primary_citation": {
+    "title": "Architecture of Dispatched, a Transmembrane Protein Responsible for Hedgehog Release.",
+    "journal": "Front Mol Biosci",
+    "DOI": "10.3389/fmolb.2021.701826",
+    "year": "2021"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "7fii": {
   "ref": {
    "title": "luteinizing hormone/choriogonadotropin receptor-chorionic gonadotropin-Gs complex",
@@ -76317,6 +76386,75 @@
     "chainID": "R",
     "type": "membrane spanning",
     "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7m1p": {
+  "ref": {
+   "title": "Human ABCA4 structure in the unbound state",
+   "first_published": "2021-09-08",
+   "keywords": [
+    "ABC transporter",
+    "importer",
+    "MEMBRANE PROTEIN",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Scortecci, J.F.",
+    "Van Petegem, F.",
+    "Molday, R.S."
+   ],
+   "resolution": 3.6,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P78363",
+       "key": "UniProt|P78363"
+      }
+     ],
+     "type": "Protein",
+     "description": "Retinal-specific phospholipid-transporting ATPase ABCA4"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures of the ABCA4 importer reveal mechanisms underlying substrate binding and Stargardt disease.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-021-26161-7",
+    "year": "2021"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
     "tm_beta": 0,
     "source": "screen"
    }
