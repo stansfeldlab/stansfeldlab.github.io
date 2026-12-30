@@ -258,7 +258,7 @@ jobs:
           create-args: python=3.12 gromacs=2025.4 rdkit pip
           init-shell: bash
           cache-environment: true
-      - name: Install CCD2MD v1.6.0 and the pinned versions the systems builds use
+      - name: Install CCD2MD (main after v1.6.0) and the pinned versions the systems builds use
         env:
           DEPLOY_KEY: ${{ secrets.CCD2AT_DEPLOY_KEY }}
         run: |
@@ -269,9 +269,9 @@ jobs:
           fp=$(ssh-keygen -lf ~/.ssh/github_host | awk '{print $2}')
           [ "$fp" = "SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU" ] || { echo "::error::unexpected github.com host key $fp"; exit 1; }
           export GIT_SSH_COMMAND="ssh -i ~/.ssh/ccd2at -o IdentitiesOnly=yes -o UserKnownHostsFile=$HOME/.ssh/github_host"
-          pip install --quiet "ccd2md[membrane] @ git+ssh://git@github.com/pstansfeld/CCD2AT.git@v1.6.0" \
-            vermouth==0.15.0 mempro==0.9.8 memprod==0.5.1 cg2at-lite==0.9.7 pdb2pqr gemmi numpy
-          pip install --quiet --no-deps --force-reinstall cg2at-lite==0.9.7 mempro==0.9.8
+          pip install --quiet "ccd2md[membrane] @ git+ssh://git@github.com/pstansfeld/CCD2AT.git@e0e50d458ab31deaff8d423460d8977869938ee1" \
+            vermouth==0.15.0 mempro==0.10.0 memprod==0.6.0 cg2at-lite==0.9.7 pdb2pqr gemmi numpy
+          pip install --quiet --no-deps --force-reinstall cg2at-lite==0.9.7 mempro==0.10.0
           rm -f ~/.ssh/ccd2at
       - name: MemPrO and the insertion decision
         env:

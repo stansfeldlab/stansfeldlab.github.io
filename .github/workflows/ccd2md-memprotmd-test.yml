@@ -111,7 +111,7 @@ jobs:
           if [[ "$MEMPRO_REF" =~ ^[0-9]+(\.[0-9]+)+$ ]]; then mempro="mempro==${MEMPRO_REF}"
           else mempro="mempro @ git+https://github.com/pstansfeld/MemPrO.git@${MEMPRO_REF}"; fi
           pip install --quiet "ccd2md[membrane] @ git+ssh://git@github.com/pstansfeld/CCD2AT.git@${REF}" \
-            vermouth==0.15.0 "$mempro" memprod==0.5.1 "$cg2at"
+            vermouth==0.15.0 "$mempro" memprod==0.6.0 "$cg2at"
           # the cached environment may already hold a package with the same version number
           pip install --quiet --no-deps --force-reinstall "$cg2at" "$mempro"
           rm -f ~/.ssh/ccd2at

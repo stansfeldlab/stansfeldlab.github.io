@@ -34,15 +34,15 @@ on:
       ccd2md_ref:
         description: CCD2AT tag or commit to install
         required: true
-        default: 9349ca0250158a435038ed60e2b6cdfac619ec30    # v1.6.0 with -mpin/-mdin, -mzin (PR 43) and the box for the turned protein (CCD2AT PRs 36, 38, 41, 42: MemPrO's own search, as the weekly screen)
+        default: e0e50d458ab31deaff8d423460d8977869938ee1    # main after v1.6.0 (PRs 36-44): curved membranes, and MemPrO's thickness passed to MemPrOD
       cg2at_ref:
         description: cg2at-lite version from PyPI
         required: true
         default: 0.9.7
       mempro_ref:
-        description: MemPrO version from PyPI (0.9.8 or later fills the box edge with solvent correctly)
+        description: MemPrO version from PyPI (0.10.0 or later for curved membranes)
         required: true
-        default: 0.9.8
+        default: 0.10.0
       ready_source:
         description: "ready.pdb from: oxford (MemProtMD entries) or cif (new entries: from the deposited CIF, DPPC only)"
         required: true
@@ -316,7 +316,7 @@ jobs:
           [[ "$CG2AT_REF" =~ ^[0-9]+(\.[0-9]+)+$ ]] && [[ "$MEMPRO_REF" =~ ^[0-9]+(\.[0-9]+)+$ ]] \
             || { echo "::error::systems for the website use released cg2at-lite and MemPrO versions"; exit 1; }
           pip install --quiet "ccd2md[membrane] @ git+ssh://git@github.com/pstansfeld/CCD2AT.git@${REF}" \
-            vermouth==0.15.0 "mempro==${MEMPRO_REF}" memprod==0.5.1 "cg2at-lite==${CG2AT_REF}"
+            vermouth==0.15.0 "mempro==${MEMPRO_REF}" memprod==0.6.0 "cg2at-lite==${CG2AT_REF}"
           pip install --quiet --no-deps --force-reinstall "cg2at-lite==${CG2AT_REF}" "mempro==${MEMPRO_REF}"
           if [ -z "$STORAGE" ]; then pip install --quiet pdb2pqr gemmi; fi     # ready.pdb from the CIF
           rm -f ~/.ssh/ccd2at
