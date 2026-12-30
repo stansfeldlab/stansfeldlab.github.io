@@ -62526,6 +62526,75 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "6wv9": {
+  "ref": {
+   "title": "Takifugu rubripes VKOR-like with vitamin K1 in noncatalytic state",
+   "first_published": "2021-02-24",
+   "keywords": [
+    "Vitamin K epoxide Reductase",
+    "VKOR",
+    "VKOR-like protein",
+    "VKORL",
+    "membrane protein"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Liu, S.",
+    "Sukumar, N.",
+    "Li, W."
+   ],
+   "resolution": 3.35,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P42212",
+       "key": "UniProt|P42212"
+      },
+      {
+       "db": "UniProt",
+       "accession": "Q6TEK8",
+       "key": "UniProt|Q6TEK8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Vitamin K epoxide reductase-like protein, termini restrained by green fluorescent protein"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of antagonizing the vitamin K catalytic cycle for anticoagulation.",
+    "journal": "Science",
+    "DOI": "10.1126/science.abc5667",
+    "year": "2021"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "6z9n": {
   "ref": {
    "title": "Copper transporter OprC",
@@ -66125,6 +66194,103 @@
     "chainID": "C",
     "type": "membrane spanning",
     "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7e4g": {
+  "ref": {
+   "title": "Crystal structure of schizorhodopsin 4",
+   "first_published": "2021-02-24",
+   "keywords": [
+    "rhodopsin",
+    "inward proton pump",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Shihoya, W.",
+    "Nureki, O."
+   ],
+   "resolution": 2.1,
+   "entities": [
+    {
+     "chains": "A,B,C",
+     "refs": [],
+     "type": "Protein",
+     "description": "schizorhodopsin 4"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ZN",
+     "description": "ZINC ION"
+    },
+    {
+     "ligand_id": "SO4",
+     "description": "SULFATE ION"
+    },
+    {
+     "ligand_id": "RET",
+     "description": "RETINAL"
+    },
+    {
+     "ligand_id": "OLC",
+     "description": "(2R)-2,3-dihydroxypropyl (9Z)-octadec-9-enoate"
+    }
+   ],
+   "primary_citation": {
+    "title": "Crystal structure of schizorhodopsin reveals mechanism of inward proton pumping.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2016328118",
+    "year": "2021"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
     "tm_beta": 0,
     "source": "screen"
    }
