@@ -55131,6 +55131,126 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "7euo": {
+  "ref": {
+   "title": "The structure of formyl peptide receptor 1 in complex with Gi and peptide agonist fMLF",
+   "first_published": "2022-05-25",
+   "keywords": [
+    "Formyl peptide receptor 1",
+    "Gi complex",
+    "SIGNALING PROTEIN",
+    "SIGNALING PROTEIN-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wang, X.K.",
+    "Chen, G.",
+    "Liao, Q.W.",
+    "Du, Y.",
+    "Hu, H.L.",
+    "Ye, D.Q."
+   ],
+   "resolution": 2.9,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [],
+     "type": "Protein",
+     "description": "Peptide Agonist fMLF"
+    },
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv16"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P21462",
+       "key": "UniProt|P21462"
+      }
+     ],
+     "type": "Protein",
+     "description": "fMet-Leu-Phe receptor"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for recognition of N-formyl peptides as pathogen-associated molecular patterns.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-022-32822-y",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "7ezc": {
   "ref": {
    "title": "Adenosine A2a receptor mutant-I92N",
@@ -56417,6 +56537,100 @@
    }
   ],
   "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7fci": {
+  "ref": {
+   "title": "human NTCP in complex with YN69083 Fab",
+   "first_published": "2022-05-25",
+   "keywords": [
+    "transporter",
+    "TRANSPORT PROTEIN",
+    "TRANSPORT PROTEIN-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Park, J.H.",
+    "Iwamoto, M.",
+    "Yun, J.H.",
+    "Uchikubo-Kamo, T.",
+    "Son, D.",
+    "Jin, Z.",
+    "Yoshida, H.",
+    "Ohki, M.",
+    "Ishimoto, N.",
+    "Mizutani, K.",
+    "Oshima, M.",
+    "Muramatsu, M.",
+    "Wakita, T.",
+    "Shirouzu, M.",
+    "Liu, K.",
+    "Uemura, T.",
+    "Nomura, N.",
+    "Iwata, S.",
+    "Watashi, K.",
+    "Tame, J.R.H.",
+    "Nishizawa, T.",
+    "Lee, W.",
+    "Park, S.Y."
+   ],
+   "resolution": 3.3,
+   "entities": [
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "Fab Heavy chain"
+    },
+    {
+     "chains": "L",
+     "refs": [],
+     "type": "Protein",
+     "description": "Fab Light chain"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q14973",
+       "key": "UniProt|Q14973"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium/bile acid cotransporter"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into the HBV receptor and bile acid transporter NTCP.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-022-04857-0",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -75175,6 +75389,251 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "7s1x": {
+  "ref": {
+   "title": "Cryo-EM structure of human NKCC1 K289NA492EL671C bound with bumetanide",
+   "first_published": "2022-05-25",
+   "keywords": [
+    "cation-chloride cotransporter",
+    "ion transport",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhao, Y.X.",
+    "Cao, E.H."
+   ],
+   "resolution": 2.9,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P55011",
+       "key": "UniProt|P55011"
+      }
+     ],
+     "type": "Protein",
+     "description": "Solute carrier family 12 member 2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CL",
+     "description": "CHLORIDE ION"
+    },
+    {
+     "ligand_id": "K",
+     "description": "POTASSIUM ION"
+    },
+    {
+     "ligand_id": "82U",
+     "description": "3-(butylamino)-4-phenoxy-5-sulfamoylbenzoic acid"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for inhibition of the Cation-chloride cotransporter NKCC1 by the diuretic drug bumetanide",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-022-30407-3",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7s1y": {
+  "ref": {
+   "title": "Cryo-EM structure of human NKCC1 K289NA492E bound with bumetanide",
+   "first_published": "2022-05-25",
+   "keywords": [
+    "ION TRANSPORT",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhao, Y.X.",
+    "Cao, E.h."
+   ],
+   "resolution": 3.6,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P55011",
+       "key": "UniProt|P55011"
+      }
+     ],
+     "type": "Protein",
+     "description": "Solute carrier family 12 member 2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "82U",
+     "description": "3-(butylamino)-4-phenoxy-5-sulfamoylbenzoic acid"
+    },
+    {
+     "ligand_id": "CL",
+     "description": "CHLORIDE ION"
+    },
+    {
+     "ligand_id": "K",
+     "description": "POTASSIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for inhibition of the Cation-chloride cotransporter NKCC1 by the diuretic drug bumetanide",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-022-30407-3",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7s1z": {
+  "ref": {
+   "title": "Cryo-EM structure of Human NKCC1 K289NA492EL671C",
+   "first_published": "2022-05-25",
+   "keywords": [
+    "ion transport",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhao, Y.X.",
+    "Cao, E.H."
+   ],
+   "resolution": 3.3,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P55011",
+       "key": "UniProt|P55011"
+      }
+     ],
+     "type": "Protein",
+     "description": "Solute carrier family 12 member 2"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for inhibition of the Cation-chloride cotransporter NKCC1 by the diuretic drug bumetanide",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-022-30407-3",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "7s24": {
   "ref": {
    "title": "Crystal structure of the Na+/H+ antiporter NhaA at pH 6.5",
@@ -76075,6 +76534,119 @@
   "chains": [
    {
     "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7sqo": {
+  "ref": {
+   "title": "Structure of the orexin-2 receptor(OX2R) bound to TAK-925, Gi and scFv16",
+   "first_published": "2022-05-25",
+   "keywords": [
+    "CLASS A GPCR",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "McGrath, A.P.",
+    "Kang, Y.",
+    "Flinspach, M."
+   ],
+   "resolution": 3.17,
+   "entities": [
+    {
+     "chains": "E",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFv-16"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63212",
+       "key": "UniProt|P63212"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62871",
+       "key": "UniProt|P62871"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-1"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O43614",
+       "key": "UniProt|O43614"
+      }
+     ],
+     "type": "Protein",
+     "description": "Orexin receptor type 2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "OLA",
+     "description": "OLEIC ACID"
+    },
+    {
+     "ligand_id": "A6F",
+     "description": "methyl (2R,3S)-3-[(methanesulfonyl)amino]-2-({[(1s,4S)-4-phenylcyclohexyl]oxy}methyl)piperidine-1-carboxylate"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular mechanism of the wake-promoting agent TAK-925.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-022-30601-3",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
     "type": "membrane spanning",
     "tm_alpha": 7,
     "tm_beta": 0,
@@ -78667,6 +79239,160 @@
    }
   ],
   "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7t9f": {
+  "ref": {
+   "title": "Structure of VcINDY-apo",
+   "first_published": "2022-05-25",
+   "keywords": [
+    "TRANSPORTER",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Sauer, D.B.",
+    "Marden, J.J.",
+    "Song, J.M.",
+    "Wang, D.N."
+   ],
+   "resolution": 3.23,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9KNE0",
+       "key": "UniProt|Q9KNE0"
+      }
+     ],
+     "type": "Protein",
+     "description": "DASS family sodium-coupled anion symporter"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of ion - substrate coupling in the Na + -dependent dicarboxylate transporter VcINDY.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-022-30406-4",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 13,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 13,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7t9g": {
+  "ref": {
+   "title": "Structure of VcINDY-Na+",
+   "first_published": "2022-05-25",
+   "keywords": [
+    "TRANSPORTER",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Sauer, D.B.",
+    "Marden, J.J.",
+    "Song, J.M.",
+    "Wang, D.N."
+   ],
+   "resolution": 2.83,
+   "entities": [
+    {
+     "chains": "A,Y",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9KNE0",
+       "key": "UniProt|Q9KNE0"
+      }
+     ],
+     "type": "Protein",
+     "description": "DASS family sodium-coupled anion symporter"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of ion - substrate coupling in the Na + -dependent dicarboxylate transporter VcINDY.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-022-30406-4",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "Y"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 13,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "Y",
+    "type": "membrane spanning",
+    "tm_alpha": 13,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -86682,6 +87408,314 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "7vad": {
+  "ref": {
+   "title": "Cryo-EM structure of human NTCP complexed with YN69202Fab",
+   "first_published": "2022-05-25",
+   "keywords": [
+    "Hepatitis B virus (HBV)",
+    "host entry receptor",
+    "bile acid transporter",
+    "taurocholate",
+    "Na+-coupled symporter",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Asami, J.",
+    "Shimizu, T.",
+    "Ohto, U."
+   ],
+   "resolution": 3.41,
+   "entities": [
+    {
+     "chains": "L",
+     "refs": [],
+     "type": "Protein",
+     "description": "Fab light chain from antibody IgG clone number YN69202"
+    },
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "Fab heavy chain from antibody IgG clone number YN69202"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q14973",
+       "key": "UniProt|Q14973"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium/bile acid cotransporter"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure of the bile acid transporter and HBV receptor NTCP.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-022-04845-4",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7vae": {
+  "ref": {
+   "title": "Cryo-EM structure of bovine NTCP complexed with YN69202Fab",
+   "first_published": "2022-05-25",
+   "keywords": [
+    "Hepatitis B virus (HBV)",
+    "host entry receptor",
+    "bile acid transporter",
+    "taurocholate",
+    "Na+-coupled symporter",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Asami, J.",
+    "Shimizu, T.",
+    "Ohto, U."
+   ],
+   "resolution": 3.55,
+   "entities": [
+    {
+     "chains": "L",
+     "refs": [],
+     "type": "Protein",
+     "description": "Fab light chain from antibody IgG clone number YN69202"
+    },
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "Fab heavy chain from antibody IgG clone number YN69202"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q2KJ85",
+       "key": "UniProt|Q2KJ85"
+      }
+     ],
+     "type": "Protein",
+     "description": "Solute carrier family 10 (Sodium/bile acid cotransporter family), member 1"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure of the bile acid transporter and HBV receptor NTCP.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-022-04845-4",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7vaf": {
+  "ref": {
+   "title": "Cryo-EM structure of Rat NTCP complexed with YN69202Fab",
+   "first_published": "2022-05-25",
+   "keywords": [
+    "Hepatitis B virus (HBV)",
+    "host entry receptor",
+    "bile acid transporter",
+    "taurocholate",
+    "Na+-coupled symporter",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Asami, J.",
+    "Shimizu, T.",
+    "Ohto, U."
+   ],
+   "resolution": 3.11,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P26435",
+       "key": "UniProt|P26435"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium/bile acid cotransporter"
+    },
+    {
+     "chains": "L",
+     "refs": [],
+     "type": "Protein",
+     "description": "Fab light chain from antibody IgG clone number YN69202"
+    },
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "Fab heavy chain from antibody IgG clone number YN69202"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure of the bile acid transporter and HBV receptor NTCP.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-022-04845-4",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 9,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7vag": {
+  "ref": {
+   "title": "Cryo-EM structure of human NTCP complexed with YN69202Fab in the presence of myristoylated preS1 peptide",
+   "first_published": "2022-05-25",
+   "keywords": [
+    "Hepatitis B virus (HBV)",
+    "host entry receptor",
+    "bile acid transporter",
+    "taurocholate",
+    "Na+-coupled symporter",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Asami, J.",
+    "Shimizu, T.",
+    "Ohto, U."
+   ],
+   "resolution": 3.32,
+   "entities": [
+    {
+     "chains": "L",
+     "refs": [],
+     "type": "Protein",
+     "description": "Fab light chain from antibody IgG clone number YN69202"
+    },
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "Fab heavy chain from antibody IgG clone number YN69202"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q14973",
+       "key": "UniProt|Q14973"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium/bile acid cotransporter"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure of the bile acid transporter and HBV receptor NTCP.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-022-04845-4",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "7vby": {
   "ref": {
    "title": "Tom core complex with Tom20 and Tom22 subunits.",
@@ -92993,6 +94027,388 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "7w9m": {
+  "ref": {
+   "title": "Cryo-EM structure of human Nav1.7(E406K) in complex with auxiliary beta subunits, ProTx-II and tetrodotoxin (S6IV pi helix conformer)",
+   "first_published": "2022-05-25",
+   "keywords": [
+    "Nav1.7",
+    "SCN9A",
+    "cryo-EM",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Yan, N.",
+    "Huang, G.",
+    "Liu, D.",
+    "Wei, P.",
+    "Shen, H."
+   ],
+   "resolution": 3.0,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q07699",
+       "key": "UniProt|Q07699"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium channel subunit beta-1"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O60939",
+       "key": "UniProt|O60939"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium channel subunit beta-2"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q15858",
+       "key": "UniProt|Q15858"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium channel protein type 9 subunit alpha"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "P5S",
+     "description": "O-[(R)-{[(2R)-2,3-bis(octadecanoyloxy)propyl]oxy}(hydroxy)phosphoryl]-L-serine"
+    },
+    {
+     "ligand_id": "LPE",
+     "description": "1-O-OCTADECYL-SN-GLYCERO-3-PHOSPHOCHOLINE"
+    },
+    {
+     "ligand_id": "Y01",
+     "description": "CHOLESTEROL HEMISUCCINATE"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "9SR",
+     "description": "(1R,5R,6R,7R,9S,11S,12S,13S,14S)-3-amino-14-(hydroxymethyl)-8,10-dioxa-2,4-diazatetracyclo[7.3.1.1~7,11~.0~1,6~]tetradec-3-ene-5,9,12,13,14-pentol (non-preferred name)"
+    }
+   ],
+   "primary_citation": {
+    "title": "High-resolution structures of human Na v 1.7 reveal gating modulation through alpha-pi helical transition of S6 IV.",
+    "journal": "Cell Rep",
+    "DOI": "10.1016/j.celrep.2022.110735",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 24,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7w9p": {
+  "ref": {
+   "title": "Cryo-EM structure of human Nav1.7(E406K) in complex with auxiliary beta subunits, huwentoxin-IV and saxitoxin (S6IV pi helix conformer)",
+   "first_published": "2022-05-25",
+   "keywords": [
+    "Nav1.7",
+    "SCN9A",
+    "cryo-EM",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Yan, N.",
+    "Huang, G.",
+    "Liu, D.",
+    "Wei, P.",
+    "Shen, H."
+   ],
+   "resolution": 2.9,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O60939",
+       "key": "UniProt|O60939"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium channel subunit beta-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q07699",
+       "key": "UniProt|Q07699"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium channel subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q15858",
+       "key": "UniProt|Q15858"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium channel protein type 9 subunit alpha"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "LPE",
+     "description": "1-O-OCTADECYL-SN-GLYCERO-3-PHOSPHOCHOLINE"
+    },
+    {
+     "ligand_id": "Y01",
+     "description": "CHOLESTEROL HEMISUCCINATE"
+    },
+    {
+     "ligand_id": "P5S",
+     "description": "O-[(R)-{[(2R)-2,3-bis(octadecanoyloxy)propyl]oxy}(hydroxy)phosphoryl]-L-serine"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "9SL",
+     "description": "[(3aS,4R,10aS)-2,6-diamino-10,10-dihydroxy-3a,4,9,10-tetrahydro-3H,8H-pyrrolo[1,2-c]purin-4-yl]methyl carbamate"
+    },
+    {
+     "ligand_id": "PCW",
+     "description": "1,2-DIOLEOYL-SN-GLYCERO-3-PHOSPHOCHOLINE"
+    },
+    {
+     "ligand_id": "1PW",
+     "description": "(2S,3R,4E)-2-(acetylamino)-3-hydroxyoctadec-4-en-1-yl dihydrogen phosphate"
+    }
+   ],
+   "primary_citation": {
+    "title": "High-resolution structures of human Na v 1.7 reveal gating modulation through alpha-pi helical transition of S6 IV.",
+    "journal": "Cell Rep",
+    "DOI": "10.1016/j.celrep.2022.110735",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 24,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7w9t": {
+  "ref": {
+   "title": "Cryo-EM structure of human Nav1.7(E406K) in complex with auxiliary beta subunits, huwentoxin-IV and saxitoxin (S6IV alpha helix conformer)",
+   "first_published": "2022-05-25",
+   "keywords": [
+    "voltage gated sodium channel",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Yan, N.",
+    "Huang, G.",
+    "Liu, D.",
+    "Wei, P."
+   ],
+   "resolution": 3.0,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O60939",
+       "key": "UniProt|O60939"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium channel subunit beta-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q07699",
+       "key": "UniProt|Q07699"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium channel subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q15858",
+       "key": "UniProt|Q15858"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium channel protein type 9 subunit alpha"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "9SL",
+     "description": "[(3aS,4R,10aS)-2,6-diamino-10,10-dihydroxy-3a,4,9,10-tetrahydro-3H,8H-pyrrolo[1,2-c]purin-4-yl]methyl carbamate"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "P5S",
+     "description": "O-[(R)-{[(2R)-2,3-bis(octadecanoyloxy)propyl]oxy}(hydroxy)phosphoryl]-L-serine"
+    },
+    {
+     "ligand_id": "Y01",
+     "description": "CHOLESTEROL HEMISUCCINATE"
+    },
+    {
+     "ligand_id": "9Z9",
+     "description": "(3beta,14beta,17beta,25R)-3-[4-methoxy-3-(methoxymethyl)butoxy]spirost-5-en"
+    },
+    {
+     "ligand_id": "LPE",
+     "description": "1-O-OCTADECYL-SN-GLYCERO-3-PHOSPHOCHOLINE"
+    },
+    {
+     "ligand_id": "PCW",
+     "description": "1,2-DIOLEOYL-SN-GLYCERO-3-PHOSPHOCHOLINE"
+    }
+   ],
+   "primary_citation": {
+    "title": "High-resolution structures of human Na v 1.7 reveal gating modulation through alpha-pi helical transition of S6 IV.",
+    "journal": "Cell Rep",
+    "DOI": "10.1016/j.celrep.2022.110735",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 24,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "7wag": {
   "ref": {
    "title": "Crystal structure of MurJ squeezed form",
@@ -96108,6 +97524,83 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7wsi": {
+  "ref": {
+   "title": "Cryo-EM structure of human NTCP (wild-type) complexed with YN69202Fab",
+   "first_published": "2022-05-25",
+   "keywords": [
+    "Hepatitis B virus (HBV)",
+    "host entry receptor",
+    "bile acid transporter",
+    "taurocholate",
+    "Na+-coupled symporter",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Asami, J.",
+    "Shimizu, T.",
+    "Ohto, U."
+   ],
+   "resolution": 3.32,
+   "entities": [
+    {
+     "chains": "L",
+     "refs": [],
+     "type": "Protein",
+     "description": "Fab light chain from antibody IgG clone number YN69202"
+    },
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "Fab heavy chain from antibody IgG clone number YN69202"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q14973",
+       "key": "UniProt|Q14973"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium/bile acid cotransporter"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure of the bile acid transporter and HBV receptor NTCP.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-022-04845-4",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -122618,6 +124111,90 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7zk3": {
+  "ref": {
+   "title": "Structure of 1PBC- and calcium-bound mTMEM16A(ac) chloride channel at 2.85 A resolution",
+   "first_published": "2022-05-25",
+   "keywords": [
+    "calcium-activated chloride channel",
+    "anoctamin-1",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Lam, A.K.M.",
+    "Rutz, S.",
+    "Dutzler, R."
+   ],
+   "resolution": 2.85,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8BHY3",
+       "key": "UniProt|Q8BHY3"
+      }
+     ],
+     "type": "Protein",
+     "description": "Anoctamin-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    },
+    {
+     "ligand_id": "JRF",
+     "description": "1-Hydroxy-3-(trifluoromethyl)pyrido[1,2-a]benzimidazole-4-carbonitrile"
+    }
+   ],
+   "primary_citation": {
+    "title": "Inhibition mechanism of the chloride channel TMEM16A by the pore blocker 1PBC.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-022-30479-1",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
     "tm_beta": 0,
     "source": "screen"
    }
