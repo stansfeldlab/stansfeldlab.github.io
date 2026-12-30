@@ -377,6 +377,9 @@ jobs:
           # The minutes one attempt may take, from the protein's size: 591 builds to 27 December 2026 took about 6 minutes
           # and 12 more per 1,000 residues (rank correlation 0.87), and 98% of those that succeeded were within this limit
           LIMIT=$((10 + $(jq -r .residues prepare.json) / 50)); [ "$PATIENT" != true ] || LIMIT=$((LIMIT * 3))
+          # a curved membrane takes a second search and a bigger box: 21JT (5,047 residues) was a step short of the end after 110
+          pose="$GITHUB_WORKSPACE/plan/pose/$ID/info_rank_1.txt"
+          if [ "$MEMPRO_EXTRA" = -c ] && { [ ! -f "$pose" ] || grep -Eq '^Curvature along x and y.* -?0\.0*[1-9]' "$pose"; }; then LIMIT=$((LIMIT * 2)); fi
           [ "$LIMIT" -lt 280 ] || LIMIT=280
           case "$MEMPRO_EXTRA" in -dm*) DOUBLE=--double;; *) DOUBLE=;; esac      # two membranes (lists/double.tsv)
           BARREL=; [ "$MEMPRO_EXTRA" != "-mt 24" ] || BARREL=1
