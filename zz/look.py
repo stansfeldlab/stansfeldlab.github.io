@@ -9,9 +9,9 @@ def rd(t,ok):
     return np.array(X).reshape(-1,3),np.array(B)
 for m in sorted(glob.glob('sys/**/ccd2md/dppc/metadata.json',recursive=True)):
     e=m[:-len('ccd2md/dppc/metadata.json')]; i=e.rstrip('/').split('_')[-1][-4:]; meta=json.loads(text(m)); d=e+'ccd2md/dppc/'
-    print('RR',i,'files',sorted(os.path.relpath(p,e) for p in glob.glob(e+'**',recursive=True) if os.path.isfile(p))[:60])
+
     mem=meta.get('membrane'); print('RR',i,'status',meta.get('status'),'membrane',json.dumps(mem)[:600])
-    print('RR',i,'pose',text(d+'build/posecheck.json')[:600])
+    print('RR',i,'pose',json.dumps(json.loads(text(d+'build/posecheck.json')))[:700])
     bend=tuple((mem or {}).get('curvature') or (0.0,0.0)); two=(mem or {}).get('membranes')==2; view=(meta.get('viewer') or {}).get('path')
     try:
         o=S.table(text(d+view),text(d+'build/author-map.tsv'),text(d+(meta.get('coordinate_target') or 'structure.pdb')),bend=bend,double=two)
