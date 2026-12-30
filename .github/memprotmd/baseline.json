@@ -54267,6 +54267,421 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "7e1z": {
+  "ref": {
+   "title": "Cryo EM structure of a Na+-bound Na+,K+-ATPase in the E1 state",
+   "first_published": "2022-06-15",
+   "keywords": [
+    "Na+",
+    "K+-ATPase",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Guo, Y.Y.",
+    "Zhang, Y.Y.",
+    "Yan, R.H.",
+    "Huang, B.D.",
+    "Ye, F.F.",
+    "Wu, L.S.",
+    "Chi, X.M.",
+    "Zhou, Q."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P54710",
+       "key": "UniProt|P54710"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium/potassium-transporting ATPase subunit gamma"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P05026",
+       "key": "UniProt|P05026"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium/potassium-transporting ATPase subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P05023",
+       "key": "UniProt|P05023"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium/potassium-transporting ATPase subunit alpha-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "PC1",
+     "description": "1,2-DIACYL-SN-GLYCERO-3-PHOSPHOCHOLINE"
+    },
+    {
+     "ligand_id": "Y01",
+     "description": "CHOLESTEROL HEMISUCCINATE"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures of recombinant human sodium-potassium pump determined in three different states.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-022-31602-y",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7e20": {
+  "ref": {
+   "title": "Cryo EM structure of a K+-bound Na+,K+-ATPase in the E2 state",
+   "first_published": "2022-06-15",
+   "keywords": [
+    "Na+",
+    "K+-ATPase",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Guo, Y.Y.",
+    "Zhang, Y.Y.",
+    "Yan, R.H.",
+    "Huang, B.D.",
+    "Ye, F.F.",
+    "Wu, L.S.",
+    "Chi, X.M.",
+    "Zhou, Q."
+   ],
+   "resolution": 2.7,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P05023",
+       "key": "UniProt|P05023"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium/potassium-transporting ATPase subunit alpha-1"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P05026",
+       "key": "UniProt|P05026"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium/potassium-transporting ATPase subunit beta-1"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P54710",
+       "key": "UniProt|P54710"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium/potassium-transporting ATPase subunit gamma"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PC1",
+     "description": "1,2-DIACYL-SN-GLYCERO-3-PHOSPHOCHOLINE"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "Y01",
+     "description": "CHOLESTEROL HEMISUCCINATE"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "K",
+     "description": "POTASSIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures of recombinant human sodium-potassium pump determined in three different states.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-022-31602-y",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7e21": {
+  "ref": {
+   "title": "Cryo EM structure of a Na+-bound Na+,K+-ATPase in the E1 state with ATP-gamma-S",
+   "first_published": "2022-06-15",
+   "keywords": [
+    "Na+",
+    "K+-ATPase",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Guo, Y.Y.",
+    "Zhang, Y.Y.",
+    "Yan, R.H.",
+    "Huang, B.D.",
+    "Ye, F.F.",
+    "Wu, L.S.",
+    "Chi, X.M.",
+    "Zhou, Q."
+   ],
+   "resolution": 2.9,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P54710",
+       "key": "UniProt|P54710"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium/potassium-transporting ATPase subunit gamma"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P05026",
+       "key": "UniProt|P05026"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium/potassium-transporting ATPase subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P05023",
+       "key": "UniProt|P05023"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium/potassium-transporting ATPase subunit alpha-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PC1",
+     "description": "1,2-DIACYL-SN-GLYCERO-3-PHOSPHOCHOLINE"
+    },
+    {
+     "ligand_id": "Y01",
+     "description": "CHOLESTEROL HEMISUCCINATE"
+    },
+    {
+     "ligand_id": "AGS",
+     "description": "PHOSPHOTHIOPHOSPHORIC ACID-ADENYLATE ESTER"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures of recombinant human sodium-potassium pump determined in three different states.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-022-31602-y",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "7eqm": {
   "ref": {
    "title": "Apo Truncated VhChiP (Delta 1-19)",
@@ -54917,6 +55332,564 @@
     "chainID": "F",
     "type": "membrane spanning",
     "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7f0t": {
+  "ref": {
+   "title": "Cryo-EM structure of dopamine receptor 1 and mini-Gs complex with dopamine bound",
+   "first_published": "2022-06-15",
+   "keywords": [
+    "GPCR",
+    "dopamine receptor",
+    "mini-Gs",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Xiao, T.",
+    "Zheng, S."
+   ],
+   "resolution": 3.1,
+   "entities": [
+    {
+     "chains": "F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P21728",
+       "key": "UniProt|P21728"
+      }
+     ],
+     "type": "Protein",
+     "description": "D(1A) dopamine receptor"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short,Isoform Gnas-2 of Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "E",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody35"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "LDP",
+     "description": "L-DOPAMINE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into G protein activation by D1 dopamine receptor.",
+    "journal": "Sci Adv",
+    "DOI": "10.1126/sciadv.abo4158",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7f1o": {
+  "ref": {
+   "title": "Cryo-EM structure of the GDP-bound dopamine receptor 1 and mini-Gs complex with Nb35",
+   "first_published": "2022-06-15",
+   "keywords": [
+    "GPCR",
+    "dopamine receptor",
+    "mini-Gs",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Xiao, T.",
+    "Zheng, S."
+   ],
+   "resolution": 3.13,
+   "entities": [
+    {
+     "chains": "F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P21728",
+       "key": "UniProt|P21728"
+      }
+     ],
+     "type": "Protein",
+     "description": "D(1A) dopamine receptor"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short,Isoform Gnas-2 of Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "E",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody 35"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "GDP",
+     "description": "GUANOSINE-5'-DIPHOSPHATE"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "LDP",
+     "description": "L-DOPAMINE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into G protein activation by D1 dopamine receptor.",
+    "journal": "Sci Adv",
+    "DOI": "10.1126/sciadv.abo4158",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7f1z": {
+  "ref": {
+   "title": "Cryo-EM structure of the GDP-bound dopamine receptor 1 and mini-Gs complex without Nb35",
+   "first_published": "2022-06-15",
+   "keywords": [
+    "GPCR",
+    "dopamine receptor",
+    "mini-Gs",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Xiao, T.",
+    "Zheng, S."
+   ],
+   "resolution": 3.46,
+   "entities": [
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short,Isoform Gnas-2 of Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+    },
+    {
+     "chains": "F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P21728",
+       "key": "UniProt|P21728"
+      }
+     ],
+     "type": "Protein",
+     "description": "D(1A) dopamine receptor"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "LDP",
+     "description": "L-DOPAMINE"
+    },
+    {
+     "ligand_id": "GDP",
+     "description": "GUANOSINE-5'-DIPHOSPHATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into G protein activation by D1 dopamine receptor.",
+    "journal": "Sci Adv",
+    "DOI": "10.1126/sciadv.abo4158",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7f23": {
+  "ref": {
+   "title": "Cryo-EM structure of the GTP-bound dopamine receptor 1 and mini-Gs complex with Nb35",
+   "first_published": "2022-06-15",
+   "keywords": [
+    "GPCR",
+    "dopamine receptor",
+    "mini-Gs",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Xiao, T.",
+    "Zheng, S."
+   ],
+   "resolution": 3.58,
+   "entities": [
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "E",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody 35"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short,Isoform Gnas-2 of Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+    },
+    {
+     "chains": "F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P21728",
+       "key": "UniProt|P21728"
+      }
+     ],
+     "type": "Protein",
+     "description": "D(1A) dopamine receptor"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "GTP",
+     "description": "GUANOSINE-5'-TRIPHOSPHATE"
+    },
+    {
+     "ligand_id": "LDP",
+     "description": "L-DOPAMINE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into G protein activation by D1 dopamine receptor.",
+    "journal": "Sci Adv",
+    "DOI": "10.1126/sciadv.abo4158",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7f24": {
+  "ref": {
+   "title": "Cryo-EM structure of the GTP-bound dopamine receptor 1 and mini-Gs complex without Nb35",
+   "first_published": "2022-06-15",
+   "keywords": [
+    "GPCR",
+    "dopamine receptor",
+    "mini-Gs",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Xiao, T.",
+    "Zheng, S."
+   ],
+   "resolution": 4.16,
+   "entities": [
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P21728",
+       "key": "UniProt|P21728"
+      }
+     ],
+     "type": "Protein",
+     "description": "D(1A) dopamine receptor"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short,Isoform Gnas-2 of Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "GTP",
+     "description": "GUANOSINE-5'-TRIPHOSPHATE"
+    },
+    {
+     "ligand_id": "LDP",
+     "description": "L-DOPAMINE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into G protein activation by D1 dopamine receptor.",
+    "journal": "Sci Adv",
+    "DOI": "10.1126/sciadv.abo4158",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -67497,6 +68470,85 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "7pgg": {
+  "ref": {
+   "title": "NaVAb1p detergent (DM)",
+   "first_published": "2022-06-15",
+   "keywords": [
+    "ion channel membrane protein transport protein antibody complex",
+    "MEMBRANE PROTEIN",
+    "folding"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Lolicato, M.",
+    "Arrigoni, C."
+   ],
+   "resolution": 2.85,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q0VNY2",
+       "key": "UniProt|Q0VNY2"
+      }
+     ],
+     "type": "Protein",
+     "description": "Ion transport protein"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "VVA",
+     "description": "2-{[(S)-(2-aminoethoxy)(hydroxy)phosphoryl]oxy}ethyl heptadecanoate"
+    }
+   ],
+   "primary_citation": {
+    "title": "Quaternary structure independent folding of voltage-gated ion channel pore domain subunits.",
+    "journal": "Nat.Struct.Mol.Biol.",
+    "DOI": "10.1038/s41594-022-00775-x",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "7ph2": {
   "ref": {
    "title": "Nanodisc reconstituted MsbA in complex with nanobodies, spin-labeled at position A60C",
@@ -70356,6 +71408,264 @@
     {
      "ligand_id": "PTY",
      "description": "PHOSPHATIDYLETHANOLAMINE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Conformational changes and CO 2 -induced channel gating in connexin26.",
+    "journal": "Structure",
+    "DOI": "10.1016/j.str.2022.02.010",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7qes": {
+  "ref": {
+   "title": "human Connexin 26 at 55mm Hg PCO2, pH7.4: two masked subunits, class A",
+   "first_published": "2022-06-15",
+   "keywords": [
+    "Gap junction",
+    "Ion Channel",
+    "carbon dioxide sensitive",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Brotherton, D.H.",
+    "Cameron, A.D.",
+    "Savva, C.G.",
+    "Ragan, T.J."
+   ],
+   "resolution": 2.6,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P29033",
+       "key": "UniProt|P29033"
+      }
+     ],
+     "type": "Protein",
+     "description": "Gap junction beta-2 protein"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "LMT",
+     "description": "DODECYL-BETA-D-MALTOSIDE"
+    },
+    {
+     "ligand_id": "PTY",
+     "description": "PHOSPHATIDYLETHANOLAMINE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Conformational changes and CO 2 -induced channel gating in connexin26.",
+    "journal": "Structure",
+    "DOI": "10.1016/j.str.2022.02.010",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7qeu": {
+  "ref": {
+   "title": "human Connexin 26 at 55mmHg PCO2, pH7.4: two masked subunits, class B",
+   "first_published": "2022-06-15",
+   "keywords": [
+    "Gap junction",
+    "Ion Channel",
+    "carbon dioxide sensitive",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Brotherton, D.H.",
+    "Cameron, A.D.",
+    "Savva, C.G.",
+    "Ragan, T.J."
+   ],
+   "resolution": 2.7,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P29033",
+       "key": "UniProt|P29033"
+      }
+     ],
+     "type": "Protein",
+     "description": "Gap junction beta-2 protein"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PTY",
+     "description": "PHOSPHATIDYLETHANOLAMINE"
+    },
+    {
+     "ligand_id": "LMT",
+     "description": "DODECYL-BETA-D-MALTOSIDE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Conformational changes and CO 2 -induced channel gating in connexin26.",
+    "journal": "Structure",
+    "DOI": "10.1016/j.str.2022.02.010",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7qev": {
+  "ref": {
+   "title": "human Connexin 26 at 55mm Hg PCO2, pH7.4:two masked subunits, class D",
+   "first_published": "2022-06-15",
+   "keywords": [
+    "Gap junction",
+    "Ion Channel",
+    "carbon dioxide sensitive",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Brotherton, D.H.",
+    "Cameron, A.D.",
+    "Savva, C.G.",
+    "Ragan, T.J."
+   ],
+   "resolution": 2.9,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P29033",
+       "key": "UniProt|P29033"
+      }
+     ],
+     "type": "Protein",
+     "description": "Gap junction beta-2 protein"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PTY",
+     "description": "PHOSPHATIDYLETHANOLAMINE"
+    },
+    {
+     "ligand_id": "LMT",
+     "description": "DODECYL-BETA-D-MALTOSIDE"
     }
    ],
    "primary_citation": {
@@ -91242,6 +92552,129 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "7wkd": {
+  "ref": {
+   "title": "TRH-TRHR G protein complex",
+   "first_published": "2022-06-15",
+   "keywords": [
+    "TRH",
+    "TRHR",
+    "activation",
+    "thyrotropin-releasing hormone",
+    "HORMONE"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Xu, Y.",
+    "Cai, H.",
+    "You, C.",
+    "He, X.",
+    "Yuan, Q.",
+    "Jiang, H.",
+    "Cheng, X.",
+    "Jiang, Y.",
+    "Xu, H.E."
+   ],
+   "resolution": 3.01,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P63096",
+       "key": "UniProt|P63096"
+      }
+     ],
+     "type": "Protein",
+     "description": "Gq"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "E",
+     "refs": [],
+     "type": "Protein",
+     "description": "scFV16"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P34981",
+       "key": "UniProt|P34981"
+      }
+     ],
+     "type": "Protein",
+     "description": "Thyrotropin-releasing hormone receptor"
+    },
+    {
+     "chains": "C",
+     "refs": [],
+     "type": "Protein",
+     "description": "TRH"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into ligand binding and activation of the human thyrotropin-releasing hormone receptor.",
+    "journal": "Cell Res.",
+    "DOI": "10.1038/s41422-022-00641-x",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "7wks": {
   "ref": {
    "title": "Apo state of AtPIN3",
@@ -92600,6 +94033,119 @@
     "title": "Structural insights into the G protein selectivity revealed by the human EP3-G i signaling complex.",
     "journal": "Cell Rep",
     "DOI": "10.1016/j.celrep.2022.111323",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7wv9": {
+  "ref": {
+   "title": "Allosteric modulator ZCZ011 binding to CP55940-bound cannabinoid receptor 1 in complex with Gi protein",
+   "first_published": "2022-06-15",
+   "keywords": [
+    "Complex",
+    "agonist",
+    "membrane protein"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Xu, Z.",
+    "Shao, Z."
+   ],
+   "resolution": 3.36,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P04899",
+       "key": "UniProt|P04899"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P21554",
+       "key": "UniProt|P21554"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cannabinoid receptor 1"
+    },
+    {
+     "chains": "S",
+     "refs": [],
+     "type": "Protein",
+     "description": "ScFv16"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "9GF",
+     "description": "2-[(1R,2R,5R)-5-hydroxy-2-(3-hydroxypropyl)cyclohexyl]-5-(2-methyloctan-2-yl)phenol"
+    },
+    {
+     "ligand_id": "7IC",
+     "description": "6-methyl-3-[(1S)-2-nitro-1-thiophen-2-yl-ethyl]-2-phenyl-1H-indole"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular mechanism of allosteric modulation for the cannabinoid receptor CB1.",
+    "journal": "Nat.Chem.Biol.",
+    "DOI": "10.1038/s41589-022-01038-y",
     "year": "2022"
    },
    "sim_chains_meta": [
@@ -94362,6 +95908,239 @@
     {
      "ligand_id": "G3C",
      "description": "(1R)-6-chloranyl-1-(4-hydroxyphenyl)-2,3,4,5-tetrahydro-1H-3-benzazepine-7,8-diol"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Ligand recognition and biased agonism of the D1 dopamine receptor.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-022-30929-w",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7x2d": {
+  "ref": {
+   "title": "Cryo-EM structure of the tavapadon-bound D1 dopamine receptor and mini-Gs complex",
+   "first_published": "2022-06-15",
+   "keywords": [
+    "GPCR",
+    "dopamine receptor",
+    "mini-Gs",
+    "MEMBRANE PROTEIN",
+    "tavapadon"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Teng, X.",
+    "Zheng, S."
+   ],
+   "resolution": 3.3,
+   "entities": [
+    {
+     "chains": "F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P21728",
+       "key": "UniProt|P21728"
+      }
+     ],
+     "type": "Protein",
+     "description": "D(1A) dopamine receptor"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "E",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody35"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "86W",
+     "description": "1,5-dimethyl-6-[2-methyl-4-[3-(trifluoromethyl)pyridin-2-yl]oxy-phenyl]pyrimidine-2,4-dione"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Ligand recognition and biased agonism of the D1 dopamine receptor.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-022-30929-w",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7x2f": {
+  "ref": {
+   "title": "Cryo-EM structure of the dopamine and LY3154207-bound D1 dopamine receptor and mini-Gs complex",
+   "first_published": "2022-06-15",
+   "keywords": [
+    "GPCR",
+    "dopamine receptor",
+    "mini-Gs",
+    "membrane protein"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Teng, X.",
+    "Zheng, S."
+   ],
+   "resolution": 3.0,
+   "entities": [
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "E",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody35"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short, Isoform Gnas-2 of Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+    },
+    {
+     "chains": "F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P21728",
+       "key": "UniProt|P21728"
+      }
+     ],
+     "type": "Protein",
+     "description": "D(1A) dopamine receptor"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "LDP",
+     "description": "L-DOPAMINE"
+    },
+    {
+     "ligand_id": "G4C",
+     "description": "2-[2,6-bis(chloranyl)phenyl]-1-[(1S,3R)-3-(hydroxymethyl)-1-methyl-5-(3-methyl-3-oxidanyl-butyl)-3,4-dihydro-1H-isoquinolin-2-yl]ethanone"
     },
     {
      "ligand_id": "CLR",
@@ -117749,6 +119528,103 @@
     "title": "Structural basis of organic cation transporter-3 inhibition.",
     "journal": "Nat Commun",
     "DOI": "10.1038/s41467-022-34284-8",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7zi0": {
+  "ref": {
+   "title": "Structure of human Smoothened in complex with cholesterol and SAG",
+   "first_published": "2022-06-15",
+   "keywords": [
+    "Class F G protein coupled receptor",
+    "Hedgehog signalling",
+    "oncoprotein",
+    "drug target",
+    "signal transduction",
+    "morphogen",
+    "cholesterol",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Byrne, E.F.X.",
+    "Woolley, R.E.",
+    "Ansell, B.",
+    "Sansom, M.S.P.",
+    "Newstead, S.",
+    "Siebold, C."
+   ],
+   "resolution": 3.0,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABE7",
+       "key": "UniProt|P0ABE7"
+      },
+      {
+       "db": "UniProt",
+       "accession": "Q99835",
+       "key": "UniProt|Q99835"
+      }
+     ],
+     "type": "Protein",
+     "description": "Smoothened homolog,Soluble cytochrome b562"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "MPG",
+     "description": "[(Z)-octadec-9-enyl] (2R)-2,3-bis(oxidanyl)propanoate"
+    },
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "V0S",
+     "description": "3-chloro-N-[trans-4-(methylamino)cyclohexyl]-N-{[3-(pyridin-4-yl)phenyl]methyl}-1-benzothiophene-2-carboxamide"
+    }
+   ],
+   "primary_citation": {
+    "title": "Patched 1 regulates Smoothened by controlling sterol binding to its extracellular cysteine-rich domain.",
+    "journal": "Sci Adv",
+    "DOI": "10.1126/sciadv.abm5563",
     "year": "2022"
    },
    "sim_chains_meta": [
