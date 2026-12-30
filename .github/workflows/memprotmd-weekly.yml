@@ -267,6 +267,7 @@ jobs:
           sparse-checkout: |
             tools/memprotmd-ready
             tools/memprotmd-weekly
+            tools/memprotmd-systems
             tools/ccd2md-test
       - uses: mamba-org/setup-micromamba@f457c30a868e4760d3a6fcea5f25dc655b8edf39 # v3.2.1
         with:
