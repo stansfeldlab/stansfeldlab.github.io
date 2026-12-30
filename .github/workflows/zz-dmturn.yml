@@ -1,7 +1,7 @@
-name: zz dm
+name: zz dm turned
 on:
   push:
-    branches: [dm-try]
+    branches: [dm-turn]
 permissions:
   contents: read
 jobs:
@@ -13,9 +13,10 @@ jobs:
       max-parallel: 5
       matrix:
         include:
-          - {id: 9j3d, mt: "", build: 1}
-          - {id: 27fz, mt: -mt_o 28, build: 0}
-          - {id: 7xzi, mt: "", build: 0}
+          - {id: 7xzi, mt: "-la off", build: 0}
+          - {id: 7xzi, mt: "-la off -ng 60 -ni 200", build: 0}
+          - {id: 7xzj, mt: "-la off", build: 0}
+          - {id: 9j3d, mt: "-la off", build: 0}
     defaults:
       run:
         shell: bash -el {0}
@@ -48,6 +49,7 @@ jobs:
           grep -h "Energy" out/$i/info_rank_1.txt | sed "s/^/RR $i single: /"
           gunzip -c out/$i/martinize/cg.pdb.gz > w/cg.pdb
           export PATH_TO_MARTINI=$(python -c "import ccd2md.FuncConv_hdf5 as f; print(f.newmartini)")
+          mv w/cg.pdb w/cg0.pdb; python zz/turn.py w/cg0.pdb w/cg.pdb
           date; mempro -f w/cg.pdb -dm ${{ matrix.mt }} -res "$(python -c "from ccd2md.FuncConv import ptm_residues; print(','.join(ptm_residues('w/cg.pdb')))")" -o w/dm > w/dm.log 2>&1 || tail -8 w/dm.log; date
           grep -v "^[A-Z]*$" w/dm/Rank_1/info_rank_1.txt | cut -c1-260 | sed "s/^/RR $i dm: /"; head -8 w/dm/orientation.txt | sed "s/^/RR $i dm /"
           if [ "${{ matrix.build }}" = 1 ]; then
