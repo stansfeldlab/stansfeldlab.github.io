@@ -8,10 +8,14 @@ Reads the screen's chain_evidence.jsonl and writes:
   incomplete.tsv   entries the screen could not finish ('awaiting prediction', 'input failure'): never counted as
                    negatives, for the next run to retry.
 
-An entry is a beta-barrel when it has more qualifying beta-strand spans than helical ones. A qualifying span is a
+An entry holds a beta-barrel when it has at least half as many qualifying beta-strand spans as helical ones: the TOM
+complexes have a barrel (Tom40) and as many helices, and need the thinner membrane too. A qualifying span is a
 Transmembrane span (not Intramembrane), fully observed, whose structural check (if it needed one) passed; beta-strand
 spans are UniProt's 'Beta stranded' and DeepTMHMM2's 'beta strand'. On the published entries of the full-PDB screen
-this picks out all 324 beta-barrels of the MemPrO calibration set.
+this picks out all 324 beta-barrels of the MemPrO calibration set. Of 11,838 candidates in the weekly screens to
+30 December 2026, 402 have any beta-strand span: 385 have more strands than helices, and of the other 17 this adds 12 TOM
+complexes (8B4I and 8HCO were built at 28 A) and 8ZAR. The four left out are TolC-type pumps that cross both membranes, with
+2.5 to 3 helices per strand: they need MemPrO's -dm rather than either thickness.
 
 Usage: candidates.py CHAIN_EVIDENCE.jsonl OUTDIR
 """
@@ -56,7 +60,7 @@ def main(evidence, outdir):
             continue
         helix, beta = spans(r)
         residues = sum(c.get('observed_residues', 0) for c in r['chains'].values())
-        rows.append(dict(pdb=r['pdb'].lower(), call=r['call'], barrel=int(beta > helix), helical_spans=helix,
+        rows.append(dict(pdb=r['pdb'].lower(), call=r['call'], barrel=int(beta > 0 and helix <= 2 * beta), helical_spans=helix,
                          beta_spans=beta, residues=residues, oxford_queue=r['pipeline'], title=r['title'],
                          fragment=int(fragment(r))))
     rows.sort(key=lambda r: (r['residues'], r['pdb']))      # smallest first: the screen and the builds keep this order
