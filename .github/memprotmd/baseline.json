@@ -63903,6 +63903,99 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "7dsv": {
+  "ref": {
+   "title": "Structure of a human NHE1-CHP1 complex under pH 6.5",
+   "first_published": "2021-06-23",
+   "keywords": [
+    "Transporter",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Dong, Y.",
+    "Gao, Y.",
+    "Li, B.",
+    "Zhang, X.C.",
+    "Zhao, Y."
+   ],
+   "resolution": 3.4,
+   "entities": [
+    {
+     "chains": "C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q99653",
+       "key": "UniProt|Q99653"
+      }
+     ],
+     "type": "Protein",
+     "description": "Calcineurin B homologous protein 1"
+    },
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P19634",
+       "key": "UniProt|P19634"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium/hydrogen exchanger 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "LBN",
+     "description": "1-palmitoyl-2-oleoyl-sn-glycero-3-phosphocholine"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure and mechanism of the human NHE1-CHP1 complex.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-021-23496-z",
+    "year": "2021"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 13,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 13,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "7dys": {
   "ref": {
    "title": "CryoEM structure of full length mouse TRPML2",
@@ -64962,6 +65055,188 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "7epa": {
+  "ref": {
+   "title": "Cryo-EM structure of inactive mGlu2 homodimer",
+   "first_published": "2021-06-23",
+   "keywords": [
+    "cryo-EM structure",
+    "membrane protein",
+    "GPCR"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Du, J.",
+    "Wang, D.",
+    "Fan, H.",
+    "Tai, L.",
+    "Lin, S.",
+    "Han, S.",
+    "Sun, F.",
+    "Wu, B.",
+    "Zhao, Q."
+   ],
+   "resolution": 3.6,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q14416",
+       "key": "UniProt|Q14416"
+      }
+     ],
+     "type": "Protein",
+     "description": "Metabotropic glutamate receptor 2"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structures of human mGlu2 and mGlu7 homo- and heterodimers.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-021-03641-w",
+    "year": "2021"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7epd": {
+  "ref": {
+   "title": "Cryo-EM structure of inactive mGlu2-7 heterodimer",
+   "first_published": "2021-06-23",
+   "keywords": [
+    "Cryo-EM structure",
+    "membrane protein",
+    "GPCR"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Du, J.",
+    "Wang, D.",
+    "Fan, H.",
+    "Tai, L.",
+    "Lin, S.",
+    "Han, S.",
+    "Sun, F.",
+    "Wu, B.",
+    "Zhao, Q."
+   ],
+   "resolution": 3.9,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P42345",
+       "key": "UniProt|P42345"
+      },
+      {
+       "db": "UniProt",
+       "accession": "Q14831",
+       "key": "UniProt|Q14831"
+      }
+     ],
+     "type": "Protein",
+     "description": "Isoform 3 of Metabotropic glutamate receptor 7"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62942",
+       "key": "UniProt|P62942"
+      },
+      {
+       "db": "UniProt",
+       "accession": "Q14416",
+       "key": "UniProt|Q14416"
+      }
+     ],
+     "type": "Protein",
+     "description": "Metabotropic glutamate receptor 2,Peptidylprolyl isomerase"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structures of human mGlu2 and mGlu7 homo- and heterodimers.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-021-03641-w",
+    "year": "2021"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "7eqm": {
   "ref": {
    "title": "Apo Truncated VhChiP (Delta 1-19)",
@@ -65156,6 +65431,107 @@
     "type": "membrane spanning",
     "tm_alpha": 0,
     "tm_beta": 16,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7etw": {
+  "ref": {
+   "title": "Cryo-EM structure of Scap/Insig complex in the present of digitonin.",
+   "first_published": "2021-06-23",
+   "keywords": [
+    "sterol sensing",
+    "SREBP",
+    "Scap",
+    "Insig",
+    "cholestrol",
+    "digitonin",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Yan, R.",
+    "Cao, P.",
+    "Song, W.",
+    "Li, Y.",
+    "Wang, T.",
+    "Qian, H.",
+    "Yan, C.",
+    "Yan, N."
+   ],
+   "resolution": 4.1,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q12770",
+       "key": "UniProt|Q12770"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sterol regulatory element-binding protein cleavage-activating protein"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9Y5U4",
+       "key": "UniProt|Q9Y5U4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Insulin-induced gene 2 protein"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "AJP",
+     "description": "Digitonin"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for sterol sensing by Scap and Insig",
+    "journal": "Cell Rep",
+    "DOI": "10.1016/j.celrep.2021.109299",
+    "year": "2021"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
     "source": "screen"
    }
   ],
