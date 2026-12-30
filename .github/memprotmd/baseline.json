@@ -55131,6 +55131,95 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "7ezc": {
+  "ref": {
+   "title": "Adenosine A2a receptor mutant-I92N",
+   "first_published": "2022-04-13",
+   "keywords": [
+    "GPCR",
+    "Adenosine",
+    "agonist",
+    "active mutation",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Cui, M.",
+    "Zhou, Q.",
+    "Yao, D.",
+    "Zhao, S.",
+    "Song, G."
+   ],
+   "resolution": 3.8,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABE7",
+       "key": "UniProt|P0ABE7"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P29274",
+       "key": "UniProt|P29274"
+      }
+     ],
+     "type": "Protein",
+     "description": "Adenosine receptor A2a,Soluble cytochrome b562"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "UKA",
+     "description": "6-(2,2-diphenylethylamino)-9-[(2R,3R,4S,5S)-5-(ethylcarbamoyl)-3,4-dihydroxy-oxolan-2-yl]-N-[2-[(1-pyridin-2-ylpiperidin-4-yl)carbamoylamino]ethyl]purine-2-carboxamide"
+    }
+   ],
+   "primary_citation": {
+    "title": "Crystal structure of a constitutive active mutant of adenosine A 2A receptor.",
+    "journal": "Iucrj",
+    "DOI": "10.1107/S2052252522001907",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "7f02": {
   "ref": {
    "title": "Cytochrome c-type biogenesis protein CcmABCD from E. coli",
