@@ -71071,6 +71071,453 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "7vby": {
+  "ref": {
+   "title": "Tom core complex with Tom20 and Tom22 subunits.",
+   "first_published": "2022-09-07",
+   "keywords": [
+    "Tom complex",
+    "Tom20",
+    "Cryo-EM",
+    "TRANSLOCASE"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Liu, D.S.",
+    "Sui, S.F."
+   ],
+   "resolution": 2.54,
+   "entities": [
+    {
+     "chains": "C,H",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9NS69",
+       "key": "UniProt|Q9NS69"
+      }
+     ],
+     "type": "Protein",
+     "description": "Mitochondrial import receptor subunit TOM22 homolog"
+    },
+    {
+     "chains": "G,J",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9P0U1",
+       "key": "UniProt|Q9P0U1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Mitochondrial import receptor subunit TOM7 homolog"
+    },
+    {
+     "chains": "D,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8N4H5",
+       "key": "UniProt|Q8N4H5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Mitochondrial import receptor subunit TOM5 homolog"
+    },
+    {
+     "chains": "A,F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q96B49",
+       "key": "UniProt|Q96B49"
+      }
+     ],
+     "type": "Protein",
+     "description": "Mitochondrial import receptor subunit TOM6 homolog"
+    },
+    {
+     "chains": "B,I",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O96008",
+       "key": "UniProt|O96008"
+      },
+      {
+       "db": "UniProt",
+       "accession": "Q15388",
+       "key": "UniProt|Q15388"
+      }
+     ],
+     "type": "Protein",
+     "description": "Translocase of the Outer Membrane"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "UND",
+     "description": "UNDECANE"
+    },
+    {
+     "ligand_id": "PC1",
+     "description": "1,2-DIACYL-SN-GLYCERO-3-PHOSPHOCHOLINE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Tom core complex with Tom20 and Tom22 subunits.",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "G"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "I"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "H"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "J"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 19,
+    "source": "screen"
+   },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "G",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "I",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 19,
+    "source": "screen"
+   },
+   {
+    "chainID": "H",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "J",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7vc4": {
+  "ref": {
+   "title": "Tom complex with Tom22 and Tom20 subunits",
+   "first_published": "2022-09-07",
+   "keywords": [
+    "Tom complex",
+    "Cryo-EM",
+    "Tom22",
+    "TRANSLOCASE"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Liu, D.S.",
+    "Sui, S.F."
+   ],
+   "resolution": 3.74,
+   "entities": [
+    {
+     "chains": "G,J",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9P0U1",
+       "key": "UniProt|Q9P0U1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Mitochondrial import receptor subunit TOM7 homolog"
+    },
+    {
+     "chains": "D,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8N4H5",
+       "key": "UniProt|Q8N4H5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Mitochondrial import receptor subunit TOM5 homolog"
+    },
+    {
+     "chains": "C,H",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9NS69",
+       "key": "UniProt|Q9NS69"
+      }
+     ],
+     "type": "Protein",
+     "description": "Mitochondrial import receptor subunit TOM22 homolog"
+    },
+    {
+     "chains": "B,I",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O96008",
+       "key": "UniProt|O96008"
+      }
+     ],
+     "type": "Protein",
+     "description": "Mitochondrial import receptor subunit TOM40 homolog"
+    },
+    {
+     "chains": "A,F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q96B49",
+       "key": "UniProt|Q96B49"
+      }
+     ],
+     "type": "Protein",
+     "description": "Mitochondrial import receptor subunit TOM6 homolog"
+    }
+   ],
+   "primary_citation": {
+    "title": "Tom complex with Tom22 and Tom20 subunits",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "G"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "H"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "I"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "J"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 19,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "G",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "H",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "I",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 19,
+    "source": "screen"
+   },
+   {
+    "chainID": "J",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "7vfj": {
   "ref": {
    "title": "Cytochrome c-type biogenesis protein CcmABCD",
@@ -71634,6 +72081,77 @@
    }
   ],
   "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7vr5": {
+  "ref": {
+   "title": "Crystal structure of CmABCB1 W114Y/W161Y/W363Y/W364Y/M391W (4WY/M391W) mutant",
+   "first_published": "2022-09-07",
+   "keywords": [
+    "Multi-Drug Transporter ABC Transporter",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Inoue, Y.",
+    "Ogawa, H.",
+    "Kato, H."
+   ],
+   "resolution": 3.0,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "M1VAN7",
+       "key": "UniProt|M1VAN7"
+      }
+     ],
+     "type": "Protein",
+     "description": "Probable ATP-dependent transporter ycf16"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "TRS",
+     "description": "2-AMINO-2-HYDROXYMETHYL-PROPANE-1,3-DIOL"
+    },
+    {
+     "ligand_id": "DMU",
+     "description": "DECYL-BETA-D-MALTOPYRANOSIDE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure-based alteration of tryptophan residues of the multidrug transporter CmABCB1 to assess substrate binding using fluorescence spectroscopy.",
+    "journal": "Protein Sci.",
+    "DOI": "10.1002/pro.4331",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -73216,6 +73734,148 @@
     "chainID": "R",
     "type": "membrane spanning",
     "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7w6x": {
+  "ref": {
+   "title": "Crystal structure of E. coli RseP in complex with batimastat",
+   "first_published": "2022-09-07",
+   "keywords": [
+    "Intramembrane protease",
+    "HYDROLASE"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Takanuki, K.",
+    "Imaizumi, Y.",
+    "Nogi, T."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0AEH1",
+       "key": "UniProt|P0AEH1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Regulator of sigma-E protease RseP"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "BAT",
+     "description": "4-(N-HYDROXYAMINO)-2R-ISOBUTYL-2S-(2-THIENYLTHIOMETHYL)SUCCINYL-L-PHENYLALANINE-N-METHYLAMIDE"
+    },
+    {
+     "ligand_id": "ZN",
+     "description": "ZINC ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Mechanistic insights into intramembrane proteolysis by E. coli site-2 protease homolog RseP.",
+    "journal": "Sci Adv",
+    "DOI": "10.1126/sciadv.abp9011",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7w6y": {
+  "ref": {
+   "title": "Crystal structure of Kangiella koreensis RseP orthologue in complex with batimastat in space group P1",
+   "first_published": "2022-09-07",
+   "keywords": [
+    "Intramembrane protease",
+    "HYDROLASE"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Imaizumi, Y.",
+    "Takanuki, K.",
+    "Nogi, T."
+   ],
+   "resolution": 3.1,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "C7R5Z1",
+       "key": "UniProt|C7R5Z1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Anti sigma-E protein, RseA"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "BAT",
+     "description": "4-(N-HYDROXYAMINO)-2R-ISOBUTYL-2S-(2-THIENYLTHIOMETHYL)SUCCINYL-L-PHENYLALANINE-N-METHYLAMIDE"
+    },
+    {
+     "ligand_id": "ZN",
+     "description": "ZINC ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Mechanistic insights into intramembrane proteolysis by E. coli site-2 protease homolog RseP.",
+    "journal": "Sci Adv",
+    "DOI": "10.1126/sciadv.abp9011",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -83884,6 +84544,255 @@
    }
   ],
   "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7y9t": {
+  "ref": {
+   "title": "Structure of the auxin exporter PIN1 in Arabidopsis thaliana in the apo state",
+   "first_published": "2022-09-07",
+   "keywords": [
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Sun, L.",
+    "Liu, X.",
+    "Yang, Z.",
+    "Xia, J."
+   ],
+   "resolution": 3.1,
+   "entities": [
+    {
+     "chains": "C,D",
+     "refs": [],
+     "type": "Protein",
+     "description": "nanobody"
+    },
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9C6B8",
+       "key": "UniProt|Q9C6B8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Auxin efflux carrier component 1"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into auxin recognition and efflux by Arabidopsis PIN1.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-022-05143-9",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7y9u": {
+  "ref": {
+   "title": "Structure of the auxin exporter PIN1 in Arabidopsis thaliana in the NPA-bound state",
+   "first_published": "2022-09-07",
+   "keywords": [
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Sun, L.",
+    "Liu, X.",
+    "Yang, Z.",
+    "Xia, J."
+   ],
+   "resolution": 3.3,
+   "entities": [
+    {
+     "chains": "C,D",
+     "refs": [],
+     "type": "Protein",
+     "description": "nanobody"
+    },
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9C6B8",
+       "key": "UniProt|Q9C6B8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Auxin efflux carrier component 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "E7O",
+     "description": "2-(naphthalen-1-ylcarbamoyl)benzoic acid"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into auxin recognition and efflux by Arabidopsis PIN1.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-022-05143-9",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7y9v": {
+  "ref": {
+   "title": "Structure of the auxin exporter PIN1 in Arabidopsis thaliana in the IAA-bound state",
+   "first_published": "2022-09-07",
+   "keywords": [
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Sun, L.",
+    "Liu, X.",
+    "Yang, Z.",
+    "Xia, J."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "C,D",
+     "refs": [],
+     "type": "Protein",
+     "description": "nanobody"
+    },
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9C6B8",
+       "key": "UniProt|Q9C6B8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Auxin efflux carrier component 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "IAC",
+     "description": "1H-INDOL-3-YLACETIC ACID"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into auxin recognition and efflux by Arabidopsis PIN1.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-022-05143-9",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
