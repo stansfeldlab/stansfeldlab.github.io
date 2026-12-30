@@ -69762,6 +69762,96 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "7khm": {
+  "ref": {
+   "title": "Crystal structure of hDHHS20 bound to palmitoyl CoA",
+   "first_published": "2022-02-02",
+   "keywords": [
+    "DHHC",
+    "LIPID",
+    "ACYL",
+    "PALMITOYLTRANSFERASE",
+    "TRANSFERASE",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Lee, C.-J.",
+    "Banerjee, A."
+   ],
+   "resolution": 2.88,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q5W0Z9",
+       "key": "UniProt|Q5W0Z9"
+      }
+     ],
+     "type": "Protein",
+     "description": "Isoform 4 of Palmitoyltransferase ZDHHC20"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PKZ",
+     "description": "Palmitoyl-CoA"
+    },
+    {
+     "ligand_id": "PO4",
+     "description": "PHOSPHATE ION"
+    },
+    {
+     "ligand_id": "ZN",
+     "description": "ZINC ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Bivalent recognition of fatty acyl-CoA by a human integral membrane palmitoyltransferase.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2022050119",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "7m6m": {
   "ref": {
    "title": "Full length alpha1 Glycine receptor in presence of 32uM Tetrahydrocannabinol",
@@ -84056,6 +84146,86 @@
    }
   ],
   "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7t54": {
+  "ref": {
+   "title": "Cryo-EM structure of ATP-bound PCAT1 in the outward-facing conformation",
+   "first_published": "2022-02-02",
+   "keywords": [
+    "ATP-binding cassette",
+    "ABC transporter",
+    "protein transport",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Kieuvongngam, V.",
+    "Chen, J."
+   ],
+   "resolution": 4.5,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A3DCU1",
+       "key": "UniProt|A3DCU1"
+      }
+     ],
+     "type": "Protein",
+     "description": "ABC-type bacteriocin transporter"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ATP",
+     "description": "ADENOSINE-5'-TRIPHOSPHATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structures of the peptidase-containing ABC transporter PCAT1 under equilibrium and nonequilibrium conditions.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2120534119",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
