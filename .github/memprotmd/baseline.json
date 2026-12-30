@@ -62595,6 +62595,121 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "6zgd": {
+  "ref": {
+   "title": "GLIC pentameric ligand-gated ion channel, pH 7",
+   "first_published": "2021-05-26",
+   "keywords": [
+    "GLIC",
+    "pentameric ligand-gated ion channel",
+    "cryoem",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Rovsnik, U.",
+    "Zhuang, Y.",
+    "Forsberg, B.O.",
+    "Carroni, M.",
+    "Yvonnesdotter, L.",
+    "Howard, R.J.",
+    "Lindahl, E."
+   ],
+   "resolution": 4.1,
+   "entities": [
+    {
+     "chains": "A,B,C,D,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q7NDN8",
+       "key": "UniProt|Q7NDN8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Proton-gated ion channel"
+    }
+   ],
+   "primary_citation": {
+    "title": "Dynamic closed states of a ligand-gated ion channel captured by cryo-EM and simulations.",
+    "journal": "Life Sci Alliance",
+    "DOI": "10.26508/lsa.202101011",
+    "year": "2021"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "7avn": {
   "ref": {
    "title": "Crystal structure of marine actinobacteria clade rhodopsin (MAR) in the M-like state",
@@ -77630,6 +77745,98 @@
     "chainID": "B",
     "type": "membrane spanning",
     "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7l1e": {
+  "ref": {
+   "title": "The Crystal Structure of Bromide-Bound GtACR1",
+   "first_published": "2021-05-26",
+   "keywords": [
+    "Bromide-Bound",
+    "Anion Tunnel",
+    "anion channel",
+    "rhodopsin",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Li, H.",
+    "Huang, C.Y.",
+    "Wang, M.",
+    "Spudich, J.L.",
+    "Zheng, L."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "L1J207",
+       "key": "UniProt|L1J207"
+      }
+     ],
+     "type": "Protein",
+     "description": "Anion channelrhodopsin-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "GOL",
+     "description": "GLYCEROL"
+    },
+    {
+     "ligand_id": "OLC",
+     "description": "(2R)-2,3-dihydroxypropyl (9Z)-octadec-9-enoate"
+    },
+    {
+     "ligand_id": "BR",
+     "description": "BROMIDE ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "The crystal structure of bromide-bound Gt ACR1 reveals a pre-activated state in the transmembrane anion tunnel.",
+    "journal": "Elife",
+    "DOI": "10.7554/eLife.65903",
+    "year": "2021"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
     "tm_beta": 0,
     "source": "screen"
    }
