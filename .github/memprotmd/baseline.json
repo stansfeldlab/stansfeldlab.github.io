@@ -64152,6 +64152,78 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "7d14": {
+  "ref": {
+   "title": "Mouse KCC2",
+   "first_published": "2021-04-14",
+   "keywords": [
+    "transporter",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhang, S.",
+    "Yang, M."
+   ],
+   "resolution": 3.8,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q91V14",
+       "key": "UniProt|Q91V14"
+      }
+     ],
+     "type": "Protein",
+     "description": "Solute carrier family 12 member 5"
+    }
+   ],
+   "primary_citation": {
+    "title": "The structural basis of function and regulation of neuronal cotransporters NKCC1 and KCC2.",
+    "journal": "Commun Biol",
+    "DOI": "10.1038/s42003-021-01750-w",
+    "year": "2021"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "7d2k": {
   "ref": {
    "title": "Crystal structure of rat TRPV6 in complex with (4- phenylcyclohexyl)piperazine inhibitor Br-cis-22a",
