@@ -23,6 +23,9 @@ runs of residue numbers, "31:78,79A"; "xyz" two characters a value (see pack());
 to "U" (1) in 21 levels. "order" lists the system's residues in file order as [chain, first residue, count, copy], which
 is how the 3D view's files number them.
 
+In a curved membrane (metadata.json membrane.curvature) heights are measured along its normal, in MemPrO's frame, which is
+that of the 3D view's file for these entries; no permeation path is looked for.
+
 An entry's file is made again when its build changes, and removed once its simulation is on the site.
 
   python snapshot.py SITE [--only=pdb_000022re,...] [--force]
@@ -48,6 +51,8 @@ sys.path.insert(0, HERE)
 from align import tm_spans  # noqa: E402  (the site's own rules for membrane elements)
 from residues import fetch  # noqa: E402
 import pore  # noqa: E402
+sys.path.insert(0, os.path.join(HERE, '..', '..', 'tools', 'memprotmd-weekly'))
+import curved  # noqa: E402
 
 VERSION = 3   # 3: channels whose permeation path is shut; 2: placement and permeation path
 BUCKET = 'https://memprotmd-data.s3.eu-north-1.amazonaws.com/pdb/'
@@ -191,7 +196,13 @@ def copies(first):
     return out
 
 
-def table(system, author_map, full, way=True, channel=False):
+def laid_flat(prot, lip, bend):
+    """The system with its curved membrane laid flat: each z becomes the height above the midplane."""
+    flat = lambda x: (x[0], x[1], float(curved.height(np.array(x), bend)))
+    return [(r, [(a, flat(x)) for a, x in at]) for r, at in prot], [(n, k, a, flat(x)) for n, k, a, x in lip]
+
+
+def table(system, author_map, full, way=True, channel=False, bend=(0.0, 0.0)):
     """The file for one entry, from its system as shown (PDB), build/author-map.tsv and the full system (PDB)."""
     prot, lip = read_system(system)
     names = list(csv.DictReader(io.StringIO(author_map), delimiter='\t'))
@@ -199,9 +210,12 @@ def table(system, author_map, full, way=True, channel=False):
         raise ValueError('no protein or no DPPC')
     if len(prot) != len(names):
         raise ValueError('%d residues, %d in the author map' % (len(prot), len(names)))
+    shape, way = (prot, lip), way and not any(bend)
+    if any(bend):
+        prot, lip = laid_flat(prot, lip, bend)
     mid, thick, upper = bilayer(lip)
     chain = [int(m['output_chain']) for m in names]
-    ss, close = dssp(prot, chain), lipids_near(prot, lip, upper)
+    ss, close = dssp(shape[0], chain), lipids_near(*shape, upper)      # as built, curved or not
     close['solvent'] = water_near(full, [p[0] for p in prot])
     cid = [m['auth_asym_id'] or '?' for m in names]
     num = [m['auth_seq_id'] + (m['pdbx_PDB_ins_code'] or '').strip('?. ') for m in names]
@@ -399,12 +413,13 @@ def work(args):
         run = '%s|%s' % (VERSION, next((f['sha256'][:16] for f in meta.get('files', []) if f['path'] == view), (meta.get('build') or {}).get('run')))
         if run == have:
             return pid, run, 'same'
+        bend = tuple((meta.get('membrane') or {}).get('curvature') or (0.0, 0.0))
         system, names, full = (get(base + f) for f in (view, 'build/author-map.tsv', meta.get('coordinate_target') or 'structure.pdb'))
         if not system or not names or not full:
             return pid, None, 'a file is missing'
-        out = table(system.decode('utf-8', 'replace'), names.decode(), full.decode('utf-8', 'replace'), way, channel)
+        out = table(system.decode('utf-8', 'replace'), names.decode(), full.decode('utf-8', 'replace'), way, channel, bend)
         text = lambda f: (get(BUCKET + pid + '/' + f) or b'').decode('utf-8', 'replace')
-        out['place'] = placement(text('mempro/info_rank_1.txt'), json.loads(text(BUILT + '/build/posecheck.json') or '{}'), text('memprod/web.pdb'))
+        out['place'] = placement(text('mempro/info_rank_1.txt'), json.loads(text(BUILT + '/build/posecheck.json') or '{}'), '' if any(bend) else text('memprod/web.pdb'))
         out['entry'] = pid
         with open(path, 'w') as f:
             json.dump(out, f, separators=(',', ':'))
