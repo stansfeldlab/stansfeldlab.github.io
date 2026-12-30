@@ -1,0 +1,61 @@
+name: zz zz dm turned
+on:
+  push:
+    branches: [curve-check]
+permissions:
+  contents: read
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        include:
+          - {id: 21jt, run: 0}
+          - {id: 8tss, run: 0}
+          - {id: 9zb4, run: 0}
+          - {id: 8c9h, run: 52740012944}
+          - {id: 2zw3, run: 52729571805}
+          - {id: 1okc, run: 52748070646}
+          - {id: 8tss, run: 52748070646}
+    defaults:
+      run:
+        shell: bash -el {0}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: mamba-org/setup-micromamba@f457c30a868e4760d3a6fcea5f25dc655b8edf39 # v3.2.1
+        with:
+          environment-name: ccd2md
+          create-args: python=3.12 gromacs=2025.4 rdkit pip
+          init-shell: bash
+          cache-environment: true
+      - name: Install CCD2MD v1.6.0 and the pinned versions the systems builds use
+        env:
+          DEPLOY_KEY: ${{ secrets.CCD2AT_DEPLOY_KEY }}
+        run: |
+          set -euo pipefail
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/ccd2at && chmod 600 ~/.ssh/ccd2at
+          ssh-keyscan -t ed25519 github.com 2>/dev/null > ~/.ssh/github_host
+          fp=$(ssh-keygen -lf ~/.ssh/github_host | awk '{print $2}')
+          [ "$fp" = "SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU" ] || { echo "::error::unexpected github.com host key $fp"; exit 1; }
+          export GIT_SSH_COMMAND="ssh -i ~/.ssh/ccd2at -o IdentitiesOnly=yes -o UserKnownHostsFile=$HOME/.ssh/github_host"
+          pip install --quiet "ccd2md[membrane] @ git+ssh://git@github.com/pstansfeld/CCD2AT.git@e0e50d458ab31deaff8d423460d8977869938ee1" \
+            vermouth==0.15.0 mempro==0.10.0 memprod==0.6.0 cg2at-lite==0.9.7 pdb2pqr gemmi numpy
+          pip install --quiet --no-deps --force-reinstall cg2at-lite==0.9.7 mempro==0.10.0
+          rm -f ~/.ssh/ccd2at
+      - if: matrix.run == 0
+        run: |
+          set +e; set -uo pipefail
+          i=${{ matrix.id }}; mkdir -p out; PATIENT=true tools/memprotmd-weekly/mempro_one.sh $i 0 $PWD/out $PWD/tools; cat out/$i/error.txt 2>/dev/null
+          grep -a "MemPrO -c\|\"flip\"\|^continue\|^hold\|^stop" out/$i/log.txt | sed "s/^/RR $i /"
+          grep -h "Energy\|urvature\|shape" out/$i/info_rank_1.txt | sed "s/^/RR $i /"; gunzip -c out/$i/oriented_rank_1.pdb.gz | head -1 | sed "s/^/RR $i /"; python3 -c "import json;d=json.load(open('out/$i/insertion.json'));print('RR $i',{k:d[k] for k in d if k!='rule'})"
+          python -c "import json;d=json.load(open('out/$i/sidedness.json'));print('RR $i',d['flip'],d['reason'])"
+      - if: matrix.run != 0
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          set -e; pip install -q mdtraj scipy matplotlib pyyaml
+          gh run download ${{ matrix.run }} -R $GITHUB_REPOSITORY -n build-${{ matrix.id }}-dppc -D art; find art -maxdepth 4 | head -60
+          python zz/views.py ${{ matrix.id }} art
