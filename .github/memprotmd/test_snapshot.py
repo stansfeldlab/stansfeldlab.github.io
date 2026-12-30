@@ -56,6 +56,54 @@ class T(unittest.TestCase):
         self.assertEqual(c['solvent'][15], 'A')           # no water in the middle of the membrane
         self.unpack(o)
 
+    def test_a_curved_membrane_is_laid_flat(self):
+        import numpy as np
+        flat = S.table(system(), NAMES, system(True))
+        for bend in ((0.01, 0.01), (-0.012, 0.0)):
+            def shape(text):
+                out = []
+                for l in text.splitlines():
+                    if l.startswith('ATOM'):
+                        x, y, z = (float(l[a:a + 8]) for a in (30, 38, 46))
+                        z = float(S.curved.surface(np.array([x - 45, y - 45]), z - 60, bend))
+                        if not np.isfinite(z):
+                            continue            # water beyond where the bent membrane reaches
+                        l = l[:30] + '%8.3f%8.3f%8.3f' % (x - 45, y - 45, z) + l[54:]
+                    out.append(l)
+                return '\n'.join(out)
+            got = S.table(shape(system()), NAMES, shape(system(True)), bend=bend)
+            self.assertEqual(got['th'], flat['th'])
+            for k in ('res', 'num', 'tm_alpha', 'type'):
+                self.assertEqual(got['chains'][0][k], flat['chains'][0][k])
+            self.assertNotIn('pore', got)
+
+    def test_two_membranes_face_to_face(self):
+        def move(text, turn, dz, chain):
+            out = []
+            for l in text.splitlines():
+                if l.startswith('ATOM'):
+                    x, y, z = (float(l[a:a + 8]) for a in (30, 38, 46))
+                    y, z = (90 - y, 120 - z) if turn else (y, z)
+                    l = l[:21] + chain + l[22:30] + '%8.3f%8.3f%8.3f' % (x, y, z + dz) + l[54:]
+                out.append(l)
+            return out
+        def pair(water=False):
+            a, b = (move(system(water), t, dz, c) for t, dz, c in ((False, 0, 'A'), (True, 80, 'B')))
+            box = ['CRYST1  100.000  100.000  200.000  90.00  90.00  90.00']
+            kind = lambda ls, p: [l for l in ls[1:] if (l[17:20] == 'LEU') == p]
+            return '\n'.join(box + kind(a, True) + kind(b, True) + kind(a, False) + kind(b, False))
+        one = S.table(system(), NAMES, system(True))
+        rows = [l.split('\t') for l in NAMES.splitlines()]
+        for name in ('A', 'B'):             # the copies share a name, or not
+            two = '\n'.join(['\t'.join(rows[0])] + ['\t'.join(r) for r in rows[1:]] +
+                             ['\t'.join([str(int(r[0]) + 2), r[1], name] + r[3:]) for r in rows[1:]]) + '\n'
+            got = S.table(pair(), two, pair(True), double=True)
+            self.assertEqual(got['th'], one['th'])
+            self.assertNotIn('pore', got)
+            for c in got['chains']:
+                for k in ('res', 'num', 'ss', 'tm_alpha', 'type', 'upper', 'lower', 'tail'):
+                    self.assertEqual(c[k], one['chains'][0][k], (name, c['id'], k))
+
     def test_channels(self):
         chain = lambda title, name='': {'title': title, 'entities': [{'chains': 'A', 'description': name}], 'sim_chains_meta': [{'chainID': 'A'}]}
         for yes in (chain('RyR2 in the closed state', 'Ryanodine receptor 2'), chain('NavAb', 'Voltage-gated sodium channel'), chain('OmpF porin')):

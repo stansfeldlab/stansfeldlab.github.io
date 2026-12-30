@@ -86,7 +86,10 @@ def decide(fill_runs, weekly, others, rates, resume, past=False):
 
 
 def is_past(title):
-    """Whether a weekly run is the backfill's: its name gives only release dates before the weekly pipeline's own."""
+    """Whether a weekly run is the backfill's: its name gives only release dates before the weekly pipeline's own. A rebuild
+    of published entries (its 'again') shares the machines in the same way."""
+    if title.startswith('MemProtMD rebuild'):
+        return True
     dates = re.findall(r'\d{4}-\d{2}-\d{2}', title)
     return bool(dates) and max(dates) < WEEKLY_FROM
 

@@ -12,7 +12,7 @@ membrane surfaces) and makes one of three calls:
 
 A crossing is a continuous stretch of backbone beads (no gap over 5 A between neighbours) that goes from below -c
 to above +c, or back, with at most 60 beads in between, where c = 0.8 x the membrane half-thickness (the largest
-|z| of the DUM beads).
+|z| of the DUM beads). In a curved membrane (MemPrO -c) every z is the height above its midplane (curved.py).
 
 Calibration (run 50921268147, 2026-12-22; MemPrO 0.9.7 on ready.pdb made from the CIF, as CCD2MD runs it). Beta
 barrels used -mt 24, the rest MemPrO's default of 28 A:
@@ -29,9 +29,14 @@ Usage: insertion.py INFO.txt ORIENTED.pdb[.gz] OUT.json [--setting TEXT]
 import argparse
 import gzip
 import json
+import os
 import re
+import sys
 
 import numpy as np
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import curved  # noqa: E402
 
 MIN_TM = 40
 CONTINUE_RATIO = 0.3
@@ -55,7 +60,7 @@ def read_info(path):
                 membrane_thickness_A=float(thick.group(1)) if thick else None)
 
 
-def read_beads(path):
+def read_beads(path, curvature=(0.0, 0.0)):
     op = gzip.open if path.endswith('.gz') else open
     bb, dum = [], []
     with op(path, 'rt') as handle:
@@ -67,21 +72,21 @@ def read_beads(path):
             except ValueError:
                 continue
             if line[17:20] == 'DUM':
-                dum.append(abs(xyz[2]))
+                dum.append(xyz)
             elif line[12:16].strip() == 'BB':
                 bb.append(xyz)
     if not dum:
         raise ValueError(f'{path}: no membrane (DUM) beads')
-    return np.array(bb).reshape(-1, 3), max(dum)
+    return np.array(bb).reshape(-1, 3), float(np.abs(curved.height(dum, curvature)).max())
 
 
-def crossings(bb, half, fraction=CROSS_FRACTION, max_inside=MAX_INSIDE):
+def crossings(bb, half, fraction=CROSS_FRACTION, max_inside=MAX_INSIDE, curvature=(0.0, 0.0)):
     if len(bb) < 2:
         return 0
     c = fraction * half
     breaks = np.linalg.norm(np.diff(bb, axis=0), axis=1) > BREAK
     n, side, inside = 0, None, 0
-    for i, z in enumerate(bb[:, 2]):
+    for i, z in enumerate(curved.height(bb, curvature)):
         if i and breaks[i - 1]:
             side, inside = None, 0
         s = 'low' if z < -c else 'high' if z > c else None
@@ -114,15 +119,23 @@ def main():
     ap.add_argument('oriented')
     ap.add_argument('out')
     ap.add_argument('--setting', default='')
+    ap.add_argument('--flat', help="insertion.json of the pose in a flat membrane: its call is kept if it was 'hold'")
     a = ap.parse_args()
     info = read_info(a.info)
-    bb, half = read_beads(a.oriented)
-    n = crossings(bb, half)
+    curvature = curved.curvature(a.info)
+    bb, half = read_beads(a.oriented, curvature)
+    n = crossings(bb, half, curvature=curvature)
     call, reason = decide(info, n)
+    if a.flat:
+        flat = json.load(open(a.flat))
+        if any(curvature):
+            reason += f", in a curved membrane (flat: {flat['reason']})"
+            if call == 'continue' and flat['call'] != 'continue':
+                call = 'hold'                # a curved membrane does not make a doubtful protein a membrane protein
     tm = info['membrane_residues']
     record = dict(call=call, reason=reason, setting=a.setting, **info,
                   energy_per_membrane_residue=round(info['potential_energy'] / tm, 3) if tm else None,
-                  crossings=n, half_thickness_A=half,
+                  crossings=n, half_thickness_A=round(half, 2), curvature=list(curvature),
                   rule=dict(min_membrane_residues=MIN_TM, continue_ratio=CONTINUE_RATIO, weak_ratio=WEAK_RATIO,
                             stop_ratio=STOP_RATIO, min_crossings=MIN_CROSSINGS, crossing_fraction=CROSS_FRACTION))
     json.dump(record, open(a.out, 'w'), indent=1)

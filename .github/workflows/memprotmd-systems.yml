@@ -10,6 +10,8 @@ name: MemProtMD systems
 # ready_source 'cif' is for a new entry, not yet on the site (memprotmd-weekly.yml): ready.pdb is made from the
 # deposited CIF (tools/memprotmd-ready/from_cif.py), only the DPPC build is made, and the entry is assembled against
 # the prepared protein in MemPrO's frame, as there is no MemProtMD snapshot.
+# A new helical entry runs MemPrO with -c, which bends the membrane only where a flat one does not fit the protein (the weekly
+# check does the same: tools/memprotmd-weekly/curved.py); MemPrOD and CCD2MD then use the curved membrane.
 # A beta-barrel (the site's topology group 'beta', or listed in barrel_ids) runs MemPrO from its outer-membrane
 # thickness (-mp -mt 24) in every build (both are built from MemPrO's prediction): with CCD2MD's MemPrO search, 279 of
 # 316 calibration barrels passed the insertion rule from MemPrO's default of 28 A and 301 from 24 A (run 51025814532).
@@ -34,15 +36,15 @@ on:
       ccd2md_ref:
         description: CCD2AT tag or commit to install
         required: true
-        default: e0e50d458ab31deaff8d423460d8977869938ee1    # main after v1.6.0 (PRs 36-44): curved membranes, and MemPrO's thickness passed to MemPrOD
+        default: b5f66d042da1c2e248bcb1aff2dcb5dfdf64ab92    # after v1.6.0 (PRs 36-46): curved membranes in the box MemPrO 0.11 gives them
       cg2at_ref:
         description: cg2at-lite version from PyPI
         required: true
         default: 0.9.7
       mempro_ref:
-        description: MemPrO version from PyPI (0.10.0 or later for curved membranes)
+        description: MemPrO version from PyPI (0.11.0 or later for curved and double membranes)
         required: true
-        default: 0.10.0
+        default: 0.11.0
       ready_source:
         description: "ready.pdb from: oxford (MemProtMD entries) or cif (new entries: from the deposited CIF, DPPC only)"
         required: true
@@ -189,6 +191,7 @@ jobs:
                   if os.environ['READY_SOURCE'] != 'cif':
                       raise SystemExit(f'{i} crosses two membranes: build it with ready_source cif')
               if os.environ['READY_SOURCE'] == 'cif':
+                  mp = mp or '-c'        # MemPrO bends the membrane only where a flat one does not fit the protein
                   # a new entry: no Oxford storage, no entry record for a physiological preset; DPPC only
                   builds.append({'id': i, 'storage': '', 'membrane': 'dppc', 'expect_flip': '', 'mempro': mp,
                                  'strands': strands.get(i, '') if mp == '-mt 24' else ''})
@@ -291,6 +294,7 @@ jobs:
             tools/ccd2md-test
             tools/memprotmd-layout
             tools/memprotmd-views
+            tools/memprotmd-weekly/curved.py
             tools/memprotmd-systems
             tools/memprotmd-ready
             tools/memprotmd-assemble
@@ -373,6 +377,9 @@ jobs:
           # The minutes one attempt may take, from the protein's size: 591 builds to 27 December 2026 took about 6 minutes
           # and 12 more per 1,000 residues (rank correlation 0.87), and 98% of those that succeeded were within this limit
           LIMIT=$((10 + $(jq -r .residues prepare.json) / 50)); [ "$PATIENT" != true ] || LIMIT=$((LIMIT * 3))
+          # a curved membrane takes a second search and a bigger box: 21JT (5,047 residues) was a step short of the end after 110
+          pose="$GITHUB_WORKSPACE/plan/pose/$ID/info_rank_1.txt"
+          if [ "$MEMPRO_EXTRA" = -c ] && { [ ! -f "$pose" ] || grep -Eq '^Curvature along x and y.* -?0\.0*[1-9]' "$pose"; }; then LIMIT=$((LIMIT * 2)); fi
           [ "$LIMIT" -lt 280 ] || LIMIT=280
           case "$MEMPRO_EXTRA" in -dm*) DOUBLE=--double;; *) DOUBLE=;; esac      # two membranes (lists/double.tsv)
           BARREL=; [ "$MEMPRO_EXTRA" != "-mt 24" ] || BARREL=1
@@ -398,12 +405,14 @@ jobs:
                 return
               fi
               # GROMACS has gone silent for hours where the same input then ran in minutes (28XZ): stop an mdrun that has
-              # run for 15 minutes with nothing written anywhere in the build in that time; build() retries once
+              # run for 15 minutes with nothing written anywhere in the build in that time; build() retries once. With over
+              # 1.2 million atoms it can be busy and silent for longer (21JT in a curved membrane, 2 million): 45 minutes
+              quiet=15; [ -z "$(find . -name 'merged_cg2at_*.pdb' -size +95M -print -quit 2>/dev/null)" ] || quiet=45
               pid=$(pgrep -x gmx | head -1 || true)
-              if [ -n "$pid" ] && [ "$(ps -o etimes= -p "$pid" | tr -dc 0-9 || echo 0)" -gt 900 ] 2>/dev/null \
-                  && [ -z "$(find . -type f -mmin -15 -print -quit)" ]; then
+              if [ -n "$pid" ] && [ "$(ps -o etimes= -p "$pid" | tr -dc 0-9 || echo 0)" -gt $((quiet * 60)) ] 2>/dev/null \
+                  && [ -z "$(find . -type f -mmin -$quiet -print -quit)" ]; then
                 echo "stalled: $(ps -o etime=,time=,stat=,args= -p "$pid")"
-                echo "GROMACS wrote nothing for 15 minutes and was stopped" > stalled      # first: build() looks for it
+                echo "GROMACS wrote nothing for $quiet minutes and was stopped" > stalled      # first: build() looks for it
                 pkill -TERM -f ccd2at_hdf5 || true; sleep 5; pkill -KILL -x gmx || true; pkill -KILL -f ccd2at_hdf5 || true
                 cat stalled >> trial.log
                 return
@@ -441,6 +450,11 @@ jobs:
                 echo "::warning::$ID $MEMBRANE: GROMACS segmentation fault; retrying once"
                 mv trial.log "trial-segfault-$(date +%s).log"; keep; continue
               fi
+              # lipids are placed at random, and now and then two overlap so badly that the CG run blows up (9BPG, 2 of 5)
+              if [ "$code" != 0 ] && [ "$attempt" = 1 ] && grep -q 'ERROR: tpr file would not run' trial.log; then
+                echo "::warning::$ID $MEMBRANE: the coarse-grained run failed; building it again once"
+                mv trial.log "trial-cg-$(date +%s).log"; keep; continue
+              fi
               if [ "$code" != 0 ] && [ -n "$mz" ] && [ "$attempt" = 1 ] && grep -q '^ERROR:.*-mzin/--martinize_input' trial.log; then
                 echo "::warning::$ID $MEMBRANE: $(grep -m1 '^ERROR:.*-mzin' trial.log | cut -c1-300); running martinize2 instead"
                 mv trial.log trial-martinize.log; keep; args="${args/ -mzin $mz/}"; mz=
@@ -455,7 +469,7 @@ jobs:
             return "$code"
           }
           : > command.txt
-          case "$MEMPRO_EXTRA" in ""|"-mt 24"|"-dm -mt_o 24"|"-dm -mt_o 28") ;; *) echo "::error::unexpected MemPrO options $MEMPRO_EXTRA"; exit 1;; esac
+          case "$MEMPRO_EXTRA" in ""|-c|"-mt 24"|"-dm -mt_o 24"|"-dm -mt_o 28") ;; *) echo "::error::unexpected MemPrO options $MEMPRO_EXTRA"; exit 1;; esac
           mp=${MEMPRO_EXTRA:+-mp $MEMPRO_EXTRA}      # a beta-barrel (-mt 24) or two membranes (-dm)
           given="$GITHUB_WORKSPACE/plan/pose/$ID"      # the pose the weekly check accepted, if any: used as it is
           mz=                                       # martinize2's output for this protein, where it was kept
@@ -649,6 +663,7 @@ jobs:
           sparse-checkout: |
             tools/memprotmd-layout
             tools/memprotmd-views
+            tools/memprotmd-weekly/curved.py
             tools/memprotmd-systems
       - uses: actions/setup-python@v5
         with:

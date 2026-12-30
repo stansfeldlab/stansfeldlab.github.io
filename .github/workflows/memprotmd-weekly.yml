@@ -1,5 +1,5 @@
 name: MemProtMD weekly new membrane proteins
-run-name: "MemProtMD weekly: ${{ inputs.releases || 'the latest Wednesday' }}${{ inputs.large && ' (large)' || '' }}"
+run-name: "${{ inputs.again && format('MemProtMD rebuild: {0}', inputs.again) || format('MemProtMD weekly: {0}{1}', inputs.releases || 'the latest Wednesday', inputs.large && ' (large)' || '') }}"
 # The weekly pipeline: detection, the MemPrO insertion check, and CCD2MD DPPC builds of the entries that pass.
 # Entries whose builds pass the fit and pose checks are then published and listed on the site automatically.
 #   detect   the membrane screen (.github/membrane-screen/replay_integral.py --release) on each release date, with
@@ -49,6 +49,10 @@ on:
         default: false
       screen_run_id:
         description: "Take the membrane screen from this weekly run instead of repeating it"
+        required: false
+        default: ''
+      again:
+        description: "Rebuild: these PDB IDs, with :1 after a beta-barrel, straight to MemPrO without the screen, though they may be on the site. Built, not published: that needs a reviewed deletion first"
         required: false
         default: ''
 permissions:
@@ -101,7 +105,7 @@ jobs:
           gh run download "$RUN" -R "$GITHUB_REPOSITORY" -n screen -D weekly
           ls weekly/screen
       - name: Install DSSP
-        if: inputs.screen_run_id == ''
+        if: inputs.screen_run_id == '' && inputs.again == ''
         uses: mamba-org/setup-micromamba@f457c30a868e4760d3a6fcea5f25dc655b8edf39 # v3.2.1
         with:
           environment-name: dssp
@@ -110,12 +114,12 @@ jobs:
           cache-environment: true
       # kept between runs, as DeepTMHMM2 otherwise downloads its weights each time, and one busy server lost whole weeks
       - uses: actions/cache@v4
-        if: inputs.screen_run_id == ''
+        if: inputs.screen_run_id == '' && inputs.again == ''
         with:
           path: ~/.cache/deeptmhmm2
           key: deeptmhmm2-526f6c60f93c
       - name: DeepTMHMM2 weights
-        if: inputs.screen_run_id == ''
+        if: inputs.screen_run_id == '' && inputs.again == ''
         run: |
           set -euo pipefail
           mkdir -p ~/.cache/deeptmhmm2 && cd ~/.cache/deeptmhmm2
@@ -127,7 +131,7 @@ jobs:
           done
           ls -l
       - name: Membrane screen on each release
-        if: inputs.screen_run_id == ''
+        if: inputs.screen_run_id == '' && inputs.again == ''
         env:
           RELEASES: ${{ steps.dates.outputs.releases }}
         working-directory: .github/membrane-screen
@@ -165,12 +169,17 @@ jobs:
         id: plan
         env:
           ONLY: ${{ inputs.only }}
-          PAST: ${{ github.event_name == 'workflow_dispatch' && !inputs.patient && !inputs.large }}
+          AGAIN: ${{ inputs.again }}
+          PAST: ${{ github.event_name == 'workflow_dispatch' && !inputs.patient && !inputs.large && inputs.again == '' }}
           WEDNESDAY: ${{ github.event_name == 'schedule' }}
           LARGE: 2000            # residues
         run: |
           set -euo pipefail
-          python -I tools/memprotmd-weekly/candidates.py weekly/screen/chain_evidence.jsonl weekly
+          if [ -n "$AGAIN" ]; then
+            python -I tools/memprotmd-weekly/again.py weekly $AGAIN
+          else
+            python -I tools/memprotmd-weekly/candidates.py weekly/screen/chain_evidence.jsonl weekly
+          fi
           if [ -n "$ONLY" ]; then
             awk -F'\t' -v only="$ONLY" 'BEGIN{n=split(tolower(only),a," "); for(i=1;i<=n;i++)k[a[i]]} NR==1||($1 in k)' weekly/candidates.tsv > only.tsv
             mv only.tsv weekly/candidates.tsv
@@ -190,6 +199,7 @@ jobs:
           chunks=$(sed 's/ *$//' chunks.txt | python3 -c 'import json,sys; print(json.dumps([l.strip() for l in sys.stdin if l.strip()]))')
           echo "chunks=$chunks" >> "$GITHUB_OUTPUT"
           { echo "### Screen"; echo; for d in weekly/screen/*/snapshot.json; do
+              [ -f "$d" ] || continue
               python3 -c 'import json,sys; s=json.load(open(sys.argv[1])); print("- " + sys.argv[2] + ": " + str(s["entries"]) + " entries, " + json.dumps(s["decisions"]))' "$d" "$(basename "$(dirname "$d")")"
             done; echo; } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
@@ -275,15 +285,15 @@ jobs:
           fp=$(ssh-keygen -lf ~/.ssh/github_host | awk '{print $2}')
           [ "$fp" = "SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU" ] || { echo "::error::unexpected github.com host key $fp"; exit 1; }
           export GIT_SSH_COMMAND="ssh -i ~/.ssh/ccd2at -o IdentitiesOnly=yes -o UserKnownHostsFile=$HOME/.ssh/github_host"
-          pip install --quiet "ccd2md[membrane] @ git+ssh://git@github.com/pstansfeld/CCD2AT.git@e0e50d458ab31deaff8d423460d8977869938ee1" \
-            vermouth==0.15.0 mempro==0.10.0 memprod==0.6.0 cg2at-lite==0.9.7 pdb2pqr gemmi numpy
-          pip install --quiet --no-deps --force-reinstall cg2at-lite==0.9.7 mempro==0.10.0
+          pip install --quiet "ccd2md[membrane] @ git+ssh://git@github.com/pstansfeld/CCD2AT.git@b5f66d042da1c2e248bcb1aff2dcb5dfdf64ab92" \
+            vermouth==0.15.0 mempro==0.11.0 memprod==0.6.0 cg2at-lite==0.9.7 pdb2pqr gemmi numpy
+          pip install --quiet --no-deps --force-reinstall cg2at-lite==0.9.7 mempro==0.11.0
           rm -f ~/.ssh/ccd2at
       - name: MemPrO and the insertion decision
         env:
           CHUNK: ${{ matrix.chunk }}
           PATIENT: ${{ inputs.patient }}
-          HOLD_OVER: ${{ !inputs.patient && !inputs.large && '2000' || '' }}     # residues in the assembly
+          HOLD_OVER: ${{ !inputs.patient && !inputs.large && inputs.again == '' && '2000' || '' }}     # residues in the assembly
         run: |
           set -uo pipefail
           mkdir -p results
@@ -355,7 +365,8 @@ jobs:
           GH_REPO: ${{ github.repository }}
           REF: ${{ github.ref_name }}
           PATIENT: ${{ inputs.patient && true || false }}
-          PAST: ${{ github.event_name == 'workflow_dispatch' && !inputs.patient && !inputs.large }}
+          AGAIN: ${{ inputs.again }}
+          PAST: ${{ github.event_name == 'workflow_dispatch' && !inputs.patient && !inputs.large && inputs.again == '' }}
           WEDNESDAY: ${{ github.event_name == 'schedule' }}
           RELEASES: ${{ needs.detect.outputs.releases }}
           LIST: 247              # the issue that lists them
@@ -366,7 +377,7 @@ jobs:
           # an entry published since the screen began (a week screened twice) is not built again
           for id in $(cat ids.txt); do
             code=$(curl -sI -o /dev/null -w '%{http_code}' --retry 4 "https://memprotmd-data.s3.eu-north-1.amazonaws.com/pdb/pdb_0000$id/metadata.json" || true)
-            if [ "$code" = 200 ]; then echo "$id is already published"; else echo "$id" >> new.txt; fi
+            if [ "$code" = 200 ] && [ -z "$AGAIN" ]; then echo "$id is already published"; else echo "$id" >> new.txt; fi
           done
           touch new.txt; mv new.txt ids.txt
           # past weeks: the screen counts one copy of each chain, so mempro_one.sh also holds assemblies over the limit,
@@ -395,7 +406,7 @@ jobs:
           for c in chunk-*; do
             ids=$(paste -sd' ' "$c")
             barrels=$(grep -Fxf "$c" barrels.txt | paste -sd' ' - || true)
-            gh workflow run memprotmd-systems.yml --ref "$REF" -f pdb_ids="$ids" -f ready_source=cif -f barrel_ids="$barrels" -f weekly_run_id="$GITHUB_RUN_ID" -f publish=true -F patient="$PATIENT"
+            gh workflow run memprotmd-systems.yml --ref "$REF" -f pdb_ids="$ids" -f ready_source=cif -f barrel_ids="$barrels" -f weekly_run_id="$GITHUB_RUN_ID" -F publish="$([ -z "$AGAIN" ] && echo true || echo false)" -F patient="$PATIENT"
             echo "- launched: $ids" >> "$GITHUB_STEP_SUMMARY"
             sleep 5
           done

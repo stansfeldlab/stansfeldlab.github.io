@@ -2,7 +2,8 @@
 """Build the slim Mol* files of an entry's systems in the PDB-first layout (tools/memprotmd-layout).
 
   mempro/web.pdb        the atomistic protein in MemPrO's frame (superposed on MemPrO's oriented coarse-grained
-                        backbone, as Mol* draws no cartoon from beads) and the two membrane planes as DUM beads
+                        backbone, as Mol* draws no cartoon from beads) and the two membrane planes as DUM beads (the
+                        two surfaces of a curved membrane, MemPrO -c; four planes for two membranes, -dm)
   memprod/web.pdb       the same protein and MemPrOD's phosphate surfaces (DUM, one residue per bead, chain M);
   memprod/web-deformation.json
                         per bead: the change in local leaflet height from the far field, mapped to 0-1
@@ -42,7 +43,9 @@ import numpy as np
 from scipy.spatial import cKDTree
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'memprotmd-layout'))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'memprotmd-weekly'))
 import layout  # noqa: E402
+import curved  # noqa: E402
 
 ONE = {'ALA': 'A', 'ARG': 'R', 'ASN': 'N', 'ASP': 'D', 'CYS': 'C', 'CYX': 'C', 'GLN': 'Q', 'GLU': 'E', 'GLY': 'G',
        'ILE': 'I', 'LEU': 'L', 'LYS': 'K', 'MET': 'M', 'PHE': 'F', 'PRO': 'P', 'SER': 'S', 'THR': 'T', 'TRP': 'W',
@@ -476,37 +479,54 @@ def build_views(key, entry, prepared, oriented, info, deformations, system, refe
     report['mempro_normal_tilt_from_snapshot_z_deg'] = round(float(np.degrees(np.arccos(min(1.0, abs(normal[2]))))), 1)
     lo, hi = pxyz[:, :2].min(0) - MARGIN, pxyz[:, :2].max(0) + MARGIN
 
-    # MemPrO: planes at +-thickness/2 (MemPrO centres the membrane on z = 0)
+    # MemPrO: planes at +-thickness/2 (MemPrO centres the membrane on z = 0), or a curved membrane's two surfaces
+    bend = curved.curvature(info)
     m = re.search(r'\(Inner\) Membrane Thickness:\s*([\d.]+)', open(info).read())
     if not m:
         raise ValueError(f'no membrane thickness in {info}')
     half = float(m.group(1)) / 2
+    membranes = [(0.0, half)]                             # (centre, half-thickness)
+    apart = re.search(r'Iter-Membrane distance[^:]*:\s*([\d.]+)', open(info).read())
+    if apart and float(apart.group(1)):                   # MemPrO -dm: the inner membrane below, the outer above
+        outer = re.search(r'Outer Membrane Thickness[^:]*:\s*([\d.]+)', open(info).read())
+        membranes = [(-float(apart.group(1)) / 2, half), (float(apart.group(1)) / 2, float(outer.group(1)) / 2)]
+        report['membranes'] = 2
     gx, gy = np.meshgrid(np.arange(lo[0], hi[0] + 1e-6, GRID), np.arange(lo[1], hi[1] + 1e-6, GRID))
     plane = np.c_[gx.ravel(), gy.ravel()]
     near = cKDTree(pxyz[:, :2]).query(plane)[0] < 2.0     # leave a hole where the protein crosses
+    around = any(bend) or len(membranes) > 1
+    if around:                                            # only where it crosses this surface, not wherever it is above
+        near = np.zeros(len(plane), bool)
+        solid = cKDTree(pxyz)
     text, n = prot_ref, 0
-    for z, ch in ((half, 'U'), (-half, 'L')):
-        for p in plane[~near]:
+    for z, ch in [(c + s * h, ch) for c, h in membranes for s, ch in ((1, 'U'), (-1, 'L'))]:
+        sheet = np.c_[plane, curved.surface(plane, z, bend)]
+        keep = ~near & np.isfinite(sheet[:, 2])
+        if around:
+            keep[keep] = solid.query(sheet[keep])[0] > 4.0
+        for p in sheet[keep]:
             n += 1
-            text += line(n, 'DUM', 'DUM', ch, n, np.array([p[0], p[1], z]) @ r1 + t1)
+            text += line(n, 'DUM', 'DUM', ch, n, p @ r1 + t1)
     write(os.path.join(entry, 'mempro', 'web.pdb'), text + 'END\n')
     report['mempro_thickness'] = 2 * half
 
     # MemPrOD: the deformed surfaces, coloured by the change in leaflet height from the far field
     dum = np.array([xyz(l) for l in atoms(deformations) if l[17:21].strip() == 'DUM'])
-    mid = dum[:, 2].mean()
-    for _ in range(5):
-        mid = (np.median(dum[dum[:, 2] > mid, 2]) + np.median(dum[dum[:, 2] <= mid, 2])) / 2
+    rise = curved.height(dum, bend)                       # z in a flat membrane
     dist = cKDTree(pxyz).query(dum)[0]
-    far = {}
-    for upper in (True, False):
-        sel = (dum[:, 2] > mid) == upper
-        bulk = sel & (dist > 25)
-        far[upper] = float(np.median(dum[bulk if bulk.any() else sel, 2]))
+    changes = np.zeros(len(dum))                          # > 0: thicker
+    which = np.argmin([np.abs(rise - c) for c, _ in membranes], axis=0)
+    for k in range(len(membranes)):
+        own = which == k
+        mid = rise[own].mean()
+        for _ in range(5):
+            mid = (np.median(rise[own & (rise > mid)]) + np.median(rise[own & (rise <= mid)])) / 2
+        for way in (1, -1):
+            sel = own & ((rise > mid) == (way > 0))
+            bulk = sel & (dist > 25)
+            changes[sel] = way * (rise[sel] - np.median(rise[bulk if bulk.any() else sel]))
     text, values = prot_ref, []
-    for i, p in enumerate(dum, 1):
-        upper = bool(p[2] > mid)
-        change = (p[2] - far[upper]) if upper else (far[upper] - p[2])   # > 0: thicker
+    for i, (p, change) in enumerate(zip(dum, changes), 1):
         values.append({'auth_asym_id': 'M', 'auth_seq_id': i,
                        'value': round(float(np.clip(0.5 + change / (2 * DEFORM_RANGE), 0, 1)), 3)})
         text += line(i, 'DUM', 'DUM', 'M', i, p @ r1 + t1, change)

@@ -23,18 +23,24 @@ The evidence is the same as the site's (tools/memprotmd-orientation/orient.py), 
   rules     otherwise MemPrO's own decision, which the pose already follows: the pose is kept.
 
 Writes OUT.json: {side_evidence, flip, reason, ...}; with --apply, writes the pose with the protein turned 180
-degrees about x where flip is true (as MemPrO's -flip does), leaving the membrane beads where they are.
+degrees about x where flip is true (as MemPrO's -flip does), leaving the membrane beads where they are. A curved
+membrane (MemPrO -c) is turned over with the protein, and --info-out writes its info with the curvatures negated.
 
-Usage: sidedness.py ENTRY.cif ORIENTED.pdb[.gz] INFO.txt OUT.json [--apply ORIENTED_OUT.pdb]
+Usage: sidedness.py ENTRY.cif ORIENTED.pdb[.gz] INFO.txt OUT.json [--apply ORIENTED_OUT.pdb] [--info-out INFO_OUT.txt]
 """
 import argparse
 import gzip
 import json
+import os
+import sys
 
 import numpy as np
 from mempro import uniprot_side
 from mempro.MemPrO import membrane_side
 from mempro.topology import AA_RESNAMES as AA
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import curved  # noqa: E402
 
 MIN_DOMAINS = 2
 MIN_COVERAGE = 0.5
@@ -87,10 +93,11 @@ def ligand_domain(chains, records):
     return len(z), round(float(np.median(z)), 1) if z else None
 
 
-def uniprot_call(names, xyz, records, half):
+def uniprot_call(names, xyz, records, half, heights=None):
     """({accession: ..., domains}, counts): UniProt's topology scored over the chains found in the backbone, as
     orient.py does it. Consecutive pieces matched to the same entry at increasing positions are one chain."""
-    residues = [(AA.get(n, 'X'), round(float(p[2]), 3)) for n, p in zip(names, xyz)]
+    heights = xyz[:, 2] if heights is None else heights
+    residues = [(AA.get(n, 'X'), round(float(z), 3)) for n, z in zip(names, heights)]
     inside = sum(abs(z) < half for _, z in residues)
     chains = []
     for a, b in pieces(xyz):
@@ -127,6 +134,8 @@ def uniprot_call(names, xyz, records, half):
 def decide(cif, oriented, info):
     names, xyz, chains, nums = read_beads(oriented)
     half = half_thickness(info)
+    curvature = curved.curvature(info)
+    level = curved.flattened(xyz, curvature)         # heights above a curved membrane as z
     record = {'half_thickness_A': half, 'residues': len(names)}
 
     records, warnings = {}, []
@@ -141,10 +150,10 @@ def decide(cif, oriented, info):
             warnings.append(f'{key}: {error}')
     scored, counts = ({}, {'agree': 0, 'conflict': 0, 'excluded': 0, 'membrane_coverage': 0.0})
     if records:
-        scored, counts = uniprot_call(names, xyz, records, half)
+        scored, counts = uniprot_call(names, xyz, records, half, level[:, 2])
     record['uniprot'] = {'accessions': sorted(records), 'counts': counts, 'chains': scored, 'warnings': warnings}
 
-    side, reasons, warning = membrane_side(xyz, ['BB'] * len(names), names, nums, chains, half)
+    side, reasons, warning = membrane_side(level, ['BB'] * len(names), names, nums, chains, half)
     record['rules'] = {'side': int(side), 'reasons': reasons, 'warning': warning}
 
     agree, conflict, cover = counts['agree'], counts['conflict'], counts['membrane_coverage']
@@ -172,13 +181,17 @@ def decide(cif, oriented, info):
     return record
 
 
-def turn_over(oriented, out):
-    """The pose with the protein turned 180 degrees about x, as MemPrO's -flip does; the membrane beads stay."""
+def turn_over(oriented, out, bent=False):
+    """The pose with the protein turned 180 degrees about x, as MemPrO's -flip does; the beads of a flat membrane
+    stay, and those of a curved one turn with it."""
     with (gzip.open if oriented.endswith('.gz') else open)(oriented, 'rt') as handle, open(out, 'w') as write:
         for line in handle:
-            if line.startswith(('ATOM', 'HETATM')) and line[17:20] != 'DUM':
+            if line.startswith(('ATOM', 'HETATM')) and (bent or line[17:20] != 'DUM'):
                 y, z = float(line[38:46]), float(line[46:54])
                 line = '%s%8.3f%8.3f%s' % (line[:38], -y, -z, line[54:])
+            elif line.startswith('REMARK   MEMPRO CURVATURE X Y'):          # MemPrOD reads it
+                x, y = (0.0 - float(v) for v in line.split()[-2:])
+                line = 'REMARK   MEMPRO CURVATURE X Y %10.6f %10.6f\n' % (x, y)
             write.write(line)
 
 
@@ -189,15 +202,20 @@ def main():
     ap.add_argument('info')
     ap.add_argument('out')
     ap.add_argument('--apply', help='write the pose here, turned over if the evidence says so')
+    ap.add_argument('--info-out', help="write MemPrO's info here, with the curvatures of a pose turned over negated")
     a = ap.parse_args()
     record = decide(a.cif, a.oriented, a.info)
     json.dump(record, open(a.out, 'w'), indent=1)
     if a.apply:
         if record['flip']:
-            turn_over(a.oriented, a.apply)
+            turn_over(a.oriented, a.apply, bent=any(curved.curvature(a.info)))
         else:
             with (gzip.open if a.oriented.endswith('.gz') else open)(a.oriented, 'rt') as f, open(a.apply, 'w') as w:
                 w.write(f.read())
+    if a.info_out:
+        text = open(a.info).read()
+        with open(a.info_out, 'w') as w:
+            w.write(curved.turned_info(text) if record['flip'] else text)
     print(json.dumps({k: record[k] for k in ('flip', 'side_evidence', 'reason')}))
 
 
