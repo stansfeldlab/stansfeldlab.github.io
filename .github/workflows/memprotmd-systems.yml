@@ -405,12 +405,14 @@ jobs:
                 return
               fi
               # GROMACS has gone silent for hours where the same input then ran in minutes (28XZ): stop an mdrun that has
-              # run for 15 minutes with nothing written anywhere in the build in that time; build() retries once
+              # run for 15 minutes with nothing written anywhere in the build in that time; build() retries once. With over
+              # 1.2 million atoms it can be busy and silent for longer (21JT in a curved membrane, 2 million): 45 minutes
+              quiet=15; [ -z "$(find . -name 'merged_cg2at_*.pdb' -size +95M -print -quit 2>/dev/null)" ] || quiet=45
               pid=$(pgrep -x gmx | head -1 || true)
-              if [ -n "$pid" ] && [ "$(ps -o etimes= -p "$pid" | tr -dc 0-9 || echo 0)" -gt 900 ] 2>/dev/null \
-                  && [ -z "$(find . -type f -mmin -15 -print -quit)" ]; then
+              if [ -n "$pid" ] && [ "$(ps -o etimes= -p "$pid" | tr -dc 0-9 || echo 0)" -gt $((quiet * 60)) ] 2>/dev/null \
+                  && [ -z "$(find . -type f -mmin -$quiet -print -quit)" ]; then
                 echo "stalled: $(ps -o etime=,time=,stat=,args= -p "$pid")"
-                echo "GROMACS wrote nothing for 15 minutes and was stopped" > stalled      # first: build() looks for it
+                echo "GROMACS wrote nothing for $quiet minutes and was stopped" > stalled      # first: build() looks for it
                 pkill -TERM -f ccd2at_hdf5 || true; sleep 5; pkill -KILL -x gmx || true; pkill -KILL -f ccd2at_hdf5 || true
                 cat stalled >> trial.log
                 return
