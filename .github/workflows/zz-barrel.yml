@@ -1,0 +1,18 @@
+name: zz barrel scan
+on:
+  push:
+    branches: [barrel-scan]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          mkdir scr
+          xargs -P 8 -I{} sh -c 'gh api repos/$GITHUB_REPOSITORY/actions/artifacts/{}/zip > scr/{}.zip && mkdir scr/{} && unzip -qo scr/{}.zip -d scr/{} "*chain_evidence.jsonl" || echo miss {}' < zz/arts.txt
+          python3 zz/b.py
