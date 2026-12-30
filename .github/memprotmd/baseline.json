@@ -62526,6 +62526,130 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "6lm1": {
+  "ref": {
+   "title": "The crystal structure of cyanorhodopsin (CyR) N4075R from cyanobacteria Tolypothrix sp. NIES-4075",
+   "first_published": "2020-10-21",
+   "keywords": [
+    "Bacterial type rhodopsin RETINAL CELL-FREE SYNTHESIS",
+    "MEMBRANE PROTEIN",
+    "Cyanobacteria"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Hosaka, T.",
+    "Kimura-Someya, T.",
+    "Shirouzu, M."
+   ],
+   "resolution": 1.9,
+   "entities": [
+    {
+     "chains": "A,B,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A218QMM7",
+       "key": "UniProt|A0A218QMM7"
+      }
+     ],
+     "type": "Protein",
+     "description": "Rhodopsin"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "OCT",
+     "description": "N-OCTANE"
+    },
+    {
+     "ligand_id": "C14",
+     "description": "TETRADECANE"
+    },
+    {
+     "ligand_id": "R16",
+     "description": "HEXADECANE"
+    },
+    {
+     "ligand_id": "D12",
+     "description": "DODECANE"
+    },
+    {
+     "ligand_id": "D10",
+     "description": "DECANE"
+    },
+    {
+     "ligand_id": "HEX",
+     "description": "HEXANE"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "RET",
+     "description": "RETINAL"
+    },
+    {
+     "ligand_id": "NO3",
+     "description": "NITRATE ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "A unique clade of light-driven proton-pumping rhodopsins evolved in the cyanobacterial lineage.",
+    "journal": "Sci Rep",
+    "DOI": "10.1038/s41598-020-73606-y",
+    "year": "2020"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "6lyu": {
   "ref": {
    "title": "Structure of the BAM complex",
@@ -71516,6 +71640,84 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "7d7n": {
+  "ref": {
+   "title": "Cryo-EM structure of human ABCB6 transporter",
+   "first_published": "2020-10-21",
+   "keywords": [
+    "Transporter",
+    "Dimer",
+    "Porphyrins",
+    "Heme",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wang, C.",
+    "Cao, C.",
+    "Wang, N.",
+    "Wang, X.",
+    "Zhang, X.C."
+   ],
+   "resolution": 5.2,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9NP58",
+       "key": "UniProt|Q9NP58"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding cassette sub-family B member 6, mitochondrial"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-electron microscopy structure of human ABCB6 transporter.",
+    "journal": "Protein Sci.",
+    "DOI": "10.1002/pro.3960",
+    "year": "2020"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "7d7q": {
   "ref": {
    "title": "Crystal structure of the transmembrane domain and linker region of Salpingoeca rosetta rhodopsin phosphodiesterase",
@@ -71589,6 +71791,84 @@
     "chainID": "B",
     "type": "membrane spanning",
     "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7d7r": {
+  "ref": {
+   "title": "Cryo-EM structure of the core domain of human ABCB6 transporter",
+   "first_published": "2020-10-21",
+   "keywords": [
+    "Transporter",
+    "Dimer",
+    "Porphyrins",
+    "Heme",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wang, C.",
+    "Cao, C.",
+    "Wang, N.",
+    "Wang, X.",
+    "Zhang, X.C."
+   ],
+   "resolution": 4.0,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9NP58",
+       "key": "UniProt|Q9NP58"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding cassette sub-family B member 6, mitochondrial"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-electron microscopy structure of human ABCB6 transporter.",
+    "journal": "Protein Sci.",
+    "DOI": "10.1002/pro.3960",
+    "year": "2020"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
     "tm_beta": 0,
     "source": "screen"
    }
