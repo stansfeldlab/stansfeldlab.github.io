@@ -67411,6 +67411,114 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "7omm": {
+  "ref": {
+   "title": "Cryo-EM structure of N. gonorhoeae LptDE in complex with ProMacrobodies (MBPs have not been built de novo)",
+   "first_published": "2022-05-04",
+   "keywords": [
+    "Outer membrane protein LPS transporter Bacterial transporter Neisseria gonorrhoeae Drug target ProMacrobodies Structural chaperone Cryo-electron microscopy",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Botte, M.",
+    "Ni, D.",
+    "Schenck, S.",
+    "Zimmermann, I.",
+    "Chami, M.",
+    "Bocquet, N.",
+    "Egloff, P.",
+    "Bucher, D.",
+    "Trabuco, M.",
+    "Cheng, R.K.Y.",
+    "Brunner, J.D.",
+    "Seeger, M.A.",
+    "Stahlberg, H.",
+    "Hennig, M."
+   ],
+   "resolution": 3.4,
+   "entities": [
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0AEX9",
+       "key": "UniProt|P0AEX9"
+      }
+     ],
+     "type": "Protein",
+     "description": "ProMacrobody 51,Maltodextrin-binding protein"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0AEX9",
+       "key": "UniProt|P0AEX9"
+      }
+     ],
+     "type": "Protein",
+     "description": "ProMacrobody 21,Maltodextrin-binding protein"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q5F9V6",
+       "key": "UniProt|Q5F9V6"
+      }
+     ],
+     "type": "Protein",
+     "description": "LPS-assembly lipoprotein LptE"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q5F651",
+       "key": "UniProt|Q5F651"
+      }
+     ],
+     "type": "Protein",
+     "description": "LPS-assembly protein LptD"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures of a LptDE transporter in complex with Pro-macrobodies offer insight into lipopolysaccharide translocation.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-022-29459-2",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 25,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "7oor": {
   "ref": {
    "title": "NaK C-DI mutant with Na+ and K+",
@@ -96980,6 +97088,147 @@
    }
   ],
   "added": "2026-12-29",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7wyt": {
+  "ref": {
+   "title": "Crystal structures of Na+,K+-ATPase in complex with ouabain",
+   "first_published": "2022-05-04",
+   "keywords": [
+    "Na+",
+    "K+-ATPase",
+    "membrane protein",
+    "ion transport",
+    "Cardiotonic steroids"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Ogawa, H.",
+    "Cornelius, F.",
+    "Kanai, R.",
+    "Motoyama, K.",
+    "Vilsen, B.",
+    "Toyoshima, C."
+   ],
+   "resolution": 2.9,
+   "entities": [
+    {
+     "chains": "E,G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q58K79",
+       "key": "UniProt|Q58K79"
+      }
+     ],
+     "type": "Protein",
+     "description": "FXYD domain-containing ion transport regulator"
+    },
+    {
+     "chains": "B,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P05027",
+       "key": "UniProt|P05027"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium/potassium-transporting ATPase subunit beta-1"
+    },
+    {
+     "chains": "A,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P05024",
+       "key": "UniProt|P05024"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sodium/potassium-transporting ATPase subunit alpha-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "OBN",
+     "description": "OUABAIN"
+    },
+    {
+     "ligand_id": "PCW",
+     "description": "1,2-DIOLEOYL-SN-GLYCERO-3-PHOSPHOCHOLINE"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryoelectron microscopy of Na + ,K + -ATPase in the two E2P states with and without cardiotonic steroids.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2123226119",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "G"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "G",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
