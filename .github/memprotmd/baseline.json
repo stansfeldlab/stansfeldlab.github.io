@@ -65389,6 +65389,75 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "6wva": {
+  "ref": {
+   "title": "Takifugu rubripes VKOR-like with vitamin K1 epoxide at non-catalytic state",
+   "first_published": "2021-03-10",
+   "keywords": [
+    "Vitamin K epoxide Reductase",
+    "VKOR",
+    "VKOR-like protein",
+    "VKORL",
+    "membrane protein"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Liu, S.",
+    "Sukumar, N.",
+    "Li, W."
+   ],
+   "resolution": 3.35,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P42212",
+       "key": "UniProt|P42212"
+      },
+      {
+       "db": "UniProt",
+       "accession": "Q6TEK8",
+       "key": "UniProt|Q6TEK8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Vitamin K epoxide reductase-like protein, termini restrained by green fluorescent protein"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of antagonizing the vitamin K catalytic cycle for anticoagulation.",
+    "journal": "Science",
+    "DOI": "10.1126/science.abc5667",
+    "year": "2021"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "6ye4": {
   "ref": {
    "title": "Structure of ExbB pentamer from Serratia marcescens by single particle cryo electron microscopy",
@@ -68729,6 +68798,280 @@
     "chainID": "B",
     "type": "membrane spanning",
     "tm_alpha": 13,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7dtt": {
+  "ref": {
+   "title": "Human Calcium-Sensing Receptor bound with calcium ions",
+   "first_published": "2021-03-10",
+   "keywords": [
+    "GPCR",
+    "class C",
+    "calcium sensing receptor",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Ling, S.L.",
+    "Tian, C.L.",
+    "Shi, P.",
+    "Liu, S.L.",
+    "Meng, X.Y.",
+    "Sun, D.M.",
+    "Liu, L.",
+    "Shi, C.W."
+   ],
+   "resolution": 3.8,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P41180",
+       "key": "UniProt|P41180"
+      }
+     ],
+     "type": "Protein",
+     "description": "Extracellular calcium-sensing receptor"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural mechanism of cooperative activation of the human calcium-sensing receptor by Ca 2+ ions and L-tryptophan.",
+    "journal": "Cell Res.",
+    "DOI": "10.1038/s41422-021-00474-0",
+    "year": "2021"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7dtu": {
+  "ref": {
+   "title": "Human Calcium-Sensing Receptor bound with L-Trp",
+   "first_published": "2021-03-10",
+   "keywords": [
+    "GPCR",
+    "class C",
+    "calcium sensing receptor",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Ling, S.L.",
+    "Tian, C.L.",
+    "Shi, P.",
+    "Liu, S.L.",
+    "Meng, X.Y.",
+    "Liu, L.",
+    "Sun, D.M.",
+    "Shi, C.W."
+   ],
+   "resolution": 4.4,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P41180",
+       "key": "UniProt|P41180"
+      }
+     ],
+     "type": "Protein",
+     "description": "Extracellular calcium-sensing receptor"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "TRP",
+     "description": "TRYPTOPHAN"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural mechanism of cooperative activation of the human calcium-sensing receptor by Ca 2+ ions and L-tryptophan.",
+    "journal": "Cell Res.",
+    "DOI": "10.1038/s41422-021-00474-0",
+    "year": "2021"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7dtv": {
+  "ref": {
+   "title": "Human Calcium-Sensing Receptor bound with L-Trp and calcium ions",
+   "first_published": "2021-03-10",
+   "keywords": [
+    "GPCR",
+    "class C",
+    "calcium sensing receptor",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Ling, S.L.",
+    "Tian, C.L.",
+    "Shi, P.",
+    "Liu, S.L.",
+    "Meng, X.Y.",
+    "Liu, L.",
+    "Sun, D.M.",
+    "Shi, C.W."
+   ],
+   "resolution": 3.5,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P41180",
+       "key": "UniProt|P41180"
+      }
+     ],
+     "type": "Protein",
+     "description": "Extracellular calcium-sensing receptor"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    },
+    {
+     "ligand_id": "TRP",
+     "description": "TRYPTOPHAN"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural mechanism of cooperative activation of the human calcium-sensing receptor by Ca 2+ ions and L-tryptophan.",
+    "journal": "Cell Res.",
+    "DOI": "10.1038/s41422-021-00474-0",
+    "year": "2021"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -83190,18 +83533,6 @@
    "resolution": 3.42,
    "entities": [
     {
-     "chains": "D,F",
-     "refs": [],
-     "type": "Protein",
-     "description": "Fab2R heavy chain"
-    },
-    {
-     "chains": "C,E",
-     "refs": [],
-     "type": "Protein",
-     "description": "Fab2R light chain"
-    },
-    {
      "chains": "A,B",
      "refs": [
       {
@@ -83212,6 +83543,18 @@
      ],
      "type": "Protein",
      "description": "Cadmium and zinc efflux pump FieF"
+    },
+    {
+     "chains": "C,E",
+     "refs": [],
+     "type": "Protein",
+     "description": "Fab2R light chain"
+    },
+    {
+     "chains": "D,F",
+     "refs": [],
+     "type": "Protein",
+     "description": "Fab2R heavy chain"
     }
    ],
    "ligands": [
