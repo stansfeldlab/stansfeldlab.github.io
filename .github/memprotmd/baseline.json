@@ -80077,6 +80077,115 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "7tpg": {
+  "ref": {
+   "title": "Single-Particle Cryo-EM Structure of the WaaL O-antigen ligase in its ligand bound state",
+   "first_published": "2022-04-06",
+   "keywords": [
+    "Lipopolysaccharide",
+    "single-particle cryo-electron microscopy",
+    "molecular dynamics simulations",
+    "structural biology",
+    "undecaprenyl pyrophosphate",
+    "WaaL Ligase",
+    "lipid A",
+    "O-antigen",
+    "membrane proteins",
+    "transglycosylation",
+    "glycosyltransferase",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Ashraf, K.U.",
+    "Nygaard, R.",
+    "Vickery, O.N.",
+    "Erramilli, S.K.",
+    "Herrera, C.M.",
+    "McConville, T.H.",
+    "Petrou, V.I.",
+    "Giacometti, S.I.",
+    "Dufrisne, M.B.",
+    "Nosol, K.",
+    "Zinkle, A.P.",
+    "Graham, C.L.B.",
+    "Loukeris, M.",
+    "Kloss, B.",
+    "Skorupinska-Tudek, K.",
+    "Swiezewska, E.",
+    "Roper, D.",
+    "Clarke, O.B.",
+    "Uhlemann, A.C.",
+    "Kossiakoff, A.A.",
+    "Trent, M.S.",
+    "Stansfeld, P.J.",
+    "Mancia, F."
+   ],
+   "resolution": 3.23,
+   "entities": [
+    {
+     "chains": "L",
+     "refs": [],
+     "type": "Protein",
+     "description": "Fab Light (L) Chain"
+    },
+    {
+     "chains": "H",
+     "refs": [],
+     "type": "Protein",
+     "description": "Fab Heavy (H) Chain"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q1LJU1",
+       "key": "UniProt|Q1LJU1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Putative cell surface polysaccharide polymerase/ligase"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "GPP",
+     "description": "GERANYL DIPHOSPHATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of lipopolysaccharide maturation by the O-antigen ligase.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-022-04555-x",
+    "year": "2022"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "7trk": {
   "ref": {
    "title": "Human M4 muscarinic acetylcholine receptor complex with Gi1 and the agonist iperoxo",
