@@ -16181,6 +16181,83 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "21tz": {
+  "ref": {
+   "title": "Structure of dopamine D2 receptor bound to a non-basic ligand",
+   "first_published": "2026-12-30",
+   "keywords": [
+    "GPCR",
+    "membrane protein"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Sun, Q.",
+    "He, G.",
+    "Liu, X."
+   ],
+   "resolution": 3.0,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P14416",
+       "key": "UniProt|P14416"
+      }
+     ],
+     "type": "Protein",
+     "description": "D(2) dopamine receptor"
+    },
+    {
+     "chains": "B",
+     "refs": [],
+     "type": "Protein",
+     "description": "Fab3089 light chain"
+    },
+    {
+     "chains": "C",
+     "refs": [],
+     "type": "Protein",
+     "description": "Fab3089 heavy chain"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1E3G",
+     "description": "3-(3-oxidanylidene-1,4-benzothiazin-4-yl)-~{N}-[4-(trifluoromethyl)phenyl]propanamide"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure of dopamine D2 receptor bound to a non-basic ligand",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "21wy": {
   "ref": {
    "title": "resting conformation of PSCC1",
@@ -24813,6 +24890,258 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "23ib": {
+  "ref": {
+   "title": "Human Phospholipid phosphatase 1",
+   "first_published": "2026-12-30",
+   "keywords": [
+    "Phospholipid phosphatase 1",
+    "Membrane enzyme",
+    "HYDROLASE"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Li, Y.",
+    "Yuan, Q.",
+    "Li, Y.",
+    "Xu, H.E.",
+    "Wu, C."
+   ],
+   "resolution": 1.87,
+   "entities": [
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O14494",
+       "key": "UniProt|O14494"
+      }
+     ],
+     "type": "Protein",
+     "description": "Phospholipid phosphatase 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "3PH",
+     "description": "1,2-DIACYL-GLYCEROL-3-SN-PHOSPHATE"
+    },
+    {
+     "ligand_id": "PT5",
+     "description": "[(2R)-1-octadecanoyloxy-3-[oxidanyl-[(1R,2R,3S,4R,5R,6S)-2,3,6-tris(oxidanyl)-4,5-diphosphonooxy-cyclohexyl]oxy-phospho\nryl]oxy-propan-2-yl] (8Z)-icosa-5,8,11,14-tetraenoate"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "PC1",
+     "description": "1,2-DIACYL-SN-GLYCERO-3-PHOSPHOCHOLINE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Lipid-organized tetramerization of PLPP1 defines the molecular basis of spatial lipid phosphate signaling.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-026-78196-3",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "23ii": {
+  "ref": {
+   "title": "Human Phospholipid phosphatase 1 bound to MAG",
+   "first_published": "2026-12-30",
+   "keywords": [
+    "Phospholipid phosphatase 1",
+    "Membrane enzyme",
+    "HYDROLASE"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Li, Y.",
+    "Yuan, Q.",
+    "Li, Y.",
+    "Xu, H.E.",
+    "Wu, C."
+   ],
+   "resolution": 2.28,
+   "entities": [
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O14494",
+       "key": "UniProt|O14494"
+      }
+     ],
+     "type": "Protein",
+     "description": "Phospholipid phosphatase 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "3PH",
+     "description": "1,2-DIACYL-GLYCEROL-3-SN-PHOSPHATE"
+    },
+    {
+     "ligand_id": "PT5",
+     "description": "[(2R)-1-octadecanoyloxy-3-[oxidanyl-[(1R,2R,3S,4R,5R,6S)-2,3,6-tris(oxidanyl)-4,5-diphosphonooxy-cyclohexyl]oxy-phospho\nryl]oxy-propan-2-yl] (8Z)-icosa-5,8,11,14-tetraenoate"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "MVC",
+     "description": "MONOVACCENIN"
+    },
+    {
+     "ligand_id": "PO4",
+     "description": "PHOSPHATE ION"
+    },
+    {
+     "ligand_id": "PC1",
+     "description": "1,2-DIACYL-SN-GLYCERO-3-PHOSPHOCHOLINE"
+    },
+    {
+     "ligand_id": "PEE",
+     "description": "1,2-dioleoyl-sn-glycero-3-phosphoethanolamine"
+    },
+    {
+     "ligand_id": "3XQ",
+     "description": "(2S)-2,3-dihydroxypropyl octadecanoate"
+    }
+   ],
+   "primary_citation": {
+    "title": "Lipid-organized tetramerization of PLPP1 defines the molecular basis of spatial lipid phosphate signaling.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-026-78196-3",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "23jk": {
   "ref": {
    "title": "Complex structure of a permease",
@@ -29774,6 +30103,74 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "25qi": {
+  "ref": {
+   "title": "Cryo-EM structure of BtsT at pH 6.0",
+   "first_published": "2026-12-30",
+   "keywords": [
+    "Pyruvate transporter",
+    "CstA family",
+    "Zinc-binding",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Shi, D.J.",
+    "Cheng, X.Q.",
+    "Jiang, W.X.",
+    "Xing, Q."
+   ],
+   "resolution": 3.7,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P39396",
+       "key": "UniProt|P39396"
+      }
+     ],
+     "type": "Protein",
+     "description": "Pyruvate/proton symporter BtsT"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ZN",
+     "description": "ZINC ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Metal-defined substrate recognition and regulation of the proton-coupled pyruvate symporter",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 16,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "25qp": {
   "ref": {
    "title": "Cryo-EM Structure of PLPP3",
@@ -29880,6 +30277,218 @@
    }
   ],
   "added": "2026-12-26",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "25rh": {
+  "ref": {
+   "title": "CryoEM structure of BtsT in complex with pyruvate at pH 6.0",
+   "first_published": "2026-12-30",
+   "keywords": [
+    "Pyruvate transporter",
+    "CstA family",
+    "Zinc-binding",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Shi, D.J.",
+    "Cheng, X.Q.",
+    "Jiang, W.X.",
+    "Xing, Q."
+   ],
+   "resolution": 3.25,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P39396",
+       "key": "UniProt|P39396"
+      }
+     ],
+     "type": "Protein",
+     "description": "Pyruvate/proton symporter BtsT"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PYR",
+     "description": "PYRUVIC ACID"
+    },
+    {
+     "ligand_id": "ZN",
+     "description": "ZINC ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Metal-defined substrate recognition and regulation of the proton-coupled pyruvate symporter",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 16,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "25ri": {
+  "ref": {
+   "title": "CryoEM structure of BtsT in complex with pyruvate at pH 8.0",
+   "first_published": "2026-12-30",
+   "keywords": [
+    "Pyruvate transporter",
+    "CstA family",
+    "Zinc-binding",
+    "Membrane protein"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Shi, D.J.",
+    "Cheng, X.Q.",
+    "Jiang, W.X.",
+    "Xing, Q."
+   ],
+   "resolution": 3.56,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P39396",
+       "key": "UniProt|P39396"
+      }
+     ],
+     "type": "Protein",
+     "description": "Pyruvate/proton symporter BtsT"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PYR",
+     "description": "PYRUVIC ACID"
+    },
+    {
+     "ligand_id": "ZN",
+     "description": "ZINC ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Metal-defined substrate recognition and regulation of the proton-coupled pyruvate symporter",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 16,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "25rm": {
+  "ref": {
+   "title": "CryoEM structure of BtsT at pH 8.0",
+   "first_published": "2026-12-30",
+   "keywords": [
+    "Pyruvate transporter",
+    "CstA family",
+    "Zinc-binding",
+    "Membrane protein"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Shi, D.J.",
+    "Cheng, X.Q.",
+    "Jiang, W.X.",
+    "Xing, Q."
+   ],
+   "resolution": 3.81,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P39396",
+       "key": "UniProt|P39396"
+      }
+     ],
+     "type": "Protein",
+     "description": "Pyruvate/proton symporter BtsT"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ZN",
+     "description": "ZINC ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Metal-defined substrate recognition and regulation of the proton-coupled pyruvate symporter",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 16,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -46619,6 +47228,609 @@
    }
   ],
   "added": "2026-12-23",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "36qi": {
+  "ref": {
+   "title": "TRAAK bound to copper(II) and phosphatidylserine in DM",
+   "first_published": "2026-12-30",
+   "keywords": [
+    "TRAAK",
+    "MEMBRANE PROTEIN",
+    "COPPER",
+    "PHOSPHATIDYLSERINE"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Bahramimoghaddam, H.",
+    "Laganowsky, A."
+   ],
+   "resolution": 3.21,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9NYG8",
+       "key": "UniProt|Q9NYG8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Isoform 2 of Potassium channel subfamily K member 4"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "P5S",
+     "description": "O-[(R)-{[(2R)-2,3-bis(octadecanoyloxy)propyl]oxy}(hydroxy)phosphoryl]-L-serine"
+    },
+    {
+     "ligand_id": "CU",
+     "description": "COPPER (II) ION"
+    },
+    {
+     "ligand_id": "K",
+     "description": "POTASSIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Convergent evolution of a metal-mediated membrane tension sensor",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-026-81120-4",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "36qj": {
+  "ref": {
+   "title": "TRAAK bound to copper(II) and phosphatidylserine in Salipro",
+   "first_published": "2026-12-30",
+   "keywords": [
+    "TRAAK",
+    "copper",
+    "phosphatdylserine",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Bahramimoghaddam, H.",
+    "Laganowsky, A."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9NYG8",
+       "key": "UniProt|Q9NYG8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Isoform 2 of Potassium channel subfamily K member 4"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "P5S",
+     "description": "O-[(R)-{[(2R)-2,3-bis(octadecanoyloxy)propyl]oxy}(hydroxy)phosphoryl]-L-serine"
+    },
+    {
+     "ligand_id": "CU",
+     "description": "COPPER (II) ION"
+    },
+    {
+     "ligand_id": "HEX",
+     "description": "HEXANE"
+    },
+    {
+     "ligand_id": "NBU",
+     "description": "N-BUTANE"
+    },
+    {
+     "ligand_id": "D10",
+     "description": "DECANE"
+    },
+    {
+     "ligand_id": "K",
+     "description": "POTASSIUM ION"
+    },
+    {
+     "ligand_id": "HP6",
+     "description": "HEPTANE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Convergent evolution of a metal-mediated membrane tension sensor",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-026-81120-4",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "36qk": {
+  "ref": {
+   "title": "TRAAK in POPC Salipro",
+   "first_published": "2026-12-30",
+   "keywords": [
+    "TRAAK",
+    "copper",
+    "phosphatdylserine",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Bahramimoghaddam, H.",
+    "Laganowsky, A."
+   ],
+   "resolution": 3.36,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9NYG8",
+       "key": "UniProt|Q9NYG8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Isoform 2 of Potassium channel subfamily K member 4"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "POV",
+     "description": "(2S)-3-(hexadecanoyloxy)-2-[(9Z)-octadec-9-enoyloxy]propyl 2-(trimethylammonio)ethyl phosphate"
+    },
+    {
+     "ligand_id": "D10",
+     "description": "DECANE"
+    },
+    {
+     "ligand_id": "D12",
+     "description": "DODECANE"
+    },
+    {
+     "ligand_id": "OCT",
+     "description": "N-OCTANE"
+    },
+    {
+     "ligand_id": "HP6",
+     "description": "HEPTANE"
+    },
+    {
+     "ligand_id": "K",
+     "description": "POTASSIUM ION"
+    },
+    {
+     "ligand_id": "NBU",
+     "description": "N-BUTANE"
+    },
+    {
+     "ligand_id": "DD9",
+     "description": "nonane"
+    }
+   ],
+   "primary_citation": {
+    "title": "Convergent evolution of a metal-mediated membrane tension sensor",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-026-81120-4",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "36qm": {
+  "ref": {
+   "title": "TREK2-HH in complex with Nb76, copper(II) and phosphatidylserine in GDN from liposomes",
+   "first_published": "2026-12-30",
+   "keywords": [
+    "TREK2",
+    "MEMBRANE PROTEIN",
+    "COPPER",
+    "PHOSPHATIDYLSERINE"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Bahramimoghaddam, H.",
+    "Laganowsky, A."
+   ],
+   "resolution": 2.96,
+   "entities": [
+    {
+     "chains": "A,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P57789",
+       "key": "UniProt|P57789"
+      }
+     ],
+     "type": "Protein",
+     "description": "Potassium channel subfamily K member 10"
+    },
+    {
+     "chains": "B,D",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody 76"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "P5S",
+     "description": "O-[(R)-{[(2R)-2,3-bis(octadecanoyloxy)propyl]oxy}(hydroxy)phosphoryl]-L-serine"
+    },
+    {
+     "ligand_id": "CU",
+     "description": "COPPER (II) ION"
+    },
+    {
+     "ligand_id": "K",
+     "description": "POTASSIUM ION"
+    },
+    {
+     "ligand_id": "D12",
+     "description": "DODECANE"
+    },
+    {
+     "ligand_id": "D10",
+     "description": "DECANE"
+    },
+    {
+     "ligand_id": "HEX",
+     "description": "HEXANE"
+    },
+    {
+     "ligand_id": "HP6",
+     "description": "HEPTANE"
+    },
+    {
+     "ligand_id": "OCT",
+     "description": "N-OCTANE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Convergent evolution of a metal-mediated membrane tension sensor",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-026-81120-4",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "36qn": {
+  "ref": {
+   "title": "TREK2-HH in complex with Nb76, copper(II) and phosphatidylserine in GDN from membrane",
+   "first_published": "2026-12-30",
+   "keywords": [
+    "TREK2",
+    "MEMBRANE PROTEIN",
+    "COPPER",
+    "PHOSPHATIDYLSERINE"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Bahramimoghaddam, H.",
+    "Laganowsky, A."
+   ],
+   "resolution": 3.5,
+   "entities": [
+    {
+     "chains": "B,D",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody 76"
+    },
+    {
+     "chains": "A,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P57789",
+       "key": "UniProt|P57789"
+      }
+     ],
+     "type": "Protein",
+     "description": "Potassium channel subfamily K member 10"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "P5S",
+     "description": "O-[(R)-{[(2R)-2,3-bis(octadecanoyloxy)propyl]oxy}(hydroxy)phosphoryl]-L-serine"
+    },
+    {
+     "ligand_id": "CU",
+     "description": "COPPER (II) ION"
+    },
+    {
+     "ligand_id": "K",
+     "description": "POTASSIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Convergent evolution of a metal-mediated membrane tension sensor",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-026-81120-4",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "36qo": {
+  "ref": {
+   "title": "TREK2-HH in complex with Nb76, copper(II) and phosphatidylserine in OGNG",
+   "first_published": "2026-12-30",
+   "keywords": [
+    "TREK2",
+    "Nb76",
+    "copper",
+    "phosphatdylserine",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Bahramimoghaddam, H.",
+    "Laganowsky, A."
+   ],
+   "resolution": 3.27,
+   "entities": [
+    {
+     "chains": "C,D",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody 76"
+    },
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P57789",
+       "key": "UniProt|P57789"
+      }
+     ],
+     "type": "Protein",
+     "description": "Potassium channel subfamily K member 10"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "P5S",
+     "description": "O-[(R)-{[(2R)-2,3-bis(octadecanoyloxy)propyl]oxy}(hydroxy)phosphoryl]-L-serine"
+    },
+    {
+     "ligand_id": "CU",
+     "description": "COPPER (II) ION"
+    },
+    {
+     "ligand_id": "K",
+     "description": "POTASSIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Convergent evolution of a metal-mediated membrane tension sensor",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-026-81120-4",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -372674,6 +373886,80 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9n9k": {
+  "ref": {
+   "title": "Cryo-EM structure of aeel NCC transporter",
+   "first_published": "2026-12-30",
+   "keywords": [
+    "SLC12A3",
+    "Sodium chloride cotransporter",
+    "Inward-open",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhao, Y.X.",
+    "Cao, E.H."
+   ],
+   "resolution": 3.46,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "C5NU08",
+       "key": "UniProt|C5NU08"
+      }
+     ],
+     "type": "Protein",
+     "description": "Putative Na/Cl cotransporter"
+    }
+   ],
+   "primary_citation": {
+    "title": "Divergence of Regulatory and Pharmacological Properties in the NaCl cotransporter NCC beta Teleost Ortholog.",
+    "journal": "Am.J.Physiol., Cell Physiol.",
+    "DOI": "10.1152/ajpcell.90317.2026",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9nec": {
   "ref": {
    "title": "AcA-EI-shaker with free peptide conformation A",
@@ -462161,6 +463447,117 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9vov": {
+  "ref": {
+   "title": "Cryo-EM structure of the peptide-bound protease activated receptor 4 and Gq complex",
+   "first_published": "2026-12-30",
+   "keywords": [
+    "GPCR",
+    "SBDD",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Im, D.",
+    "Asada, H.",
+    "Adachi, M.",
+    "Iwata, S."
+   ],
+   "resolution": 2.78,
+   "entities": [
+    {
+     "chains": "L",
+     "refs": [],
+     "type": "Protein",
+     "description": "AF(4F)PGWL-CHS"
+    },
+    {
+     "chains": "A",
+     "refs": [],
+     "type": "Protein",
+     "description": "Engineered G-alpha-q"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q96RI0",
+       "key": "UniProt|Q96RI0"
+      }
+     ],
+     "type": "Protein",
+     "description": "Proteinase-activated receptor 4"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nb35"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63213",
+       "key": "UniProt|P63213"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "Y01",
+     "description": "CHOLESTEROL HEMISUCCINATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into molecular mechanisms underlying the functional activity of protease-activated receptor 4.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-026-80076-9",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9vpg": {
   "ref": {
    "title": "Cryo-EM structure of human urate transporter GLUT9 bound to a selective inhibitor SG4",
@@ -465007,6 +466404,143 @@
    }
   ],
   "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9vxj": {
+  "ref": {
+   "title": "Cryo-EM structure of human succinate dehydrogenase in complex with pydiflumetofen",
+   "first_published": "2026-12-30",
+   "keywords": [
+    "Membrane protein",
+    "Inhibitor",
+    "ANTIMICROBIAL PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Feng, Z.Y.",
+    "Gong, H.R."
+   ],
+   "resolution": 2.97,
+   "entities": [
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O14521",
+       "key": "UniProt|O14521"
+      }
+     ],
+     "type": "Protein",
+     "description": "Succinate dehydrogenase [ubiquinone] cytochrome b small subunit, mitochondrial"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q99643",
+       "key": "UniProt|Q99643"
+      }
+     ],
+     "type": "Protein",
+     "description": "Succinate dehydrogenase cytochrome b560 subunit, mitochondrial"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P21912",
+       "key": "UniProt|P21912"
+      }
+     ],
+     "type": "Protein",
+     "description": "Succinate dehydrogenase [ubiquinone] iron-sulfur subunit, mitochondrial"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P31040",
+       "key": "UniProt|P31040"
+      }
+     ],
+     "type": "Protein",
+     "description": "Succinate dehydrogenase [ubiquinone] flavoprotein subunit, mitochondrial"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "HEM",
+     "description": "PROTOPORPHYRIN IX CONTAINING FE"
+    },
+    {
+     "ligand_id": "F3S",
+     "description": "FE3-S4 CLUSTER"
+    },
+    {
+     "ligand_id": "SF4",
+     "description": "IRON/SULFUR CLUSTER"
+    },
+    {
+     "ligand_id": "FES",
+     "description": "FE2/S2 (INORGANIC) CLUSTER"
+    },
+    {
+     "ligand_id": "FAD",
+     "description": "FLAVIN-ADENINE DINUCLEOTIDE"
+    },
+    {
+     "ligand_id": "PEV",
+     "description": "(1S)-2-{[(2-AMINOETHOXY)(HYDROXY)PHOSPHORYL]OXY}-1-[(PALMITOYLOXY)METHYL]ETHYL STEARATE"
+    },
+    {
+     "ligand_id": "A1EE4",
+     "description": "Pydiflumetofen"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of human succinate dehydrogenase in complex with pydiflumetofen",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -477688,6 +479222,78 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "9wxq": {
+  "ref": {
+   "title": "Cryo-EM structure of Vibrio harveyi CqsS at apo state (state S2)",
+   "first_published": "2026-12-30",
+   "keywords": [
+    "Quorum sensing",
+    "TRANSFERASE"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Qian, H.W.",
+    "Yang, Y.F."
+   ],
+   "resolution": 3.28,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A8B3DIG1",
+       "key": "UniProt|A0A8B3DIG1"
+      }
+     ],
+     "type": "Protein",
+     "description": "histidine kinase"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular basis of quorum-sensing signal transduction by CqsS and its inhibition by CqsA, the autoinducer synthase.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2617274123",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "9wxr": {
   "ref": {
    "title": "sensory rhodopsin I with its cognate transducer HtrI",
@@ -477770,6 +479376,240 @@
    }
   ],
   "added": "2026-12-27",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9wxu": {
+  "ref": {
+   "title": "Cryo-EM structure of Vibrio harveyi CqsS binding with CAI-1",
+   "first_published": "2026-12-30",
+   "keywords": [
+    "Quorum sensing",
+    "TRANSFERASE"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Qian, H.W.",
+    "Yang, Y.F."
+   ],
+   "resolution": 3.38,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A8B3DIG1",
+       "key": "UniProt|A0A8B3DIG1"
+      }
+     ],
+     "type": "Protein",
+     "description": "histidine kinase"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "A1EY0",
+     "description": "(3~{S})-3-oxidanylundecan-4-one"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular basis of quorum-sensing signal transduction by CqsS and its inhibition by CqsA, the autoinducer synthase.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2617274123",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9wy6": {
+  "ref": {
+   "title": "Cryo-EM structure of Vibrio harveyi CqsS binding with ATPgammaS (state S1)",
+   "first_published": "2026-12-30",
+   "keywords": [
+    "Quorum sensing",
+    "TRANSFERASE"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Qian, H.W.",
+    "Yang, Y.F."
+   ],
+   "resolution": 3.48,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A8B3DIG1",
+       "key": "UniProt|A0A8B3DIG1"
+      }
+     ],
+     "type": "Protein",
+     "description": "histidine kinase"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "AGS",
+     "description": "PHOSPHOTHIOPHOSPHORIC ACID-ADENYLATE ESTER"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular basis of quorum-sensing signal transduction by CqsS and its inhibition by CqsA, the autoinducer synthase.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2617274123",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "9wy7": {
+  "ref": {
+   "title": "Cryo-EM structure of Vibrio harveyi CqsS binding with ATPgammaS (state S2)",
+   "first_published": "2026-12-30",
+   "keywords": [
+    "Quorum sensing",
+    "TRANSFERASE"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Qian, H.W.",
+    "Yang, Y.F."
+   ],
+   "resolution": 3.46,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A8B3DIG1",
+       "key": "UniProt|A0A8B3DIG1"
+      }
+     ],
+     "type": "Protein",
+     "description": "histidine kinase"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "AGS",
+     "description": "PHOSPHOTHIOPHOSPHORIC ACID-ADENYLATE ESTER"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular basis of quorum-sensing signal transduction by CqsS and its inhibition by CqsA, the autoinducer synthase.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2617274123",
+    "year": "2026"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
