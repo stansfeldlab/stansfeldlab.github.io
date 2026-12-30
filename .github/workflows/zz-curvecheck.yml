@@ -1,7 +1,7 @@
 name: zz curved box
 on:
   push:
-    branches: [curve-check]
+    branches: [curve-check2]
 permissions:
   contents: read
 jobs:
@@ -13,9 +13,10 @@ jobs:
       max-parallel: 5
       matrix:
         include:
-          - {id: 8gah}
-          - {id: 9bpg}
-          - {id: 21jt}
+          - {id: 9bpg, room: 4.0, n: 1}
+          - {id: 9bpg, room: 4.0, n: 2}
+          - {id: 9bpg, room: 5.5, n: 1}
+          - {id: 9bpg, room: 5.5, n: 2}
     defaults:
       run:
         shell: bash -el {0}
@@ -46,12 +47,13 @@ jobs:
           set +e; set -uo pipefail
           i=${{ matrix.id }}; mkdir -p out art; PATIENT=true tools/memprotmd-weekly/mempro_one.sh $i 0 $PWD/out $PWD/tools; cat out/$i/error.txt 2>/dev/null
           python -c "import json;d=json.load(open('out/$i/insertion.json'));print('RR $i',d['reason']);d=json.load(open('out/$i/sidedness.json'));print('RR $i flip',d['flip'])"
+          f=$(python -c 'import mempro,os;print(os.path.dirname(mempro.__file__))')/curved_shape.py; sed -i 's/^RELAX_ROOM = .*/RELAX_ROOM = ${{ matrix.room }}/' $f; grep ^RELAX_ROOM $f
           cd art; cp ../out/$i/prepared.pdb $i-prepared.pdb; s=$SECONDS
           (while sleep 600; do echo "RR $i $(( (SECONDS-s)/60 )) min: $(ls -t ${i}_CG2AT/*/*.pdb ${i}_CG2AT/*/*/*.pdb 2>/dev/null | head -1)"; done) & w=$!
           timeout 320m ccd2at_hdf5 $i-prepared.pdb $i.pdb -mem -u DPPC:1 -l DPPC:1 -mpin ../out/$i -mzin ../out/$i/martinize -mdef -St -rCGeq > log 2>&1; echo "RR $i exit $? after $(( (SECONDS-s)/60 )) min"; kill $w
-          grep -a "Curved membrane\|WARNING\|ERROR" log | cut -c1-260 | sort | uniq -c | head -20 | sed "s/^/RR /"; find . -name "CG-system.gro" -exec tail -n 2 {} \; | tail -2 | sed "s/^/RR box /"; for g in $(find . -name "CG-system.gro"); do sed -n 2p $g | sed "s/^/RR beads /"; done; grep -c "^ATOM" $i.pdb | sed "s/^/RR atoms /"; tail -5 log | cut -c1-200
+          grep -a "Curved membrane\|WARNING\|ERROR" log | cut -c1-260 | sort | uniq -c | head -20 | sed "s/^/RR /"; find . -name "CG-system.gro" -exec tail -n 2 {} \; | tail -2 | sed "s/^/RR box /"; for g in $(find . -name "CG-system.gro"); do sed -n 2p $g | sed "s/^/RR beads /"; done; grep -c "^ATOM" $i.pdb | sed "s/^/RR atoms /"; tail -5 log | cut -c1-200; grep -a -n -i -A8 "Fatal error\|blowing\|not be settled\|segmentation" log | cut -c1-200 | head -40 | sed "s/^/RR /"; grep -a "Potential Energy  =\|Maximum force" log | sed "s/^/RR /" 
           python -I ../tools/ccd2md-test/map_author_numbering.py $i.pdb ../out/$i/$i.cif $i-author-map.tsv $i-author.pdb author-map.json > /dev/null || echo "RR no author map"
           cd ..; python zz/views.py $i art
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: 'curved-${{ matrix.id }}', path: 'art/*.pdb', retention-days: 5 }
+        with: { name: 'curved-${{ matrix.id }}-${{ matrix.room }}-${{ matrix.n }}', path: 'art/*.pdb', retention-days: 5 }
