@@ -56,6 +56,27 @@ class T(unittest.TestCase):
         self.assertEqual(c['solvent'][15], 'A')           # no water in the middle of the membrane
         self.unpack(o)
 
+    def test_a_curved_membrane_is_laid_flat(self):
+        import numpy as np
+        flat = S.table(system(), NAMES, system(True))
+        for bend in ((0.01, 0.01), (-0.012, 0.0)):
+            def shape(text):
+                out = []
+                for l in text.splitlines():
+                    if l.startswith('ATOM'):
+                        x, y, z = (float(l[a:a + 8]) for a in (30, 38, 46))
+                        z = float(S.curved.surface(np.array([x - 45, y - 45]), z - 60, bend))
+                        if not np.isfinite(z):
+                            continue            # water beyond where the bent membrane reaches
+                        l = l[:30] + '%8.3f%8.3f%8.3f' % (x - 45, y - 45, z) + l[54:]
+                    out.append(l)
+                return '\n'.join(out)
+            got = S.table(shape(system()), NAMES, shape(system(True)), bend=bend)
+            self.assertEqual(got['th'], flat['th'])
+            for k in ('res', 'num', 'tm_alpha', 'type'):
+                self.assertEqual(got['chains'][0][k], flat['chains'][0][k])
+            self.assertNotIn('pore', got)
+
     def test_channels(self):
         chain = lambda title, name='': {'title': title, 'entities': [{'chains': 'A', 'description': name}], 'sim_chains_meta': [{'chainID': 'A'}]}
         for yes in (chain('RyR2 in the closed state', 'Ryanodine receptor 2'), chain('NavAb', 'Voltage-gated sodium channel'), chain('OmpF porin')):

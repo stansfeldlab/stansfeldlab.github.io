@@ -37,6 +37,7 @@ jobs:
           fetch-depth: 1
           sparse-checkout: |
             .github/memprotmd
+            tools/memprotmd-weekly/curved.py
             memprotmd/data/snapshot
             memprotmd/data/index.json
             memprotmd/data/entries/*.json
