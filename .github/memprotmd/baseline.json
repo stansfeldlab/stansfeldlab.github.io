@@ -66187,6 +66187,122 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "6wi9": {
+  "ref": {
+   "title": "Human secretin receptor Gs complex",
+   "first_published": "2020-08-12",
+   "keywords": [
+    "GPCR",
+    "Gs coupled",
+    "Complex",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Belousoff, M.J.",
+    "Khoshouei, M."
+   ],
+   "resolution": 4.3,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P47872",
+       "key": "UniProt|P47872"
+      }
+     ],
+     "type": "Protein",
+     "description": "Secretin receptor"
+    },
+    {
+     "chains": "P",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P09683",
+       "key": "UniProt|P09683"
+      }
+     ],
+     "type": "Protein",
+     "description": "Secretin"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody35"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure and dynamics of the active Gs-coupled human secretin receptor.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-020-17791-4",
+    "year": "2020"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "6wti": {
   "ref": {
    "title": "The Cryo-EM structure of the ubiquinol oxidase from Escherichia coli",
@@ -66504,6 +66620,140 @@
     "source": "screen"
    }
   ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6wuj": {
+  "ref": {
+   "title": "Mitochondrial SAM complex - monomer in detergent",
+   "first_published": "2020-08-12",
+   "keywords": [
+    "Mitochondrial SAM complex",
+    "Sam35",
+    "Sam37",
+    "Sam50.",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Ni, X.",
+    "Botos, I.",
+    "Diederichs, K."
+   ],
+   "resolution": 3.7,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "G2Q6R7",
+       "key": "UniProt|G2Q6R7"
+      }
+     ],
+     "type": "Protein",
+     "description": "Tom37 domain-containing protein"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "G2QFF9",
+       "key": "UniProt|G2QFF9"
+      }
+     ],
+     "type": "Protein",
+     "description": "Bac_surface_Ag domain-containing protein"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "G2QAT9",
+       "key": "UniProt|G2QAT9"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sam35"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insight into mitochondrial beta-barrel outer membrane protein biogenesis.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-020-17144-1",
+    "year": "2020"
+   }
+  },
+  "chains": [],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6wun": {
+  "ref": {
+   "title": "Mitochondrial SAM complex - dimer 3 in detergent",
+   "first_published": "2020-08-12",
+   "keywords": [
+    "Mitochondrial SAM complex",
+    "Sam35",
+    "Sam37",
+    "Sam50.",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Ni, X.",
+    "Botos, I.",
+    "Diederichs, K."
+   ],
+   "resolution": 3.9,
+   "entities": [
+    {
+     "chains": "B,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "G2QFF9",
+       "key": "UniProt|G2QFF9"
+      }
+     ],
+     "type": "Protein",
+     "description": "Bac_surface_Ag domain-containing protein"
+    },
+    {
+     "chains": "A,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "G2QAT9",
+       "key": "UniProt|G2QAT9"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sam35"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insight into mitochondrial beta-barrel outer membrane protein biogenesis.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-020-17144-1",
+    "year": "2020"
+   }
+  },
+  "chains": [],
   "added": "2026-12-30",
   "datasets": {
    "mempro": "validated",
@@ -68233,6 +68483,112 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "6y5v": {
+  "ref": {
+   "title": "Structure of Human Potassium Chloride Transporter KCC3b (S45D/T940D/T997D) in KCl",
+   "first_published": "2020-07-15",
+   "keywords": [
+    "Dimer",
+    "transporter",
+    "potassium chloride",
+    "KCC3",
+    "SLC12A6",
+    "membrane protein",
+    "APC",
+    "Structural Genomics",
+    "Structural Genomics Consortium",
+    "SGC"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Chi, G.",
+    "Man, H.",
+    "Ebenhoch, R.",
+    "Reggiano, G.",
+    "Pike, A.C.W.",
+    "Wang, D.",
+    "McKinley, G.",
+    "Mukhopadhyay, S.M.M.",
+    "MacLean, E.M.",
+    "Chalk, R.",
+    "Moreau, C.",
+    "Snee, M.",
+    "Bohstedt, T.",
+    "Singh, N.K.",
+    "Abrusci, P.",
+    "Arrowsmith, C.H.",
+    "Bountra, C.",
+    "Edwards, A.M.",
+    "Marsden, B.D.",
+    "Burgess-Brown, N.A.",
+    "DiMaio, F.",
+    "Duerr, K.L."
+   ],
+   "resolution": 4.08,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9UHW9",
+       "key": "UniProt|Q9UHW9"
+      }
+     ],
+     "type": "Protein",
+     "description": "Solute carrier family 12 member 6"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Phospho-regulation, nucleotide binding and ion access control in potassium-chloride cotransporters.",
+    "journal": "Embo J.",
+    "DOI": "10.15252/embj.2020107294",
+    "year": "2021"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "6ye4": {
   "ref": {
    "title": "Structure of ExbB pentamer from Serratia marcescens by single particle cryo electron microscopy",
@@ -68737,6 +69093,212 @@
     "type": "membrane spanning",
     "tm_alpha": 0,
     "tm_beta": 22,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6z3w": {
+  "ref": {
+   "title": "Human ER membrane protein complex",
+   "first_published": "2020-07-15",
+   "keywords": [
+    "Complex",
+    "insertase",
+    "PROTEIN TRANSPORT",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Hegde, R.S.",
+    "O'Donnell, J.P."
+   ],
+   "resolution": 6.4,
+   "entities": [
+    {
+     "chains": "I",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q5UCC4",
+       "key": "UniProt|Q5UCC4"
+      }
+     ],
+     "type": "Protein",
+     "description": "ER membrane protein complex subunit 10"
+    },
+    {
+     "chains": "H",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9Y3B6",
+       "key": "UniProt|Q9Y3B6"
+      }
+     ],
+     "type": "Protein",
+     "description": "ER membrane protein complex subunit 9"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9NPA0",
+       "key": "UniProt|Q9NPA0"
+      }
+     ],
+     "type": "Protein",
+     "description": "ER membrane protein complex subunit 7"
+    },
+    {
+     "chains": "F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9BV81",
+       "key": "UniProt|Q9BV81"
+      }
+     ],
+     "type": "Protein",
+     "description": "ER membrane protein complex subunit 6"
+    },
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8N4V1",
+       "key": "UniProt|Q8N4V1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Membrane magnesium transporter 1"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q5J8M3",
+       "key": "UniProt|Q5J8M3"
+      }
+     ],
+     "type": "Protein",
+     "description": "ER membrane protein complex subunit 4"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9P0I2",
+       "key": "UniProt|Q9P0I2"
+      }
+     ],
+     "type": "Protein",
+     "description": "ER membrane protein complex subunit 3"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q15006",
+       "key": "UniProt|Q15006"
+      }
+     ],
+     "type": "Protein",
+     "description": "ER membrane protein complex subunit 2"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8N766",
+       "key": "UniProt|Q8N766"
+      }
+     ],
+     "type": "Protein",
+     "description": "ER membrane protein complex subunit 1,ER membrane protein complex subunit 1,ER membrane protein complex subunit 1,ER membrane protein complex subunit 1"
+    }
+   ],
+   "primary_citation": {
+    "title": "The architecture of EMC reveals a path for membrane protein insertion.",
+    "journal": "Elife",
+    "DOI": "10.7554/eLife.57887",
+    "year": "2020"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
     "source": "screen"
    }
   ],
