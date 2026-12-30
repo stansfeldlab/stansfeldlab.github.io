@@ -417,7 +417,9 @@ jobs:
           build() {   # $1: extra CCD2MD arguments; GROMACS has crashed once with a segmentation fault where the
                       # same input then ran (1QD6, CG2AT's water minimisation): retry that once, from scratch
             args="$mem $1${mz:+ -mzin $mz} -St -rCGeq"
-            case "$1" in *-mdin*) ;; *) args="$args -mdef";; esac      # MemPrOD, unless its result is given
+            # MemPrOD, unless its result is given. CCD2MD 1.6 does not tell it the thickness MemPrO used (-mt), so a barrel's
+            # membrane (24 A, plus 10 A of head groups) is given here; the default is 28 A
+            case "$1" in *-mdin*) ;; *) args="$args -mdef${MEMPRO_EXTRA:+ -mt 34}";; esac
             echo "ccd2at_hdf5 $ID-prepared.pdb $ID.pdb $args" >> command.txt
             for attempt in 1 2; do
               code=0

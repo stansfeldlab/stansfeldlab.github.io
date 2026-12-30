@@ -33,7 +33,8 @@ membrane, 20 deg). 7YJM and 9J9B, whose few helices are tilted 33 and 27 deg, ar
 Calibration of the deformed test (29 December 2026, the 3,888 published CCD2MD entries): of the 105 whose MemPrO energy
 is above 0, 94 are below 0 in MemPrOD once the membrane has deformed. Of all 3,755 in a 28 A (helical) membrane, 10 stay
 above: 8TSS, the M13 phage segments 8IXL, 8JWW, 8JWT and 8IXJ, 30CI, 9Z9K, 9ZB4, 8Z9Y and 8YMN. In the 24 A membrane of
-the barrels MemPrOD's energy does not follow MemPrO's (rank correlation 0.0, against 0.86), so they are not tested.
+the barrels MemPrOD's energy did not follow MemPrO's (rank correlation 0.0, against 0.86): until 30 December 2026 it ran
+with the default 28 A for them too. They are not tested until enough have been built at 24 A to calibrate the limit.
 
 Usage: posecheck.py ORIENTED.pdb INFO.txt OUT.json [--reference ORIENTED.pdb[.gz] INFO.txt]
        posecheck.py --better A.json B.json    prints A or B: the one to keep (one that is ok, else the lower energy)
