@@ -66201,6 +66201,174 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "6wu4": {
+  "ref": {
+   "title": "Structure of the LaINDY-alpha-ketoglutarate complex",
+   "first_published": "2020-09-16",
+   "keywords": [
+    "Transporter",
+    "Structural Genomics",
+    "PSI-Biology",
+    "New York Consortium on Membrane Protein Structure",
+    "NYCOMPS",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Sauer, D.B.",
+    "Marden, J.J.",
+    "Cocco, N.",
+    "Song, J.M.",
+    "Wang, D.N.",
+    "New York Consortium on Membrane Protein Structure (NYCOMPS)"
+   ],
+   "resolution": 3.71,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q5FKK5",
+       "key": "UniProt|Q5FKK5"
+      }
+     ],
+     "type": "Protein",
+     "description": "DASS family sodium-coupled anion symporter"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for the reaction cycle of DASS dicarboxylate transporters.",
+    "journal": "Elife",
+    "DOI": "10.7554/eLife.61350",
+    "year": "2020"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6wut": {
+  "ref": {
+   "title": "Mitochondrial SAM complex - high resolution monomer in detergent",
+   "first_published": "2020-08-12",
+   "keywords": [
+    "Mitochondrial SAM complex",
+    "Sam35",
+    "Sam37",
+    "Sam50.",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Ni, X.",
+    "Botos, I.",
+    "Diederichs, K."
+   ],
+   "resolution": 3.0,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "G2QAT9",
+       "key": "UniProt|G2QAT9"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sam35"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "G2QFF9",
+       "key": "UniProt|G2QFF9"
+      }
+     ],
+     "type": "Protein",
+     "description": "Bac_surface_Ag domain-containing protein"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "G2Q6R7",
+       "key": "UniProt|G2Q6R7"
+      }
+     ],
+     "type": "Protein",
+     "description": "Tom37 domain-containing protein"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insight into mitochondrial beta-barrel outer membrane protein biogenesis.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-020-17144-1",
+    "year": "2020"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 16,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "6wv3": {
   "ref": {
    "title": "Human VKOR with warfarin",
