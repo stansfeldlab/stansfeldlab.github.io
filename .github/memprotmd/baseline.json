@@ -64545,6 +64545,102 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "6vy0": {
+  "ref": {
+   "title": "SthK P300A cyclic nucleotide-gated potassium channel in a putative active state, in complex with cAMP",
+   "first_published": "2020-11-11",
+   "keywords": [
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Schmidpeter, P.A.M.",
+    "Rheinberger, J.",
+    "Nimigean, C.M."
+   ],
+   "resolution": 6.68,
+   "entities": [
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "G0GA88",
+       "key": "UniProt|G0GA88"
+      }
+     ],
+     "type": "Protein",
+     "description": "SthK"
+    }
+   ],
+   "primary_citation": {
+    "title": "Prolyl isomerization controls activation kinetics of a cyclic nucleotide-gated ion channel.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-020-20104-4",
+    "year": "2020"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "6w83": {
   "ref": {
    "title": "K2P2.1 (TREK-1), 100 mM K+",
@@ -65906,6 +66002,378 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "6wv3": {
+  "ref": {
+   "title": "Human VKOR with warfarin",
+   "first_published": "2020-11-11",
+   "keywords": [
+    "Vitamin K epoxide Reductase (VKOR)",
+    "Vitamin K",
+    "warfarin",
+    "superwarfarin",
+    "vitamin K expoxide(KO)",
+    "membrane protein",
+    "OXIDOREDUCTASE",
+    "FLUORESCENT PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Liu, S.",
+    "Sukumar, N.",
+    "Li, W."
+   ],
+   "resolution": 2.197,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9BQB6",
+       "key": "UniProt|Q9BQB6"
+      }
+     ],
+     "type": "Protein",
+     "description": "Vitamin K epoxide reductase, termini restrained by green fluorescent protein"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "SWF",
+     "description": "S-WARFARIN"
+    },
+    {
+     "ligand_id": "OLC",
+     "description": "(2R)-2,3-dihydroxypropyl (9Z)-octadec-9-enoate"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of antagonizing the vitamin K catalytic cycle for anticoagulation.",
+    "journal": "Science",
+    "DOI": "10.1126/science.abc5667",
+    "year": "2021"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6wv4": {
+  "ref": {
+   "title": "Human VKOR C43S with warfarin",
+   "first_published": "2020-11-11",
+   "keywords": [
+    "Vitamin K epoxide Reductase (VKOR)",
+    "Vitamin K",
+    "warfarin",
+    "superwarfarin",
+    "vitamin K expoxide(KO)",
+    "membrane protein",
+    "OXIDOREDUCTASE",
+    "FLUORESCENT PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Liu, S.",
+    "Sukumar, N.",
+    "Li, W."
+   ],
+   "resolution": 3.012,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9BQB6",
+       "key": "UniProt|Q9BQB6"
+      }
+     ],
+     "type": "Protein",
+     "description": "Vitamin K epoxide reductase Cys43Ser mutant, termini restrained by green fluorescent protein"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "SWF",
+     "description": "S-WARFARIN"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of antagonizing the vitamin K catalytic cycle for anticoagulation.",
+    "journal": "Science",
+    "DOI": "10.1126/science.abc5667",
+    "year": "2021"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6wv6": {
+  "ref": {
+   "title": "Human VKOR with phenindione",
+   "first_published": "2020-11-11",
+   "keywords": [
+    "Vitamin K epoxide Reductase (VKOR)",
+    "Vitamin K",
+    "warfarin",
+    "superwarfarin",
+    "phenindione",
+    "vitamin K expoxide(KO)",
+    "membrane protein",
+    "OXIDOREDUCTASE",
+    "FLUORESCENT PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Liu, S.",
+    "Sukumar, N.",
+    "Li, W."
+   ],
+   "resolution": 2.7,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9BQB6",
+       "key": "UniProt|Q9BQB6"
+      }
+     ],
+     "type": "Protein",
+     "description": "Vitamin K epoxide reductase, termini restrained by green fluorescent protein"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "OLC",
+     "description": "(2R)-2,3-dihydroxypropyl (9Z)-octadec-9-enoate"
+    },
+    {
+     "ligand_id": "UAS",
+     "description": "Phenindione"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of antagonizing the vitamin K catalytic cycle for anticoagulation.",
+    "journal": "Science",
+    "DOI": "10.1126/science.abc5667",
+    "year": "2021"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6wv7": {
+  "ref": {
+   "title": "Human VKOR with Chlorophacinone",
+   "first_published": "2020-11-11",
+   "keywords": [
+    "Vitamin K epoxide Reductase (VKOR)",
+    "Vitamin K",
+    "warfarin",
+    "superwarfarin",
+    "vitamin K expoxide(KO)",
+    "Chlorophacinone",
+    "membrane protein",
+    "OXIDOREDUCTASE",
+    "FLUORESCENT PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Liu, S.",
+    "Sukumar, N.",
+    "Li, W."
+   ],
+   "resolution": 2.483,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9BQB6",
+       "key": "UniProt|Q9BQB6"
+      }
+     ],
+     "type": "Protein",
+     "description": "Vitamin K epoxide reductase, termini restrained by green fluorescent protein"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "UAJ",
+     "description": "Chlorophacinone"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of antagonizing the vitamin K catalytic cycle for anticoagulation.",
+    "journal": "Science",
+    "DOI": "10.1126/science.abc5667",
+    "year": "2021"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6wv8": {
+  "ref": {
+   "title": "Takifugu rubripes VKOR-like C138S mutant with vitamin K1",
+   "first_published": "2020-11-11",
+   "keywords": [
+    "Vitamin K epoxide Reductase",
+    "VKOR",
+    "VKOR-like protein",
+    "VKORL",
+    "membrane protein"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Liu, S.",
+    "Sukumar, N.",
+    "Li, W."
+   ],
+   "resolution": 3.01,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q6TEK8",
+       "key": "UniProt|Q6TEK8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Vitamin K epoxide reductase-like protein, termini restrained by green fluorescent protein"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PQN",
+     "description": "PHYLLOQUINONE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of antagonizing the vitamin K catalytic cycle for anticoagulation.",
+    "journal": "Science",
+    "DOI": "10.1126/science.abc5667",
+    "year": "2021"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "6wv9": {
   "ref": {
    "title": "Takifugu rubripes VKOR-like with vitamin K1 in noncatalytic state",
@@ -66010,6 +66478,229 @@
      ],
      "type": "Protein",
      "description": "Vitamin K epoxide reductase-like protein, termini restrained by green fluorescent protein"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of antagonizing the vitamin K catalytic cycle for anticoagulation.",
+    "journal": "Science",
+    "DOI": "10.1126/science.abc5667",
+    "year": "2021"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6wvb": {
+  "ref": {
+   "title": "Takifugu rubripes VKOR-like with warfarin",
+   "first_published": "2020-11-11",
+   "keywords": [
+    "Vitamin K epoxide Reductase",
+    "VKOR",
+    "VKOR-like protein",
+    "VKORL",
+    "membrane protein"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Liu, S.",
+    "Sukumar, N.",
+    "Li, W."
+   ],
+   "resolution": 2.872,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q6TEK8",
+       "key": "UniProt|Q6TEK8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Vitamin K epoxide reductase-like protein, termini restrained by green fluorescent protein"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "SWF",
+     "description": "S-WARFARIN"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of antagonizing the vitamin K catalytic cycle for anticoagulation.",
+    "journal": "Science",
+    "DOI": "10.1126/science.abc5667",
+    "year": "2021"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6wvh": {
+  "ref": {
+   "title": "Human VKOR with Brodifacoum",
+   "first_published": "2020-11-11",
+   "keywords": [
+    "Vitamin K epoxide Reductase (VKOR)",
+    "Vitamin K",
+    "warfarin",
+    "superwarfarin",
+    "Brodifacoum",
+    "vitamin K expoxide(KO)",
+    "membrane protein",
+    "OXIDOREDUCTASE",
+    "FLUORESCENT PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Liu, S.",
+    "Sukumar, N.",
+    "Li, W."
+   ],
+   "resolution": 1.99,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9BQB6",
+       "key": "UniProt|Q9BQB6"
+      }
+     ],
+     "type": "Protein",
+     "description": "Vitamin K epoxide reductase, termini restrained by green fluorescent protein"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "UA7",
+     "description": "Brodifacoum"
+    },
+    {
+     "ligand_id": "OLC",
+     "description": "(2R)-2,3-dihydroxypropyl (9Z)-octadec-9-enoate"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of antagonizing the vitamin K catalytic cycle for anticoagulation.",
+    "journal": "Science",
+    "DOI": "10.1126/science.abc5667",
+    "year": "2021"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6wvi": {
+  "ref": {
+   "title": "VKOR-like from Takifugu rubripes",
+   "first_published": "2020-11-11",
+   "keywords": [
+    "Vitamin K epoxide Reductase",
+    "VKOR",
+    "VKOR-like protein",
+    "VKORL",
+    "Vitamin K",
+    "warfarin",
+    "superwarfarin",
+    "vitamin K expoxide",
+    "KO",
+    "membrane protein"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Liu, S.",
+    "Sukumar, N.",
+    "Li, W."
+   ],
+   "resolution": 2.4,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q6TEK8",
+       "key": "UniProt|Q6TEK8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Vitamin K epoxide reductase-like protein, termini restrained by green fluorescent protein"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "OLC",
+     "description": "(2R)-2,3-dihydroxypropyl (9Z)-octadec-9-enoate"
     }
    ],
    "primary_citation": {
@@ -67823,6 +68514,122 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 13,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7a5v": {
+  "ref": {
+   "title": "CryoEM structure of a human gamma-aminobutyric acid receptor, the GABA(A)R-beta3 homopentamer, in complex with histamine and megabody Mb25 in lipid nanodisc",
+   "first_published": "2020-11-18",
+   "keywords": [
+    "Pentameric ligand-gated ion channel",
+    "Neurotrasmitter receptor",
+    "GABA(A) receptor",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Nakane, T.",
+    "Kotecha, A.",
+    "Sente, A.",
+    "Yamashita, K.",
+    "McMullan, G.",
+    "Masiulis, S.",
+    "Brown, P.M.G.E.",
+    "Grigoras, I.T.",
+    "Malinauskaite, L.",
+    "Malinauskas, T.",
+    "Miehling, J.",
+    "Yu, L.",
+    "Karia, D.",
+    "Pechnikova, E.V.",
+    "de Jong, E.",
+    "Keizer, J.",
+    "Bischoff, M.",
+    "McCormack, J.",
+    "Tiemeijer, P.",
+    "Hardwick, S.W.",
+    "Chirgadze, D.Y.",
+    "Murshudov, G.",
+    "Aricescu, A.R.",
+    "Scheres, S.H.W."
+   ],
+   "resolution": 1.7,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P28472",
+       "key": "UniProt|P28472"
+      }
+     ],
+     "type": "Protein",
+     "description": "Gamma-aminobutyric acid receptor subunit beta-3,Gamma-aminobutyric acid receptor subunit beta-3"
+    },
+    {
+     "chains": "O",
+     "refs": [],
+     "type": "Protein",
+     "description": "Megabody Mb25"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "R16",
+     "description": "HEXADECANE"
+    },
+    {
+     "ligand_id": "D10",
+     "description": "DECANE"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "OCT",
+     "description": "N-OCTANE"
+    },
+    {
+     "ligand_id": "CL",
+     "description": "CHLORIDE ION"
+    },
+    {
+     "ligand_id": "HSM",
+     "description": "HISTAMINE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Single-particle cryo-EM at atomic resolution.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-020-2829-0",
+    "year": "2020"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -70206,6 +71013,95 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "7ca5": {
+  "ref": {
+   "title": "Cryo-EM structure of human GABA(B) receptor in apo state",
+   "first_published": "2020-11-11",
+   "keywords": [
+    "GPCR",
+    "GABA",
+    "neurosignaling",
+    "signaling protein"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Kim, Y.",
+    "Jeong, E.",
+    "Jeong, J.",
+    "Kim, Y.",
+    "Cho, Y."
+   ],
+   "resolution": 7.6,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O75899",
+       "key": "UniProt|O75899"
+      }
+     ],
+     "type": "Protein",
+     "description": "Gamma-aminobutyric acid type B receptor subunit 2"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9UBS5",
+       "key": "UniProt|Q9UBS5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Gamma-aminobutyric acid type B receptor subunit 1"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural Basis for Activation of the Heterodimeric GABA B Receptor.",
+    "journal": "J.Mol.Biol.",
+    "DOI": "10.1016/j.jmb.2020.09.023",
+    "year": "2020"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "7crz": {
   "ref": {
    "title": "Crystal structure of human glucose transporter GLUT3 bound with C3361",
@@ -70487,6 +71383,212 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7d7m": {
+  "ref": {
+   "title": "Cryo-EM Structure of the Prostaglandin E Receptor EP4 Coupled to G Protein",
+   "first_published": "2020-11-18",
+   "keywords": [
+    "prostaglandin E receptor",
+    "EP4",
+    "GPCR",
+    "G protein",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Nojima, S.",
+    "Fujita, Y.",
+    "Kimura, T.K.",
+    "Nomura, N.",
+    "Suno, R.",
+    "Morimoto, K.",
+    "Yamamoto, M.",
+    "Noda, T.",
+    "Iwata, S.",
+    "Shigematsu, H.",
+    "Kobayashi, T."
+   ],
+   "resolution": 3.3,
+   "entities": [
+    {
+     "chains": "E",
+     "refs": [],
+     "type": "Protein",
+     "description": "nanobody Nb35"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short,Guanine nucleotide-binding protein G(s) subunit alpha isoforms short,Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P35408",
+       "key": "UniProt|P35408"
+      }
+     ],
+     "type": "Protein",
+     "description": "Prostaglandin E2 receptor EP4 subtype,Prostaglandin E2 receptor EP4 subtype"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "P2E",
+     "description": "(Z)-7-[(1R,2R,3R)-3-hydroxy-2-[(E,3S)-3-hydroxyoct-1-enyl]-5-oxo-cyclopentyl]hept-5-enoic acid"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM Structure of the Prostaglandin E Receptor EP4 Coupled to G Protein.",
+    "journal": "Structure",
+    "DOI": "10.1016/j.str.2020.11.007",
+    "year": "2021"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "7d7q": {
+  "ref": {
+   "title": "Crystal structure of the transmembrane domain and linker region of Salpingoeca rosetta rhodopsin phosphodiesterase",
+   "first_published": "2020-11-18",
+   "keywords": [
+    "microbial rhodopsin",
+    "eight-transmembrane",
+    "light-dependent phosphodiesterase",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Ikuta, T.",
+    "Shihoya, W.",
+    "Yamashita, K.",
+    "Nureki, O."
+   ],
+   "resolution": 3.5,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "F2TZN0",
+       "key": "UniProt|F2TZN0"
+      }
+     ],
+     "type": "Protein",
+     "description": "Phosphodiesterase"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "OLC",
+     "description": "(2R)-2,3-dihydroxypropyl (9Z)-octadec-9-enoate"
+    },
+    {
+     "ligand_id": "RET",
+     "description": "RETINAL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into the mechanism of rhodopsin phosphodiesterase.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-020-19376-7",
+    "year": "2020"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
     "tm_beta": 0,
     "source": "screen"
    }
