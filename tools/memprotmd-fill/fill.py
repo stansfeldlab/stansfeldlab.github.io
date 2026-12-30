@@ -17,7 +17,8 @@ Newest releases first. Left out: entries listed as CCD2MD-only (baseline.json) o
 and those the newest assembly sweep puts under 'rebuild' or 'too large', whose MemProtMD protein is only part of the
 deposited assembly, and those in hold.json: published systems are never overwritten, so they wait for the right
 assembly. Entries that cross two membranes (memprotmd-systems/lists/double.tsv) are built from the deposited assembly,
-in runs of their own: one of them here would stop its whole batch. Entries over LARGE residues wait too, for a local build or a later pass. The sweep's 'check first' and 'judgement'
+in runs of their own: one of them here would stop its whole batch. Entries over LARGE residues wait too, for a local
+build or a later pass. The sweep's 'check first' and 'judgement'
 groups go last, which leaves time for someone to look at those.
 
 Usage: fill.py ENTRIES.tsv SITE_CONFIG_DIR FINDINGS_DIR OUT.json [--resume]     (GH_TOKEN and GITHUB_REPOSITORY set)
