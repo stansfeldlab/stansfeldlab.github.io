@@ -623,6 +623,8 @@ jobs:
             work/${{ matrix.id }}/${{ matrix.id }}_MemPrO/Rank_1/Deformations/Energy.txt
             work/${{ matrix.id }}/${{ matrix.id }}_MemPrO/Rank_1/Deformations/HeadGroup_contacts.pdb
             work/${{ matrix.id }}/${{ matrix.id }}_MemPrO/Rank_1/Deformations/Membrane_Data
+            work/${{ matrix.id }}/${{ matrix.id }}_MemPrO/Rank_1/Deformations/Inner
+            work/${{ matrix.id }}/${{ matrix.id }}_MemPrO/Rank_1/Deformations/Outer
 
       - name: Fail the job on an unexpected failure
         run: |

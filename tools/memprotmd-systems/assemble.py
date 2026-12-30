@@ -205,6 +205,12 @@ def main():
                 copy(os.path.join(dfm, f), os.path.join(entry, 'memprod', 'analysis', f))
         for f in sorted(glob.glob(os.path.join(dfm, 'Membrane_Data', '*'))):
             copy(f, os.path.join(entry, 'memprod', 'Membrane_Data', os.path.basename(f)))
+        for side in ('Inner', 'Outer'):        # two membranes (MemPrOD -dm): each has its own data and energy
+            for f in ('Energy.txt', 'HeadGroup_contacts.pdb'):
+                if os.path.isfile(os.path.join(dfm, side, f)):
+                    copy(os.path.join(dfm, side, f), os.path.join(entry, 'memprod', 'analysis', f'{side}_{f}'))
+            for f in sorted(glob.glob(os.path.join(dfm, side, 'Membrane_Data', '*'))):
+                copy(f, os.path.join(entry, 'memprod', 'Membrane_Data', side, os.path.basename(f)))
         builds['ccd2md/dppc'] = ccd2md_dataset(str(entry), 'ccd2md/dppc', a.dppc, ident, a.ccd2md_dir)
         if not passed(builds['ccd2md/dppc']):
             raise SystemExit(f'{key}: the DPPC build did not pass; nothing assembled for the website')

@@ -94,6 +94,11 @@ def deformed_contact(oriented, info):
     path = os.path.join(os.path.dirname(oriented), 'Deformations', 'Energy.txt')
     thickness = re.search(r'\(Inner\) Membrane Thickness: ([0-9.]+)', open(info).read())
     residues = read_info(info)[1]
+    if not os.path.isfile(path) and '-dm' in open(info).read() and re.search(r'Outer Membrane Thickness[^:]*: 38', open(info).read()):
+        # two membranes, both of 28 A: MemPrOD has an energy for each
+        sides = [path.replace('Energy.txt', side + '/Energy.txt') for side in ('Inner', 'Outer')]
+        found = [re.search(r'^rel_def_noblock: (\S+)', open(p).read(), re.M) for p in sides if os.path.isfile(p)]
+        return sum(float(m.group(1)) for m in found) / residues if len(found) == 2 and all(found) and residues >= 20 else None
     if not os.path.isfile(path) or not thickness or float(thickness.group(1)) < MIN_THICKNESS or residues < 20:
         return None
     contact = re.search(r'^rel_def_noblock: (\S+)', open(path).read(), re.M)
