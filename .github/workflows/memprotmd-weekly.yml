@@ -275,9 +275,9 @@ jobs:
           fp=$(ssh-keygen -lf ~/.ssh/github_host | awk '{print $2}')
           [ "$fp" = "SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU" ] || { echo "::error::unexpected github.com host key $fp"; exit 1; }
           export GIT_SSH_COMMAND="ssh -i ~/.ssh/ccd2at -o IdentitiesOnly=yes -o UserKnownHostsFile=$HOME/.ssh/github_host"
-          pip install --quiet "ccd2md[membrane] @ git+ssh://git@github.com/pstansfeld/CCD2AT.git@e0e50d458ab31deaff8d423460d8977869938ee1" \
-            vermouth==0.15.0 mempro==0.10.0 memprod==0.6.0 cg2at-lite==0.9.7 pdb2pqr gemmi numpy
-          pip install --quiet --no-deps --force-reinstall cg2at-lite==0.9.7 mempro==0.10.0
+          pip install --quiet "ccd2md[membrane] @ git+ssh://git@github.com/pstansfeld/CCD2AT.git@b5f66d042da1c2e248bcb1aff2dcb5dfdf64ab92" \
+            vermouth==0.15.0 mempro==0.11.0 memprod==0.6.0 cg2at-lite==0.9.7 pdb2pqr gemmi numpy
+          pip install --quiet --no-deps --force-reinstall cg2at-lite==0.9.7 mempro==0.11.0
           rm -f ~/.ssh/ccd2at
       - name: MemPrO and the insertion decision
         env:

@@ -36,15 +36,15 @@ on:
       ccd2md_ref:
         description: CCD2AT tag or commit to install
         required: true
-        default: e0e50d458ab31deaff8d423460d8977869938ee1    # main after v1.6.0 (PRs 36-44): curved membranes, and MemPrO's thickness passed to MemPrOD
+        default: b5f66d042da1c2e248bcb1aff2dcb5dfdf64ab92    # after v1.6.0 (PRs 36-46): curved membranes in the box MemPrO 0.11 gives them
       cg2at_ref:
         description: cg2at-lite version from PyPI
         required: true
         default: 0.9.7
       mempro_ref:
-        description: MemPrO version from PyPI (0.10.0 or later for curved membranes)
+        description: MemPrO version from PyPI (0.11.0 or later for curved and double membranes)
         required: true
-        default: 0.10.0
+        default: 0.11.0
       ready_source:
         description: "ready.pdb from: oxford (MemProtMD entries) or cif (new entries: from the deposited CIF, DPPC only)"
         required: true
@@ -449,6 +449,11 @@ jobs:
               if [ "$code" != 0 ] && [ "$attempt" = 1 ] && grep -q 'killed by signal 11' trial.log; then
                 echo "::warning::$ID $MEMBRANE: GROMACS segmentation fault; retrying once"
                 mv trial.log "trial-segfault-$(date +%s).log"; keep; continue
+              fi
+              # lipids are placed at random, and now and then two overlap so badly that the CG run blows up (9BPG, 2 of 5)
+              if [ "$code" != 0 ] && [ "$attempt" = 1 ] && grep -q 'ERROR: tpr file would not run' trial.log; then
+                echo "::warning::$ID $MEMBRANE: the coarse-grained run failed; building it again once"
+                mv trial.log "trial-cg-$(date +%s).log"; keep; continue
               fi
               if [ "$code" != 0 ] && [ -n "$mz" ] && [ "$attempt" = 1 ] && grep -q '^ERROR:.*-mzin/--martinize_input' trial.log; then
                 echo "::warning::$ID $MEMBRANE: $(grep -m1 '^ERROR:.*-mzin' trial.log | cut -c1-300); running martinize2 instead"
