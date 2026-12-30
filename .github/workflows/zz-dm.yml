@@ -13,14 +13,9 @@ jobs:
       max-parallel: 5
       matrix:
         include:
-          - {id: 2zw3, mt: -mt_o 28, build: 1}
-          - {id: 8c9h, mt: -mt_o 28, build: 1}
           - {id: 9j3d, mt: "", build: 1}
-          - {id: 3m9i, mt: -mt_o 28, build: 0}
-          - {id: 1vgo, mt: -mt_o 28, build: 0}
-          - {id: 9jk8, mt: -mt_o 28, build: 0}
-          - {id: 8zar, mt: "", build: 0}
-          - {id: 9v53, mt: "", build: 0}
+          - {id: 27fz, mt: -mt_o 28, build: 0}
+          - {id: 7xzi, mt: "", build: 0}
     defaults:
       run:
         shell: bash -el {0}
@@ -59,6 +54,15 @@ jobs:
           mkdir b; cp out/$i/prepared.pdb b/; cd b
           (timeout 300m ccd2at_hdf5 prepared.pdb sys.pdb -mem -u DPPC:1 -l DPPC:1 -uo DPPC:1 -lo DPPC:1 -mpin ../w/dm -mdef -mzin ../out/$i/martinize -rCGeq > log 2>&1; echo "RR $i exit $?" > done) &
           for n in $(seq 600); do sleep 30; [ -e done ] && break; e=$(find . -name "*CGeq_lip.gro" -size +1M | head -1); [ -n "$e" ] && { sleep 60; pkill -f ccd2at_hdf5; pkill gmx; break; }; done; date; cat done 2>/dev/null
-          grep -a "WARNING\|ERROR\|Lipid area\|Fatal\|Potential Energy  =\|Maximum force\|LINCS WARN\|Traceback\|Error" log | cut -c1-240 | sed "s/Step .*LINCS/LINCS/" | sort | uniq -c | head -40 | sed "s/^/RR /"; grep -n -A12 'Error in user input\|Fatal error' log | cut -c1-200; tail -8 log | cut -c1-200; cd ..; fi
+          grep -a "WARNING\|ERROR\|Lipid area\|Fatal\|Potential Energy  =\|Maximum force\|LINCS WARN\|Traceback\|Error" log | cut -c1-240 | sed "s/Step .*LINCS/LINCS/" | sort | uniq -c | head -40 | sed "s/^/RR /"; grep -n -A12 'Error in user input\|Fatal error' log | cut -c1-200; tail -8 log | cut -c1-200; echo LOGS; grep -a -n "LINCS WARNING" log | head -3 | sed "s/^/LL /"; n=$(grep -a -n -m1 "LINCS WARNING" log | cut -d: -f1); [ -z "$n" ] || sed -n "$((n>12?n-12:1)),$((n+40))p" log | cut -c1-200 | sed "s/^/LL /"; grep -a -n -i "blowing\|too fast\|segment\|domain decomp\|not be settled\|step 0\|Fatal\|exceed" log | head -20 | cut -c1-220 | sed "s/^/LL /"; g=$(find . -name "*CGEM.gro" | head -1); python3 -c "
+          import sys
+          L=open(sys.argv[1]).read().split(chr(10))[2:-2]
+          for l in open('log',errors='replace'):
+              p=l.split()
+              if len(p)==5 and p[0].isdigit() and p[1].isdigit() and int(p[0])<=len(L):
+                  try: float(p[2])
+                  except ValueError: continue
+                  a,b=L[int(p[0])-1],L[int(p[1])-1]; print('LB',a[:15],'-',b[:15],p[2:],a[20:44])
+          " $g | sort | uniq | head -30; cd ..; fi
           r=$(ls -d b/*_MemPrO/Rank_1 2>/dev/null)
           python zz/pic.py $i w/dm/Rank_1/oriented_rank_1.pdb "$(find b -name CG-system.gro 2>/dev/null | head -1)" "$(find b -name "*CGeq_lip.gro" 2>/dev/null | head -1)"
