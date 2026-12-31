@@ -191,6 +191,8 @@ def lining(cen, zs, xyz, owner, names):
             first = far.argmin(1)
             wall[k] = far[np.arange(AROUND), first]
             for i in first[np.isfinite(wall[k])]:
+                if owner[idx[i]] < 0:          # a cofactor: part of the wall, but not on the scale
+                    continue
                 a = names[owner[idx[i]]]
                 count[a] = count.get(a, 0) + 1
         share[k] = count
@@ -234,14 +236,19 @@ def within(points, cen, zs, wall):
     return out
 
 
-def judge(prot, lip, half, chain):
-    """(lumens, lipids to leave out, points that fill the plugs). PROT: [(name, [(atom, xyz)])], LIP: [(lipid, part, atom, xyz)],
+def judge(prot, lip, half, chain, solid=(), resolved=()):
+    """(lumens, lipids to leave out, points that fill the plugs). SOLID: [(element, xyz)], cofactors the model has lost, which
+    fill the space they take in the deposited structure. RESOLVED: [(name, positions)], lipids and detergents seen there. PROT: [(name, [(atom, xyz)])], LIP: [(lipid, part, atom, xyz)],
     both with z from the bilayer's centre. Each lumen: its numbers, 'is' (plug, pore, ask or narrow), 'at' (x, y), 'lipids' and
     'kin', the same for copies of one another, which are judged together on the median of their numbers."""
     xyz = np.array([x for _, a in prot for _, x in a], float)
     owner = np.array([i for i, (_, a) in enumerate(prot) for _ in a])
     element = [n.lstrip('0123456789')[:1] for _, a in prot for n, _ in a]
     names = [SCALE['same'].get(r, r) for r, _ in prot]
+    if len(solid):
+        xyz = np.concatenate([xyz, np.array([x for _, x in solid], float)])
+        owner = np.concatenate([owner, np.full(len(solid), -1)])
+        element += [e for e, _ in solid]
     has = [i for i, (r, a) in enumerate(prot) if 'CA' in dict(a)]
     ca = np.array([dict(prot[i][1])['CA'] for i in has], float)
     found, kin, zs = find(xyz, element, [names[i] for i in has], ca, [chain[i] for i in has], half)
@@ -272,7 +279,12 @@ def judge(prot, lip, half, chain):
                     on = np.isin(np.round((p[:, 2] - zs[0]) / RISE).astype(int), list(cen))
                     if on.sum() >= 8 and within(p[on], cen, zs, wall).mean() > 0.6:
                         held.append(int(mol[o[0]]))
-        out.append(dict(s, **{'is': kind, 'at': mid.tolist(), 'lipids': len(held), 'kin': n}))
+        seen = {}
+        for name, p in resolved:
+            on = np.isin(np.round((p[:, 2] - zs[0]) / RISE).astype(int), list(cen))
+            if on.sum() >= 4 and within(p[on], cen, zs, wall).mean() > 0.5:
+                seen[name] = seen.get(name, 0) + 1
+        out.append(dict(s, **{'seen': seen, 'is': kind, 'at': mid.tolist(), 'lipids': len(held), 'kin': n}))
         if kind == 'pore':
             drop.update(held)
         elif kind == 'plug':
@@ -284,11 +296,11 @@ def judge(prot, lip, half, chain):
 
 
 def together(lumens):
-    """Copies as one line, with how many: [{'is', 'n', 'r', 'min', 'core', 'low', 'ring', 'lipids' (in all of them)}]"""
+    """Copies as one line, with how many: [{'is', 'n', 'r', 'min', 'core', 'low', 'ring', 'lipids' and 'seen' (in all of them)}]"""
     groups = {}
     for v in lumens:
         groups.setdefault(v['kin'], []).append(v)
     rank = ['plug', 'pore', 'ask', 'narrow']
     return [dict({k: round(float(np.median([v[k] for v in g])), 2) for k in ('r', 'min', 'core', 'low', 'ring')}, **{
-        'is': g[0]['is'], 'n': len(g), 'lipids': int(sum(v['lipids'] for v in g))})
+        'is': g[0]['is'], 'n': len(g), 'lipids': int(sum(v['lipids'] for v in g)), 'seen': {k: sum(v['seen'].get(k, 0) for v in g) for k in sorted({k for v in g for k in v['seen']})}})
         for g in sorted(groups.values(), key=lambda g: (rank.index(g[0]['is']), -g[0]['r']))]
