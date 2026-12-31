@@ -63398,6 +63398,94 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "5njg": {
+  "ref": {
+   "title": "Structure of an ABC transporter: part of the structure that could be built de novo",
+   "first_published": "2017-06-07",
+   "keywords": [
+    "ABC transporter",
+    "transport protein"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Taylor, N.M.I.",
+    "Manolaridis, I.",
+    "Jackson, S.M.",
+    "Kowal, J.",
+    "Stahlberg, H.",
+    "Locher, K.P."
+   ],
+   "resolution": 3.78,
+   "entities": [
+    {
+     "chains": "D,F",
+     "refs": [],
+     "type": "Protein",
+     "description": "5D3-Fab light chain"
+    },
+    {
+     "chains": "C,E",
+     "refs": [],
+     "type": "Protein",
+     "description": "5D3-Fab heavy chain"
+    },
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9UNQ0",
+       "key": "UniProt|Q9UNQ0"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding cassette sub-family G member 2"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure of the human multidrug transporter ABCG2.",
+    "journal": "Nature",
+    "DOI": "10.1038/nature22345",
+    "year": "2017"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "5nkj": {
   "ref": {
    "title": "X-ray structure of the N239C mutant of GLIC",
@@ -63494,6 +63582,85 @@
     "chainID": "E",
     "type": "membrane spanning",
     "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "5nl2": {
+  "ref": {
+   "title": "cryo-EM structure of the mTMEM16A ion channel at 6.6 A resolution.",
+   "first_published": "2017-06-07",
+   "keywords": [
+    "TMEM16 family",
+    "ion channel",
+    "membrane protein",
+    "cryo-EM"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Paulino, C.",
+    "Neldner, Y.",
+    "Lam, K.M.",
+    "Kalienkova, V.",
+    "Brunner, J.D.",
+    "Schenck, S.",
+    "Dutzler, R."
+   ],
+   "resolution": 6.6,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8BHY3",
+       "key": "UniProt|Q8BHY3"
+      }
+     ],
+     "type": "Protein",
+     "description": "Anoctamin-1"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for anion conduction in the calcium-activated chloride channel TMEM16A.",
+    "journal": "Elife",
+    "DOI": "10.7554/eLife.26232",
+    "year": "2017"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -65080,6 +65247,69 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "5x29": {
+  "ref": {
+   "title": "NMR structure of the SARS Coronavirus E protein pentameric ion channel",
+   "first_published": "2017-06-07",
+   "keywords": [
+    "membrane protein",
+    "viral protein",
+    "envelope protein",
+    "ion channel",
+    "pentamer"
+   ],
+   "experimental_method": "SOLUTION NMR",
+   "primary_authors": [
+    "Torres, J.",
+    "Surya, W.",
+    "Li, Y."
+   ],
+   "entities": [
+    {
+     "chains": "A,B,C,D,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59637",
+       "key": "UniProt|P59637"
+      }
+     ],
+     "type": "Protein",
+     "description": "Envelope small membrane protein"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural model of the SARS coronavirus E channel in LMPG micelles",
+    "journal": "Biochim. Biophys. Acta",
+    "DOI": "10.1016/j.bbamem.2018.02.017",
+    "year": "2018"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
     "tm_beta": 0,
     "source": "screen"
    }
