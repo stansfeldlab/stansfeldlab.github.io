@@ -63824,6 +63824,90 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "6luq": {
+  "ref": {
+   "title": "Haloperidol bound D2 dopamine receptor structure inspired discovery of subtype selective ligands",
+   "first_published": "2020-03-04",
+   "keywords": [
+    "GPCR",
+    "Dopamine Receptor",
+    "Haloperidol",
+    "D2 Dopamine Receptor",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Fan, L.",
+    "Tan, L.",
+    "Chen, Z.",
+    "Qi, J.",
+    "Nie, F.",
+    "Luo, Z.",
+    "Cheng, J.",
+    "Wang, S."
+   ],
+   "resolution": 3.1,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "D9IEF7",
+       "key": "UniProt|D9IEF7"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P14416",
+       "key": "UniProt|P14416"
+      }
+     ],
+     "type": "Protein",
+     "description": "chimera of D(2) dopamine receptor and Endolysin"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "OLA",
+     "description": "OLEIC ACID"
+    },
+    {
+     "ligand_id": "GMJ",
+     "description": "4-[4-(4-chlorophenyl)-4-hydroxypiperidin-1-yl]-1-(4-fluorophenyl)butan-1-one"
+    }
+   ],
+   "primary_citation": {
+    "title": "Haloperidol bound D2dopamine receptor structure inspired the discovery of subtype selective ligands.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-020-14884-y",
+    "year": "2020"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "6lyu": {
   "ref": {
    "title": "Structure of the BAM complex",
@@ -67285,6 +67369,164 @@
     "chainID": "G",
     "type": "membrane spanning",
     "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6uz2": {
+  "ref": {
+   "title": "Cryo-EM structure of nucleotide-free MsbA reconstituted into peptidiscs, conformation 1",
+   "first_published": "2020-03-04",
+   "keywords": [
+    "membrane protein",
+    "ABC transporter",
+    "membrane mimetic",
+    "peptidisc",
+    "TRANSLOCASE"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Angiulli, G.",
+    "Walz, T.",
+    "Dhupar, H.S.",
+    "Suzuki, H.",
+    "Wason, I.S.",
+    "Duong Van Hoa, F."
+   ],
+   "resolution": 4.2,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P60752",
+       "key": "UniProt|P60752"
+      }
+     ],
+     "type": "Protein",
+     "description": "Lipid A export ATP-binding/permease protein MsbA"
+    }
+   ],
+   "primary_citation": {
+    "title": "New approach for membrane protein reconstitution into peptidiscs and basis for their adaptability to different proteins.",
+    "journal": "Elife",
+    "DOI": "10.7554/eLife.53530",
+    "year": "2020"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6uzl": {
+  "ref": {
+   "title": "Cryo-EM structure of nucleotide-free MsbA reconstituted into peptidiscs, conformation 2",
+   "first_published": "2020-03-04",
+   "keywords": [
+    "membrane protein",
+    "ABC transporter",
+    "membrane mimetic",
+    "peptidisc",
+    "TRANSLOCASE"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Angiulli, G.",
+    "Walz, T.",
+    "Dhupar, H.S.",
+    "Suzuki, H.",
+    "Wason, I.S.",
+    "Duong Van Hoa, F."
+   ],
+   "resolution": 4.4,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P60752",
+       "key": "UniProt|P60752"
+      }
+     ],
+     "type": "Protein",
+     "description": "Lipid A export ATP-binding/permease protein MsbA"
+    }
+   ],
+   "primary_citation": {
+    "title": "New approach for membrane protein reconstitution into peptidiscs and basis for their adaptability to different proteins.",
+    "journal": "Elife",
+    "DOI": "10.7554/eLife.53530",
+    "year": "2020"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
     "tm_beta": 0,
     "source": "screen"
    }
