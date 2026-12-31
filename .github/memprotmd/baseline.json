@@ -62642,16 +62642,16 @@
    ],
    "ligands": [
     {
-     "ligand_id": "OLB",
-     "description": "(2S)-2,3-dihydroxypropyl (9Z)-octadec-9-enoate"
+     "ligand_id": "RET",
+     "description": "RETINAL"
     },
     {
      "ligand_id": "CLR",
      "description": "CHOLESTEROL"
     },
     {
-     "ligand_id": "RET",
-     "description": "RETINAL"
+     "ligand_id": "OLB",
+     "description": "(2S)-2,3-dihydroxypropyl (9Z)-octadec-9-enoate"
     }
    ],
    "primary_citation": {
@@ -66456,16 +66456,16 @@
    ],
    "ligands": [
     {
-     "ligand_id": "SO4",
-     "description": "SULFATE ION"
+     "ligand_id": "NOV",
+     "description": "NOVOBIOCIN"
     },
     {
      "ligand_id": "CL",
      "description": "CHLORIDE ION"
     },
     {
-     "ligand_id": "NOV",
-     "description": "NOVOBIOCIN"
+     "ligand_id": "SO4",
+     "description": "SULFATE ION"
     }
    ],
    "primary_citation": {
@@ -66542,28 +66542,16 @@
    "resolution": 2.85,
    "entities": [
     {
-     "chains": "G",
+     "chains": "A,B",
      "refs": [
       {
        "db": "UniProt",
-       "accession": "Q9KP76",
-       "key": "UniProt|Q9KP76"
+       "accession": "O30650",
+       "key": "UniProt|O30650"
       }
      ],
      "type": "Protein",
-     "description": "LPS export ABC transporter permease LptG"
-    },
-    {
-     "chains": "F",
-     "refs": [
-      {
-       "db": "UniProt",
-       "accession": "Q9KP75",
-       "key": "UniProt|Q9KP75"
-      }
-     ],
-     "type": "Protein",
-     "description": "FIG000988: Predicted permease"
+     "description": "ABC transporter ATP-binding protein"
     },
     {
      "chains": "C",
@@ -66578,16 +66566,28 @@
      "description": "Lipopolysaccharide export system protein LptC"
     },
     {
-     "chains": "A,B",
+     "chains": "F",
      "refs": [
       {
        "db": "UniProt",
-       "accession": "O30650",
-       "key": "UniProt|O30650"
+       "accession": "Q9KP75",
+       "key": "UniProt|Q9KP75"
       }
      ],
      "type": "Protein",
-     "description": "ABC transporter ATP-binding protein"
+     "description": "FIG000988: Predicted permease"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9KP76",
+       "key": "UniProt|Q9KP76"
+      }
+     ],
+     "type": "Protein",
+     "description": "LPS export ABC transporter permease LptG"
     }
    ],
    "ligands": [
@@ -66596,8 +66596,16 @@
      "description": "CHLORIDE ION"
     },
     {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    },
+    {
      "ligand_id": "AE3",
      "description": "2-(2-ETHOXYETHOXY)ETHANOL"
+    },
+    {
+     "ligand_id": "PG4",
+     "description": "TETRAETHYLENE GLYCOL"
     },
     {
      "ligand_id": "PEG",
@@ -66608,24 +66616,16 @@
      "description": "GLYCEROL"
     },
     {
-     "ligand_id": "PG4",
-     "description": "TETRAETHYLENE GLYCOL"
-    },
-    {
-     "ligand_id": "CA",
-     "description": "CALCIUM ION"
-    },
-    {
-     "ligand_id": "MA4",
-     "description": "CYCLOHEXYL-HEXYL-BETA-D-MALTOSIDE"
+     "ligand_id": "LMT",
+     "description": "DODECYL-BETA-D-MALTOSIDE"
     },
     {
      "ligand_id": "JU7",
      "description": "6-cyclohexylhexyl beta-D-glucopyranoside"
     },
     {
-     "ligand_id": "LMT",
-     "description": "DODECYL-BETA-D-MALTOSIDE"
+     "ligand_id": "MA4",
+     "description": "CYCLOHEXYL-HEXYL-BETA-D-MALTOSIDE"
     }
    ],
    "primary_citation": {
@@ -68008,12 +68008,12 @@
    ],
    "ligands": [
     {
-     "ligand_id": "OLC",
-     "description": "(2R)-2,3-dihydroxypropyl (9Z)-octadec-9-enoate"
-    },
-    {
      "ligand_id": "SO4",
      "description": "SULFATE ION"
+    },
+    {
+     "ligand_id": "OLC",
+     "description": "(2R)-2,3-dihydroxypropyl (9Z)-octadec-9-enoate"
     }
    ],
    "primary_citation": {
@@ -70440,12 +70440,12 @@
    ],
    "ligands": [
     {
-     "ligand_id": "E2Q",
-     "description": "6-nitro-2,3-bis(oxidanylidene)-1,4-dihydrobenzo[f]quinoxaline-7-sulfonamide"
-    },
-    {
      "ligand_id": "OLC",
      "description": "(2R)-2,3-dihydroxypropyl (9Z)-octadec-9-enoate"
+    },
+    {
+     "ligand_id": "E2Q",
+     "description": "6-nitro-2,3-bis(oxidanylidene)-1,4-dihydrobenzo[f]quinoxaline-7-sulfonamide"
     }
    ],
    "primary_citation": {
