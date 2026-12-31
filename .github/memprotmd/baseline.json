@@ -63716,6 +63716,121 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "5kmd": {
+  "ref": {
+   "title": "Structure of CavAb in complex with amlodipine",
+   "first_published": "2016-08-31",
+   "keywords": [
+    "Voltage-gated Calcium Channel",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Tang, L.",
+    "Gamal EL-Din, T.M.",
+    "Swanson, T.M.",
+    "Pryde, D.C.",
+    "Scheuer, T.",
+    "Zheng, N.",
+    "Catterall, W.A."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A8EVM5",
+       "key": "UniProt|A8EVM5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Ion transport protein"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "MC3",
+     "description": "1,2-DIMYRISTOYL-RAC-GLYCERO-3-PHOSPHOCHOLINE"
+    },
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    },
+    {
+     "ligand_id": "6UB",
+     "description": "amlodipine"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for inhibition of a voltage-gated Ca(2+) channel by Ca(2+) antagonist drugs.",
+    "journal": "Nature",
+    "DOI": "10.1038/nature19102",
+    "year": "2016"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "5kw2": {
   "ref": {
    "title": "The extra-helical binding site of GPR40 and the structural basis for allosteric agonism and incretin stimulation",
