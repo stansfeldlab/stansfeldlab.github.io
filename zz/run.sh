@@ -1,4 +1,6 @@
-R=repos/stansfeldlab/stansfeldlab.github.io
-for i in 52897908153 52897894503; do gh api "$R/actions/runs/$i/artifacts" --jq '.artifacts[]|[.id,.name,.size_in_bytes]|@tsv' | sed "s/^/RR $i /"; mkdir -p a/$i; gh run download $i -R stansfeldlab/stansfeldlab.github.io -D a/$i 2>&1 | tail -2 | sed 's/^/RR /'; done
-find a -type f -size -400k | grep -iE "log|txt|json|Energy|info" | sed 's/^/RR f /' | head -60
-for f in $(find a -name "trial*.log"); do echo "RR == $f $(wc -l < $f)"; grep -nE "rror|arn|nan|Outer|Inner|Traceback|membrane|Fmax|Potential|atom|LINCS|box|Killed|memory" "$f" | tail -45 | cut -c1-240 | sed 's/^/RR /'; done
+mkdir -p a; gh run download 52897894503 -R stansfeldlab/stansfeldlab.github.io -D a -n build-9tg4-dppc
+pip download -q --no-deps --no-binary :none: ccd2md -d w 2>/dev/null
+cat a/versions.txt | sed 's/^/RR v /'
+find a -name "*.mdp" | head -5 | sed 's/^/RR /'
+f=$(find a -name "cg-equil*.mdp" | head -1); [ -n "$f" ] && sed 's/^/RR mdp /' "$f"
+sed -n '770,900p' a/trial-stalled*.log | cut -c1-200 | sed 's/^/RR L /'
