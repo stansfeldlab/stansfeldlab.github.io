@@ -62685,6 +62685,73 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "5nec": {
+  "ref": {
+   "title": "Crystal structure of the siderophore receptor PiuD from Pseudomonas aeruginosa",
+   "first_published": "2018-02-07",
+   "keywords": [
+    "PiuD",
+    "outer membrane receptor",
+    "membrane protein"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Moynie, L.",
+    "Naismith, J.H."
+   ],
+   "resolution": 2.3,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A2R3IWM2",
+       "key": "UniProt|A0A2R3IWM2"
+      }
+     ],
+     "type": "Protein",
+     "description": "TonB-dependent siderophore receptor"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "C8E",
+     "description": "(HYDROXYETHYLOXY)TRI(ETHYLOXY)OCTANE"
+    }
+   ],
+   "primary_citation": {
+    "title": "TonB-Dependent Receptor Repertoire of Pseudomonas aeruginosa for Uptake of Siderophore-Drug Conjugates.",
+    "journal": "Antimicrob. Agents Chemother.",
+    "DOI": "10.1128/AAC.00097-18",
+    "year": "2018"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 22,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "5nkj": {
   "ref": {
    "title": "X-ray structure of the N239C mutant of GLIC",
@@ -62862,6 +62929,100 @@
     "chainID": "B",
     "type": "membrane spanning",
     "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "5v54": {
+  "ref": {
+   "title": "Crystal structure of 5-HT1B receptor in complex with methiothepin",
+   "first_published": "2018-02-07",
+   "keywords": [
+    "5-hydroxytryptamine",
+    "GPCR antagonist",
+    "OB1",
+    "ELECTRON TRANSPORT"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Yin, W.C.",
+    "Zhou, X.E.",
+    "Yang, D.",
+    "de Waal, P.",
+    "Wang, M.T.",
+    "Dai, A.",
+    "Cai, X.",
+    "Huang, C.Y.",
+    "Liu, P.",
+    "Yin, Y.",
+    "Liu, B.",
+    "Caffrey, M.",
+    "Melcher, K.",
+    "Xu, Y.",
+    "Wang, M.W.",
+    "Xu, H.E.",
+    "Jiang, Y."
+   ],
+   "resolution": 3.9,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P28222",
+       "key": "UniProt|P28222"
+      }
+     ],
+     "type": "Protein",
+     "description": "5-hydroxytryptamine receptor 1B,OB-1 fused 5-HT1b receptor,5-hydroxytryptamine receptor 1B"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "89F",
+     "description": "1-methyl-4-[(5~{S})-3-methylsulfanyl-5,6-dihydrobenzo[b][1]benzothiepin-5-yl]piperazine"
+    }
+   ],
+   "primary_citation": {
+    "title": "A common antagonistic mechanism for class A GPCRs revealed by the structure of the human 5-HT1B serotonin receptor bound to an antagonist",
+    "journal": "Cell Discov",
+    "year": "2018"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
     "tm_beta": 0,
     "source": "screen"
    }
