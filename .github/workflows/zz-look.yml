@@ -13,8 +13,8 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: '22' }
       - run: |
-          echo '["pdb_00002zw3","pdb_00001sor","pdb_00008zar"]' > memprotmd/data/snapshot/ccd2md-pictures.json
+          echo '{"pdb_00002zw3":["Cytoplasm","Extracellular","Cytoplasm"],"pdb_00001sor":["Cytoplasm","Extracellular","Cytoplasm"],"pdb_00008zar":["Extracellular","Periplasm","Cytoplasm"],"pdb_00009j3d":["Extracellular","Periplasm","Cytoplasm"],"pdb_00009j3e":["Extracellular","Periplasm","Cytoplasm"]}' > memprotmd/data/snapshot/ccd2md-pictures.json
           cp zz/shots.mjs tools/memprotmd-thumbnail/; (python3 -m http.server 8765 >/dev/null 2>&1 &)
           cd tools/memprotmd-thumbnail; npm install --no-save --ignore-scripts playwright-core@1.57.0 >/dev/null
           curl -fsSL --retry 3 https://cdn.jsdelivr.net/npm/molstar@5.13.1/build/viewer/molstar.js -o molstar.js
-          for i in 1sor 8zar; do node render.mjs ccd2md:pdb_0000$i; done; node shots.mjs
+          for i in 9j3d; do node render.mjs ccd2md:pdb_0000$i; done; node shots.mjs
