@@ -11,6 +11,7 @@ def fit(A,B):
     a,b=A.mean(0),B.mean(0); u,s,v=np.linalg.svd((A-a).T@(B-b)); d=np.sign(np.linalg.det(u@v)); r=u@np.diag([1,1,d])@v; return np.sqrt((((A-a)@r-(B-b))**2).sum(1).mean())
 T={}
 for i in('3m9i','8sjx','1sor'):
+    if not glob.glob(f'sys/**/pdb_0000{i}/ccd2md/dppc/structure.pdb',recursive=True): continue
     c=ca(glob.glob(f'sys/**/pdb_0000{i}/ccd2md/dppc/structure.pdb',recursive=True)[0]); X=[np.array([x for _,_,x in q]) for q in c]
     cen=np.mean([x.mean(0) for x in X],0); print('RR',i,'chains',[len(x) for x in X],'radius',[round(float(np.hypot(*(x.mean(0)-cen)[:2])),1) for x in X])
     up=[k for k in range(len(X)) if X[k].mean(0)[2]>cen[2]]; k=up[0]
