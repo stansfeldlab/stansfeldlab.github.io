@@ -217,15 +217,28 @@ def by_protein(prot, lip, far=15.0):
     return cKDTree(atoms).query(np.array([a[3] for a in lip]), distance_upper_bound=far)[0] < far
 
 
+def z_of(owner, z, part):
+    """Each lipid's mean z over PART of its atoms."""
+    n = owner.max() + 1
+    return np.bincount(owner[part], z[part], n) / np.maximum(1, np.bincount(owner[part], minlength=n))
+
+
 def two_bilayers(prot, lip, cid, same):
     """(each residue's bilayer centre, whether its chain is turned over, mean thickness, lipid atoms facing up)"""
     owner, z = np.array([a[0] for a in lip]), np.array([a[3][2] for a in lip])
     mean = np.bincount(owner, z) / np.maximum(1, np.bincount(owner))
-    order = np.sort(mean)
-    k = int(np.argmax(np.diff(order)))
-    if order[k + 1] - order[k] < 15:
-        raise ValueError('the two membranes are not apart')
-    high = mean[owner] > (order[k] + order[k + 1]) / 2
+    tail = np.array([a[1] == 'tail' for a in lip])
+    faces = z_of(owner, z, ~tail) > z_of(owner, z, tail)          # head above tail
+    # the leaflets that face up are far apart, one to a membrane, as are those that face down, even where the membranes
+    # touch (the junctional aquaporins)
+    top = np.zeros(len(mean), bool)
+    for way in (True, False):
+        order = np.sort(mean[faces == way])
+        k = int(np.argmax(np.diff(order))) if len(order) > 1 else 0
+        if len(order) < 2 or order[k + 1] - order[k] < 15:
+            raise ValueError('the two membranes are not apart')
+        top |= (faces == way) & (mean > (order[k] + order[k + 1]) / 2)
+    high = top[owner]
     upper, mids, thick = np.zeros(len(lip), bool), [], []
     for side in (False, True):
         part = [a for a, h in zip(lip, high) if h == side]

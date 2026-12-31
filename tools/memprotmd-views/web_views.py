@@ -513,6 +513,11 @@ def build_views(key, entry, prepared, oriented, info, deformations, system, refe
     # MemPrOD: the deformed surfaces, coloured by the change in leaflet height from the far field
     dum = np.array([xyz(l) for l in atoms(deformations) if l[17:21].strip() == 'DUM'])
     rise = curved.height(dum, bend)                       # z in a flat membrane
+    if any(bend):
+        # a tight curve (21JT: radii of 62 and 93 A) folds the far edge of MemPrOD's grid round behind the membrane, and through
+        # its centre: keep what lies near one of the two surfaces, on the side that faces the protein
+        real = (np.abs(np.abs(rise) - half) < 14) & (curved.reach(dum, bend) < 60)
+        dum, rise = dum[real], rise[real]
     dist = cKDTree(pxyz).query(dum)[0]
     changes = np.zeros(len(dum))                          # > 0: thicker
     which = np.argmin([np.abs(rise - c) for c, _ in membranes], axis=0)

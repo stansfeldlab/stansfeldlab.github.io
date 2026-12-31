@@ -43,6 +43,13 @@ def height(xyz, c):
     return _height(xyz[..., 0], _height(xyz[..., 1], xyz[..., 2], c[1]), c[0])
 
 
+def reach(xyz, c):
+    """How far round the curve points are from the protein's axis: the larger of their angles (degrees) along x and y."""
+    xyz = np.asarray(xyz, float)
+    turn = lambda a, h, k: np.degrees(np.arctan2(np.abs(k * a), 1 + k * h))
+    return np.maximum(turn(xyz[..., 1], xyz[..., 2], c[1]), turn(xyz[..., 0], _height(xyz[..., 1], xyz[..., 2], c[1]), c[0]))
+
+
 def flattened(xyz, c):
     """The points with their heights above the midplane as z: for rules written for a flat membrane."""
     out = np.array(xyz, float)

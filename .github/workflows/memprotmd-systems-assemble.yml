@@ -33,10 +33,10 @@ jobs:
           [ "$path" = .github/workflows/memprotmd-systems.yml ] || { echo "::error::run $SOURCE is $path, not MemProtMD systems"; exit 1; }
           [ "$status" = completed ] || { echo "::error::run $SOURCE is $status"; exit 1; }
           [ "$branch" = main ] || { echo "::error::run $SOURCE ran on $branch, not main"; exit 1; }
-          # the build jobs are named "build (<id>, <storage>, <membrane>[, <expect_flip>])"
+          # the build jobs are named "build (<id>, <storage>, <membrane>[, <expect_flip>])", without a storage for a new entry
           builds=$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE/jobs?per_page=100" --jq '.jobs[].name' \
-            | sed -nE 's/^build \(([0-9a-z]{4,8}), ([0-9a-z_]+), ([a-z_]+).*/\1 \2 \3/p' \
-            | jq -Rsc 'split("\n") | map(select(length > 0) | split(" ") | {id: .[0], storage: .[1], membrane: .[2]})')
+            | sed -nE -e 's/^build \(([0-9a-z]{4,8}), dppc(, .*)?\)$/\1 - dppc/p' -e 's/^build \(([0-9a-z]{4,8}), ([0-9a-z_]+), ([a-z_]+).*/\1 \2 \3/p' \
+            | jq -Rsc 'split("\n") | map(select(length > 0) | split(" ") | {id: .[0], storage: (if .[1] == "-" then "" else .[1] end), membrane: .[2]})')
           [ "$(jq length <<< "$builds")" -gt 0 ] || { echo "::error::run $SOURCE has no build jobs"; exit 1; }
           echo "builds=$builds" >> "$GITHUB_OUTPUT"
           echo "Run $SOURCE: $(jq -r '[.[].id] | unique | length' <<< "$builds") entries, $(jq length <<< "$builds") builds"
