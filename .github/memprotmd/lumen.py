@@ -94,13 +94,14 @@ def alike(a, b):
 
 
 def find(xyz, element, names, ca, chain, half):
-    """[{height index: (x, y, radius)}] and the heights: z from the bilayer's centre, HALF phosphates to centre."""
+    """[{height index: (x, y, radius)}], which of them are copies of one another (a number each) and the heights: z from the
+    bilayer's centre, HALF phosphates to centre."""
     core = half - 4
     zs = np.arange(-core, core + 0.1, RISE)
     keep = np.abs(xyz[:, 2]) < core + 6
     at, el = xyz[keep], np.asarray(element)[keep]
     if len(at) < 100:
-        return [], zs
+        return [], [], zs
     lo, hi = at.min(0) - 2, at.max(0) + 2
     gx, gy = np.arange(lo[0], hi[0], STEP), np.arange(lo[1], hi[1], STEP)
     fine, pore.STEP = pore.STEP, STEP            # enclosed() reads the grid's step
@@ -110,7 +111,7 @@ def find(xyz, element, names, ca, chain, half):
         pore.STEP = fine
     where = np.argwhere(inside)
     if not len(where):
-        return [], zs
+        return [], [], zs
     room = np.full(inside.shape, -9.0)
     room[tuple(where.T)] = pore.clearance(np.c_[gx[where[:, 0]], gy[where[:, 1]], zs[where[:, 2]]], at, np.array([pore.RADIUS.get(e, 1.85) for e in el]))
     found, taken = [], np.zeros(room.shape, bool)
@@ -148,7 +149,8 @@ def find(xyz, element, names, ca, chain, half):
                 cen[k] = (px, py, r)
         if not any(alike(cen, o) for o in found):
             found.append(cen)
-    for cen in list(found):
+    kin = list(range(len(found)))
+    for own, cen in enumerate(list(found)):
         path = np.array([[cen[k][0], cen[k][1], zs[k]] for k in sorted(cen)])
         for moved in copies(path, sets):
             new = {}
@@ -162,9 +164,16 @@ def find(xyz, element, names, ca, chain, half):
                     a, b = np.unravel_index(part.argmax(), part.shape)
                     if part[a, b] > -1:
                         new[k] = (gx[i[a]], gy[j[b]], float(part[a, b]))
-            if len(new) >= COPY_SPAN * len(zs) and not any(alike(new, o) for o in found):
+            if len(new) < COPY_SPAN * len(zs):
+                continue
+            there = next((i for i, o in enumerate(found) if alike(new, o)), None)
+            if there is None:
                 found.append(new)
-    return found, zs
+                kin.append(kin[own])
+            elif kin[there] != kin[own]:
+                old, kept = max(kin[there], kin[own]), min(kin[there], kin[own])
+                kin = [kept if v == old else v for v in kin]
+    return found, kin, zs
 
 
 def lining(cen, zs, xyz, owner, names):
@@ -227,25 +236,30 @@ def within(points, cen, zs, wall):
 
 def judge(prot, lip, half, chain):
     """(lumens, lipids to leave out, points that fill the plugs). PROT: [(name, [(atom, xyz)])], LIP: [(lipid, part, atom, xyz)],
-    both with z from the bilayer's centre. Each lumen: its numbers, 'is' (plug, pore, ask or narrow), 'at' (x, y) and 'lipids'."""
+    both with z from the bilayer's centre. Each lumen: its numbers, 'is' (plug, pore, ask or narrow), 'at' (x, y), 'lipids' and
+    'kin', the same for copies of one another, which are judged together on the median of their numbers."""
     xyz = np.array([x for _, a in prot for _, x in a], float)
     owner = np.array([i for i, (_, a) in enumerate(prot) for _ in a])
     element = [n.lstrip('0123456789')[:1] for _, a in prot for n, _ in a]
     names = [SCALE['same'].get(r, r) for r, _ in prot]
     has = [i for i, (r, a) in enumerate(prot) if 'CA' in dict(a)]
     ca = np.array([dict(prot[i][1])['CA'] for i in has], float)
-    found, zs = find(xyz, element, [names[i] for i in has], ca, [chain[i] for i in has], half)
+    found, kin, zs = find(xyz, element, [names[i] for i in has], ca, [chain[i] for i in has], half)
     if len(lip):
         mol, spot = np.array([a[0] for a in lip]), np.array([a[3] for a in lip], float)
         order = np.argsort(mol, kind='stable')
         split = np.split(order, np.flatnonzero(np.diff(mol[order])) + 1)
         reach = {tuple(o[:1]): o for o in split if (np.abs(spot[o, 2]) < half).any()}
     out, drop, fill = [], set(), []
-    for cen in found:
-        wall, share = lining(cen, zs, xyz, owner, names)
-        s = score(cen, zs, share, half)
-        kind = s and verdict(s)
-        if not kind:
+    lined = [lining(cen, zs, xyz, owner, names) for cen in found]
+    scores = [score(cen, zs, share, half) for cen, (_, share) in zip(found, lined)]
+    kinds = {}
+    for n in set(kin):
+        of = [s for s, m in zip(scores, kin) if m == n and s]
+        kinds[n] = of and verdict({k: float(np.median([s[k] for s in of])) for k in of[0]})
+    for cen, (wall, _), s, n in zip(found, lined, scores, kin):
+        kind = kinds[n]
+        if not kind or not s:
             continue
         mid = np.mean([v[:2] for v in cen.values()], axis=0)
         held = []
@@ -257,7 +271,7 @@ def judge(prot, lip, half, chain):
                     on = np.isin(np.round((p[:, 2] - zs[0]) / RISE).astype(int), list(cen))
                     if on.sum() >= 8 and within(p[on], cen, zs, wall).mean() > 0.6:
                         held.append(int(mol[o[0]]))
-        out.append(dict(s, **{'is': kind, 'at': mid.tolist(), 'lipids': len(held)}))
+        out.append(dict(s, **{'is': kind, 'at': mid.tolist(), 'lipids': len(held), 'kin': n}))
         if kind == 'pore':
             drop.update(held)
         elif kind == 'plug':
@@ -269,20 +283,11 @@ def judge(prot, lip, half, chain):
 
 
 def together(lumens):
-    """Lumens that are copies of one another as one line, with how many: [{'is', 'n', 'r', 'min', 'core', 'ring', 'lipids', 'off'}]"""
-    if not lumens:
-        return []
-    c = np.mean([v['at'] for v in lumens], axis=0) if len(lumens) > 2 else None
-    out = []
+    """Copies as one line, with how many: [{'is', 'n', 'r', 'min', 'core', 'low', 'ring', 'lipids' (in all of them)}]"""
+    groups = {}
     for v in lumens:
-        for g in out:
-            m = g[0]
-            if m['is'] == v['is'] and abs(m['r'] - v['r']) < 1 and abs(m['core'] - v['core']) < 0.2 and np.hypot(*np.subtract(m['at'], v['at'])) > 3:
-                g.append(v)
-                break
-        else:
-            out.append([v])
+        groups.setdefault(v['kin'], []).append(v)
     rank = ['plug', 'pore', 'ask', 'narrow']
-    out.sort(key=lambda g: (rank.index(g[0]['is']), -g[0]['r']))
     return [dict({k: round(float(np.median([v[k] for v in g])), 2) for k in ('r', 'min', 'core', 'low', 'ring')}, **{
-        'is': g[0]['is'], 'n': len(g), 'lipids': int(sum(v['lipids'] for v in g))}) for g in out]
+        'is': g[0]['is'], 'n': len(g), 'lipids': int(sum(v['lipids'] for v in g))})
+        for g in sorted(groups.values(), key=lambda g: (rank.index(g[0]['is']), -g[0]['r']))]
