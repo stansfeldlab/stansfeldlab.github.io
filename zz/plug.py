@@ -141,6 +141,24 @@ def look(pid):
                 for k in np.unique(w[:,2]):
                     y=w[w[:,2]==k]; j=np.argmax(c[tuple(y.T)]); cen[int(k)]=(gx[y[j,0]],gy[y[j,1]],c[tuple(y[j])])
                 found.append(cen);TT.append(T)
+        # symmetry: what one subunit has, look for at the same place in its copies
+        nown=len(found)
+        for cen in list(found):
+            ks=sorted(cen); path=np.array([[cen[k][0],cen[k][1],zs[k]+mid] for k in ks])
+            for Q,t in copies(X,cache,path):
+                y=path@Q.T+t; k=np.round((y[:,2]-mid+hc)/1.5).astype(int); new={}
+                for (px,py,_),kk in zip(y,k):
+                    if not 0<=kk<len(zs) or kk in new: continue
+                    ii=np.nonzero(np.abs(gx-px)<=2.5)[0]; jj=np.nonzero(np.abs(gy-py)<=2.5)[0]
+                    if not len(ii) or not len(jj): continue
+                    sub=c[np.ix_(ii,jj,[kk])][:,:,0]; u,v=np.unravel_index(sub.argmax(),sub.shape)
+                    if sub[u,v]>-1: new[int(kk)]=(gx[ii[u]],gy[jj[v]],float(sub[u,v]))
+                if len(new)<.6*len(zs): continue
+                def same(o):
+                    both=[q for q in new if q in o]
+                    return both and np.median([np.hypot(new[q][0]-o[q][0],new[q][1]-o[q][1])-max(2,.8*max(o[q][2],0)) for q in both])<3
+                if any(same(o) for o in found): continue
+                found.append(new);TT.append(0)
         Lz=L-np.array([0,0,mid])
         for li,cen in enumerate(found):
             prof=[];hits={}
@@ -174,6 +192,24 @@ def look(pid):
             out.append('RR %s LUM%d.%d %s'%(pid,gi+1,li+1,json.dumps(dict(T=TT[li],off=round(off,1),span=round(len(cen)/len(zs),2),prof=prof,built=int(npl),res=dict(res),nseg=len(seg)))))
         out.append('RR %s NLUM%d %d'%(pid,gi+1,len(found)))
     return out
+def copies(X,cache,path):
+    import difflib
+    if 'segs' not in cache:
+        segs=[[]];prev=None
+        for x,l in zip(X,cache['ca']):
+            if not l: continue
+            if prev is not None and (l[1]!=prev[1] or l[2]<prev[2]): segs.append([])
+            segs[-1].append((l[0],x)); prev=l
+        cache['segs']=[([a for a,_ in g],np.array([x for _,x in g])) for g in segs if len(g)>15]
+    G=cache['segs']; d=[np.median(cKDTree(x).query(path)[0]) for _,x in G]; q=int(np.argmin(d)); sq,xq=G[q]
+    for j,(sj,xj) in enumerate(G):
+        if j==q: continue
+        if len(sj)==len(sq) and sj==sq: pa=[(i,i) for i in range(len(sq))]
+        else:
+            sm=difflib.SequenceMatcher(None,sq,sj,autojunk=False); pa=[(i+k,l+k) for i,l,n in sm.get_matching_blocks() if n>=3 for k in range(n)]
+            if len(pa)<.4*len(sq): continue
+        A=xq[[i for i,_ in pa]];B=xj[[i for _,i in pa]]; Q,t=kabsch(A,B)
+        if np.sqrt(((A@Q.T+t-B)**2).sum(1).mean())<4: yield Q,t
 def experfit(pid,X,cache):
     if 'x' not in cache:
         try: exper(pid,1,X,None,None,None,None,np.zeros(2),0,15,np.arange(-15,15.1,1.5),np.full((21,NA),np.inf),cache)
