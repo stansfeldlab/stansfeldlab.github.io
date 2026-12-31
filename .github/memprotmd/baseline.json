@@ -63857,6 +63857,85 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "6jpf": {
+  "ref": {
+   "title": "Structure of atOSCA1.1 channel at 3.52A",
+   "first_published": "2019-04-10",
+   "keywords": [
+    "osca",
+    "TMEM63",
+    "ion channel",
+    "mechanosensitive",
+    "membrane protein",
+    "osmosensing",
+    "METAL TRANSPORT"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Chen, L.",
+    "Zhang, M.",
+    "Kang, Y.",
+    "Wu, J.X."
+   ],
+   "resolution": 3.52,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9XEA1",
+       "key": "UniProt|Q9XEA1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Protein OSCA1"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure of the mechanosensitive OSCA channels.",
+    "journal": "Nat. Struct. Mol. Biol.",
+    "DOI": "10.1038/s41594-018-0117-6",
+    "year": "2018"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "6k1q": {
   "ref": {
    "title": "Human endothelin receptor type-B in complex with inverse agonist IRL2500",
@@ -69308,6 +69387,105 @@
     "type": "membrane spanning",
     "tm_alpha": 0,
     "tm_beta": 8,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6qxa": {
+  "ref": {
+   "title": "Structure of membrane bound pyrophosphatase from Thermotoga maritima in complex with imidodiphosphate and N-[(2-amino-6-benzothiazolyl)methyl]-1H-indole-2-carboxamide (ATC)",
+   "first_published": "2019-04-10",
+   "keywords": [
+    "membrane-bound pyrophosphatase",
+    "inhibitor",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Vidilaseris, K.",
+    "Goldman, A."
+   ],
+   "resolution": 3.41,
+   "entities": [
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9S5X0",
+       "key": "UniProt|Q9S5X0"
+      }
+     ],
+     "type": "Protein",
+     "description": "K(+)-stimulated pyrophosphate-energized sodium pump"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "D1D",
+     "description": "(4S,5S)-1,2-DITHIANE-4,5-DIOL"
+    },
+    {
+     "ligand_id": "GQB",
+     "description": "~{N}-[(2-azanyl-3~{H}-1,3-benzothiazol-6-yl)methyl]-1~{H}-indole-2-carboxamide"
+    },
+    {
+     "ligand_id": "K",
+     "description": "POTASSIUM ION"
+    },
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    },
+    {
+     "ligand_id": "2PN",
+     "description": "IMIDODIPHOSPHORIC ACID"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Asymmetry in catalysis byThermotoga maritimamembrane-bound pyrophosphatase demonstrated by a nonphosphorus allosteric inhibitor.",
+    "journal": "Sci Adv",
+    "DOI": "10.1126/sciadv.aav7574",
+    "year": "2019"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 16,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 16,
+    "tm_beta": 0,
     "source": "screen"
    }
   ],
