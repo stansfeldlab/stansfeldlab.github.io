@@ -102,11 +102,11 @@ class T(unittest.TestCase):
         self.assertAlmostEqual(s, 0.2, 2)
         way = np.array([[0.0, 0, z] for z in np.arange(-19, 19.5, 0.75)])
         for name, radius, says in (('LEU', 2.5, True), ('LEU', 6.0, False), ('ASP', 2.5, False)):
-            got = D.predict(way, np.full(len(way), radius), [(r, np.array(dict(a)['CA']), np.mean([x for _, x in a], axis=0)) for r, a in ring(name)[0]])
+            got = D.predict(way, np.full(len(way), radius), [(r, np.array(dict(a)['CA']), np.mean([x for _, x in a], axis=0)) for r, a in ring(name, radius=9.0)[0]])
             self.assertEqual(got['dry'], says, (name, radius))
 
     def test_which_channels_have_a_pore_in_each_subunit(self):
-        for title, what in (('Structure of the human HCN1 channel', True), ('AQP1 water channel', 'subunit'), ('OmpF porin', 'subunit'), ('G protein-gated inward rectifier K+ channel GIRK2', True), ('GLIC in complex with DHA', True), ('GPCR-G protein complex', False), ('A sugar transporter', False)):
+        for title, what in (('Structure of the human HCN1 channel', True), ('AQP1 water channel', 'subunit'), ('OmpF porin', 'subunit'), ('G protein-gated inward rectifier K+ channel GIRK2', True), ('GLIC in complex with DHA', True), ('GPCR-G protein complex', False), ('Channel-forming signaling protein', True), ('A sugar transporter', False)):
             self.assertEqual(S.is_channel({'title': title}), what, title)
 
     def test_what_counts_as_a_cofactor(self):
