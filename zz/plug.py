@@ -173,12 +173,12 @@ def built(p):
     except Exception: return None
 if __name__=='__main__':
     dbl=[l.split('\t')[0] for l in open('tools/memprotmd-systems/lists/double.tsv') if 'gap junction' in l and l[:1]!='#']
-    cand=['cring:9vks']+open('zz/ids.txt').read().split()
+    cand=open('zz/ids.txt').read().split()
     from concurrent.futures import ThreadPoolExecutor
     with ThreadPoolExecutor(16) as t: ok=[x for x in t.map(built,cand) if x]
     n=collections.Counter(); ids=[]
     for x in ok:
         k,i=x.split(':')
-        if n[k]<16 and i not in dbl+ids: ids.append(i); n[k]+=1; print('RR CLASS',k,i)
+        if n[k]<9 and i not in dbl+ids: ids.append(i); n[k]+=1; print('RR CLASS',k,i)
     with ProcessPoolExecutor(4) as ex:
-        for o in ex.map(safe,ids+dbl): print('\n'.join(o),flush=True)
+        for o in ex.map(safe,ids): print('\n'.join(o),flush=True)
