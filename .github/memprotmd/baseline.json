@@ -67702,6 +67702,126 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "6mxt": {
+  "ref": {
+   "title": "Crystal structure of human beta2 adrenergic receptor bound to salmeterol and Nb71",
+   "first_published": "2018-11-14",
+   "keywords": [
+    "G protein-coupled receptor",
+    "adrenergic receptor",
+    "asthma drug",
+    "active conformation",
+    "nanobody",
+    "SIGNALING PROTEIN-HORMONE complex",
+    "membrane protein"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Masureel, M.",
+    "Zou, Y.",
+    "Picard, L.P.",
+    "van der Westhuizen, E.",
+    "Mahoney, J.P.",
+    "Rodrigues, J.P.G.L.M.",
+    "Mildorf, T.J.",
+    "Dror, R.O.",
+    "Shaw, D.E.",
+    "Bouvier, M.",
+    "Pardon, E.",
+    "Steyaert, J.",
+    "Sunahara, R.K.",
+    "Weis, W.I.",
+    "Zhang, C.",
+    "Kobilka, B.K."
+   ],
+   "resolution": 2.95934213525,
+   "entities": [
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "nanobody Nb71"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P00720",
+       "key": "UniProt|P00720"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P07550",
+       "key": "UniProt|P07550"
+      }
+     ],
+     "type": "Protein",
+     "description": "Endolysin, Beta-2 adrenergic receptor chimera"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "K5Y",
+     "description": "salmeterol"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "NI",
+     "description": "NICKEL (II) ION"
+    },
+    {
+     "ligand_id": "OLC",
+     "description": "(2R)-2,3-dihydroxypropyl (9Z)-octadec-9-enoate"
+    },
+    {
+     "ligand_id": "HTO",
+     "description": "HEPTANE-1,2,3-TRIOL"
+    },
+    {
+     "ligand_id": "OLA",
+     "description": "OLEIC ACID"
+    },
+    {
+     "ligand_id": "P33",
+     "description": "3,6,9,12,15,18-HEXAOXAICOSANE-1,20-DIOL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into binding specificity, efficacy and bias of a beta2AR partial agonist.",
+    "journal": "Nat. Chem. Biol.",
+    "DOI": "10.1038/s41589-018-0145-x",
+    "year": "2018"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "6myo": {
   "ref": {
    "title": "Avian mitochondrial complex II with flutolanyl bound",
