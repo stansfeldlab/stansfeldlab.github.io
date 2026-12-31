@@ -64231,6 +64231,79 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "6pzt": {
+  "ref": {
+   "title": "cryo-EM structure of human NKCC1",
+   "first_published": "2020-03-25",
+   "keywords": [
+    "NKCC1",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Cao, E.",
+    "Wang, Q.",
+    "Yang, X."
+   ],
+   "resolution": 3.46,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P55011",
+       "key": "UniProt|P55011"
+      }
+     ],
+     "type": "Protein",
+     "description": "Solute carrier family 12 member 2"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure of the human cation-chloride cotransporter NKCC1 determined by single-particle electron cryo-microscopy.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-020-14790-3",
+    "year": "2020"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "6r72": {
   "ref": {
    "title": "Crystal structure of BmrA-E504A in an outward-facing conformation",
@@ -66688,6 +66761,147 @@
    }
   ],
   "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6uun": {
+  "ref": {
+   "title": "CryoEM Structure of the active Adrenomedullin 1 receptor G protein complex with adrenomedullin peptide",
+   "first_published": "2020-03-25",
+   "keywords": [
+    "GPCR",
+    "adrenomedullin receptor complex",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Belousoff, M.J.",
+    "Liang, Y.L.",
+    "Sexton, P.",
+    "Danev, R."
+   ],
+   "resolution": 3.0,
+   "entities": [
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q16602",
+       "key": "UniProt|Q16602"
+      }
+     ],
+     "type": "Protein",
+     "description": "Calcitonin gene-related peptide type 1 receptor"
+    },
+    {
+     "chains": "P",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P35318",
+       "key": "UniProt|P35318"
+      }
+     ],
+     "type": "Protein",
+     "description": "ADM"
+    },
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "Nanobody 35"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O60895",
+       "key": "UniProt|O60895"
+      }
+     ],
+     "type": "Protein",
+     "description": "Receptor activity-modifying protein 2"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P63092",
+       "key": "UniProt|P63092"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(s) subunit alpha isoforms short"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure and Dynamics of Adrenomedullin Receptors AM1and AM2Reveal Key Mechanisms in the Control of Receptor Phenotype by Receptor Activity-Modifying Proteins.",
+    "journal": "Acs Pharmacol Transl Sci",
+    "DOI": "10.1021/acsptsci.9b00080",
+    "year": "2020"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
