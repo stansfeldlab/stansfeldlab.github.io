@@ -343,7 +343,7 @@ def table(system, author_map, full, way=True, channel=False, bend=(0.0, 0.0), do
     return out
 
 
-def way_through(prot, lip, mid, cid, num, same, tm, channel):
+def way_through(prot, lip, mid, cid, num, same, tm, channel, plugs=()):
     """The permeation path (pore.py): its radius at each height, its narrowest point and the residues that line it
     there. For any protein when water could nearly pass; for a channel (is_channel) also when it is shut. A selectivity
     filter can be narrower than water even when the channel is open, so it is reported apart and does not decide
@@ -354,7 +354,10 @@ def way_through(prot, lip, mid, cid, num, same, tm, channel):
              np.array([(x[0], x[1], x[2] - mid) for *_, x in lip]), [a[2][0] for a in lip], 19.0)
     w = pore.widest(*parts)
     if channel and (not w or w['min'] < WAY):
-        w = pore.widest(*parts, axis=ring(prot, mid, cid, same, tm))
+        # the shut pore of a ring of subunits is in its middle, unless a plug is (lumen.py): then each subunit has its own
+        axis = ring(prot, mid, cid, same, tm)
+        if axis is None or not any(np.hypot(*np.subtract(p, axis)) < 8 for p in plugs):
+            w = pore.widest(*parts, axis=axis)
     if not w:
         return None
     way, room = np.array(w['path']), np.array(w['room'])
