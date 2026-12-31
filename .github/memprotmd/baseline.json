@@ -62623,6 +62623,68 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "5mzs": {
+  "ref": {
+   "title": "Crystal structure of the ferric enterobactin receptor (PfeA) mutant (R480A_Q482A) from Pseudomonas aeruginosa",
+   "first_published": "2018-02-14",
+   "keywords": [
+    "PfeA",
+    "PA2688",
+    "outer membrane receptor",
+    "membrane protein"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Moynie, L.",
+    "Naismith, J.H."
+   ],
+   "resolution": 2.67,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q05098",
+       "key": "UniProt|Q05098"
+      }
+     ],
+     "type": "Protein",
+     "description": "Ferric enterobactin receptor"
+    }
+   ],
+   "primary_citation": {
+    "title": "The complex of ferric-enterobactin with its transporter from Pseudomonas aeruginosa suggests a two-site model.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-019-11508-y",
+    "year": "2019"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 22,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "5nkj": {
   "ref": {
    "title": "X-ray structure of the N239C mutant of GLIC",
@@ -62889,6 +62951,80 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "5yhf": {
+  "ref": {
+   "title": "Crystal structure of SecDF in Super-membrane-facing form",
+   "first_published": "2018-02-14",
+   "keywords": [
+    "MEMBRANE PROTEIN",
+    "beta barrel",
+    "TRANSPORT PROTEIN",
+    "MOTOR PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Tanaka, Y.",
+    "Tsukazaki, T.",
+    "Yoshikaie, K.",
+    "Furukawa, A."
+   ],
+   "resolution": 2.8,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q5SKE6",
+       "key": "UniProt|Q5SKE6"
+      }
+     ],
+     "type": "Protein",
+     "description": "Protein translocase subunit SecDF"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PEG",
+     "description": "DI(HYDROXYETHYL)ETHER"
+    },
+    {
+     "ligand_id": "OLC",
+     "description": "(2R)-2,3-dihydroxypropyl (9Z)-octadec-9-enoate"
+    }
+   ],
+   "primary_citation": {
+    "title": "Remote Coupled Drastic beta-Barrel to beta-Sheet Transition of the Protein Translocation Motor.",
+    "journal": "Structure",
+    "DOI": "10.1016/j.str.2018.01.002",
+    "year": "2018"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
     "tm_beta": 0,
     "source": "screen"
    }
