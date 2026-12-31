@@ -14,5 +14,4 @@ jobs:
         with: { python-version: '3.13' }
       - run: |
           pip install -q numpy==2.5.3 scipy==1.18.1 mdtraj==1.11.2 pyyaml==6.0.3
-          python .github/memprotmd/test_snapshot.py 2>&1 | grep -vE "Resource|json.load|js = open" | sed 's/^/RR T /'
-          python zz/site.py 6nsk 9vks 28mc 9g49 35vc 7vcf 8y8w
+          python zz/simlook.py 5era 1bl8 6wbf 2oau
