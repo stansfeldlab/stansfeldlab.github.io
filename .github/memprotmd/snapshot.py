@@ -346,7 +346,7 @@ def table(system, author_map, full, way=True, channel=False, bend=(0.0, 0.0), do
     return out
 
 
-def way_through(prot, lip, mid, cid, num, same, tm, channel, plugs=()):
+def way_through(prot, lip, mid, cid, num, same, tm, channel):
     """The permeation path (pore.py): its radius at each height, its narrowest point and the residues that line it
     there. For any protein when water could nearly pass; for a channel (is_channel) also when it is shut. A selectivity
     filter can be narrower than water even when the channel is open, so it is reported apart and does not decide
@@ -357,7 +357,7 @@ def way_through(prot, lip, mid, cid, num, same, tm, channel, plugs=()):
              np.array([(x[0], x[1], x[2] - mid) for *_, x in lip]), [a[2][0] for a in lip], 19.0)
     if channel:
         # the gates of some channels are at the membrane's edge or just past it (KcsA's is), so go on a little
-        w = channel_way(prot, (*parts[:4], 26.0), owner, mid, cid, same, tm, channel, plugs) or channel_way(prot, parts, owner, mid, cid, same, tm, channel, plugs)
+        w = channel_way(prot, (*parts[:4], 26.0), owner, mid, cid, same, tm, channel) or channel_way(prot, parts, owner, mid, cid, same, tm, channel)
     else:
         w = pore.widest(*parts)
     if not w:
@@ -515,11 +515,12 @@ def nearest_way(parts, axis, reaches, gain, lowest=pore.LOWEST):
     return best
 
 
-def channel_way(prot, parts, owner, mid, cid, same, tm, channel, plugs):
+def channel_way(prot, parts, owner, mid, cid, same, tm, channel):
     """The path through a channel. The widest way across is often not the pore but a gap beside it: behind a selectivity
     filter, through a voltage sensor or between subunits. So the pore's place is settled first. It is on the axis the
     subunits turn about (symmetry), or in the middle of a potassium filter or ring of subunits that are not alike. In
-    families whose subunits each have a pore (SUBUNIT), or with a plug in the middle, it is in the middle of a subunit."""
+    families whose subunits each have a pore (SUBUNIT) it is in the middle of a subunit. A greasy middle that would suit
+    lipid is no reason to look elsewhere: the closed pores of sodium and TRP channels are greasy."""
     each = channel == 'subunit'
     if not each:
         turn, hit = symmetry(prot, mid, cid, tm), filter_places(prot, mid, cid)
@@ -535,10 +536,8 @@ def channel_way(prot, parts, owner, mid, cid, same, tm, channel, plugs):
             if axis is None or (w and np.ptp(line, axis=0).max() < 10 and np.hypot(*(np.median(line, axis=0) - np.median(middle, axis=0))) < 12):
                 return w
         if axis is not None:
-            if not any(np.hypot(*np.subtract(p, axis[:2])) < 8 for p in plugs):
-                # lipid on the axis is there because the system was built with it: the protein alone says how wide the pore is
-                return nearest_way((*parts[:2], np.zeros((0, 3)), [], parts[4]), axis, reaches, 0.5, -1.7)
-            each = True
+            # lipid on the axis is there because the system was built with it: the protein alone says how wide the pore is
+            return nearest_way((*parts[:2], np.zeros((0, 3)), [], parts[4]), axis, reaches, 0.5, -1.7)
     if each:                          # the chain with most of its residues in the membrane
         ca = [(cid[i], np.subtract(dict(a)['CA'], (0, 0, mid))) for i, (_, a) in enumerate(prot) if 'CA' in dict(a)]
         inside = collections.Counter(c for c, x in ca if abs(x[2]) < 15 and c in tm)
@@ -579,7 +578,7 @@ NOT_CHANNEL = re.compile(r'metabotropic|muscarinic|channel(ing|ling)|atpase|\bg[
 
 
 # families whose subunits each have a pore of their own
-SUBUNIT = re.compile(r'aquaporin|aquaglyceroporin|porin\b|\baqp|ammoni|\bamt|rhesus|urea|formate|nitrite|\bclc|chloride channel protein|slac\d|slah\d|\btric\b|trimeric intracellular|'
+SUBUNIT = re.compile(r'aquaporin|aquaglyceroporin|porin\b|\baqp|ammoni|\bamt|acetate|rhesus|urea|formate|nitrite|\bclc|chloride channel protein|slac\d|slah\d|\btric\b|trimeric intracellular|'
                      r'fluoride|\bfluc\b|otopetrin|\botop|tmem16|anoctamin|osca|tmem63|voltage.depend[ae]nt anion|\bvdac|proton channel|hydrogen channel|\bhv1', re.I)
 
 
