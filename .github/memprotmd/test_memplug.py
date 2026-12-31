@@ -72,6 +72,12 @@ class T(unittest.TestCase):
         for no in ('CHOLESTEROL HEMISUCCINATE', 'OLEIC ACID', 'UBIQUINONE-10', 'DODECYL-BETA-D-MALTOSIDE', 'CARDIOLIPIN'):
             self.assertFalse(M.COFACTOR.search(no), no)
 
+    def test_tails_are_not_rings(self):
+        chain = [('C', (1.25 * i, 0.9 * (i % 2), 0.0)) for i in range(8)]
+        ring = [('C', (1.4 * math.cos(i * math.pi / 3), 1.4 * math.sin(i * math.pi / 3), 0.0)) for i in range(6)]
+        self.assertGreaterEqual(M.tail(chain), 7)
+        self.assertEqual(M.tail(ring), 0)
+
     def test_two_bilayers(self):
         heads = np.array([-55.0, -15] * 20 + [15.0, 55] * 20)
         up = np.array([False, True] * 40)
