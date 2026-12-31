@@ -88,7 +88,7 @@ on:
         description: "Turn lipid in a channel's pore into water, and put lipid in an empty greasy plug, before the coarse-grained run (lumenfill.py)"
         type: boolean
         required: false
-        default: false
+        default: true
 permissions:
   contents: read
   actions: read
@@ -112,7 +112,6 @@ jobs:
             memprotmd/data/entries
             memprotmd/data/index.json
             memprotmd/data/entries.tsv
-            memprotmd/data/lumens
           sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v5
         with:
@@ -135,7 +134,6 @@ jobs:
           BARREL_IDS: ${{ inputs.barrel_ids }}
           ONLY: ${{ inputs.membranes == 'physiological' }}
           WEEKLY: ${{ inputs.weekly_run_id }}
-          LUMENS: ${{ inputs.lumens }}
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
@@ -146,10 +144,6 @@ jobs:
           for id in $ids; do [[ "$id" =~ ^[1-9][0-9a-z]{3}$ ]] || { echo "::error::invalid PDB ID $id"; exit 1; }; done
           [ "$(echo "$ids" | wc -l)" -le 20 ] || { echo "::error::at most 20 IDs per run"; exit 1; }
           mkdir -p plan
-          # what MemPlug says of each entry decides what may be changed: nothing where it has not been looked at yet
-          if [ "$LUMENS" = true ]; then
-            for id in $ids; do python3 -I tools/memprotmd-systems/lumenfill.py --rules "memprotmd/data/lumens/pdb_0000$id.json" > "plan/$id-lumens.json"; echo "$id lumens: $(cat "plan/$id-lumens.json")"; done
-          fi
           [ "$ONLY" != true ] || [ "$READY_SOURCE" = oxford ] || { echo "::error::membranes 'physiological' is for published entries: leave ready_source and weekly_run_id as they are"; exit 1; }
           if [ -n "$WEEKLY" ]; then       # the accepted poses: plan/pose/<id>/, with the weekly check's decision
             [[ "$WEEKLY" =~ ^[0-9]+$ ]] && [ "$READY_SOURCE" = cif ] || { echo "::error::weekly_run_id is a run number, with ready_source cif"; exit 1; }
@@ -383,6 +377,17 @@ jobs:
           printf '%s\t%s\t%s\n' "$cif" "$(stat -c %s "$ID-deposited.cif")" "$(sha256sum "$ID-deposited.cif" | cut -d' ' -f1)" >> source.tsv
           python -I "$GITHUB_WORKSPACE/tools/ccd2md-test/prepare_ready.py" "$ID-ready.pdb" "$ID-prepared.pdb" prepare.json "$ID"
 
+      # apart from CCD2MD's packages; without its answer the system is built as Insane4MemPrO makes it
+      - name: See what the deposited structure says of the protein's pores and plugs
+        if: inputs.lumens
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          /usr/bin/python3 -m venv "$RUNNER_TEMP/look"
+          "$RUNNER_TEMP/look/bin/pip" install -q numpy scipy mdtraj==1.11.2 pyyaml==6.0.3 gemmi==0.7.5
+          cd "work/$ID"
+          "$RUNNER_TEMP/look/bin/python" -I "$GITHUB_WORKSPACE/tools/memprotmd-systems/lumenfill.py" --look "$ID-prepared.pdb" "$ID-deposited.cif" lumenfill-rules.json
+
       - name: Run CCD2MD
         env:
           PATIENT: ${{ inputs.patient }}
@@ -401,11 +406,11 @@ jobs:
           echo "$ID: $(jq -r .residues prepare.json) residues, at most $LIMIT minutes an attempt"
           mem="-mem $(python -I "$GITHUB_WORKSPACE/tools/memprotmd-systems/membrane_args.py" "$MEMBRANE" $DOUBLE)"
           if [ "$LUMENS" = true ]; then
-            export LUMENFILL_RULES; LUMENFILL_RULES=$(cat "$GITHUB_WORKSPACE/plan/$ID-lumens.json")
+            [ ! -s lumenfill-rules.json ] || export LUMENFILL_RULES="$PWD/lumenfill-rules.json"
             export LUMENFILL_PROTEIN="$PWD/$ID-prepared.pdb" LUMENFILL_REPORT="$PWD/lumenfill.json"
           fi
           keep() { find . -mindepth 1 -maxdepth 1 ! -name "$ID-ready.pdb" ! -name "$ID-prepared.pdb" ! -name "$ID-deposited.cif" \
-                     ! -name source.tsv ! -name prepare.json ! -name command.txt ! -name 'trial-*.log' ! -name 'sidecheck-*.json' \
+                     ! -name source.tsv ! -name prepare.json ! -name lumenfill-rules.json ! -name command.txt ! -name 'trial-*.log' ! -name 'sidecheck-*.json' \
                      ! -name 'crosscheck-*.json' ! -name 'posecheck-*.json' \
                      ! -name snapshot.pdb -exec rm -rf {} +; }
           # A build that fills the disk takes the runner down with it, and its log. Every 10 minutes note the space left
