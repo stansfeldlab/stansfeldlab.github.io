@@ -5,10 +5,12 @@ import { secondary } from '../../memprotmd/dssp.mjs';
 import fs from 'node:fs/promises';
 
 // Use the simulation folder's exact basename before "_default_dppc"; or s3:<entry ID> for an entry with no MemProtMD
-// simulation yet (a baseline entry), drawn from its CCD2MD DPPC system in the memprotmd-data bucket.
+// simulation yet (a baseline entry), drawn from its CCD2MD DPPC system in the memprotmd-data bucket; or ccd2md:<entry ID>,
+// the same picture under a name of its own, for an entry shown by its CCD2MD system whether simulated or not.
 const arg = process.argv[2] ?? '';
-const fromS3 = arg.startsWith('s3:');
-const storageId = fromS3 ? arg.slice(3) : arg;
+const own = arg.startsWith('ccd2md:');
+const fromS3 = own || arg.startsWith('s3:');
+const storageId = fromS3 ? arg.slice(arg.indexOf(':') + 1) : arg;
 if (fromS3 ? !/^pdb_[a-z0-9]{8}$/.test(storageId) : !/^(?:[a-z0-9]{4}|pdb_[a-z0-9]{8})$/.test(storageId)) {
   throw Error('Expected a lowercase Oxford storage ID, e.g. 7aky or pdb_00007aky, or s3:pdb_00007aky');
 }
@@ -44,7 +46,7 @@ if (fromS3) {
   const composition = entry.ok ? (await entry.json()).sim?.composition : {};
   names = Object.keys(composition ?? {});
 }
-let { pdb, ss } = prepare(source);
+let { pdb, ss } = prepare(source, !fromS3);
 if (!/^ATOM  /m.test(pdb)) throw Error('Snapshot has no protein atom records');
 // no helix and strand records (a CCD2MD system): work them out from the coordinates, as the 3D view does
 if (!ss.h.length && !ss.s.length) ss = secondary(pdb);
@@ -85,5 +87,5 @@ try {
     return image;
   },{scene,imageSize});
   if (!image.startsWith('data:image/jpeg;base64,')) throw Error('Expected JPEG output');
-  await fs.writeFile(`${storageId}-molstar.jpg`, Buffer.from(image.split(',')[1], 'base64'));
+  await fs.writeFile(`${storageId}${own ? '-ccd2md' : ''}-molstar.jpg`, Buffer.from(image.split(',')[1], 'base64'));
 } finally { await browser.close(); }

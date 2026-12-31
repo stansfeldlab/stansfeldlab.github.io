@@ -12,6 +12,8 @@ class BackfillTest(unittest.TestCase):
     def test_names_use_the_site_storage_id(self):
         for storage_id in ("10nl", "pdb_000010nl", "pdb_12345678"):
             self.assertEqual(names_for(storage_id), [storage_id + "-molstar.jpg"])
+        self.assertEqual(names_for("s3:pdb_000010nl"), ["pdb_000010nl-molstar.jpg"])
+        self.assertEqual(names_for("ccd2md:pdb_000010nl"), ["pdb_000010nl-ccd2md-molstar.jpg"])
         with self.assertRaises(ValueError):
             names_for("../10nl")
 

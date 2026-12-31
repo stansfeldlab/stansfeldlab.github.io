@@ -15,14 +15,16 @@ from pathlib import Path
 BUCKET = "memprotmd-data"
 PREFIX = "databases/PDB/thumbs/"
 PUBLIC_URL = f"https://{BUCKET}.s3.eu-north-1.amazonaws.com/"
-# an Oxford storage ID, or s3:<entry ID> for a baseline entry drawn from its CCD2MD DPPC system (render.mjs)
-STORAGE_ID = re.compile(r"(?:[a-z0-9]{4}|pdb_[a-z0-9]{8}|s3:pdb_[a-z0-9]{8})")
+# an Oxford storage ID, or s3:<entry ID> for a baseline entry drawn from its CCD2MD DPPC system (render.mjs), or
+# ccd2md:<entry ID> for the same picture as <entry ID>-ccd2md-molstar.jpg
+STORAGE_ID = re.compile(r"(?:[a-z0-9]{4}|pdb_[a-z0-9]{8}|(?:s3|ccd2md):pdb_[a-z0-9]{8})")
 
 
 def names_for(storage_id):
     if not STORAGE_ID.fullmatch(storage_id):
         raise ValueError(f"Invalid storage ID: {storage_id}")
-    return [f"{storage_id.removeprefix('s3:')}-molstar.jpg"]
+    own = "-ccd2md" if storage_id.startswith("ccd2md:") else ""
+    return [f"{storage_id.split(':')[-1]}{own}-molstar.jpg"]
 
 
 def existing_names(names):
@@ -44,7 +46,7 @@ def publish_missing(storage_id, temp_dir, replace=False):
         return 0
 
     image = Path(names[0])
-    published = temp_dir / f"{storage_id.removeprefix('s3:')}-published.jpg"
+    published = temp_dir / f"{storage_id.split(':')[-1]}-published.jpg"
     count = 0
     try:
         subprocess.run(["node", "render.mjs", storage_id], check=True)

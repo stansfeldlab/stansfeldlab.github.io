@@ -135,6 +135,20 @@ class T(unittest.TestCase):
         self.assertEqual(got['shape'], {'curved': ['p1'], 'double': ['s1']})
         self.assertEqual((got['both'], got['pore']['wide']), (['s1', 's2'], ['p2']))
 
+    def test_pictures_of_ccd2md_systems(self):
+        shapes = {'double': ['simulated', 'waiting'], 'curved': ['bent', 'bent_simulated']}
+        with tempfile.TemporaryDirectory() as d:
+            here = os.getcwd()
+            os.chdir(d)
+            try:
+                S.write_pictures(d, ['waiting', 'bent'], shapes, lambda p: p != 'bent')
+                with open('ccd2md-pictures.json') as f:
+                    self.assertEqual(json.load(f), ['simulated', 'waiting'])
+                with open('missing-pictures.txt') as f:
+                    self.assertEqual(f.read(), 'ccd2md:bent\n')
+            finally:
+                os.chdir(here)
+
     def test_out_of_range(self):
         with self.assertRaises(ValueError):
             S.pack([500.0])

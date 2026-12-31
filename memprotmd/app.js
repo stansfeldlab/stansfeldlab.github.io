@@ -71,21 +71,25 @@
   function legacyImgUrl(kind, a) {
     var p = a.split('/');
     if (kind === 'pdb100') return pdbThumb(a);
-    if (kind === 'pdbhero' || kind === 'pdbtile') return pdbThumb(a);
+    if (kind === 'pdbhero' || kind === 'pdbtile' || kind === 'pdbsim') return pdbThumb(a);
     if (kind === 'col100') return colThumb(p[0], p.slice(1).join('/'));
     if (kind === 'colhero') return colThumb(p[0], p.slice(1).join('/'));
     if (kind === 'sim') return CFG.remoteImages === false ? null : simBase(p[0]) + 'images/' + p[1] + '.jpg';
     return null;
   }
+  /* entries drawn from their CCD2MD system even where there is a simulation: those built in two membranes, and those
+     without a simulation in a curved one (data/snapshot/ccd2md-pictures.json, from snapshot.py) */
+  var CPIC = {};
   function molstarThumb(kind, a) {
     if (CFG.remoteImages === false) return null;
-    var id;
+    var id, T = 'https://memprotmd-data.s3.eu-north-1.amazonaws.com/databases/PDB/thumbs/';
+    if (kind === 'pdbsim') return T + oxId(a) + '-molstar.jpg';      /* the simulation's own */
     if (kind === 'pdb100' || kind === 'pdbhero' || kind === 'pdbtile') id = a;
     else if (kind === 'col100' || kind === 'colhero') {
       var slash = a.indexOf('/'), db = a.slice(0, slash), acc = a.slice(slash + 1);
       if (DERIVED[db] || kind === 'col100') id = sample(db, acc);
     }
-    return id ? 'https://memprotmd-data.s3.eu-north-1.amazonaws.com/databases/PDB/thumbs/' + oxId(id) + '-molstar.jpg' : null;
+    return !id ? null : T + (CPIC[id] ? id + '-ccd2md' : oxId(id)) + '-molstar.jpg';
   }
   function imgUrl(kind, a) { return molstarThumb(kind, a) || legacyImgUrl(kind, a); }
   function legacyAttr(kind, a) {
@@ -212,7 +216,8 @@
   /* ---------- data ---------- */
   function load() {
     var orient = getJSON('data/orientation.json').then(function (o) { AUTOFLIP = o.flip || {}; }).catch(function () {});
-    return Promise.all([getJSON('data/index.json'), orient]).then(function (r) { var d = r[0];
+    var pics = getJSON('data/snapshot/ccd2md-pictures.json').then(function (l) { l.forEach(function (k) { CPIC[k] = 1; }); }).catch(function () {});
+    return Promise.all([getJSON('data/index.json'), orient, pics]).then(function (r) { var d = r[0];
       DB = d; ORGS = d.orgs || []; (d.noThumb || []).forEach(function (k) { NOT[k] = 1; }); (d.noGroupThumb || []).forEach(function (k) { NOG[k] = 1; });
       d.pdb.forEach(function (r) { byId[r[0]] = r; });
       (d.shortFiles || '').split(' ').forEach(function (c) { if (c) OXF['pdb_0000' + c] = c; });
@@ -2045,7 +2050,7 @@
          helices and strands, contacts, experimental overlay and binding sites apply unchanged. A baseline entry has no
          snapshot: its helices and strands come from the first system opened, and apply to the others the same way. */
       var ss = m.srcMain && m.srcMain.ss;
-      if (!hasSS(ss)) ss = m.sysSS || (m.sysSS = molSecondary(t, true));
+      if (!hasSS(ss) || CPIC[m.pdb]) ss = m.sysSS || (m.sysSS = molSecondary(t, true));
       return Promise.all([ss, molFile(t)]).then(function (r) {
         return { url: r[1].url, format: r[1].format, blob: true, ss: r[0], sys: d, chains: protChains(t) };
       });
@@ -3146,9 +3151,10 @@
   }
   /* a baseline entry has no MemProtMD snapshot: open on its CCD2MD DPPC system (else the first system it has),
      with the PDB structure kept as the main source for anything that needs one */
-  /* a snapshot that breaks off, or shows no bilayer (7ZM7, 9QP4): open on the CCD2MD system instead, if there is one */
+  /* a snapshot that breaks off, or shows no bilayer (7ZM7, 9QP4), or a protein that crosses two membranes, simulated in one:
+     open on the CCD2MD system instead, if there is one */
   function simSource(m, pdb, base) {
-    return molSource(pdb, base).then(function (main) { return main.geom ? main : pendingSource(m, pdb, main); });
+    return molSource(pdb, base).then(function (main) { return main.geom && !CPIC[pdb] ? main : pendingSource(m, pdb, main); });
   }
   function pendingSource(m, pdb, sim) {
     var main = sim || { url: 'https://models.rcsb.org/' + pdbCode(pdb) + '.bcif', format: 'bcif', rcsb: true, chains: null };
@@ -3277,7 +3283,7 @@
           (selc ? '<dl class="facts"><dt>Placement</dt><dd>' + esc(sentence(selc.type.toUpperCase())) + '</dd><dt>Membrane-spanning helices</dt><dd>' + selc.tm_alpha + '</dd><dt>Membrane-spanning strands</dt><dd>' + selc.tm_beta + '</dd>' + (snap ? '' : '<dt>Lipid-facing elements</dt><dd>' + (selc.tm_alpha_lipid + selc.tm_beta_lipid) + '</dd>') + '</dl>' +
             '<div id="chain-view" class="stack"><p class="muted">Loading the chain analysis…</p></div>' : '<p class="small muted">Choose a chain for its membrane placement, topology and contacts along its sequence.</p>')) + '</section>' +
           (snap ? snapPlacement(snap) + snapPore(snap, fl) : '') +
-          '<section class="panel stack" id="dyn" hidden><h2>Coarse-grained Molecular Dynamics Simulation</h2><div class="well herowell dyn-well"><img class="heroimg' + (fl ? ' flipped' : '') + '" src="' + (imgUrl('pdbhero', pdb) || PH) + '"' + fbAttr('pdbhero', pdb) + ' alt="" onerror="mpmFb(this)">' +
+          '<section class="panel stack" id="dyn" hidden><h2>Coarse-grained Molecular Dynamics Simulation</h2><div class="well herowell dyn-well"><img class="heroimg' + (fl ? ' flipped' : '') + '" src="' + (imgUrl('pdbsim', pdb) || PH) + '"' + fbAttr('pdbsim', pdb) + ' alt="" onerror="mpmFb(this)">' +
           '<button type="button" class="btn mol-open" id="dyn-open"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4v12l10-6z" fill="currentColor"/></svg>Play the simulation</button></div>' +
           '<div class="btns dyn-ctl" hidden><button type="button" class="btn ghost" id="dyn-play">Pause</button></div><p class="small muted dyn-status"></p></section>' +
         (pend ? pendingFiles() : '<section class="panel stack"><h2>Downloads</h2><p class="small muted">Files are served from file storage. Licensed under Creative Commons Attribution 4.0.</p><div class="files">' + FILES.map(function (g) {

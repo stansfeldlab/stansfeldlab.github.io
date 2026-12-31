@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       storage_id:
-        description: Oxford simulation folder ID (for example 7aky), or s3:<entry ID> (s3:pdb_000021gk) to draw an entry with no simulation from its CCD2MD DPPC system
+        description: Oxford simulation folder ID (for example 7aky), or s3:<entry ID> (s3:pdb_000021gk) to draw an entry with no simulation from its CCD2MD DPPC system, or ccd2md:<entry ID> (several, separated by spaces) for the picture of an entry shown by its CCD2MD system (two membranes)
         required: true
         type: string
       replace:
@@ -108,5 +108,5 @@ jobs:
       - name: Render, publish, and verify batch
         working-directory: tools/memprotmd-thumbnail
         run: |
-          if [[ ! "$STORAGE_IDS" =~ ^([a-z0-9]{4}|pdb_[a-z0-9]{8}|s3:pdb_[a-z0-9]{8})$ ]]; then exit 2; fi
+          if [[ ! "$STORAGE_IDS" =~ ^([a-z0-9]{4}|pdb_[a-z0-9]{8}|s3:pdb_[a-z0-9]{8}|ccd2md:pdb_[a-z0-9]{8}( ccd2md:pdb_[a-z0-9]{8}){0,39})$ ]]; then exit 2; fi
           python backfill.py
