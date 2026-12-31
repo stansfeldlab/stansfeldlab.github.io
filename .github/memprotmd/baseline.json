@@ -64443,6 +64443,79 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "6cc4": {
+  "ref": {
+   "title": "Structure of MurJ from Escherichia coli",
+   "first_published": "2018-06-27",
+   "keywords": [
+    "Lipid II flippase",
+    "MOP superfamily",
+    "Peptidoglycan synthesis",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Zheng, S.",
+    "Kruse, A.C."
+   ],
+   "resolution": 3.5,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABE7",
+       "key": "UniProt|P0ABE7"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P0AF16",
+       "key": "UniProt|P0AF16"
+      }
+     ],
+     "type": "Protein",
+     "description": "soluble cytochrome b562, lipid II flippase MurJ chimera"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PO4",
+     "description": "PHOSPHATE ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure and mutagenic analysis of the lipid II flippase MurJ fromEscherichia coli.",
+    "journal": "Proc. Natl. Acad. Sci. U.S.A.",
+    "DOI": "10.1073/pnas.1802192115",
+    "year": "2018"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 14,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "6cd2": {
   "ref": {
    "title": "Crystal structure of the PapC usher bound to the chaperone-adhesin PapD-PapG",
