@@ -1,10 +1,17 @@
-import urllib.request,gzip,json
-B='https://memprotmd-data.s3.eu-north-1.amazonaws.com/pdb/pdb_0000%s/'
-def rd(u):
-    try:
-        b=urllib.request.urlopen(u,timeout=60).read(); return (gzip.decompress(b) if b[:2]==b'\x1f\x8b' else b).decode('utf-8','replace')
-    except Exception as e: return 'ERR %s'%e
-for i in ('9w7x','9wxv','9o1m','9dwt','6s3k','21jt'):
-    t=rd(B%i+'mempro/info_rank_1.txt')
-    print('RR',i,'energy',[l for l in t.splitlines() if 'Potential Energy' in l or 'Curvature' in l or 'Membrane Thickness' in l][:6])
-    print('RR',i,'pose',rd(B%i+'ccd2md/dppc/build/posecheck.json')[:420].replace('\n',' '))
+import json,urllib.request,gzip,re
+from concurrent.futures import ThreadPoolExecutor
+B='https://memprotmd-data.s3.eu-north-1.amazonaws.com/pdb/%s/mempro/info_rank_1.txt'
+ids=json.load(open('memprotmd/data/index.json'))['pending']
+def one(p):
+    for _ in range(3):
+        try:
+            b=urllib.request.urlopen(B%p,timeout=45).read(); t=(gzip.decompress(b) if b[:2]==b'\x1f\x8b' else b).decode('utf-8','replace')
+            m=re.search(r'Potential Energy \(rel\): (\S+)',t); c='Curvature' in t
+            return (p,float(m.group(1)) if m else None,c)
+        except Exception: pass
+    return (p,None,None)
+with ThreadPoolExecutor(32) as ex: out=list(ex.map(one,ids))
+pos=[(p,e) for p,e,c in out if e is not None and e>0 and not c]
+print('RR total',len(out),'read',sum(1 for _,e,_ in out if e is not None),'curved',sum(1 for _,_,c in out if c),'positive and flat',len(pos))
+pos.sort(key=lambda x:-x[1]); print('RR worst',[(p[-4:],round(e)) for p,e in pos[:25]])
+json.dump([p for p,_ in pos],open('pos.json','w'))
