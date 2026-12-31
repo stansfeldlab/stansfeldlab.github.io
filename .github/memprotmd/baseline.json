@@ -62526,6 +62526,115 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "5nkj": {
+  "ref": {
+   "title": "X-ray structure of the N239C mutant of GLIC",
+   "first_published": "2018-06-20",
+   "keywords": [
+    "MEMBRANE PROTEIN",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Hu, H.",
+    "Fourati, Z.",
+    "Delarue, M."
+   ],
+   "resolution": 3.74,
+   "entities": [
+    {
+     "chains": "A,B,C,D,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q7NDN8",
+       "key": "UniProt|Q7NDN8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Proton-gated ion channel"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural Basis for a Bimodal Allosteric Mechanism of General Anesthetic Modulation in Pentameric Ligand-Gated Ion Channels.",
+    "journal": "Cell Rep",
+    "DOI": "10.1016/j.celrep.2018.03.108",
+    "year": "2018"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "5z86": {
   "ref": {
    "title": "azide-bound cytochrome c oxidase structure determined using the crystals exposed to 20 mM azide solution for 3 days",
@@ -63656,6 +63765,105 @@
     "chainID": "M",
     "type": "membrane spanning",
     "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "5zkq": {
+  "ref": {
+   "title": "Crystal structure of the human platelet-activating factor receptor in complex with ABT-491",
+   "first_published": "2018-06-20",
+   "keywords": [
+    "G protein-coupled receptor",
+    "Platelet-activating factor receptor",
+    "Complex",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Cao, C.",
+    "Zhao, Q.",
+    "Zhang, X.C.",
+    "Wu, B."
+   ],
+   "resolution": 2.9,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P00720",
+       "key": "UniProt|P00720"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P25105",
+       "key": "UniProt|P25105"
+      }
+     ],
+     "type": "Protein",
+     "description": "Platelet-activating factor receptor,Endolysin,Endolysin,Platelet-activating factor receptor"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "9EU",
+     "description": "4-ethynyl-3-{3-fluoro-4-[(2-methyl-1H-imidazo[4,5-c]pyridin-1-yl)methyl]benzene-1-carbonyl}-N,N-dimethyl-1H-indole-1-carboxamide"
+    },
+    {
+     "ligand_id": "OLC",
+     "description": "(2R)-2,3-dihydroxypropyl (9Z)-octadec-9-enoate"
+    },
+    {
+     "ligand_id": "ZN",
+     "description": "ZINC ION"
+    },
+    {
+     "ligand_id": "SO4",
+     "description": "SULFATE ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for signal recognition and transduction by platelet-activating-factor receptor.",
+    "journal": "Nat. Struct. Mol. Biol.",
+    "DOI": "10.1038/s41594-018-0068-y",
+    "year": "2018"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -64861,6 +65069,129 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6d9h": {
+  "ref": {
+   "title": "Cryo-EM structure of the human adenosine A1 receptor-Gi2-protein complex bound to its endogenous agonist",
+   "first_published": "2018-06-20",
+   "keywords": [
+    "signaling protein",
+    "membrane protein",
+    "active-state G protein-coupled receptor",
+    "adenosine A1 receptor"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Draper-Joyce, C.J.",
+    "Khoshouei, M.",
+    "Thal, D.M.",
+    "Liang, Y.-L.",
+    "Nguyen, A.T.N.",
+    "Furness, S.G.B.",
+    "Venugopal, H.",
+    "Baltos, J.",
+    "Plitzko, J.M.",
+    "Danev, R.",
+    "Baumeister, W.",
+    "May, L.T.",
+    "Wootten, D.",
+    "Sexton, P.",
+    "Glukhova, A.",
+    "Christopoulos, A."
+   ],
+   "resolution": 3.6,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P62873",
+       "key": "UniProt|P62873"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit beta-1"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P59768",
+       "key": "UniProt|P59768"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-2"
+    },
+    {
+     "chains": "R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P08173",
+       "key": "UniProt|P08173"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P30542",
+       "key": "UniProt|P30542"
+      }
+     ],
+     "type": "Protein",
+     "description": "Chimera protein of Muscarinic acetylcholine receptor M4 and Adenosine receptor A1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P04899",
+       "key": "UniProt|P04899"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(i) subunit alpha-2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ADN",
+     "description": "ADENOSINE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure of the adenosine-bound human adenosine A1receptor-Gicomplex.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-018-0236-6",
+    "year": "2018"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
     "tm_beta": 0,
     "source": "screen"
    }
