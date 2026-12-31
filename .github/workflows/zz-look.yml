@@ -14,5 +14,5 @@ jobs:
         with: { python-version: '3.13' }
       - run: |
           pip install -q numpy==2.5.3 scipy==1.18.1 mdtraj==1.11.2 pyyaml==6.0.3
-          python .github/memprotmd/test_snapshot.py 2>&1 | tail -15 | sed 's/^/RR T /'
-          python zz/site.py 9vks 5era 2zw3 1sor 3klz 6nsk 6nsj 8y8w 9qsx 7tv3 35vc 7xjc 6zoc 9pwh 9t5p 22wp 8xgf 7z22 21jt 1yce 28oa 7vcf 12po 3c1j
+          python .github/memprotmd/test_snapshot.py 2>&1 | grep -vE "Resource|json.load|js = open" | sed 's/^/RR T /'
+          python zz/site.py 3klz 3kcu 6nsk 6nsj 8ug5 5era 9qsx 35vc 9vks 8r7p
