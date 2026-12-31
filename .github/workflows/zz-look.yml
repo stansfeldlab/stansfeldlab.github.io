@@ -17,14 +17,5 @@ jobs:
       - name: Measure
         run: |
           pip install -q requests numpy
-          python3 zz/radial.py 5era 9vks 2zw3 || true
+          python3 zz/porehydro.py 5era 9vks 2zw3 21jt || true
       - name: Render
-        working-directory: tools/memprotmd-thumbnail
-        run: |
-          npm install --no-save --ignore-scripts playwright-core@1.57.0 >/dev/null
-          curl -fsSL --retry 3 https://cdn.jsdelivr.net/npm/molstar@5.13.1/build/viewer/molstar.js -o molstar.js
-          node render.mjs ccd2md:pdb_00009vks && mv pdb_00009vks-ccd2md-molstar.jpg full-9vks.jpg
-          SLAB=14 node render.mjs ccd2md:pdb_00009vks && mv pdb_00009vks-ccd2md-molstar.jpg slab-9vks.jpg
-          for f in full-9vks slab-9vks; do
-            [ -f "$f.jpg" ] && base64 -w 20000 "$f.jpg" | nl -ba -w1 -s'|' | sed "s|^|D\||; s|^D\|\([0-9]*\)\||D\|$f\|\1\||"
-          done
