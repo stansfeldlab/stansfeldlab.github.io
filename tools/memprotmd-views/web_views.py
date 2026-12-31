@@ -516,7 +516,7 @@ def build_views(key, entry, prepared, oriented, info, deformations, system, refe
     if any(bend):
         # a tight curve (21JT: radii of 62 and 93 A) folds the far edge of MemPrOD's grid round behind the membrane, and through
         # its centre: keep what lies near one of the two surfaces, on the side that faces the protein
-        real = (np.abs(np.abs(rise) - half) < 15) & (curved.normals(dum, bend)[:, 2] > 0.2)
+        real = (np.abs(np.abs(rise) - half) < 10) & (curved.reach(dum, bend) < 60)
         dum, rise = dum[real], rise[real]
     dist = cKDTree(pxyz).query(dum)[0]
     changes = np.zeros(len(dum))                          # > 0: thicker
