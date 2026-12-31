@@ -65673,6 +65673,79 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "6pj8": {
+  "ref": {
+   "title": "Time-resolved structural snapshot of proteolysis by GlpG inside the membrane",
+   "first_published": "2019-10-02",
+   "keywords": [
+    "inhibitor complex",
+    "MEMBRANE PROTEIN",
+    "MEMBRANE PROTEIN-INHIBITOR complex"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Urban, S.",
+    "Cho, S."
+   ],
+   "resolution": 2.4,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P42287",
+       "key": "UniProt|P42287"
+      }
+     ],
+     "type": "Protein",
+     "description": "Peptide aldehyde inhibitor"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P09391",
+       "key": "UniProt|P09391"
+      }
+     ],
+     "type": "Protein",
+     "description": "Rhomboid protease GlpG"
+    }
+   ],
+   "primary_citation": {
+    "title": "Ten catalytic snapshots of rhomboid intramembrane proteolysis from gate opening to peptide release.",
+    "journal": "Nat.Struct.Mol.Biol.",
+    "DOI": "10.1038/s41594-019-0296-9",
+    "year": "2019"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "6pm4": {
   "ref": {
    "title": "CryoEM structure of zebra fish alpha-1 glycine receptor bound with Glycine in SMA, super-open state",
@@ -65959,6 +66032,92 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6qsk": {
+  "ref": {
+   "title": "Crystal structure of a nucleotide sugar transporter with bound nucleotide monophosphate.",
+   "first_published": "2019-10-02",
+   "keywords": [
+    "Golgi transporter; SLC35; GDP-mannose transport; glycosylation",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Newstead, S.",
+    "Parker, J.L."
+   ],
+   "resolution": 3.394,
+   "entities": [
+    {
+     "chains": "A,B,C,D,E,F,G,H",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P40107",
+       "key": "UniProt|P40107"
+      }
+     ],
+     "type": "Protein",
+     "description": "GDP-mannose transporter 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "OLC",
+     "description": "(2R)-2,3-dihydroxypropyl (9Z)-octadec-9-enoate"
+    },
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    },
+    {
+     "ligand_id": "5GP",
+     "description": "GUANOSINE-5'-MONOPHOSPHATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for substrate specificity and regulation of nucleotide sugar transporters in the lipid bilayer.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-019-12673-w",
+    "year": "2019"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
     "tm_beta": 0,
     "source": "screen"
    }
