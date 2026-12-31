@@ -64316,6 +64316,1067 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "6mp6": {
+  "ref": {
+   "title": "Cryo-EM structure of the human neutral amino acid transporter ASCT2",
+   "first_published": "2019-11-06",
+   "keywords": [
+    "human neutral amino acid transporter",
+    "ASCT2",
+    "outward-oriented state",
+    "membrane protein",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Yu, X.",
+    "Han, S."
+   ],
+   "resolution": 3.54,
+   "entities": [
+    {
+     "chains": "A,B,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q15758",
+       "key": "UniProt|Q15758"
+      }
+     ],
+     "type": "Protein",
+     "description": "Neutral amino acid transporter B(0)"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures of the human glutamine transporter SLC1A5 (ASCT2) in the outward-facing conformation.",
+    "journal": "Elife",
+    "DOI": "10.7554/eLife.48120",
+    "year": "2019"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6myo": {
+  "ref": {
+   "title": "Avian mitochondrial complex II with flutolanyl bound",
+   "first_published": "2019-11-06",
+   "keywords": [
+    "Complex II",
+    "membrane protein",
+    "heme protein",
+    "OXIDOREDUCTASE-OXIDOREDUCTASE INHIBITOR complex"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Berry, E.A.",
+    "Huang, L.-S."
+   ],
+   "resolution": 2.2,
+   "entities": [
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q5ZIS0",
+       "key": "UniProt|Q5ZIS0"
+      }
+     ],
+     "type": "Protein",
+     "description": "Succinate dehydrogenase [ubiquinone] cytochrome b small subunit, mitochondrial"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A8V1A9B9",
+       "key": "UniProt|A0A8V1A9B9"
+      }
+     ],
+     "type": "Protein",
+     "description": "Succinate dehydrogenase cytochrome b, large subunit"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9YHT2",
+       "key": "UniProt|Q9YHT2"
+      }
+     ],
+     "type": "Protein",
+     "description": "Succinate dehydrogenase [ubiquinone] iron-sulfur subunit, mitochondrial"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9YHT1",
+       "key": "UniProt|Q9YHT1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Succinate dehydrogenase [ubiquinone] flavoprotein subunit, mitochondrial"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "FAD",
+     "description": "FLAVIN-ADENINE DINUCLEOTIDE"
+    },
+    {
+     "ligand_id": "OAA",
+     "description": "OXALOACETATE ION"
+    },
+    {
+     "ligand_id": "K",
+     "description": "POTASSIUM ION"
+    },
+    {
+     "ligand_id": "MN",
+     "description": "MANGANESE (II) ION"
+    },
+    {
+     "ligand_id": "PEG",
+     "description": "DI(HYDROXYETHYL)ETHER"
+    },
+    {
+     "ligand_id": "UNL",
+     "description": "Unknown ligand"
+    },
+    {
+     "ligand_id": "FES",
+     "description": "FE2/S2 (INORGANIC) CLUSTER"
+    },
+    {
+     "ligand_id": "SF4",
+     "description": "IRON/SULFUR CLUSTER"
+    },
+    {
+     "ligand_id": "F3S",
+     "description": "FE3-S4 CLUSTER"
+    },
+    {
+     "ligand_id": "FTN",
+     "description": "N-[3-(1-methylethoxy)phenyl]-2-(trifluoromethyl)benzamide"
+    },
+    {
+     "ligand_id": "HEM",
+     "description": "PROTOPORPHYRIN IX CONTAINING FE"
+    },
+    {
+     "ligand_id": "UMQ",
+     "description": "UNDECYL-MALTOSIDE"
+    },
+    {
+     "ligand_id": "3PE",
+     "description": "1,2-Distearoyl-sn-glycerophosphoethanolamine"
+    }
+   ],
+   "primary_citation": {
+    "title": "Crystallographic investigation of the ubiquinone binding site of respiratory Complex II and its inhibitors.",
+    "journal": "Biochim Biophys Acta Proteins Proteom",
+    "DOI": "10.1016/j.bbapap.2021.140679",
+    "year": "2021"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6myp": {
+  "ref": {
+   "title": "Avian mitochondrial complex II with TTFA (thenoyltrifluoroacetone) bound",
+   "first_published": "2019-11-06",
+   "keywords": [
+    "Complex II",
+    "membrane protein",
+    "heme protein",
+    "OXIDOREDUCTASE-OXIDOREDUCTASE INHIBITOR complex"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Berry, E.A.",
+    "Huang, L.-S."
+   ],
+   "resolution": 2.1,
+   "entities": [
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q5ZIS0",
+       "key": "UniProt|Q5ZIS0"
+      }
+     ],
+     "type": "Protein",
+     "description": "Succinate dehydrogenase [ubiquinone] cytochrome b small subunit, mitochondrial"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A8V1A9B9",
+       "key": "UniProt|A0A8V1A9B9"
+      }
+     ],
+     "type": "Protein",
+     "description": "Succinate dehydrogenase cytochrome b, large subunit"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9YHT2",
+       "key": "UniProt|Q9YHT2"
+      }
+     ],
+     "type": "Protein",
+     "description": "Succinate dehydrogenase [ubiquinone] iron-sulfur subunit, mitochondrial"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9YHT1",
+       "key": "UniProt|Q9YHT1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Succinate dehydrogenase [ubiquinone] flavoprotein subunit, mitochondrial"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "SF4",
+     "description": "IRON/SULFUR CLUSTER"
+    },
+    {
+     "ligand_id": "HEM",
+     "description": "PROTOPORPHYRIN IX CONTAINING FE"
+    },
+    {
+     "ligand_id": "UMQ",
+     "description": "UNDECYL-MALTOSIDE"
+    },
+    {
+     "ligand_id": "BCT",
+     "description": "BICARBONATE ION"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "K",
+     "description": "POTASSIUM ION"
+    },
+    {
+     "ligand_id": "OAA",
+     "description": "OXALOACETATE ION"
+    },
+    {
+     "ligand_id": "FAD",
+     "description": "FLAVIN-ADENINE DINUCLEOTIDE"
+    },
+    {
+     "ligand_id": "3PE",
+     "description": "1,2-Distearoyl-sn-glycerophosphoethanolamine"
+    },
+    {
+     "ligand_id": "TTF",
+     "description": "4,4,4-TRIFLUORO-1-THIEN-2-YLBUTANE-1,3-DIONE"
+    },
+    {
+     "ligand_id": "F3S",
+     "description": "FE3-S4 CLUSTER"
+    },
+    {
+     "ligand_id": "FES",
+     "description": "FE2/S2 (INORGANIC) CLUSTER"
+    },
+    {
+     "ligand_id": "UNL",
+     "description": "Unknown ligand"
+    },
+    {
+     "ligand_id": "PEG",
+     "description": "DI(HYDROXYETHYL)ETHER"
+    }
+   ],
+   "primary_citation": {
+    "title": "Crystallographic investigation of the ubiquinone binding site of respiratory Complex II and its inhibitors.",
+    "journal": "Biochim Biophys Acta Proteins Proteom",
+    "DOI": "10.1016/j.bbapap.2021.140679",
+    "year": "2021"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6myq": {
+  "ref": {
+   "title": "Avian mitochondrial complex II with ferulenol bound",
+   "first_published": "2019-11-06",
+   "keywords": [
+    "Complex II",
+    "membrane protein",
+    "heme protein",
+    "OXIDOREDUCTASE-OXIDOREDUCTASE INHIBITOR complex"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Berry, E.A.",
+    "Huang, L.-S."
+   ],
+   "resolution": 1.97,
+   "entities": [
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q5ZIS0",
+       "key": "UniProt|Q5ZIS0"
+      }
+     ],
+     "type": "Protein",
+     "description": "Succinate dehydrogenase [ubiquinone] cytochrome b small subunit, mitochondrial"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A8V1A9B9",
+       "key": "UniProt|A0A8V1A9B9"
+      }
+     ],
+     "type": "Protein",
+     "description": "Succinate dehydrogenase cytochrome b, large subunit"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9YHT2",
+       "key": "UniProt|Q9YHT2"
+      }
+     ],
+     "type": "Protein",
+     "description": "Succinate dehydrogenase [ubiquinone] iron-sulfur subunit, mitochondrial"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9YHT1",
+       "key": "UniProt|Q9YHT1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Succinate dehydrogenase [ubiquinone] flavoprotein subunit, mitochondrial"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "Y3P",
+     "description": "(~{Z})-2-oxidanylbut-2-enedioic acid"
+    },
+    {
+     "ligand_id": "K",
+     "description": "POTASSIUM ION"
+    },
+    {
+     "ligand_id": "UNL",
+     "description": "Unknown ligand"
+    },
+    {
+     "ligand_id": "PEG",
+     "description": "DI(HYDROXYETHYL)ETHER"
+    },
+    {
+     "ligand_id": "MOH",
+     "description": "METHANOL"
+    },
+    {
+     "ligand_id": "FES",
+     "description": "FE2/S2 (INORGANIC) CLUSTER"
+    },
+    {
+     "ligand_id": "SF4",
+     "description": "IRON/SULFUR CLUSTER"
+    },
+    {
+     "ligand_id": "F3S",
+     "description": "FE3-S4 CLUSTER"
+    },
+    {
+     "ligand_id": "HEM",
+     "description": "PROTOPORPHYRIN IX CONTAINING FE"
+    },
+    {
+     "ligand_id": "9AU",
+     "description": "4-oxidanyl-3-[(2~{E},6~{E})-3,7,11-trimethyldodeca-2,6,10-trienyl]chromen-2-one"
+    },
+    {
+     "ligand_id": "UMQ",
+     "description": "UNDECYL-MALTOSIDE"
+    },
+    {
+     "ligand_id": "3PE",
+     "description": "1,2-Distearoyl-sn-glycerophosphoethanolamine"
+    },
+    {
+     "ligand_id": "FAD",
+     "description": "FLAVIN-ADENINE DINUCLEOTIDE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Crystallographic investigation of the ubiquinone binding site of respiratory Complex II and its inhibitors.",
+    "journal": "Biochim Biophys Acta Proteins Proteom",
+    "DOI": "10.1016/j.bbapap.2021.140679",
+    "year": "2021"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6mys": {
+  "ref": {
+   "title": "Avian mitochondrial complex II with Atpenin A5 bound, sidechain outside",
+   "first_published": "2019-11-06",
+   "keywords": [
+    "Complex II",
+    "membrane protein",
+    "heme protein",
+    "OXIDOREDUCTASE-OXIDOREDUCTASE INHIBITOR complex"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Berry, E.A.",
+    "Huang, L.-S."
+   ],
+   "resolution": 2.37,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A8V1AGR1",
+       "key": "UniProt|A0A8V1AGR1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Succinate dehydrogenase cytochrome b, large subunit"
+    },
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q5ZIS0",
+       "key": "UniProt|Q5ZIS0"
+      }
+     ],
+     "type": "Protein",
+     "description": "Succinate dehydrogenase [ubiquinone] cytochrome b small subunit, mitochondrial"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9YHT2",
+       "key": "UniProt|Q9YHT2"
+      }
+     ],
+     "type": "Protein",
+     "description": "Succinate dehydrogenase [ubiquinone] iron-sulfur subunit, mitochondrial"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9YHT1",
+       "key": "UniProt|Q9YHT1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Succinate dehydrogenase [ubiquinone] flavoprotein subunit, mitochondrial"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "K",
+     "description": "POTASSIUM ION"
+    },
+    {
+     "ligand_id": "OAA",
+     "description": "OXALOACETATE ION"
+    },
+    {
+     "ligand_id": "UNL",
+     "description": "Unknown ligand"
+    },
+    {
+     "ligand_id": "FES",
+     "description": "FE2/S2 (INORGANIC) CLUSTER"
+    },
+    {
+     "ligand_id": "SF4",
+     "description": "IRON/SULFUR CLUSTER"
+    },
+    {
+     "ligand_id": "AT5",
+     "description": "3-[(2S,4S,5R)-5,6-DICHLORO-2,4-DIMETHYL-1-OXOHEXYL]-4-HYDROXY-5,6-DIMETHOXY-2(1H)-PYRIDINONE"
+    },
+    {
+     "ligand_id": "FAD",
+     "description": "FLAVIN-ADENINE DINUCLEOTIDE"
+    },
+    {
+     "ligand_id": "3PE",
+     "description": "1,2-Distearoyl-sn-glycerophosphoethanolamine"
+    },
+    {
+     "ligand_id": "UMQ",
+     "description": "UNDECYL-MALTOSIDE"
+    },
+    {
+     "ligand_id": "HEM",
+     "description": "PROTOPORPHYRIN IX CONTAINING FE"
+    },
+    {
+     "ligand_id": "F3S",
+     "description": "FE3-S4 CLUSTER"
+    }
+   ],
+   "primary_citation": {
+    "title": "Crystallographic investigation of the ubiquinone binding site of respiratory Complex II and its inhibitors.",
+    "journal": "Biochim Biophys Acta Proteins Proteom",
+    "DOI": "10.1016/j.bbapap.2021.140679",
+    "year": "2021"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6myt": {
+  "ref": {
+   "title": "Avian mitochondrial complex II with Atpenin A5 bound, sidechain in pocket",
+   "first_published": "2019-11-06",
+   "keywords": [
+    "Complex II",
+    "membrane protein",
+    "heme protein",
+    "OXIDOREDUCTASE-OXIDOREDUCTASE INHIBITOR complex"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Berry, E.A.",
+    "Huang, L.-S."
+   ],
+   "resolution": 2.27,
+   "entities": [
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q5ZIS0",
+       "key": "UniProt|Q5ZIS0"
+      }
+     ],
+     "type": "Protein",
+     "description": "Succinate dehydrogenase [ubiquinone] cytochrome b small subunit, mitochondrial"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A8V1AGR1",
+       "key": "UniProt|A0A8V1AGR1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Succinate dehydrogenase cytochrome b, large subunit"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9YHT2",
+       "key": "UniProt|Q9YHT2"
+      }
+     ],
+     "type": "Protein",
+     "description": "Succinate dehydrogenase [ubiquinone] iron-sulfur subunit, mitochondrial"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9YHT1",
+       "key": "UniProt|Q9YHT1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Succinate dehydrogenase [ubiquinone] flavoprotein subunit, mitochondrial"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "FAD",
+     "description": "FLAVIN-ADENINE DINUCLEOTIDE"
+    },
+    {
+     "ligand_id": "OAA",
+     "description": "OXALOACETATE ION"
+    },
+    {
+     "ligand_id": "K",
+     "description": "POTASSIUM ION"
+    },
+    {
+     "ligand_id": "UNL",
+     "description": "Unknown ligand"
+    },
+    {
+     "ligand_id": "PEG",
+     "description": "DI(HYDROXYETHYL)ETHER"
+    },
+    {
+     "ligand_id": "FES",
+     "description": "FE2/S2 (INORGANIC) CLUSTER"
+    },
+    {
+     "ligand_id": "F3S",
+     "description": "FE3-S4 CLUSTER"
+    },
+    {
+     "ligand_id": "AT5",
+     "description": "3-[(2S,4S,5R)-5,6-DICHLORO-2,4-DIMETHYL-1-OXOHEXYL]-4-HYDROXY-5,6-DIMETHOXY-2(1H)-PYRIDINONE"
+    },
+    {
+     "ligand_id": "HEM",
+     "description": "PROTOPORPHYRIN IX CONTAINING FE"
+    },
+    {
+     "ligand_id": "UMQ",
+     "description": "UNDECYL-MALTOSIDE"
+    },
+    {
+     "ligand_id": "3PE",
+     "description": "1,2-Distearoyl-sn-glycerophosphoethanolamine"
+    },
+    {
+     "ligand_id": "SF4",
+     "description": "IRON/SULFUR CLUSTER"
+    }
+   ],
+   "primary_citation": {
+    "title": "Crystallographic investigation of the ubiquinone binding site of respiratory Complex II and its inhibitors.",
+    "journal": "Biochim Biophys Acta Proteins Proteom",
+    "DOI": "10.1016/j.bbapap.2021.140679",
+    "year": "2021"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6myu": {
+  "ref": {
+   "title": "Avian mitochondrial complex II crystallized in the presence of HQNO",
+   "first_published": "2019-11-06",
+   "keywords": [
+    "Complex II",
+    "membrane protein",
+    "heme protein",
+    "OXIDOREDUCTASE-OXIDOREDUCTASE INHIBITOR complex"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Berry, E.A.",
+    "Huang, L.-S."
+   ],
+   "resolution": 1.97,
+   "entities": [
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q5ZIS0",
+       "key": "UniProt|Q5ZIS0"
+      }
+     ],
+     "type": "Protein",
+     "description": "Succinate dehydrogenase [ubiquinone] cytochrome b small subunit, mitochondrial"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A8V1A9B9",
+       "key": "UniProt|A0A8V1A9B9"
+      }
+     ],
+     "type": "Protein",
+     "description": "Succinate dehydrogenase cytochrome b, large subunit"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9YHT2",
+       "key": "UniProt|Q9YHT2"
+      }
+     ],
+     "type": "Protein",
+     "description": "Succinate dehydrogenase [ubiquinone] iron-sulfur subunit, mitochondrial"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9YHT1",
+       "key": "UniProt|Q9YHT1"
+      }
+     ],
+     "type": "Protein",
+     "description": "Succinate dehydrogenase [ubiquinone] flavoprotein subunit, mitochondrial"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "FAD",
+     "description": "FLAVIN-ADENINE DINUCLEOTIDE"
+    },
+    {
+     "ligand_id": "OAA",
+     "description": "OXALOACETATE ION"
+    },
+    {
+     "ligand_id": "K",
+     "description": "POTASSIUM ION"
+    },
+    {
+     "ligand_id": "UNL",
+     "description": "Unknown ligand"
+    },
+    {
+     "ligand_id": "PEG",
+     "description": "DI(HYDROXYETHYL)ETHER"
+    },
+    {
+     "ligand_id": "F3S",
+     "description": "FE3-S4 CLUSTER"
+    },
+    {
+     "ligand_id": "HEM",
+     "description": "PROTOPORPHYRIN IX CONTAINING FE"
+    },
+    {
+     "ligand_id": "UMQ",
+     "description": "UNDECYL-MALTOSIDE"
+    },
+    {
+     "ligand_id": "3PE",
+     "description": "1,2-Distearoyl-sn-glycerophosphoethanolamine"
+    },
+    {
+     "ligand_id": "SF4",
+     "description": "IRON/SULFUR CLUSTER"
+    },
+    {
+     "ligand_id": "FES",
+     "description": "FE2/S2 (INORGANIC) CLUSTER"
+    }
+   ],
+   "primary_citation": {
+    "title": "Crystallographic investigation of the ubiquinone binding site of respiratory Complex II and its inhibitors.",
+    "journal": "Biochim Biophys Acta Proteins Proteom",
+    "DOI": "10.1016/j.bbapap.2021.140679",
+    "year": "2021"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "6orv": {
   "ref": {
    "title": "Non-peptide agonist (TT-OAD2) bound to the Glucagon-Like peptide-1 (GLP-1) Receptor",
@@ -64518,6 +65579,87 @@
     "chainID": "D",
     "type": "membrane spanning",
     "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6oy3": {
+  "ref": {
+   "title": "nhTMEM16 L302A +Ca2+ in nanodiscs",
+   "first_published": "2019-11-06",
+   "keywords": [
+    "TMEM16",
+    "scramblase",
+    "lipid transport",
+    "anoactamin"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Falzone, M.",
+    "Lee, B.C.",
+    "Accardi, A."
+   ],
+   "resolution": 4.0,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "C7Z7K1",
+       "key": "UniProt|C7Z7K1"
+      }
+     ],
+     "type": "Protein",
+     "description": "nhTMEM16"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Dynamic modulation of the lipid translocation groove generates a conductive ion channel in Ca 2+ -bound nhTMEM16.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-019-12865-4",
+    "year": "2019"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -66693,6 +67835,150 @@
    }
   ],
   "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6sqg": {
+  "ref": {
+   "title": "Crystal structure of viral rhodopsin OLPVRII",
+   "first_published": "2019-11-06",
+   "keywords": [
+    "rhodopsin",
+    "proton pump",
+    "ion transport",
+    "pentamer",
+    "viral rhodopsin",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Gushchin, I.",
+    "Kovalev, K.",
+    "Bratanov, D.",
+    "Polovinkin, V.",
+    "Astashkin, R.",
+    "Popov, A.",
+    "Bourenkov, G.",
+    "Gordeliy, V."
+   ],
+   "resolution": 1.9,
+   "entities": [
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "F2Y2Z0",
+       "key": "UniProt|F2Y2Z0"
+      }
+     ],
+     "type": "Protein",
+     "description": "viral rhodopsin OLPVRII"
+    },
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "F2Y2Z0",
+       "key": "UniProt|F2Y2Z0"
+      }
+     ],
+     "type": "Protein",
+     "description": "viral rhodopsin OLPVRII"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "LFA",
+     "description": "EICOSANE"
+    },
+    {
+     "ligand_id": "RET",
+     "description": "RETINAL"
+    },
+    {
+     "ligand_id": "OLB",
+     "description": "(2S)-2,3-dihydroxypropyl (9Z)-octadec-9-enoate"
+    }
+   ],
+   "primary_citation": {
+    "title": "Unique structure and function of viral rhodopsins.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-019-12718-0",
+    "year": "2019"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
