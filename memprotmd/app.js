@@ -3501,9 +3501,16 @@
       (p.energy > 0 ? '<p class="small"><b>Needs checking.</b> MemPrO’s energy is above zero, so it found no pose where this structure clearly prefers the membrane.</p>' : '') +
       (p.beside ? '<p class="small muted">MemPrOD’s thickness is a prediction. Across 1,303 entries it ranks proteins much as the simulations do (rank correlation 0.66), but it understates how far they thin the membrane.</p>' : '') + '</section>';
   }
-  /* MemPlug's verdict on each space that crosses the membrane inside the protein (lumen.py) */
-  var LUMEN = { plug: ['Plug', 'greasy, with no polar ring to hold water: expect lipid'], pore: ['Pore', 'has a polar ring that suits water better than lipid'],
-    ask: ['Undecided', 'the two scales disagree'], narrow: ['Narrow path', 'too narrow for lipid'] };
+  /* MemPlug: the chance of lipid in each space that crosses the membrane inside the protein (lumen.py) */
+  function lumenName(x, channel) {
+    if (x.is === 'narrow') return ['Narrow path', 'too narrow for lipid'];
+    if (x.p == null) {           /* a record from before the chance was kept: CHANCE in lumen.py */
+      var a = Math.log(x.r / 5), c = x.core - 0.8; x.p = 1 / (1 + Math.exp(-(0.6621 + 1.013 * a + 1.3067 * c + 0.6016 * a * c + 0.28 * a * a - 1.084 * c * c)));
+    }
+    var own = channel && x.is === 'pore', like = 'lipid is seen in about ' + Math.round(100 * x.p) + '% of spaces like this';
+    if (own && x.p > 0.4) return ['Pore', 'lined to suit water in places, though ' + like];
+    return x.p >= 0.6 ? ['Plug', like] : x.p <= 0.4 ? [channel ? 'Pore' : 'Water-lined space', like] : ['Could hold either', like];
+  }
   function snapPlug(d, pdb) {
     var L = d.lumens; if (!L) return '';
     var two = L.length > 1, rows = [], shown = [], sim = d.from === 'sim', here = sim ? ' inside at the end of the simulation' : ' inside in this model';
@@ -3517,20 +3524,20 @@
       part.forEach(function (x) {
         if (x.is === 'narrow' && !d.channel) return;       /* most proteins have gaps this narrow */
         shown.push(x);
-        var w = LUMEN[x.is], name = x.is === 'pore' && !d.channel ? 'Water-lined space' : w[0];
-        rows.push('<li><b>' + name + '</b>' + (x.n > 1 ? ' × ' + x.n : '') + (two ? ', in the ' + (i ? 'upper' : 'lower') + ' membrane' : '') + ': ' + w[1] + '.<br><span class="small muted">Mean radius ' + x.r.toFixed(1) + ' Å · core ' +
-          x.core.toFixed(2).replace('-', '−') + ' · most polar ring ' + x.ring.toFixed(2).replace('-', '−') + (x.is === 'narrow' ? '' : ' · ' + (x.lipids ? x.lipids + (x.lipids === 1 ? ' lipid' : ' lipids') : 'no lipid') + here) + '</span>' + (x.is === 'narrow' ? '' : seen(x)) + inside(x) + '</li>');
+        var w = lumenName(x, d.channel), name = w[0];
+        rows.push('<li><b>' + name + '</b>' + (x.n > 1 ? ' × ' + x.n : '') + (two ? ', in the ' + (i ? 'upper' : 'lower') + ' membrane' : '') + ': ' + w[1] + '.<br><span class="small muted">Mean radius ' + x.r.toFixed(1) + ' Å · lining ' +
+          x.core.toFixed(2).replace('-', '−') + (x.is === 'narrow' ? '' : ' · ' + (x.lipids ? x.lipids + (x.lipids === 1 ? ' lipid' : ' lipids') : 'no lipid') + here) + '</span>' + (x.is === 'narrow' ? '' : seen(x)) + inside(x) + '</li>');
       });
     });
     if (!rows.length) return '';
-    var stray = shown.some(function (x) { return x.is === 'pore' && x.lipids; }), empty = !sim && shown.some(function (x) { return x.is === 'plug' && !x.lipids; });
-    return '<section class="panel stack" id="plug-or-pore"><h2>Plug or pore?</h2><p>The spaces that cross the membrane inside this protein, and whether their lining suits lipid or water.</p>' +
+    var stray = shown.some(function (x) { return x.is === 'pore' && x.lipids; }), empty = !sim && shown.some(function (x) { return x.p >= 0.6 && x.is === 'plug' && !x.lipids; });
+    return '<section class="panel stack" id="plug-or-pore"><h2>Plug or pore?</h2><p>The spaces that cross the membrane inside this protein, and the chance that each holds lipid.</p>' +
       '<ul class="stack">' + rows.join('') + '</ul>' +
       (stray ? '<p class="small">Lipid left in a pore is ignored when its permeation path is measured. Some channels do hold lipid there when they are closed.</p>' : '') +
-      (empty ? '<p class="small">A plug with no lipid in this model is probably missing some: the build does not fill closed spaces.</p>' : '') +
+      (empty ? '<p class="small">A plug with no lipid in this model is probably missing some.</p>' : '') +
       (d.cofactors ? '<p class="small">' + (sim ? 'The simulation' : 'The model') + ' leaves out this protein’s pigments, haems and other cofactors. They were put back from the deposited structure here, so the space they fill is not mistaken for a way through.</p>' : '') +
       (d.begins ? '<p class="small"><b>The lining may be incomplete.</b> The subunits of this structure start at residue ' + esc(String(d.begins)) + ', and in some channels the residues before that line the pore.</p>' : '') +
-      '<p class="small muted">MemPlug. Both scores come from MemProtMD’s own simulations: each amino acid’s contact with lipid tails against its contact with solvent, with glycine at 0 and higher values greasier. <i>Core</i> is the mean over the middle of the membrane. <i>Most polar ring</i> allows for depth, as lysine, for one, is much happier near the headgroups. A verdict is about the lining, not whether a channel is open, and it is a prediction: the narrow, greasy gates of some closed channels are taken for plugs.</p></section>';
+      '<p class="small muted">MemPlug. The chance rests on a space’s mean radius and on how greasy its lining is through the middle of the membrane (<i>lining</i>): each amino acid’s contact with lipid tails against solvent in MemProtMD’s simulations, glycine at 0 and greasier values higher. It is fitted to 2,124 such spaces in 648 proteins, in structures that show some lipid or detergent: was any seen in this one? On proteins left out of the fit, lipid was seen in 80% of those given over 60%, and 19% of those given under 40%. It says what would fit there, not whether a channel is open.</p></section>';
   }
   function snapPore(d, fl) {
     var P = d.pore; if (!P) return '';
