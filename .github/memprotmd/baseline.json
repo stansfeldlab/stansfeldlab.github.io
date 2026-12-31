@@ -62813,6 +62813,95 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "5vrf": {
+  "ref": {
+   "title": "CryoEM Structure of the Zinc Transporter YiiP from helical crystals",
+   "first_published": "2018-03-14",
+   "keywords": [
+    "zinc antiporter",
+    "membrane protein",
+    "cation diffusion facilitator",
+    "metal transport",
+    "helical crystals",
+    "Structural Genomics",
+    "PSI-Biology",
+    "Transcontinental EM Initiative for Membrane Protein Structure",
+    "TEMIMPS"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Coudray, N.",
+    "Lopez-Redondo, M.",
+    "Zhang, Z.",
+    "Alexopoulos, J.",
+    "Stokes, D.L.",
+    "Transcontinental EM Initiative for Membrane Protein Structure (TEMIMPS)"
+   ],
+   "resolution": 4.1,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8E919",
+       "key": "UniProt|Q8E919"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cadmium and zinc efflux pump FieF"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ZN",
+     "description": "ZINC ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for the alternating access mechanism of the cation diffusion facilitator YiiP.",
+    "journal": "Proc. Natl. Acad. Sci. U.S.A.",
+    "DOI": "10.1073/pnas.1715051115",
+    "year": "2018"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "5z86": {
   "ref": {
    "title": "azide-bound cytochrome c oxidase structure determined using the crystals exposed to 20 mM azide solution for 3 days",
@@ -66118,6 +66207,99 @@
   "chains": [
    {
     "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6ffi": {
+  "ref": {
+   "title": "Crystal Structure of mGluR5 in complex with MMPEP at 2.2 A",
+   "first_published": "2018-03-07",
+   "keywords": [
+    "7TM",
+    "RECEPTOR",
+    "GPCR",
+    "MEMBRANE-PROTEIN",
+    "SIGNALING PROTEIN",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Christopher, J.A.",
+    "Orgovan, Z.",
+    "Congreve, M.",
+    "Dore, A.S.",
+    "Errey, J.C.",
+    "Marshall, F.H.",
+    "Mason, J.S.",
+    "Okrasa, K.",
+    "Rucktooa, P.",
+    "Serrano-Vega, M.J.",
+    "Ferenczy, G.G.",
+    "Keseru, G.M."
+   ],
+   "resolution": 2.2,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P00720",
+       "key": "UniProt|P00720"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P41594",
+       "key": "UniProt|P41594"
+      }
+     ],
+     "type": "Protein",
+     "description": "Metabotropic glutamate receptor 5,Endolysin,Metabotropic glutamate receptor 5"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "D8B",
+     "description": "2-[2-(3-methoxyphenyl)ethynyl]-6-methyl-pyridine"
+    },
+    {
+     "ligand_id": "MES",
+     "description": "2-(N-MORPHOLINO)-ETHANESULFONIC ACID"
+    },
+    {
+     "ligand_id": "OLA",
+     "description": "OLEIC ACID"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure-Based Optimization Strategies for G Protein-Coupled Receptor (GPCR) Allosteric Modulators: A Case Study from Analyses of New Metabotropic Glutamate Receptor 5 (mGlu5) X-ray Structures.",
+    "journal": "J.Med.Chem.",
+    "DOI": "10.1021/acs.jmedchem.7b01722",
+    "year": "2019"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 7,
     "tm_beta": 0,
