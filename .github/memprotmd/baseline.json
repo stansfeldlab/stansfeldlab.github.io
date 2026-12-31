@@ -62643,6 +62643,105 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "5egi": {
+  "ref": {
+   "title": "Structure of a Trimeric Intracellular Cation channel from C. elegans with bound Ca2+",
+   "first_published": "2016-10-05",
+   "keywords": [
+    "membrane protein",
+    "ion channel"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Yang, H.T.",
+    "Hu, M.H.",
+    "Liu, Z.F."
+   ],
+   "resolution": 3.3,
+   "entities": [
+    {
+     "chains": "A,B,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9NA75",
+       "key": "UniProt|Q9NA75"
+      }
+     ],
+     "type": "Protein",
+     "description": "Uncharacterized protein Y57A10A.10"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PT5",
+     "description": "[(2R)-1-octadecanoyloxy-3-[oxidanyl-[(1R,2R,3S,4R,5R,6S)-2,3,6-tris(oxidanyl)-4,5-diphosphonooxy-cyclohexyl]oxy-phospho\nryl]oxy-propan-2-yl] (8Z)-icosa-5,8,11,14-tetraenoate"
+    },
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    },
+    {
+     "ligand_id": "DMU",
+     "description": "DECYL-BETA-D-MALTOPYRANOSIDE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Pore architecture of TRIC channels and insights into their gating mechanism.",
+    "journal": "Nature",
+    "DOI": "10.1038/nature19767",
+    "year": "2016"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "5guw": {
   "ref": {
    "title": "Complex of Cytochrome cd1 Nitrite Reductase and Nitric Oxide Reductase in Denitrification of Pseudomonas aeruginosa",
