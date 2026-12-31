@@ -2830,6 +2830,7 @@
     var s = MOL.src, g = MOL_COLOR[MOL.color][1], cu = g && g !== 'subunit' && MOL.con[g], kids = [];
     var rep = { kind: 'representation', params: MOL.style ? { type: 'surface', surface_type: 'gaussian' } : { type: 'cartoon' }, children: [] };
     if (cu) rep.children.push({ kind: 'color', params: { color: '#eef1f6' } }, { kind: 'color_from_uri', params: { uri: cu, format: 'json', schema: 'auth_residue', field_name: 'value', palette: { kind: 'continuous', colors: conPal(g) } } });
+    else if (!g && poreScene().length) rep.children.push({ kind: 'color', params: { color: '#aeb7c6' } });
     else if (g !== 'subunit' && s.ss && (s.ss.h.length || s.ss.s.length)) {
       rep.children.push({ kind: 'color', params: { color: '#dfe4ec' } });
       if (s.ss.h.length) rep.children.push({ kind: 'color', params: { selector: s.ss.h, color: '#2f6fd0' } });
@@ -2966,7 +2967,7 @@
       t.push((sd.note || SYS_NOTE[sd.key]) + (sd.key === 'memprod' && sd.range ? ' (±' + sd.range + ' Å).' : '') + (sd.two ? ' Built in two membranes, from the deposited assembly.' : PEND[MOL.pdb] ? ' Superposed on the protein as built.' : ' Superposed on the MemProtMD snapshot.'));
       if (sd.status !== 'validated') t.push('Preview: not yet validated.');
       if (g === 'subunit') t.push(subunitNote(MOL.src));
-      else if (!g && hasSS(MOL.src.ss)) t.push('Helices in blue, strands in green.');
+      else if (!g && hasSS(MOL.src.ss)) t.push(poreScene().length ? 'The protein is grey so that its permeation path stands out.' : 'Helices in blue, strands in green.');
       else if (g && MOL.con[g] === null) t.push('This colouring is not available for this entry.');
       else if (PROPS['prop:' + g]) t.push('Protein coloured by ' + PROPS['prop:' + g].text + '.');
       else if (g && PEND[MOL.pdb]) t.push('Protein coloured by how close each residue is to ' + ({ solvent: 'water', head: 'lipid head groups', tail: 'lipid tails', upper: 'the upper leaflet', lower: 'the lower leaflet' }[g] || 'lipid') + ' in the CCD2MD starting snapshot, pale to strong. It is one frame, not an average over a simulation.');
@@ -2983,7 +2984,7 @@
     else if (g && MOL.src && MOL.con[g] === null) t.push('Contact data for this entry could not be loaded.');
     else if (PROPS['prop:' + g]) t.push('Coloured by ' + PROPS['prop:' + g].text + '.');
     else if (g) t.push('Coloured by average occupancy within 6 Å over the final 800 ns, pale to strong.');
-    else if (MOL.src && !MOL.src.rcsb) t.push('Final atomistic snapshot: helices in blue, strands in green, and lipid phosphorus atoms in gold.');
+    else if (MOL.src && !MOL.src.rcsb) t.push(poreScene().length ? 'Final atomistic snapshot: the protein in grey, so that its permeation path stands out, and lipid phosphorus atoms in gold.' : 'Final atomistic snapshot: helices in blue, strands in green, and lipid phosphorus atoms in gold.');
     var d = MOL.exp && MOL.expData;
     if (MOL.exp && MOL.expData === false) t.push('The experimental structure could not be loaded.');
     else if (d && d.transform) {
@@ -2992,6 +2993,7 @@
     }
     if (cnote && !(MOL.src && MOL.src.rcsb)) t.push(cnote);
     n.textContent = t.join(' ');
+    if (poreScene().length) n.insertAdjacentHTML('beforeend', poreKey(poreKind()));
     if (g === 'subunit') n.insertAdjacentHTML('beforeend', subunitKey(MOL.src));
   }
   /* colour by subunit: each protein chain in its own colour, in the order the file lists them */
@@ -3535,15 +3537,12 @@
     var zm = 21, mx = Math.min(16, Math.max(5, Math.max.apply(null, pts.map(function (q) { return q[0]; })))), cx = 60 + mx * S, W = cx + mx * S + 190; H = 2 * zm * S + 34;
     function X(r) { return (cx + Math.max(-mx, Math.min(mx, r)) * S).toFixed(1); } function Y(z) { return (14 + (zm - z) * S).toFixed(1); }
     var at = P.at * (fl ? -1 : 1), t = (d.th && d.th.bulk_thickness || 40) / 2;
-    /* its wall in colour, slice by slice */
-    var slices = !P.wall ? '' : P.r.map(function (r, i) {
-      if (!i || r == null || P.r[i - 1] == null) return '';
-      var a = (P.z0 + (i - 1) * P.dz) * (fl ? -1 : 1), b = (P.z0 + i * P.dz) * (fl ? -1 : 1), p = P.r[i - 1], c = poreCol('wall', (P.wall[i] + P.wall[i - 1]) / 2);
-      return '<path d="M' + X(-p) + ',' + Y(a) + ' L' + X(p) + ',' + Y(a) + ' L' + X(r) + ',' + Y(b) + ' L' + X(-r) + ',' + Y(b) + ' Z" fill="' + c + '" stroke="' + c + '" stroke-width=".6"/>';
-    }).join('');
-    var h = '<svg class="pore" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="Radius of the permeation path at each depth in the membrane">' +
+    /* its wall in colour, up the page */
+    var wall = P.wall ? '<defs><linearGradient id="pore-wall" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="' + Y(zm) + '" y2="' + Y(-zm) + '">' + P.wall.map(function (v, i) { return [(P.z0 + i * P.dz) * (fl ? -1 : 1), v]; }).sort(function (a, b) { return b[0] - a[0]; }).map(function (q) {
+      return '<stop offset="' + ((zm - q[0]) / (2 * zm)).toFixed(4) + '" stop-color="' + poreCol('wall', q[1]) + '"/>'; }).join('') + '</linearGradient></defs>' : '';
+    var h = '<svg class="pore" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="Radius of the permeation path at each depth in the membrane">' + wall +
       '<rect x="44" y="' + Y(Math.min(zm, t)) + '" width="' + (2 * mx * S + 32) + '" height="' + (2 * Math.min(zm, t) * S).toFixed(1) + '" fill="var(--tint)"/>' +
-      '<path d="M' + pts.map(function (q) { return X(-q[0]) + ',' + Y(q[1]); }).join(' L') + ' L' + pts.slice().reverse().map(function (q) { return X(q[0]) + ',' + Y(q[1]); }).join(' L') + ' Z" fill="var(--surface)" stroke="var(--ss-helix)" stroke-width="2"/>' + slices +
+      '<path d="M' + pts.map(function (q) { return X(-q[0]) + ',' + Y(q[1]); }).join(' L') + ' L' + pts.slice().reverse().map(function (q) { return X(q[0]) + ',' + Y(q[1]); }).join(' L') + ' Z" fill="' + (wall ? 'url(#pore-wall)' : 'var(--surface)') + '" stroke="var(--muted)" stroke-width="1.5" stroke-linejoin="round"/>' +
       '<g font-size="11" fill="var(--muted)">' + [-20, -10, 0, 10, 20].map(function (z) { return '<text x="38" y="' + (+Y(z) + 4) + '" text-anchor="end">' + (z > 0 ? '+' : z < 0 ? '−' : '') + Math.abs(z) + '</text>'; }).join('') +
       '<line x1="' + X(-5) + '" x2="' + X(5) + '" y1="' + (H - 12) + '" y2="' + (H - 12) + '" stroke="currentColor"/><text x="' + cx + '" y="' + (H - 1) + '" text-anchor="middle">10 Å</text></g>' +
       '<line x1="' + X(P.min) + '" x2="' + (cx + mx * S + 24) + '" y1="' + Y(at) + '" y2="' + Y(at) + '" stroke="var(--heat-pos)" stroke-dasharray="3 3"/><g font-size="12" fill="var(--ink)"><text x="' + (cx + mx * S + 28) + '" y="' + (+Y(at) + 4) + '" font-weight="700">' + P.min.toFixed(1) + ' Å radius</text>' +
@@ -3554,7 +3553,7 @@
     return '<section class="panel stack"><div class="head-row" style="margin:0"><h2>Permeation path</h2>' + (P.closed ? '<span class="tag">Closed</span>' : '') + '</div><p>' + (P.both ? 'The widest path across each membrane; the narrower is drawn here. It ' : 'The widest path from one side of the membrane to the other ') + size +
       (P.closed ? ': too narrow for water (1.4 Å), so the channel looks closed in this structure' : P.min < 1.4 ? ', slightly too narrow for water (1.4 Å)' : ', wide enough for water (1.4 Å)') + '. Residues there: ' + esc(P.line.join(', ')) + '.' + (greasy ? ' The wall there is greasy, which can keep water out of a path that is wide enough for it: a possible hydrophobic gate.' : '') + '</p>' +
       (F ? '<p>Its selectivity filter, ' + where(F.at * (fl ? -1 : 1)) + ', has a radius of ' + F.min.toFixed(1) + ' Å. Ions shed water to pass a filter, so it is not counted when judging whether the channel is open.</p>' : '') +
-      (P.way ? '<div class="btns"><button type="button" class="btn ghost" id="pore-3d">Show in 3D</button></div>' : '') + '<div class="scroll">' + h + '</div>' + (slices ? '<p class="small muted">' + poreKey('wall') + '</p>' : '') +
+      (P.way ? '<div class="btns"><button type="button" class="btn ghost" id="pore-3d">Show in 3D</button></div>' : '') + '<div class="scroll">' + h + '</div>' + (wall ? '<p class="small muted">' + poreKey('wall') + '</p>' : '') +
       '<p class="small muted">MemPore. ' + (d.channel ? 'In a channel built from a ring of subunits the path keeps to the axis they turn about, not the gaps beside the pore; where each subunit has its own pore, one of them is shown. ' : '') + 'Depth in Å from the membrane’s centre, up the page. ' + (d.from ? 'Measured in ' + (d.from === 'sim' ? 'the last frame of the simulation' : 'the starting snapshot') + (d.cofactors ? ' with its cofactors put back, but no other ligands or ions' : ' with no ligands or ions') : 'Measured in the starting snapshot with no ligands, ions or cofactors') + ', so a space that one of them fills can look open. Side chains are as built, and a water-repelling stretch can stop water even where it would fit. The approach is that of <a href="https://doi.org/10.1016/S0263-7855(97)00009-X" target="_blank" rel="noopener">HOLE</a> (Smart et al., 1996), with HOLE’s atomic radii, but our own code searches a grid for the widest path and gives the largest sphere that fits at each depth. It matches HOLE to within a few hundredths of an ångström on most open channels; please cite HOLE with MemProtMD when you use it. Showing the path as a surface coloured by its wall follows <a href="https://doi.org/10.1016/j.jmb.2019.06.003" target="_blank" rel="noopener">CHAP</a> (Klesse et al., 2019), here with MemProtMD’s own scale.</p></section>';
   }
   /* the density of each chain's residues across the bilayer, as the simulations' records hold it */
