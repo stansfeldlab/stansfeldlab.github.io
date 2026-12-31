@@ -63216,6 +63216,94 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "5ogl": {
+  "ref": {
+   "title": "Structure of bacterial oligosaccharyltransferase PglB in complex with an acceptor peptide and an lipid-linked oligosaccharide analog",
+   "first_published": "2017-10-25",
+   "keywords": [
+    "Oligosaccharyltransferase",
+    "Complex",
+    "Protein N-glycosylation",
+    "Bacteria",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Napiorkowska, M.",
+    "Boilevin, J.",
+    "Sovdat, T.",
+    "Darbre, T.",
+    "Reymond, J.-L.",
+    "Aebi, M.",
+    "Locher, K.P."
+   ],
+   "resolution": 2.7,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [],
+     "type": "Protein",
+     "description": "Substrate mimicking peptide"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "B9KDD4",
+       "key": "UniProt|B9KDD4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Undecaprenyl-diphosphooligosaccharide--protein glycotransferase"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    },
+    {
+     "ligand_id": "9UB",
+     "description": "[(2~{S},3~{R},4~{R},5~{S},6~{R})-3-acetamido-6-(hydroxymethyl)-4,5-bis(oxidanyl)oxan-2-yl]methyl-[oxidanyl-[(2~{Z},6~{Z},10~{Z})-3,7,11,15-tetramethylhexadeca-2,6,10,14-tetraenoxy]phosphoryl]oxy-phosphinic acid"
+    },
+    {
+     "ligand_id": "MN",
+     "description": "MANGANESE (II) ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular basis of lipid-linked oligosaccharide recognition and processing by bacterial oligosaccharyltransferase.",
+    "journal": "Nat. Struct. Mol. Biol.",
+    "DOI": "10.1038/nsmb.3491",
+    "year": "2017"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 13,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "5ohd": {
   "ref": {
    "title": "Putative inactive (dormant) dimeric state of GHR transmembrane domain",
