@@ -62742,6 +62742,91 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "5gli": {
+  "ref": {
+   "title": "Human endothelin receptor type-B in the ligand-free form",
+   "first_published": "2016-09-07",
+   "keywords": [
+    "alpha helical",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Shihoya, W.",
+    "Nishizawa, T.",
+    "Okuta, A.",
+    "Tani, K.",
+    "Fujiyoshi, Y.",
+    "Dohmae, N.",
+    "Nureki, O.",
+    "Doi, T."
+   ],
+   "resolution": 2.5,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P00720",
+       "key": "UniProt|P00720"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P24530",
+       "key": "UniProt|P24530"
+      }
+     ],
+     "type": "Protein",
+     "description": "Endothelin Receptor Subtype-B"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "OLC",
+     "description": "(2R)-2,3-dihydroxypropyl (9Z)-octadec-9-enoate"
+    },
+    {
+     "ligand_id": "OLA",
+     "description": "OLEIC ACID"
+    },
+    {
+     "ligand_id": "SO4",
+     "description": "SULFATE ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Activation mechanism of endothelin ETB receptor by endothelin-1.",
+    "journal": "Nature",
+    "DOI": "10.1038/nature19319",
+    "year": "2016"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "5guw": {
   "ref": {
    "title": "Complex of Cytochrome cd1 Nitrite Reductase and Nitric Oxide Reductase in Denitrification of Pseudomonas aeruginosa",
