@@ -62526,6 +62526,116 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "6a2w": {
+  "ref": {
+   "title": "Crystal structure of fucoxanthin chlorophyll a/c complex from Phaeodactylum tricornutum",
+   "first_published": "2019-02-06",
+   "keywords": [
+    "Photosynthesis",
+    "Light-harvesting",
+    "Fucoxanthin",
+    "Diatom"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Wang, W.",
+    "Yu, L.J.",
+    "Kuang, T.Y.",
+    "Shen, J.R."
+   ],
+   "resolution": 1.8,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "B7FRW2",
+       "key": "UniProt|B7FRW2"
+      }
+     ],
+     "type": "Protein",
+     "description": "Protein fucoxanthin chlorophyl a/c protein"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    },
+    {
+     "ligand_id": "A86",
+     "description": "(3S,3'S,5R,5'R,6S,6'R,8'R)-3,5'-dihydroxy-8-oxo-6',7'-didehydro-5,5',6,6',7,8-hexahydro-5,6-epoxy-beta,beta-caroten-3'-\nyl acetate"
+    },
+    {
+     "ligand_id": "DD6",
+     "description": "(3S,3'R,5R,6S,7cis)-7',8'-didehydro-5,6-dihydro-5,6-epoxy-beta,beta-carotene-3,3'-diol"
+    },
+    {
+     "ligand_id": "CLA",
+     "description": "CHLOROPHYLL A"
+    },
+    {
+     "ligand_id": "KC2",
+     "description": "Chlorophyll c2"
+    },
+    {
+     "ligand_id": "LMT",
+     "description": "DODECYL-BETA-D-MALTOSIDE"
+    },
+    {
+     "ligand_id": "LHG",
+     "description": "1,2-DIPALMITOYL-PHOSPHATIDYL-GLYCEROLE"
+    },
+    {
+     "ligand_id": "SOG",
+     "description": "octyl 1-thio-beta-D-glucopyranoside"
+    },
+    {
+     "ligand_id": "UNL",
+     "description": "Unknown ligand"
+    },
+    {
+     "ligand_id": "DGD",
+     "description": "DIGALACTOSYL DIACYL GLYCEROL (DGDG)"
+    },
+    {
+     "ligand_id": "KC1",
+     "description": "Chlorophyll c1"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for blue-green light harvesting and energy dissipation in diatoms.",
+    "journal": "Science",
+    "DOI": "10.1126/science.aav0365",
+    "year": "2019"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "6a6m": {
   "ref": {
    "title": "Crystal structure of an outward-open nucleotide-bound state of the eukaryotic ABC multidrug transporter CmABCB1",
@@ -62592,6 +62702,350 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6ajf": {
+  "ref": {
+   "title": "Crystal structure of mycolic acid transporter MmpL3 from Mycobacterium smegmatis",
+   "first_published": "2018-12-26",
+   "keywords": [
+    "membrane protein",
+    "transporter",
+    "RND family",
+    "cell wall biosynthesis",
+    "drug target",
+    "HYDROLASE"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Zhang, B.",
+    "Li, J.",
+    "Yang, X.L.",
+    "Wu, L.J.",
+    "Yang, H.T.",
+    "Rao, Z.H."
+   ],
+   "resolution": 2.698,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0QP27",
+       "key": "UniProt|A0QP27"
+      },
+      {
+       "db": "UniProt",
+       "accession": "D9IEF7",
+       "key": "UniProt|D9IEF7"
+      }
+     ],
+     "type": "Protein",
+     "description": "Drug exporters of the RND superfamily-like protein,Endolysin"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "L6T",
+     "description": "alpha-D-glucopyranosyl 6-O-dodecyl-alpha-D-glucopyranoside"
+    },
+    {
+     "ligand_id": "MHA",
+     "description": "(CARBAMOYLMETHYL-CARBOXYMETHYL-AMINO)-ACETIC ACID"
+    }
+   ],
+   "primary_citation": {
+    "title": "Crystal Structures of Membrane Transporter MmpL3, an Anti-TB Drug Target.",
+    "journal": "Cell",
+    "DOI": "10.1016/j.cell.2019.01.003",
+    "year": "2019"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6ajh": {
+  "ref": {
+   "title": "Crystal structure of mycolic acid transporter MmpL3 from Mycobacterium smegmatis complexed with AU1235",
+   "first_published": "2018-12-26",
+   "keywords": [
+    "membrane protein",
+    "transporter",
+    "RND family",
+    "cell wall biosynthesis",
+    "drug target",
+    "HYDROLASE"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Zhang, B.",
+    "Li, J.",
+    "Yang, X.L.",
+    "Wu, L.J.",
+    "Yang, H.T.",
+    "Rao, Z.H."
+   ],
+   "resolution": 2.818,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0QP27",
+       "key": "UniProt|A0QP27"
+      },
+      {
+       "db": "UniProt",
+       "accession": "D9IEF7",
+       "key": "UniProt|D9IEF7"
+      }
+     ],
+     "type": "Protein",
+     "description": "Drug exporters of the RND superfamily-like protein,Endolysin"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "9ZF",
+     "description": "1-(2-adamantyl)-3-[2,3,4-tris(fluoranyl)phenyl]urea"
+    },
+    {
+     "ligand_id": "L6T",
+     "description": "alpha-D-glucopyranosyl 6-O-dodecyl-alpha-D-glucopyranoside"
+    },
+    {
+     "ligand_id": "MHA",
+     "description": "(CARBAMOYLMETHYL-CARBOXYMETHYL-AMINO)-ACETIC ACID"
+    }
+   ],
+   "primary_citation": {
+    "title": "Crystal Structures of Membrane Transporter MmpL3, an Anti-TB Drug Target.",
+    "journal": "Cell",
+    "DOI": "10.1016/j.cell.2019.01.003",
+    "year": "2019"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6aji": {
+  "ref": {
+   "title": "Crystal structure of mycolic acid transporter MmpL3 from Mycobacterium smegmatis complexed with Rimonabant",
+   "first_published": "2018-12-26",
+   "keywords": [
+    "membrane protein",
+    "transporter",
+    "RND family",
+    "cell wall biosynthesis",
+    "drug target",
+    "HYDROLASE"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Zhang, B.",
+    "Li, J.",
+    "Yang, X.L.",
+    "Wu, L.J.",
+    "Yang, H.T.",
+    "Rao, Z.H."
+   ],
+   "resolution": 2.9,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0QP27",
+       "key": "UniProt|A0QP27"
+      },
+      {
+       "db": "UniProt",
+       "accession": "D9IEF7",
+       "key": "UniProt|D9IEF7"
+      }
+     ],
+     "type": "Protein",
+     "description": "Drug exporters of the RND superfamily-like protein,Endolysin"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "AY6",
+     "description": "5-(4-chlorophenyl)-1-(2,4-dichlorophenyl)-4-methyl-N-(piperidin-1-yl)-1H-pyrazole-3-carboxamide"
+    },
+    {
+     "ligand_id": "L6T",
+     "description": "alpha-D-glucopyranosyl 6-O-dodecyl-alpha-D-glucopyranoside"
+    },
+    {
+     "ligand_id": "MHA",
+     "description": "(CARBAMOYLMETHYL-CARBOXYMETHYL-AMINO)-ACETIC ACID"
+    }
+   ],
+   "primary_citation": {
+    "title": "Crystal Structures of Membrane Transporter MmpL3, an Anti-TB Drug Target.",
+    "journal": "Cell",
+    "DOI": "10.1016/j.cell.2019.01.003",
+    "year": "2019"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6ajj": {
+  "ref": {
+   "title": "Crystal structure of mycolic acid transporter MmpL3 from Mycobacterium smegmatis complexed with ICA38",
+   "first_published": "2018-12-26",
+   "keywords": [
+    "membrane protein",
+    "transporter",
+    "RND family",
+    "cell wall biosynthesis",
+    "drug target",
+    "HYDROLASE"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Zhang, B.",
+    "Li, J.",
+    "Yang, X.L.",
+    "Wu, L.J.",
+    "Yang, H.T.",
+    "Rao, Z.H."
+   ],
+   "resolution": 2.794,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0QP27",
+       "key": "UniProt|A0QP27"
+      },
+      {
+       "db": "UniProt",
+       "accession": "D9IEF7",
+       "key": "UniProt|D9IEF7"
+      }
+     ],
+     "type": "Protein",
+     "description": "Drug exporters of the RND superfamily-like protein,Endolysin"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "MHA",
+     "description": "(CARBAMOYLMETHYL-CARBOXYMETHYL-AMINO)-ACETIC ACID"
+    },
+    {
+     "ligand_id": "L6T",
+     "description": "alpha-D-glucopyranosyl 6-O-dodecyl-alpha-D-glucopyranoside"
+    },
+    {
+     "ligand_id": "J9E",
+     "description": "4,6-difluoro-N-(spiro[5.5]undecan-3-yl)-1H-indole-2-carboxamide"
+    }
+   ],
+   "primary_citation": {
+    "title": "Crystal Structures of Membrane Transporter MmpL3, an Anti-TB Drug Target.",
+    "journal": "Cell",
+    "DOI": "10.1016/j.cell.2019.01.003",
+    "year": "2019"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -66560,6 +67014,112 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "6m9t": {
+  "ref": {
+   "title": "Crystal structure of EP3 receptor bound to misoprostol-FA",
+   "first_published": "2018-12-05",
+   "keywords": [
+    "GPCR",
+    "prostaglandin E2 receptor 3 (EP3)",
+    "prostaglandin analogue",
+    "membrane protein",
+    "misoprostol-FA (biologically active free acid)",
+    "XFEL",
+    "LCP",
+    "T4L"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Audet, M.",
+    "White, K.L.",
+    "Breton, B.",
+    "Zarzycka, B.",
+    "Han, G.W.",
+    "Lu, Y.",
+    "Gati, C.",
+    "Batyuk, A.",
+    "Popov, P.",
+    "Velasquez, J.",
+    "Manahan, D.",
+    "Hu, H.",
+    "Weierstall, U.",
+    "Liu, W.",
+    "Shui, W.",
+    "Katrich, V.",
+    "Cherezov, V.",
+    "Hanson, M.A.",
+    "Stevens, R.C."
+   ],
+   "resolution": 2.5,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P00720",
+       "key": "UniProt|P00720"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P43115",
+       "key": "UniProt|P43115"
+      }
+     ],
+     "type": "Protein",
+     "description": "Prostaglandin E2 receptor EP3 subtype, Endolysin chimera"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "J9P",
+     "description": "(11alpha,12alpha,13E,16S)-11,16-dihydroxy-16-methyl-9-oxoprost-13-en-1-oic acid"
+    },
+    {
+     "ligand_id": "OLA",
+     "description": "OLEIC ACID"
+    },
+    {
+     "ligand_id": "OLC",
+     "description": "(2R)-2,3-dihydroxypropyl (9Z)-octadec-9-enoate"
+    },
+    {
+     "ligand_id": "SO4",
+     "description": "SULFATE ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Crystal structure of misoprostol bound to the labor inducer prostaglandin E2receptor.",
+    "journal": "Nat. Chem. Biol.",
+    "DOI": "10.1038/s41589-018-0160-y",
+    "year": "2019"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "6me6": {
   "ref": {
    "title": "XFEL crystal structure of human melatonin receptor MT2 in complex with 2-phenylmelatonin",
@@ -67059,6 +67619,196 @@
     "chainID": "C",
     "type": "membrane spanning",
     "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6mvy": {
+  "ref": {
+   "title": "NavAb voltage-gated sodium channel, residues 1-226, crystallized in the presence of Class 1B Anti-arrhythmic drug Lidocaine",
+   "first_published": "2018-12-05",
+   "keywords": [
+    "Ion channel Voltage-gated Sodium Channel",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Lenaeus, M.J.",
+    "Catterall, W.A."
+   ],
+   "resolution": 3.002,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A8EVM5",
+       "key": "UniProt|A8EVM5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Ion transport protein"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PX4",
+     "description": "1,2-DIMYRISTOYL-SN-GLYCERO-3-PHOSPHOCHOLINE"
+    },
+    {
+     "ligand_id": "SO4",
+     "description": "SULFATE ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Fenestrations control resting-state block of a voltage-gated sodium channel.",
+    "journal": "Proc. Natl. Acad. Sci. U.S.A.",
+    "DOI": "10.1073/pnas.1814928115",
+    "year": "2018"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6mxt": {
+  "ref": {
+   "title": "Crystal structure of human beta2 adrenergic receptor bound to salmeterol and Nb71",
+   "first_published": "2018-11-14",
+   "keywords": [
+    "G protein-coupled receptor",
+    "adrenergic receptor",
+    "asthma drug",
+    "active conformation",
+    "nanobody",
+    "SIGNALING PROTEIN-HORMONE complex",
+    "membrane protein"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Masureel, M.",
+    "Zou, Y.",
+    "Picard, L.P.",
+    "van der Westhuizen, E.",
+    "Mahoney, J.P.",
+    "Rodrigues, J.P.G.L.M.",
+    "Mildorf, T.J.",
+    "Dror, R.O.",
+    "Shaw, D.E.",
+    "Bouvier, M.",
+    "Pardon, E.",
+    "Steyaert, J.",
+    "Sunahara, R.K.",
+    "Weis, W.I.",
+    "Zhang, C.",
+    "Kobilka, B.K."
+   ],
+   "resolution": 2.95934213525,
+   "entities": [
+    {
+     "chains": "N",
+     "refs": [],
+     "type": "Protein",
+     "description": "nanobody Nb71"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P00720",
+       "key": "UniProt|P00720"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P07550",
+       "key": "UniProt|P07550"
+      }
+     ],
+     "type": "Protein",
+     "description": "Endolysin, Beta-2 adrenergic receptor chimera"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "K5Y",
+     "description": "salmeterol"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "NI",
+     "description": "NICKEL (II) ION"
+    },
+    {
+     "ligand_id": "OLC",
+     "description": "(2R)-2,3-dihydroxypropyl (9Z)-octadec-9-enoate"
+    },
+    {
+     "ligand_id": "HTO",
+     "description": "HEPTANE-1,2,3-TRIOL"
+    },
+    {
+     "ligand_id": "OLA",
+     "description": "OLEIC ACID"
+    },
+    {
+     "ligand_id": "P33",
+     "description": "3,6,9,12,15,18-HEXAOXAICOSANE-1,20-DIOL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into binding specificity, efficacy and bias of a beta2AR partial agonist.",
+    "journal": "Nat. Chem. Biol.",
+    "DOI": "10.1038/s41589-018-0145-x",
+    "year": "2018"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -70637,6 +71387,103 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6qd5": {
+  "ref": {
+   "title": "X-ray Structure of the Human Urea Channel SLC14A1/UT1",
+   "first_published": "2019-01-09",
+   "keywords": [
+    "urea",
+    "SLC",
+    "transport",
+    "integral membrane protein",
+    "Structural Genomics",
+    "Structural Genomics Consortium",
+    "SGC",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Dietz, L.",
+    "Chi, G.",
+    "Pike, A.C.W.",
+    "Moreau, C.",
+    "Man, H.",
+    "Snee, M.",
+    "Scacioc, A.",
+    "Shrestha, L.",
+    "Mukhopadhyay, S.M.M.",
+    "Mckinley, G.",
+    "Ellis, K.",
+    "Kliszcak, M.",
+    "Chalk, R.",
+    "Borkowska, O.",
+    "Burgess-Brown, N.A.",
+    "von Delft, F.",
+    "Arrowsmith, C.H.",
+    "Edwards, A.M.",
+    "Bountra, C.",
+    "Durr, K.L.",
+    "Structural Genomics Consortium (SGC)"
+   ],
+   "resolution": 2.398,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q13336",
+       "key": "UniProt|Q13336"
+      }
+     ],
+     "type": "Protein",
+     "description": "Urea transporter 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "BOG",
+     "description": "octyl beta-D-glucopyranoside"
+    },
+    {
+     "ligand_id": "Y01",
+     "description": "CHOLESTEROL HEMISUCCINATE"
+    },
+    {
+     "ligand_id": "PG4",
+     "description": "TETRAETHYLENE GLYCOL"
+    }
+   ],
+   "primary_citation": {
+    "title": "X-ray Structure of the Human Urea Channel SLC14A1/UT1",
+    "journal": "To Be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 9,
     "tm_beta": 0,
     "source": "screen"
    }
