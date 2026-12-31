@@ -46,6 +46,27 @@ if (fromS3) {
   const composition = entry.ok ? (await entry.json()).sim?.composition : {};
   names = Object.keys(composition ?? {});
 }
+// zz: keep only lipids in a slab through the middle, so a wide lumen reads as empty
+if (process.env.SLAB) {
+  const half = Number(process.env.SLAB);
+  const ys = [];
+  for (const l of source.split('\n')) if (l.startsWith('ATOM') || l.startsWith('HETATM')) ys.push(+l.substr(38, 8));
+  const mid = ys.reduce((s, v) => s + v, 0) / ys.length;
+  const AA3 = new Set('ALA ARG ASN ASP CYS GLN GLU GLY HIS HSD HSE HSP ILE LEU LYS MET PHE PRO SER THR TRP TYR VAL'.split(' '));
+  const keep = new Set();
+  for (const l of source.split('\n')) {
+    const k = l.slice(0, 6);
+    if (k !== 'ATOM  ' && k !== 'HETATM') continue;
+    if (AA3.has(l.substr(17, 3).trim())) continue;
+    if (Math.abs(+l.substr(38, 8) - mid) < half) keep.add(l.substr(17, 10));
+  }
+  source = source.split('\n').filter((l) => {
+    const k = l.slice(0, 6);
+    if (k !== 'ATOM  ' && k !== 'HETATM') return true;
+    if (AA3.has(l.substr(17, 3).trim())) return true;
+    return keep.has(l.substr(17, 10));
+  }).join('\n');
+}
 let { pdb, ss } = prepare(source, !fromS3);
 if (!/^ATOM  /m.test(pdb)) throw Error('Snapshot has no protein atom records');
 // no helix and strand records (a CCD2MD system): work them out from the coordinates, as the 3D view does
