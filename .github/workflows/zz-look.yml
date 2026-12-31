@@ -12,4 +12,4 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v4
         with: { node-version: '22' }
-      - run: pip install -q numpy scipy matplotlib && python zz/porelip.py 2zw3 38lk 28mc 1sor 8sjx 10db 9mze 6s3k 21jt
+      - run: pip install -q numpy scipy matplotlib && python zz/radial.py 2zw3 38lk 1sor
