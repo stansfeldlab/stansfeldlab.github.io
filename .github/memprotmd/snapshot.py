@@ -36,6 +36,7 @@ An entry's file is made again when its build changes, and removed once its simul
 """
 import collections
 import csv
+import difflib
 import gzip
 import io
 import json
@@ -352,12 +353,10 @@ def way_through(prot, lip, mid, cid, num, same, tm, channel, plugs=()):
     owner = np.array([i for i, (_, a) in enumerate(prot) for _ in a])
     parts = (at, [n.lstrip('0123456789')[0] for _, a in prot for n, _ in a],
              np.array([(x[0], x[1], x[2] - mid) for *_, x in lip]), [a[2][0] for a in lip], 19.0)
-    w = pore.widest(*parts)
-    if channel and (not w or w['min'] < WAY):
-        # the shut pore of a ring of subunits is in its middle, unless a plug is (lumen.py): then each subunit has its own
-        axis = ring(prot, mid, cid, same, tm)
-        if axis is None or not any(np.hypot(*np.subtract(p, axis)) < 8 for p in plugs):
-            w = pore.widest(*parts, axis=axis)
+    if channel:
+        w = channel_way(prot, parts, owner, mid, cid, same, tm, channel, plugs)
+    else:
+        w = pore.widest(*parts)
     if not w:
         return None
     way, room = np.array(w['path']), np.array(w['room'])
@@ -419,11 +418,105 @@ def ring(prot, mid, cid, same, tm):
     return None if use is None else np.mean(use, axis=0)
 
 
+def symmetry(prot, mid, cid, tm):
+    """The axis the membrane-spanning chains turn about, (x, y, dx, dy) with z from the bilayer's centre, and how many
+    chains there are; or None. Each is laid on the first: the turn that does it gives the axis, lean included."""
+    unit = collections.defaultdict(lambda: ([], []))
+    for i, (r, a) in enumerate(prot):
+        if 'CA' in dict(a) and cid[i] in tm:
+            x = np.subtract(dict(a)['CA'], (0, 0, mid))
+            if abs(x[2]) < 25:
+                unit[cid[i]][0].append(r)
+                unit[cid[i]][1].append(x)
+    units = [(q, np.array(x)) for q, x in unit.values() if len(q) > 15]
+    if len(units) < 2:
+        return None
+    kin = []
+    for q, x in units:                # the largest set of chains alike in sequence
+        k = [(np.array(p[1])[[b.b + n for b in m for n in range(b.size)]], x[[b.a + n for b in m for n in range(b.size)]])
+             for p in units for m in [[b for b in difflib.SequenceMatcher(None, q, p[0], autojunk=False).get_matching_blocks() if b.size > 3]]
+             if sum(b.size for b in m) > 0.5 * min(len(q), len(p[0]))]
+        kin = max(kin, k, key=len)
+    n, lines = len(kin), []
+    for theirs, mine in kin:
+        a, b = mine.mean(0), theirs.mean(0)
+        u, _, v = np.linalg.svd((mine - a).T @ (theirs - b))
+        q = v.T @ np.diag([1, 1, np.sign(np.linalg.det(v.T @ u.T))]) @ u.T
+        t = b - q @ a
+        turn = np.degrees(np.arccos(np.clip((np.trace(q) - 1) / 2, -1, 1)))
+        if turn < 25:
+            continue
+        w, V = np.linalg.eig(q)
+        d = np.real(V[:, np.argmin(np.abs(w - 1))])
+        d /= np.linalg.norm(d)
+        # upright, a turn that n copies could make, with no slide along it
+        if abs(d[2]) < 0.85 or abs(turn * n / 360 - round(turn * n / 360)) > 0.15 * n / 2 or abs(t @ d) > 4:
+            continue
+        p = np.linalg.lstsq(np.eye(3) - q, t, rcond=None)[0]
+        d = d / d[2]
+        lines.append([*(p[:2] - d[:2] * p[2]), d[0], d[1]])
+    return (tuple(np.median(lines, axis=0)), n) if lines else None
+
+
+def nearest_way(parts, axis, reaches, gain, lowest=pore.LOWEST):
+    """The path closest to the axis: one further off only where it is wider by GAIN at its narrowest."""
+    best = None
+    for reach in reaches:
+        w = pore.widest(*parts, axis=axis, reach=reach, lowest=lowest)
+        if w and (best is None or w['min'] > best['min'] + gain):
+            best = w
+    return best
+
+
+def channel_way(prot, parts, owner, mid, cid, same, tm, channel, plugs):
+    """The path through a channel. The widest way across is often not the pore but a gap beside it: behind a selectivity
+    filter, through a voltage sensor or between subunits. So the pore's place is settled first. It is on the axis the
+    subunits turn about (symmetry), or in the middle of a potassium filter or ring of subunits that are not alike. In
+    families whose subunits each have a pore (SUBUNIT), or with a plug in the middle, it is in the middle of a subunit."""
+    each = channel == 'subunit'
+    if not each:
+        turn, hit = symmetry(prot, mid, cid, tm), filter_places(prot, mid, cid)
+        axis, reaches = turn[0] if turn else None, (3.0, 6.0) if turn and turn[1] > 2 else (4.0, 8.0)
+        if axis is None and len(hit) >= 4 and np.ptp(np.array(hit)[:, :2], axis=0).max() < 25:
+            axis, reaches = tuple(np.mean(hit, axis=0)[:2]), (4.0, 8.0)
+        if axis is None:
+            # nothing to go by but the subunits' middle: the widest way across stands where it is straight and near that
+            axis, reaches = ring(prot, mid, cid, same, tm), (5.0, 8.0)
+            w = pore.widest(*parts)
+            middle = np.array([dict(a)['CA'][:2] for i, (_, a) in enumerate(prot) if cid[i] in tm and 'CA' in dict(a) and abs(dict(a)['CA'][2] - mid) < 15])
+            line = w and np.array(w['path'])[:, :2]
+            if axis is None or (w and np.ptp(line, axis=0).max() < 10 and np.hypot(*(np.median(line, axis=0) - np.median(middle, axis=0))) < 12):
+                return w
+        if axis is not None:
+            if not any(np.hypot(*np.subtract(p, axis[:2])) < 8 for p in plugs):
+                # lipid on the axis is there because the system was built with it: the protein alone says how wide the pore is
+                return nearest_way((*parts[:2], np.zeros((0, 3)), [], parts[4]), axis, reaches, 0.5, -1.7)
+            each = True
+    if each:                          # the chain with most of its residues in the membrane
+        ca = [(cid[i], np.subtract(dict(a)['CA'], (0, 0, mid))) for i, (_, a) in enumerate(prot) if 'CA' in dict(a)]
+        inside = collections.Counter(c for c, x in ca if abs(x[2]) < 15 and c in tm)
+        if inside:
+            c = inside.most_common(1)[0][0]
+            axis = np.mean([x[:2] for d, x in ca if d == c and abs(x[2]) < 15], axis=0)
+            near = np.linalg.norm(parts[0][:, :2] - axis, axis=1) < 40
+            return nearest_way((parts[0][near], [e for e, n in zip(parts[1], near) if n], parts[2], parts[3], parts[4]), axis, (5.0, 8.0, 12.0), 0.3)
+    return pore.widest(*parts)
+
+
+FILTER = '[TCS][VITLM]G[YFL]G|[QR]QG[CA]D'
+
+
+def filter_places(prot, mid, cid):
+    """Where the middle residue of each potassium channel or glutamate receptor filter is."""
+    return [np.subtract(dict(prot[m.start() + 2][1])['CA'], (0, 0, mid)) for m in re.finditer(FILTER, ''.join(ONE[a] for a, _ in prot))
+            if cid[m.start()] == cid[m.end() - 1] and 'CA' in dict(prot[m.start() + 2][1]) and abs(dict(prot[m.start() + 2][1])['CA'][2] - mid) < 22]
+
+
 def filter_heights(prot, mid, cid):
     """The heights spanned by the selectivity filter of a potassium channel or an ionotropic glutamate receptor, from
     its signature sequence; else None."""
     z = []
-    for m in re.finditer('T[VITLM]G[YFL]G|[QR]QG[CA]D', ''.join(ONE[a] for a, _ in prot)):
+    for m in re.finditer(FILTER, ''.join(ONE[a] for a, _ in prot)):
         if cid[m.start()] == cid[m.end() - 1]:
             z += [dict(prot[i][1])['CA'][2] - mid for i in range(m.start(), m.end()) if 'CA' in dict(prot[i][1])]
     z = [v for v in z if abs(v) < 22]
@@ -436,12 +529,19 @@ CHANNEL = re.compile(r'\bchannels?\b|aquaporin|aquaglyceroporin|\w*porin\b|conne
 NOT_CHANNEL = re.compile(r'metabotropic|muscarinic|channel(ing|ling| blocker| inhibitor)|atpase|g protein|g-protein', re.I)
 
 
+# families whose subunits each have a pore of their own
+SUBUNIT = re.compile(r'aquaporin|aquaglyceroporin|porin\b|\baqp|ammoni|\bamt|rhesus|urea|formate|nitrite|\bclc|chloride channel protein|slac\d|slah\d|\btric\b|trimeric intracellular|'
+                     r'fluoride|\bfluc\b|otopetrin|\botop|tmem16|anoctamin|osca|tmem63|voltage.depend[ae]nt anion|\bvdac|proton channel|hydrogen channel|\bhv1', re.I)
+
+
 def is_channel(ref):
-    """Whether the entry's title or its membrane chains' names say it is a channel."""
+    """Whether the entry's title or its membrane chains' names say it is a channel: 'subunit' where each subunit has a pore."""
     chains = {c.get('chainID') for c in ref.get('sim_chains_meta') or []}
     names = [e.get('description') or '' for e in ref.get('entities') or [] if not chains or chains & set(str(e.get('chains') or '').split(','))]
     text = ' | '.join([ref.get('title') or ''] + names)
-    return bool(CHANNEL.search(text)) and not NOT_CHANNEL.search(text)
+    if not CHANNEL.search(text) or NOT_CHANNEL.search(text):
+        return False
+    return 'subunit' if SUBUNIT.search(text) else True
 
 
 def placement(info, pose, deformed):
