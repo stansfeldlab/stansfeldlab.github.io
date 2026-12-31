@@ -1,3 +1,1 @@
-pip install -q pyarrow pandas
-curl -fsSL --retry 3 -o r.parquet https://github.com/stansfeldlab/stansfeldlab.github.io/releases/download/memprotmd-residues/memprotmd-residues.parquet
-python3 zz/depthscale.py
+python3 zz/asm.py 38ki 38lk 9tg4 9v53
