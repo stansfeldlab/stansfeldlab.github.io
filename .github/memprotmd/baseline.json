@@ -66241,6 +66241,191 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "6p6w": {
+  "ref": {
+   "title": "Cryo-EM structure of voltage-gated sodium channel NavAb N49K/L109A/M116V/G94C/Q150C disulfide crosslinked mutant in the resting state",
+   "first_published": "2019-08-14",
+   "keywords": [
+    "Ion channel",
+    "ion transport protein",
+    "MEMBRANE PROTEIN",
+    "metal transport"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wisedchaisri, G.",
+    "Tonggu, L.",
+    "McCord, E.",
+    "Gamal El-Din, T.M.",
+    "Wang, L.",
+    "Zheng, N.",
+    "Catterall, W.A."
+   ],
+   "resolution": 4.0,
+   "entities": [
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A8EVM5",
+       "key": "UniProt|A8EVM5"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P0AEX9",
+       "key": "UniProt|P0AEX9"
+      }
+     ],
+     "type": "Protein",
+     "description": "Fusion of Maltose-binding protein and voltage-gated sodium channel NavAb"
+    }
+   ],
+   "primary_citation": {
+    "title": "Resting-State Structure and Gating Mechanism of a Voltage-Gated Sodium Channel.",
+    "journal": "Cell",
+    "DOI": "10.1016/j.cell.2019.06.031",
+    "year": "2019"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6p6y": {
+  "ref": {
+   "title": "Crystal structure of voltage-gated sodium channel NavAb V100C/Q150C disulfide crosslinked mutant in the activated state",
+   "first_published": "2019-08-14",
+   "keywords": [
+    "Ion channel",
+    "ion transport protein",
+    "MEMBRANE PROTEIN",
+    "metal transport"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Wisedchaisri, G.",
+    "Tonggu, L.",
+    "McCord, E.",
+    "Gamal El-din, T.M.",
+    "Wang, L.",
+    "Zheng, N.",
+    "Catterall, W.A."
+   ],
+   "resolution": 2.89,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A8EVM5",
+       "key": "UniProt|A8EVM5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Ion transport protein"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PX4",
+     "description": "1,2-DIMYRISTOYL-SN-GLYCERO-3-PHOSPHOCHOLINE"
+    },
+    {
+     "ligand_id": "CPS",
+     "description": "3-[(3-CHOLAMIDOPROPYL)DIMETHYLAMMONIO]-1-PROPANESULFONATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Resting-State Structure and Gating Mechanism of a Voltage-Gated Sodium Channel.",
+    "journal": "Cell",
+    "DOI": "10.1016/j.cell.2019.06.031",
+    "year": "2019"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "6pj8": {
   "ref": {
    "title": "Time-resolved structural snapshot of proteolysis by GlpG inside the membrane",
@@ -66527,6 +66712,376 @@
     "chainID": "R",
     "type": "membrane spanning",
     "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6pz9": {
+  "ref": {
+   "title": "Cryo-EM structure of the pancreatic beta-cell SUR1 bound to ATP and repaglinide",
+   "first_published": "2019-08-14",
+   "keywords": [
+    "KATP",
+    "SUR1",
+    "RPG",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Shyng, S.L.",
+    "Yoshioka, C.",
+    "Martin, G.M.",
+    "Sung, M.W."
+   ],
+   "resolution": 3.65,
+   "entities": [
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P70673",
+       "key": "UniProt|P70673"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-sensitive inward rectifier potassium channel 11"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q09427",
+       "key": "UniProt|Q09427"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding cassette sub-family C member 8"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "BJX",
+     "description": "Repaglinide"
+    },
+    {
+     "ligand_id": "ATP",
+     "description": "ADENOSINE-5'-TRIPHOSPHATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Mechanism of pharmacochaperoning in a mammalian K ATP channel revealed by cryo-EM.",
+    "journal": "Elife",
+    "DOI": "10.7554/eLife.46417",
+    "year": "2019"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6pza": {
+  "ref": {
+   "title": "Cryo-EM structure of the pancreatic beta-cell SUR1 bound to ATP and glibenclamide",
+   "first_published": "2019-08-14",
+   "keywords": [
+    "KATP",
+    "SUR1",
+    "GBC",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Shyng, S.L.",
+    "Yoshioka, C.",
+    "Martin, G.M.",
+    "Sung, M.W."
+   ],
+   "resolution": 3.74,
+   "entities": [
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P70673",
+       "key": "UniProt|P70673"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-sensitive inward rectifier potassium channel 11"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q09427",
+       "key": "UniProt|Q09427"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding cassette sub-family C member 8"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ATP",
+     "description": "ADENOSINE-5'-TRIPHOSPHATE"
+    },
+    {
+     "ligand_id": "GBM",
+     "description": "5-chloro-N-(2-{4-[(cyclohexylcarbamoyl)sulfamoyl]phenyl}ethyl)-2-methoxybenzamide"
+    }
+   ],
+   "primary_citation": {
+    "title": "Mechanism of pharmacochaperoning in a mammalian K ATP channel revealed by cryo-EM.",
+    "journal": "Elife",
+    "DOI": "10.7554/eLife.46417",
+    "year": "2019"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 17,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6pzb": {
+  "ref": {
+   "title": "Cryo-EM structure of the pancreatic beta-cell SUR1 Apo state",
+   "first_published": "2019-08-14",
+   "keywords": [
+    "KATP",
+    "SUR1",
+    "apo",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Shyng, S.L.",
+    "Yoshioka, C.",
+    "Martin, G.M.",
+    "Sung, M.W."
+   ],
+   "resolution": 4.55,
+   "entities": [
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q09427",
+       "key": "UniProt|Q09427"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding cassette sub-family C member 8"
+    }
+   ],
+   "primary_citation": {
+    "title": "Mechanism of pharmacochaperoning in a mammalian K ATP channel revealed by cryo-EM.",
+    "journal": "Elife",
+    "DOI": "10.7554/eLife.46417",
+    "year": "2019"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "G"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "G",
+    "type": "membrane spanning",
+    "tm_alpha": 15,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6pzc": {
+  "ref": {
+   "title": "Cryo-EM structure of the pancreatic beta-cell SUR1 bound to carbamazepine",
+   "first_published": "2019-08-14",
+   "keywords": [
+    "KATP",
+    "SUR1",
+    "carbamazepine",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Shyng, S.L.",
+    "Yoshioka, C.",
+    "Martin, G.M.",
+    "Sung, M.W."
+   ],
+   "resolution": 4.34,
+   "entities": [
+    {
+     "chains": "H",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q09427",
+       "key": "UniProt|Q09427"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding cassette sub-family C member 8"
+    }
+   ],
+   "primary_citation": {
+    "title": "Mechanism of pharmacochaperoning in a mammalian K ATP channel revealed by cryo-EM.",
+    "journal": "Elife",
+    "DOI": "10.7554/eLife.46417",
+    "year": "2019"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "H"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "H",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6pzi": {
+  "ref": {
+   "title": "Cryo-EM structure of the pancreatic beta-cell SUR1 bound to ATP only",
+   "first_published": "2019-08-14",
+   "keywords": [
+    "KATP",
+    "SUR1",
+    "ATP",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Shyng, S.L.",
+    "Yoshioka, C.",
+    "Martin, G.M.",
+    "Sung, M.W."
+   ],
+   "resolution": 4.5,
+   "entities": [
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q09427",
+       "key": "UniProt|Q09427"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding cassette sub-family C member 8"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ATP",
+     "description": "ADENOSINE-5'-TRIPHOSPHATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Mechanism of pharmacochaperoning in a mammalian K ATP channel revealed by cryo-EM.",
+    "journal": "Elife",
+    "DOI": "10.7554/eLife.46417",
+    "year": "2019"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "G"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "G",
+    "type": "membrane spanning",
+    "tm_alpha": 17,
     "tm_beta": 0,
     "source": "screen"
    }
