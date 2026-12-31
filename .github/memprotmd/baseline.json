@@ -63178,6 +63178,80 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "6iz0": {
+  "ref": {
+   "title": "Crystal Structure Analysis of a Eukaryotic Membrane Protein",
+   "first_published": "2019-05-01",
+   "keywords": [
+    "TRIC",
+    "cation channel",
+    "membrane protein"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Wang, X.H.",
+    "Zeng, Y.",
+    "Gao, F.",
+    "Su, M.",
+    "Chen, Y.H."
+   ],
+   "resolution": 2.3,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q5ZK43",
+       "key": "UniProt|Q5ZK43"
+      }
+     ],
+     "type": "Protein",
+     "description": "Trimeric intracellular cation channel type A"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    },
+    {
+     "ligand_id": "CL",
+     "description": "CHLORIDE ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for activity of TRIC counter-ion channels in calcium release.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.1817271116",
+    "year": "2019"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "6j8m": {
   "ref": {
    "title": "Low-dose structure of bovine heart cytochrome c oxidase in the fully oxidized state determined using 30 keV X-ray",
@@ -69285,6 +69359,203 @@
     "chainID": "Y",
     "type": "membrane spanning",
     "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6r7x": {
+  "ref": {
+   "title": "CryoEM structure of calcium-bound human TMEM16K / Anoctamin 10 in detergent (2mM Ca2+, closed form)",
+   "first_published": "2019-05-01",
+   "keywords": [
+    "MEMBRANE PROTEIN",
+    "CALCIUM ACTIVATION",
+    "TRANSPORT PROTEIN",
+    "LIPID TRANSPORT",
+    "Structural Genomics",
+    "Structural Genomics Consortium",
+    "SGC"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Pike, A.C.W.",
+    "Bushell, S.R.",
+    "Shintre, C.A.",
+    "Tessitore, A.",
+    "Baronina, A.",
+    "Chu, A.",
+    "Mukhopadhyay, S.",
+    "Shrestha, L.",
+    "Chalk, R.",
+    "Burgess-Brown, N.A.",
+    "Love, J.",
+    "Huiskonen, J.T.",
+    "Edwards, A.M.",
+    "Arrowsmith, C.H.",
+    "Bountra, C.",
+    "Carpenter, E.P.",
+    "Structural Genomics Consortium (SGC)"
+   ],
+   "resolution": 3.47,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9NW15",
+       "key": "UniProt|Q9NW15"
+      }
+     ],
+     "type": "Protein",
+     "description": "Anoctamin-10"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "UMQ",
+     "description": "UNDECYL-MALTOSIDE"
+    },
+    {
+     "ligand_id": "PC1",
+     "description": "1,2-DIACYL-SN-GLYCERO-3-PHOSPHOCHOLINE"
+    },
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "The structural basis of lipid scrambling and inactivation in the endoplasmic reticulum scramblase TMEM16K.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-019-11753-1",
+    "year": "2019"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6r7z": {
+  "ref": {
+   "title": "CryoEM structure of calcium-free human TMEM16K / Anoctamin 10 in detergent (closed form)",
+   "first_published": "2019-05-01",
+   "keywords": [
+    "MEMBRANE PROTEIN",
+    "CALCIUM ACTIVATION",
+    "TRANSPORT PROTEIN",
+    "LIPID TRANSPORT",
+    "Structural Genomics",
+    "Structural Genomics Consortium",
+    "SGC"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Pike, A.C.W.",
+    "Bushell, S.R.",
+    "Shintre, C.A.",
+    "Tessitore, A.",
+    "Chu, A.",
+    "Mukhopadhyay, S.",
+    "Shrestha, L.",
+    "Chalk, R.",
+    "Burgess-Brown, N.A.",
+    "Love, J.",
+    "Huiskonen, J.T.",
+    "Edwards, A.M.",
+    "Arrowsmith, C.H.",
+    "Bountra, C.",
+    "Carpenter, E.P.",
+    "Structural Genomics Consortium (SGC)"
+   ],
+   "resolution": 5.14,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9NW15",
+       "key": "UniProt|Q9NW15"
+      }
+     ],
+     "type": "Protein",
+     "description": "Anoctamin-10"
+    }
+   ],
+   "primary_citation": {
+    "title": "The structural basis of lipid scrambling and inactivation in the endoplasmic reticulum scramblase TMEM16K.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-019-11753-1",
+    "year": "2019"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
     "tm_beta": 0,
     "source": "screen"
    }
