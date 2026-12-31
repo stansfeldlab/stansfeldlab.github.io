@@ -1994,9 +1994,10 @@
       lo = mean(a); up = mean(b);
     }
     var by = {}; Object.keys(P).forEach(function (k) { by[k] = mean(P[k]); });
-    /* for two membranes: the heights that bound the space between them (5% of the phosphates may stray into it) */
-    var mid = (lo + up) / 2, sorted = all.slice().sort(function (p, q) { return p - q; }), k = sorted.filter(function (z) { return z <= mid; }).length;
-    return { gap: [sorted[Math.floor(k * 0.95)], sorted[k + Math.floor((sorted.length - k) * 0.05)]], right: Math.max.apply(null, px), front: Math.min.apply(null, ly) - 5, up: up, lo: lo, mid: (lo + up) / 2, cx: mean(px), cy: mean(py), by: by,
+    /* for two membranes: the phosphate heights at the two ends and the height half-way between (the two clusters above
+       would not do where the membranes touch, as their inner leaflets fall in either) */
+    var sorted = all.slice().sort(function (p, q) { return p - q; }), end = [0.02, 0.98].map(function (f) { return sorted[Math.floor(f * (sorted.length - 1))]; });
+    return { ends: end, between: (end[0] + end[1]) / 2, right: Math.max.apply(null, px), front: Math.min.apply(null, ly) - 5, up: up, lo: lo, mid: (lo + up) / 2, cx: mean(px), cy: mean(py), by: by,
       top: Math.max(up, Math.max.apply(null, pz)), bottom: Math.min(lo, Math.min.apply(null, pz)) };
   }
   /* { upper, lower }: the compartments on the file's +z and -z sides, or null */
@@ -2827,12 +2828,13 @@
          the entry as the structure is */
       var gm = cmp.geom, fl = isFlip(MOL.pdb), at = function (x, y, z) { return fl ? [-x, y, -z] : [x, y, z]; }, labels = [];
       var ls = Math.max(4, Math.min(12, (gm.top - gm.bottom) / (cmp.middle ? 18 : 14)));   /* readable on a large complex as on a small barrel */
-      if (cmp.upper) labels.push({ kind: 'primitive', params: { kind: 'label', text: cmp.upper, position: at(gm.cx, gm.cy, gm.top + ls * 1.5), label_size: ls } });
-      if (cmp.lower) labels.push({ kind: 'primitive', params: { kind: 'label', text: cmp.lower, position: at(gm.cx, gm.cy, gm.bottom - ls * 1.5), label_size: ls } });
+      var zt = cmp.middle ? Math.max(gm.top, gm.ends[1]) : gm.top, zb = cmp.middle ? Math.min(gm.bottom, gm.ends[0]) : gm.bottom;
+      if (cmp.upper) labels.push({ kind: 'primitive', params: { kind: 'label', text: cmp.upper, position: at(gm.cx, gm.cy, zt + ls * 1.5), label_size: ls } });
+      if (cmp.lower) labels.push({ kind: 'primitive', params: { kind: 'label', text: cmp.lower, position: at(gm.cx, gm.cy, zb - ls * 1.5), label_size: ls } });
       if (labels.length) top.push({ kind: 'primitives', params: { label_color: '#3d4554', label_opacity: 0.95 }, children: labels });
       if (cmp.middle) {
         /* between two membranes: beside a protein much taller than it is wide (the efflux pumps), else in front of it on white */
-        var tall = gm.top - gm.bottom > 5 * (gm.right - gm.cx), hw = cmp.middle.length * ls * 0.3, z = (gm.gap[0] + gm.gap[1]) / 2;
+        var tall = gm.top - gm.bottom > 5 * (gm.right - gm.cx), hw = cmp.middle.length * ls * 0.3, z = gm.between;
         top.push({ kind: 'primitives', params: tall ? { label_color: '#3d4554', label_opacity: 0.95 } : { label_color: '#3d4554', label_background_color: '#ffffff' }, children: [{ kind: 'primitive',
           params: { kind: 'label', text: cmp.middle, position: tall ? at(gm.cx + (fl ? -1 : 1) * (gm.right - gm.cx + ls + hw), gm.cy, z) : at(gm.cx, gm.front, z), label_size: ls } }] });
       }
