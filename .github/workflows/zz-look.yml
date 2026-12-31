@@ -4,6 +4,7 @@ on:
     branches: [lumens]
 permissions:
   contents: read
+  actions: read
 jobs:
   c:
     runs-on: ubuntu-24.04
@@ -15,6 +16,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - name: Measure
+        env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           pip install -q requests numpy scipy gemmi
           bash zz/run.sh
