@@ -354,9 +354,10 @@ def way_through(prot, lip, mid, cid, num, same, tm, channel, plugs=()):
     at = np.array([(x[0], x[1], x[2] - mid) for _, a in prot for _, x in a])
     owner = np.array([i for i, (_, a) in enumerate(prot) for _ in a])
     parts = (at, [n.lstrip('0123456789')[0] for _, a in prot for n, _ in a],
-             np.array([(x[0], x[1], x[2] - mid) for *_, x in lip]), [a[2][0] for a in lip], float(os.environ.get('HALF_C', 19)) if channel else 19.0)
+             np.array([(x[0], x[1], x[2] - mid) for *_, x in lip]), [a[2][0] for a in lip], 19.0)
     if channel:
-        w = channel_way(prot, parts, owner, mid, cid, same, tm, channel, plugs)
+        # the gates of some channels are at the membrane's edge or just past it (KcsA's is), so go on a little
+        w = channel_way(prot, (*parts[:4], 26.0), owner, mid, cid, same, tm, channel, plugs) or channel_way(prot, parts, owner, mid, cid, same, tm, channel, plugs)
     else:
         w = pore.widest(*parts)
     if not w:
@@ -571,8 +572,10 @@ def filter_heights(prot, mid, cid):
 
 CHANNEL = re.compile(r'\bchannels?\b|aquaporin|aquaglyceroporin|\w*porin\b|connexin|innexin|pannexin|calcium homeostasis modulator|ryanodine receptor|'
                      r'acetylcholine receptor subunit|\bnachr\b|gamma-aminobutyric acid (type a )?receptor|gaba\(?a\)?r?\b|glycine receptor|glutamate receptor|'
-                     r'\bp2x|purinoceptor|bestrophin|otopetrin|piezo|mechanosensitive|volume-regulated|\bryr\d|\btrp[acmvp]', re.I)
-NOT_CHANNEL = re.compile(r'metabotropic|muscarinic|channel(ing|ling| blocker| inhibitor)|atpase|g protein|g-protein', re.I)
+                     r'\bp2x|purinoceptor|bestrophin|otopetrin|piezo|mechanosensitive|volume-regulated|\bryr\d|\btrp([acmvp]|ml)|\b(glic|elic|glucl|glyr)\b|\bglu[ank]\d|'
+                     r'\bnmda|\bampa(r| receptor)|nicotinic|acetylcholine receptor pore|5-ht3|\bslo\d|\bnav(\d|ab|ms|ae|rh|pas)|\bcav\d|\bkv\d|\bkir\d|\bk2p|\bkcs?a\b|'
+                     r'\bmsc[lskm]\b|\bpkd2|polycystin|influenza a m2|\bm2 (tm domain|proton|protein)|\bcftr\b|cystic fibrosis transmembrane|calcium uniporter|\bhcn\d|\beag\d|\basic\d', re.I)
+NOT_CHANNEL = re.compile(r'metabotropic|muscarinic|channel(ing|ling)|atpase|g[ -]protein(?![ -](gated|activated))', re.I)
 
 
 # families whose subunits each have a pore of their own
@@ -584,7 +587,7 @@ def is_channel(ref):
     """Whether the entry's title or its membrane chains' names say it is a channel: 'subunit' where each subunit has a pore."""
     chains = {c.get('chainID') for c in ref.get('sim_chains_meta') or []}
     names = [e.get('description') or '' for e in ref.get('entities') or [] if not chains or chains & set(str(e.get('chains') or '').split(','))]
-    text = ' | '.join([ref.get('title') or ''] + names)
+    text = ' | '.join([ref.get('title') or '', ref.get('subtitle') or ''] + [k for k in ref.get('keywords') or [] if isinstance(k, str)] + [n for n in names if isinstance(n, str)])
     if not CHANNEL.search(text) or NOT_CHANNEL.search(text):
         return False
     return 'subunit' if SUBUNIT.search(text) else True

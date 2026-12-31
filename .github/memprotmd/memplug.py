@@ -41,7 +41,7 @@ import lumen  # noqa: E402
 import snapshot as S  # noqa: E402
 from residues import fetch  # noqa: E402
 
-VERSION = 3      # 3: how greasy a path's wall is; 2: a channel's path keeps to its pore
+VERSION = 4      # 4: whether a pore would dry out (dewet.py), and more channels known; 3: how greasy a path's wall is; 2: a channel's path keeps to its pore
 SIM = 'memprotmd/dppc/structures/web_vis.pdb'
 CIF = 'https://files.rcsb.org/download/%s.cif.gz'
 FIT = 3.0        # Å: median distance of the model's CA atoms from the deposited assembly's, laid on it
@@ -361,7 +361,7 @@ def main(site, build, minutes=150.0, only=None, force=False):
             if note:
                 why[note] += 1
                 print('  not made: %s  %s' % (p, note))
-    plugs, paths = [], {'wide': [], 'narrow': [], 'closed': []}
+    plugs, dry, paths = [], [], {'wide': [], 'narrow': [], 'closed': []}
     for name in sorted(os.listdir(base)):
         p = name[:-5]
         if not name.startswith('pdb_'):
@@ -373,10 +373,12 @@ def main(site, build, minutes=150.0, only=None, force=False):
         if any(v['is'] == 'plug' for part in d['lumens'] for v in part):
             plugs.append(p)
         if d.get('pore'):
+            if (d['pore'].get('dewet') or {}).get('dry'):
+                dry.append(p)
             paths['closed' if d['pore'].get('closed') else 'narrow' if d['pore']['min'] < 1.4 else 'wide'].append(p)
     new = json.dumps({'version': VERSION, 'made': dict(sorted(made.items()))}, separators=(',', ':'))
     with open(os.path.join(base, 'filters.json'), 'w') as f:
-        json.dump({'plug': plugs, 'pore': paths}, f, separators=(',', ':'))
+        json.dump({'plug': plugs, 'dry': dry, 'pore': paths}, f, separators=(',', ':'))
     if todo and len(todo) > late:
         open(os.path.join(build, 'changed'), 'w').close()
     with open(index, 'w') as f:
