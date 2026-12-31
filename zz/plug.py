@@ -131,14 +131,16 @@ def look(pid):
         lo=P.min(0)-2; hi=P.max(0)+2; gx=np.arange(lo[0],hi[0],1.);gy=np.arange(lo[1],hi[1],1.); zs=np.arange(-hc,hc+.1,1.5)
         mask=np.stack([pore.enclosed(P,gx,gy,z) for z in zs],2); W=np.argwhere(mask); pts=np.c_[gx[W[:,0]],gy[W[:,1]],zs[W[:,2]]]
         c=np.full(mask.shape,-9.); c[tuple(W.T)]=pore.clearance(pts,P,rad_)
-        lab,n=ndimage.label(c>=T0,np.ones((3,3,3))); found=[]
-        for q in range(1,n+1):
-            w=np.argwhere(lab==q)
-            if np.ptp(w[:,2])+1<.75*len(zs): continue
-            cen={}
-            for k in np.unique(w[:,2]):
-                y=w[w[:,2]==k]; j=np.argmax(c[tuple(y.T)]); cen[int(k)]=(gx[y[j,0]],gy[y[j,1]],c[tuple(y[j])])
-            found.append(cen)
+        found=[];TT=[];taken=np.zeros(c.shape,bool)
+        for T in (.8,.5,.3):
+            lab,n=ndimage.label(c>=T,np.ones((3,3,3)))
+            for q in range(1,n+1):
+                w=np.argwhere(lab==q)
+                if np.ptp(w[:,2])+1<.75*len(zs) or taken[tuple(w.T)].any(): continue
+                taken[tuple(w.T)]=True; cen={}
+                for k in np.unique(w[:,2]):
+                    y=w[w[:,2]==k]; j=np.argmax(c[tuple(y.T)]); cen[int(k)]=(gx[y[j,0]],gy[y[j,1]],c[tuple(y[j])])
+                found.append(cen);TT.append(T)
         Lz=L-np.array([0,0,mid])
         for li,cen in enumerate(found):
             prof=[];hits={}
@@ -169,7 +171,7 @@ def look(pid):
                         if len(inn)>=4 and np.mean(inn)>.5: res[nm]+=1
             except Exception: pass
             m0=np.mean([v[:2] for v in cen.values()],0); off=float(np.hypot(*(m0-P[:,:2].mean(0))))
-            out.append('RR %s LUM%d.%d %s'%(pid,gi+1,li+1,json.dumps(dict(off=round(off,1),span=round(len(cen)/len(zs),2),prof=prof,built=int(npl),res=dict(res),nseg=len(seg)))))
+            out.append('RR %s LUM%d.%d %s'%(pid,gi+1,li+1,json.dumps(dict(T=TT[li],off=round(off,1),span=round(len(cen)/len(zs),2),prof=prof,built=int(npl),res=dict(res),nseg=len(seg)))))
         out.append('RR %s NLUM%d %d'%(pid,gi+1,len(found)))
     return out
 def experfit(pid,X,cache):
