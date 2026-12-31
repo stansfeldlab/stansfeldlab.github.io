@@ -78,7 +78,8 @@
     return null;
   }
   /* entries drawn from their CCD2MD system even where there is a simulation: those built in two membranes, and those
-     without a simulation in a curved one (data/snapshot/ccd2md-pictures.json, from snapshot.py) */
+     without a simulation in a curved one (data/snapshot/ccd2md-pictures.json, from snapshot.py: each with the names of the
+     sides above, between and below its two membranes) */
   var CPIC = {};
   function molstarThumb(kind, a) {
     if (CFG.remoteImages === false) return null;
@@ -216,7 +217,7 @@
   /* ---------- data ---------- */
   function load() {
     var orient = getJSON('data/orientation.json').then(function (o) { AUTOFLIP = o.flip || {}; }).catch(function () {});
-    var pics = getJSON('data/snapshot/ccd2md-pictures.json').then(function (l) { l.forEach(function (k) { CPIC[k] = 1; }); }).catch(function () {});
+    var pics = getJSON('data/snapshot/ccd2md-pictures.json').then(function (d) { CPIC = d; }).catch(function () {});
     return Promise.all([getJSON('data/index.json'), orient, pics]).then(function (r) { var d = r[0];
       DB = d; ORGS = d.orgs || []; (d.noThumb || []).forEach(function (k) { NOT[k] = 1; }); (d.noGroupThumb || []).forEach(function (k) { NOG[k] = 1; });
       d.pdb.forEach(function (r) { byId[r[0]] = r; });
@@ -1973,13 +1974,13 @@
   /* the bilayer's phosphate planes and each lipid's mean phosphate height, and the protein's extent, from the
      system file */
   function sysGeom(t, lipids) {
-    var want = {}, P = {}, all = [], px = [], py = [], pz = [];
+    var want = {}, P = {}, all = [], lx = [], px = [], py = [], pz = [];
     (lipids || []).forEach(function (n) { lipidNames(n, lipids).forEach(function (x) { want[x] = String(n).toUpperCase(); }); });
     t.split('\n').forEach(function (l) {
       if (l.slice(0, 4) !== 'ATOM' && l.slice(0, 6) !== 'HETATM') return;
       var res = l.substr(17, 4).trim(), atom = l.substr(12, 4).trim(), el = (l.substr(76, 2).trim() || atom.charAt(0)).toUpperCase();
       var x = +l.substr(30, 8), y = +l.substr(38, 8), z = +l.substr(46, 8);
-      if (want[res] && el === 'P') { (P[want[res]] = P[want[res]] || []).push(z); all.push(z); }
+      if (want[res] && el === 'P') { (P[want[res]] = P[want[res]] || []).push(z); all.push(z); lx.push(x); }
       else if (atom === 'CA' && !want[res]) { px.push(x); py.push(y); pz.push(z); }
     });
     if (all.length < 4 || !px.length) return null;
@@ -1993,7 +1994,9 @@
       lo = mean(a); up = mean(b);
     }
     var by = {}; Object.keys(P).forEach(function (k) { by[k] = mean(P[k]); });
-    return { up: up, lo: lo, mid: (lo + up) / 2, cx: mean(px), cy: mean(py), by: by,
+    /* for two membranes: the heights that bound the space between them (5% of the phosphates may stray into it) */
+    var mid = (lo + up) / 2, sorted = all.slice().sort(function (p, q) { return p - q; }), k = sorted.filter(function (z) { return z <= mid; }).length;
+    return { gap: [sorted[Math.floor(k * 0.95)], sorted[k + Math.floor((sorted.length - k) * 0.05)]], right: Math.max.apply(null, px), edge: Math.max.apply(null, lx), up: up, lo: lo, mid: (lo + up) / 2, cx: mean(px), cy: mean(py), by: by,
       top: Math.max(up, Math.max.apply(null, pz)), bottom: Math.min(lo, Math.min.apply(null, pz)) };
   }
   /* { upper, lower }: the compartments on the file's +z and -z sides, or null */
@@ -2013,7 +2016,10 @@
   }
   var CMP_DATA = {};
   function sceneCompartments(s, pdb) {
-    if (s && s.sys && s.sys.two) return null;      /* a membrane at either end: neither side is the other's opposite */
+    if (s && s.sys && s.sys.two) {
+      var n = CPIC[pdb] || [];
+      return n.length === 3 && s.sys.geom ? { upper: n[0], middle: n[1], lower: n[2], from: 'two', geom: s.sys.geom } : null;
+    }
     var own = s && s.sys && compartments(s.sys);
     if (own) return { upper: own.upper, lower: own.lower, name: PRESET_NAME[s.sys.preset] || '', from: 'lipids', geom: s.sys.geom };
     var e = CMP_DATA[pdb], g = s && ((s.sys && s.sys.geom) || (!s.sys && s.geom));
@@ -2823,6 +2829,11 @@
       var ls = Math.max(4, Math.min(12, (gm.top - gm.bottom) / 14));   /* readable on a large complex as on a small barrel */
       if (cmp.upper) labels.push({ kind: 'primitive', params: { kind: 'label', text: cmp.upper, position: at(gm.cx, gm.cy, gm.top + ls * 1.5), label_size: ls } });
       if (cmp.lower) labels.push({ kind: 'primitive', params: { kind: 'label', text: cmp.lower, position: at(gm.cx, gm.cy, gm.bottom - ls * 1.5), label_size: ls } });
+      /* between two membranes: beside the protein where there is room for the word, else (junctional aquaporins) beside the lipids */
+      if (cmp.middle) {
+        var hw = cmp.middle.length * ls * 0.3, room = gm.gap[1] - gm.gap[0] > ls * 2;
+        labels.push({ kind: 'primitive', params: { kind: 'label', text: cmp.middle, position: at(gm.cx + (fl ? -1 : 1) * ((room ? gm.right : gm.edge) - gm.cx + ls + hw), gm.cy, (gm.gap[0] + gm.gap[1]) / 2), label_size: ls } });
+      }
       if (labels.length) top.push({ kind: 'primitives', params: { label_color: '#3d4554', label_opacity: 0.95 }, children: labels });
     }
     if(MOL.site && MOL.sites){
@@ -2901,6 +2912,7 @@
       var fl = isFlip(MOL.pdb), up = fl ? cn.lower : cn.upper, down = fl ? cn.upper : cn.lower;
       cnote = (cn.name ? cn.name + ': ' : 'Labels: ') + [up && up + ' above', down && down + ' below'].filter(Boolean).join(', ') + ', from the UniProt topology of its chains.';
     }
+    if (cn && cn.middle) cnote = 'Labels: ' + (cn.upper === cn.lower ? cn.upper.toLowerCase() + ' at either end' : (isFlip(MOL.pdb) ? cn.lower : cn.upper).toLowerCase() + ' above, ' + (isFlip(MOL.pdb) ? cn.upper : cn.lower).toLowerCase() + ' below') + ', ' + cn.middle.toLowerCase() + ' between the two membranes.';
     if (MOL.src && MOL.src.sys) {
       var sd = MOL.src.sys;
       t.push((sd.note || SYS_NOTE[sd.key]) + (sd.key === 'memprod' && sd.range ? ' (±' + sd.range + ' Å).' : '') + (sd.two ? ' Built in two membranes, from the deposited assembly.' : PEND[MOL.pdb] ? ' Superposed on the protein as built.' : ' Superposed on the MemProtMD snapshot.'));
@@ -2982,9 +2994,9 @@
       return;
     }
     if (rc) MOL.color = 0;
-    /* a system in two membranes is not numbered as the simulation is, so the simulation's contacts are not for it */
+    /* a system in two membranes is not numbered as the simulation is, nor laid on it: the simulation's contacts and the experimental overlay are not for it */
     var noCon = !!(MOL.src && MOL.src.sys && MOL.src.sys.two && !PEND[MOL.pdb]);
-    if (noCon && MOL.color >= 2 && MOL.color <= 7) MOL.color = 0;
+    if (noCon) { MOL.exp = 0; if (MOL.color >= 2 && MOL.color <= 7) MOL.color = 0; }
     var sy = MOL.systems && MOL.systems.length && !rc, alt = !!MOL.sys, sb = sysButtons(MOL);
     MOL.sysBtn = sysButtonOf(MOL, MOL.sys);
     var vars = (sb[MOL.sysBtn] || {}).variants;
@@ -2997,7 +3009,7 @@
       (rc ? '' : '<div class="molrow"><span class="eyebrow">' + (alt && MOL.src && MOL.src.sys && MOL.src.sys.membrane ? 'Membrane' : 'Bilayer') + '</span>' + seg3('mem', alt && MOL.src && MOL.src.sys && MOL.src.sys.membrane ? ['Shown', 'Hidden'] : MOL_MEM, 'Bilayer') + '</div>') +
       (MOL.poreData && MOL.poreData.way && !rc ? '<div class="molrow"><span class="eyebrow">Permeation path</span>' + seg3('pore', ['Hidden', 'Shown'], 'Permeation path') + '</div>' : '') +
       '<div class="molrow"><span class="eyebrow">Camera</span>' + seg3('cam', ['Orthographic', 'Perspective'], 'Camera') + '</div>' +
-      (MOL.expOK && !rc ? '<div class="molrow"><span class="eyebrow">Experimental</span>' + seg3('exp', ['Off', 'On'], 'Experimental structure') + '</div>' + expChips() : '') +
+      (MOL.expOK && !rc && !noCon ? '<div class="molrow"><span class="eyebrow">Experimental</span>' + seg3('exp', ['Off', 'On'], 'Experimental structure') + '</div>' + expChips() : '') +
       '<p class="small muted" id="mol-note"></p><div class="btns"><button type="button" class="btn ghost" id="mol-close">Back to image</button></div></div>';
     molNote();
     densityControls(c,base);
