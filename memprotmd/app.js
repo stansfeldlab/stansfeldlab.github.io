@@ -2013,6 +2013,7 @@
   }
   var CMP_DATA = {};
   function sceneCompartments(s, pdb) {
+    if (s && s.sys && s.sys.two) return null;      /* a membrane at either end: neither side is the other's opposite */
     var own = s && s.sys && compartments(s.sys);
     if (own) return { upper: own.upper, lower: own.lower, name: PRESET_NAME[s.sys.preset] || '', from: 'lipids', geom: s.sys.geom };
     var e = CMP_DATA[pdb], g = s && ((s.sys && s.sys.geom) || (!s.sys && s.geom));
@@ -2033,10 +2034,15 @@
           return { label: d[0], key: d[1], url: dir + meta.viewer.path, colour: meta.viewer.colour ? dir + meta.viewer.colour : null,
             range: meta.viewer.colour_range_angstrom, membrane: meta.viewer.membrane || null, lipids: meta.viewer.lipids || null, status: meta.status,
             preset: meta.viewer.preset || (meta.membrane && meta.membrane.preset) || null, built: (meta.membrane && meta.membrane.built_lipids) || null,
-            note: d[1] === 'ccd2md/physiological' ? physioNote(meta.membrane) : null };
+            two: !!meta.membrane && meta.membrane.membranes === 2, note: d[1] === 'ccd2md/physiological' ? physioNote(meta.membrane) : null };
         }).catch(function () { return null; });
       }));
-    }).then(function (l) { return l.filter(Boolean); }).catch(function () { return []; });
+    }).then(function (l) {
+      l = l.filter(Boolean);
+      /* built in two membranes: all of the entry's systems are of the deposited assembly, as built, not on a simulation */
+      if (l.some(function (d) { return d.two; })) l.forEach(function (d) { d.two = true; });
+      return l;
+    }).catch(function () { return []; });
     return SYS_CACHE[pdb];
   }
   /* the chosen system's file as the viewer's source; system 0 is the MemProtMD snapshot */
@@ -2897,7 +2903,7 @@
     }
     if (MOL.src && MOL.src.sys) {
       var sd = MOL.src.sys;
-      t.push((sd.note || SYS_NOTE[sd.key]) + (sd.key === 'memprod' && sd.range ? ' (±' + sd.range + ' Å).' : '') + (PEND[MOL.pdb] ? ' Superposed on the protein as built.' : ' Superposed on the MemProtMD snapshot.'));
+      t.push((sd.note || SYS_NOTE[sd.key]) + (sd.key === 'memprod' && sd.range ? ' (±' + sd.range + ' Å).' : '') + (sd.two ? ' Built in two membranes, from the deposited assembly.' : PEND[MOL.pdb] ? ' Superposed on the protein as built.' : ' Superposed on the MemProtMD snapshot.'));
       if (sd.status !== 'validated') t.push('Preview: not yet validated.');
       if (g === 'subunit') t.push(subunitNote(MOL.src));
       else if (!g && hasSS(MOL.src.ss)) t.push('Helices in blue, strands in green.');
@@ -2976,13 +2982,16 @@
       return;
     }
     if (rc) MOL.color = 0;
+    /* a system in two membranes is not numbered as the simulation is, so the simulation's contacts are not for it */
+    var noCon = !!(MOL.src && MOL.src.sys && MOL.src.sys.two && !PEND[MOL.pdb]);
+    if (noCon && MOL.color >= 2 && MOL.color <= 7) MOL.color = 0;
     var sy = MOL.systems && MOL.systems.length && !rc, alt = !!MOL.sys, sb = sysButtons(MOL);
     MOL.sysBtn = sysButtonOf(MOL, MOL.sys);
     var vars = (sb[MOL.sysBtn] || {}).variants;
     if (vars) MOL.ccdv = vars.indexOf(MOL.sys);
     c.innerHTML = '<div class="molbar">' + (sy ? '<div class="molrow"><span class="eyebrow">System</span>' + seg3('sysBtn', sb.map(function (b) { return b.label; }), 'System') + '</div>' +
       (vars ? '<div class="molrow"><span class="eyebrow">CCD2MD</span>' + seg3('ccdv', vars.map(function (s) { return MOL.systems[s - 1].label; }), 'CCD2MD membrane') + '</div>' : '') : '') +
-      (rc ? '' : '<div class="molrow"><span class="eyebrow">Colour by</span>' + seg3('color', MOL_COLOR.map(function (x) { return x[0]; }), 'Colour by').replace(MOL.noTable ? /<button[^>]*data-i="[67]"[^>]*>[^<]*<\/button>/g : /$^/, '') +   /* the leaflets need the per-residue table */
+      (rc ? '' : '<div class="molrow"><span class="eyebrow">Colour by</span>' + seg3('color', MOL_COLOR.map(function (x) { return x[0]; }), 'Colour by').replace(noCon ? /<button[^>]*data-i="[2-7]"[^>]*>[^<]*<\/button>/g : MOL.noTable ? /<button[^>]*data-i="[67]"[^>]*>[^<]*<\/button>/g : /$^/, '') +   /* the leaflets need the per-residue table */
         '</div>') +
       '<div class="molrow"><span class="eyebrow">Protein</span>' + seg3('style', MOL_STYLE, 'Protein style') + '</div>' +
       (rc ? '' : '<div class="molrow"><span class="eyebrow">' + (alt && MOL.src && MOL.src.sys && MOL.src.sys.membrane ? 'Membrane' : 'Bilayer') + '</span>' + seg3('mem', alt && MOL.src && MOL.src.sys && MOL.src.sys.membrane ? ['Shown', 'Hidden'] : MOL_MEM, 'Bilayer') + '</div>') +
