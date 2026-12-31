@@ -62526,6 +62526,158 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "6g9x": {
+  "ref": {
+   "title": "Crystal structure of a MFS transporter at 2.54 Angstroem resolution",
+   "first_published": "2019-07-03",
+   "keywords": [
+    "MFS transporter",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Kalbermatter, D.",
+    "Bosshart, P.",
+    "Bonetti, S.",
+    "Fotiadis, D."
+   ],
+   "resolution": 2.3,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0LNN5",
+       "key": "UniProt|A0LNN5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Major facilitator superfamily MFS_1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "HG",
+     "description": "MERCURY (II) ION"
+    },
+    {
+     "ligand_id": "JKE",
+     "description": "2-sulfanylbenzoic acid"
+    },
+    {
+     "ligand_id": "EPE",
+     "description": "4-(2-HYDROXYETHYL)-1-PIPERAZINE ETHANESULFONIC ACID"
+    },
+    {
+     "ligand_id": "BNG",
+     "description": "nonyl beta-D-glucopyranoside"
+    }
+   ],
+   "primary_citation": {
+    "title": "Mechanistic basis of L-lactate transport in the SLC16 solute carrier family.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-019-10566-6",
+    "year": "2019"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6hcl": {
+  "ref": {
+   "title": "Crystal structure of a MFS transporter with Ligand at 2.69 Angstroem resolution",
+   "first_published": "2019-07-03",
+   "keywords": [
+    "MFS transporter",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Kalbermatter, D.",
+    "Bosshart, P.",
+    "Bonetti, S.",
+    "Fotiadis, D."
+   ],
+   "resolution": 2.5,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0LNN5",
+       "key": "UniProt|A0LNN5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Major facilitator superfamily MFS_1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "BNG",
+     "description": "nonyl beta-D-glucopyranoside"
+    },
+    {
+     "ligand_id": "2OP",
+     "description": "(2S)-2-HYDROXYPROPANOIC ACID"
+    }
+   ],
+   "primary_citation": {
+    "title": "Mechanistic basis of L-lactate transport in the SLC16 solute carrier family.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-019-10566-6",
+    "year": "2019"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "6hj3": {
   "ref": {
    "title": "Xray structure of GLIC in complex with fumarate",
@@ -62931,6 +63083,86 @@
    },
    {
     "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6i9k": {
+  "ref": {
+   "title": "Crystal structure of Jumping Spider Rhodopsin-1 bound to 9-cis retinal",
+   "first_published": "2019-07-03",
+   "keywords": [
+    "Rhodopsin",
+    "GPCR",
+    "Light-sensitive",
+    "Retinal",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Varma, N.",
+    "Mutt, E.",
+    "Muehle, J.",
+    "Panneels, V.",
+    "Terakita, A.",
+    "Deupi, X.",
+    "Nogly, P.",
+    "Schertler, F.X.G.",
+    "Lesca, E."
+   ],
+   "resolution": 2.145,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "B1B1U5",
+       "key": "UniProt|B1B1U5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Kumopsin1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "OLC",
+     "description": "(2R)-2,3-dihydroxypropyl (9Z)-octadec-9-enoate"
+    },
+    {
+     "ligand_id": "RET",
+     "description": "RETINAL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Crystal structure of jumping spider rhodopsin-1 as a light sensitive GPCR.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.1902192116",
+    "year": "2019"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 7,
     "tm_beta": 0,
@@ -66658,6 +66890,339 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6o3c": {
+  "ref": {
+   "title": "Crystal structure of active Smoothened bound to SAG21k, cholesterol, and NbSmo8",
+   "first_published": "2019-07-03",
+   "keywords": [
+    "GPCR",
+    "Signaling",
+    "Hedgehog",
+    "Smoothened",
+    "Cholesterol",
+    "SAG",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Deshpande, I.S.",
+    "Liang, J.",
+    "Hedeen, D.",
+    "Roberts, K.J.",
+    "Zhang, Y.",
+    "Ha, B.",
+    "Latorraca, N.R.",
+    "Faust, B.",
+    "Dror, R.O.",
+    "Beachy, P.A.",
+    "Myers, B.R.",
+    "Manglik, A."
+   ],
+   "resolution": 2.8,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [],
+     "type": "Protein",
+     "description": "NbSmo8"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P56726",
+       "key": "UniProt|P56726"
+      }
+     ],
+     "type": "Protein",
+     "description": "Smoothened homolog"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PO4",
+     "description": "PHOSPHATE ION"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "LKD",
+     "description": "3-chloro-4,7-difluoro-N-{[2-methoxy-5-(pyridin-4-yl)phenyl]methyl}-N-[trans-4-(methylamino)cyclohexyl]-1-benzothiophene-2-carboxamide"
+    },
+    {
+     "ligand_id": "NAG",
+     "description": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+    },
+    {
+     "ligand_id": "OLB",
+     "description": "(2S)-2,3-dihydroxypropyl (9Z)-octadec-9-enoate"
+    },
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Smoothened stimulation by membrane sterols drives Hedgehog pathway activity.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-019-1355-4",
+    "year": "2019"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6ob6": {
+  "ref": {
+   "title": "Human equilibrative nucleoside transporter-1, S-(4-nitrobenzyl)-6-thioinosine bound, merohedrally twinned",
+   "first_published": "2019-07-03",
+   "keywords": [
+    "nucleoside transport",
+    "adenosine transport",
+    "nucleoside-drug transport",
+    "adenosine reuptake inhibitor",
+    "SLC29",
+    "hENT1",
+    "ENT",
+    "NBMPR",
+    "NBTI",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Wright, N.J.",
+    "Lee, S.-Y."
+   ],
+   "resolution": 2.9,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q99808",
+       "key": "UniProt|Q99808"
+      }
+     ],
+     "type": "Protein",
+     "description": "Equilibrative nucleoside transporter 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NBM",
+     "description": "6-{[(4-nitrophenyl)methyl]sulfanyl}-9-beta-D-ribofuranosyl-9H-purine"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structures of human ENT1 in complex with adenosine reuptake inhibitors.",
+    "journal": "Nat.Struct.Mol.Biol.",
+    "DOI": "10.1038/s41594-019-0245-7",
+    "year": "2019"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6ob7": {
+  "ref": {
+   "title": "Human equilibrative nucleoside transporter-1, dilazep bound",
+   "first_published": "2019-07-03",
+   "keywords": [
+    "nucleoside transport",
+    "adenosine transport",
+    "nucleoside-drug transport",
+    "adenosine reuptake inhibitor",
+    "SLC29",
+    "hENT1",
+    "ENT",
+    "dilazep",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Wright, N.J.",
+    "Lee, S.-Y."
+   ],
+   "resolution": 2.3,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q99808",
+       "key": "UniProt|Q99808"
+      }
+     ],
+     "type": "Protein",
+     "description": "Equilibrative nucleoside transporter 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "8DZ",
+     "description": "(1,4-diazepane-1,4-diyl)di(propane-3,1-diyl) bis(3,4,5-trimethoxybenzoate)"
+    },
+    {
+     "ligand_id": "OLC",
+     "description": "(2R)-2,3-dihydroxypropyl (9Z)-octadec-9-enoate"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structures of human ENT1 in complex with adenosine reuptake inhibitors.",
+    "journal": "Nat.Struct.Mol.Biol.",
+    "DOI": "10.1038/s41594-019-0245-7",
+    "year": "2019"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6oce": {
+  "ref": {
+   "title": "Structure of the rice hyperosmolality-gated ion channel OSCA1.2",
+   "first_published": "2019-07-03",
+   "keywords": [
+    "ion channel osmolality gated",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Maity, K.",
+    "Heumann, J.M.",
+    "McGrath, A.P.",
+    "Chang, G.",
+    "Stowell, M.H."
+   ],
+   "resolution": 4.9,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q5TKG1",
+       "key": "UniProt|Q5TKG1"
+      }
+     ],
+     "type": "Protein",
+     "description": "stress-gated cation channel 1.2"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of OSCA1.2 fromOryza sativaelucidates the mechanical basis of potential membrane hyperosmolality gating.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.1900774116",
+    "year": "2019"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 9,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 9,
     "tm_beta": 0,
     "source": "screen"
    }
