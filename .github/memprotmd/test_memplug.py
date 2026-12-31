@@ -52,6 +52,13 @@ class T(unittest.TestCase):
         prot, chain = ring(lambda i: 'ASP' if 12 <= i <= 17 else 'LEU')
         self.assertEqual([f['is'] for f in middle(L.judge(prot, LIPID, 20.0, chain)[0])], ['pore'])
 
+    def test_the_chance_of_lipid(self):
+        self.assertGreater(L.chance(8, 1.0), 0.75)
+        self.assertLess(L.chance(6, -0.5), 0.1)
+        self.assertLess(L.chance(3, 0.5), L.chance(8, 0.5))
+        prot, chain = ring('LEU')
+        self.assertGreater(L.together(L.judge(prot, LIPID, 20.0, chain)[0])[0]['p'], 0.6)
+
     def test_a_cofactor_fills_its_space(self):
         prot, chain = ring('LEU')
         pigment = [('C', (float(x), float(y), float(z))) for x in range(-8, 9, 2) for y in range(-8, 9, 2) for z in range(-18, 19, 2)]

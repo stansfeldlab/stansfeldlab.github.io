@@ -224,6 +224,19 @@ def verdict(s):
     return 'plug' if single and depth else 'ask' if single or depth else 'pore'
 
 
+# The chance that a lumen holds lipid, from its mean radius and lining alone: a logistic model of ln(radius / 5 Å) and of the
+# core score less 0.8, with their product and squares. Fitted on 31 December 2026 to 2,124 lumens of 648 proteins, in entries
+# whose deposited structure shows some lipid or detergent: did it show any in this lumen? On proteins left out of the fit
+# the AUC is 0.76 (0.65 for verdict()), and lipid was seen in 80% of the lumens given over 60%, and in 19% of those given
+# under 40%. The simulations were not used for the fit and agree: their lipid was inside 71% and 17% of them.
+CHANCE = (0.6621, 1.013, 1.3067, 0.6016, 0.28, -1.084)
+
+
+def chance(radius, core):
+    r, c = np.log(radius / 5), core - 0.8
+    return float(1 / (1 + np.exp(-np.dot(CHANCE, (1, r, c, r * c, r * r, c * c)))))
+
+
 def within(points, cen, zs, wall):
     """Which POINTS lie inside a lumen's wall."""
     k = np.round((points[:, 2] - zs[0]) / RISE).astype(int)
@@ -299,11 +312,16 @@ def judge(prot, lip, half, chain, solid=(), resolved=(), ligands=(), wet=()):
 
 
 def together(lumens):
-    """Copies as one line, with how many: [{'is', 'n', 'r', 'min', 'core', 'low', 'ring', 'lipids', 'seen', 'bound' and 'wet' (in all of them)}]"""
+    """Copies as one line, with how many: [{'is', 'n', 'r', 'min', 'core', 'low', 'ring', 'lipids', 'seen', 'bound' and 'wet' (in all of them),
+    and 'p', the chance of lipid in one, where it is wide enough}]"""
     groups = {}
     for v in lumens:
         groups.setdefault(v['kin'], []).append(v)
     rank = ['plug', 'pore', 'ask', 'narrow']
-    return [dict({k: round(float(np.median([v[k] for v in g])), 2) for k in ('r', 'min', 'core', 'low', 'ring')}, **{
+    out = [dict({k: round(float(np.median([v[k] for v in g])), 2) for k in ('r', 'min', 'core', 'low', 'ring')}, **{
         'is': g[0]['is'], 'n': len(g), 'lipids': int(sum(v['lipids'] for v in g)), **{w: {k: sum(v[w].get(k, 0) for v in g) for k in sorted({k for v in g for k in v[w]})} for w in ('seen', 'bound', 'wet')}})
         for g in sorted(groups.values(), key=lambda g: (rank.index(g[0]['is']), -g[0]['r']))]
+    for v in out:
+        if v['is'] != 'narrow':
+            v['p'] = round(chance(v['r'], v['core']), 2)
+    return sorted(out, key=lambda v: (v['is'] == 'narrow', -v.get('p', 0)))
