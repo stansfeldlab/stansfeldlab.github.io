@@ -7,16 +7,12 @@ permissions:
 jobs:
   c:
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
-    strategy:
-      fail-fast: false
-      matrix:
-        ids: ["28mc:28 7jlw:28 7xq9:28 8q9z:28 9zy7:28", "2zw3:28 7jm9:28 7xqb:28 8qa2:28 1sor:28", "38ki:28 7jmc:28 7xqd:28 8qa3:28 3m9i:28", "38lk:28 7jmd:28 7xqf:28 8qoj:28 8c9h:28", "5er7:28 7jn0:28 7z1t:28 8r7p:28 8sjx:28", "5era:28 7jn1:28 7z22:28 8r7q:28 8sjy:28", "6mhq:28 7qeq:28 7zxm:28 8xgf:28 8zar:24", "6mhy:28 7qer:28 7zxo:28 8xgg:28 9j3d:24", "7jjp:28 7qet:28 7zxp:28 8xh8:28 9j3e:24", "7jkc:28 7xl8:28 8gn7:28 9zy3:28 7vcf:24"]
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v5
-      - uses: actions/setup-python@v5
-        with: { python-version: '3.12' }
+      - uses: actions/setup-python@v6
+        with: { python-version: '3.13' }
       - run: |
-          git clone -q https://github.com/pstansfeld/MemPrO new; git clone -q new old; git -C new checkout -q origin/dm-axis-from-segments; git -C old checkout -q 88b3e12
-          pip install -q ./new
-          python zz/reg.py ${{ matrix.ids }}
+          pip install -q numpy==2.5.3 scipy==1.18.1 mdtraj==1.11.2 pyyaml==6.0.3
+          python .github/memprotmd/test_snapshot.py 2>&1 | tail -15 | sed 's/^/RR T /'
+          python zz/site.py 9vks 5era 2zw3 1sor 3klz 6nsk 6nsj 8y8w 9qsx 7tv3 35vc 7xjc 6zoc 9pwh 9t5p 22wp 8xgf 7z22 21jt 1yce 28oa 7vcf 12po 3c1j
