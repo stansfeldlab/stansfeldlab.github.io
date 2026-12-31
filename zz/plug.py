@@ -9,7 +9,7 @@ R={'C':1.7,'N':1.55,'O':1.52,'S':1.8}
 def get(u):
     b=urllib.request.urlopen(u,timeout=240).read(); return (gzip.decompress(b) if b[:2]==b'\x1f\x8b' else b).decode('utf-8','replace')
 double={l.split('\t')[0] for l in open('tools/memprotmd-systems/lists/double.tsv') if l[:1]!='#'}
-NA=72; ang=(np.arange(NA)+.5)*2*np.pi/NA
+T0=0.8; NA=72; ang=(np.arange(NA)+.5)*2*np.pi/NA
 STEROL={'CLR','Y01','CHD','ERG','LAN','CLL'}
 def kabsch(a,b):
     ca,cb=a.mean(0),b.mean(0); U,_,V=np.linalg.svd((a-ca).T@(b-cb)); d=np.sign(np.linalg.det(V.T@U.T)); Q=V.T@np.diag([1,1,d])@U.T
@@ -89,14 +89,14 @@ def look(pid):
     if not title:
         try: title=json.loads(get('https://data.rcsb.org/rest/v1/core/entry/'+pid))['struct']['title']
         except Exception: pass
-    CA=[];X=[];E=[];RN=[];RI=[];CH=[];L=[];LK=[];LP=[];names=collections.Counter()
+    CA=[];X=[];E=[];RN=[];RI=[];CH=[];L=[];LE=[];LK=[];LP=[];names=collections.Counter()
     for l in t.splitlines():
         if l[:6] not in('ATOM  ','HETATM'): continue
         a=l[12:16].strip(); res=l[17:20].strip(); e=(l[76:78].strip() or a.lstrip('0123456789')[:1]).upper()[:1]
         if e=='H': continue
         x=(float(l[30:38]),float(l[38:46]),float(l[46:54]))
         if res in KD: X.append(x);CA.append((res,l[21],int(l[22:26])) if a=='CA' else None);E.append(e);RN.append(res);RI.append(l[17:27]);CH.append((l[21],int(l[22:26])))
-        else: names[res]+=1; L.append(x);LK.append(l[17:27]);LP.append(e=='P')
+        else: names[res]+=1; L.append(x);LE.append(e);LK.append(l[17:27]);LP.append(e=='P')
     X=np.array(X);L=np.array(L);LP=np.array(LP);rv=np.array([R.get(e,1.7) for e in E]);RN=np.array(RN)
     # lipids as molecules: consecutive atoms sharing a residue field
     brk=np.r_[0,np.nonzero(np.array(LK[1:])!=np.array(LK[:-1]))[0]+1,len(LK)]
@@ -124,35 +124,60 @@ def look(pid):
     cache={'ca':CA}
     for gi,g in enumerate(groups):
         top=np.median(pz[g&up]);bot=np.median(pz[g&~up]);mid=(top+bot)/2;half=(top-bot)/2;hc=half-4
-        s=np.abs(X[:,2]-mid)<hc+3; P=X[s];Pr=rv[s];Pn=RN[s];Pi=[RI[i] for i in np.nonzero(s)[0]]
-        ax0=P[:,:2].mean(0); q=P[:,:2]-ax0; r=np.hypot(*q.T); th=np.arctan2(q[:,1],q[:,0])%(2*np.pi)
-        zs=np.arange(-hc,hc+.1,1.5); hit=np.full((len(zs),NA),np.inf); lining={}; rad=[]; prof={}
-        for k,z in enumerate(zs):
-            n=np.abs(P[:,2]-mid-z)<1.7; idx=np.nonzero(n)[0]
-            rad.append((r[idx]-Pr[idx]).min() if len(idx) else np.nan)
-            for j in range(NA):
-                d=np.abs((th[idx]-ang[j]+np.pi)%(2*np.pi)-np.pi)*r[idx]; w=idx[(d<1.7)]
-                if len(w): i=w[np.argmin(r[w])]; hit[k,j]=r[i]; lining[Pi[i]]=lining.get(Pi[i],0)+1; prof.setdefault(k,[]).append(Pn[i])
-        rn={Pi[i]:Pn[i] for i in range(len(Pi))}; W=sum(lining.values())
-        kd=sum(KD[rn[k]]*v for k,v in lining.items())/max(W,1); chg=sum(v for k,v in lining.items() if rn[k] in('ARG','LYS','ASP','GLU'))/max(W,1)
-        npl=0; frac=[]
-        out.append('RR %s PRF%d %s'%(pid,gi+1,json.dumps([[round(float(zs[k]),1),round(float(rad[k]),1),dict(collections.Counter(prof.get(k,[])))] for k in range(len(zs))])))
-        cmp=collections.Counter()
-        for k,v in lining.items(): cmp[rn[k][:2]+rn[k][2]]+=v
-        out.append('RR %s LIN%d %s'%(pid,gi+1,json.dumps(cmp)))
-        for m in mol:
-            v=L[m]; k=np.round((v[:,2]-mid+hc)/1.5).astype(int); ok=(k>=0)&(k<len(zs))
-            if ok.sum()<8: continue
-            v=v[ok];k=k[ok]; d=v[:,:2]-ax0; j=((np.arctan2(d[:,1],d[:,0])%(2*np.pi))/(2*np.pi/NA)).astype(int)%NA
-            f=np.mean((np.hypot(*d.T)<hit[k,j])&np.isfinite(hit[k,j]))
-            # inside only where protein closes most of the way round at that height
-            f*=np.mean(np.isfinite(hit[k]).mean(1)>.8)
-            if f>.6: npl+=1
-        try: out.append(exper(pid,gi+1,X,E,RN,RI,CH,ax0,mid,hc,zs,hit,cache))
-        except Exception: out.append('RR %s EXPERR %s'%(pid,traceback.format_exc()[-250:].replace(chr(10),' / ')))
-        best=0
-        out.append('RR %s MEM%d mid %.0f thick %.0f | radius min %.1f mean %.1f | wall closed %.2f | KD %.2f charged %.2f | lipids in lumen %d | side gap radius %.1f'%(pid,gi+1,mid,2*half,np.nanmin(rad),np.nanmean(rad),np.isfinite(hit).mean(),kd,chg,npl,best))
+        import sys as _s; _s.path.insert(0,'.github/memprotmd'); import pore
+        at=X-np.array([0,0,mid]); near=np.abs(at[:,2])<hc+6; P=at[near]; Pr=rv[near]; Pn=RN[near]; Pi=[RI[q] for q in np.nonzero(near)[0]]
+        rad_=np.array([pore.RADIUS.get(e,1.85) for e in np.array(E)[near]])
+        pore.STEP=1.0
+        lo=P.min(0)-2; hi=P.max(0)+2; gx=np.arange(lo[0],hi[0],1.);gy=np.arange(lo[1],hi[1],1.); zs=np.arange(-hc,hc+.1,1.5)
+        mask=np.stack([pore.enclosed(P,gx,gy,z) for z in zs],2); W=np.argwhere(mask); pts=np.c_[gx[W[:,0]],gy[W[:,1]],zs[W[:,2]]]
+        c=np.full(mask.shape,-9.); c[tuple(W.T)]=pore.clearance(pts,P,rad_)
+        lab,n=ndimage.label(c>=T0,np.ones((3,3,3))); found=[]
+        for q in range(1,n+1):
+            w=np.argwhere(lab==q)
+            if np.ptp(w[:,2])+1<.75*len(zs): continue
+            cen={}
+            for k in np.unique(w[:,2]):
+                y=w[w[:,2]==k]; j=np.argmax(c[tuple(y.T)]); cen[int(k)]=(gx[y[j,0]],gy[y[j,1]],c[tuple(y[j])])
+            found.append(cen)
+        Lz=L-np.array([0,0,mid])
+        for li,cen in enumerate(found):
+            prof=[];hits={}
+            for k,(x0,y0,r0) in sorted(cen.items()):
+                idx=np.nonzero(np.abs(P[:,2]-zs[k])<1.7)[0]; q=P[idx,:2]-[x0,y0]; r=np.hypot(*q.T); th=np.arctan2(q[:,1],q[:,0])%(2*np.pi); h=np.full(NA,np.inf); cc=collections.Counter()
+                for j in range(NA):
+                    d=np.abs((th-ang[j]+np.pi)%(2*np.pi)-np.pi)*r; w=np.nonzero(d<1.7)[0]
+                    if len(w): m=w[np.argmin(r[w])]; h[j]=r[m]; cc[Pn[idx[m]]]+=1
+                hits[k]=h; prof.append([round(float(zs[k]),1),round(float(r0),2),dict(cc)])
+            npl=0
+            for m in mol:
+                v=Lz[m]; k=np.round((v[:,2]+hc)/1.5).astype(int); ok=np.array([q in cen for q in k])
+                if ok.sum()<8: continue
+                inn=[]
+                for (x,y,_),kk in zip(v[ok],k[ok]):
+                    x0,y0,_r=cen[kk]; hh=hits[kk][int((np.arctan2(y-y0,x-x0)%(2*np.pi))/(2*np.pi/NA))%NA]; inn.append(np.isfinite(hh) and np.hypot(x-x0,y-y0)<hh)
+                npl+=np.mean(inn)>.6
+            res=collections.Counter()
+            try:
+                best,het=experfit(pid,X,cache)
+                if best:
+                    for nm,a_ in het:
+                        v=a_@best[1].T+best[2]-np.array([0,0,mid]); inn=[]
+                        for x,y,z in v:
+                            kk=int(np.clip(round((z+hc)/1.5),0,len(zs)-1))
+                            if kk in cen and abs(z)<hc+3:
+                                x0,y0,_r=cen[kk]; hh=hits[kk][int((np.arctan2(y-y0,x-x0)%(2*np.pi))/(2*np.pi/NA))%NA]; inn.append(np.isfinite(hh) and np.hypot(x-x0,y-y0)<hh)
+                        if len(inn)>=4 and np.mean(inn)>.5: res[nm]+=1
+            except Exception: pass
+            m0=np.mean([v[:2] for v in cen.values()],0); off=float(np.hypot(*(m0-P[:,:2].mean(0))))
+            out.append('RR %s LUM%d.%d %s'%(pid,gi+1,li+1,json.dumps(dict(off=round(off,1),span=round(len(cen)/len(zs),2),prof=prof,built=int(npl),res=dict(res),nseg=len(seg)))))
+        out.append('RR %s NLUM%d %d'%(pid,gi+1,len(found)))
     return out
+def experfit(pid,X,cache):
+    if 'x' not in cache:
+        try: exper(pid,1,X,None,None,None,None,np.zeros(2),0,15,np.arange(-15,15.1,1.5),np.full((21,NA),np.inf),cache)
+        except Exception: pass
+        cache.setdefault('x',(None,[],[]))
+    return cache['x'][0],cache['x'][1]
 def safe(p):
     try: return look(p)
     except Exception: return ['RR %s ERR %s'%(p,traceback.format_exc()[-300:].replace('\n',' / '))]
@@ -162,6 +187,9 @@ def built(p):
     except Exception: return None
 if __name__=='__main__':
     dbl=[l.split('\t')[0] for l in open('tools/memprotmd-systems/lists/double.tsv') if 'gap junction' in l and l[:1]!='#']
+    if len(sys.argv)>1:
+        for p in sys.argv[1:]: print('\n'.join(safe(p)),flush=True)
+        sys.exit()
     cand=open('zz/ids.txt').read().split()
     from concurrent.futures import ThreadPoolExecutor
     with ThreadPoolExecutor(16) as t: ok=[x for x in t.map(built,cand) if x]
