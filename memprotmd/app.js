@@ -71,21 +71,26 @@
   function legacyImgUrl(kind, a) {
     var p = a.split('/');
     if (kind === 'pdb100') return pdbThumb(a);
-    if (kind === 'pdbhero' || kind === 'pdbtile') return pdbThumb(a);
+    if (kind === 'pdbhero' || kind === 'pdbtile' || kind === 'pdbsim') return pdbThumb(a);
     if (kind === 'col100') return colThumb(p[0], p.slice(1).join('/'));
     if (kind === 'colhero') return colThumb(p[0], p.slice(1).join('/'));
     if (kind === 'sim') return CFG.remoteImages === false ? null : simBase(p[0]) + 'images/' + p[1] + '.jpg';
     return null;
   }
+  /* entries drawn from their CCD2MD system even where there is a simulation: those built in two membranes, and those
+     without a simulation in a curved one (data/snapshot/ccd2md-pictures.json, from snapshot.py: each with the names of the
+     sides above, between and below its two membranes) */
+  var CPIC = {};
   function molstarThumb(kind, a) {
     if (CFG.remoteImages === false) return null;
-    var id;
+    var id, T = 'https://memprotmd-data.s3.eu-north-1.amazonaws.com/databases/PDB/thumbs/';
+    if (kind === 'pdbsim') return T + oxId(a) + '-molstar.jpg';      /* the simulation's own */
     if (kind === 'pdb100' || kind === 'pdbhero' || kind === 'pdbtile') id = a;
     else if (kind === 'col100' || kind === 'colhero') {
       var slash = a.indexOf('/'), db = a.slice(0, slash), acc = a.slice(slash + 1);
       if (DERIVED[db] || kind === 'col100') id = sample(db, acc);
     }
-    return id ? 'https://memprotmd-data.s3.eu-north-1.amazonaws.com/databases/PDB/thumbs/' + oxId(id) + '-molstar.jpg' : null;
+    return !id ? null : T + (CPIC[id] ? id + '-ccd2md' : oxId(id)) + '-molstar.jpg';
   }
   function imgUrl(kind, a) { return molstarThumb(kind, a) || legacyImgUrl(kind, a); }
   function legacyAttr(kind, a) {
@@ -212,7 +217,8 @@
   /* ---------- data ---------- */
   function load() {
     var orient = getJSON('data/orientation.json').then(function (o) { AUTOFLIP = o.flip || {}; }).catch(function () {});
-    return Promise.all([getJSON('data/index.json'), orient]).then(function (r) { var d = r[0];
+    var pics = getJSON('data/snapshot/ccd2md-pictures.json').then(function (d) { CPIC = d; }).catch(function () {});
+    return Promise.all([getJSON('data/index.json'), orient, pics]).then(function (r) { var d = r[0];
       DB = d; ORGS = d.orgs || []; (d.noThumb || []).forEach(function (k) { NOT[k] = 1; }); (d.noGroupThumb || []).forEach(function (k) { NOG[k] = 1; });
       d.pdb.forEach(function (r) { byId[r[0]] = r; });
       (d.shortFiles || '').split(' ').forEach(function (c) { if (c) OXF['pdb_0000' + c] = c; });
@@ -1968,13 +1974,13 @@
   /* the bilayer's phosphate planes and each lipid's mean phosphate height, and the protein's extent, from the
      system file */
   function sysGeom(t, lipids) {
-    var want = {}, P = {}, all = [], px = [], py = [], pz = [];
+    var want = {}, P = {}, all = [], ly = [], px = [], py = [], pz = [];
     (lipids || []).forEach(function (n) { lipidNames(n, lipids).forEach(function (x) { want[x] = String(n).toUpperCase(); }); });
     t.split('\n').forEach(function (l) {
       if (l.slice(0, 4) !== 'ATOM' && l.slice(0, 6) !== 'HETATM') return;
       var res = l.substr(17, 4).trim(), atom = l.substr(12, 4).trim(), el = (l.substr(76, 2).trim() || atom.charAt(0)).toUpperCase();
       var x = +l.substr(30, 8), y = +l.substr(38, 8), z = +l.substr(46, 8);
-      if (want[res] && el === 'P') { (P[want[res]] = P[want[res]] || []).push(z); all.push(z); }
+      if (want[res] && el === 'P') { (P[want[res]] = P[want[res]] || []).push(z); all.push(z); ly.push(y); }
       else if (atom === 'CA' && !want[res]) { px.push(x); py.push(y); pz.push(z); }
     });
     if (all.length < 4 || !px.length) return null;
@@ -1988,7 +1994,9 @@
       lo = mean(a); up = mean(b);
     }
     var by = {}; Object.keys(P).forEach(function (k) { by[k] = mean(P[k]); });
-    return { up: up, lo: lo, mid: (lo + up) / 2, cx: mean(px), cy: mean(py), by: by,
+    /* for two membranes: the heights that bound the space between them (5% of the phosphates may stray into it) */
+    var mid = (lo + up) / 2, sorted = all.slice().sort(function (p, q) { return p - q; }), k = sorted.filter(function (z) { return z <= mid; }).length;
+    return { gap: [sorted[Math.floor(k * 0.95)], sorted[k + Math.floor((sorted.length - k) * 0.05)]], right: Math.max.apply(null, px), front: Math.min.apply(null, ly) - 5, up: up, lo: lo, mid: (lo + up) / 2, cx: mean(px), cy: mean(py), by: by,
       top: Math.max(up, Math.max.apply(null, pz)), bottom: Math.min(lo, Math.min.apply(null, pz)) };
   }
   /* { upper, lower }: the compartments on the file's +z and -z sides, or null */
@@ -2008,6 +2016,10 @@
   }
   var CMP_DATA = {};
   function sceneCompartments(s, pdb) {
+    if (s && s.sys && s.sys.two) {
+      var n = CPIC[pdb] || [];
+      return n.length === 3 && s.sys.geom ? { upper: n[0], middle: n[1], lower: n[2], from: 'two', geom: s.sys.geom } : null;
+    }
     var own = s && s.sys && compartments(s.sys);
     if (own) return { upper: own.upper, lower: own.lower, name: PRESET_NAME[s.sys.preset] || '', from: 'lipids', geom: s.sys.geom };
     var e = CMP_DATA[pdb], g = s && ((s.sys && s.sys.geom) || (!s.sys && s.geom));
@@ -2028,10 +2040,15 @@
           return { label: d[0], key: d[1], url: dir + meta.viewer.path, colour: meta.viewer.colour ? dir + meta.viewer.colour : null,
             range: meta.viewer.colour_range_angstrom, membrane: meta.viewer.membrane || null, lipids: meta.viewer.lipids || null, status: meta.status,
             preset: meta.viewer.preset || (meta.membrane && meta.membrane.preset) || null, built: (meta.membrane && meta.membrane.built_lipids) || null,
-            note: d[1] === 'ccd2md/physiological' ? physioNote(meta.membrane) : null };
+            two: !!meta.membrane && meta.membrane.membranes === 2, note: d[1] === 'ccd2md/physiological' ? physioNote(meta.membrane) : null };
         }).catch(function () { return null; });
       }));
-    }).then(function (l) { return l.filter(Boolean); }).catch(function () { return []; });
+    }).then(function (l) {
+      l = l.filter(Boolean);
+      /* built in two membranes: all of the entry's systems are of the deposited assembly, as built, not on a simulation */
+      if (l.some(function (d) { return d.two; })) l.forEach(function (d) { d.two = true; });
+      return l;
+    }).catch(function () { return []; });
     return SYS_CACHE[pdb];
   }
   /* the chosen system's file as the viewer's source; system 0 is the MemProtMD snapshot */
@@ -2045,7 +2062,7 @@
          helices and strands, contacts, experimental overlay and binding sites apply unchanged. A baseline entry has no
          snapshot: its helices and strands come from the first system opened, and apply to the others the same way. */
       var ss = m.srcMain && m.srcMain.ss;
-      if (!hasSS(ss)) ss = m.sysSS || (m.sysSS = molSecondary(t, true));
+      if (!hasSS(ss) || CPIC[m.pdb]) ss = m.sysSS || (m.sysSS = molSecondary(t, true));
       return Promise.all([ss, molFile(t)]).then(function (r) {
         return { url: r[1].url, format: r[1].format, blob: true, ss: r[0], sys: d, chains: protChains(t) };
       });
@@ -2809,10 +2826,16 @@
       /* centred over the protein, just beyond it or the head groups, whichever is further out; turned over with
          the entry as the structure is */
       var gm = cmp.geom, fl = isFlip(MOL.pdb), at = function (x, y, z) { return fl ? [-x, y, -z] : [x, y, z]; }, labels = [];
-      var ls = Math.max(4, Math.min(12, (gm.top - gm.bottom) / 14));   /* readable on a large complex as on a small barrel */
+      var ls = Math.max(4, Math.min(12, (gm.top - gm.bottom) / (cmp.middle ? 18 : 14)));   /* readable on a large complex as on a small barrel */
       if (cmp.upper) labels.push({ kind: 'primitive', params: { kind: 'label', text: cmp.upper, position: at(gm.cx, gm.cy, gm.top + ls * 1.5), label_size: ls } });
       if (cmp.lower) labels.push({ kind: 'primitive', params: { kind: 'label', text: cmp.lower, position: at(gm.cx, gm.cy, gm.bottom - ls * 1.5), label_size: ls } });
       if (labels.length) top.push({ kind: 'primitives', params: { label_color: '#3d4554', label_opacity: 0.95 }, children: labels });
+      if (cmp.middle) {
+        /* between two membranes: beside a protein much taller than it is wide (the efflux pumps), else in front of it on white */
+        var tall = gm.top - gm.bottom > 5 * (gm.right - gm.cx), hw = cmp.middle.length * ls * 0.3, z = (gm.gap[0] + gm.gap[1]) / 2;
+        top.push({ kind: 'primitives', params: tall ? { label_color: '#3d4554', label_opacity: 0.95 } : { label_color: '#3d4554', label_background_color: '#ffffff' }, children: [{ kind: 'primitive',
+          params: { kind: 'label', text: cmp.middle, position: tall ? at(gm.cx + (fl ? -1 : 1) * (gm.right - gm.cx + ls + hw), gm.cy, z) : at(gm.cx, gm.front, z), label_size: ls } }] });
+      }
     }
     if(MOL.site && MOL.sites){
       kids.splice(kids.indexOf(prot)+1);
@@ -2890,9 +2913,10 @@
       var fl = isFlip(MOL.pdb), up = fl ? cn.lower : cn.upper, down = fl ? cn.upper : cn.lower;
       cnote = (cn.name ? cn.name + ': ' : 'Labels: ') + [up && up + ' above', down && down + ' below'].filter(Boolean).join(', ') + ', from the UniProt topology of its chains.';
     }
+    if (cn && cn.middle) cnote = 'Labels: ' + (cn.upper === cn.lower ? cn.upper.toLowerCase() + ' at either end' : (isFlip(MOL.pdb) ? cn.lower : cn.upper).toLowerCase() + ' above, ' + (isFlip(MOL.pdb) ? cn.upper : cn.lower).toLowerCase() + ' below') + ', ' + cn.middle.toLowerCase() + ' between the two membranes.';
     if (MOL.src && MOL.src.sys) {
       var sd = MOL.src.sys;
-      t.push((sd.note || SYS_NOTE[sd.key]) + (sd.key === 'memprod' && sd.range ? ' (±' + sd.range + ' Å).' : '') + (PEND[MOL.pdb] ? ' Superposed on the protein as built.' : ' Superposed on the MemProtMD snapshot.'));
+      t.push((sd.note || SYS_NOTE[sd.key]) + (sd.key === 'memprod' && sd.range ? ' (±' + sd.range + ' Å).' : '') + (sd.two ? ' Built in two membranes, from the deposited assembly.' : PEND[MOL.pdb] ? ' Superposed on the protein as built.' : ' Superposed on the MemProtMD snapshot.'));
       if (sd.status !== 'validated') t.push('Preview: not yet validated.');
       if (g === 'subunit') t.push(subunitNote(MOL.src));
       else if (!g && hasSS(MOL.src.ss)) t.push('Helices in blue, strands in green.');
@@ -2971,19 +2995,22 @@
       return;
     }
     if (rc) MOL.color = 0;
+    /* a system in two membranes is not numbered as the simulation is, nor laid on it: the simulation's contacts and the experimental overlay are not for it */
+    var noCon = !!(MOL.src && MOL.src.sys && MOL.src.sys.two && !PEND[MOL.pdb]);
+    if (noCon) { MOL.exp = 0; if (MOL.color >= 2 && MOL.color <= 7) MOL.color = 0; }
     var sy = MOL.systems && MOL.systems.length && !rc, alt = !!MOL.sys, sb = sysButtons(MOL);
     MOL.sysBtn = sysButtonOf(MOL, MOL.sys);
     var vars = (sb[MOL.sysBtn] || {}).variants;
     if (vars) MOL.ccdv = vars.indexOf(MOL.sys);
     c.innerHTML = '<div class="molbar">' + (sy ? '<div class="molrow"><span class="eyebrow">System</span>' + seg3('sysBtn', sb.map(function (b) { return b.label; }), 'System') + '</div>' +
       (vars ? '<div class="molrow"><span class="eyebrow">CCD2MD</span>' + seg3('ccdv', vars.map(function (s) { return MOL.systems[s - 1].label; }), 'CCD2MD membrane') + '</div>' : '') : '') +
-      (rc ? '' : '<div class="molrow"><span class="eyebrow">Colour by</span>' + seg3('color', MOL_COLOR.map(function (x) { return x[0]; }), 'Colour by').replace(MOL.noTable ? /<button[^>]*data-i="[67]"[^>]*>[^<]*<\/button>/g : /$^/, '') +   /* the leaflets need the per-residue table */
+      (rc ? '' : '<div class="molrow"><span class="eyebrow">Colour by</span>' + seg3('color', MOL_COLOR.map(function (x) { return x[0]; }), 'Colour by').replace(noCon ? /<button[^>]*data-i="[2-7]"[^>]*>[^<]*<\/button>/g : MOL.noTable ? /<button[^>]*data-i="[67]"[^>]*>[^<]*<\/button>/g : /$^/, '') +   /* the leaflets need the per-residue table */
         '</div>') +
       '<div class="molrow"><span class="eyebrow">Protein</span>' + seg3('style', MOL_STYLE, 'Protein style') + '</div>' +
       (rc ? '' : '<div class="molrow"><span class="eyebrow">' + (alt && MOL.src && MOL.src.sys && MOL.src.sys.membrane ? 'Membrane' : 'Bilayer') + '</span>' + seg3('mem', alt && MOL.src && MOL.src.sys && MOL.src.sys.membrane ? ['Shown', 'Hidden'] : MOL_MEM, 'Bilayer') + '</div>') +
       (MOL.poreData && MOL.poreData.way && !rc ? '<div class="molrow"><span class="eyebrow">Permeation path</span>' + seg3('pore', ['Hidden', 'Shown'], 'Permeation path') + '</div>' : '') +
       '<div class="molrow"><span class="eyebrow">Camera</span>' + seg3('cam', ['Orthographic', 'Perspective'], 'Camera') + '</div>' +
-      (MOL.expOK && !rc ? '<div class="molrow"><span class="eyebrow">Experimental</span>' + seg3('exp', ['Off', 'On'], 'Experimental structure') + '</div>' + expChips() : '') +
+      (MOL.expOK && !rc && !noCon ? '<div class="molrow"><span class="eyebrow">Experimental</span>' + seg3('exp', ['Off', 'On'], 'Experimental structure') + '</div>' + expChips() : '') +
       '<p class="small muted" id="mol-note"></p><div class="btns"><button type="button" class="btn ghost" id="mol-close">Back to image</button></div></div>';
     molNote();
     densityControls(c,base);
@@ -3146,9 +3173,10 @@
   }
   /* a baseline entry has no MemProtMD snapshot: open on its CCD2MD DPPC system (else the first system it has),
      with the PDB structure kept as the main source for anything that needs one */
-  /* a snapshot that breaks off, or shows no bilayer (7ZM7, 9QP4): open on the CCD2MD system instead, if there is one */
+  /* a snapshot that breaks off, or shows no bilayer (7ZM7, 9QP4), or a protein that crosses two membranes, simulated in one:
+     open on the CCD2MD system instead, if there is one */
   function simSource(m, pdb, base) {
-    return molSource(pdb, base).then(function (main) { return main.geom ? main : pendingSource(m, pdb, main); });
+    return molSource(pdb, base).then(function (main) { return main.geom && !CPIC[pdb] ? main : pendingSource(m, pdb, main); });
   }
   function pendingSource(m, pdb, sim) {
     var main = sim || { url: 'https://models.rcsb.org/' + pdbCode(pdb) + '.bcif', format: 'bcif', rcsb: true, chains: null };
@@ -3277,7 +3305,7 @@
           (selc ? '<dl class="facts"><dt>Placement</dt><dd>' + esc(sentence(selc.type.toUpperCase())) + '</dd><dt>Membrane-spanning helices</dt><dd>' + selc.tm_alpha + '</dd><dt>Membrane-spanning strands</dt><dd>' + selc.tm_beta + '</dd>' + (snap ? '' : '<dt>Lipid-facing elements</dt><dd>' + (selc.tm_alpha_lipid + selc.tm_beta_lipid) + '</dd>') + '</dl>' +
             '<div id="chain-view" class="stack"><p class="muted">Loading the chain analysis…</p></div>' : '<p class="small muted">Choose a chain for its membrane placement, topology and contacts along its sequence.</p>')) + '</section>' +
           (snap ? snapPlacement(snap) + snapPore(snap, fl) : '') +
-          '<section class="panel stack" id="dyn" hidden><h2>Coarse-grained Molecular Dynamics Simulation</h2><div class="well herowell dyn-well"><img class="heroimg' + (fl ? ' flipped' : '') + '" src="' + (imgUrl('pdbhero', pdb) || PH) + '"' + fbAttr('pdbhero', pdb) + ' alt="" onerror="mpmFb(this)">' +
+          '<section class="panel stack" id="dyn" hidden><h2>Coarse-grained Molecular Dynamics Simulation</h2><div class="well herowell dyn-well"><img class="heroimg' + (fl ? ' flipped' : '') + '" src="' + (imgUrl('pdbsim', pdb) || PH) + '"' + fbAttr('pdbsim', pdb) + ' alt="" onerror="mpmFb(this)">' +
           '<button type="button" class="btn mol-open" id="dyn-open"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4v12l10-6z" fill="currentColor"/></svg>Play the simulation</button></div>' +
           '<div class="btns dyn-ctl" hidden><button type="button" class="btn ghost" id="dyn-play">Pause</button></div><p class="small muted dyn-status"></p></section>' +
         (pend ? pendingFiles() : '<section class="panel stack"><h2>Downloads</h2><p class="small muted">Files are served from file storage. Licensed under Creative Commons Attribution 4.0.</p><div class="files">' + FILES.map(function (g) {

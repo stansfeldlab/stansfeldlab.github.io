@@ -135,6 +135,26 @@ class T(unittest.TestCase):
         self.assertEqual(got['shape'], {'curved': ['p1'], 'double': ['s1']})
         self.assertEqual((got['both'], got['pore']['wide']), (['s1', 's2'], ['p2']))
 
+    def test_pictures_of_ccd2md_systems(self):
+        shapes = {'double': ['simulated', 'waiting'], 'curved': ['bent', 'bent_simulated']}
+        with tempfile.TemporaryDirectory() as d:
+            here = os.getcwd()
+            os.chdir(d)
+            try:
+                S.write_pictures(d, ['waiting', 'bent'], shapes, lambda p: p != 'bent')
+                with open('ccd2md-pictures.json') as f:
+                    self.assertEqual(json.load(f), {'simulated': [], 'waiting': []})
+                with open('missing-pictures.txt') as f:
+                    self.assertEqual(f.read(), 'ccd2md:bent\n')
+            finally:
+                os.chdir(here)
+
+    def test_sides_of_two_membranes(self):
+        self.assertEqual(S.sides()['pdb_00002zw3'], ['Cytoplasm', 'Extracellular', 'Cytoplasm'])
+        self.assertEqual(S.sides()['pdb_00007vcf'][1], 'Intermembrane space')
+        with open(S.DOUBLE) as f:         # every kind in the list has names
+            self.assertEqual(len(S.sides()), sum(1 for l in f if l.strip() and l[0] != '#') - 1)
+
     def test_out_of_range(self):
         with self.assertRaises(ValueError):
             S.pack([500.0])

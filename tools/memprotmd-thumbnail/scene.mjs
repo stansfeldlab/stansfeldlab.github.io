@@ -42,8 +42,10 @@ function fixChain(l) {
   return l;
 }
 
-export function prepare(raw) {
-  let t = dropStray(raw);
+// STRAY: leave out lipids away from the bilayer, as a simulation can have. A CCD2MD system has none, and in two membranes
+// or a curved one the rule would take whole leaflets
+export function prepare(raw, stray = true) {
+  let t = stray ? dropStray(raw) : raw;
   if (/\nATOM  .{15} /.test('\n' + t)) t = t.split('\n').map(fixChain).join('\n');
   const ss = { h: [], s: [] };
   for (const l of t.split('\n')) {

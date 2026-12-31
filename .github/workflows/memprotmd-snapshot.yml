@@ -20,6 +20,7 @@ on:
 permissions:
   contents: write
   pages: write
+  actions: write     # to start memprotmd-thumbnail.yml
 
 concurrency:
   group: memprotmd-snapshot
@@ -38,6 +39,7 @@ jobs:
           sparse-checkout: |
             .github/memprotmd
             tools/memprotmd-weekly/curved.py
+            tools/memprotmd-systems/lists/double.tsv
             memprotmd/data/snapshot
             memprotmd/data/index.json
             memprotmd/data/entries/*.json
@@ -53,6 +55,15 @@ jobs:
           [[ "$ONLY" =~ ^[0-9a-z_,]*$ ]] || { echo "::error::only must be entry IDs"; exit 2; }
           python .github/memprotmd/snapshot.py memprotmd $FORCE ${ONLY:+"--only=$ONLY"} | tee -a "$GITHUB_STEP_SUMMARY"
         shell: bash
+      # entries shown by their CCD2MD system (two membranes, curved): listed on the site by the next run after they are drawn
+      - name: Queue the pictures that are missing
+        if: vars.MEMPROTMD_THUMBNAIL_ROLE_ARN != ''
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          xargs -r -n 20 < missing-pictures.txt | while read -r ids; do
+            gh workflow run memprotmd-thumbnail.yml --ref main -f storage_id="$ids" || echo "::warning::could not queue $ids"
+          done
+          rm -f missing-pictures.txt
       - name: Commit
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
