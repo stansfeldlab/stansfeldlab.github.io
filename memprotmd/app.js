@@ -2843,7 +2843,7 @@
       rep.children.push({ kind: 'color', params: { color: CHAIN_COLS[0] } });
       if (ch && ch.length > 1) ch.forEach(function (id, i) { rep.children.push({ kind: 'color', params: { selector: { auth_asym_id: id }, color: CHAIN_COLS[i % CHAIN_COLS.length] } }); });
     }
-    if (poreScene().length) rep.children.push({ kind: 'opacity', params: { opacity: 0.45 } });   /* so the path shows inside */
+    if (poreScene().length) rep.children.push({ kind: 'opacity', params: { opacity: 0.32 } });   /* so the path shows inside */
     if (MOL.sel && MOL.sel.chain) rep.children.push({ kind: 'color', params: { selector: MOL.sel.runs || { auth_asym_id: MOL.sel.chain, beg_auth_seq_id: MOL.sel.a, end_auth_seq_id: MOL.sel.b }, color: '#f08c00' } });
     var prot = { kind: 'component', params: { selector: 'protein' }, children: [rep] };
     if (isFlip(MOL.pdb)) kids.push({ kind: 'transform', params: { rotation: [-1, 0, 0, 0, 1, 0, 0, 0, -1] } });
