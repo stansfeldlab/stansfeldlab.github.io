@@ -65869,6 +65869,82 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "6ofj": {
+  "ref": {
+   "title": "Cryo-EM structure of the native rhodopsin dimer from rod photoreceptor cells",
+   "first_published": "2019-08-21",
+   "keywords": [
+    "G protein-coupled receptor",
+    "native dimer",
+    "rod outer segment",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Zhao, D.Y.",
+    "Gulati, S.",
+    "Ernst, O.P.",
+    "Palczewski, K."
+   ],
+   "resolution": 4.5,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P02699",
+       "key": "UniProt|P02699"
+      }
+     ],
+     "type": "Protein",
+     "description": "Rhodopsin"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structure of the native rhodopsin dimer in nanodiscs.",
+    "journal": "J.Biol.Chem.",
+    "DOI": "10.1074/jbc.RA119.010089",
+    "year": "2019"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "6orv": {
   "ref": {
    "title": "Non-peptide agonist (TT-OAD2) bound to the Glucagon-Like peptide-1 (GLP-1) Receptor",
