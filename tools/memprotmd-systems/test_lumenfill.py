@@ -1,4 +1,4 @@
-"""Tests for lumenfill.py: python3 tools/memprotmd-systems/test_lumenfill.py (needs numpy, scipy)."""
+"""Tests for lumenfill.py: python3 tools/memprotmd-systems/test_lumenfill.py (needs numpy, scipy, mdtraj)."""
 import math
 import os
 import sys
@@ -65,11 +65,19 @@ class T(unittest.TestCase):
     def test_a_plug_with_lipid_is_left_alone(self):
         self.assertEqual(self.fill('LEU', [lipid(0, 0), lipid(0, 0, False)])[1], 0)
 
+    def test_a_pore_with_lipid_in_its_structure_is_left_alone(self):
+        seen = [['PTY', [[0, 0, 40 + i] for i in range(12)]]]
+        self.assertEqual(self.fill('GLU', [lipid(0, 0)], seen=seen)[1:], (0, 0))
+        self.assertEqual(self.fill('GLU', [lipid(0, 0)], seen=[['PTY', [[50, 0, 40 + i] for i in range(12)]]])[1:], (-1, 12))
+
+    def test_a_plug_beside_cofactors_is_filled_only_where_lipid_is_seen(self):
+        self.assertEqual(self.fill('LEU', [], plug=False)[1], 0)
+        self.assertGreater(self.fill('LEU', [], plug=False, seen=[['PC1', [[0, 0, 40 + i] for i in range(12)]]])[1], 0)
+
     def test_rules(self):
-        pore = {'is': 'pore', 'seen': {}}
-        self.assertEqual(F.rules({'lumens': [[pore]], 'channel': True, 'fitted': True}), {'pore': True, 'plug': True})
-        self.assertEqual(F.rules({'lumens': [[dict(pore, seen={'PTY': 1})]], 'channel': True, 'fitted': True})['pore'], False)
-        self.assertEqual(F.rules({'lumens': [[pore]], 'channel': False, 'fitted': True, 'cofactors': True}), {'pore': False, 'plug': False})
+        self.assertEqual(F.rules(['Structure of a potassium channel', 'Channel'], False, True), {'pore': True, 'plug': True})
+        self.assertEqual(F.rules(['Structure of a potassium channel', 'Channel'], False, False)['pore'], False)
+        self.assertEqual(F.rules(['Structure of a transporter', 'Transporter'], True, True), {'pore': False, 'plug': False})
 
 
 if __name__ == '__main__':
