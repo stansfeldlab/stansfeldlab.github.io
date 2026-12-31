@@ -51,6 +51,8 @@ COFACTOR = re.compile(r'chlorophyll|chlorin\b|pheophytin|\bheme\b|\bhaem\b|porph
                       r'retinal\b|plastoquinone|phylloquinone|\bflavin|riboflavin|cobalamin|iron.sulfur|fe\d?[-/]s\d? ', re.I)
 CODES = set('CLA CL0 CL7 CHL BCL BCB BPH BPB PHO F6C G9R KC1 KC2 HEM HEC HEA HEB HAS HEO HDD SF4 FES F3S FAD FMN RBF RET LYR BCR LUT XAT NEX SPO SPN NS5 CRT LYC PID '
             'DD6 A86 UIX IHT ECH PQN PL9 CNC B12 COH'.split())
+# lipids whose tails are branched, or often cut short in the model
+GREASY = re.compile(r'ubiquinone|menaquinone|rhodoquinone|cardiolipin|phosphatidyl|glycero-3-phospho|sphingo|ceramide', re.I)
 STEROL = set('CLR Y01 CHD ERG LAN CLL AJP'.split())
 WATER = {'HOH', 'DOD'}
 ION = set('K NA CA CL MG BR RB CS TL BA SR LI IOD ZN MN CD NO3 F'.split())
@@ -116,24 +118,33 @@ def bilayers(heads, up, double):
     return out
 
 
-def tail(c):
-    """The longest run of plain carbons, an acyl or alkyl chain."""
-    if len(c) < 5:
+def tail(heavy):
+    """The longest open run of plain carbons, an acyl or alkyl chain: not one in a ring, as in sugars and most drugs."""
+    if len(heavy) < 6:
         return 0
-    d = np.linalg.norm(c[:, None] - c[None], axis=2)
+    x = np.array([p for _, p in heavy])
+    d = np.linalg.norm(x[:, None] - x[None], axis=2)
     near = (d < 1.75) & (d > 0.8)
-    plain, best = near.sum(1) <= 2, 0
+    carbon = np.array([e == 'C' for e, _ in heavy])
+    # take off loose ends until none is left: what stays is rings and what joins them
+    left = near.copy()
+    while True:
+        ends = np.flatnonzero(left.sum(1) == 1)
+        if not len(ends):
+            break
+        left[ends] = left[:, ends] = False
+    plain = carbon & (near.sum(1) <= 2) & ~(near & ~carbon).any(1) & (left.sum(1) == 0)
+    best = 0
     for start in np.flatnonzero(plain):
         seen, at = {start}, start
         while True:
-            step = [j for j in np.flatnonzero(near[at] & plain) if j not in seen]
+            step = [k for k in np.flatnonzero(near[at] & plain) if k not in seen]
             if not step:
                 break
             at = step[0]
             seen.add(at)
         best = max(best, len(seen))
     return best
-
 
 def deposited(raw):
     """Assembly 1 of a deposited structure: ([(chain, names, numbers, CA)], cofactor atoms [(element, xyz)], [(name, positions)] of
@@ -168,7 +179,7 @@ def deposited(raw):
                     lipids.append((name, np.array([x for _, x in heavy])))
             elif name in CODES or COFACTOR.search(said.get(name, '')):
                 solid += heavy
-            elif name in STEROL or tail(np.array([x for e, x in heavy if e == 'C']).reshape(-1, 3)) >= 5:
+            elif name in STEROL or GREASY.search(said.get(name, '')) or tail(heavy) >= 5:
                 lipids.append((name, np.array([x for _, x in heavy])))
             elif len(heavy) > 7:
                 ligands.append((name, np.array([x for _, x in heavy])))
