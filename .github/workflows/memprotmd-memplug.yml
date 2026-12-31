@@ -1,0 +1,76 @@
+# MemPlug and MemPore for every entry: whether each space that crosses the membrane inside a protein suits lipid (a plug)
+# or water (a pore), and the permeation path that follows. Reads the last frame of each simulation, or the CCD2MD system
+# where there is none, and puts cofactors back from the deposited structure. Writes memprotmd/data/lumens/. One machine at
+# a time: a run that reaches its time limit saves what it has and starts the next. The script is .github/memprotmd/memplug.py.
+name: MemProtMD plug or pore
+
+on:
+  schedule:
+    - cron: '22 13 * * *'   # catches up on anything listed, simulated or rebuilt since
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Make every entry again, not only the new and changed ones
+        type: boolean
+        default: false
+      only:
+        description: Only these entries, comma separated (e.g. pdb_00005era,pdb_00006nsk)
+        type: string
+        default: ''
+
+permissions:
+  contents: write
+  pages: write
+  actions: write     # to start its own next run
+
+concurrency:
+  group: memprotmd-memplug
+  cancel-in-progress: false
+
+jobs:
+  memplug:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main      # as it is when the job starts
+          fetch-depth: 1
+          sparse-checkout: |
+            .github/memprotmd
+            memprotmd/data/lumens
+            memprotmd/data/snapshot/index.json
+            memprotmd/data/snapshot/filters.json
+            memprotmd/data/index.json
+            memprotmd/data/entries/*.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v6
+        with: { python-version: '3.13' }
+      - run: pip install -q numpy==2.5.3 scipy==1.18.1 mdtraj==1.11.2 pyyaml==6.0.3 gemmi==0.7.5
+      - name: Test
+        run: python .github/memprotmd/test_memplug.py
+      - name: Build
+        env:
+          FORCE: ${{ inputs.force && '--force' || '' }}
+          ONLY: ${{ inputs.only }}
+        run: |
+          [[ "$ONLY" =~ ^[0-9a-z_,]*$ ]] || { echo "::error::only must be entry IDs"; exit 2; }
+          python .github/memprotmd/memplug.py memprotmd build --minutes=75 $FORCE ${ONLY:+"--only=$ONLY"} | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash
+      - name: Commit
+        if: hashFiles('build/changed') != ''
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A memprotmd/data/lumens
+          git commit -q -m "MemProtMD plug or pore" || exit 0
+          ok=; for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && ok=1 && break; sleep 10; done
+          [ -n "$ok" ] || { echo "::error::could not push"; exit 1; }
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" >/dev/null || echo "Pages will rebuild on its next run."
+      # only after what this run made is saved, or the next would make it again
+      - name: Carry on if stopped at the time limit
+        if: hashFiles('build/partial') != ''
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: gh workflow run memprotmd-memplug.yml --ref main

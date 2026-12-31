@@ -1,0 +1,88 @@
+"""Tests for memplug.py and lumen.py: python3 .github/memprotmd/test_memplug.py (needs numpy, scipy, mdtraj)."""
+import math
+import os
+import sys
+import unittest
+
+import numpy as np
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import lumen as L  # noqa: E402
+import memplug as M  # noqa: E402
+
+
+def ring(name, radius=11.0, helices=10):
+    """Upright helices of one residue round an open middle, z from the bilayer's centre."""
+    prot, chain = [], []
+    for h in range(helices):
+        a = 2 * math.pi * h / helices
+        for i in range(30):
+            at = []
+            for atom, r, turn, dz in (('N', 1.55, -28, -0.9), ('CA', 2.3, 0, 0), ('C', 1.65, 27, 1.1), ('O', 1.95, 32, 2.3), ('CB', 3.3, 0, 0), ('CG', 4.6, 0, 0.5)):
+                t = math.radians(100 * i + turn) + a
+                at.append((atom, (radius * math.cos(a) + r * math.cos(t), radius * math.sin(a) + r * math.sin(t), 1.5 * i - 21.75 + dz)))
+            prot.append((name(i) if callable(name) else name, at))
+            chain.append(chr(65 + h))
+    return prot, chain
+
+
+LIPID = [(0, 'tail', 'C%d' % i, (0.0, 0.0, 1.0 * i - 8)) for i in range(16)] + [(1, 'tail', 'C%d' % i, (60.0, 0.0, 1.0 * i - 8)) for i in range(16)]
+middle = lambda found: [f for f in found if np.hypot(*f['at']) < 3]      # noqa: E731
+
+
+class T(unittest.TestCase):
+    def test_a_greasy_lumen_is_a_plug(self):
+        prot, chain = ring('LEU')
+        found, held, fill = L.judge(prot, LIPID, 20.0, chain, resolved=[('OLA', np.array([x for *_, x in LIPID[:16]]))],
+                                    wet=[('water', np.array([[0.0, 0, 3]])), ('K', np.array([[60.0, 0, 0]]))])
+        self.assertEqual([(f['is'], f['lipids'], f['seen']) for f in middle(found)], [('plug', 1, {'OLA': 1})])
+        self.assertEqual(middle(found)[0]['wet'], {'water': 1})
+        self.assertEqual(held, set())
+        self.assertTrue(fill)
+
+    def test_a_polar_lumen_is_a_pore(self):
+        prot, chain = ring('GLU')
+        found, held, fill = L.judge(prot, LIPID, 20.0, chain)
+        self.assertEqual([f['is'] for f in middle(found)], ['pore'])
+        self.assertEqual((held, fill), ({0}, []))
+
+    def test_one_polar_ring_is_enough(self):
+        prot, chain = ring(lambda i: 'ASP' if 12 <= i <= 17 else 'LEU')
+        self.assertEqual([f['is'] for f in middle(L.judge(prot, LIPID, 20.0, chain)[0])], ['pore'])
+
+    def test_a_cofactor_fills_its_space(self):
+        prot, chain = ring('LEU')
+        pigment = [('C', (float(x), float(y), float(z))) for x in range(-8, 9, 2) for y in range(-8, 9, 2) for z in range(-18, 19, 2)]
+        self.assertEqual(middle(L.judge(prot, LIPID, 20.0, chain, solid=pigment)[0]), [])
+
+    def test_copies_run_together_are_told_apart(self):
+        names = ['ALA', 'LEU', 'GLY', 'VAL', 'SER'] * 5 + ['TRP']
+        ca = np.array([[0.0, 0, 3.8 * (i % 26)] for i in range(78)])
+        self.assertEqual([len(u) for u in L.units(names * 3, ca, [' '] * 78)], [26, 26, 26])
+
+    def test_a_model_that_starts_late(self):
+        cid = [c for c in 'ABCDEF' for _ in range(3)]
+        same = {c: 'A' for c in 'ABCDEF'}
+        self.assertEqual(M.first_modelled(cid, ['19', '20', '21'] * 6, same, set('ABCDEF')), 19)
+        self.assertIsNone(M.first_modelled(cid, ['2', '3', '4'] * 6, same, set('ABCDEF')))
+
+    def test_what_counts_as_a_cofactor(self):
+        for yes in ('CHLOROPHYLL A', 'PROTOPORPHYRIN IX CONTAINING FE', 'HEME C', 'BETA-CAROTENE', 'RETINAL', 'IRON/SULFUR CLUSTER', 'BACTERIOPHEOPHYTIN A', 'FLAVIN-ADENINE DINUCLEOTIDE', 'SPHEROIDENE'):
+            self.assertTrue(M.COFACTOR.search(yes), yes)
+        for no in ('CHOLESTEROL HEMISUCCINATE', 'OLEIC ACID', 'UBIQUINONE-10', 'DODECYL-BETA-D-MALTOSIDE', 'CARDIOLIPIN'):
+            self.assertFalse(M.COFACTOR.search(no), no)
+
+    def test_tails_are_not_rings(self):
+        chain = [('C', (1.25 * i, 0.9 * (i % 2), 0.0)) for i in range(8)]
+        ring = [('C', (1.4 * math.cos(i * math.pi / 3), 1.4 * math.sin(i * math.pi / 3), 0.0)) for i in range(6)]
+        self.assertGreaterEqual(M.tail(chain), 7)
+        self.assertEqual(M.tail(ring), 0)
+
+    def test_two_bilayers(self):
+        heads = np.array([-55.0, -15] * 20 + [15.0, 55] * 20)
+        up = np.array([False, True] * 40)
+        self.assertEqual(M.bilayers(heads, up, True), [(-35.0, 20.0), (35.0, 20.0)])
+
+
+if __name__ == '__main__':
+    unittest.main()
