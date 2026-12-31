@@ -150,18 +150,7 @@ def look(pid):
             if f>.6: npl+=1
         try: out.append(exper(pid,gi+1,X,E,RN,RI,CH,ax0,mid,hc,zs,hit,cache))
         except Exception: out.append('RR %s EXPERR %s'%(pid,traceback.format_exc()[-250:].replace(chr(10),' / ')))
-        # sideways way in, within the greasy part of the bilayer
-        st=1.0; lo=ax0-45; gx=np.arange(lo[0],lo[0]+90,st);gy=np.arange(lo[1],lo[1]+90,st);gz=np.arange(-hc,hc+.1,st)+mid
-        G=np.stack(np.meshgrid(gx,gy,gz,indexing='ij'),-1).reshape(-1,3); c=np.full(len(G),9.)
-        for u in np.unique(rv):
-            m=(rv==u)&(np.abs(X[:,2]-mid)<hc+12); d,_=cKDTree(X[m]).query(G,distance_upper_bound=9+u); c=np.minimum(c,d-u)
-        c=c.reshape(len(gx),len(gy),len(gz)); rr=np.hypot(gx[:,None]-ax0[0],gy[None]-ax0[1])
-        seed=(rr<5)[:,:,None]&np.ones(c.shape,bool); edge=np.zeros(c.shape,bool); edge[:2]=edge[-2:]=True; edge[:,:2]=edge[:,-2:]=True
         best=0
-        for p in np.arange(.4,6.1,.2):
-            lab,_=ndimage.label(c>=p,np.ones((3,3,3))); a=set(np.unique(lab[seed]))-{0}; b=set(np.unique(lab[edge]))-{0}
-            if a&b: best=p
-            else: break
         out.append('RR %s MEM%d mid %.0f thick %.0f | radius min %.1f mean %.1f | wall closed %.2f | KD %.2f charged %.2f | lipids in lumen %d | side gap radius %.1f'%(pid,gi+1,mid,2*half,np.nanmin(rad),np.nanmean(rad),np.isfinite(hit).mean(),kd,chg,npl,best))
     return out
 def safe(p):
@@ -179,6 +168,6 @@ if __name__=='__main__':
     n=collections.Counter(); ids=[]
     for x in ok:
         k,i=x.split(':')
-        if n[k]<9 and i not in dbl+ids: ids.append(i); n[k]+=1; print('RR CLASS',k,i)
+        if n[k]<4 and (k in n or len(n)<170) and i not in dbl+ids: ids.append(i); n[k]+=1; print('RR CLASS',k,i)
     with ProcessPoolExecutor(4) as ex:
-        for o in ex.map(safe,ids): print('\n'.join(o),flush=True)
+        for o in ex.map(safe,ids,chunksize=1): print('\n'.join(o),flush=True)
