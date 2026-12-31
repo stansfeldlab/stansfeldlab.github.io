@@ -62732,6 +62732,87 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "5ohd": {
+  "ref": {
+   "title": "Putative inactive (dormant) dimeric state of GHR transmembrane domain",
+   "first_published": "2018-04-11",
+   "keywords": [
+    "Dimer",
+    "GHR",
+    "Growth hormone receptor",
+    "Homodimer",
+    "Human",
+    "Receptor",
+    "Transmembrane domain",
+    "JAK2 tyrosine kinase",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "SOLUTION NMR",
+   "primary_authors": [
+    "Lesovoy, D.M.",
+    "Bocharov, E.V.",
+    "Bocharova, O.V.",
+    "Urban, A.S.",
+    "Arseniev, A.S."
+   ],
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P10912",
+       "key": "UniProt|P10912"
+      }
+     ],
+     "type": "Protein",
+     "description": "Growth hormone receptor"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of the signal transduction via transmembrane domain of the human growth hormone receptor",
+    "journal": "Biochim. Biophys. Acta",
+    "DOI": "10.1016/j.bbagen.2018.03.022",
+    "year": "2018"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "5z86": {
   "ref": {
    "title": "azide-bound cytochrome c oxidase structure determined using the crystals exposed to 20 mM azide solution for 3 days",
@@ -65020,6 +65101,385 @@
    },
    {
     "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6cp5": {
+  "ref": {
+   "title": "Monomer yeast ATP synthase Fo reconstituted in nanodisc with inhibitor of oligomycin bound generated from focused refinement.",
+   "first_published": "2018-04-11",
+   "keywords": [
+    "ATP synthase",
+    "BIOSYNTHETIC PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Srivastava, A.P.",
+    "Luo, M.",
+    "Symersky, J.",
+    "Liao, M.F.",
+    "Mueller, D.M."
+   ],
+   "resolution": 4.2,
+   "entities": [
+    {
+     "chains": "J",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P81450",
+       "key": "UniProt|P81450"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP synthase subunit J, mitochondrial"
+    },
+    {
+     "chains": "U",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q06405",
+       "key": "UniProt|Q06405"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP synthase subunit f, mitochondrial"
+    },
+    {
+     "chains": "7",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P30902",
+       "key": "UniProt|P30902"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP synthase subunit d, mitochondrial"
+    },
+    {
+     "chains": "Z",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P05626",
+       "key": "UniProt|P05626"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP synthase subunit 4, mitochondrial"
+    },
+    {
+     "chains": "X",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P00854",
+       "key": "UniProt|P00854"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP synthase subunit a"
+    },
+    {
+     "chains": "8",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P00856",
+       "key": "UniProt|P00856"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP synthase protein 8"
+    },
+    {
+     "chains": "K,L,M,N,O,P,Q,R,S,T",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P61829",
+       "key": "UniProt|P61829"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP synthase subunit 9, mitochondrial"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "EFO",
+     "description": "Oligomycin A"
+    }
+   ],
+   "primary_citation": {
+    "title": "High-resolution cryo-EM analysis of the yeast ATP synthase in a lipid membrane.",
+    "journal": "Science",
+    "DOI": "10.1126/science.aas9699",
+    "year": "2018"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "K"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "L"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "M"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "N"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "O"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "P"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "Q"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "R"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "S"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "T"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "8"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "X"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "Z"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "K",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "L",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "M",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "N",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "O",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "P",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "Q",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "R",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "S",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "T",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "8",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "X",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "Z",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6cq9": {
+  "ref": {
+   "title": "K2P2.1(TREK-1):ML402 complex",
+   "first_published": "2018-04-11",
+   "keywords": [
+    "TREK-1 ion channel K2P",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Lolicato, M.",
+    "Minor, D.L."
+   ],
+   "resolution": 2.8,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P97438",
+       "key": "UniProt|P97438"
+      }
+     ],
+     "type": "Protein",
+     "description": "Potassium channel subfamily K member 2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CD",
+     "description": "CADMIUM ION"
+    },
+    {
+     "ligand_id": "16C",
+     "description": "N-((E,2S,3R)-1,3-DIHYDROXYOCTADEC-4-EN-2-YL)PALMITAMIDE"
+    },
+    {
+     "ligand_id": "R16",
+     "description": "HEXADECANE"
+    },
+    {
+     "ligand_id": "Q5F",
+     "description": "N-[2-(4-chloro-2-methylphenoxy)ethyl]thiophene-2-carboxamide"
+    },
+    {
+     "ligand_id": "K",
+     "description": "POTASSIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "K2P2.1 (TREK-1)-activator complexes reveal a cryptic selectivity filter binding site.",
+    "journal": "Nature",
+    "DOI": "10.1038/nature22988",
+    "year": "2017"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
     "type": "membrane spanning",
     "tm_alpha": 4,
     "tm_beta": 0,
