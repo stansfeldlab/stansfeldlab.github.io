@@ -39,6 +39,11 @@ def look(pid):
     for c,i in CH:
         if prev is None or c!=prev[0] or i<prev[1]: seg.append(i)
         prev=(c,i)
+    first1=[]; pk=None
+    for a,b in zip(RN,RI):
+        if b!=pk: first1.append(a); pk=b
+        if len(first1)>11: break
+    out.append('RR %s SEQ %s'%(pid,'-'.join(first1)))
     out.append('RR %s TITLE %s | segments %d first residues %s | other %s'%(pid,title[:90],len(seg),collections.Counter(seg).most_common(3),names.most_common(4)))
     c0=X[:,:2].mean(0); far=np.linalg.norm(com[:,:2]-c0,axis=1)>np.percentile(np.linalg.norm(com[:,:2]-c0,axis=1),40)
     groups=[far]
@@ -86,8 +91,18 @@ def look(pid):
 def safe(p):
     try: return look(p)
     except Exception: return ['RR %s ERR %s'%(p,traceback.format_exc()[-300:].replace('\n',' / '))]
+def built(p):
+    k,i=p.split(':')
+    try: urllib.request.urlopen(urllib.request.Request('https://memprotmd-data.s3.eu-north-1.amazonaws.com/pdb/pdb_0000%s/ccd2md/dppc/metadata.json'%i,method='HEAD'),timeout=60); return p
+    except Exception: return None
 if __name__=='__main__':
-    ids=sys.argv[1:]+[l.split('\t')[0] for l in open('tools/memprotmd-systems/lists/double.tsv') if 'gap junction' in l and l[:1]!='#']
-    ids=list(dict.fromkeys(ids))
+    dbl=[l.split('\t')[0] for l in open('tools/memprotmd-systems/lists/double.tsv') if 'gap junction' in l and l[:1]!='#']
+    cand=['cring:9vks']+open('zz/ids.txt').read().split()
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(16) as t: ok=[x for x in t.map(built,cand) if x]
+    n=collections.Counter(); ids=[]
+    for x in ok:
+        k,i=x.split(':')
+        if n[k]<8 and i not in dbl+ids: ids.append(i); n[k]+=1; print('RR CLASS',k,i)
     with ProcessPoolExecutor(4) as ex:
-        for o in ex.map(safe,ids): print('\n'.join(o),flush=True)
+        for o in ex.map(safe,ids+dbl): print('\n'.join(o),flush=True)
