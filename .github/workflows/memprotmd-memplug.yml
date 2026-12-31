@@ -42,8 +42,9 @@ jobs:
             tools/memprotmd-weekly/curved.py
             tools/memprotmd-systems/lists/double.tsv
             memprotmd/data/lumens
-            memprotmd/data/snapshot/index.json
-            memprotmd/data/snapshot/filters.json
+            memprotmd/data/snapshot/*.json
+            memprotmd/data/align/*.json
+            memprotmd/data/entries.tsv
             memprotmd/data/index.json
             memprotmd/data/entries/*.json
           sparse-checkout-cone-mode: false
@@ -51,7 +52,7 @@ jobs:
         with: { python-version: '3.13' }
       - run: pip install -q numpy==2.5.3 scipy==1.18.1 mdtraj==1.11.2 pyyaml==6.0.3 gemmi==0.7.5
       - name: Test
-        run: python .github/memprotmd/test_memplug.py
+        run: python .github/memprotmd/test_memplug.py && python .github/memprotmd/test_pairs.py
       - name: Build
         env:
           FORCE: ${{ inputs.force && '--force' || '' }}

@@ -442,6 +442,8 @@ details.stalled li { display: grid; grid-template-columns: 4.5rem minmax(0, 12re
 /* comparing two entries */
 .cmp-tbl th[scope="row"] { font-weight: 500; color: var(--muted); text-align: left; }
 .cmp-tbl td, .cmp-tbl thead th { min-width: 12rem; }
+.pair-tbl { table-layout: fixed; width: 100%; min-width: 0; }
+.pair-tbl td { overflow-wrap: anywhere; vertical-align: top; }
 .cmp-tools { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
 .cmp-tools select { margin-left: 0.35rem; padding: 0.3rem 0.5rem; }
 .cmp-chart { display: block; width: 100%; min-width: 640px; height: auto; font-family: var(--sans); }
@@ -451,9 +453,12 @@ details.stalled li { display: grid; grid-template-columns: 4.5rem minmax(0, 12re
 .cmp-chart .cmp-a, .cmp-chart .cmp-b { fill: none; stroke-width: 1.6; stroke-linejoin: round; }
 .cmp-chart .cmp-a { stroke: var(--ss-helix); }
 .cmp-chart .cmp-b { stroke: var(--sel); }
-.legend i.cmp-ka, .legend i.cmp-kb { display: inline-block; width: 18px; height: 3px; vertical-align: middle; margin-right: 6px; border-radius: 2px; }
-.legend i.cmp-ka { background: var(--ss-helix); }
-.legend i.cmp-kb { background: var(--sel); }
+.cmp-pore .cmp-a, .cmp-pore .cmp-b { fill-opacity: 0.18; stroke-width: 1.6; stroke-linejoin: round; }
+.cmp-pore .cmp-a { fill: var(--ss-helix); stroke: var(--ss-helix); }
+.cmp-pore .cmp-b { fill: var(--sel); stroke: var(--sel); stroke-dasharray: 5 2; }
+.legend i.cmp-ka, .legend i.cmp-kb, #cmp-pores i { display: inline-block; width: 18px; height: 3px; vertical-align: middle; margin-right: 6px; border-radius: 2px; }
+.legend i.cmp-ka, #cmp-pores i.cmp-ka { background: var(--ss-helix); }
+.legend i.cmp-kb, #cmp-pores i.cmp-kb { background: var(--sel); }
 
 .hcard .sline.all.hl { stroke-opacity: 0.9; stroke-width: 2; }
 .aa-focus { display: grid; gap: 0.6rem; max-width: 46rem; }

@@ -260,7 +260,7 @@ def make(text, cif, double=False, channel=False, way=True, needs=False):
         if way:
             tm = {str(n) for n, (_, x) in enumerate(sets) if (x[:, 2] < mid - 8).any() and (x[:, 2] > mid + 8).any()}
             blocks = [a for a in lip if a[0] not in held] + [(-1, 'tail', 'C', (x, y, h + mid)) for x, y, h in plugs] + [(-1, 'tail', e, x) for e, x in solid]
-            ways.append(S.way_through(prot, blocks, mid, cid, num, same, tm, channel, [f['at'] for f in found if f['is'] == 'plug']))
+            ways.append(S.way_through(prot, blocks, mid, cid, num, same, tm, channel))
             begins = first_modelled(cid, num, same, tm)
             if begins and any(f['is'] != 'narrow' for f in found):
                 out['begins'] = begins
@@ -380,7 +380,8 @@ def main(site, build, minutes=150.0, only=None, force=False):
     new = json.dumps({'version': VERSION, 'made': dict(sorted(made.items()))}, separators=(',', ':'))
     with open(os.path.join(base, 'filters.json'), 'w') as f:
         json.dump({'plug': plugs, 'dry': dry, 'pore': paths}, f, separators=(',', ':'))
-    if todo and len(todo) > late:
+    import pairs
+    if pairs.main(site) or (todo and len(todo) > late):
         open(os.path.join(build, 'changed'), 'w').close()
     with open(index, 'w') as f:
         f.write(new)

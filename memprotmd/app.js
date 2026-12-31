@@ -2819,10 +2819,14 @@
   }
   function poreKind() { return MOL.pore === 2 && MOL.poreData.way[0].length > 4 ? 'wall' : 'radius'; }
   function poreScene() {
-    var P = MOL.poreData, fl = isFlip(MOL.pdb); if (!P || !P.way || !MOL.pore || (MOL.src && MOL.src.rcsb) || MOL.site) return [];
+    if (!MOL.poreData || !MOL.pore || (MOL.src && MOL.src.rcsb) || MOL.site) return [];
+    return poreShape(MOL.poreData, isFlip(MOL.pdb), poreKind());
+  }
+  function poreShape(P, fl, kind) {
+    if (!P || !P.way) return [];
     var parts = [[]];            /* one for each membrane */
     P.way.forEach(function (q, i) { if (i && Math.abs(q[2] - P.way[i - 1][2]) > 6) parts.push([]); parts[parts.length - 1].push(fl ? [-q[0], q[1], -q[2]].concat(q.slice(3)) : q); });
-    var tubes = parts.map(function (w) { return poreTube(w, poreKind()); }).filter(function (t) { return t.t.length; });
+    var tubes = parts.map(function (w) { return poreTube(w, kind); }).filter(function (t) { return t.t.length; });
     return tubes.length ? [{ kind: 'primitives', params: { color: '#fd8d3c', opacity: 1 }, children: tubes.map(function (t) {
       return { kind: 'primitive', params: { kind: 'mesh', vertices: t.v, indices: t.t, triangle_groups: t.g, group_colors: t.c, group_tooltips: t.tip } }; }) }] : [];
   }
@@ -3369,7 +3373,8 @@
       molMount(pdb, base, Object.keys(s.composition || {}), ch.map(function (c) { return c.chainID; }));
       mddbCount(pdb); wireCite(pdb, cit);
       if (selc) chainView(pdb, base, chainSel, th, st);
-      var p3 = document.getElementById('pore-3d');
+      var p3 = document.getElementById('pore-3d'), pf = document.getElementById('pore-form');
+      if (pf) loadPairs().then(function (D) { var o = otherForm(D, pdb); if (o) pf.innerHTML = '<a class="btn ghost" href="' + href('compare/' + pdb + '/' + o[0]) + '">Compare with ' + (o[1] === 'open' ? 'an open' : 'a closed') + ' form</a>'; });
       if (p3) p3.addEventListener('click', function () {
         if (MOL.open && MOL.pdb === pdb) { MOL.pore = 1; molControls(base); if (MOL.viewer) molPaint(base); }
         else { molOpen.pore = 1; molOpen(pdb, base); }
@@ -3563,7 +3568,7 @@
       (F ? '<p>Its selectivity filter, ' + where(F.at * (fl ? -1 : 1)) + ', has a radius of ' + F.min.toFixed(1) + ' Å. Ions shed water to pass a filter, so it is not counted when judging whether the channel is open.</p>' : '') +
       (D ? '<p>' + (D.dry ? '<b>Water is predicted to be kept out</b>, by a narrow, greasy stretch ' + dz + ': ' + esc(D.line.join(', ')) + '.' : '<b>No hydrophobic gate is predicted</b>' + (P.closed ? ', though the path is too narrow in this structure.' : '.')) +
         ' <span class="muted">Score ' + D.score.toFixed(2) + '; over 0.55 predicts a barrier to water (<a href="https://doi.org/10.1073/pnas.1902702116" target="_blank" rel="noopener">Rao et al., 2019</a>).</span></p>' : '') +
-      (P.way ? '<div class="btns"><button type="button" class="btn ghost" id="pore-3d">Show in 3D</button></div>' : '') + '<div class="scroll">' + h + '</div>' + (wall ? '<p class="small muted">' + poreKey('wall') + '</p>' : '') +
+      (P.way ? '<div class="btns"><button type="button" class="btn ghost" id="pore-3d">Show in 3D</button><span id="pore-form"></span></div>' : '') + '<div class="scroll">' + h + '</div>' + (wall ? '<p class="small muted">' + poreKey('wall') + '</p>' : '') +
       '<p class="small muted">MemPore. ' + (d.channel ? 'In a channel built from a ring of subunits the path keeps to the axis they turn about, not the gaps beside the pore; where each subunit has its own pore, one of them is shown. ' : '') + 'Depth in Å from the membrane’s centre, up the page. ' + (d.from ? 'Measured in ' + (d.from === 'sim' ? 'the last frame of the simulation' : 'the starting snapshot') + (d.cofactors ? ' with its cofactors put back, but no other ligands or ions' : ' with no ligands or ions') : 'Measured in the starting snapshot with no ligands, ions or cofactors') + ', so a space that one of them fills can look open. Side chains are as built, and a water-repelling stretch can stop water even where it would fit. The approach is that of <a href="https://doi.org/10.1016/S0263-7855(97)00009-X" target="_blank" rel="noopener">HOLE</a> (Smart et al., 1996), with HOLE’s atomic radii, but our own code searches a grid for the widest path and gives the largest sphere that fits at each depth. It matches HOLE to within a few hundredths of an ångström on most open channels; please cite HOLE with MemProtMD when you use it. Showing the path as a surface coloured by its wall, and the prediction of whether water is kept out, follow <a href="https://doi.org/10.1016/j.jmb.2019.06.003" target="_blank" rel="noopener">CHAP</a> (Klesse et al., 2019), with MemProtMD’s own scale for the colours and the original scale for the prediction. On 163 channels whose water was simulated for that work, it agrees with the simulation for 86%.</p></section>';
   }
   /* the density of each chain's residues across the bilayer, as the simulations' records hold it */
@@ -4897,9 +4902,11 @@
   /* two Mol* viewers side by side, separate from the entry page's single viewer */
   var CMPV = [];
   function cmpDispose() { CMPV.forEach(function (v) { if (!v) return; v.dead = true; if (v.viewer) { try { v.viewer.dispose(); } catch (e) {} } if (v.src && v.src.blob) URL.revokeObjectURL(v.src.url); }); CMPV = []; }
-  function cmpTree(s, flip) {
+  function cmpTree(s, flip, pore) {
+    var tube = pore && !s.rcsb ? poreShape(pore, flip, 'radius') : [];
     var rep = { kind: 'representation', params: { type: 'cartoon' }, children: [] };
-    if (s.ss && (s.ss.h.length || s.ss.s.length)) {
+    if (tube.length) rep.children.push({ kind: 'color', params: { color: '#aeb7c6' } }, { kind: 'opacity', params: { opacity: 0.32 } });
+    else if (s.ss && (s.ss.h.length || s.ss.s.length)) {
       rep.children.push({ kind: 'color', params: { color: '#dfe4ec' } });
       if (s.ss.h.length) rep.children.push({ kind: 'color', params: { selector: s.ss.h, color: '#2f6fd0' } });
       if (s.ss.s.length) rep.children.push({ kind: 'color', params: { selector: s.ss.s, color: '#17946b' } });
@@ -4912,12 +4919,12 @@
     if (s.rcsb) kids.push({ kind: 'component', params: { selector: 'ligand' }, children: [{ kind: 'representation', params: { type: 'ball_and_stick' }, children: [{ kind: 'color', params: { color: '#8a94a8' } }] }] });
     else kids.push({ kind: 'component', params: { selector: ['DPPC', 'DPP'].map(function (n) { return { label_comp_id: n, type_symbol: 'P' }; }) }, children: [{ kind: 'representation', params: { type: 'spacefill', size_factor: 0.85 }, children: [{ kind: 'color', params: { color: '#e0a526' } }] }] });
     return { metadata: { version: '1' }, root: { kind: 'root', children: [{ kind: 'canvas', params: { background_color: '#ffffff' } },
-      { kind: 'download', params: { url: s.url }, children: [{ kind: 'parse', params: { format: s.format }, children: [{ kind: 'structure', params: { type: 'model' }, children: kids }] }] }] } };
+      { kind: 'download', params: { url: s.url }, children: [{ kind: 'parse', params: { format: s.format }, children: [{ kind: 'structure', params: { type: 'model' }, children: kids }] }] }].concat(tube) } };
   }
   function cmpCam(v) { try { v.viewer.plugin.canvas3d.setProps({ camera: { mode: MOL.cam ? 'perspective' : 'orthographic' } }); } catch (e) {} }
-  function cmpPaint(v, flip) {
+  function cmpPaint(v, flip, pore) {
     if (!v.viewer) return Promise.resolve();
-    return v.viewer.loadMvsData(JSON.stringify(cmpTree(v.src, flip)), 'mvsj', { doNotReportErrors: true })
+    return v.viewer.loadMvsData(JSON.stringify(cmpTree(v.src, flip, pore)), 'mvsj', { doNotReportErrors: true })
       .then(function () { if (!v.dead) return molHideGaps(v.viewer); })
       .then(function () { if (!v.dead) { cmpCam(v); v.status.hidden = true; } })
       .catch(function () { if (!v.dead) { v.status.textContent = 'The 3D view could not be loaded.'; v.status.hidden = false; } });
@@ -4940,13 +4947,13 @@
       });
     } catch (e) {}
   }
-  function cmpOpen(i, p, el, flip, link) {
+  function cmpOpen(i, p, el, flip, link, pore) {
     var v = CMPV[i] = { viewer: null, src: null, dead: false };
     el.classList.add('is-3d');
     el.innerHTML = '<div class="molview"><div class="mol-canvas" role="img" aria-label="Interactive 3D view of ' + esc(PID(p)) + ' in its simulated bilayer"></div><div class="mol-status">Loading the 3D viewer…</div></div>';
     var stat = el.querySelector('.mol-status');
     v.status = stat;
-    Promise.all([loadMolstar(), molSource(p, simBase(p))]).then(function (r) {
+    Promise.all([loadMolstar(), PEND[p] ? pendingSource(v, p) : molSource(p, simBase(p))]).then(function (r) {
       if (v.dead) { if (r[1].blob) URL.revokeObjectURL(r[1].url); return; }
       v.src = r[1];
       return r[0].Viewer.create(el.querySelector('.mol-canvas'), {
@@ -4956,13 +4963,47 @@
       }).then(function (vw) {
         if (v.dead) { vw.dispose(); return; }
         molShortLabels(vw); v.viewer = vw; cmpCam(v);
-        return vw.loadMvsData(JSON.stringify(cmpTree(v.src, flip())), 'mvsj', { doNotReportErrors: true })
+        return vw.loadMvsData(JSON.stringify(cmpTree(v.src, flip(), pore())), 'mvsj', { doNotReportErrors: true })
           .then(function () { if (!v.dead) return molHideGaps(vw); })
           .then(function () { if (!v.dead) { cmpCam(v); stat.hidden = true; cmpLink(i, link); } });
       });
     }).catch(function () { if (!v.dead) stat.textContent = 'The 3D view could not be loaded.'; });
   }
   var CMP_METRICS = [['z', 'Depth', 'Å from the bilayer centre'], ['group=Tail', 'Tails', 'share of the simulation in contact with lipid tails'], ['group=Head', 'Heads', 'share of the simulation in contact with lipid head groups'], ['group=Solvent', 'Solvent', 'share of the simulation in contact with water and ions']];
+  /* open and closed forms of a channel, by the width of the path (pairs.py) */
+  var PAIRS = null;
+  function loadPairs() { return PAIRS || (PAIRS = getJSON('data/lumens/pairs.json').catch(function () { return { pairs: [], min: {} }; })); }
+  function widthOf(v) { return v < 0.05 ? 'closes completely' : 'narrowest ' + v.toFixed(1) + ' Å'; }
+  /* the other form of an entry: [entry, 'open' or 'closed'], or null */
+  function otherForm(D, p) {
+    var x = D.pairs.filter(function (q) { return q[1] === p || q[2] === p; })[0]; if (x) return x[1] === p ? [x[2], 'open'] : [x[1], 'closed'];
+    var r = D.min[p]; if (r == null) return null;
+    var same = sameProtein(p); x = D.pairs.filter(function (q) { return same.indexOf(q[1]) >= 0 && same.indexOf(q[2]) >= 0; })[0];
+    return !x ? null : D.min[x[2]] - r >= 1 && r < 1.4 ? [x[2], 'open'] : r - D.min[x[1]] >= 1 && r >= 1.4 ? [x[1], 'closed'] : null;
+  }
+  function pagePairs() {
+    show(null, '<p class="muted">Loading…</p>', 'Open and closed channels');
+    loadPairs().then(function (D) {
+      if (route.current !== 'compare') return;
+      function one(p) { return '<a href="' + refHref('PDB', p) + '"><b>' + PID(p) + '</b></a> <span class="small muted">' + D.min[p].toFixed(1) + ' Å</span><div class="small muted">' + ttl(pdbTitle(byId[p][1], p)) + '</div>'; }
+      var L = D.pairs.filter(function (q) { return byId[q[1]] && byId[q[2]]; });
+      show(null, '<div class="stack-lg"><div class="pagehead">' + crumbs([['Home', href('home')], ['Open and closed channels', null]]) + '<h1>Open and closed channels</h1></div>' +
+        '<section class="panel stack"><p style="max-width:46rem">' + num(L.length) + ' channels with one structure whose permeation path is too narrow or too greasy for water, and another that is at least 1 Å wider and lets water through. Radii are at the narrowest point, leaving out any selectivity filter.</p>' +
+        '<p class="small muted" style="max-width:46rem">Chosen by the width of the path that MemPore finds, not from the papers, so check them before calling a structure open or closed. Pairs are left out where the residues that close the pore are missing from the wider structure. Mutants and bound ligands are not left out.</p>' +
+        (L.length ? '<div class="scroll"><table class="tbl pair-tbl"><thead><tr><th>Closed</th><th>Open</th></tr></thead><tbody>' + L.map(function (q) { return '<tr><td>' + one(q[1]) + '</td><td>' + one(q[2]) + '<a class="small" href="' + href('compare/' + q[1] + '/' + q[2]) + '">Compare the two</a></td></tr>'; }).join('') + '</tbody></table></div>' : '<p>None have been found yet.</p>') + '</section></div>', 'Open and closed channels');
+    });
+  }
+  /* two paths on one depth axis, each drawn either side of its middle */
+  function poreBoth(P, pores, flips) {
+    var S = 6, sets = pores.map(function (q, i) { return q.r.map(function (r, k) { return r == null ? null : [r, (q.z0 + k * q.dz) * (flips[i] ? -1 : 1)]; }).filter(Boolean).sort(function (x, y) { return y[1] - x[1]; }); });
+    var all = sets[0].concat(sets[1]), zm = Math.max(21, Math.max.apply(null, all.map(function (q) { return Math.abs(q[1]); })) + 2), mx = Math.min(16, Math.max(5, Math.max.apply(null, all.map(function (q) { return q[0]; })))), cx = 60 + mx * S, W = cx + mx * S + 24, H = 2 * zm * S + 34;
+    function X(r) { return (cx + Math.max(-mx, Math.min(mx, r)) * S).toFixed(1); } function Y(z) { return (14 + (zm - z) * S).toFixed(1); }
+    return '<div class="scroll"><svg class="pore cmp-pore" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="Radius of the permeation path at each depth, ' + esc(PID(P[0]) + ' and ' + PID(P[1])) + '">' +
+      '<rect x="44" y="' + Y(20) + '" width="' + (2 * mx * S + 32) + '" height="' + 40 * S + '" fill="var(--tint)"/>' +
+      sets.map(function (pts, i) { return '<path class="cmp-' + (i ? 'b' : 'a') + '" d="M' + pts.map(function (q) { return X(-q[0]) + ',' + Y(q[1]); }).join(' L') + ' L' + pts.slice().reverse().map(function (q) { return X(q[0]) + ',' + Y(q[1]); }).join(' L') + ' Z"/>'; }).join('') +
+      '<g font-size="11" fill="var(--muted)">' + [-20, -10, 0, 10, 20].map(function (z) { return '<text x="38" y="' + (+Y(z) + 4) + '" text-anchor="end">' + (z > 0 ? '+' : z < 0 ? '−' : '') + Math.abs(z) + '</text>'; }).join('') +
+      '<line x1="' + X(-5) + '" x2="' + X(5) + '" y1="' + (H - 12) + '" y2="' + (H - 12) + '" stroke="currentColor"/><text x="' + cx + '" y="' + (H - 1) + '" text-anchor="middle">10 Å</text></g></svg></div>';
+  }
   function pageCompare(a, b) {
     a = (a || '').toLowerCase(); b = (b || '').toLowerCase();
     if (!byId[a]) return notFound('PDB ' + PID(a));
@@ -4971,9 +5012,16 @@
     function picker() {
       return '<section class="panel stack"><label class="eyebrow" for="cmp-q">' + (b ? 'Compare ' + PID(a) + ' with a different entry' : 'Choose an entry to compare with ' + PID(a)) + '</label>' +
         '<div class="au-search"><input class="field" id="cmp-q" type="search" placeholder="PDB code, e.g. 5t1a" autocomplete="off" maxlength="4"><div class="pop" id="cmp-pop" hidden></div></div>' +
-        (same.length ? '<p class="small muted">Other structures of the same protein</p><div class="chips">' + same.slice(0, 30).map(function (p) { return '<a class="chip" href="' + href('compare/' + a + '/' + p) + '" title="' + esc(plain(byId[p][1])) + '">' + PID(p) + ' · ' + esc((byId[p][3] || '').replace(' DIFFRACTION', '').replace('ELECTRON MICROSCOPY', 'EM').toLowerCase()) + (byId[p][4] ? ' ' + byId[p][4] + ' Å' : '') + '</a>'; }).join('') + '</div>' : '') + '</section>';
+        (same.length ? '<p class="small muted">Other structures of the same protein</p><div class="chips">' + same.slice(0, 30).map(function (p) { return '<a class="chip" data-form="' + p + '" href="' + href('compare/' + a + '/' + p) + '" title="' + esc(plain(byId[p][1])) + '">' + PID(p) + ' · ' + esc((byId[p][3] || '').replace(' DIFFRACTION', '').replace('ELECTRON MICROSCOPY', 'EM').toLowerCase()) + (byId[p][4] ? ' ' + byId[p][4] + ' Å' : '') + '</a>'; }).join('') + '</div>' : '') + '</section>';
     }
     function wirePicker() {
+      loadPairs().then(function (D) {
+        var o = otherForm(D, a);
+        each('[data-form]', function (x) {
+          var p = x.getAttribute('data-form'); if (D.min[p] == null) return;
+          x.appendChild(document.createTextNode(' · ' + widthOf(D.min[p]))); if (o && o[0] === p) { x.insertAdjacentHTML('afterbegin', '<b>' + (o[1] === 'open' ? 'Open form' : 'Closed form') + ':</b>&nbsp;'); x.parentNode.insertBefore(x, x.parentNode.firstChild); }
+        });
+      });
       var inp = document.getElementById('cmp-q'), pop = document.getElementById('cmp-pop'); if (!inp) return;
       inp.addEventListener('input', function () {
         var q = inp.value.trim().toLowerCase(), hits = q ? DB.pdb.filter(function (r) { return (r[0].indexOf(q) === 0 || (altId(r[0]) || '').indexOf(q) === 0) && r[0] !== a; }).slice(0, 8) : [];
@@ -4988,13 +5036,15 @@
     var structs = '<section class="panel stack"><h2>Structures</h2><div class="cmp-structs">' + P.map(function (p, i) {
       return '<figure class="cmp-struct"><div class="well herowell" id="cmp-mol-' + i + '"><img class="heroimg' + (isFlip(p) ? ' flipped' : '') + '" src="' + (imgUrl('pdbhero', p) || PH) + '"' + fbAttr('pdbhero', p) + ' alt="' + esc(PID(p)) + ' in its simulated bilayer" onerror="mpmFb(this)"></div>' +
         '<figcaption><a href="' + refHref('PDB', p) + '"><b>' + PID(p) + '</b></a><div class="btns"><button type="button" class="btn ghost" data-cmp3d="' + i + '">3D view</button><button type="button" class="btn ghost" data-cmpflip="' + i + '" aria-pressed="' + isFlip(p) + '">' + FLIP_ICO + 'Flip</button></div></figcaption></figure>';
-    }).join('') + '</div><div class="cmp-tools"><label class="small"><input type="checkbox" id="cmp-link" checked> Turn the 3D views together</label></div>' +
+    }).join('') + '</div><div class="cmp-tools"><label class="small"><input type="checkbox" id="cmp-link" checked> Turn the 3D views together</label><label class="small" id="cmp-pore-l" hidden><input type="checkbox" id="cmp-pore" checked> Show the permeation paths in 3D</label></div>' +
       '<p class="small muted">If one structure sits upside down in its membrane, Flip turns it over everywhere: the picture, the 3D view, the plots and the topology, here and on its entry page. Your choice is remembered in this browser.</p></section>';
     show(null, '<div class="stack-lg">' + head() + structs + '<div id="cmp-body"><p class="muted">Loading both entries…</p></div>' + picker() + '</div>', 'Compare ' + PID(a) + ' and ' + PID(b));
     wirePicker();
-    var st = { metric: 0, ch: [null, null], ov: 2, flip: [isFlip(a), isFlip(b)], link: true, d3: [false, false], view: 'topo', zoom: {}, alnOv: 2, alnTrack: true, pairs: {} };
-    Promise.all(P.map(function (p) { return getJSON('data/entries/' + p + '.json').catch(function () { return null; }); }).concat(P.map(function (p) { return chainData(baseOf(p)); }))).then(function (res) {
-      var rec = res.slice(0, 2), dat = res.slice(2), host = document.getElementById('cmp-body');
+    var st = { metric: 0, ch: [null, null], ov: 2, flip: [isFlip(a), isFlip(b)], link: true, d3: [false, false], view: 'topo', zoom: {}, alnOv: 2, alnTrack: true, pairs: {}, pore: true, lum: [{}, {}] };
+    function showPore(i) { return st.pore && st.lum[i].pore && st.lum[i].pore.way ? st.lum[i].pore : null; }
+    Promise.all(P.map(function (p) { return getJSON('data/entries/' + p + '.json').catch(function () { return null; }); }).concat(P.map(function (p) { return chainData(baseOf(p)); }), P.map(lumData))).then(function (res) {
+      var rec = res.slice(0, 2), dat = res.slice(2, 4), host = document.getElementById('cmp-body');
+      st.lum = res.slice(4).map(function (d, i) { return d && d.pore ? d : dat[i] && dat[i].pore ? { pore: dat[i].pore } : {}; });
       if (!host || route.current !== 'compare/' + a + '/' + b) return;
       function obj(v) { if (v && typeof v === 'object') return v; try { return JSON.parse(String(v).replace(/'/g, '"').replace(/\bTrue\b/g, 'true').replace(/\bFalse\b/g, 'false').replace(/\bNone\b/g, 'null')); } catch (e) { return {}; } }
       var sims = rec.map(function (r) { return (r && r.sim) || {}; }), th = sims.map(function (s, i) { return dat[i] && dat[i].snapshot ? dat[i].th : obj(s.thinning); }), val = sims.map(function (s) { return obj(s.sim_validate); });
@@ -5041,6 +5091,34 @@
           '<path class="cmp-a" d="' + line(A, 0) + '"/><path class="cmp-b" d="' + line(Bv, 1) + '"/></svg></div>' +
           '<div class="legend"><span><i class="cmp-ka"></i>' + PID(a) + ' chain ' + esc(st.ch[0]) + (st.flip[0] ? ' (flipped)' : '') + '</span><span><i class="cmp-kb"></i>' + PID(b) + ' chain ' + esc(st.ch[1]) + (st.flip[1] ? ' (flipped)' : '') + '</span></div>' +
           '<p class="small muted">' + (dat[0].snapshot || dat[1].snapshot ? (isZ ? '' : 'For ' + P.filter(function (p, i) { return dat[i].snapshot; }).map(PID).join(' and ') + ', which has no simulation yet, values are closeness in the starting snapshot and cannot be compared with contact times. ') : '') + m[1] + ': ' + m[2] + (pr.weak ? '. The two sequences share too little to align, so each chain is spread over the full width, numbered by ' + PID(a) + ' chain ' + esc(st.ch[0]) + '.</p>' : '. Residues are placed along the sequence alignment below (' + Math.round(100 * pr.same / Math.max(1, pr.both)) + '% identical over ' + num(pr.both) + ' aligned residues), numbered by ' + PID(a) + ' chain ' + esc(st.ch[0]) + '; gaps break the lines.</p>');
+      }
+      /* the same way up? judged by how deep each residue sits in both */
+      function upsideDown() {
+        var A = rowsOf(0), Bv = rowsOf(1), pr = pair(), x = [], y = []; if (!pr || pr.weak) return false;
+        pr.al.forEach(function (q) { if (q[0] < 0 || q[1] < 0) return; var u = parseFloat(A[q[0]].z), v = parseFloat(Bv[q[1]].z); if (isFinite(u) && isFinite(v)) { x.push(u); y.push(v); } });
+        if (x.length < 30) return false;
+        var mean = function (v) { return v.reduce(function (s, q) { return s + q; }, 0) / v.length; }, mx = mean(x), my = mean(y);
+        return x.reduce(function (s, q, i) { return s + (q - mx) * (y[i] - my); }, 0) < 0;
+      }
+      function porePanel() {
+        var L = st.lum.map(function (d) { return d.pore; }); if (!L[0] || !L[1]) return '';
+        var turned = upsideDown(), fl = [st.flip[0], turned ? !st.flip[1] : st.flip[1]], pr = pair(), miss = '';
+        /* do the residues that narrow one pore exist in the other? */
+        var lo = L[0].min <= L[1].min ? 0 : 1, hi = 1 - lo;
+        if (L[hi].min - L[lo].min >= 0.5 && pr && !pr.weak) {
+          var rs = rowsOf(lo), at = {}; pr.al.forEach(function (q) { if (q[lo] >= 0) at[q[lo]] = q[hi]; });
+          var gone = (L[lo].line || []).filter(function (l) { var x = l.split(' '); return rs.some(function (r, i) { return r.resSeq === x[1] && r.resName === String(x[0]).toUpperCase() && at[i] === -1; }); });
+          if (gone.length) miss = '<p><b>This may not be an opening.</b> ' + esc(gone.join(', ')) + ', which narrow' + (gone.length > 1 ? '' : 's') + ' the path of ' + PID(P[lo]) + ', ' + (gone.length > 1 ? 'are' : 'is') + ' missing from ' + PID(P[hi]) + '.</p>';
+        }
+        var starts = [0, 1].map(function (i) { var n = rowsOf(i).map(function (r) { return parseInt(r.resSeq, 10); }).filter(function (x) { return x > 0; }); return n.length ? Math.min.apply(null, n) : 0; });
+        if (!miss && L[hi].min - L[lo].min >= 0.5 && pr && !pr.weak && starts[lo] + 5 < starts[hi] && starts[hi] <= 60)
+          miss = '<p><b>This may not be an opening.</b> The chain of ' + PID(P[hi]) + ' starts at residue ' + starts[hi] + ', and in some channels the residues before that line the pore. ' + PID(P[lo]) + ' starts at ' + starts[lo] + '.</p>';
+        function state(q) { return q.min < 1.4 ? 'too narrow for water' : q.dewet && q.dewet.dry ? 'wide enough for water, but too greasy to let it in' : 'wide enough for water'; }
+        return '<section class="panel stack" id="cmp-pores"><h2>Permeation paths</h2><ul class="stack">' + P.map(function (p, i) {
+          var q = L[i], z = q.at * (fl[i] ? -1 : 1);
+          return '<li><i class="cmp-k' + (i ? 'b' : 'a') + '"></i> <b>' + PID(p) + '</b>: ' + (q.min < 0.05 ? 'closes completely' : 'narrows to a radius of <b>' + q.min.toFixed(1) + ' Å</b>') + ' at ' + esc((q.line || []).join(', ')) + ', ' + (Math.abs(z) < 1 ? 'at the membrane’s centre' : Math.abs(z).toFixed(0) + ' Å ' + (z > 0 ? 'above' : 'below') + ' the membrane’s centre') + '. ' + state(q).replace(/^./, function (c) { return c.toUpperCase(); }) + '.</li>'; }).join('') + '</ul>' + miss +
+          poreBoth(P, L, fl) + '<p class="small muted">MemPore. The radius of each path, drawn either side of its middle, against depth in Å from the membrane’s centre. ' + (turned ? PID(b) + ' sits the other way up in its membrane, so its path is turned over here. ' : '') +
+          'Any selectivity filter is drawn but left out of the narrowest radius. A width shows whether water would fit, not which state the authors assigned. <a href="' + href('compare') + '">All open and closed channels</a></p></section>';
       }
       /* the two chosen chains aligned by sequence, once per choice of chains and flips */
       function pair() {
@@ -5091,7 +5169,7 @@
       function chainSel(i) { return ids[i].length > 1 ? '<label class="small">' + PID(P[i]) + ' chain <select class="field" data-cmpch="' + i + '">' + ids[i].map(function (c) { return '<option' + (c === st.ch[i] ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join('') + '</select></label>' : ''; }
       function paint() {
         host = document.getElementById('cmp-body'); if (!host) return;
-        host.innerHTML = '<div class="stack-lg"><section class="panel stack"><h2>At a glance</h2>' + metricsTable() + '</section>' +
+        host.innerHTML = '<div class="stack-lg"><section class="panel stack"><h2>At a glance</h2>' + metricsTable() + '</section>' + porePanel() +
           '<section class="panel stack"><h2>Along the chain</h2><div class="cmp-tools">' + chainSel(0) + chainSel(1) + '<div class="seg" role="group" aria-label="Measure">' + CMP_METRICS.map(function (m, k) { return '<button type="button" data-cmpm="' + k + '" aria-pressed="' + (k === st.metric) + '">' + m[1] + '</button>'; }).join('') + '</div></div>' + lineChart() + '</section>' +
           (pair() ? alignPanel(pair(), st) : '') +
           '<section class="panel stack"><h2>Plots</h2>' + (function () { var v = views(); return v.length > 1 ? '<div class="seg" role="group" aria-label="View">' + v.map(function (x) { return '<button type="button" data-cmpv="' + x[0] + '" aria-pressed="' + (x[0] === st.view) + '">' + x[1] + '</button>'; }).join('') + '</div>' : ''; })() +
@@ -5109,12 +5187,17 @@
         each('[data-cmpch]', function (x) { x.addEventListener('change', function () { st.ch[+x.getAttribute('data-cmpch')] = x.value; var y = window.scrollY; paint(); window.scrollTo(0, y); }); });
       }
       paint();
+      var pc = document.getElementById('cmp-pore');
+      if (pc && (showPore(0) || showPore(1))) {
+        document.getElementById('cmp-pore-l').hidden = false;
+        pc.addEventListener('change', function () { st.pore = pc.checked; [0, 1].forEach(function (i) { if (CMPV[i] && CMPV[i].src) cmpPaint(CMPV[i], st.flip[i], showPore(i)); }); });
+      }
       var lk = document.getElementById('cmp-link'); if (lk) lk.addEventListener('change', function () { st.link = lk.checked; });
       each('[data-cmp3d]', function (x) {
         x.addEventListener('click', function () {
           var i = +x.getAttribute('data-cmp3d'); if (st.d3[i]) return;
           st.d3[i] = true; x.disabled = true;
-          cmpOpen(i, P[i], document.getElementById('cmp-mol-' + i), function () { return st.flip[i]; }, function () { return st.link; });
+          cmpOpen(i, P[i], document.getElementById('cmp-mol-' + i), function () { return st.flip[i]; }, function () { return st.link; }, function () { return showPore(i); });
         });
       });
       each('[data-cmpflip]', function (x) {
@@ -5127,7 +5210,7 @@
           if (st.metric === 0 && body) Array.prototype.forEach.call(body.querySelectorAll('.cmp-chart .cmp-' + (i ? 'b' : 'a')), function (e) { e.classList.add('tipping'); });
           flipAnim(fig, function () {
             st.flip[i] = !st.flip[i]; setFlip(P[i], st.flip[i]); x.setAttribute('aria-pressed', String(st.flip[i])); st.busy = false;
-            if (CMPV[i]) cmpPaint(CMPV[i], st.flip[i]).then(function () { unturn(fig); }); else unturn(fig);
+            if (CMPV[i]) cmpPaint(CMPV[i], st.flip[i], showPore(i)).then(function () { unturn(fig); }); else unturn(fig);
             var y = window.scrollY; paint(); window.scrollTo(0, y);
           });
         });
@@ -5167,6 +5250,7 @@
     else if (p === 'search/text') pageSearch();
     else if (p === 'search/sequence') pageSeqSearch();
     else if (p === 'stats') pageStats();
+    else if (p === 'compare') pagePairs();
     else if ((m = p.match(/^compare\/((?:pdb_[0-9a-z]{8}|[0-9a-z]{4,7}))(?:\/((?:pdb_[0-9a-z]{8}|[0-9a-z]{4,7})))?$/i))) pageCompare(m[1], m[2]);
     else if ((m = p.match(/^authors(?:\/(.+))?$/))) pageAuthors(m[1] ? (function (x) { try { return decodeURIComponent(x); } catch (e) { return x; } })(m[1]) : null);
     else if (p === 'about' || p === 'api' || p === 'data' || p === 'methods' || p === 'learn') pageStatic(p, p, { about: 'About', api: 'API', data: 'Data files', methods: 'Methods', learn: 'Learn to use MemProtMD' }[p]);
