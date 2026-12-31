@@ -15,9 +15,9 @@ greasy through the middle and has no polar ring, which a pore needs to hold wate
 
 Both say so: Plug. One does: Ask (undecided). Neither: Pore, a lumen lined to suit water, which may still be shut.
 
-Checked on proteins not used in setting the rules (31 December 2026): of 467 lumens wide enough for lipid in 430 entries,
-46 were plugs, 52 undecided and 369 pores. The deposited structure has lipid, detergent or another greasy molecule inside
-24 of the plugs and 85 of the pores. Known mistakes: LRRC8 and pannexin, often modelled without the N-termini that line
+Checked on entries of proteins not used in setting the rules (31 December 2026): 281 kinds of lumen wide enough for lipid,
+in 429 entries, gave 43 plugs, 31 undecided and 207 pores. The deposited structure has lipid or detergent inside 19 of the
+plugs (44%) and 44 of the pores (21%), and water or an ion in the middle of 6 (14%) and 35 (17%). Known mistakes: LRRC8 and pannexin, often modelled without the N-termini that line
 them, and side openings in HCN3, TREK-1 and TRAAK, are called plugs.
 """
 import difflib

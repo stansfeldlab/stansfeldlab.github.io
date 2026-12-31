@@ -7,10 +7,15 @@ permissions:
 jobs:
   c:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 100
+    strategy: { matrix: { include: [ {i: 9vks, n: 15000}, {i: 5era, n: 5000} ] } }
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with: { python-version: '3.13' }
       - run: |
-          bash zz/ls.sh
+          sudo apt-get -qq update; sudo apt-get -qq install -y gromacs >/dev/null
+          pip install -q numpy==2.5.3 scipy==1.18.1 mdtraj==1.11.2 pyyaml==6.0.3 gemmi
+          python zz/refill.py ${{ matrix.i }} ${{ matrix.n }} 2>&1
+      - uses: actions/upload-artifact@v4
+        with: { name: 'refill-${{ matrix.i }}', path: 'w/*.pdb' }
