@@ -3507,8 +3507,8 @@
     if (x.p == null) {           /* a record from before the chance was kept: CHANCE in lumen.py */
       var a = Math.log(x.r / 5), c = x.core - 0.8; x.p = 1 / (1 + Math.exp(-(0.6621 + 1.013 * a + 1.3067 * c + 0.6016 * a * c + 0.28 * a * a - 1.084 * c * c)));
     }
-    var own = channel && x.is === 'pore', like = 'lipid is seen in about ' + Math.round(100 * x.p) + '% of spaces like this';
-    if (own && x.p > 0.4) return ['Pore', 'lined to suit water in places, though ' + like];
+    var own = channel && x.is === 'pore', like = 'chance of lipid about ' + Math.round(100 * x.p) + '%';
+    if (own && x.p > 0.4) return ['Pore', 'partly lined for water, but ' + like];
     return x.p >= 0.6 ? ['Plug', like] : x.p <= 0.4 ? [channel ? 'Pore' : 'Water-lined space', like] : ['Could hold either', like];
   }
   function snapPlug(d, pdb) {
@@ -3530,7 +3530,7 @@
       });
     });
     if (!rows.length) return '';
-    var stray = shown.some(function (x) { return x.is === 'pore' && x.lipids; }), empty = !sim && shown.some(function (x) { return x.p >= 0.6 && x.is === 'plug' && !x.lipids; });
+    var stray = shown.some(function (x) { return x.is === 'pore' && x.lipids && (d.channel || x.p < 0.6); }), empty = !sim && shown.some(function (x) { return x.p >= 0.6 && x.is === 'plug' && !x.lipids; });
     return '<section class="panel stack" id="plug-or-pore"><h2>Plug or pore?</h2><p>The spaces that cross the membrane inside this protein, and the chance that each holds lipid.</p>' +
       '<ul class="stack">' + rows.join('') + '</ul>' +
       (stray ? '<p class="small">Lipid left in a pore is ignored when its permeation path is measured. Some channels do hold lipid there when they are closed.</p>' : '') +
