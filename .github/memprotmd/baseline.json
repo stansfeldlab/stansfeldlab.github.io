@@ -62526,6 +62526,136 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "6hj3": {
+  "ref": {
+   "title": "Xray structure of GLIC in complex with fumarate",
+   "first_published": "2019-09-11",
+   "keywords": [
+    "Pentameric Ligand-Gated Ion channel",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Fourati, Z.",
+    "Delarue, M."
+   ],
+   "resolution": 2.7,
+   "entities": [
+    {
+     "chains": "A,B,C,D,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q7NDN8",
+       "key": "UniProt|Q7NDN8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Proton-gated ion channel"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PLC",
+     "description": "DIUNDECYL PHOSPHATIDYL CHOLINE"
+    },
+    {
+     "ligand_id": "FUM",
+     "description": "FUMARIC ACID"
+    },
+    {
+     "ligand_id": "LMT",
+     "description": "DODECYL-BETA-D-MALTOSIDE"
+    },
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    },
+    {
+     "ligand_id": "CL",
+     "description": "CHLORIDE ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural evidence for the binding of monocarboxylates and dicarboxylates at pharmacologically relevant extracellular sites of a pentameric ligand-gated ion channel.",
+    "journal": "Acta Crystallogr D Struct Biol",
+    "DOI": "10.1107/S205979832000772X",
+    "year": "2020"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "6jlf": {
   "ref": {
    "title": "Crystal structure of a bacterial Bestrophin homolog from Klebsiella pneumoniae D179A mutation - HR",
@@ -66777,6 +66907,91 @@
     "type": "membrane spanning",
     "tm_alpha": 10,
     "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6rcp": {
+  "ref": {
+   "title": "Crystal structure of the OmpK36 clinical isolate ST258 from Klebsiella pneumonia",
+   "first_published": "2019-09-11",
+   "keywords": [
+    "OmpK36 ST258",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Beis, K.",
+    "Romano, M.",
+    "Kwong, J."
+   ],
+   "resolution": 3.231,
+   "entities": [
+    {
+     "chains": "A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "E5G6G2",
+       "key": "UniProt|E5G6G2"
+      }
+     ],
+     "type": "Protein",
+     "description": "OmpK36"
+    }
+   ],
+   "primary_citation": {
+    "title": "OmpK36-mediated Carbapenem resistance attenuates ST258 Klebsiella pneumoniae in vivo.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-019-11756-y",
+    "year": "2019"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "F"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 16,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 16,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 16,
     "source": "screen"
    }
   ],
