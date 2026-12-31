@@ -587,6 +587,20 @@ def write_filters(site, base, pending, new):
     return shapes
 
 
+# what lies above, between and below the two membranes, for each kind in memprotmd-systems/lists/double.tsv; MemPrO puts the
+# outer membrane on top
+SIDES = {'gap junction': ('Cytoplasm', 'Extracellular', 'Cytoplasm'), 'junctional aquaporin': ('Cytoplasm', 'Extracellular', 'Cytoplasm'),
+         'TolC efflux pump': ('Extracellular', 'Periplasm', 'Cytoplasm'), 'TOC-TIC supercomplex': ('Cytoplasm', 'Intermembrane space', 'Stroma')}
+DOUBLE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'tools', 'memprotmd-systems', 'lists', 'double.tsv')
+
+
+def sides():
+    """{entry: the names of the three sides} of the entries in two membranes."""
+    with open(DOUBLE) as f:
+        rows = [l.rstrip('\n').split('\t') for l in f if l.strip() and l[0] != '#'][1:]
+    return {'pdb_0000' + r[0]: list(SIDES[r[2]]) for r in rows if r[2] in SIDES}
+
+
 def drawn(pid):
     """Whether the picture of the entry's CCD2MD system is in the bucket (memprotmd-thumbnail.yml draws it)."""
     ask = urllib.request.Request(BUCKET[:BUCKET.index('/pdb/') + 1] + 'databases/PDB/thumbs/%s-ccd2md-molstar.jpg' % pid, method='HEAD')
@@ -599,13 +613,15 @@ def drawn(pid):
 
 def write_pictures(base, pending, shapes, exists):
     """ccd2md-pictures.json: the entries the site shows by a picture of their CCD2MD system, those in two membranes (simulated
-    or not: a simulation has one) and those without a simulation in a curved one. Lists those whose picture is drawn, and
-    writes the others to missing-pictures.txt for the workflow to queue."""
+    or not: a simulation has one) and those without a simulation in a curved one. Lists those whose picture is drawn, each with
+    the names of the three sides of its two membranes ([] if not known), and writes the others to missing-pictures.txt for
+    the workflow to queue."""
+    names = sides()
     want = sorted(set(shapes['double']) | (set(shapes['curved']) & set(pending)))
     with ThreadPoolExecutor(12) as ex:
         have = dict(zip(want, ex.map(exists, want)))
     with open(os.path.join(base, 'ccd2md-pictures.json'), 'w') as f:
-        json.dump([p for p in want if have[p]], f, separators=(',', ':'))
+        json.dump({p: names.get(p, []) for p in want if have[p]}, f, separators=(',', ':'))
     with open('missing-pictures.txt', 'w') as f:
         f.writelines('ccd2md:%s\n' % p for p in want if not have[p])
     print('Pictures of CCD2MD systems: %d of %d drawn' % (sum(have.values()), len(want)))
