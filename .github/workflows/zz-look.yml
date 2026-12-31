@@ -13,5 +13,6 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: '22' }
       - run: |
+          (python3 -m http.server 8765 >/dev/null 2>&1 &)
           cd tools/memprotmd-thumbnail; npm install --no-save --ignore-scripts playwright-core@1.57.0 >/dev/null
           node live.mjs
