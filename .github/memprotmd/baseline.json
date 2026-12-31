@@ -64388,6 +64388,69 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "6qwr": {
+  "ref": {
+   "title": "Solid-state NMR structure of outer membrane protein AlkL in DMPC lipid bilayers",
+   "first_published": "2020-03-18",
+   "keywords": [
+    "Outer membrane protein",
+    "Beta Barrel",
+    "Porin",
+    "Transporter",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "SOLID-STATE NMR",
+   "primary_authors": [
+    "Schubeis, T.",
+    "Andreas, L.B.",
+    "Pintacuda, G."
+   ],
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q00595",
+       "key": "UniProt|Q00595"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein AlkL"
+    }
+   ],
+   "primary_citation": {
+    "title": "A beta-barrel for oil transport through lipid membranes: Dynamic NMR structures of AlkL.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.2002598117",
+    "year": "2020"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 8,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "6r72": {
   "ref": {
    "title": "Crystal structure of BmrA-E504A in an outward-facing conformation",
@@ -66539,42 +66602,6 @@
    "resolution": 4.0,
    "entities": [
     {
-     "chains": "L",
-     "refs": [
-      {
-       "db": "UniProt",
-       "accession": "Q7Z3Y4",
-       "key": "UniProt|Q7Z3Y4"
-      }
-     ],
-     "type": "Protein",
-     "description": "Fab30 light chain"
-    },
-    {
-     "chains": "H",
-     "refs": [
-      {
-       "db": "UniProt",
-       "accession": "V9HW68",
-       "key": "UniProt|V9HW68"
-      }
-     ],
-     "type": "Protein",
-     "description": "Fab30 heavy chain"
-    },
-    {
-     "chains": "C",
-     "refs": [
-      {
-       "db": "UniProt",
-       "accession": "P29066",
-       "key": "UniProt|P29066"
-      }
-     ],
-     "type": "Protein",
-     "description": "Beta-arrestin-1"
-    },
-    {
      "chains": "R",
      "refs": [
       {
@@ -66590,6 +66617,42 @@
      ],
      "type": "Protein",
      "description": "Muscarinic acetylcholine receptor M2, Vasopressin V2 receptor chimera"
+    },
+    {
+     "chains": "H",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "V9HW68",
+       "key": "UniProt|V9HW68"
+      }
+     ],
+     "type": "Protein",
+     "description": "Fab30 heavy chain"
+    },
+    {
+     "chains": "L",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q7Z3Y4",
+       "key": "UniProt|Q7Z3Y4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Fab30 light chain"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P29066",
+       "key": "UniProt|P29066"
+      }
+     ],
+     "type": "Protein",
+     "description": "Beta-arrestin-1"
     }
    ],
    "ligands": [
@@ -68095,6 +68158,87 @@
     "type": "membrane spanning",
     "tm_alpha": 0,
     "tm_beta": 24,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6v8q": {
+  "ref": {
+   "title": "Structure of an inner membrane protein required for PhoPQ regulated increases in outer membrane cardiolipin",
+   "first_published": "2020-03-18",
+   "keywords": [
+    "PbgA",
+    "CL transport",
+    "PhoPQ",
+    "outer membrane barrier",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Fan, J.",
+    "Miller, S."
+   ],
+   "resolution": 2.69958498172,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P40709",
+       "key": "UniProt|P40709"
+      }
+     ],
+     "type": "Protein",
+     "description": "Inner membrane protein YejM"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PO4",
+     "description": "PHOSPHATE ION"
+    },
+    {
+     "ligand_id": "LMT",
+     "description": "DODECYL-BETA-D-MALTOSIDE"
+    },
+    {
+     "ligand_id": "QSR",
+     "description": "(9Z,21R,24R,30R,33R,44Z)-24,27,30-trihydroxy-18,24,30,36-tetraoxo-19,23,25,29,31,35-hexaoxa-24lambda~5~,30lambda~5~-dip\nhosphatripentaconta-9,44-diene-21,33-diyl (9Z,9'Z)di-octadec-9-enoate"
+    },
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure of an Inner Membrane Protein Required for PhoPQ-Regulated Increases in Outer Membrane Cardiolipin.",
+    "journal": "Mbio",
+    "DOI": "10.1128/mBio.03277-19",
+    "year": "2020"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
     "source": "screen"
    }
   ],
