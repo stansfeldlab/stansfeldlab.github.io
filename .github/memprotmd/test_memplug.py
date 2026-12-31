@@ -9,6 +9,7 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import lumen as L  # noqa: E402
 import memplug as M  # noqa: E402
+import snapshot as S  # noqa: E402
 
 
 def ring(name, radius=11.0, helices=10):
@@ -65,6 +66,28 @@ class T(unittest.TestCase):
         same = {c: 'A' for c in 'ABCDEF'}
         self.assertEqual(M.first_modelled(cid, ['19', '20', '21'] * 6, same, set('ABCDEF')), 19)
         self.assertIsNone(M.first_modelled(cid, ['2', '3', '4'] * 6, same, set('ABCDEF')))
+
+    def test_the_axis_subunits_turn_about(self):
+        rng = np.random.default_rng(2)
+        one = np.cumsum(rng.normal(0, 1.5, (60, 3)), axis=0)
+        one += (18, 0, 0) - one.mean(0)
+        names = rng.choice(['ALA', 'LEU', 'GLY', 'VAL', 'SER', 'TRP'], 60).tolist()
+        lean = math.radians(6)
+        tilt = np.array([[math.cos(lean), 0, math.sin(lean)], [0, 1, 0], [-math.sin(lean), 0, math.cos(lean)]])
+        for n in (2, 4, 5):
+            prot, cid = [], []
+            for k in range(n):
+                a = 2 * math.pi * k / n
+                turn = np.array([[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1]])
+                prot += [(r, [('CA', tuple(x))]) for r, x in zip(names, (one @ turn.T) @ tilt.T + (30, 40, 50))]
+                cid += [str(k)] * 60
+            axis, copies = S.symmetry(prot, 50.0, cid, set(cid))
+            self.assertEqual(copies, n)
+            np.testing.assert_allclose(axis, (30, 40, math.tan(lean), 0), atol=0.01)
+
+    def test_which_channels_have_a_pore_in_each_subunit(self):
+        for title, what in (('Structure of the human HCN1 channel', True), ('AQP1 water channel', 'subunit'), ('OmpF porin', 'subunit'), ('A sugar transporter', False)):
+            self.assertEqual(S.is_channel({'title': title}), what, title)
 
     def test_what_counts_as_a_cofactor(self):
         for yes in ('CHLOROPHYLL A', 'PROTOPORPHYRIN IX CONTAINING FE', 'HEME C', 'BETA-CAROTENE', 'RETINAL', 'IRON/SULFUR CLUSTER', 'BACTERIOPHEOPHYTIN A', 'FLAVIN-ADENINE DINUCLEOTIDE', 'SPHEROIDENE'):

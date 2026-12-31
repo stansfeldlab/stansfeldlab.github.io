@@ -53,31 +53,9 @@ def enclosed(prot, gx, gy, z):
 LOWEST = -1.0            # Å: how far atoms may overlap the middle of a shut path before it counts as no path
 
 
-def sighted(c, gx, gy, axis, start):
-    """The grid points that can be seen, in the plane, from the middle of the pore: where there is most room within START of
-    AXIS at each height. What lies behind the pore's own wall, such as the gap round a selectivity filter, is not in it."""
-    rho = np.hypot(gx[:, None] - axis[0], gy[None, :] - axis[1])
-    X, Y = np.meshgrid(np.arange(len(gx)), np.arange(len(gy)), indexing='ij')
-    seen = np.zeros(c.shape, bool)
-    for k in range(c.shape[2]):
-        mid = np.where(rho < start, c[:, :, k], -9.0)
-        a, b = np.unravel_index(mid.argmax(), mid.shape)
-        if mid[a, b] <= -9:
-            continue
-        wall = min(0.0, mid[a, b] - 0.3)
-        steps = np.linspace(0, 1, 2 + int(2 * max(c.shape[:2]) * STEP / 8))
-        least = np.full(mid.shape, 9.0)
-        for f in steps:
-            i, j = np.round(a + (X - a) * f).astype(int), np.round(b + (Y - b) * f).astype(int)
-            least = np.minimum(least, c[i, j, k])
-        seen[:, :, k] = least >= wall
-    return seen
-
-
-def widest(prot, prot_el, lip, lip_el, half, axis=None, reach=8.0, sight=None):
-    """prot, lip: heavy atoms, with z from the bilayer centre. With axis (x, y), only points within
-    reach of it count; with sight as well, only the pore whose middle is within that distance
-    of the axis, and not what is behind its wall (sighted). Returns None when nothing connects the two sides, else
+def widest(prot, prot_el, lip, lip_el, half, axis=None, reach=8.0, lowest=LOWEST):
+    """prot, lip: heavy atoms, with z from the bilayer centre. With axis (x, y), or (x, y, dx, dy) for one that
+    leans by dx and dy for each Å of height, only points within reach of it count: the pore of a ring of subunits. Returns None when nothing connects the two sides, else
     {'min': radius, 'at': (x, y, z), 'z': heights, 'r': radii, 'path': points, 'room': the radius at each}."""
     inside = prot[np.abs(prot[:, 2]) < half + 3]
     if len(inside) < 100:
@@ -86,7 +64,10 @@ def widest(prot, prot_el, lip, lip_el, half, axis=None, reach=8.0, sight=None):
     gx, gy, gz = np.arange(lo[0], hi[0], STEP), np.arange(lo[1], hi[1], STEP), np.arange(-half, half + STEP / 2, STEP)
     mask = np.stack([enclosed(inside, gx, gy, z) for z in gz], axis=2)
     if axis is not None:
-        mask &= (np.hypot(gx[:, None] - axis[0], gy[None, :] - axis[1]) < reach)[:, :, None]
+        x, y, dx, dy = (*axis, 0, 0)[:4]
+        off = np.hypot(gx[:, None, None] - x - dx * gz, gy[None, :, None] - y - dy * gz)
+        # the wide mouth of a pore can have no protein round it in the plane, but is still on its axis
+        mask = (mask | (off < 4)) & (off < reach)
     if not mask.any():
         return None
     P = np.argwhere(mask)
@@ -96,8 +77,6 @@ def widest(prot, prot_el, lip, lip_el, half, axis=None, reach=8.0, sight=None):
     rad = np.array([RADIUS.get(e, 1.85) for e in list(prot_el) + list(np.asarray(lip_el)[keep])])
     c = np.full(mask.shape, -9.0)
     c[tuple(P.T)] = clearance(pts, xyz, rad)
-    if axis is not None and sight:
-        c[~sighted(c, gx, gy, axis, sight)] = -9.0
     shape = np.ones((3, 3, 3))
 
     def joined(t):
@@ -105,7 +84,7 @@ def widest(prot, prot_el, lip, lip_el, half, axis=None, reach=8.0, sight=None):
         ends = np.intersect1d(np.unique(lab[:, :, 0]), np.unique(lab[:, :, -1]))
         ends = ends[ends > 0]
         return np.isin(lab, ends) if len(ends) else None
-    a, b = LOWEST, MAX_RADIUS
+    a, b = lowest, MAX_RADIUS
     if joined(a) is None:
         return None
     while b - a > 0.02:
