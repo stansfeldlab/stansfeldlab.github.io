@@ -63178,6 +63178,114 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "6iax": {
+  "ref": {
+   "title": "MloK1 model from single particle analysis of 2D crystals, class 1 (extended conformation)",
+   "first_published": "2019-04-24",
+   "keywords": [
+    "Voltage-gated potassium channel",
+    "Cyclic nucleotide-binding domain",
+    "ion channel",
+    "ion transport",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Righetto, R.",
+    "Biyani, N.",
+    "Kowal, J.",
+    "Chami, M.",
+    "Stahlberg, H."
+   ],
+   "resolution": 5.2,
+   "entities": [
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q98GN8",
+       "key": "UniProt|Q98GN8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cyclic nucleotide-gated potassium channel mll3241"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "K",
+     "description": "POTASSIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Retrieving high-resolution information from disordered 2D crystals by single-particle cryo-EM.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-019-09661-5",
+    "year": "2019"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "6iz0": {
   "ref": {
    "title": "Crystal Structure Analysis of a Eukaryotic Membrane Protein",
@@ -65725,6 +65833,129 @@
    }
   ],
   "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6me6": {
+  "ref": {
+   "title": "XFEL crystal structure of human melatonin receptor MT2 in complex with 2-phenylmelatonin",
+   "first_published": "2019-04-24",
+   "keywords": [
+    "GPCR",
+    "melatonin receptor type 1B (MT2)",
+    "membrane protein",
+    "2-phenylmelatonin",
+    "XFEL",
+    "LCP",
+    "BRIL",
+    "Rubredoxin",
+    "circadian rhythm",
+    "jetlag",
+    "type 2 diabetes"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Johansson, L.C.",
+    "Stauch, B.",
+    "McCorvy, J.",
+    "Han, G.W.",
+    "Patel, N.",
+    "Batyuk, A.",
+    "Gati, C.",
+    "Li, C.",
+    "Grandner, J.",
+    "Hao, S.",
+    "Olsen, R.H.J.",
+    "Tribo, A.R.",
+    "Zaare, S.",
+    "Zhu, L.",
+    "Zatsepin, N.A.",
+    "Weierstall, U.",
+    "Liu, W.",
+    "Roth, B.L.",
+    "Katritch, V.",
+    "Cherezov, V."
+   ],
+   "resolution": 2.8,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P00268",
+       "key": "UniProt|P00268"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P0ABE7",
+       "key": "UniProt|P0ABE7"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P49286",
+       "key": "UniProt|P49286"
+      }
+     ],
+     "type": "Protein",
+     "description": "Soluble cytochrome b562,Melatonin receptor type 1B,Rubredoxin"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "JEY",
+     "description": "N-[2-(5-methoxy-2-phenyl-1H-indol-3-yl)ethyl]acetamide"
+    },
+    {
+     "ligand_id": "OLC",
+     "description": "(2R)-2,3-dihydroxypropyl (9Z)-octadec-9-enoate"
+    },
+    {
+     "ligand_id": "ZN",
+     "description": "ZINC ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "XFEL structures of the human MT2melatonin receptor reveal the basis of subtype selectivity.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-019-1144-0",
+    "year": "2019"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
