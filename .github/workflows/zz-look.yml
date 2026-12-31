@@ -16,5 +16,6 @@ jobs:
       - env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           pip install -q numpy==2.5.3 scipy==1.18.1 mdtraj==1.11.2 pyyaml==6.0.3 gemmi
-          gh run download 53015914902 -p 'build-*' -D dl/one
+          gh run download 53006722470 -n build-11so-dppc -D dl/one/build-11so-dppc
+          gh run download 53022728288 -n build-21de-dppc -D dl/one/build-21de-dppc
           python zz/look.py
