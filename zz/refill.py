@@ -26,7 +26,7 @@ for ff in FF:
     base=ff.get('url') or ff.get('source') or ''
     for x in ff.get('files',[]):
         n=x['path'];
-        for u in [x.get('url'),base+n if base.startswith('http') else None,'https://memprotmd-data.s3.eu-north-1.amazonaws.com/'+str(ff.get('key',''))+n,B+'topology/charmm36-ccd2md.ff/'+n]:
+        for u in [x.get('url'),base+n if base.startswith('http') else None,'https://memprotmd-data.s3.eu-north-1.amazonaws.com/'+str(ff.get('shared',''))+n,B+'topology/charmm36-ccd2md.ff/'+n]:
             if not u: continue
             try: open('w/charmm36-ccd2md.ff/'+n,'wb').write(get(u)); break
             except Exception as e: err=(u,str(e))
@@ -79,7 +79,7 @@ if any(f['is']=='pore' and f['lipids'] for *_,F,_,_ in J for f in F) and me=='5e
     gone=np.concatenate([xyz(lipid[i]) for i in drop]); lipid=[m for i,m in enumerate(lipid) if i not in drop]
     write('dry.pdb',[[prote],lipid,water,[ions]]); 
     subprocess.run('gmx -quiet solvate -cp dry.pdb -cs spc216.gro -o wet.pdb',shell=True,check=True)
-    a=[l for l in open('wet.pdb') if l[:4]=='ATOM' or l[:6]=='HETATM'][len(prote)+sum(map(len,lipid))+sum(map(len,water))+len(ions):]
+    a=[l for l in open('wet.pdb',errors='replace') if l[:4]=='ATOM' or l[:6]=='HETATM'][len(prote)+sum(map(len,lipid))+sum(map(len,water))+len(ions):]
     new=[a[i:i+3] for i in range(0,len(a),3)]; o=xyz([m[0] for m in new]); near=cKDTree(gone).query(o)[0]<2.5
     tmpl=water[0]; add=[[t[:30]+l[30:54]+t[54:].rstrip('\n') for t,l in zip(tmpl,m)] for m,k in zip(new,near) if k]
     say('offered',len(new),'waters, kept',len(add)); water=water+add
@@ -128,7 +128,7 @@ open('pr.mdp','w').write(re.sub(r'(?m)^gen_vel.*','gen_vel = yes',s))
 gmx('soft.mdp','em.pdb','soft'); gmx('pr.mdp','soft.pdb','pr')
 run('gmx -quiet trjconv -h'); 
 subprocess.run('echo 0 | gmx -quiet trjconv -f pr.pdb -s pr.tpr -pbc mol -o whole.pdb',shell=True)
-end=[l.rstrip('\n') for l in open('whole.pdb') if l[:6] in('ATOM  ','HETATM')]
+end=[l.rstrip('\n') for l in open('whole.pdb',errors='replace') if l[:6] in('ATOM  ','HETATM')]
 tell('after',end)
 # any tail threaded through an aromatic or proline ring
 rings={'PHE':'CG CD1 CE1 CZ CE2 CD2','TYR':'CG CD1 CE1 CZ CE2 CD2','TRP':'CD2 CE2 CZ2 CH2 CZ3 CE3','PRO':'N CA CB CG CD','HSD':'CG ND1 CE1 NE2 CD2'}
