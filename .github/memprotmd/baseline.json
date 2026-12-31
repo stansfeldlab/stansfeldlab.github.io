@@ -67014,6 +67014,112 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "6m9t": {
+  "ref": {
+   "title": "Crystal structure of EP3 receptor bound to misoprostol-FA",
+   "first_published": "2018-12-05",
+   "keywords": [
+    "GPCR",
+    "prostaglandin E2 receptor 3 (EP3)",
+    "prostaglandin analogue",
+    "membrane protein",
+    "misoprostol-FA (biologically active free acid)",
+    "XFEL",
+    "LCP",
+    "T4L"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Audet, M.",
+    "White, K.L.",
+    "Breton, B.",
+    "Zarzycka, B.",
+    "Han, G.W.",
+    "Lu, Y.",
+    "Gati, C.",
+    "Batyuk, A.",
+    "Popov, P.",
+    "Velasquez, J.",
+    "Manahan, D.",
+    "Hu, H.",
+    "Weierstall, U.",
+    "Liu, W.",
+    "Shui, W.",
+    "Katrich, V.",
+    "Cherezov, V.",
+    "Hanson, M.A.",
+    "Stevens, R.C."
+   ],
+   "resolution": 2.5,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P00720",
+       "key": "UniProt|P00720"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P43115",
+       "key": "UniProt|P43115"
+      }
+     ],
+     "type": "Protein",
+     "description": "Prostaglandin E2 receptor EP3 subtype, Endolysin chimera"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "J9P",
+     "description": "(11alpha,12alpha,13E,16S)-11,16-dihydroxy-16-methyl-9-oxoprost-13-en-1-oic acid"
+    },
+    {
+     "ligand_id": "OLA",
+     "description": "OLEIC ACID"
+    },
+    {
+     "ligand_id": "OLC",
+     "description": "(2R)-2,3-dihydroxypropyl (9Z)-octadec-9-enoate"
+    },
+    {
+     "ligand_id": "SO4",
+     "description": "SULFATE ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Crystal structure of misoprostol bound to the labor inducer prostaglandin E2receptor.",
+    "journal": "Nat. Chem. Biol.",
+    "DOI": "10.1038/s41589-018-0160-y",
+    "year": "2019"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "6me6": {
   "ref": {
    "title": "XFEL crystal structure of human melatonin receptor MT2 in complex with 2-phenylmelatonin",
@@ -67513,6 +67619,76 @@
     "chainID": "C",
     "type": "membrane spanning",
     "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6mvy": {
+  "ref": {
+   "title": "NavAb voltage-gated sodium channel, residues 1-226, crystallized in the presence of Class 1B Anti-arrhythmic drug Lidocaine",
+   "first_published": "2018-12-05",
+   "keywords": [
+    "Ion channel Voltage-gated Sodium Channel",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Lenaeus, M.J.",
+    "Catterall, W.A."
+   ],
+   "resolution": 3.002,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A8EVM5",
+       "key": "UniProt|A8EVM5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Ion transport protein"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PX4",
+     "description": "1,2-DIMYRISTOYL-SN-GLYCERO-3-PHOSPHOCHOLINE"
+    },
+    {
+     "ligand_id": "SO4",
+     "description": "SULFATE ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Fenestrations control resting-state block of a voltage-gated sodium channel.",
+    "journal": "Proc. Natl. Acad. Sci. U.S.A.",
+    "DOI": "10.1073/pnas.1814928115",
+    "year": "2018"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
     "tm_beta": 0,
     "source": "screen"
    }
