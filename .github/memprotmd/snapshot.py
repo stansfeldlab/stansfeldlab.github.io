@@ -28,7 +28,9 @@ that of the 3D view's file for these entries; no permeation path is looked for.
 
 With two membranes (metadata.json membrane.membranes) each chain's heights are from the centre of the membrane it sits in.
 Where the same protein is in both (a gap junction), the copies in the upper one are turned over, so that the gap is up in
-every chain; no permeation path is looked for.
+every chain. A permeation path is looked for across each membrane.
+
+"lumens" is MemPlug's verdict (lumen.py) on each space that crosses a membrane inside the protein, a list for each membrane.
 
 An entry's file is made again when its build changes, and removed once its simulation is on the site.
 
@@ -54,11 +56,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from align import tm_spans  # noqa: E402  (the site's own rules for membrane elements)
 from residues import fetch  # noqa: E402
+import lumen  # noqa: E402
 import pore  # noqa: E402
 sys.path.insert(0, os.path.join(HERE, '..', '..', 'tools', 'memprotmd-weekly'))
 import curved  # noqa: E402
 
-VERSION = 3   # 3: channels whose permeation path is shut; 2: placement and permeation path
+VERSION = 4   # 4: plug or pore (lumen.py), and permeation paths across two membranes; 3: channels whose permeation path is shut; 2: placement and permeation path
 BUCKET = 'https://memprotmd-data.s3.eu-north-1.amazonaws.com/pdb/'
 BUILT = 'ccd2md/dppc'
 ONE = dict(ALA='A', ARG='R', ASN='N', ASP='D', CYS='C', GLN='Q', GLU='E', GLY='G', HIS='H', ILE='I', LEU='L', LYS='K', MET='M', PHE='F',
@@ -70,6 +73,7 @@ DIGITS = ''.join(chr(c) for c in range(35, 127) if c != 92)     # 91 characters 
 HEAD = set('N C11 C12 C13 C14 C15 P O11 O12 O13 O14'.split())
 GLYCEROL = set('C1 C2 C3 O21 O22 O31 O32 C21 C31'.split())
 LIPID, WATER = (4.0, 8.0), (3.0, 6.0)       # Å: full closeness within the first, none beyond the second
+MINUTES = 75               # a run starts no more entries for a new VERSION alone after this long: the next run carries on
 SAME = 0.95                # of residues shared, for two chains to count as copies
 
 
@@ -291,7 +295,6 @@ def table(system, author_map, full, way=True, channel=False, bend=(0.0, 0.0), do
     same, total = copies(first), collections.defaultdict(list)
     turned = np.zeros(len(prot), bool)
     if double:
-        way = False
         mids, turned, thick, upper = two_bilayers(prot, lip, cid, same)
     else:
         mid, thick, upper = bilayer(lip, by_protein(*shape) if any(bend) else None)
@@ -336,14 +339,46 @@ def table(system, author_map, full, way=True, channel=False, bend=(0.0, 0.0), do
             order.append([n, j, 1, copy[n, k]])
         prev = (n, j, copy[n, k])
     out = {'v': VERSION, 'th': th, 'chains': chains, 'order': order}
-    if way:
-        found = way_through(prot, lip, mid, cid, num, same, {c['id'] for c in chains if c['tm_alpha'] + c['tm_beta']}, channel)
-        if found:
-            out['pore'] = found
+    if not any(bend):
+        tm = {c['id'] for c in chains if c['tm_alpha'] + c['tm_beta']}
+        lumens, ways = [], []
+        for m in sorted(set(mids.tolist())):
+            found, held, plugs = lumen.judge([(r, [(a, (x[0], x[1], x[2] - m)) for a, x in at]) for r, at in prot],
+                                             [(n, part, a, (x[0], x[1], x[2] - m)) for n, part, a, x in lip], thick / 2, cid)
+            # a pigment left out leaves a space like a narrow lumen
+            lumens.append(lumen.together([f for f in found if way or f['r'] >= 5]))
+            if way:
+                # the path keeps out of plugs, and is not stopped by lipid the build has put in a pore
+                use = [a for a in lip if a[0] not in held] + [(-1, 'tail', 'C', (x, y, z + m)) for x, y, z in plugs]
+                ways.append(way_through(prot, use, m, cid, num, same, tm, channel, [f['at'] for f in found if f['is'] == 'plug']))
+        if any(lumens):
+            out['lumens'] = lumens
+            out['channel'] = channel
+            begins = first_modelled(cid, num, same, tm)
+            if begins and any(f['is'] != 'narrow' for part in lumens for f in part):
+                out['begins'] = begins
+        if ways and all(ways):
+            out['pore'] = min(ways, key=lambda w: w['min'])
+            if double:
+                out['pore'] = dict(out['pore'], way=[x for w in ways for x in w['way']], both=True)
     return out
 
 
-def way_through(prot, lip, mid, cid, num, same, tm, channel):
+def first_modelled(cid, num, same, tm):
+    """The residue a ring of five or more alike subunits starts at, where that is 11 to 60: what comes before can line it."""
+    start, count = {}, collections.Counter()
+    for i, c in enumerate(cid):
+        if c in tm and (not i or cid[i - 1] != c or num[i] == start.get(c)):
+            start.setdefault(c, num[i])
+            count[same[c]] += 1
+    if not count or count.most_common(1)[0][1] < 5:
+        return None
+    kind = count.most_common(1)[0][0]
+    n = [int(v) for c, v in start.items() if same[c] == kind and re.fullmatch(r'\d+', v)]
+    return min(n) if n and 10 < min(n) <= 60 else None
+
+
+def way_through(prot, lip, mid, cid, num, same, tm, channel, plugs=()):
     """The permeation path (pore.py): its radius at each height, its narrowest point and the residues that line it
     there. For any protein when water could nearly pass; for a channel (is_channel) also when it is shut. A selectivity
     filter can be narrower than water even when the channel is open, so it is reported apart and does not decide
@@ -354,7 +389,10 @@ def way_through(prot, lip, mid, cid, num, same, tm, channel):
              np.array([(x[0], x[1], x[2] - mid) for *_, x in lip]), [a[2][0] for a in lip], 19.0)
     w = pore.widest(*parts)
     if channel and (not w or w['min'] < WAY):
-        w = pore.widest(*parts, axis=ring(prot, mid, cid, same, tm))
+        # the shut pore of a ring of subunits is in its middle, unless a plug is: then each subunit has its own
+        axis = ring(prot, mid, cid, same, tm)
+        if axis is None or not any(np.hypot(*np.subtract(p, axis)) < 8 for p in plugs):
+            w = pore.widest(*parts, axis=axis)
     if not w:
         return None
     way, room = np.array(w['path']), np.array(w['room'])
@@ -479,7 +517,7 @@ def get(url):
 
 
 def work(args):
-    pid, have, path, (way, channel) = args
+    pid, have, path, (way, channel), until = args
     base = BUCKET + pid + '/' + BUILT + '/'
     try:
         meta = json.loads(get(base + 'metadata.json') or b'{}')
@@ -487,8 +525,8 @@ def work(args):
             return pid, None, 'no validated CCD2MD DPPC system'
         view = (meta.get('viewer') or {}).get('path')
         run = '%s|%s' % (VERSION, next((f['sha256'][:16] for f in meta.get('files', []) if f['path'] == view), (meta.get('build') or {}).get('run')))
-        if run == have:
-            return pid, run, 'same'
+        if run == have or (have and have.split('|')[-1] == run.split('|')[-1] and time.time() > until):
+            return pid, have, 'same'
         double = (meta.get('membrane') or {}).get('membranes') == 2
         bend = tuple((meta.get('membrane') or {}).get('curvature') or (0.0, 0.0))
         system, names, full = (get(base + f) for f in (view, 'build/author-map.tsv', meta.get('coordinate_target') or 'structure.pdb'))
@@ -635,8 +673,9 @@ def main(site, only=None, force=False):
     old = json.load(open(index))['entries'] if os.path.exists(index) else {}
     todo = [p for p in pending if not only or p in only]
     new, made, why = {p: r for p, r in old.items() if p in pending}, 0, {}
+    until = time.time() + 60 * MINUTES
     with ProcessPoolExecutor(4) as ex:
-        for p, run, note in ex.map(work, [(p, None if force else old.get(p), os.path.join(base, p + '.json'), path_rules(site, p)) for p in todo], chunksize=2):
+        for p, run, note in ex.map(work, [(p, None if force else old.get(p), os.path.join(base, p + '.json'), path_rules(site, p), until) for p in todo], chunksize=2):
             if run:
                 new[p] = run
                 made += note is None
@@ -649,6 +688,9 @@ def main(site, only=None, force=False):
         json.dump({'version': VERSION, 'entries': dict(sorted(new.items()))}, f, separators=(',', ':'))
     write_pictures(base, pending, write_filters(site, base, pending, new), drawn)
     print('Snapshot tables: %d made, %d in all, of %d entries without a simulation' % (made, len(new), len(pending)))
+    behind = sum(not r.startswith('%s|' % VERSION) for r in new.values())
+    if behind:
+        print('  %d are from an earlier version: the next runs remake them' % behind)
     for p, n in why.items():
         print('  not made: %s  %s' % (p, n))
     return 0 if len(why) <= max(5, len(todo) // 10) else 1

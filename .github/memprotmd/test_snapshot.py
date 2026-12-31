@@ -8,8 +8,11 @@ import tempfile
 import sys
 import unittest
 
+import numpy as np
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import lumen as L  # noqa: E402
 import snapshot as S  # noqa: E402
 
 
@@ -111,6 +114,47 @@ class T(unittest.TestCase):
             self.assertTrue(S.is_channel(yes), yes)
         for no in (chain('GLP-1 receptor', 'G protein-coupled receptor'), chain('mGlu2', 'Metabotropic glutamate receptor 2'), chain('LAT1')):
             self.assertFalse(S.is_channel(no), no)
+
+    def ring_of_helices(self, name, radius=11.0):
+        """Ten upright helices of one residue round an open middle, z from the bilayer's centre."""
+        prot, chain, k = [], [], np.arange(30)
+        for h in range(10):
+            a = 2 * math.pi * h / 10
+            for i in k:
+                at = []
+                for atom, r, turn, dz in (('N', 1.55, -28, -0.9), ('CA', 2.3, 0, 0), ('C', 1.65, 27, 1.1), ('O', 1.95, 32, 2.3), ('CB', 3.3, 0, 0), ('CG', 4.6, 0, 0.5)):
+                    t = math.radians(100 * i + turn) + a
+                    at.append((atom, (radius * math.cos(a) + r * math.cos(t), radius * math.sin(a) + r * math.sin(t), 1.5 * i - 21.75 + dz)))
+                prot.append((name(i) if callable(name) else name, at))
+                chain.append(chr(65 + h))
+        return prot, chain
+
+    def test_plug_or_pore(self):
+        greasy, chain = self.ring_of_helices('LEU')
+        lipid = [(0, 'tail', 'C%d' % i, (0.0, 0.0, 1.0 * i - 8)) for i in range(16)] + [(1, 'tail', 'C%d' % i, (60.0, 0.0, 1.0 * i - 8)) for i in range(16)]
+        found, held, fill = L.judge(greasy, lipid, 20.0, chain)
+        middle = [f for f in found if np.hypot(*f['at']) < 3]
+        self.assertEqual([(f['is'], f['lipids']) for f in middle], [('plug', 1)])
+        self.assertEqual(held, set())
+        self.assertTrue(fill)
+        polar, chain = self.ring_of_helices('GLU')
+        found, held, fill = L.judge(polar, lipid, 20.0, chain)
+        self.assertEqual([f['is'] for f in found if np.hypot(*f['at']) < 3], ['pore'])
+        self.assertEqual((held, fill), ({0}, []))
+        # one polar ring in a greasy wall is enough to hold water
+        gate, chain = self.ring_of_helices(lambda i: 'ASP' if 12 <= i <= 17 else 'LEU')
+        self.assertEqual([f['is'] for f in L.judge(gate, lipid, 20.0, chain)[0] if np.hypot(*f['at']) < 3], ['pore'])
+
+    def test_copies_run_together_are_told_apart(self):
+        names = ['ALA', 'LEU', 'GLY', 'VAL', 'SER'] * 5 + ['TRP']
+        ca = np.array([[0.0, 0, 3.8 * (i % 26)] for i in range(78)])
+        self.assertEqual([len(u) for u in L.units(names * 3, ca, ['A'] * 78)], [26, 26, 26])
+
+    def test_a_model_that_starts_late(self):
+        cid = [c for c in 'ABCDEF' for _ in range(3)]
+        same = {c: 'A' for c in 'ABCDEF'}
+        self.assertEqual(S.first_modelled(cid, ['19', '20', '21'] * 6, same, set('ABCDEF')), 19)
+        self.assertIsNone(S.first_modelled(cid, ['2', '3', '4'] * 6, same, set('ABCDEF')))
 
     def test_filters_by_the_membranes_shape(self):
         self.assertEqual([S.shape(m) for m in ({}, {'membrane': {'curvature': [0.01, 0.01]}}, {'membrane': {'curvature': [0, 0]}}, {'membrane': {'membranes': 2}})],
