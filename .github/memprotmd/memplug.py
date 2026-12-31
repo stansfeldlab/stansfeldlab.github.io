@@ -42,7 +42,8 @@ from residues import fetch  # noqa: E402
 VERSION = 1
 SIM = 'memprotmd/dppc/structures/web_vis.pdb'
 CIF = 'https://files.rcsb.org/download/%s.cif.gz'
-FIT = 3.0        # Å: median distance of the deposited assembly's CA atoms from the model's, laid on it
+FIT = 3.0        # Å: median distance of the model's CA atoms from the deposited assembly's, laid on it
+COVER = 0.8      # of a model's residues must have the deposited protein within 6 Å, or some copies would lack their cofactors
 # by the names the PDB gives them; the quinones that move in and out of the membrane are not among them
 COFACTOR = re.compile(r'chlorophyll|chlorin\b|pheophytin|\bheme\b|\bhaem\b|porphyrin|bilin\b|caroten|xanthin|lutein|lycopene|spheroiden|spirillox|rhodopin|'
                       r'retinal\b|plastoquinone|phylloquinone|\bflavin|riboflavin|cobalamin|iron.sulfur|fe\d?[-/]s\d? ', re.I)
@@ -166,18 +167,21 @@ def deposited(raw):
 
 
 def lay(chains, sets):
-    """The turn and shift that lay the deposited chains on the model's (SETS: [(names, CA)]), or None."""
+    """(distance, turn, shift, how much of the model is covered) that lays the deposited chains on the model's (SETS:
+    [(names, CA)]), or None. The model may hold only some of the assembly's copies, so it is the model that must be covered."""
     names, xyz = max(sets, key=lambda s: len(s[0]))
-    tree, every, best = cKDTree(np.concatenate([x for _, x in sets])), np.concatenate([c[3] for c in chains]), None
+    model, every, best = np.concatenate([x for _, x in sets]), np.concatenate([c[3] for c in chains]), None
+    tree = cKDTree(every)
     for _, theirs, _, ca in chains:
         blocks = difflib.SequenceMatcher(None, theirs, names, autojunk=False).get_matching_blocks()
         pairs = [(b.a + i, b.b + i) for b in blocks if b.size >= 4 for i in range(b.size)]
         if len(pairs) < min(30, 0.5 * len(names)):
             continue
         q, t = lumen.onto(ca[[i for i, _ in pairs]], xyz[[i for _, i in pairs]])
-        d = float(np.median(tree.query(every @ q.T + t)[0]))
+        far = tree.query((model - t) @ q)[0]
+        d = float(np.median(far))
         if best is None or d < best[0]:
-            best = (d, q, t)
+            best = (d, q, t, float((far < 6).mean()))
     return best if best and best[0] <= FIT else None
 
 
@@ -202,8 +206,10 @@ def make(text, cif, double=False, channel=False, way=True, needs=False):
             laid = lay(chains, sets) if chains and sets else None
         except (ValueError, RuntimeError, IndexError):
             laid = None
+        if laid and needs and laid[3] < COVER:
+            laid = None
         if laid:
-            _, q, t = laid
+            _, q, t, _ = laid
             fitted = True
             theirs = np.concatenate([c[3] for c in chains]) @ q.T + t
             label = [v for c in chains for v in c[2]]
