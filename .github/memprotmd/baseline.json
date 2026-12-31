@@ -62526,6 +62526,85 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "6a6m": {
+  "ref": {
+   "title": "Crystal structure of an outward-open nucleotide-bound state of the eukaryotic ABC multidrug transporter CmABCB1",
+   "first_published": "2019-02-20",
+   "keywords": [
+    "TRANSPORT PROTEIN ALPHA-HELICAL",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Kato, H.",
+    "Nakatsu, T.",
+    "Kodan, A."
+   ],
+   "resolution": 1.9,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "M1VAN7",
+       "key": "UniProt|M1VAN7"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP-binding cassette, sub-family B, member 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NO3",
+     "description": "NITRATE ION"
+    },
+    {
+     "ligand_id": "DMU",
+     "description": "DECYL-BETA-D-MALTOPYRANOSIDE"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "ANP",
+     "description": "PHOSPHOAMINOPHOSPHONIC ACID-ADENYLATE ESTER"
+    }
+   ],
+   "primary_citation": {
+    "title": "Inward- and outward-facing X-ray crystal structures of homodimeric P-glycoprotein CmABCB1.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-018-08007-x",
+    "year": "2019"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "6g9x": {
   "ref": {
    "title": "Crystal structure of a MFS transporter at 2.54 Angstroem resolution",
@@ -67732,6 +67811,185 @@
     "chainID": "D",
     "type": "membrane spanning",
     "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6n2d": {
+  "ref": {
+   "title": "Bacillus PS3 ATP synthase membrane region",
+   "first_published": "2019-02-20",
+   "keywords": [
+    "HYDROLASE"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Guo, H.",
+    "Rubinstein, J.L."
+   ],
+   "resolution": 3.3,
+   "entities": [
+    {
+     "chains": "c0,c1,c2,c3,c4,c5,c6,c7,c8,c9",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P00845",
+       "key": "UniProt|P00845"
+      }
+     ],
+     "type": "Protein",
+     "description": "ATP synthase subunit c"
+    },
+    {
+     "chains": "a",
+     "refs": [],
+     "type": "Protein",
+     "description": "ATP synthase subunit a"
+    },
+    {
+     "chains": "b1,b2",
+     "refs": [],
+     "type": "Protein",
+     "description": "ATP synthase subunit b"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure of a bacterial ATP synthase.",
+    "journal": "Elife",
+    "DOI": "10.7554/eLife.43128",
+    "year": "2019"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "b2"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "b1"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "a"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "c0"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "c1"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "c3"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "c5"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "c6"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "c8"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "c9"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "b2",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "b1",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "a",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "c0",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "c1",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "c3",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "c5",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "c6",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "c8",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "c9",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
     "tm_beta": 0,
     "source": "screen"
    }
