@@ -64747,6 +64747,118 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "6c1p": {
+  "ref": {
+   "title": "HypoPP mutant",
+   "first_published": "2018-05-16",
+   "keywords": [
+    "Mutant",
+    "METAL TRANSPORT"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Catterall, W.A.",
+    "Zheng, N.",
+    "Jiang, D.",
+    "Gamal El-Din, T.M."
+   ],
+   "resolution": 2.9,
+   "entities": [
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A8EVM5",
+       "key": "UniProt|A8EVM5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Ion transport protein"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PO4",
+     "description": "PHOSPHATE ION"
+    },
+    {
+     "ligand_id": "PX4",
+     "description": "1,2-DIMYRISTOYL-SN-GLYCERO-3-PHOSPHOCHOLINE"
+    },
+    {
+     "ligand_id": "1N7",
+     "description": "CHAPSO"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for gating pore current in periodic paralysis.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-018-0120-4",
+    "year": "2018"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "6c9w": {
   "ref": {
    "title": "Crystal Structure of a ligand bound LacY/Nanobody Complex",
@@ -65626,6 +65738,85 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6d79": {
+  "ref": {
+   "title": "Structure of CysZ, a sulfate permease from Pseudomonas Fragi",
+   "first_published": "2018-05-16",
+   "keywords": [
+    "Membrane protein",
+    "sulfate translocation",
+    "prokaryotic cysteine biosynthesis",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Sanghai, Z.A.",
+    "Liu, Q.",
+    "Clarke, O.B.",
+    "Banerjee, S.",
+    "Rajashankar, K.R.",
+    "Hendrickson, W.A.",
+    "Mancia, F."
+   ],
+   "resolution": 3.501,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A266ZUX4",
+       "key": "UniProt|A0A266ZUX4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sulfate transporter CysZ"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure-based analysis of CysZ-mediated cellular uptake of sulfate.",
+    "journal": "Elife",
+    "DOI": "10.7554/eLife.27829",
+    "year": "2018"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
     "tm_beta": 0,
     "source": "screen"
    }
