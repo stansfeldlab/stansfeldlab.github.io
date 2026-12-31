@@ -9,7 +9,7 @@ R={'C':1.7,'N':1.55,'O':1.52,'S':1.8}
 def get(u):
     b=urllib.request.urlopen(u,timeout=240).read(); return (gzip.decompress(b) if b[:2]==b'\x1f\x8b' else b).decode('utf-8','replace')
 double={l.split('\t')[0] for l in open('tools/memprotmd-systems/lists/double.tsv') if l[:1]!='#'}
-T0=0.8; NA=72; ang=(np.arange(NA)+.5)*2*np.pi/NA
+T0=0.8; WAY=0.7; NA=72; ang=(np.arange(NA)+.5)*2*np.pi/NA
 STEROL={'CLR','Y01','CHD','ERG','LAN','CLL'}
 def kabsch(a,b):
     ca,cb=a.mean(0),b.mean(0); U,_,V=np.linalg.svd((a-ca).T@(b-cb)); d=np.sign(np.linalg.det(V.T@U.T)); Q=V.T@np.diag([1,1,d])@U.T
@@ -141,6 +141,21 @@ def look(pid):
                 for k in np.unique(w[:,2]):
                     y=w[w[:,2]==k]; j=np.argmax(c[tuple(y.T)]); cen[int(k)]=(gx[y[j,0]],gy[y[j,1]],c[tuple(y[j])])
                 found.append(cen);TT.append(T)
+        # a way through the middle of each kind of subunit, on MemPore's finer grid
+        segments(X,cache); kinds=set(); pore.STEP=.75
+        for sq,xq in cache['segs']:
+            inm=xq[np.abs(xq[:,2]-mid)<hc]
+            if len(inm)<80 or tuple(sq) in kinds: continue
+            kinds.add(tuple(sq)); own=np.linalg.norm(P[:,:2]-inm[:,:2].mean(0),axis=1)<32
+            w=pore.widest(P[own],np.array(E)[near][own],np.zeros((0,3)),[],hc,axis=inm[:,:2].mean(0),reach=10.)
+            if not w or w['min']<WAY: continue
+            cen={}
+            for (x,y,z),r0 in zip(w['path'],w['room']):
+                k=int(np.clip(round((z+hc)/1.5),0,len(zs)-1))
+                if k not in cen or r0>cen[k][2]: cen[k]=(x,y,r0)
+            if any(np.median([np.hypot(cen[q][0]-o[q][0],cen[q][1]-o[q][1])-max(2,.8*o[q][2]) for q in cen if q in o] or [9])<3 for o in found): continue
+            found.append(cen);TT.append(-1)
+        pore.STEP=1.0
         # symmetry: what one subunit has, look for at the same place in its copies
         nown=len(found)
         for cen in list(found):
@@ -192,15 +207,21 @@ def look(pid):
             out.append('RR %s LUM%d.%d %s'%(pid,gi+1,li+1,json.dumps(dict(T=TT[li],off=round(off,1),span=round(len(cen)/len(zs),2),prof=prof,built=int(npl),res=dict(res),nseg=len(seg)))))
         out.append('RR %s NLUM%d %d'%(pid,gi+1,len(found)))
     return out
-def copies(X,cache,path):
-    import difflib
+def segments(X,cache):
     if 'segs' not in cache:
         segs=[[]];prev=None
         for x,l in zip(X,cache['ca']):
             if not l: continue
             if prev is not None and (l[1]!=prev[1] or l[2]<prev[2]): segs.append([])
             segs[-1].append((l[0],x)); prev=l
-        cache['segs']=[([a for a,_ in g],np.array([x for _,x in g])) for g in segs if len(g)>15]
+        cut=[]
+        for g in segs:                       # copies run together as one chain: the shortest repeat of the sequence
+            q=[a for a,_ in g]; n=len(q); p=next((p for p in range(20,n//2+1) if n%p==0 and q[:n-p]==q[p:]),n)
+            cut+=[g[i:i+p] for i in range(0,n,p)]
+        cache['segs']=[([a for a,_ in g],np.array([x for _,x in g])) for g in cut if len(g)>15]
+def copies(X,cache,path):
+    import difflib
+    segments(X,cache)
     G=cache['segs']; d=[np.median(cKDTree(x).query(path)[0]) for _,x in G]; q=int(np.argmin(d)); sq,xq=G[q]
     for j,(sj,xj) in enumerate(G):
         if j==q: continue

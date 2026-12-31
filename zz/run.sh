@@ -1,1 +1,1 @@
-python3 zz/plug.py 9zd2 9zcz 9qsz 9qsy 9qsx 9vxw 8y8x 8y8w 8y8v 21sd 21sc 9cs5 8qpf 6b21 4nh2 3c1j 3c1i 3c1h 9i3k 9g4d 9g49 3q7k 3klz 3kcu 6oz6 6nsk 6nsj 6qd5 3ux4     7tv3 8fbb 35vc 8xx8 9vks 1yce 2zw3 6uzy 22wp 
+python3 zz/plug.py 9zd2 9zcz 9qsz 9qsy 9qsx 9vxw 8y8x 8y8w 8y8v 21sd 21sc 9cs5 8qpf 6b21 4nh2 3c1j 3c1i 3c1h 9i3k 9g4d 9g49 3q7k 3klz 3kcu 6oz6 6nsk 6nsj 6qd5 3ux4     7tv3 9wnd 22wp 8tmb 9v52 3qq2 8vlw 9eef 9wpg 7ojg 8zw8 9ex6 24pg 35uv 5nxn 9kzg 9zir 9vl3 5mdq 9luc 5xat 6ykm 8yx6 9i6d 4dbl 9tto 
