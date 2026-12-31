@@ -70,6 +70,10 @@ class T(unittest.TestCase):
         self.assertEqual(self.fill('GLU', [lipid(0, 0)], seen=seen)[1:], (0, 0))
         self.assertEqual(self.fill('GLU', [lipid(0, 0)], seen=[['PTY', [[50, 0, 40 + i] for i in range(12)]]])[1:], (-1, 12))
 
+    def test_a_plug_beside_cofactors_is_filled_only_where_lipid_is_seen(self):
+        self.assertEqual(self.fill('LEU', [], plug=False)[1], 0)
+        self.assertGreater(self.fill('LEU', [], plug=False, seen=[['PC1', [[0, 0, 40 + i] for i in range(12)]]])[1], 0)
+
     def test_rules(self):
         self.assertEqual(F.rules(['Structure of a potassium channel', 'Channel'], False, True), {'pore': True, 'plug': True})
         self.assertEqual(F.rules(['Structure of a potassium channel', 'Channel'], False, False)['pore'], False)

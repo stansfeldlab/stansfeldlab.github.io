@@ -10,7 +10,7 @@ water (MemPlug, .github/memprotmd/lumen.py), and then
 
 Lumens MemPlug cannot decide are left as they were built. So are pores in a protein that is not a channel, and pores that
 hold lipid or detergent in the deposited structure, as some closed channels do; and plugs in a protein with cofactors,
-which the system leaves out. look() finds these from the deposited structure, before the build. The usual coarse-grained equilibration follows, so nothing else
+which the system leaves out, unless the structure shows lipid in the plug itself. look() finds these from the deposited structure, before the build. The usual coarse-grained equilibration follows, so nothing else
 in the build changes. CCD2MD is not changed: `lumenfill.py --install` adds one line at the end of the installed
 Insane4MemPrO.py, which runs this file when LUMENFILL_RULES is set.
 
@@ -180,7 +180,7 @@ def change(prot, lipids, water, allowed, seen=()):
             did.append({'is': f['is'], 'r': round(f['r'], 1), 'at': [round(v, 1) for v in f['at']], 'mid': round(float(mid), 1), 'lipids': f['lipids'], 'seen': f['seen'], 'done': ''})
             if f['is'] == 'pore' and f['lipids'] and allowed['pore']:
                 did[-1]['done'] = 'left: lipid is seen in it' if kept else 'lipid beads turned into water'
-            if f['is'] == 'plug' and not f['lipids'] and f['r'] >= PLUG and allowed['plug']:
+            if f['is'] == 'plug' and not f['lipids'] and f['r'] >= PLUG and (allowed['plug'] or f['seen']):
                 n = max(1, round(np.pi * f['r'] ** 2 / AREA))
                 c = np.array(f['at'])
                 for way in (True, False):
