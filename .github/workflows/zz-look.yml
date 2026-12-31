@@ -12,15 +12,19 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v4
         with: { node-version: '22' }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Measure
+        run: |
+          pip install -q requests numpy
+          python3 zz/radial.py pdb_00005era || true
       - name: Render
         working-directory: tools/memprotmd-thumbnail
         run: |
           npm install --no-save --ignore-scripts playwright-core@1.57.0 >/dev/null
           curl -fsSL --retry 3 https://cdn.jsdelivr.net/npm/molstar@5.13.1/build/viewer/molstar.js -o molstar.js
-          for i in 38lk 2zw3; do
-            node render.mjs ccd2md:pdb_0000$i && mv pdb_0000$i-ccd2md-molstar.jpg full-$i.jpg
-            SLAB=14 node render.mjs ccd2md:pdb_0000$i && mv pdb_0000$i-ccd2md-molstar.jpg slab-$i.jpg
-          done
-          for f in full-38lk slab-38lk full-2zw3 slab-2zw3; do
+          node render.mjs ccd2md:pdb_00005era && mv pdb_00005era-ccd2md-molstar.jpg full-5era.jpg
+          SLAB=14 node render.mjs ccd2md:pdb_00005era && mv pdb_00005era-ccd2md-molstar.jpg slab-5era.jpg
+          for f in full-5era slab-5era; do
             [ -f "$f.jpg" ] && base64 -w 20000 "$f.jpg" | nl -ba -w1 -s'|' | sed "s|^|D\||; s|^D\|\([0-9]*\)\||D\|$f\|\1\||"
           done
