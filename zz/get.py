@@ -8,6 +8,6 @@ for n,px,q in [(x[0],360,82) for x in L['small']]+[(x,1000,88) for x in L['big']
     try: im=Image.open(io.BytesIO(urllib.request.urlopen(U%n,timeout=60).read())).convert('RGB')
     except Exception as e: print('RR missing',n,e); continue
     if px<1000: im=im.resize((px,px),Image.LANCZOS)
-    f=dict(map(tuple,L['small'])).get(n) if px<1000 else 0
+    f=0
     if f: im=im.rotate(180)
     out(n if px<1000 else 'B-'+n,im,q)
