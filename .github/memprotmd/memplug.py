@@ -41,7 +41,7 @@ import lumen  # noqa: E402
 import snapshot as S  # noqa: E402
 from residues import fetch  # noqa: E402
 
-VERSION = 1
+VERSION = 2      # 2: a channel's path keeps to its pore
 SIM = 'memprotmd/dppc/structures/web_vis.pdb'
 CIF = 'https://files.rcsb.org/download/%s.cif.gz'
 FIT = 3.0        # Å: median distance of the model's CA atoms from the deposited assembly's, laid on it
@@ -249,7 +249,7 @@ def make(text, cif, double=False, channel=False, way=True, needs=False):
     kind, same = {}, {'-1': '-1'}
     for n, (q, _) in enumerate(sets):
         same[str(n)] = kind.setdefault(tuple(q), str(n))
-    out, ways = {'lumens': [], 'channel': channel}, []
+    out, ways = {'lumens': [], 'channel': bool(channel)}, []
     for mid, half in bilayers(heads, up, double):
         z = lambda x: (x[0], x[1], x[2] - mid)      # noqa: E731
         near = [(e, z(x)) for e, x in solid if abs(x[2] - mid) < half + 5]

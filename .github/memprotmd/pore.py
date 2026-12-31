@@ -53,9 +53,9 @@ def enclosed(prot, gx, gy, z):
 LOWEST = -1.0            # Å: how far atoms may overlap the middle of a shut path before it counts as no path
 
 
-def widest(prot, prot_el, lip, lip_el, half, axis=None, reach=8.0):
-    """prot, lip: heavy atoms, with z from the bilayer centre. With axis (x, y), only points within
-    reach of it count, for the shut pore of a ring of subunits. Returns None when nothing connects the two sides, else
+def widest(prot, prot_el, lip, lip_el, half, axis=None, reach=8.0, lowest=LOWEST):
+    """prot, lip: heavy atoms, with z from the bilayer centre. With axis (x, y), or (x, y, dx, dy) for one that
+    leans by dx and dy for each Å of height, only points within reach of it count: the pore of a ring of subunits. Returns None when nothing connects the two sides, else
     {'min': radius, 'at': (x, y, z), 'z': heights, 'r': radii, 'path': points, 'room': the radius at each}."""
     inside = prot[np.abs(prot[:, 2]) < half + 3]
     if len(inside) < 100:
@@ -64,7 +64,10 @@ def widest(prot, prot_el, lip, lip_el, half, axis=None, reach=8.0):
     gx, gy, gz = np.arange(lo[0], hi[0], STEP), np.arange(lo[1], hi[1], STEP), np.arange(-half, half + STEP / 2, STEP)
     mask = np.stack([enclosed(inside, gx, gy, z) for z in gz], axis=2)
     if axis is not None:
-        mask &= (np.hypot(gx[:, None] - axis[0], gy[None, :] - axis[1]) < reach)[:, :, None]
+        x, y, dx, dy = (*axis, 0, 0)[:4]
+        off = np.hypot(gx[:, None, None] - x - dx * gz, gy[None, :, None] - y - dy * gz)
+        # the wide mouth of a pore can have no protein round it in the plane, but is still on its axis
+        mask = (mask | (off < 4)) & (off < reach)
     if not mask.any():
         return None
     P = np.argwhere(mask)
@@ -81,7 +84,7 @@ def widest(prot, prot_el, lip, lip_el, half, axis=None, reach=8.0):
         ends = np.intersect1d(np.unique(lab[:, :, 0]), np.unique(lab[:, :, -1]))
         ends = ends[ends > 0]
         return np.isin(lab, ends) if len(ends) else None
-    a, b = LOWEST, MAX_RADIUS
+    a, b = lowest, MAX_RADIUS
     if joined(a) is None:
         return None
     while b - a > 0.02:
