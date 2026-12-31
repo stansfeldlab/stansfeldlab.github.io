@@ -33,13 +33,14 @@ def read(t):
     return (np.array(pa), pe, pk, pn), (np.array(la).reshape(-1, 3), le, lk)
 
 def look(pid):
-    t = get(B % (pid, 'structure.pdb'))
+    meta = json.loads(get(B % (pid, 'metadata.json')))
+    t = get(B % (pid, meta['viewer']['path']))
     (pa, pe, pk, pn), (la, le, lk) = read(t)
     if not len(la):
         return print('RR', pid, 'no lipids read')
-    phos = la[[i for i, e in enumerate(le) if e == 'P']]
-    mid = float(np.median(phos[:, 2]))
-    half = max(19.0, float(np.abs(phos[:, 2] - mid).max()) + 5)
+    # the slab is the protein's own span, less 2 A at each end, so both ends of the grid lie inside the protein
+    mid = float((pa[:, 2].max() + pa[:, 2].min()) / 2)
+    half = max(12.0, float(pa[:, 2].max() - pa[:, 2].min()) / 2 - 2)
     z = lambda a: np.c_[a[:, 0], a[:, 1], a[:, 2] - mid]
     w = pore.widest(z(pa), pe, np.zeros((0, 3)), [], half)          # the protein's own pore
     with_lip = pore.widest(z(pa), pe, z(la), le, half)              # what the built system shows
