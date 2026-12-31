@@ -13,7 +13,7 @@ for d in sorted(glob.glob('dl/*/build-*')):
     ls=[l.rstrip('\n') for l in open(f[0],errors='replace') if l[:6] in('ATOM  ','HETATM')]
     prot,named,lip,h,up=M.read('\n'.join(ls))
     W=np.array([[float(l[30:38]),float(l[38:46]),float(l[46:54])] for l in ls if l[12:16].strip() in('OW','OH2')])
-    for mid,half in M.bilayers(h,up,i in('5era','8xh8')):
+    for mid,half in M.bilayers(h,up,i in('5era','8xh8','8xgf','7zxm')):
         z=lambda x:(x[0],x[1],x[2]-mid)
         for v in lumen.judge([(r,[(a,z(x)) for a,x in q]) for r,q in prot],[(n,p,a,z(x)) for n,p,a,x in lip],half,named)[0]:
             if v['is']=='narrow': continue
