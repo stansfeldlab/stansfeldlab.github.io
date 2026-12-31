@@ -84,6 +84,11 @@ on:
         type: boolean
         required: false
         default: false
+      lumens:
+        description: "Turn lipid in a channel's pore into water, and put lipid in an empty greasy plug, before the coarse-grained run (lumenfill.py)"
+        type: boolean
+        required: false
+        default: false
 permissions:
   contents: read
   actions: read
@@ -107,6 +112,7 @@ jobs:
             memprotmd/data/entries
             memprotmd/data/index.json
             memprotmd/data/entries.tsv
+            memprotmd/data/lumens
           sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v5
         with:
@@ -129,6 +135,7 @@ jobs:
           BARREL_IDS: ${{ inputs.barrel_ids }}
           ONLY: ${{ inputs.membranes == 'physiological' }}
           WEEKLY: ${{ inputs.weekly_run_id }}
+          LUMENS: ${{ inputs.lumens }}
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
@@ -139,6 +146,10 @@ jobs:
           for id in $ids; do [[ "$id" =~ ^[1-9][0-9a-z]{3}$ ]] || { echo "::error::invalid PDB ID $id"; exit 1; }; done
           [ "$(echo "$ids" | wc -l)" -le 20 ] || { echo "::error::at most 20 IDs per run"; exit 1; }
           mkdir -p plan
+          # what MemPlug says of each entry decides what may be changed: nothing where it has not been looked at yet
+          if [ "$LUMENS" = true ]; then
+            for id in $ids; do python3 -I tools/memprotmd-systems/lumenfill.py --rules "memprotmd/data/lumens/pdb_0000$id.json" > "plan/$id-lumens.json"; echo "$id lumens: $(cat "plan/$id-lumens.json")"; done
+          fi
           [ "$ONLY" != true ] || [ "$READY_SOURCE" = oxford ] || { echo "::error::membranes 'physiological' is for published entries: leave ready_source and weekly_run_id as they are"; exit 1; }
           if [ -n "$WEEKLY" ]; then       # the accepted poses: plan/pose/<id>/, with the weekly check's decision
             [[ "$WEEKLY" =~ ^[0-9]+$ ]] && [ "$READY_SOURCE" = cif ] || { echo "::error::weekly_run_id is a run number, with ready_source cif"; exit 1; }
@@ -277,6 +288,7 @@ jobs:
       MEMPRO_REF: ${{ inputs.mempro_ref }}
       ASSEMBLE: ${{ inputs.assemble_template }}
       OMP_NUM_THREADS: 4
+      LUMENS: ${{ inputs.lumens }}
       PYTHONUNBUFFERED: 1
     steps:
       # large systems filled the runner's disk, which ends the job without a log (10VS, 22QX, 22RE, 35FC): remove
@@ -299,6 +311,7 @@ jobs:
             tools/memprotmd-systems
             tools/memprotmd-ready
             tools/memprotmd-assemble
+            .github/memprotmd
 
       - uses: actions/download-artifact@v4
         with:
@@ -334,6 +347,7 @@ jobs:
           rm -f ~/.ssh/ccd2at
           python -I tools/memprotmd-systems/patch_cg2at_disulphides.py > patches.txt
           python -I tools/memprotmd-systems/patch_insane_solvent.py >> patches.txt
+          if [ "$LUMENS" = true ]; then pip install --quiet scipy; python -I tools/memprotmd-systems/lumenfill.py --install >> patches.txt; fi
           pip list 2>/dev/null | grep -iE '^(ccd2md|vermouth|mempro|memprod|cg2at-lite) ' | tee versions.txt
           tee -a versions.txt < patches.txt
           gmx --version 2>/dev/null | grep -m1 'GROMACS version' | tee -a versions.txt
@@ -386,6 +400,10 @@ jobs:
           BARREL=; [ "$MEMPRO_EXTRA" != "-mt 24" ] || BARREL=1
           echo "$ID: $(jq -r .residues prepare.json) residues, at most $LIMIT minutes an attempt"
           mem="-mem $(python -I "$GITHUB_WORKSPACE/tools/memprotmd-systems/membrane_args.py" "$MEMBRANE" $DOUBLE)"
+          if [ "$LUMENS" = true ]; then
+            export LUMENFILL_RULES; LUMENFILL_RULES=$(cat "$GITHUB_WORKSPACE/plan/$ID-lumens.json")
+            export LUMENFILL_PROTEIN="$PWD/$ID-prepared.pdb" LUMENFILL_REPORT="$PWD/lumenfill.json"
+          fi
           keep() { find . -mindepth 1 -maxdepth 1 ! -name "$ID-ready.pdb" ! -name "$ID-prepared.pdb" ! -name "$ID-deposited.cif" \
                      ! -name source.tsv ! -name prepare.json ! -name command.txt ! -name 'trial-*.log' ! -name 'sidecheck-*.json' \
                      ! -name 'crosscheck-*.json' ! -name 'posecheck-*.json' \
