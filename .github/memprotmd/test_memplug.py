@@ -85,6 +85,15 @@ class T(unittest.TestCase):
             self.assertEqual(copies, n)
             np.testing.assert_allclose(axis, (30, 40, math.tan(lean), 0), atol=0.01)
 
+    def test_the_wall_of_a_path(self):
+        way = np.array([[0.0, 0, z] for z in np.arange(-19, 19.5, 0.75)])
+        got = {}
+        for name in ('LEU', 'ASP'):
+            wall = S.lining(way, np.full(len(way), 5.0), ring(name)[0], 0.0)
+            got[name] = wall[len(wall) // 2]
+        self.assertAlmostEqual(got['LEU'], L.SCALE['single']['LEU'], 3)
+        self.assertAlmostEqual(got['ASP'], L.SCALE['single']['ASP'], 3)
+
     def test_which_channels_have_a_pore_in_each_subunit(self):
         for title, what in (('Structure of the human HCN1 channel', True), ('AQP1 water channel', 'subunit'), ('OmpF porin', 'subunit'), ('A sugar transporter', False)):
             self.assertEqual(S.is_channel({'title': title}), what, title)

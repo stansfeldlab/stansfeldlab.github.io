@@ -41,7 +41,7 @@ import lumen  # noqa: E402
 import snapshot as S  # noqa: E402
 from residues import fetch  # noqa: E402
 
-VERSION = 2      # 2: a channel's path keeps to its pore
+VERSION = 3      # 3: how greasy a path's wall is; 2: a channel's path keeps to its pore
 SIM = 'memprotmd/dppc/structures/web_vis.pdb'
 CIF = 'https://files.rcsb.org/download/%s.cif.gz'
 FIT = 3.0        # Å: median distance of the model's CA atoms from the deposited assembly's, laid on it
