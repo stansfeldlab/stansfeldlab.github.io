@@ -256,7 +256,8 @@ def judge(prot, lip, half, chain):
     kinds = {}
     for n in set(kin):
         of = [s for s, m in zip(scores, kin) if m == n and s]
-        kinds[n] = of and verdict({k: float(np.median([s[k] for s in of])) for k in of[0]})
+        # a neck that one copy has open is open enough to count for all of them
+        kinds[n] = of and verdict(dict({k: float(np.median([s[k] for s in of])) for k in of[0]}, min=max(s['min'] for s in of)))
     for cen, (wall, _), s, n in zip(found, lined, scores, kin):
         kind = kinds[n]
         if not kind or not s:
