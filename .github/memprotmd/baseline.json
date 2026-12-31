@@ -62789,6 +62789,101 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "5mzj": {
+  "ref": {
+   "title": "Crystal structure of stabilized A2A adenosine receptor A2AR-StaR2-bRIL in complex with theophylline at 2.0A resolution",
+   "first_published": "2017-07-26",
+   "keywords": [
+    "G-PROTEIN-COUPLED RECEPTOR",
+    "INTEGRAL THERMOSTABILIZING MUTATIONS",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Cheng, R.K.Y.",
+    "Segala, E.",
+    "Robertson, N.",
+    "Deflorian, F.",
+    "Dore, A.S.",
+    "Errey, J.C.",
+    "Fiez-Vandal, C.",
+    "Marshall, F.H.",
+    "Cooke, R.M."
+   ],
+   "resolution": 2.0,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABE7",
+       "key": "UniProt|P0ABE7"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P29274",
+       "key": "UniProt|P29274"
+      }
+     ],
+     "type": "Protein",
+     "description": "Adenosine receptor A2a,Soluble cytochrome b562,Adenosine receptor A2a"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    },
+    {
+     "ligand_id": "TEP",
+     "description": "THEOPHYLLINE"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "OLA",
+     "description": "OLEIC ACID"
+    },
+    {
+     "ligand_id": "OLC",
+     "description": "(2R)-2,3-dihydroxypropyl (9Z)-octadec-9-enoate"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structures of Human A1 and A2A Adenosine Receptors with Xanthines Reveal Determinants of Selectivity.",
+    "journal": "Structure",
+    "DOI": "10.1016/j.str.2017.06.012",
+    "year": "2017"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "5mzs": {
   "ref": {
    "title": "Crystal structure of the ferric enterobactin receptor (PfeA) mutant (R480A_Q482A) from Pseudomonas aeruginosa",
@@ -63598,6 +63693,104 @@
     "chainID": "E",
     "type": "membrane spanning",
     "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "5tud": {
+  "ref": {
+   "title": "Structural Insights into the Extracellular Recognition of the Human Serotonin 2B Receptor by an Antibody",
+   "first_published": "2017-07-26",
+   "keywords": [
+    "7-TM",
+    "GPCR",
+    "Fab",
+    "complex",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Ishchenko, A.",
+    "Wacker, D.",
+    "Kapoor, M.",
+    "Zhang, A.",
+    "Han, G.W.",
+    "Basu, S.",
+    "Boutet, S.",
+    "James, D.",
+    "Wang, D.",
+    "Weierstall, U.",
+    "Liu, W.",
+    "Katritch, V.",
+    "Stevens, R.C.",
+    "Cherezov, V."
+   ],
+   "resolution": 3.0,
+   "entities": [
+    {
+     "chains": "C,F",
+     "refs": [],
+     "type": "Protein",
+     "description": "Anti-5-HT2B Fab heavy chain"
+    },
+    {
+     "chains": "B,E",
+     "refs": [],
+     "type": "Protein",
+     "description": "Anti-5-HT2B Fab light chain"
+    },
+    {
+     "chains": "A,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABE7",
+       "key": "UniProt|P0ABE7"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P41595",
+       "key": "UniProt|P41595"
+      }
+     ],
+     "type": "Protein",
+     "description": "5-hydroxytryptamine receptor 2B,Soluble cytochrome b562 chimera"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ERM",
+     "description": "Ergotamine"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into the extracellular recognition of the human serotonin 2B receptor by an antibody.",
+    "journal": "Proc. Natl. Acad. Sci. U.S.A.",
+    "DOI": "10.1073/pnas.1700891114",
+    "year": "2017"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
     "tm_beta": 0,
     "source": "screen"
    }
