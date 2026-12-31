@@ -683,6 +683,13 @@ details.dl[open] > summary { border-color: var(--muted); }
 .bead-chip { min-width: 2rem; padding: 0.2rem 0.45rem; font: 700 0.8125rem var(--mono); color: var(--sc); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
 .bead-chip[aria-pressed="true"] { background: var(--sc); border-color: var(--sc); color: var(--surface); }
 .bead-key .key i { height: 10px; width: 10px; }
+.pore-key { display: block; max-width: 22rem; margin-top: 0.5rem; }
+.pk-bar { display: block; height: 10px; border-radius: 5px; margin-top: 0.25rem; }
+.pk-ticks { display: block; position: relative; height: 1.3em; }
+.pk-ticks span { position: absolute; transform: translateX(-50%); font-variant-numeric: tabular-nums; }
+.pk-ticks span:first-child { transform: none; }
+.pk-ticks span:last-child { transform: translateX(-100%); }
+.pk-note { display: block; }
 .lipid-key { margin-top: 0.35rem; }
 .lipid-key .key i { height: 10px; width: 10px; border-radius: 50%; }
 

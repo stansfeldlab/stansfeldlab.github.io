@@ -2773,15 +2773,54 @@
       copySiteCamera(pair,m.viewer,pair.viewer);
     } finally { pair.painting=false; }
   }
-  /* the permeation path as spheres, in HOLE's three bands (its blue and green are the helices and strands here): too narrow for water, for about one water, wider */
-  var PORE_COL = [[1.15, '#d1202f', 'narrower than water'], [2.3, '#f2790f', 'about one water wide'], [Infinity, '#b02a9c', 'wider']];
+  /* the permeation path as a smooth tube as wide as the path, coloured by its radius without steps: red is too narrow for
+     water (HOLE's 1.15 Å), orange about one water wide (to 2.3 Å), then yellow, green and purple. Shown as numbers in the key */
+  var PORE_COL = [[0, [165, 15, 21]], [1.15, [222, 45, 38]], [2.3, [253, 141, 60]], [4, [254, 217, 90]], [6, [102, 194, 140]], [9, [106, 61, 154]]];
+  function poreCol(r) {
+    var i = 1; while (i < PORE_COL.length - 1 && r > PORE_COL[i][0]) i++;
+    var a = PORE_COL[i - 1], b = PORE_COL[i], f = Math.max(0, Math.min(1, (r - a[0]) / (b[0] - a[0])));
+    return '#' + a[1].map(function (v, k) { return ('0' + Math.round(v + f * (b[1][k] - v)).toString(16)).slice(-2); }).join('');
+  }
+  function poreKey() {
+    var top = PORE_COL[PORE_COL.length - 1][0];
+    return ' <span class="pore-key" aria-label="Colours of the permeation path, by radius">Radius of the path (Å)<span class="pk-bar" style="background:linear-gradient(90deg,' + PORE_COL.map(function (c) { return poreCol(c[0]) + ' ' + (100 * c[0] / top).toFixed(1) + '%'; }).join(',') + ')"></span>' +
+      '<span class="pk-ticks">' + [0, 1.15, 2.3, 4, 6, 9].map(function (v) { return '<span style="left:' + (100 * v / top).toFixed(1) + '%">' + (v === top ? v + '+' : v) + '</span>'; }).join('') + '</span><span class="pk-note">Under 1.15 is too narrow for water; 1.15 to 2.3 takes about one.</span></span>';
+  }
+  /* rings round the path, 0.4 Å apart, joined into one surface */
+  function poreTube(way) {
+    var STEP = 0.4, N = 28, at = [], len = [0], i, k, out = { v: [], t: [], g: [], c: {}, tip: {} };
+    for (i = 1; i < way.length; i++) len.push(len[i - 1] + Math.hypot(way[i][0] - way[i - 1][0], way[i][1] - way[i - 1][1], way[i][2] - way[i - 1][2]));
+    var L = len[len.length - 1]; if (way.length < 3 || L < 3) return out;
+    for (var d = 0, n = 1; d <= L; d += STEP) { while (n < way.length - 1 && len[n] < d) n++; var f = (d - len[n - 1]) / (len[n] - len[n - 1] || 1); at.push([0, 1, 2, 3].map(function (q) { return way[n - 1][q] + f * (way[n][q] - way[n - 1][q]); })); }
+    function smooth(q, wide) {
+      return at.map(function (_, m) { var w = 0, x = 0; for (var o = Math.max(0, m - 12); o <= Math.min(at.length - 1, m + 12); o++) { var g = Math.exp(-0.5 * Math.pow((o - m) * STEP / wide, 2)); w += g; x += g * at[o][q]; } return x / w; });
+    }
+    var X = smooth(0, 1.6), Y = smooth(1, 1.6), Z = smooth(2, 1.6), R = smooth(3, 0.9).map(function (r, m) { return Math.max(0.25, Math.min(r, at[m][3] + 0.35)); });
+    function unit(a) { var l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; }
+    function cross(a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; }
+    var side = [1, 0, 0];
+    for (i = 0; i < at.length; i++) {
+      /* the wider the pore, the further along the path its direction is taken from, so that rings do not cross */
+      var w = Math.max(3, Math.round(R[i] / STEP)), a = Math.max(0, i - w), b = Math.min(at.length - 1, i + w), t = unit([X[b] - X[a], Y[b] - Y[a], Z[b] - Z[a]]), up = unit(cross(t, side));
+      side = cross(up, t);
+      for (k = 0; k < N; k++) { var h = 2 * Math.PI * k / N, c = R[i] * Math.cos(h), e = R[i] * Math.sin(h); out.v.push(X[i] + c * side[0] + e * up[0], Y[i] + c * side[1] + e * up[1], Z[i] + c * side[2] + e * up[2]); }
+      if (!i) continue;
+      out.c[i] = poreCol(at[i][3]); out.tip[i] = 'Permeation path: radius ' + at[i][3].toFixed(1) + ' Å';
+      for (k = 0; k < N; k++) { var p = (i - 1) * N + k, q = (i - 1) * N + (k + 1) % N; out.t.push(p, q, q + N, p, q + N, p + N); out.g.push(i, i); }
+    }
+    [0, at.length - 1].forEach(function (m) {            /* its two ends */
+      var o = out.v.length / 3; out.v.push(X[m], Y[m], Z[m]);
+      for (k = 0; k < N; k++) { var p = m * N + k, q = m * N + (k + 1) % N; if (m) out.t.push(o, p, q); else out.t.push(o, q, p); out.g.push(m || 1); }
+    });
+    return out;
+  }
   function poreScene() {
     var P = MOL.poreData, fl = isFlip(MOL.pdb); if (!P || !P.way || !MOL.pore || (MOL.src && MOL.src.rcsb) || MOL.site) return [];
-    return PORE_COL.map(function (c, i) {
-      var of = P.way.filter(function (q) { return q[3] < c[0] && (!i || q[3] >= PORE_COL[i - 1][0]); });
-      return of.length ? { kind: 'primitives', params: { color: c[1], opacity: 1 }, children: of.map(function (q) {
-        return { kind: 'primitive', params: { kind: 'ellipsoid', center: fl ? [-q[0], q[1], -q[2]] : [q[0], q[1], q[2]], radius: Math.max(0.2, q[3]), tooltip: 'Radius ' + q[3].toFixed(1) + ' Å' } }; }) } : null;
-    }).filter(Boolean);
+    var parts = [[]];            /* one for each membrane */
+    P.way.forEach(function (q, i) { if (i && Math.abs(q[2] - P.way[i - 1][2]) > 6) parts.push([]); parts[parts.length - 1].push(fl ? [-q[0], q[1], -q[2], q[3]] : q); });
+    var tubes = parts.map(poreTube).filter(function (t) { return t.t.length; });
+    return tubes.length ? [{ kind: 'primitives', params: { color: '#fd8d3c', opacity: 1 }, children: tubes.map(function (t) {
+      return { kind: 'primitive', params: { kind: 'mesh', vertices: t.v, indices: t.t, triangle_groups: t.g, group_colors: t.c, group_tooltips: t.tip } }; }) }] : [];
   }
   function conPal(g) { return PROPS['prop:' + g] ? PROPS['prop:' + g].cols : CON_PAL[g]; }
   function molTree(side) {
@@ -2931,7 +2970,7 @@
       else if (g) t.push('Protein coloured by the MemProtMD simulation\'s average occupancy within 6 Å, pale to strong.');
       if (cnote) t.push(cnote);
       n.textContent = t.join(' ');
-      if (poreScene().length) n.insertAdjacentHTML('beforeend', ' <span class="hlegend lipid-key" aria-label="Colours of the permeation path">' + PORE_COL.map(function (c) { return '<span class="key"><i style="--sc:' + c[1] + '"></i>' + c[2].charAt(0).toUpperCase() + c[2].slice(1) + '</span>'; }).join('') + '</span>');
+      if (poreScene().length) n.insertAdjacentHTML('beforeend', poreKey());
       if (g === 'subunit') n.insertAdjacentHTML('beforeend', subunitKey(MOL.src));
       if (sd.lipids && sd.lipids.length > 1 && MOL.mem < 2) n.insertAdjacentHTML('beforeend', lipidKey(sd));
       return;
