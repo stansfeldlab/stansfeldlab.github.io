@@ -62526,6 +62526,138 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "5guw": {
+  "ref": {
+   "title": "Complex of Cytochrome cd1 Nitrite Reductase and Nitric Oxide Reductase in Denitrification of Pseudomonas aeruginosa",
+   "first_published": "2017-08-16",
+   "keywords": [
+    "metal-binding",
+    "membrane protein"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Terasaka, E.",
+    "Sugimoto, H.",
+    "Shiro, Y.",
+    "Tosha, T."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "M,N",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P24474",
+       "key": "UniProt|P24474"
+      }
+     ],
+     "type": "Protein",
+     "description": "Nitrite reductase"
+    },
+    {
+     "chains": "B,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q59647",
+       "key": "UniProt|Q59647"
+      }
+     ],
+     "type": "Protein",
+     "description": "Nitric oxide reductase subunit B"
+    },
+    {
+     "chains": "A,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q59646",
+       "key": "UniProt|Q59646"
+      }
+     ],
+     "type": "Protein",
+     "description": "Nitric oxide reductase subunit C"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "10M",
+     "description": "decyl 4-O-alpha-D-glucopyranosyl-1-thio-beta-D-glucopyranoside"
+    },
+    {
+     "ligand_id": "HEM",
+     "description": "PROTOPORPHYRIN IX CONTAINING FE"
+    },
+    {
+     "ligand_id": "DHE",
+     "description": "HEME D"
+    },
+    {
+     "ligand_id": "O",
+     "description": "OXYGEN ATOM"
+    },
+    {
+     "ligand_id": "FE",
+     "description": "FE (III) ION"
+    },
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    },
+    {
+     "ligand_id": "HEC",
+     "description": "HEME C"
+    },
+    {
+     "ligand_id": "CL",
+     "description": "CHLORIDE ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Dynamics of nitric oxide controlled by protein complex in bacterial system",
+    "journal": "Proc. Natl. Acad. Sci. U.S.A.",
+    "DOI": "10.1073/pnas.1621301114",
+    "year": "2017"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "5kw2": {
   "ref": {
    "title": "The extra-helical binding site of GPR40 and the structural basis for allosteric agonism and incretin stimulation",
@@ -63090,6 +63222,170 @@
     "type": "membrane spanning",
     "tm_alpha": 0,
     "tm_beta": 22,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "5nj4": {
+  "ref": {
+   "title": "From macrocrystals to microcrystals: a strategy for membrane protein serial crystallography",
+   "first_published": "2017-08-16",
+   "keywords": [
+    "membrane photosynthetic wild-type XFEL",
+    "membrane protein"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Dods, R.",
+    "Baath, P.",
+    "Branden, G.",
+    "Neutze, R."
+   ],
+   "resolution": 2.4,
+   "entities": [
+    {
+     "chains": "M",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P06010",
+       "key": "UniProt|P06010"
+      }
+     ],
+     "type": "Protein",
+     "description": "Reaction center protein M chain"
+    },
+    {
+     "chains": "L",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P06009",
+       "key": "UniProt|P06009"
+      }
+     ],
+     "type": "Protein",
+     "description": "Reaction center protein L chain"
+    },
+    {
+     "chains": "H",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P06008",
+       "key": "UniProt|P06008"
+      }
+     ],
+     "type": "Protein",
+     "description": "Reaction center protein H chain"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P07173",
+       "key": "UniProt|P07173"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosynthetic reaction center cytochrome c subunit"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "HEC",
+     "description": "HEME C"
+    },
+    {
+     "ligand_id": "DGA",
+     "description": "DIACYL GLYCEROL"
+    },
+    {
+     "ligand_id": "SO4",
+     "description": "SULFATE ION"
+    },
+    {
+     "ligand_id": "LDA",
+     "description": "LAURYL DIMETHYLAMINE-N-OXIDE"
+    },
+    {
+     "ligand_id": "HTO",
+     "description": "HEPTANE-1,2,3-TRIOL"
+    },
+    {
+     "ligand_id": "BCB",
+     "description": "BACTERIOCHLOROPHYLL B"
+    },
+    {
+     "ligand_id": "BPB",
+     "description": "BACTERIOPHEOPHYTIN B"
+    },
+    {
+     "ligand_id": "FE2",
+     "description": "FE (II) ION"
+    },
+    {
+     "ligand_id": "MQ7",
+     "description": "MENAQUINONE-7"
+    },
+    {
+     "ligand_id": "NS5",
+     "description": "15-cis-1,2-dihydroneurosporene"
+    }
+   ],
+   "primary_citation": {
+    "title": "From Macrocrystals to Microcrystals: A Strategy for Membrane Protein Serial Crystallography.",
+    "journal": "Structure",
+    "DOI": "10.1016/j.str.2017.07.002",
+    "year": "2017"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "H"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "L"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "M"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "H",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "L",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "M",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
     "source": "screen"
    }
   ],
@@ -64209,6 +64505,75 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "5vn7": {
+  "ref": {
+   "title": "Structure of bacteriorhodopsin from crystals grown at 20 deg Celcius using GlyNCOC15+4 as an LCP host lipid",
+   "first_published": "2017-07-12",
+   "keywords": [
+    "Membrane protein",
+    "7TM",
+    "retinal protein"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Ishchenko, A.",
+    "Peng, L.",
+    "Zinovev, E.",
+    "Vlasov, A.",
+    "Lee, S.C.",
+    "Kuklin, A.",
+    "Mishin, A.",
+    "Borshchevskiy, V.",
+    "Zhang, Q.",
+    "Cherezov, V."
+   ],
+   "resolution": 2.7,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P02945",
+       "key": "UniProt|P02945"
+      }
+     ],
+     "type": "Protein",
+     "description": "Bacteriorhodopsin"
+    }
+   ],
+   "primary_citation": {
+    "title": "Chemically Stable Lipids for Membrane Protein Crystallization.",
+    "journal": "Cryst Growth Des",
+    "DOI": "10.1021/acs.cgd.7b00458",
+    "year": "2017"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "5vre": {
   "ref": {
    "title": "Crystal structure of a lysosomal potassium-selective channel TMEM175 homolog from Chamaesiphon Minutus",
@@ -64715,6 +65080,96 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "5x93": {
+  "ref": {
+   "title": "Human endothelin receptor type-B in complex with antagonist K-8794",
+   "first_published": "2017-08-16",
+   "keywords": [
+    "alpha helical",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Shihoya, W.",
+    "Nishizawa, T.",
+    "Yamashita, K.",
+    "Hirata, K.",
+    "Okuta, A.",
+    "Tani, K.",
+    "Fujiyoshi, Y.",
+    "Doi, T.",
+    "Nureki, O."
+   ],
+   "resolution": 2.2,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P00720",
+       "key": "UniProt|P00720"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P24530",
+       "key": "UniProt|P24530"
+      }
+     ],
+     "type": "Protein",
+     "description": "Endothelin B receptor,Endolysin,Endothelin B receptor"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "OLC",
+     "description": "(2R)-2,3-dihydroxypropyl (9Z)-octadec-9-enoate"
+    },
+    {
+     "ligand_id": "SO4",
+     "description": "SULFATE ION"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "K87",
+     "description": "3-[6-[(4-tert-butylphenyl)sulfonylamino]-5-(2-methoxyphenoxy)-2-pyrimidin-2-yl-pyrimidin-4-yl]oxy-N-(2,6-dimethylphenyl)propanamide"
+    }
+   ],
+   "primary_citation": {
+    "title": "X-ray structures of endothelin ETB receptor bound to clinical antagonist bosentan and its analog",
+    "journal": "Nat. Struct. Mol. Biol.",
+    "DOI": "10.1038/nsmb.3450",
+    "year": "2017"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
     "tm_beta": 0,
     "source": "screen"
    }
