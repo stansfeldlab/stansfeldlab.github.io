@@ -62904,6 +62904,86 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "6k1q": {
+  "ref": {
+   "title": "Human endothelin receptor type-B in complex with inverse agonist IRL2500",
+   "first_published": "2019-07-17",
+   "keywords": [
+    "alpha helical",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Nagiri, C.",
+    "Shihoya, W.",
+    "Nureki, O."
+   ],
+   "resolution": 2.7,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P00720",
+       "key": "UniProt|P00720"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P24530",
+       "key": "UniProt|P24530"
+      }
+     ],
+     "type": "Protein",
+     "description": "Endothelin B receptor,Endolysin,Endothelin B receptor"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "D2U",
+     "description": "(2~{S})-2-[[(2~{R})-2-[(3,5-dimethylphenyl)carbonyl-methyl-amino]-3-(4-phenylphenyl)propanoyl]amino]-3-(1~{H}-indol-3-yl)propanoic acid"
+    },
+    {
+     "ligand_id": "PO4",
+     "description": "PHOSPHATE ION"
+    },
+    {
+     "ligand_id": "OLC",
+     "description": "(2R)-2,3-dihydroxypropyl (9Z)-octadec-9-enoate"
+    }
+   ],
+   "primary_citation": {
+    "title": "Crystal structure of human endothelin ETBreceptor in complex with peptide inverse agonist IRL2500.",
+    "journal": "Commun Biol",
+    "DOI": "10.1038/s42003-019-0482-7",
+    "year": "2019"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "6k4j": {
   "ref": {
    "title": "Crystal Structure of the the CD9",
@@ -67954,6 +68034,312 @@
     "type": "membrane spanning",
     "tm_alpha": 0,
     "tm_beta": 16,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6rnj": {
+  "ref": {
+   "title": "TR-SMX closed state structure (0-5ms) of bacteriorhodopsin",
+   "first_published": "2019-07-17",
+   "keywords": [
+    "Retinal",
+    "time-resolved crystallography",
+    "serial crystallography",
+    "SMX",
+    "PROTON TRANSPORT"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Weinert, T.",
+    "Skopintsev, P.",
+    "James, D.",
+    "Kekilli, D.",
+    "Furrer, F.",
+    "Bruenle, S.",
+    "Mous, S.",
+    "Nogly, P.",
+    "Standfuss, J."
+   ],
+   "resolution": 2.6,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P02945",
+       "key": "UniProt|P02945"
+      }
+     ],
+     "type": "Protein",
+     "description": "Bacteriorhodopsin"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "RET",
+     "description": "RETINAL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Proton uptake mechanism in bacteriorhodopsin captured by serial synchrotron crystallography.",
+    "journal": "Science",
+    "DOI": "10.1126/science.aaw8634",
+    "year": "2019"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6rph": {
+  "ref": {
+   "title": "TR-SMX open state structure (10-15ms) of bacteriorhodopsin",
+   "first_published": "2019-07-17",
+   "keywords": [
+    "Retinal",
+    "time resolved crystallography",
+    "serial crystallography",
+    "SMX",
+    "PROTON TRANSPORT"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Weinert, T.",
+    "Skopintsev, P.",
+    "James, D.",
+    "Kekilli, D.",
+    "Furrer, A.",
+    "Bruenle, S.",
+    "Mous, S.",
+    "Nogly, P.",
+    "Standfuss, J."
+   ],
+   "resolution": 2.6,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P02945",
+       "key": "UniProt|P02945"
+      }
+     ],
+     "type": "Protein",
+     "description": "Bacteriorhodopsin"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "RET",
+     "description": "RETINAL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Proton uptake mechanism in bacteriorhodopsin captured by serial synchrotron crystallography.",
+    "journal": "Science",
+    "DOI": "10.1126/science.aaw8634",
+    "year": "2019"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6rqo": {
+  "ref": {
+   "title": "Steady-state-SMX activated state structure of bacteriorhodopsin",
+   "first_published": "2019-07-17",
+   "keywords": [
+    "retinal",
+    "serial crystallography",
+    "time-resolved crystallography",
+    "TR-SMX",
+    "PROTON TRANSPORT"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Weinert, T.",
+    "Skopintsev, P.",
+    "James, D.",
+    "Kekilli, D.",
+    "Furrer, A.",
+    "Bruenle, S.",
+    "Mous, S.",
+    "Nogly, P.",
+    "Standfuss, J."
+   ],
+   "resolution": 2.0,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P02945",
+       "key": "UniProt|P02945"
+      }
+     ],
+     "type": "Protein",
+     "description": "Bacteriorhodopsin"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "RET",
+     "description": "RETINAL"
+    }
+   ],
+   "primary_citation": {
+    "title": "Proton uptake mechanism in bacteriorhodopsin captured by serial synchrotron crystallography.",
+    "journal": "Science",
+    "DOI": "10.1126/science.aaw8634",
+    "year": "2019"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6rtf": {
+  "ref": {
+   "title": "Structure of murine Solute Carrier 26 family member A9 (Slc26a9) anion transporter in an intermediate state",
+   "first_published": "2019-07-24",
+   "keywords": [
+    "SLC26 family",
+    "anion transporter",
+    "membrane protein structure",
+    "transport mechanism",
+    "cryo-EM",
+    "single particle",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Sawicka, M.",
+    "Walter, J.D.",
+    "Dutzler, R."
+   ],
+   "resolution": 7.77,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8BU91",
+       "key": "UniProt|Q8BU91"
+      }
+     ],
+     "type": "Protein",
+     "description": "Solute carrier family 26 member 9,Solute carrier family 26 member 9"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-EM structures and functional characterization of murine Slc26a9 reveal mechanism of uncoupled chloride transport.",
+    "journal": "Elife",
+    "DOI": "10.7554/eLife.46986",
+    "year": "2019"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 14,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 14,
+    "tm_beta": 0,
     "source": "screen"
    }
   ],
