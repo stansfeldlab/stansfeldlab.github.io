@@ -62656,6 +62656,136 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "6hji": {
+  "ref": {
+   "title": "Xray structure of GLIC in complex with crotonate",
+   "first_published": "2019-09-18",
+   "keywords": [
+    "Pentameric Ligand-Gated Ion channel",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Fourati, Z.",
+    "Delarue, M."
+   ],
+   "resolution": 2.8,
+   "entities": [
+    {
+     "chains": "A,B,C,D,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q7NDN8",
+       "key": "UniProt|Q7NDN8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Proton-gated ion channel"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "BEO",
+     "description": "BUTENOIC ACID"
+    },
+    {
+     "ligand_id": "LMT",
+     "description": "DODECYL-BETA-D-MALTOSIDE"
+    },
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    },
+    {
+     "ligand_id": "CL",
+     "description": "CHLORIDE ION"
+    },
+    {
+     "ligand_id": "PLC",
+     "description": "DIUNDECYL PHOSPHATIDYL CHOLINE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural evidence for the binding of monocarboxylates and dicarboxylates at pharmacologically relevant extracellular sites of a pentameric ligand-gated ion channel.",
+    "journal": "Acta Crystallogr D Struct Biol",
+    "DOI": "10.1107/S205979832000772X",
+    "year": "2020"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "6jlf": {
   "ref": {
    "title": "Crystal structure of a bacterial Bestrophin homolog from Klebsiella pneumoniae D179A mutation - HR",
@@ -66733,6 +66863,99 @@
     "chainID": "B",
     "type": "membrane spanning",
     "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6r7l": {
+  "ref": {
+   "title": "Ribosome-bound SecYEG translocon in a nanodisc",
+   "first_published": "2019-08-07",
+   "keywords": [
+    "monomeric translocon",
+    "nanodisc",
+    "insertion intermediate",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Kater, L.",
+    "Beckmann, R.",
+    "Kedrov, A."
+   ],
+   "resolution": 6.0,
+   "entities": [
+    {
+     "chains": "Y",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0AGA2",
+       "key": "UniProt|P0AGA2"
+      }
+     ],
+     "type": "Protein",
+     "description": "Protein translocase subunit SecY"
+    },
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0AG96",
+       "key": "UniProt|P0AG96"
+      }
+     ],
+     "type": "Protein",
+     "description": "SecE,Protein translocase subunit SecE,Protein translocase subunit SecE,Protein translocase subunit SecE"
+    },
+    {
+     "chains": "G",
+     "refs": [],
+     "type": "Protein",
+     "description": "SecG"
+    }
+   ],
+   "primary_citation": {
+    "title": "Partially inserted nascent chain unzips the lateral gate of the Sec translocon.",
+    "journal": "Embo Rep.",
+    "DOI": "10.15252/embr.201948191",
+    "year": "2019"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "Y"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "Y",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
     "tm_beta": 0,
     "source": "screen"
    }
