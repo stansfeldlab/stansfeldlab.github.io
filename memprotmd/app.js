@@ -1974,13 +1974,13 @@
   /* the bilayer's phosphate planes and each lipid's mean phosphate height, and the protein's extent, from the
      system file */
   function sysGeom(t, lipids) {
-    var want = {}, P = {}, all = [], lx = [], px = [], py = [], pz = [];
+    var want = {}, P = {}, all = [], ly = [], px = [], py = [], pz = [];
     (lipids || []).forEach(function (n) { lipidNames(n, lipids).forEach(function (x) { want[x] = String(n).toUpperCase(); }); });
     t.split('\n').forEach(function (l) {
       if (l.slice(0, 4) !== 'ATOM' && l.slice(0, 6) !== 'HETATM') return;
       var res = l.substr(17, 4).trim(), atom = l.substr(12, 4).trim(), el = (l.substr(76, 2).trim() || atom.charAt(0)).toUpperCase();
       var x = +l.substr(30, 8), y = +l.substr(38, 8), z = +l.substr(46, 8);
-      if (want[res] && el === 'P') { (P[want[res]] = P[want[res]] || []).push(z); all.push(z); lx.push(x); }
+      if (want[res] && el === 'P') { (P[want[res]] = P[want[res]] || []).push(z); all.push(z); ly.push(y); }
       else if (atom === 'CA' && !want[res]) { px.push(x); py.push(y); pz.push(z); }
     });
     if (all.length < 4 || !px.length) return null;
@@ -1996,7 +1996,7 @@
     var by = {}; Object.keys(P).forEach(function (k) { by[k] = mean(P[k]); });
     /* for two membranes: the heights that bound the space between them (5% of the phosphates may stray into it) */
     var mid = (lo + up) / 2, sorted = all.slice().sort(function (p, q) { return p - q; }), k = sorted.filter(function (z) { return z <= mid; }).length;
-    return { gap: [sorted[Math.floor(k * 0.95)], sorted[k + Math.floor((sorted.length - k) * 0.05)]], right: Math.max.apply(null, px), edge: Math.max.apply(null, lx), up: up, lo: lo, mid: (lo + up) / 2, cx: mean(px), cy: mean(py), by: by,
+    return { gap: [sorted[Math.floor(k * 0.95)], sorted[k + Math.floor((sorted.length - k) * 0.05)]], right: Math.max.apply(null, px), front: Math.min.apply(null, ly) - 5, up: up, lo: lo, mid: (lo + up) / 2, cx: mean(px), cy: mean(py), by: by,
       top: Math.max(up, Math.max.apply(null, pz)), bottom: Math.min(lo, Math.min.apply(null, pz)) };
   }
   /* { upper, lower }: the compartments on the file's +z and -z sides, or null */
@@ -2826,15 +2826,16 @@
       /* centred over the protein, just beyond it or the head groups, whichever is further out; turned over with
          the entry as the structure is */
       var gm = cmp.geom, fl = isFlip(MOL.pdb), at = function (x, y, z) { return fl ? [-x, y, -z] : [x, y, z]; }, labels = [];
-      var ls = Math.max(4, Math.min(12, (gm.top - gm.bottom) / 14));   /* readable on a large complex as on a small barrel */
+      var ls = Math.max(4, Math.min(12, (gm.top - gm.bottom) / (cmp.middle ? 18 : 14)));   /* readable on a large complex as on a small barrel */
       if (cmp.upper) labels.push({ kind: 'primitive', params: { kind: 'label', text: cmp.upper, position: at(gm.cx, gm.cy, gm.top + ls * 1.5), label_size: ls } });
       if (cmp.lower) labels.push({ kind: 'primitive', params: { kind: 'label', text: cmp.lower, position: at(gm.cx, gm.cy, gm.bottom - ls * 1.5), label_size: ls } });
-      /* between two membranes: beside the protein where there is room for the word, else (junctional aquaporins) beside the lipids */
-      if (cmp.middle) {
-        var hw = cmp.middle.length * ls * 0.3, room = gm.gap[1] - gm.gap[0] > ls * 2;
-        labels.push({ kind: 'primitive', params: { kind: 'label', text: cmp.middle, position: at(gm.cx + (fl ? -1 : 1) * ((room ? gm.right : gm.edge) - gm.cx + ls + hw), gm.cy, (gm.gap[0] + gm.gap[1]) / 2), label_size: ls } });
-      }
       if (labels.length) top.push({ kind: 'primitives', params: { label_color: '#3d4554', label_opacity: 0.95 }, children: labels });
+      if (cmp.middle) {
+        /* between two membranes: beside a protein much taller than it is wide (the efflux pumps), else in front of it on white */
+        var tall = gm.top - gm.bottom > 5 * (gm.right - gm.cx), hw = cmp.middle.length * ls * 0.3, z = (gm.gap[0] + gm.gap[1]) / 2;
+        top.push({ kind: 'primitives', params: tall ? { label_color: '#3d4554', label_opacity: 0.95 } : { label_color: '#3d4554', label_background_color: '#ffffff' }, children: [{ kind: 'primitive',
+          params: { kind: 'label', text: cmp.middle, position: tall ? at(gm.cx + (fl ? -1 : 1) * (gm.right - gm.cx + ls + hw), gm.cy, z) : at(gm.cx, gm.front, z), label_size: ls } }] });
+      }
     }
     if(MOL.site && MOL.sites){
       kids.splice(kids.indexOf(prot)+1);
