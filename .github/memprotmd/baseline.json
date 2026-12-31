@@ -62526,6 +62526,81 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "6k4j": {
+  "ref": {
+   "title": "Crystal Structure of the the CD9",
+   "first_published": "2020-05-13",
+   "keywords": [
+    "membrane protein"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Umeda, R.",
+    "Nishizawa, T.",
+    "Sato, K.",
+    "Nureki, O."
+   ],
+   "resolution": 2.701,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P21926",
+       "key": "UniProt|P21926"
+      }
+     ],
+     "type": "Protein",
+     "description": "CD9 antigen"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NI",
+     "description": "NICKEL (II) ION"
+    },
+    {
+     "ligand_id": "OLC",
+     "description": "(2R)-2,3-dihydroxypropyl (9Z)-octadec-9-enoate"
+    },
+    {
+     "ligand_id": "PLM",
+     "description": "PALMITIC ACID"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into tetraspanin CD9 function.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-020-15459-7",
+    "year": "2020"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "6k6i": {
   "ref": {
    "title": "The crystal structure of light-driven cyanobacterial chloride importer from Mastigocladopsis repens",
@@ -62827,6 +62902,361 @@
    }
   ],
   "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6kls": {
+  "ref": {
+   "title": "Hyperthermophilic respiratory Complex III",
+   "first_published": "2020-05-13",
+   "keywords": [
+    "Respiratory chain",
+    "Complex III",
+    "Hyperthermophilic mechanism",
+    "OXIDOREDUCTASE"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Fei, S.",
+    "Hartmut, M.",
+    "Yun, Z.",
+    "Guohong, P.",
+    "Guoliang, Z.",
+    "Hui, Z.",
+    "Shuangbo, Z.",
+    "Xiaoyun, P.",
+    "Yan, Z."
+   ],
+   "resolution": 3.3,
+   "entities": [
+    {
+     "chains": "A,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O66460",
+       "key": "UniProt|O66460"
+      }
+     ],
+     "type": "Protein",
+     "description": "Rieske-I iron sulfur protein"
+    },
+    {
+     "chains": "C,F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O66458",
+       "key": "UniProt|O66458"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c"
+    },
+    {
+     "chains": "B,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O66459",
+       "key": "UniProt|O66459"
+      }
+     ],
+     "type": "Protein",
+     "description": "cytochrome b subunit"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "FES",
+     "description": "FE2/S2 (INORGANIC) CLUSTER"
+    },
+    {
+     "ligand_id": "HEM",
+     "description": "PROTOPORPHYRIN IX CONTAINING FE"
+    },
+    {
+     "ligand_id": "HEC",
+     "description": "HEME C"
+    },
+    {
+     "ligand_id": "PGV",
+     "description": "(1R)-2-{[{[(2S)-2,3-DIHYDROXYPROPYL]OXY}(HYDROXY)PHOSPHORYL]OXY}-1-[(PALMITOYLOXY)METHYL]ETHYL (11E)-OCTADEC-11-ENOATE"
+    },
+    {
+     "ligand_id": "DLX",
+     "description": "2-[(2~{E},6~{E},10~{Z},14~{Z},18~{Z},23~{R})-3,7,11,15,19,23,27-heptamethyloctacosa-2,6,10,14,18-pentaenyl]naphthalene-1,4-dione"
+    }
+   ],
+   "primary_citation": {
+    "title": "A 3.3 angstrom -Resolution Structure of Hyperthermophilic Respiratory Complex III Reveals the Mechanism of Its Thermal Stability.",
+    "journal": "Angew.Chem.Int.Ed.Engl.",
+    "DOI": "10.1002/anie.201911554",
+    "year": "2020"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6klv": {
+  "ref": {
+   "title": "Hyperthermophilic respiratory Complex III",
+   "first_published": "2020-05-13",
+   "keywords": [
+    "Respiratory chain",
+    "Complex III",
+    "Hyperthermophilic mechanism",
+    "OXIDOREDUCTASE",
+    "antimycin A"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Fei, S.",
+    "Hartmut, M.",
+    "Yun, Z.",
+    "Guohong, P.",
+    "Guoliang, Z.",
+    "Hui, Z.",
+    "Shuangbo, Z.",
+    "Xiaoyun, P.",
+    "Yan, Z."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "C,F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O66458",
+       "key": "UniProt|O66458"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome c"
+    },
+    {
+     "chains": "B,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O66459",
+       "key": "UniProt|O66459"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cytochrome b"
+    },
+    {
+     "chains": "A,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O66460",
+       "key": "UniProt|O66460"
+      }
+     ],
+     "type": "Protein",
+     "description": "Rieske-I iron sulfur protein"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "FES",
+     "description": "FE2/S2 (INORGANIC) CLUSTER"
+    },
+    {
+     "ligand_id": "HEM",
+     "description": "PROTOPORPHYRIN IX CONTAINING FE"
+    },
+    {
+     "ligand_id": "PGV",
+     "description": "(1R)-2-{[{[(2S)-2,3-DIHYDROXYPROPYL]OXY}(HYDROXY)PHOSPHORYL]OXY}-1-[(PALMITOYLOXY)METHYL]ETHYL (11E)-OCTADEC-11-ENOATE"
+    },
+    {
+     "ligand_id": "HEC",
+     "description": "HEME C"
+    },
+    {
+     "ligand_id": "AMY",
+     "description": "ANTIMYCIN"
+    },
+    {
+     "ligand_id": "DLX",
+     "description": "2-[(2~{E},6~{E},10~{Z},14~{Z},18~{Z},23~{R})-3,7,11,15,19,23,27-heptamethyloctacosa-2,6,10,14,18-pentaenyl]naphthalene-1,4-dione"
+    }
+   ],
+   "primary_citation": {
+    "title": "A 3.3 angstrom -Resolution Structure of Hyperthermophilic Respiratory Complex III Reveals the Mechanism of Its Thermal Stability.",
+    "journal": "Angew.Chem.Int.Ed.Engl.",
+    "DOI": "10.1002/anie.201911554",
+    "year": "2020"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -63176,6 +63606,141 @@
    }
   ],
   "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6ltn": {
+  "ref": {
+   "title": "cryo-EM structure of C-terminal truncated human Pannexin1",
+   "first_published": "2020-05-13",
+   "keywords": [
+    "hemichannel",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Mou, L.Q.",
+    "Ke, M.",
+    "Xiao, Q.J.",
+    "Wu, J.P.",
+    "Deng, D."
+   ],
+   "resolution": 3.1,
+   "entities": [
+    {
+     "chains": "A,B,C,D,E,F,G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q96RD7",
+       "key": "UniProt|Q96RD7"
+      }
+     ],
+     "type": "Protein",
+     "description": "Pannexin-1"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for gating mechanism of Pannexin 1 channel.",
+    "journal": "Cell Res.",
+    "DOI": "10.1038/s41422-020-0313-x",
+    "year": "2020"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "G"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "G",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -63911,6 +64476,93 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6s4m": {
+  "ref": {
+   "title": "Crystal structure of the human organic anion transporter MFSD10 (TETRAN)",
+   "first_published": "2020-05-13",
+   "keywords": [
+    "TRANSPORT PROTEIN",
+    "MEMBRANE TRANSPORTER",
+    "MFSD10",
+    "TETRAN",
+    "SLC22A32",
+    "AMTF1",
+    "STRUCTURAL GENOMICS CONSORTIUM",
+    "SGC"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Pascoa, T.C.",
+    "Pike, A.C.W.",
+    "Bushell, S.R.",
+    "Quigley, A.",
+    "Chu, A.",
+    "Mukhopadhyay, S.M.M.",
+    "Shrestha, L.",
+    "Venkaya, S.",
+    "Chalk, R.",
+    "Burgess-Brown, N.A.",
+    "Edwards, A.M.",
+    "Arrowsmith, C.H.",
+    "Bountra, C.",
+    "Carpenter, E.P.",
+    "Structural Genomics Consortium (SGC)"
+   ],
+   "resolution": 2.4,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q14728",
+       "key": "UniProt|Q14728"
+      }
+     ],
+     "type": "Protein",
+     "description": "Major facilitator superfamily domain-containing protein 10"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "OLC",
+     "description": "(2R)-2,3-dihydroxypropyl (9Z)-octadec-9-enoate"
+    },
+    {
+     "ligand_id": "CIT",
+     "description": "CITRIC ACID"
+    }
+   ],
+   "primary_citation": {
+    "title": "Crystal structure of the human organic anion transporter TETRAN (MFSD10)",
+    "journal": "To be published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -65304,6 +65956,81 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "6t1w": {
+  "ref": {
+   "title": "Structure of E. coli BamA in complex with lipoprotein RcsF",
+   "first_published": "2020-05-13",
+   "keywords": [
+    "beta barrel assembly",
+    "lipoprotein",
+    "stress response",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Letoquart, J.",
+    "Remaut, H.",
+    "Collet, J.F."
+   ],
+   "resolution": 3.79,
+   "entities": [
+    {
+     "chains": "C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P69411",
+       "key": "UniProt|P69411"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane lipoprotein RcsF"
+    },
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A940",
+       "key": "UniProt|P0A940"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein assembly factor BamA"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insight into the formation of lipoprotein-beta-barrel complexes.",
+    "journal": "Nat.Chem.Biol.",
+    "DOI": "10.1038/s41589-020-0575-0",
+    "year": "2020"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 16,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "6tko": {
   "ref": {
    "title": "Phosphorylated turkey beta1 adrenoceptor with bound agonist formoterol coupled to arrestin-2 in lipid nanodisc.",
@@ -65621,6 +66348,152 @@
    }
   ],
   "added": "2026-12-30",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6uju": {
+  "ref": {
+   "title": "Structure of the HIV-1 gp41 transmembrane domain and cytoplasmic tail (LLP2)",
+   "first_published": "2020-05-13",
+   "keywords": [
+    "Viral protein",
+    "Transmembrane domain",
+    "Cytoplasmic tail",
+    "Lipid bilayer",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "SOLUTION NMR",
+   "primary_authors": [
+    "Piai, A.",
+    "Fu, Q.",
+    "Cai, Y.",
+    "Ghantous, F.",
+    "Xiao, T.",
+    "Shaik, M.M.",
+    "Peng, H.",
+    "Rits-Volloch, S.",
+    "Liu, Z.",
+    "Chen, W.",
+    "Seaman, M.S.",
+    "Chen, B.",
+    "Chou, J.J."
+   ],
+   "entities": [
+    {
+     "chains": "A,B,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P04578",
+       "key": "UniProt|P04578"
+      }
+     ],
+     "type": "Protein",
+     "description": "Envelope glycoprotein GP41"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of transmembrane coupling of the HIV-1 envelope glycoprotein.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-020-16165-0",
+    "year": "2020"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6ujv": {
+  "ref": {
+   "title": "Model of the HIV-1 gp41 membrane-proximal external region, transmembrane domain and cytoplasmic tail (LLP2)",
+   "first_published": "2020-05-13",
+   "keywords": [
+    "Viral protein",
+    "Membrane-proximal external region",
+    "Transmembrane domain",
+    "Cytoplasmic tail",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "SOLUTION NMR",
+   "primary_authors": [
+    "Piai, A.",
+    "Fu, Q.",
+    "Cai, Y.",
+    "Ghantous, F.",
+    "Xiao, T.",
+    "Shaik, M.M.",
+    "Peng, H.",
+    "Rits-Volloch, S.",
+    "Liu, Z.",
+    "Chen, W.",
+    "Seaman, M.S.",
+    "Chen, B.",
+    "Chou, J.J."
+   ],
+   "entities": [
+    {
+     "chains": "A,B,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P04578",
+       "key": "UniProt|P04578"
+      }
+     ],
+     "type": "Protein",
+     "description": "Envelope glycoprotein GP41"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis of transmembrane coupling of the HIV-1 envelope glycoprotein.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-020-16165-0",
+    "year": "2020"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
   "datasets": {
    "mempro": "validated",
    "memprod": "validated",
@@ -66271,6 +67144,471 @@
     "type": "membrane spanning",
     "tm_alpha": 0,
     "tm_beta": 24,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6vp0": {
+  "ref": {
+   "title": "Human Diacylglycerol Acyltransferase 1 in complex with oleoyl-CoA",
+   "first_published": "2020-05-13",
+   "keywords": [
+    "diacylglycerol acyltransferase 1",
+    "MBOAT",
+    "oleoyl-CoA",
+    "ER",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Wang, L.",
+    "Qian, H.",
+    "Han, Y.",
+    "Nian, Y.",
+    "Ren, Z.",
+    "Zhang, H.",
+    "Hu, L.",
+    "Prasad, B.V.V.",
+    "Yan, N.",
+    "Zhou, M."
+   ],
+   "resolution": 3.1,
+   "entities": [
+    {
+     "chains": "C,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O75907",
+       "key": "UniProt|O75907"
+      }
+     ],
+     "type": "Protein",
+     "description": "Diacylglycerol O-acyltransferase 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "AV0",
+     "description": "Lauryl Maltose Neopentyl Glycol"
+    },
+    {
+     "ligand_id": "3VV",
+     "description": "S-{(3R,5R,9R)-1-[(2R,3S,4R,5R)-5-(6-amino-9H-purin-9-yl)-4-hydroxy-3-(phosphonooxy)tetrahydrofuran-2-yl]-3,5,9-trihydroxy-8,8-dimethyl-3,5-dioxido-10,14-dioxo-2,4,6-trioxa-11,15-diaza-3lambda~5~,5lambda~5~-diphosphaheptadecan-17-yl} (9Z)-octadec-9-enethioate (non-preferred name)"
+    },
+    {
+     "ligand_id": "P5S",
+     "description": "O-[(R)-{[(2R)-2,3-bis(octadecanoyloxy)propyl]oxy}(hydroxy)phosphoryl]-L-serine"
+    },
+    {
+     "ligand_id": "POV",
+     "description": "(2S)-3-(hexadecanoyloxy)-2-[(9Z)-octadec-9-enoyloxy]propyl 2-(trimethylammonio)ethyl phosphate"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure and mechanism of human diacylglycerol O-acyltransferase 1.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-020-2280-2",
+    "year": "2020"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 9,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 9,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6vum": {
+  "ref": {
+   "title": "Structure of nevanimibe-bound human tetrameric ACAT1",
+   "first_published": "2020-05-13",
+   "keywords": [
+    "cholesterol",
+    "cholesteryl ester",
+    "acyltransferase",
+    "MBOAT",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Li, X.",
+    "Long, T."
+   ],
+   "resolution": 3.67,
+   "entities": [
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P35610",
+       "key": "UniProt|P35610"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sterol O-acyltransferase 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "OLA",
+     "description": "OLEIC ACID"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "ROV",
+     "description": "nevanimibe"
+    },
+    {
+     "ligand_id": "COA",
+     "description": "COENZYME A"
+    },
+    {
+     "ligand_id": "3VV",
+     "description": "S-{(3R,5R,9R)-1-[(2R,3S,4R,5R)-5-(6-amino-9H-purin-9-yl)-4-hydroxy-3-(phosphonooxy)tetrahydrofuran-2-yl]-3,5,9-trihydroxy-8,8-dimethyl-3,5-dioxido-10,14-dioxo-2,4,6-trioxa-11,15-diaza-3lambda~5~,5lambda~5~-diphosphaheptadecan-17-yl} (9Z)-octadec-9-enethioate (non-preferred name)"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure of nevanimibe-bound tetrameric human ACAT1.",
+    "journal": "Nature",
+    "DOI": "10.1038/s41586-020-2295-8",
+    "year": "2020"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 8,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6vxf": {
+  "ref": {
+   "title": "Structure of apo-closed ABCG2",
+   "first_published": "2020-05-13",
+   "keywords": [
+    "ABCG2",
+    "BCRP",
+    "nanodisc",
+    "ABC transporter",
+    "TRANSLOCASE"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Orlando, B.J.",
+    "Maofu, L."
+   ],
+   "resolution": 3.5,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9UNQ0",
+       "key": "UniProt|Q9UNQ0"
+      }
+     ],
+     "type": "Protein",
+     "description": "Broad substrate specificity ATP-binding cassette transporter ABCG2"
+    }
+   ],
+   "primary_citation": {
+    "title": "ABCG2 transports anticancer drugs via a closed-to-open switch.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-020-16155-2",
+    "year": "2020"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6vxh": {
+  "ref": {
+   "title": "Structure of ABCG2 bound to imatinib",
+   "first_published": "2020-05-13",
+   "keywords": [
+    "ABCG2",
+    "ABC transporter",
+    "imatinib",
+    "TRANSLOCASE-TRANSLOCASE INHIBITOR complex"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Orlando, B.J.",
+    "Liao, M."
+   ],
+   "resolution": 4.0,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9UNQ0",
+       "key": "UniProt|Q9UNQ0"
+      }
+     ],
+     "type": "Protein",
+     "description": "Broad substrate specificity ATP-binding cassette transporter ABCG2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "STI",
+     "description": "4-(4-METHYL-PIPERAZIN-1-YLMETHYL)-N-[4-METHYL-3-(4-PYRIDIN-3-YL-PYRIMIDIN-2-YLAMINO)-PHENYL]-BENZAMIDE"
+    }
+   ],
+   "primary_citation": {
+    "title": "ABCG2 transports anticancer drugs via a closed-to-open switch.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-020-16155-2",
+    "year": "2020"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6vxi": {
+  "ref": {
+   "title": "Structure of ABCG2 bound to mitoxantrone",
+   "first_published": "2020-05-13",
+   "keywords": [
+    "ABCG2",
+    "ABC transporter",
+    "mitoxantrone",
+    "TRANSLOCASE"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Orlando, B.J.",
+    "Liao, M."
+   ],
+   "resolution": 3.7,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9UNQ0",
+       "key": "UniProt|Q9UNQ0"
+      }
+     ],
+     "type": "Protein",
+     "description": "Broad substrate specificity ATP-binding cassette transporter ABCG2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "MIX",
+     "description": "1,4-DIHYDROXY-5,8-BIS({2-[(2-HYDROXYETHYL)AMINO]ETHYL}AMINO)-9,10-ANTHRACENEDIONE"
+    }
+   ],
+   "primary_citation": {
+    "title": "ABCG2 transports anticancer drugs via a closed-to-open switch.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-020-16155-2",
+    "year": "2020"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
     "source": "screen"
    }
   ],
