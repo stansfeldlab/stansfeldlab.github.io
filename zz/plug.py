@@ -66,6 +66,9 @@ def look(pid):
         rn={Pi[i]:Pn[i] for i in range(len(Pi))}; W=sum(lining.values())
         kd=sum(KD[rn[k]]*v for k,v in lining.items())/max(W,1); chg=sum(v for k,v in lining.items() if rn[k] in('ARG','LYS','ASP','GLU'))/max(W,1)
         npl=0; frac=[]
+        cmp=collections.Counter()
+        for k,v in lining.items(): cmp[rn[k][:2]+rn[k][2]]+=v
+        out.append('RR %s LIN%d %s'%(pid,gi+1,json.dumps(cmp)))
         for m in mol:
             v=L[m]; k=np.round((v[:,2]-mid+hc)/1.5).astype(int); ok=(k>=0)&(k<len(zs))
             if ok.sum()<8: continue
