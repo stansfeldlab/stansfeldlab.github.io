@@ -380,7 +380,8 @@ def main(site, build, minutes=150.0, only=None, force=False):
     new = json.dumps({'version': VERSION, 'made': dict(sorted(made.items()))}, separators=(',', ':'))
     with open(os.path.join(base, 'filters.json'), 'w') as f:
         json.dump({'plug': plugs, 'dry': dry, 'pore': paths}, f, separators=(',', ':'))
-    if todo and len(todo) > late:
+    import pairs
+    if pairs.main(site) or (todo and len(todo) > late):
         open(os.path.join(build, 'changed'), 'w').close()
     with open(index, 'w') as f:
         f.write(new)
