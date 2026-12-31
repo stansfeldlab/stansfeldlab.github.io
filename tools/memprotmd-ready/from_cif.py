@@ -156,6 +156,33 @@ def assemble_copies(model, template, st):
     return built, report
 
 
+# Entries whose assembly 1 is built round the wrong axis of the crystal, its copies hardly touching. The copies are kept,
+# each moved by whole cells to where it packs against the others.
+REPACK = {'3M9I': 'aquaporin-0 octamer: the deposited operators turn the subunit about the 4-fold axis between tetramers, where the lipids are'}
+
+
+def repacked(model, cell, reach=8.0):
+    """(model, CA pairs under REACH A between its copies before and after) with each copy shifted by whole cells along a and b
+    to where it touches those already placed most, starting from the first."""
+    import numpy as np
+    from scipy.spatial import cKDTree
+    ca = [np.array([a.pos.tolist() for r in c for a in r if a.name == 'CA']) for c in model]
+    touch = lambda x, others: sum(cKDTree(x).count_neighbors(cKDTree(o), reach) for o in others)
+    total = lambda xs: sum(touch(xs[i], xs[i + 1:]) for i in range(len(xs)))
+    steps = [np.array(cell.orthogonalize(gemmi.Fractional(i, j, 0)).tolist()) for i in (0, -1, 1, -2, 2) for j in (0, -1, 1, -2, 2)]
+    done, left = {0: np.zeros(3)}, set(range(1, len(ca)))
+    while left:
+        near = [ca[k] + s for k, s in done.items()]
+        _, k, n = max(((touch(ca[k] + s, near), k, n) for k in left for n, s in enumerate(steps)), key=lambda t: (t[0], -t[1], -t[2]))
+        done[k] = steps[n]
+        left.discard(k)
+    for k, chain in enumerate(model):
+        for residue in chain:
+            for atom in residue:
+                atom.pos = gemmi.Position(*(np.array(atom.pos.tolist()) + done[k]))
+    return model, total(ca), total([ca[k] + done[k] for k in range(len(ca))])
+
+
 def structure_pdb(cif, out, which, assemble=None):
     st = gemmi.read_structure(cif)
     st.setup_entities()
@@ -173,7 +200,10 @@ def structure_pdb(cif, out, which, assemble=None):
     removed = partners(cif, model)
     chains = len(model)
     converted = standardise(model, parents(cif))
-    assembly_report = None
+    assembly_report = moved = None
+    if which == 'assembly' and st.name.upper() in REPACK:
+        model, before, after = repacked(model, st.cell)
+        moved = {'why': REPACK[st.name.upper()], 'ca_pairs_within_8A_between_copies': [int(before), int(after)]}
     if assemble:
         model, assembly_report = assemble_copies(model, assemble, st)
         chains = len(model)
@@ -182,7 +212,7 @@ def structure_pdb(cif, out, which, assemble=None):
     new.cell, new.spacegroup_hm = st.cell, st.spacegroup_hm
     new.add_model(model)
     new.write_pdb(out, gemmi.PdbWriteOptions(minimal=True))
-    return {'structure': which, 'assembly': name, 'chains': chains, 'built_from_template': assembly_report, 'segments': nseg, 'converted': converted, 'removed': removed,
+    return {'structure': which, 'assembly': name, 'chains': chains, 'built_from_template': assembly_report, 'repacked': moved, 'segments': nseg, 'converted': converted, 'removed': removed,
             'cif_entry': st.name}
 
 
