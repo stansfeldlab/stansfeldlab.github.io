@@ -570,7 +570,7 @@
       if (F.s === 'both' && !HAS.both[row[0]]) return false;
       if (F.l && !(HAS.lip[row[0]] && (F.l === 'any' || HAS.lip[row[0]] === F.l))) return false;
       if (F.c && HAS.shape[row[0]] !== F.c) return false;
-      if (F.p && !(F.p === 'plug' ? HAS.plug[row[0]] : HAS.pore[row[0]] && (F.p === 'any' || HAS.pore[row[0]] === F.p))) return false;
+      if (F.p && !(F.p === 'plug' ? HAS.plug[row[0]] : F.p === 'dry' ? HAS.dry[row[0]] : HAS.pore[row[0]] && (F.p === 'any' || HAS.pore[row[0]] === F.p))) return false;
       if (F.r && !(row[4] > 0 && row[4] <= F.r)) return false;
       var y = +String(row[5] || '').slice(0, 4);
       if (F.y0 && !(y >= F.y0)) return false;
@@ -596,7 +596,7 @@
   }
   /* data/snapshot/filters.json (snapshot.py): simulated entries that also have a CCD2MD system, entries built in
      physiological lipids (by membrane), permeation paths, and entries built in a curved membrane or in two */
-  var HAS = { both: {}, pore: {}, plug: {}, lip: {}, shape: {}, n: null };
+  var HAS = { both: {}, pore: {}, plug: {}, dry: {}, lip: {}, shape: {}, n: null };
   function loadHas() {
     if (!HAS.p) HAS.p = Promise.all([getJSON('data/snapshot/filters.json'), getJSON('data/lumens/filters.json').catch(function () { return null; })]).then(function (both) {
       var d = both[0], every = both[1];
@@ -604,6 +604,7 @@
       HAS.n = { sim: DB.pdb.length - Object.keys(PEND).length, both: 0, any: 0, lipany: 0 };
       (d.both || []).forEach(function (k) { if (byId[k] && !PEND[k]) { HAS.both[k] = 1; HAS.n.both++; } });
       Object.keys(d.pore || {}).forEach(function (w) { HAS.n[w] = 0; d.pore[w].forEach(function (k) { if (byId[k] && (every || PEND[k])) { HAS.pore[k] = w; HAS.n[w]++; HAS.n.any++; } }); });
+      HAS.n.dry = 0; (every && every.dry || []).forEach(function (k) { if (byId[k]) { HAS.dry[k] = 1; HAS.n.dry++; } });
       HAS.n.plug = 0; (every ? every.plug : []).forEach(function (k) { if (byId[k]) { HAS.plug[k] = 1; HAS.n.plug++; } });
       Object.keys(d.lipids || {}).forEach(function (w) { HAS.n[w] = 0; d.lipids[w].forEach(function (k) { if (byId[k]) { HAS.lip[k] = w; HAS.n[w]++; HAS.n.lipany++; } }); });
       Object.keys(d.shape || {}).forEach(function (w) { HAS.n[w] = 0; d.shape[w].forEach(function (k) { if (byId[k]) { HAS.shape[k] = w; HAS.n[w]++; } }); });
@@ -612,7 +613,7 @@
     return HAS.p;
   }
   var SHAPES = [['curved', 'Curved membrane'], ['double', 'Two membranes']];
-  var MEMB = [['sim', 'Simulated'], ['static', 'Static model (CCD2MD)'], ['both', 'Both']], LIPS = [['any', 'Physiological'], ['gram_negative_outer', 'Gram-negative outer membrane'], ['gram_negative_inner', 'Gram-negative inner membrane']], PATHS = [['any', 'Any'], ['wide', 'Wide enough for water'], ['closed', 'Closed'], ['plug', 'Lipid plug']];
+  var MEMB = [['sim', 'Simulated'], ['static', 'Static model (CCD2MD)'], ['both', 'Both']], LIPS = [['any', 'Physiological'], ['gram_negative_outer', 'Gram-negative outer membrane'], ['gram_negative_inner', 'Gram-negative inner membrane']], PATHS = [['any', 'Any'], ['wide', 'Wide enough for water'], ['closed', 'Closed'], ['dry', 'Hydrophobic gate'], ['plug', 'Lipid plug']];
   function pageSearch() {
     var on = {}, shown = 30; SOURCES.forEach(function (s) { on[s[0]] = true; });
     var Q = qsParse(route.query), years = [];
@@ -3500,9 +3501,16 @@
       (p.energy > 0 ? '<p class="small"><b>Needs checking.</b> MemPrO’s energy is above zero, so it found no pose where this structure clearly prefers the membrane.</p>' : '') +
       (p.beside ? '<p class="small muted">MemPrOD’s thickness is a prediction. Across 1,303 entries it ranks proteins much as the simulations do (rank correlation 0.66), but it understates how far they thin the membrane.</p>' : '') + '</section>';
   }
-  /* MemPlug's verdict on each space that crosses the membrane inside the protein (lumen.py) */
-  var LUMEN = { plug: ['Plug', 'greasy, with no polar ring to hold water: expect lipid'], pore: ['Pore', 'has a polar ring that suits water better than lipid'],
-    ask: ['Undecided', 'the two scales disagree'], narrow: ['Narrow path', 'too narrow for lipid'] };
+  /* MemPlug: the chance of lipid in each space that crosses the membrane inside the protein (lumen.py) */
+  function lumenName(x, channel) {
+    if (x.is === 'narrow') return ['Narrow path', 'too narrow for lipid'];
+    if (x.p == null) {           /* a record from before the chance was kept: CHANCE in lumen.py */
+      var a = Math.log(x.r / 5), c = x.core - 0.8; x.p = 1 / (1 + Math.exp(-(0.6621 + 1.013 * a + 1.3067 * c + 0.6016 * a * c + 0.28 * a * a - 1.084 * c * c)));
+    }
+    var own = channel && x.is === 'pore', like = 'chance of lipid about ' + Math.round(100 * x.p) + '%';
+    if (own && x.p > 0.4) return ['Pore', 'partly lined for water, but ' + like];
+    return x.p >= 0.6 ? ['Plug', like] : x.p <= 0.4 ? [channel ? 'Pore' : 'Water-lined space', like] : ['Could hold either', like];
+  }
   function snapPlug(d, pdb) {
     var L = d.lumens; if (!L) return '';
     var two = L.length > 1, rows = [], shown = [], sim = d.from === 'sim', here = sim ? ' inside at the end of the simulation' : ' inside in this model';
@@ -3516,25 +3524,25 @@
       part.forEach(function (x) {
         if (x.is === 'narrow' && !d.channel) return;       /* most proteins have gaps this narrow */
         shown.push(x);
-        var w = LUMEN[x.is], name = x.is === 'pore' && !d.channel ? 'Water-lined space' : w[0];
-        rows.push('<li><b>' + name + '</b>' + (x.n > 1 ? ' × ' + x.n : '') + (two ? ', in the ' + (i ? 'upper' : 'lower') + ' membrane' : '') + ': ' + w[1] + '.<br><span class="small muted">Mean radius ' + x.r.toFixed(1) + ' Å · core ' +
-          x.core.toFixed(2).replace('-', '−') + ' · most polar ring ' + x.ring.toFixed(2).replace('-', '−') + (x.is === 'narrow' ? '' : ' · ' + (x.lipids ? x.lipids + (x.lipids === 1 ? ' lipid' : ' lipids') : 'no lipid') + here) + '</span>' + (x.is === 'narrow' ? '' : seen(x)) + inside(x) + '</li>');
+        var w = lumenName(x, d.channel), name = w[0];
+        rows.push('<li><b>' + name + '</b>' + (x.n > 1 ? ' × ' + x.n : '') + (two ? ', in the ' + (i ? 'upper' : 'lower') + ' membrane' : '') + ': ' + w[1] + '.<br><span class="small muted">Mean radius ' + x.r.toFixed(1) + ' Å · lining ' +
+          x.core.toFixed(2).replace('-', '−') + (x.is === 'narrow' ? '' : ' · ' + (x.lipids ? x.lipids + (x.lipids === 1 ? ' lipid' : ' lipids') : 'no lipid') + here) + '</span>' + (x.is === 'narrow' ? '' : seen(x)) + inside(x) + '</li>');
       });
     });
     if (!rows.length) return '';
-    var stray = shown.some(function (x) { return x.is === 'pore' && x.lipids; }), empty = !sim && shown.some(function (x) { return x.is === 'plug' && !x.lipids; });
-    return '<section class="panel stack" id="plug-or-pore"><h2>Plug or pore?</h2><p>The spaces that cross the membrane inside this protein, and whether their lining suits lipid or water.</p>' +
+    var stray = shown.some(function (x) { return x.is === 'pore' && x.lipids && (d.channel || x.p < 0.6); }), empty = !sim && shown.some(function (x) { return x.p >= 0.6 && x.is === 'plug' && !x.lipids; });
+    return '<section class="panel stack" id="plug-or-pore"><h2>Plug or pore?</h2><p>The spaces that cross the membrane inside this protein, and the chance that each holds lipid.</p>' +
       '<ul class="stack">' + rows.join('') + '</ul>' +
       (stray ? '<p class="small">Lipid left in a pore is ignored when its permeation path is measured. Some channels do hold lipid there when they are closed.</p>' : '') +
-      (empty ? '<p class="small">A plug with no lipid in this model is probably missing some: the build does not fill closed spaces.</p>' : '') +
+      (empty ? '<p class="small">A plug with no lipid in this model is probably missing some.</p>' : '') +
       (d.cofactors ? '<p class="small">' + (sim ? 'The simulation' : 'The model') + ' leaves out this protein’s pigments, haems and other cofactors. They were put back from the deposited structure here, so the space they fill is not mistaken for a way through.</p>' : '') +
       (d.begins ? '<p class="small"><b>The lining may be incomplete.</b> The subunits of this structure start at residue ' + esc(String(d.begins)) + ', and in some channels the residues before that line the pore.</p>' : '') +
-      '<p class="small muted">MemPlug. Both scores come from MemProtMD’s own simulations: each amino acid’s contact with lipid tails against its contact with solvent, with glycine at 0 and higher values greasier. <i>Core</i> is the mean over the middle of the membrane. <i>Most polar ring</i> allows for depth, as lysine, for one, is much happier near the headgroups. A verdict is about the lining, not whether a channel is open, and it is a prediction: the narrow, greasy gates of some closed channels are taken for plugs.</p></section>';
+      '<p class="small muted">MemPlug. The chance rests on a space’s mean radius and on how greasy its lining is through the middle of the membrane (<i>lining</i>): each amino acid’s contact with lipid tails against solvent in MemProtMD’s simulations, glycine at 0 and greasier values higher. It is fitted to 2,124 such spaces in 648 proteins, in structures that show some lipid or detergent: was any seen in this one? On proteins left out of the fit, lipid was seen in 80% of those given over 60%, and 19% of those given under 40%. It says what would fit there, not whether a channel is open.</p></section>';
   }
   function snapPore(d, fl) {
     var P = d.pore; if (!P) return '';
     var S = 6, H = 0, pts = P.r.map(function (r, i) { return r == null ? null : [r, (P.z0 + i * P.dz) * (fl ? -1 : 1)]; }).filter(Boolean).sort(function (a, b) { return b[1] - a[1]; });
-    var zm = 21, mx = Math.min(16, Math.max(5, Math.max.apply(null, pts.map(function (q) { return q[0]; })))), cx = 60 + mx * S, W = cx + mx * S + 190; H = 2 * zm * S + 34;
+    var zm = Math.max(21, -P.z0 + 2), mx = Math.min(16, Math.max(5, Math.max.apply(null, pts.map(function (q) { return q[0]; })))), cx = 60 + mx * S, W = cx + mx * S + 190; H = 2 * zm * S + 34;
     function X(r) { return (cx + Math.max(-mx, Math.min(mx, r)) * S).toFixed(1); } function Y(z) { return (14 + (zm - z) * S).toFixed(1); }
     var at = P.at * (fl ? -1 : 1), t = (d.th && d.th.bulk_thickness || 40) / 2;
     /* its wall in colour, up the page */
@@ -3548,13 +3556,15 @@
       '<line x1="' + X(P.min) + '" x2="' + (cx + mx * S + 24) + '" y1="' + Y(at) + '" y2="' + Y(at) + '" stroke="var(--heat-pos)" stroke-dasharray="3 3"/><g font-size="12" fill="var(--ink)"><text x="' + (cx + mx * S + 28) + '" y="' + (+Y(at) + 4) + '" font-weight="700">' + P.min.toFixed(1) + ' Å radius</text>' +
       '<text x="' + (cx + mx * S + 28) + '" y="' + (+Y(at) + 20) + '" fill="var(--muted)">narrowest point</text></g></svg>';
     function where(z) { return Math.abs(z) < 1 ? 'at the membrane’s centre' : Math.abs(z).toFixed(0) + ' Å ' + (z > 0 ? 'above' : 'below') + ' the membrane’s centre'; }
-    var iz = Math.round((P.at - P.z0) / P.dz), greasy = P.wall && P.min >= 1.15 && P.min < 3 && P.wall[iz] > 0.6;
+    var D = P.dewet, dz = D && D.at != null ? where(D.at * (fl ? -1 : 1)) : '';
     var F = P.filter, size = P.min < 0.05 ? 'closes completely ' + where(at) : 'narrows to a radius of <b>' + P.min.toFixed(1) + ' Å</b>, ' + where(at);
     return '<section class="panel stack"><div class="head-row" style="margin:0"><h2>Permeation path</h2>' + (P.closed ? '<span class="tag">Closed</span>' : '') + '</div><p>' + (P.both ? 'The widest path across each membrane; the narrower is drawn here. It ' : 'The widest path from one side of the membrane to the other ') + size +
-      (P.closed ? ': too narrow for water (1.4 Å), so the channel looks closed in this structure' : P.min < 1.4 ? ', slightly too narrow for water (1.4 Å)' : ', wide enough for water (1.4 Å)') + '. Residues there: ' + esc(P.line.join(', ')) + '.' + (greasy ? ' The wall there is greasy, which can keep water out of a path that is wide enough for it: a possible hydrophobic gate.' : '') + '</p>' +
+      (P.closed ? ': too narrow for water (1.4 Å), so the channel looks closed in this structure' : P.min < 1.4 ? ', slightly too narrow for water (1.4 Å)' : ', wide enough for water (1.4 Å)') + '. Residues there: ' + esc(P.line.join(', ')) + '.</p>' +
       (F ? '<p>Its selectivity filter, ' + where(F.at * (fl ? -1 : 1)) + ', has a radius of ' + F.min.toFixed(1) + ' Å. Ions shed water to pass a filter, so it is not counted when judging whether the channel is open.</p>' : '') +
+      (D ? '<p>' + (D.dry ? '<b>Water is predicted to be kept out</b>, by a narrow, greasy stretch ' + dz + ': ' + esc(D.line.join(', ')) + '.' : '<b>No hydrophobic gate is predicted</b>' + (P.closed ? ', though the path is too narrow in this structure.' : '.')) +
+        ' <span class="muted">Score ' + D.score.toFixed(2) + '; over 0.55 predicts a barrier to water (<a href="https://doi.org/10.1073/pnas.1902702116" target="_blank" rel="noopener">Rao et al., 2019</a>).</span></p>' : '') +
       (P.way ? '<div class="btns"><button type="button" class="btn ghost" id="pore-3d">Show in 3D</button></div>' : '') + '<div class="scroll">' + h + '</div>' + (wall ? '<p class="small muted">' + poreKey('wall') + '</p>' : '') +
-      '<p class="small muted">MemPore. ' + (d.channel ? 'In a channel built from a ring of subunits the path keeps to the axis they turn about, not the gaps beside the pore; where each subunit has its own pore, one of them is shown. ' : '') + 'Depth in Å from the membrane’s centre, up the page. ' + (d.from ? 'Measured in ' + (d.from === 'sim' ? 'the last frame of the simulation' : 'the starting snapshot') + (d.cofactors ? ' with its cofactors put back, but no other ligands or ions' : ' with no ligands or ions') : 'Measured in the starting snapshot with no ligands, ions or cofactors') + ', so a space that one of them fills can look open. Side chains are as built, and a water-repelling stretch can stop water even where it would fit. The approach is that of <a href="https://doi.org/10.1016/S0263-7855(97)00009-X" target="_blank" rel="noopener">HOLE</a> (Smart et al., 1996), with HOLE’s atomic radii, but our own code searches a grid for the widest path and gives the largest sphere that fits at each depth. It matches HOLE to within a few hundredths of an ångström on most open channels; please cite HOLE with MemProtMD when you use it. Showing the path as a surface coloured by its wall follows <a href="https://doi.org/10.1016/j.jmb.2019.06.003" target="_blank" rel="noopener">CHAP</a> (Klesse et al., 2019), here with MemProtMD’s own scale.</p></section>';
+      '<p class="small muted">MemPore. ' + (d.channel ? 'In a channel built from a ring of subunits the path keeps to the axis they turn about, not the gaps beside the pore; where each subunit has its own pore, one of them is shown. ' : '') + 'Depth in Å from the membrane’s centre, up the page. ' + (d.from ? 'Measured in ' + (d.from === 'sim' ? 'the last frame of the simulation' : 'the starting snapshot') + (d.cofactors ? ' with its cofactors put back, but no other ligands or ions' : ' with no ligands or ions') : 'Measured in the starting snapshot with no ligands, ions or cofactors') + ', so a space that one of them fills can look open. Side chains are as built, and a water-repelling stretch can stop water even where it would fit. The approach is that of <a href="https://doi.org/10.1016/S0263-7855(97)00009-X" target="_blank" rel="noopener">HOLE</a> (Smart et al., 1996), with HOLE’s atomic radii, but our own code searches a grid for the widest path and gives the largest sphere that fits at each depth. It matches HOLE to within a few hundredths of an ångström on most open channels; please cite HOLE with MemProtMD when you use it. Showing the path as a surface coloured by its wall, and the prediction of whether water is kept out, follow <a href="https://doi.org/10.1016/j.jmb.2019.06.003" target="_blank" rel="noopener">CHAP</a> (Klesse et al., 2019), with MemProtMD’s own scale for the colours and the original scale for the prediction. On 163 channels whose water was simulated for that work, it agrees with the simulation for 86%.</p></section>';
   }
   /* the density of each chain's residues across the bilayer, as the simulations' records hold it */
   function snapProf(d) {

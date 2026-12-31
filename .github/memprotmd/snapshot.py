@@ -57,6 +57,7 @@ from align import tm_spans  # noqa: E402  (the site's own rules for membrane ele
 from residues import fetch  # noqa: E402
 import pore  # noqa: E402
 import lumen  # noqa: E402
+import dewet  # noqa: E402
 sys.path.insert(0, os.path.join(HERE, '..', '..', 'tools', 'memprotmd-weekly'))
 import curved  # noqa: E402
 
@@ -355,7 +356,8 @@ def way_through(prot, lip, mid, cid, num, same, tm, channel, plugs=()):
     parts = (at, [n.lstrip('0123456789')[0] for _, a in prot for n, _ in a],
              np.array([(x[0], x[1], x[2] - mid) for *_, x in lip]), [a[2][0] for a in lip], 19.0)
     if channel:
-        w = channel_way(prot, parts, owner, mid, cid, same, tm, channel, plugs)
+        # the gates of some channels are at the membrane's edge or just past it (KcsA's is), so go on a little
+        w = channel_way(prot, (*parts[:4], 26.0), owner, mid, cid, same, tm, channel, plugs) or channel_way(prot, parts, owner, mid, cid, same, tm, channel, plugs)
     else:
         w = pore.widest(*parts)
     if not w:
@@ -389,6 +391,18 @@ def way_through(prot, lip, mid, cid, num, same, tm, channel, plugs=()):
                 'r': [None if v is None else round(max(0.0, v), 1) for v in w['r']],
                 'way': [[round(float(v), 1) for v in (way[i][0], way[i][1], way[i][2] + mid, max(0, room[i]))] for i in beads],
                 'line': ['%s %s' % (a.capitalize(), n) for a, n in list(beside)[:8]]})
+    if channel:                    # would it dry out, wide enough or not
+        z = filter_heights(prot, mid, cid)
+        res = []
+        for i, (r, a) in enumerate(prot):
+            x = [v for n, v in a if n.lstrip('0123456789')[:1] != 'H']
+            if 'CA' in dict(a) and abs(dict(a)['CA'][2] - mid) < 32:
+                res.append((i, lumen.SCALE['same'].get(r, r), np.subtract(dict(a)['CA'], (0, 0, mid)), np.mean(x, axis=0) - (0, 0, mid)))
+        dry = dewet.predict(way, room, [r[1:] for r in res], z and (z[0] - 1.5, z[1] + 1.5))
+        if dry:
+            at_ = [res[i][0] for i in dry['at']]
+            out['dewet'] = {'score': dry['score'], 'dry': bool(dry['dry']), 'n': dry['n'], 'line': list(dict.fromkeys('%s %s' % (prot[i][0].capitalize(), num[i]) for i in at_))[:12],
+                            'at': None if not at_ else round(float(np.mean([dict(prot[i][1])['CA'][2] - mid for i in at_])), 1)}
     if wall is not None:           # by height, as 'r', and for each sphere of the 3D view
         out['wall'] = [round(float(wall[np.abs(way[:, 2] - z).argmin()]), 2) for z in w['z']]
         for b, i in zip(out['way'], beads):
@@ -558,8 +572,10 @@ def filter_heights(prot, mid, cid):
 
 CHANNEL = re.compile(r'\bchannels?\b|aquaporin|aquaglyceroporin|\w*porin\b|connexin|innexin|pannexin|calcium homeostasis modulator|ryanodine receptor|'
                      r'acetylcholine receptor subunit|\bnachr\b|gamma-aminobutyric acid (type a )?receptor|gaba\(?a\)?r?\b|glycine receptor|glutamate receptor|'
-                     r'\bp2x|purinoceptor|bestrophin|otopetrin|piezo|mechanosensitive|volume-regulated|\bryr\d|\btrp[acmvp]', re.I)
-NOT_CHANNEL = re.compile(r'metabotropic|muscarinic|channel(ing|ling| blocker| inhibitor)|atpase|g protein|g-protein', re.I)
+                     r'\bp2x|purinoceptor|bestrophin|otopetrin|piezo|mechanosensitive|volume-regulated|\bryr\d|\btrp([acmvp]|ml)|\b(glic|elic|glucl|glyr)\b|\bglu[ank]\d|'
+                     r'\bnmda|\bampa(r| receptor)|nicotinic|acetylcholine receptor pore|5-ht3|\bslo\d|\bnav(\d|ab|ms|ae|rh|pas)|\bcav\d|\bkv\d|\bkir\d|\bk2p|\bkcs?a\b|'
+                     r'\bmsc[lskm]\b|\bpkd2|polycystin|influenza a m2|\bm2 (tm domain|proton|protein)|\bcftr\b|cystic fibrosis transmembrane|calcium uniporter|\bhcn\d|\beag\d|\basic\d', re.I)
+NOT_CHANNEL = re.compile(r'metabotropic|muscarinic|channel(ing|ling)|atpase|\bg[ -]protein(?![ -](gated|activated))', re.I)
 
 
 # families whose subunits each have a pore of their own
@@ -571,8 +587,9 @@ def is_channel(ref):
     """Whether the entry's title or its membrane chains' names say it is a channel: 'subunit' where each subunit has a pore."""
     chains = {c.get('chainID') for c in ref.get('sim_chains_meta') or []}
     names = [e.get('description') or '' for e in ref.get('entities') or [] if not chains or chains & set(str(e.get('chains') or '').split(','))]
-    text = ' | '.join([ref.get('title') or ''] + names)
-    if not CHANNEL.search(text) or NOT_CHANNEL.search(text):
+    said = ' | '.join([ref.get('title') or '', ref.get('subtitle') or ''] + [n for n in names if isinstance(n, str)])
+    text = ' | '.join([said] + [k for k in ref.get('keywords') or [] if isinstance(k, str)])
+    if not CHANNEL.search(text) or NOT_CHANNEL.search(said):
         return False
     return 'subunit' if SUBUNIT.search(text) else True
 

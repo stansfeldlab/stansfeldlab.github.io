@@ -8,6 +8,7 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import lumen as L  # noqa: E402
+import dewet as D  # noqa: E402
 import memplug as M  # noqa: E402
 import snapshot as S  # noqa: E402
 
@@ -50,6 +51,13 @@ class T(unittest.TestCase):
     def test_one_polar_ring_is_enough(self):
         prot, chain = ring(lambda i: 'ASP' if 12 <= i <= 17 else 'LEU')
         self.assertEqual([f['is'] for f in middle(L.judge(prot, LIPID, 20.0, chain)[0])], ['pore'])
+
+    def test_the_chance_of_lipid(self):
+        self.assertGreater(L.chance(8, 1.0), 0.75)
+        self.assertLess(L.chance(6, -0.5), 0.1)
+        self.assertLess(L.chance(3, 0.5), L.chance(8, 0.5))
+        prot, chain = ring('LEU')
+        self.assertGreater(L.together(L.judge(prot, LIPID, 20.0, chain)[0])[0]['p'], 0.6)
 
     def test_a_cofactor_fills_its_space(self):
         prot, chain = ring('LEU')
@@ -94,8 +102,18 @@ class T(unittest.TestCase):
         self.assertAlmostEqual(got['LEU'], L.SCALE['single']['LEU'], 3)
         self.assertAlmostEqual(got['ASP'], L.SCALE['single']['ASP'], 3)
 
+    def test_the_dewetting_heuristic(self):
+        # narrow and greasy is inside the contour, wide or water-loving is not
+        s, dry = D.score([0.3, 0.3, -0.4], [0.2, 0.55, 0.2])
+        self.assertEqual(dry.tolist(), [True, False, False])
+        self.assertAlmostEqual(s, 0.2, 2)
+        way = np.array([[0.0, 0, z] for z in np.arange(-19, 19.5, 0.75)])
+        for name, radius, says in (('LEU', 2.5, True), ('LEU', 6.0, False), ('ASP', 2.5, False)):
+            got = D.predict(way, np.full(len(way), radius), [(r, np.array(dict(a)['CA']), np.mean([x for _, x in a], axis=0)) for r, a in ring(name, radius=9.0)[0]])
+            self.assertEqual(got['dry'], says, (name, radius))
+
     def test_which_channels_have_a_pore_in_each_subunit(self):
-        for title, what in (('Structure of the human HCN1 channel', True), ('AQP1 water channel', 'subunit'), ('OmpF porin', 'subunit'), ('A sugar transporter', False)):
+        for title, what in (('Structure of the human HCN1 channel', True), ('AQP1 water channel', 'subunit'), ('OmpF porin', 'subunit'), ('G protein-gated inward rectifier K+ channel GIRK2', True), ('GLIC in complex with DHA', True), ('GPCR-G protein complex', False), ('Channel-forming signaling protein', True), ('A sugar transporter', False)):
             self.assertEqual(S.is_channel({'title': title}), what, title)
 
     def test_what_counts_as_a_cofactor(self):
