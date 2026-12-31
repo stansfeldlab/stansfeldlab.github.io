@@ -62526,6 +62526,138 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "5guw": {
+  "ref": {
+   "title": "Complex of Cytochrome cd1 Nitrite Reductase and Nitric Oxide Reductase in Denitrification of Pseudomonas aeruginosa",
+   "first_published": "2017-08-16",
+   "keywords": [
+    "metal-binding",
+    "membrane protein"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Terasaka, E.",
+    "Sugimoto, H.",
+    "Shiro, Y.",
+    "Tosha, T."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "M,N",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P24474",
+       "key": "UniProt|P24474"
+      }
+     ],
+     "type": "Protein",
+     "description": "Nitrite reductase"
+    },
+    {
+     "chains": "B,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q59647",
+       "key": "UniProt|Q59647"
+      }
+     ],
+     "type": "Protein",
+     "description": "Nitric oxide reductase subunit B"
+    },
+    {
+     "chains": "A,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q59646",
+       "key": "UniProt|Q59646"
+      }
+     ],
+     "type": "Protein",
+     "description": "Nitric oxide reductase subunit C"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "HEC",
+     "description": "HEME C"
+    },
+    {
+     "ligand_id": "O",
+     "description": "OXYGEN ATOM"
+    },
+    {
+     "ligand_id": "FE",
+     "description": "FE (III) ION"
+    },
+    {
+     "ligand_id": "HEM",
+     "description": "PROTOPORPHYRIN IX CONTAINING FE"
+    },
+    {
+     "ligand_id": "10M",
+     "description": "decyl 4-O-alpha-D-glucopyranosyl-1-thio-beta-D-glucopyranoside"
+    },
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    },
+    {
+     "ligand_id": "CL",
+     "description": "CHLORIDE ION"
+    },
+    {
+     "ligand_id": "DHE",
+     "description": "HEME D"
+    }
+   ],
+   "primary_citation": {
+    "title": "Dynamics of nitric oxide controlled by protein complex in bacterial system",
+    "journal": "Proc. Natl. Acad. Sci. U.S.A.",
+    "DOI": "10.1073/pnas.1621301114",
+    "year": "2017"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "5kw2": {
   "ref": {
    "title": "The extra-helical binding site of GPR40 and the structural basis for allosteric agonism and incretin stimulation",
@@ -62623,6 +62755,267 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "5mt8": {
+  "ref": {
+   "title": "Structure of E.coli GlpG in complex with peptide derived inhibitor Ac-RVRHA-cmk",
+   "first_published": "2017-11-15",
+   "keywords": [
+    "Hydrolase",
+    "Membrane protein",
+    "Intramembrane protease"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Vinothkumar, K.R."
+   ],
+   "resolution": 1.95,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [],
+     "type": "Protein",
+     "description": "ACE-ARG-VAL-ARG-HIS-ALA-0QE"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P09391",
+       "key": "UniProt|P09391"
+      }
+     ],
+     "type": "Protein",
+     "description": "Rhomboid protease GlpG"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "BNG",
+     "description": "nonyl beta-D-glucopyranoside"
+    },
+    {
+     "ligand_id": "CL",
+     "description": "CHLORIDE ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "General and Modular Strategy for Designing Potent, Selective, and Pharmacologically Compliant Inhibitors of Rhomboid Proteases.",
+    "journal": "Cell Chem Biol",
+    "DOI": "10.1016/j.chembiol.2017.09.007",
+    "year": "2017"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "5mtf": {
+  "ref": {
+   "title": "A modular route to novel potent and selective inhibitors of rhomboid intramembrane proteases",
+   "first_published": "2017-11-15",
+   "keywords": [
+    "Rhomboid protease",
+    "specificity",
+    "inhibition",
+    "ketoamide",
+    "hydrolase"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Ticha, A.",
+    "Stanchev, S.",
+    "Vinothkumar, K.R.",
+    "Mikles, D.C.",
+    "Pachl, P.",
+    "Svehlova, K.",
+    "Nguyen, M.T.N.",
+    "Verhelst, S.H.L.",
+    "Johnson, D.",
+    "Bachovchin, D.",
+    "Lepsik, M.",
+    "Majer, P.",
+    "Strisovsky, K."
+   ],
+   "resolution": 1.79,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [],
+     "type": "Protein",
+     "description": "inhibitor"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P09391",
+       "key": "UniProt|P09391"
+      }
+     ],
+     "type": "Protein",
+     "description": "Rhomboid protease GlpG"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CL",
+     "description": "CHLORIDE ION"
+    },
+    {
+     "ligand_id": "BNG",
+     "description": "nonyl beta-D-glucopyranoside"
+    }
+   ],
+   "primary_citation": {
+    "title": "General and Modular Strategy for Designing Potent, Selective, and Pharmacologically Compliant Inhibitors of Rhomboid Proteases.",
+    "journal": "Cell Chem Biol",
+    "DOI": "10.1016/j.chembiol.2017.09.007",
+    "year": "2017"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "5mzj": {
+  "ref": {
+   "title": "Crystal structure of stabilized A2A adenosine receptor A2AR-StaR2-bRIL in complex with theophylline at 2.0A resolution",
+   "first_published": "2017-07-26",
+   "keywords": [
+    "G-PROTEIN-COUPLED RECEPTOR",
+    "INTEGRAL THERMOSTABILIZING MUTATIONS",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Cheng, R.K.Y.",
+    "Segala, E.",
+    "Robertson, N.",
+    "Deflorian, F.",
+    "Dore, A.S.",
+    "Errey, J.C.",
+    "Fiez-Vandal, C.",
+    "Marshall, F.H.",
+    "Cooke, R.M."
+   ],
+   "resolution": 2.0,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABE7",
+       "key": "UniProt|P0ABE7"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P29274",
+       "key": "UniProt|P29274"
+      }
+     ],
+     "type": "Protein",
+     "description": "Adenosine receptor A2a,Soluble cytochrome b562,Adenosine receptor A2a"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    },
+    {
+     "ligand_id": "TEP",
+     "description": "THEOPHYLLINE"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "OLA",
+     "description": "OLEIC ACID"
+    },
+    {
+     "ligand_id": "OLC",
+     "description": "(2R)-2,3-dihydroxypropyl (9Z)-octadec-9-enoate"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structures of Human A1 and A2A Adenosine Receptors with Xanthines Reveal Determinants of Selectivity.",
+    "journal": "Structure",
+    "DOI": "10.1016/j.str.2017.06.012",
+    "year": "2017"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "5mzs": {
   "ref": {
    "title": "Crystal structure of the ferric enterobactin receptor (PfeA) mutant (R480A_Q482A) from Pseudomonas aeruginosa",
@@ -62673,6 +63066,326 @@
     "type": "membrane spanning",
     "tm_alpha": 0,
     "tm_beta": 22,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "5ncq": {
+  "ref": {
+   "title": "Structure of the (SR) Ca2+-ATPase bound to a Tetrahydrocarbazole and TNP-ATP",
+   "first_published": "2018-01-10",
+   "keywords": [
+    "P-type ATPase",
+    "inhibitory complex",
+    "Calcium-transporting ATPase",
+    "Hydrolase"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Bublitz, M.",
+    "Kjellerup, L.",
+    "O'Hanlon Cohrt, K.",
+    "Gordon, S.",
+    "Mortensen, A.L.",
+    "Clausen, J.D.",
+    "Pallin, D.",
+    "Hansen, J.B.",
+    "Brown, W.D.",
+    "Fuglsang, A.",
+    "Winther, A.-M.L."
+   ],
+   "resolution": 3.0,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P04191",
+       "key": "UniProt|P04191"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sarcoplasmic/endoplasmic reticulum calcium ATPase 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "K",
+     "description": "POTASSIUM ION"
+    },
+    {
+     "ligand_id": "8T8",
+     "description": "(1~{S})-~{N}-[(4-bromophenyl)methyl]-7-(trifluoromethyloxy)-2,3,4,9-tetrahydro-1~{H}-carbazol-1-amine"
+    },
+    {
+     "ligand_id": "PCW",
+     "description": "1,2-DIOLEOYL-SN-GLYCERO-3-PHOSPHOCHOLINE"
+    },
+    {
+     "ligand_id": "128",
+     "description": "SPIRO(2,4,6-TRINITROBENZENE[1,2A]-2O',3O'-METHYLENE-ADENINE-TRIPHOSPHATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Tetrahydrocarbazoles are a novel class of potent P-type ATPase inhibitors with antifungal activity.",
+    "journal": "PLoS ONE",
+    "DOI": "10.1371/journal.pone.0188620",
+    "year": "2018"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "5nec": {
+  "ref": {
+   "title": "Crystal structure of the siderophore receptor PiuD from Pseudomonas aeruginosa",
+   "first_published": "2018-02-07",
+   "keywords": [
+    "PiuD",
+    "outer membrane receptor",
+    "membrane protein"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Moynie, L.",
+    "Naismith, J.H."
+   ],
+   "resolution": 2.3,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A0A2R3IWM2",
+       "key": "UniProt|A0A2R3IWM2"
+      }
+     ],
+     "type": "Protein",
+     "description": "TonB-dependent siderophore receptor"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "C8E",
+     "description": "(HYDROXYETHYLOXY)TRI(ETHYLOXY)OCTANE"
+    }
+   ],
+   "primary_citation": {
+    "title": "TonB-Dependent Receptor Repertoire of Pseudomonas aeruginosa for Uptake of Siderophore-Drug Conjugates.",
+    "journal": "Antimicrob. Agents Chemother.",
+    "DOI": "10.1128/AAC.00097-18",
+    "year": "2018"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 22,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "5nj4": {
+  "ref": {
+   "title": "From macrocrystals to microcrystals: a strategy for membrane protein serial crystallography",
+   "first_published": "2017-08-16",
+   "keywords": [
+    "membrane photosynthetic wild-type XFEL",
+    "membrane protein"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Dods, R.",
+    "Baath, P.",
+    "Branden, G.",
+    "Neutze, R."
+   ],
+   "resolution": 2.4,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P07173",
+       "key": "UniProt|P07173"
+      }
+     ],
+     "type": "Protein",
+     "description": "Photosynthetic reaction center cytochrome c subunit"
+    },
+    {
+     "chains": "M",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P06010",
+       "key": "UniProt|P06010"
+      }
+     ],
+     "type": "Protein",
+     "description": "Reaction center protein M chain"
+    },
+    {
+     "chains": "L",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P06009",
+       "key": "UniProt|P06009"
+      }
+     ],
+     "type": "Protein",
+     "description": "Reaction center protein L chain"
+    },
+    {
+     "chains": "H",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P06008",
+       "key": "UniProt|P06008"
+      }
+     ],
+     "type": "Protein",
+     "description": "Reaction center protein H chain"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "HEC",
+     "description": "HEME C"
+    },
+    {
+     "ligand_id": "DGA",
+     "description": "DIACYL GLYCEROL"
+    },
+    {
+     "ligand_id": "LDA",
+     "description": "LAURYL DIMETHYLAMINE-N-OXIDE"
+    },
+    {
+     "ligand_id": "HTO",
+     "description": "HEPTANE-1,2,3-TRIOL"
+    },
+    {
+     "ligand_id": "BCB",
+     "description": "BACTERIOCHLOROPHYLL B"
+    },
+    {
+     "ligand_id": "BPB",
+     "description": "BACTERIOPHEOPHYTIN B"
+    },
+    {
+     "ligand_id": "FE2",
+     "description": "FE (II) ION"
+    },
+    {
+     "ligand_id": "MQ7",
+     "description": "MENAQUINONE-7"
+    },
+    {
+     "ligand_id": "NS5",
+     "description": "15-cis-1,2-dihydroneurosporene"
+    },
+    {
+     "ligand_id": "SO4",
+     "description": "SULFATE ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "From Macrocrystals to Microcrystals: A Strategy for Membrane Protein Serial Crystallography.",
+    "journal": "Structure",
+    "DOI": "10.1016/j.str.2017.07.002",
+    "year": "2017"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "H"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "L"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "M"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "H",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "L",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "M",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
     "source": "screen"
    }
   ],
@@ -62794,6 +63507,283 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "5o9h": {
+  "ref": {
+   "title": "Crystal structure of thermostabilised human C5a anaphylatoxin chemotactic receptor 1 (C5aR) in complex with NDT9513727",
+   "first_published": "2018-01-10",
+   "keywords": [
+    "GPCR",
+    "7TM",
+    "SIGNALLING PROTEIN",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Robertson, N.",
+    "Rappas, M.",
+    "Dore, A.S.",
+    "Brown, J.",
+    "Bottegoni, G.",
+    "Koglin, M.",
+    "Cansfield, J.",
+    "Jazayeri, A.",
+    "Cooke, R.M.",
+    "Marshall, F.H."
+   ],
+   "resolution": 2.7,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P21730",
+       "key": "UniProt|P21730"
+      }
+     ],
+     "type": "Protein",
+     "description": "C5a anaphylatoxin chemotactic receptor 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "9P2",
+     "description": "1-(1,3-benzodioxol-5-yl)-~{N}-(1,3-benzodioxol-5-ylmethyl)-~{N}-[(3-butyl-2,5-diphenyl-imidazol-4-yl)methyl]methanamine"
+    },
+    {
+     "ligand_id": "CIT",
+     "description": "CITRIC ACID"
+    },
+    {
+     "ligand_id": "OLA",
+     "description": "OLEIC ACID"
+    },
+    {
+     "ligand_id": "TLA",
+     "description": "L(+)-TARTARIC ACID"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure of the complement C5a receptor bound to the extra-helical antagonist NDT9513727.",
+    "journal": "Nature",
+    "DOI": "10.1038/nature25025",
+    "year": "2018"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "5ofr": {
+  "ref": {
+   "title": "Structure of the antibacterial peptide ABC transporter McjD in a high energy outward occluded intermediate state",
+   "first_published": "2017-09-06",
+   "keywords": [
+    "ABC transporter",
+    "antibacterial peptide",
+    "high energy outward occluded intermediate",
+    "ADP-VO4",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Beis, K.",
+    "Bountra, K."
+   ],
+   "resolution": 3.4,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9X2W0",
+       "key": "UniProt|Q9X2W0"
+      }
+     ],
+     "type": "Protein",
+     "description": "Microcin-J25 export ATP-binding/permease protein McjD"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ADP",
+     "description": "ADENOSINE-5'-DIPHOSPHATE"
+    },
+    {
+     "ligand_id": "VO4",
+     "description": "VANADATE ION"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for antibacterial peptide self-immunity by the bacterial ABC transporter McjD.",
+    "journal": "EMBO J.",
+    "DOI": "10.15252/embj.201797278",
+    "year": "2017"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "5ogl": {
+  "ref": {
+   "title": "Structure of bacterial oligosaccharyltransferase PglB in complex with an acceptor peptide and an lipid-linked oligosaccharide analog",
+   "first_published": "2017-10-25",
+   "keywords": [
+    "Oligosaccharyltransferase",
+    "Complex",
+    "Protein N-glycosylation",
+    "Bacteria",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Napiorkowska, M.",
+    "Boilevin, J.",
+    "Sovdat, T.",
+    "Darbre, T.",
+    "Reymond, J.-L.",
+    "Aebi, M.",
+    "Locher, K.P."
+   ],
+   "resolution": 2.7,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [],
+     "type": "Protein",
+     "description": "Substrate mimicking peptide"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "B9KDD4",
+       "key": "UniProt|B9KDD4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Undecaprenyl-diphosphooligosaccharide--protein glycotransferase"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    },
+    {
+     "ligand_id": "9UB",
+     "description": "[(2~{S},3~{R},4~{R},5~{S},6~{R})-3-acetamido-6-(hydroxymethyl)-4,5-bis(oxidanyl)oxan-2-yl]methyl-[oxidanyl-[(2~{Z},6~{Z},10~{Z})-3,7,11,15-tetramethylhexadeca-2,6,10,14-tetraenoxy]phosphoryl]oxy-phosphinic acid"
+    },
+    {
+     "ligand_id": "MN",
+     "description": "MANGANESE (II) ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular basis of lipid-linked oligosaccharide recognition and processing by bacterial oligosaccharyltransferase.",
+    "journal": "Nat. Struct. Mol. Biol.",
+    "DOI": "10.1038/nsmb.3491",
+    "year": "2017"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 13,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "5ohd": {
   "ref": {
    "title": "Putative inactive (dormant) dimeric state of GHR transmembrane domain",
@@ -62862,6 +63852,812 @@
     "chainID": "B",
     "type": "membrane spanning",
     "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "5osc": {
+  "ref": {
+   "title": "GLIC-GABAAR alpha1 chimera crystallized in complex with pregnenolone sulfate at pH 4.5",
+   "first_published": "2017-10-11",
+   "keywords": [
+    "GABAA-receptor ion channel Ion transport Extracellular ligand gated ion channel",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Laverty, D.C.",
+    "Gold, M.G.",
+    "Smart, T.G."
+   ],
+   "resolution": 3.1,
+   "entities": [
+    {
+     "chains": "A,B,C,D,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P26048",
+       "key": "UniProt|P26048"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P62812",
+       "key": "UniProt|P62812"
+      },
+      {
+       "db": "UniProt",
+       "accession": "Q7NDN8",
+       "key": "UniProt|Q7NDN8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Proton-gated ion channel,Gamma-aminobutyric acid receptor subunit alpha-2,Gamma-aminobutyric acid receptor subunit alpha-1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ACT",
+     "description": "ACETATE ION"
+    },
+    {
+     "ligand_id": "CL",
+     "description": "CHLORIDE ION"
+    },
+    {
+     "ligand_id": "A8W",
+     "description": "Pregnenolone sulfate"
+    },
+    {
+     "ligand_id": "Y01",
+     "description": "CHOLESTEROL HEMISUCCINATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Crystal structures of a GABAA-receptor chimera reveal new endogenous neurosteroid-binding sites.",
+    "journal": "Nat. Struct. Mol. Biol.",
+    "DOI": "10.1038/nsmb.3477",
+    "year": "2017"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "5tud": {
+  "ref": {
+   "title": "Structural Insights into the Extracellular Recognition of the Human Serotonin 2B Receptor by an Antibody",
+   "first_published": "2017-07-26",
+   "keywords": [
+    "7-TM",
+    "GPCR",
+    "Fab",
+    "complex",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Ishchenko, A.",
+    "Wacker, D.",
+    "Kapoor, M.",
+    "Zhang, A.",
+    "Han, G.W.",
+    "Basu, S.",
+    "Boutet, S.",
+    "James, D.",
+    "Wang, D.",
+    "Weierstall, U.",
+    "Liu, W.",
+    "Katritch, V.",
+    "Stevens, R.C.",
+    "Cherezov, V."
+   ],
+   "resolution": 3.0,
+   "entities": [
+    {
+     "chains": "C,F",
+     "refs": [],
+     "type": "Protein",
+     "description": "Anti-5-HT2B Fab heavy chain"
+    },
+    {
+     "chains": "B,E",
+     "refs": [],
+     "type": "Protein",
+     "description": "Anti-5-HT2B Fab light chain"
+    },
+    {
+     "chains": "A,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABE7",
+       "key": "UniProt|P0ABE7"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P41595",
+       "key": "UniProt|P41595"
+      }
+     ],
+     "type": "Protein",
+     "description": "5-hydroxytryptamine receptor 2B,Soluble cytochrome b562 chimera"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ERM",
+     "description": "Ergotamine"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into the extracellular recognition of the human serotonin 2B receptor by an antibody.",
+    "journal": "Proc. Natl. Acad. Sci. U.S.A.",
+    "DOI": "10.1073/pnas.1700891114",
+    "year": "2017"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "5v54": {
+  "ref": {
+   "title": "Crystal structure of 5-HT1B receptor in complex with methiothepin",
+   "first_published": "2018-02-07",
+   "keywords": [
+    "5-hydroxytryptamine",
+    "GPCR antagonist",
+    "OB1",
+    "ELECTRON TRANSPORT"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Yin, W.C.",
+    "Zhou, X.E.",
+    "Yang, D.",
+    "de Waal, P.",
+    "Wang, M.T.",
+    "Dai, A.",
+    "Cai, X.",
+    "Huang, C.Y.",
+    "Liu, P.",
+    "Yin, Y.",
+    "Liu, B.",
+    "Caffrey, M.",
+    "Melcher, K.",
+    "Xu, Y.",
+    "Wang, M.W.",
+    "Xu, H.E.",
+    "Jiang, Y."
+   ],
+   "resolution": 3.9,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P28222",
+       "key": "UniProt|P28222"
+      }
+     ],
+     "type": "Protein",
+     "description": "5-hydroxytryptamine receptor 1B,OB-1 fused 5-HT1b receptor,5-hydroxytryptamine receptor 1B"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "89F",
+     "description": "1-methyl-4-[(5~{S})-3-methylsulfanyl-5,6-dihydrobenzo[b][1]benzothiepin-5-yl]piperazine"
+    }
+   ],
+   "primary_citation": {
+    "title": "A common antagonistic mechanism for class A GPCRs revealed by the structure of the human 5-HT1B serotonin receptor bound to an antagonist",
+    "journal": "Cell Discov",
+    "year": "2018"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "5v6o": {
+  "ref": {
+   "title": "Crystal Structure of the highly open channel-stabilized mutant G-2'I + I9'A of GLIC",
+   "first_published": "2017-10-18",
+   "keywords": [
+    "GLIC",
+    "Cys-loop receptors",
+    "ion channel",
+    "GluCl",
+    "ELIC",
+    "membrane protein",
+    "metal transport"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Gonzalez-Gutierrez, G.",
+    "Grosman, C."
+   ],
+   "resolution": 3.121,
+   "entities": [
+    {
+     "chains": "A,B,C,D,E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q7NDN8",
+       "key": "UniProt|Q7NDN8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Proton-gated ion channel"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CL",
+     "description": "CHLORIDE ION"
+    },
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    },
+    {
+     "ligand_id": "SO4",
+     "description": "SULFATE ION"
+    },
+    {
+     "ligand_id": "LMT",
+     "description": "DODECYL-BETA-D-MALTOSIDE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Chasing the open-state structure of pentameric ligand-gated ion channels.",
+    "journal": "J. Gen. Physiol.",
+    "DOI": "10.1085/jgp.201711803",
+    "year": "2017"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "5vke": {
+  "ref": {
+   "title": "Open conformation of KcsA deep-inactivated",
+   "first_published": "2017-12-06",
+   "keywords": [
+    "KcsA",
+    "open",
+    "deep-inactivated",
+    "potassium channel",
+    "IMMUNE SYSTEM-TRANSPORT PROTEIN complex"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Cuello, L.G.",
+    "Perozo, E.",
+    "Cortes, D.M."
+   ],
+   "resolution": 2.37,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [],
+     "type": "Protein",
+     "description": "Antibody Light Chain"
+    },
+    {
+     "chains": "B",
+     "refs": [],
+     "type": "Protein",
+     "description": "Antibody Heavy Chain"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A334",
+       "key": "UniProt|P0A334"
+      }
+     ],
+     "type": "Protein",
+     "description": "pH-gated potassium channel KcsA"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "F09",
+     "description": "NONAN-1-OL"
+    },
+    {
+     "ligand_id": "1EM",
+     "description": "(1S)-2-HYDROXY-1-[(NONANOYLOXY)METHYL]ETHYL MYRISTATE"
+    },
+    {
+     "ligand_id": "K",
+     "description": "POTASSIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "The gating cycle of a K+ channel at atomic resolution.",
+    "journal": "Elife",
+    "DOI": "10.7554/eLife.28032",
+    "year": "2017"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "5vkh": {
+  "ref": {
+   "title": "Closed conformation of KcsA Y82A-F103A mutant",
+   "first_published": "2017-12-06",
+   "keywords": [
+    "KcsA",
+    "closed",
+    "Y82A-F103A",
+    "potassium channel",
+    "IMMUNE SYSTEM-TRANSPORT PROTEIN complex"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Cuello, L.G.",
+    "Perozo, E.",
+    "Cortes, D.M."
+   ],
+   "resolution": 2.25,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0A334",
+       "key": "UniProt|P0A334"
+      }
+     ],
+     "type": "Protein",
+     "description": "pH-gated potassium channel KcsA"
+    },
+    {
+     "chains": "B",
+     "refs": [],
+     "type": "Protein",
+     "description": "Antibody Light Chain"
+    },
+    {
+     "chains": "A",
+     "refs": [],
+     "type": "Protein",
+     "description": "Antibody Heavy Chain"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "K",
+     "description": "POTASSIUM ION"
+    },
+    {
+     "ligand_id": "1EM",
+     "description": "(1S)-2-HYDROXY-1-[(NONANOYLOXY)METHYL]ETHYL MYRISTATE"
+    },
+    {
+     "ligand_id": "F09",
+     "description": "NONAN-1-OL"
+    }
+   ],
+   "primary_citation": {
+    "title": "The gating cycle of a K+ channel at atomic resolution.",
+    "journal": "Elife",
+    "DOI": "10.7554/eLife.28032",
+    "year": "2017"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "5vn7": {
+  "ref": {
+   "title": "Structure of bacteriorhodopsin from crystals grown at 20 deg Celcius using GlyNCOC15+4 as an LCP host lipid",
+   "first_published": "2017-07-12",
+   "keywords": [
+    "Membrane protein",
+    "7TM",
+    "retinal protein"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Ishchenko, A.",
+    "Peng, L.",
+    "Zinovev, E.",
+    "Vlasov, A.",
+    "Lee, S.C.",
+    "Kuklin, A.",
+    "Mishin, A.",
+    "Borshchevskiy, V.",
+    "Zhang, Q.",
+    "Cherezov, V."
+   ],
+   "resolution": 2.7,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P02945",
+       "key": "UniProt|P02945"
+      }
+     ],
+     "type": "Protein",
+     "description": "Bacteriorhodopsin"
+    }
+   ],
+   "primary_citation": {
+    "title": "Chemically Stable Lipids for Membrane Protein Crystallization.",
+    "journal": "Cryst Growth Des",
+    "DOI": "10.1021/acs.cgd.7b00458",
+    "year": "2017"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "5vre": {
+  "ref": {
+   "title": "Crystal structure of a lysosomal potassium-selective channel TMEM175 homolog from Chamaesiphon Minutus",
+   "first_published": "2017-07-19",
+   "keywords": [
+    "potassium channel",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Lee, C.",
+    "Guo, J.",
+    "Jiang, Y."
+   ],
+   "resolution": 3.299,
+   "entities": [
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "K9UJK2",
+       "key": "UniProt|K9UJK2"
+      }
+     ],
+     "type": "Protein",
+     "description": "Putative integral membrane protein"
+    }
+   ],
+   "primary_citation": {
+    "title": "The lysosomal potassium channel TMEM175 adopts a novel tetrameric architecture.",
+    "journal": "Nature",
+    "DOI": "10.1038/nature23269",
+    "year": "2017"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -62964,6 +64760,617 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "5w0p": {
+  "ref": {
+   "title": "Crystal structure of rhodopsin bound to visual arrestin determined by X-ray free electron laser",
+   "first_published": "2017-08-09",
+   "keywords": [
+    "rhodopsin",
+    "GPCR",
+    "arrestin",
+    "GRK",
+    "phosphorylation codes",
+    "membrane proteins",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Zhou, X.E.",
+    "He, Y.",
+    "de Waal, P.W.",
+    "Gao, X.",
+    "Kang, Y.",
+    "Van Eps, N.",
+    "Yin, Y.",
+    "Pal, K.",
+    "Goswami, D.",
+    "White, T.A.",
+    "Barty, A.",
+    "Latorraca, N.R.",
+    "Chapman, H.N.",
+    "Hubbell, W.L.",
+    "Dror, R.O.",
+    "Stevens, R.C.",
+    "Cherezov, V.",
+    "Gurevich, V.V.",
+    "Griffin, P.R.",
+    "Ernst, O.P.",
+    "Melcher, K.",
+    "Xu, H.E."
+   ],
+   "resolution": 3.013,
+   "entities": [
+    {
+     "chains": "C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P00720",
+       "key": "UniProt|P00720"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P08100",
+       "key": "UniProt|P08100"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P20443",
+       "key": "UniProt|P20443"
+      }
+     ],
+     "type": "Protein",
+     "description": "Endolysin,Rhodopsin,S-arrestin"
+    },
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P00720",
+       "key": "UniProt|P00720"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P08100",
+       "key": "UniProt|P08100"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P20443",
+       "key": "UniProt|P20443"
+      }
+     ],
+     "type": "Protein",
+     "description": "Endolysin,Rhodopsin,S-arrestin"
+    }
+   ],
+   "primary_citation": {
+    "title": "Identification of Phosphorylation Codes for Arrestin Recruitment by G Protein-Coupled Receptors.",
+    "journal": "Cell",
+    "DOI": "10.1016/j.cell.2017.07.002",
+    "year": "2017"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "5wo7": {
+  "ref": {
+   "title": "Crystal Structure of Transient Receptor Potential (TRP) channel TRPV6*",
+   "first_published": "2017-09-13",
+   "keywords": [
+    "Ion channel",
+    "transporter",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Singh, A.K.",
+    "Saotome, K.",
+    "Sobolevsky, A.I."
+   ],
+   "resolution": 3.246,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9R186",
+       "key": "UniProt|Q9R186"
+      }
+     ],
+     "type": "Protein",
+     "description": "Transient receptor potential cation channel subfamily V member 6"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "DTB",
+     "description": "6-(5-METHYL-2-OXO-IMIDAZOLIDIN-4-YL)-HEXANOIC ACID"
+    },
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Swapping of transmembrane domains in the epithelial calcium channel TRPV6.",
+    "journal": "Sci Rep",
+    "DOI": "10.1038/s41598-017-10993-9",
+    "year": "2017"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "5wo8": {
+  "ref": {
+   "title": "Crystal Structure of Transient Receptor Potential (TRP) channel TRPV6*-Del1",
+   "first_published": "2017-09-13",
+   "keywords": [
+    "Ion channel",
+    "transporter",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Singh, A.K.",
+    "Saotome, K.",
+    "Sobolevsky, A.I."
+   ],
+   "resolution": 3.4,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9R186",
+       "key": "UniProt|Q9R186"
+      }
+     ],
+     "type": "Protein",
+     "description": "Transient receptor potential cation channel subfamily V member 6"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    },
+    {
+     "ligand_id": "DTB",
+     "description": "6-(5-METHYL-2-OXO-IMIDAZOLIDIN-4-YL)-HEXANOIC ACID"
+    }
+   ],
+   "primary_citation": {
+    "title": "Swapping of transmembrane domains in the epithelial calcium channel TRPV6.",
+    "journal": "Sci Rep",
+    "DOI": "10.1038/s41598-017-10993-9",
+    "year": "2017"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "5wo9": {
+  "ref": {
+   "title": "Crystal Structure of Transient Receptor Potential (TRP) channel TRPV6* in the presence of Calcium",
+   "first_published": "2017-09-13",
+   "keywords": [
+    "Ion channel",
+    "transporter",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Singh, A.K.",
+    "Saotome, K.",
+    "Sobolevsky, A.I."
+   ],
+   "resolution": 3.7,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9R186",
+       "key": "UniProt|Q9R186"
+      }
+     ],
+     "type": "Protein",
+     "description": "Transient receptor potential cation channel subfamily V member 6"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "DTB",
+     "description": "6-(5-METHYL-2-OXO-IMIDAZOLIDIN-4-YL)-HEXANOIC ACID"
+    },
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Swapping of transmembrane domains in the epithelial calcium channel TRPV6.",
+    "journal": "Sci Rep",
+    "DOI": "10.1038/s41598-017-10993-9",
+    "year": "2017"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "5x93": {
+  "ref": {
+   "title": "Human endothelin receptor type-B in complex with antagonist K-8794",
+   "first_published": "2017-08-16",
+   "keywords": [
+    "alpha helical",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Shihoya, W.",
+    "Nishizawa, T.",
+    "Yamashita, K.",
+    "Hirata, K.",
+    "Okuta, A.",
+    "Tani, K.",
+    "Fujiyoshi, Y.",
+    "Doi, T.",
+    "Nureki, O."
+   ],
+   "resolution": 2.2,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P00720",
+       "key": "UniProt|P00720"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P24530",
+       "key": "UniProt|P24530"
+      }
+     ],
+     "type": "Protein",
+     "description": "Endothelin B receptor,Endolysin,Endothelin B receptor"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "K87",
+     "description": "3-[6-[(4-tert-butylphenyl)sulfonylamino]-5-(2-methoxyphenoxy)-2-pyrimidin-2-yl-pyrimidin-4-yl]oxy-N-(2,6-dimethylphenyl)propanamide"
+    },
+    {
+     "ligand_id": "OLC",
+     "description": "(2R)-2,3-dihydroxypropyl (9Z)-octadec-9-enoate"
+    },
+    {
+     "ligand_id": "CLR",
+     "description": "CHOLESTEROL"
+    },
+    {
+     "ligand_id": "SO4",
+     "description": "SULFATE ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "X-ray structures of endothelin ETB receptor bound to clinical antagonist bosentan and its analog",
+    "journal": "Nat. Struct. Mol. Biol.",
+    "DOI": "10.1038/nsmb.3450",
+    "year": "2017"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "5xj5": {
+  "ref": {
+   "title": "Crystal structure of PlsY (YgiH), an integral membrane glycerol 3-phosphate acyltransferase - the monoacylglycerol form",
+   "first_published": "2017-12-06",
+   "keywords": [
+    "glycerol 3-phosphate acyltransferase",
+    "glycerylphosphate acyltransferase",
+    "GPAT",
+    "in meso",
+    "lipid cubic phase",
+    "lipidic cubic phase",
+    "lipid metabolism",
+    "monoacylglycerol",
+    "phospholipid biosynthesis",
+    "PlsY",
+    "YgiH",
+    "TRANSFERASE"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Li, Z.",
+    "Li, D."
+   ],
+   "resolution": 1.481,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O66905",
+       "key": "UniProt|O66905"
+      }
+     ],
+     "type": "Protein",
+     "description": "Glycerol-3-phosphate acyltransferase"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "SO4",
+     "description": "SULFATE ION"
+    },
+    {
+     "ligand_id": "78M",
+     "description": "(2S)-2,3-DIHYDROXYPROPYL(7Z)-PENTADEC-7-ENOATE"
+    },
+    {
+     "ligand_id": "PGE",
+     "description": "TRIETHYLENE GLYCOL"
+    },
+    {
+     "ligand_id": "GLY",
+     "description": "GLYCINE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insights into the committed step of bacterial phospholipid biosynthesis.",
+    "journal": "Nat Commun",
+    "DOI": "10.1038/s41467-017-01821-9",
+    "year": "2017"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "5y0b": {
+  "ref": {
+   "title": "PIG GASTRIC H+,K+ - ATPASE IN COMPLEX with BYK99",
+   "first_published": "2017-08-09",
+   "keywords": [
+    "ion pump",
+    "h+",
+    "k+-atpase",
+    "p-type atpase",
+    "membrane protein",
+    "Hydrolase",
+    "e2",
+    "aluminium fluoride",
+    "ATP-binding",
+    "hydrogen ion transport",
+    "ion transport",
+    "magnesium",
+    "membrane",
+    "metal-binding",
+    "nucleotide-binding",
+    "phosphoprotein",
+    "potassium",
+    "potassium transport",
+    "transmembrane",
+    "transport",
+    "disulfide bond",
+    "glycoprotein",
+    "signal-anchor"
+   ],
+   "experimental_method": "ELECTRON CRYSTALLOGRAPHY",
+   "primary_authors": [
+    "Abe, K.",
+    "Shimokawa, J.",
+    "Natio, M.",
+    "Munson, K.",
+    "Vagin, O.",
+    "Sachs, G.",
+    "Suzuki, H.",
+    "Tani, K.",
+    "Fujiyoshi, Y."
+   ],
+   "resolution": 6.5,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P18434",
+       "key": "UniProt|P18434"
+      }
+     ],
+     "type": "Protein",
+     "description": "Potassium-transporting ATPase subunit beta"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P19156",
+       "key": "UniProt|P19156"
+      }
+     ],
+     "type": "Protein",
+     "description": "Potassium-transporting ATPase alpha chain 1"
+    }
+   ],
+   "primary_citation": {
+    "title": "The cryo-EM structure of gastric H(+),K(+)-ATPase with bound BYK99, a high-affinity member of K(+)-competitive, imidazo[1,2-a]pyridine inhibitors",
+    "journal": "Sci Rep",
+    "DOI": "10.1038/s41598-017-06698-8",
+    "year": "2017"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "5yhf": {
   "ref": {
    "title": "Crystal structure of SecDF in Super-membrane-facing form",
@@ -63025,6 +65432,235 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "5yua": {
+  "ref": {
+   "title": "Crystal structure of voltage-gated sodium channel NavAb in high-pH condition",
+   "first_published": "2017-12-27",
+   "keywords": [
+    "ion channel",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Irie, K.",
+    "Shimomura, T.",
+    "Fujiyoshi, Y."
+   ],
+   "resolution": 2.8008556672,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A8EVM5",
+       "key": "UniProt|A8EVM5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Ion transport protein"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "LMT",
+     "description": "DODECYL-BETA-D-MALTOSIDE"
+    },
+    {
+     "ligand_id": "1N7",
+     "description": "CHAPSO"
+    },
+    {
+     "ligand_id": "PX4",
+     "description": "1,2-DIMYRISTOYL-SN-GLYCERO-3-PHOSPHOCHOLINE"
+    },
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insight on the voltage dependence of prokaryotic voltage gated sodium channel NavAb.",
+    "journal": "FEBS Lett.",
+    "DOI": "10.1002/1873-3468.12955",
+    "year": "2017"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "5yub": {
+  "ref": {
+   "title": "Crystal structure of voltage-gated sodium channel NavAb E32Q mutant",
+   "first_published": "2017-12-27",
+   "keywords": [
+    "ion channel",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Irie, K.",
+    "Shimomura, T.",
+    "Fujiyoshi, Y."
+   ],
+   "resolution": 3.40003993335,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A8EVM5",
+       "key": "UniProt|A8EVM5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Ion transport protein"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "1N7",
+     "description": "CHAPSO"
+    },
+    {
+     "ligand_id": "LMT",
+     "description": "DODECYL-BETA-D-MALTOSIDE"
+    },
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insight on the voltage dependence of prokaryotic voltage gated sodium channel NavAb.",
+    "journal": "FEBS Lett.",
+    "DOI": "10.1002/1873-3468.12955",
+    "year": "2017"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "5yuc": {
+  "ref": {
+   "title": "Crystal structure of voltage-gated sodium channel NavAb N49K mutant",
+   "first_published": "2017-12-27",
+   "keywords": [
+    "ion channel",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Irie, K.",
+    "Shimomura, T.",
+    "Fujiyoshi, Y."
+   ],
+   "resolution": 3.40099156989,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "A8EVM5",
+       "key": "UniProt|A8EVM5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Ion transport protein"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "1N7",
+     "description": "CHAPSO"
+    },
+    {
+     "ligand_id": "LMT",
+     "description": "DODECYL-BETA-D-MALTOSIDE"
+    },
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural insight on the voltage dependence of prokaryotic voltage gated sodium channel NavAb.",
+    "journal": "FEBS Lett.",
+    "DOI": "10.1002/1873-3468.12955",
+    "year": "2017"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 5,
     "tm_beta": 0,
     "source": "screen"
    }
@@ -64894,6 +67530,392 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "6b2a": {
+  "ref": {
+   "title": "Crystal structure of fluoride channel Fluc Ec2 F80M Mutant",
+   "first_published": "2017-10-11",
+   "keywords": [
+    "alpha helix",
+    "ion channel",
+    "membrane protein",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Last, N.B.",
+    "Sun, S.",
+    "Pham, M.C.",
+    "Miller, C."
+   ],
+   "resolution": 2.65,
+   "entities": [
+    {
+     "chains": "C,D",
+     "refs": [],
+     "type": "Protein",
+     "description": "monobody"
+    },
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q6J5N4",
+       "key": "UniProt|Q6J5N4"
+      }
+     ],
+     "type": "Protein",
+     "description": "Fluoride ion transporter CrcB"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    },
+    {
+     "ligand_id": "DMU",
+     "description": "DECYL-BETA-D-MALTOPYRANOSIDE"
+    },
+    {
+     "ligand_id": "F",
+     "description": "FLUORIDE ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular determinants of permeation in a fluoride-specific ion channel.",
+    "journal": "Elife",
+    "DOI": "10.7554/eLife.31259",
+    "year": "2017"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6bml": {
+  "ref": {
+   "title": "Structure of human DHHC20 palmitoyltransferase, irreversibly inhibited by 2-bromopalmitate",
+   "first_published": "2018-01-24",
+   "keywords": [
+    "DHHC",
+    "lipid",
+    "acyl",
+    "palmitoyltransferase.",
+    "TRANSFERASE"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Rana, M.S.",
+    "Lee, C.-J.",
+    "Banerjee, A."
+   ],
+   "resolution": 2.95,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q5W0Z9",
+       "key": "UniProt|Q5W0Z9"
+      }
+     ],
+     "type": "Protein",
+     "description": "human DHHC20 palmitoyltransferase"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ZN",
+     "description": "ZINC ION"
+    },
+    {
+     "ligand_id": "PLM",
+     "description": "PALMITIC ACID"
+    },
+    {
+     "ligand_id": "PAP",
+     "description": "3'-PHOSPHATE-ADENOSINE-5'-DIPHOSPHATE"
+    },
+    {
+     "ligand_id": "PO4",
+     "description": "PHOSPHATE ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Fatty acyl recognition and transfer by an integral membraneS-acyltransferase.",
+    "journal": "Science",
+    "DOI": "10.1126/science.aao6326",
+    "year": "2018"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6bmm": {
+  "ref": {
+   "title": "Structure of human DHHC20 palmitoyltransferase, space group P21",
+   "first_published": "2018-01-24",
+   "keywords": [
+    "DHHC",
+    "lipid",
+    "acyl",
+    "palmitoyltransferase",
+    "TRANSFERASE"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Rana, M.S.",
+    "Lee, C.-J.",
+    "Banerjee, A."
+   ],
+   "resolution": 2.35,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q5W0Z9",
+       "key": "UniProt|Q5W0Z9"
+      }
+     ],
+     "type": "Protein",
+     "description": "human DHHC20 palmitoyltransferase"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "OLB",
+     "description": "(2S)-2,3-dihydroxypropyl (9Z)-octadec-9-enoate"
+    },
+    {
+     "ligand_id": "DYD",
+     "description": "(2S,5S)-hexane-2,5-diol"
+    },
+    {
+     "ligand_id": "PO4",
+     "description": "PHOSPHATE ION"
+    },
+    {
+     "ligand_id": "ZN",
+     "description": "ZINC ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Fatty acyl recognition and transfer by an integral membraneS-acyltransferase.",
+    "journal": "Science",
+    "DOI": "10.1126/science.aao6326",
+    "year": "2018"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6bmn": {
+  "ref": {
+   "title": "Structure of human DHHC20 palmitoyltransferase, space group P63",
+   "first_published": "2018-01-24",
+   "keywords": [
+    "DHHC",
+    "lipid",
+    "acyl",
+    "palmitoyltransferase.",
+    "TRANSFERASE"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Rana, M.S.",
+    "Lee, C.-J.",
+    "Banerjee, A."
+   ],
+   "resolution": 2.25,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q5W0Z9",
+       "key": "UniProt|Q5W0Z9"
+      }
+     ],
+     "type": "Protein",
+     "description": "human DHHC20 palmitoyltransferase"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q5W0Z9",
+       "key": "UniProt|Q5W0Z9"
+      }
+     ],
+     "type": "Protein",
+     "description": "human DHHC20 palmitoyltransferase"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ZN",
+     "description": "ZINC ION"
+    },
+    {
+     "ligand_id": "PO4",
+     "description": "PHOSPHATE ION"
+    },
+    {
+     "ligand_id": "PAP",
+     "description": "3'-PHOSPHATE-ADENOSINE-5'-DIPHOSPHATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Fatty acyl recognition and transfer by an integral membraneS-acyltransferase.",
+    "journal": "Science",
+    "DOI": "10.1126/science.aao6326",
+    "year": "2018"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "6btx": {
   "ref": {
    "title": "Structure of a bacterial metal transporter",
@@ -66433,6 +69455,120 @@
     "chainID": "R",
     "type": "membrane spanning",
     "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2026-12-31",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "6eo1": {
+  "ref": {
+   "title": "The electron crystallography structure of the cAMP-bound potassium channel MloK1 (PCO-refined)",
+   "first_published": "2017-12-27",
+   "keywords": [
+    "MloK1",
+    "MlotiK1",
+    "potassium channel",
+    "CNBD",
+    "cytoplasmic domains",
+    "PCO refinement",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "ELECTRON CRYSTALLOGRAPHY",
+   "primary_authors": [
+    "Kowal, J.",
+    "Biyani, N.",
+    "Chami, M.",
+    "Scherer, S.",
+    "Rzepiela, A.",
+    "Baumgartner, P.",
+    "Upadhyay, V.",
+    "Nimigean, C.",
+    "Stahlberg, H."
+   ],
+   "resolution": 4.5,
+   "entities": [
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q98GN8",
+       "key": "UniProt|Q98GN8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Cyclic nucleotide-gated potassium channel mll3241"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "K",
+     "description": "POTASSIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "High-Resolution Cryoelectron Microscopy Structure of the Cyclic Nucleotide-Modulated Potassium Channel MloK1 in a Lipid Bilayer.",
+    "journal": "Structure",
+    "DOI": "10.1016/j.str.2017.11.012",
+    "year": "2018"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
     "tm_beta": 0,
     "source": "screen"
    }
