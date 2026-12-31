@@ -4,18 +4,16 @@ on:
     branches: [lumens]
 permissions:
   contents: read
-  actions: read
 jobs:
   c:
     runs-on: ubuntu-24.04
     timeout-minutes: 40
+    strategy: { matrix: { h: [19, 26] } }
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with: { python-version: '3.13' }
-      - env: { GH_TOKEN: '${{ github.token }}' }
-        run: |
+      - run: |
           pip install -q numpy==2.5.3 scipy==1.18.1 mdtraj==1.11.2 pyyaml==6.0.3 gemmi
-          gh run download 53006722470 -n build-11so-dppc -D dl/one/build-11so-dppc
-          gh run download 53022728288 -n build-21de-dppc -D dl/one/build-21de-dppc
-          python zz/look.py
+          HALF_C=${{ matrix.h }} python .github/memprotmd/memplug.py memprotmd /tmp/out --minutes=30 --only=$(cat zz/ids.txt) 2>&1 | sed 's/^/RR L|/'
+          python zz/show.py | sed 's/RR J/RR J${{ matrix.h }}/'

@@ -56,6 +56,8 @@ sys.path.insert(0, HERE)
 from align import tm_spans  # noqa: E402  (the site's own rules for membrane elements)
 from residues import fetch  # noqa: E402
 import pore  # noqa: E402
+import lumen  # noqa: E402
+import dewet  # noqa: E402
 sys.path.insert(0, os.path.join(HERE, '..', '..', 'tools', 'memprotmd-weekly'))
 import curved  # noqa: E402
 
@@ -352,7 +354,7 @@ def way_through(prot, lip, mid, cid, num, same, tm, channel, plugs=()):
     at = np.array([(x[0], x[1], x[2] - mid) for _, a in prot for _, x in a])
     owner = np.array([i for i, (_, a) in enumerate(prot) for _ in a])
     parts = (at, [n.lstrip('0123456789')[0] for _, a in prot for n, _ in a],
-             np.array([(x[0], x[1], x[2] - mid) for *_, x in lip]), [a[2][0] for a in lip], 19.0)
+             np.array([(x[0], x[1], x[2] - mid) for *_, x in lip]), [a[2][0] for a in lip], float(os.environ.get('HALF_C', 19)) if channel else 19.0)
     if channel:
         w = channel_way(prot, parts, owner, mid, cid, same, tm, channel, plugs)
     else:
@@ -374,20 +376,36 @@ def way_through(prot, lip, mid, cid, num, same, tm, channel, plugs=()):
         if not channel:
             return None
         out['closed'] = True
-    d = np.linalg.norm(at - way[k], axis=1)
+    d, wall = np.linalg.norm(at - way[k], axis=1), lining(way, room, prot, mid)
     # for the 3D view: spheres along the way, about 1 Å apart, in the frame of the system's own file
     beads = [0]
     for i in range(1, len(way)):
         if i == len(way) - 1 or np.linalg.norm(way[i] - way[beads[-1]]) >= 1:
             beads.append(i)
-    lining = {}
+    beside = {}
     for i in np.argsort(d)[:200]:
         if d[i] < max(0, least) + 3.0:
-            lining.setdefault((prot[owner[i]][0], num[owner[i]]), 1)
+            beside.setdefault((prot[owner[i]][0], num[owner[i]]), 1)
     out.update({'min': round(max(0.0, least), 2), 'at': round(float(way[k, 2]), 1), 'z0': w['z'][0], 'dz': round(w['z'][1] - w['z'][0], 3),
                 'r': [None if v is None else round(max(0.0, v), 1) for v in w['r']],
                 'way': [[round(float(v), 1) for v in (way[i][0], way[i][1], way[i][2] + mid, max(0, room[i]))] for i in beads],
-                'line': ['%s %s' % (a.capitalize(), n) for a, n in list(lining)[:8]]})
+                'line': ['%s %s' % (a.capitalize(), n) for a, n in list(beside)[:8]]})
+    if channel:                    # would it dry out, wide enough or not
+        z = filter_heights(prot, mid, cid)
+        res = []
+        for i, (r, a) in enumerate(prot):
+            x = [v for n, v in a if n.lstrip('0123456789')[:1] != 'H']
+            if 'CA' in dict(a) and abs(dict(a)['CA'][2] - mid) < 32:
+                res.append((i, lumen.SCALE['same'].get(r, r), np.subtract(dict(a)['CA'], (0, 0, mid)), np.mean(x, axis=0) - (0, 0, mid)))
+        dry = dewet.predict(way, room, [r[1:] for r in res], z and (z[0] - 1.5, z[1] + 1.5))
+        if dry:
+            at_ = [res[i][0] for i in dry['at']]
+            out['dewet'] = {'score': dry['score'], 'dry': bool(dry['dry']), 'n': dry['n'], 'line': list(dict.fromkeys('%s %s' % (prot[i][0].capitalize(), num[i]) for i in at_))[:12],
+                            'at': None if not at_ else round(float(np.mean([dict(prot[i][1])['CA'][2] - mid for i in at_])), 1)}
+    if wall is not None:           # by height, as 'r', and for each sphere of the 3D view
+        out['wall'] = [round(float(wall[np.abs(way[:, 2] - z).argmin()]), 2) for z in w['z']]
+        for b, i in zip(out['way'], beads):
+            b.append(round(float(wall[i]), 2))
     return out
 
 
@@ -416,6 +434,34 @@ def ring(prot, mid, cid, same, tm):
     every = [x for v in groups.values() for x in v]
     use = best if len(best) >= 3 else every if 3 <= len(every) <= 7 else None
     return None if use is None else np.mean(use, axis=0)
+
+
+FACING = 2.5               # Å from the path's surface that a residue lining it can be
+ALONG = 3.0                # Å: how far along the path the lining is averaged
+
+
+def lining(way, room, prot, mid):
+    """How greasy the wall is at each point of a path, on MemProtMD's own scale (lumen.py: the log of each amino acid's
+    contact with lipid tails over solvent in the simulations, glycine 0). As in CHAP (Klesse et al., 2019), the residues that
+    count are those beside the path whose side chain points at it, averaged along the path."""
+    along = np.r_[0, np.cumsum(np.linalg.norm(np.diff(way, axis=0), axis=1))]
+    at, score = [], []
+    for r, a in prot:
+        d = {n: np.array((x[0], x[1], x[2] - mid)) for n, x in a if n.lstrip('0123456789')[:1] != 'H'}
+        if 'CA' not in d or np.linalg.norm(way - d['CA'], axis=1).min() > room.max() + 14:
+            continue
+        side = [x for n, x in d.items() if n not in ('N', 'CA', 'C', 'O', 'OXT', 'OT1', 'OT2')]
+        tip = np.mean(side, axis=0) if side else d['CA']
+        far = np.linalg.norm(np.array(list(d.values()))[:, None] - way[None], axis=2)
+        k = int(np.linalg.norm(way - tip, axis=1).argmin())
+        if (far - room).min() - 1.7 > FACING or (side and np.linalg.norm(way[k] - tip) > np.linalg.norm(way - d['CA'], axis=1).min()):
+            continue
+        at.append(along[k])
+        score.append(lumen.SCALE['single'][lumen.SCALE['same'].get(r, r)])
+    if len(at) < 4:
+        return None
+    w = np.exp(-0.5 * ((along[:, None] - np.array(at)[None]) / ALONG) ** 2) + 1e-9
+    return w @ np.array(score) / w.sum(1)
 
 
 def symmetry(prot, mid, cid, tm):
