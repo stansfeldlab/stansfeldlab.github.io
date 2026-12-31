@@ -236,9 +236,10 @@ def within(points, cen, zs, wall):
     return out
 
 
-def judge(prot, lip, half, chain, solid=(), resolved=()):
+def judge(prot, lip, half, chain, solid=(), resolved=(), ligands=(), wet=()):
     """(lumens, lipids to leave out, points that fill the plugs). SOLID: [(element, xyz)], cofactors the model has lost, which
-    fill the space they take in the deposited structure. RESOLVED: [(name, positions)], lipids and detergents seen there. PROT: [(name, [(atom, xyz)])], LIP: [(lipid, part, atom, xyz)],
+    fill the space they take in the deposited structure. RESOLVED: [(name, positions)], lipids and detergents seen there;
+    LIGANDS the same for other molecules, and WET for single waters and ions, counted in the middle 18 Å. PROT: [(name, [(atom, xyz)])], LIP: [(lipid, part, atom, xyz)],
     both with z from the bilayer's centre. Each lumen: its numbers, 'is' (plug, pore, ask or narrow), 'at' (x, y), 'lipids' and
     'kin', the same for copies of one another, which are judged together on the median of their numbers."""
     xyz = np.array([x for _, a in prot for _, x in a], float)
@@ -279,12 +280,14 @@ def judge(prot, lip, half, chain, solid=(), resolved=()):
                     on = np.isin(np.round((p[:, 2] - zs[0]) / RISE).astype(int), list(cen))
                     if on.sum() >= 8 and within(p[on], cen, zs, wall).mean() > 0.6:
                         held.append(int(mol[o[0]]))
-        seen = {}
-        for name, p in resolved:
-            on = np.isin(np.round((p[:, 2] - zs[0]) / RISE).astype(int), list(cen))
-            if on.sum() >= 4 and within(p[on], cen, zs, wall).mean() > 0.5:
-                seen[name] = seen.get(name, 0) + 1
-        out.append(dict(s, **{'seen': seen, 'is': kind, 'at': mid.tolist(), 'lipids': len(held), 'kin': n}))
+        seen, bound, wets = {}, {}, {}
+        for count, things in ((seen, resolved), (bound, ligands), (wets, wet)):
+            for name, p in things:
+                p = p[np.isin(np.round((p[:, 2] - zs[0]) / RISE).astype(int), list(cen))]
+                if len(p) >= 4 if count is not wets else len(p) and abs(p[0, 2]) < 9:
+                    if within(p, cen, zs, wall).mean() > 0.5:
+                        count[name] = count.get(name, 0) + 1
+        out.append(dict(s, **{'seen': seen, 'bound': bound, 'wet': wets, 'is': kind, 'at': mid.tolist(), 'lipids': len(held), 'kin': n}))
         if kind == 'pore':
             drop.update(held)
         elif kind == 'plug':
@@ -296,11 +299,11 @@ def judge(prot, lip, half, chain, solid=(), resolved=()):
 
 
 def together(lumens):
-    """Copies as one line, with how many: [{'is', 'n', 'r', 'min', 'core', 'low', 'ring', 'lipids' and 'seen' (in all of them)}]"""
+    """Copies as one line, with how many: [{'is', 'n', 'r', 'min', 'core', 'low', 'ring', 'lipids', 'seen', 'bound' and 'wet' (in all of them)}]"""
     groups = {}
     for v in lumens:
         groups.setdefault(v['kin'], []).append(v)
     rank = ['plug', 'pore', 'ask', 'narrow']
     return [dict({k: round(float(np.median([v[k] for v in g])), 2) for k in ('r', 'min', 'core', 'low', 'ring')}, **{
-        'is': g[0]['is'], 'n': len(g), 'lipids': int(sum(v['lipids'] for v in g)), 'seen': {k: sum(v['seen'].get(k, 0) for v in g) for k in sorted({k for v in g for k in v['seen']})}})
+        'is': g[0]['is'], 'n': len(g), 'lipids': int(sum(v['lipids'] for v in g)), **{w: {k: sum(v[w].get(k, 0) for v in g) for k in sorted({k for v in g for k in v[w]})} for w in ('seen', 'bound', 'wet')}})
         for g in sorted(groups.values(), key=lambda g: (rank.index(g[0]['is']), -g[0]['r']))]

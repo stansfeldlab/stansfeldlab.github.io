@@ -33,8 +33,10 @@ middle = lambda found: [f for f in found if np.hypot(*f['at']) < 3]      # noqa:
 class T(unittest.TestCase):
     def test_a_greasy_lumen_is_a_plug(self):
         prot, chain = ring('LEU')
-        found, held, fill = L.judge(prot, LIPID, 20.0, chain, resolved=[('OLA', np.array([x for *_, x in LIPID[:16]]))])
+        found, held, fill = L.judge(prot, LIPID, 20.0, chain, resolved=[('OLA', np.array([x for *_, x in LIPID[:16]]))],
+                                    wet=[('water', np.array([[0.0, 0, 3]])), ('K', np.array([[60.0, 0, 0]]))])
         self.assertEqual([(f['is'], f['lipids'], f['seen']) for f in middle(found)], [('plug', 1, {'OLA': 1})])
+        self.assertEqual(middle(found)[0]['wet'], {'water': 1})
         self.assertEqual(held, set())
         self.assertTrue(fill)
 

@@ -9,10 +9,12 @@ a flat one.
 The models have no cofactors, and the space a chlorophyll or a haem leaves looks like a lumen. So the deposited structure
 (biological assembly 1) is laid on the model by its longest matching chain, and its pigments, haems, retinals, flavins and
 iron-sulphur clusters are put back as solid (COFACTOR). An entry that has any of them and cannot be laid on its model is
-left out. Lipids and detergents resolved inside a lumen are listed with it, and do not change its verdict.
+left out. Lipids and detergents resolved inside a lumen, other ligands there, and waters and ions in its middle, are listed
+with it, and do not change its verdict.
 
   memprotmd/data/lumens/<entry>.json   lumens, a list for each membrane; the permeation path; what was read
-  memprotmd/data/lumens/index.json     what each entry was made from, and the entries by verdict and path, for the search
+  memprotmd/data/lumens/index.json     what each entry was made from
+  memprotmd/data/lumens/filters.json   entries with a plug, and by permeation path, for the search page
 
 An entry is made again when its simulation, its build or VERSION changes.
 
@@ -50,7 +52,10 @@ COFACTOR = re.compile(r'chlorophyll|chlorin\b|pheophytin|\bheme\b|\bhaem\b|porph
 CODES = set('CLA CL0 CL7 CHL BCL BCB BPH BPB PHO F6C G9R KC1 KC2 HEM HEC HEA HEB HAS HEO HDD SF4 FES F3S FAD FMN RBF RET LYR BCR LUT XAT NEX SPO SPN NS5 CRT LYC PID '
             'DD6 A86 UIX IHT ECH PQN PL9 CNC B12 COH'.split())
 STEROL = set('CLR Y01 CHD ERG LAN CLL AJP'.split())
-SKIP = {'HOH', 'DOD', 'UNX'}
+WATER = {'HOH', 'DOD'}
+ION = set('K NA CA CL MG BR RB CS TL BA SR LI IOD ZN MN CD NO3 F'.split())
+# from the solution or the crystal, or sugars on the protein's outside: not worth naming
+EXTRA = set('UNX UNL GOL EDO PEG PG4 PGE P6G 1PE 2PE PE8 12P 15P PG0 SO4 PO4 ACT NAG BMA MAN FUC MES TRS EPE CIT FLC MPD DMS TLA HED BTB'.split())
 
 
 def read(text):
@@ -131,7 +136,8 @@ def tail(c):
 
 
 def deposited(raw):
-    """Assembly 1 of a deposited structure: ([(chain, names, numbers, CA)], cofactor atoms [(element, xyz)], [(name, positions)] of lipids)"""
+    """Assembly 1 of a deposited structure: ([(chain, names, numbers, CA)], cofactor atoms [(element, xyz)], [(name, positions)] of
+    lipids, of ligands, and of each water and ion)"""
     import gemmi
     block = gemmi.cif.read_string(gzip.decompress(raw).decode('utf-8', 'replace') if raw[:2] == b'\x1f\x8b' else raw.decode('utf-8', 'replace')).sole_block()
     said = {r.str(0): r.str(1) for r in block.find('_chem_comp.', ['id', 'name'])}
@@ -141,7 +147,7 @@ def deposited(raw):
         if sum(len(g.operators) for g in st.assemblies[0].generators) > 60:
             raise ValueError('a very large assembly')
         st.transform_to_assembly(st.assemblies[0].name, gemmi.HowToNameCopiedChain.Dup)
-    chains, solid, lipids = [], [], []
+    chains, solid, lipids, ligands, wet = [], [], [], [], []
     for ch in st[0]:
         names, nums, ca = [], [], []
         for r in ch:
@@ -155,15 +161,20 @@ def deposited(raw):
                     ca.append(at)
                 if name in CODES:                 # lysine with its retinal
                     solid += heavy
-            elif name in SKIP or not heavy:
-                continue
+            elif name in WATER or name in ION:
+                wet += [('water' if name in WATER else name, np.array([x])) for _, x in heavy[:1]]
+            elif name in EXTRA or not heavy:
+                if name == 'UNL' and len(heavy) > 5:
+                    lipids.append((name, np.array([x for _, x in heavy])))
             elif name in CODES or COFACTOR.search(said.get(name, '')):
                 solid += heavy
             elif name in STEROL or tail(np.array([x for e, x in heavy if e == 'C']).reshape(-1, 3)) >= 5:
                 lipids.append((name, np.array([x for _, x in heavy])))
+            elif len(heavy) > 7:
+                ligands.append((name, np.array([x for _, x in heavy])))
         if len(ca) > 20:
             chains.append((ch.name, names, nums, np.array(ca)))
-    return chains, solid, lipids
+    return chains, solid, lipids, ligands, wet
 
 
 def lay(chains, sets):
@@ -199,10 +210,10 @@ def make(text, cif, double=False, channel=False, way=True, needs=False):
     unit = np.full(len(prot), -1)
     for n, u in enumerate(groups):
         unit[[where[i] for i in u]] = n
-    num, solid, resolved, fitted = [''] * len(prot), [], [], False
+    num, solid, resolved, ligands, wet, fitted = [''] * len(prot), [], [], [], [], False
     if cif:
         try:
-            chains, solid, resolved = deposited(cif)
+            chains, solid, resolved, ligands, wet = deposited(cif)
             laid = lay(chains, sets) if chains and sets else None
         except (ValueError, RuntimeError, IndexError):
             laid = None
@@ -218,11 +229,11 @@ def make(text, cif, double=False, channel=False, way=True, needs=False):
                 if a < 4:
                     num[i] = label[b]
             solid = [(e, tuple(q @ np.array(x) + t)) for e, x in solid]
-            resolved = [(n, x @ q.T + t) for n, x in resolved]
+            resolved, ligands, wet = ([(n, x @ q.T + t) for n, x in s] for s in (resolved, ligands, wet))
     if not fitted:
         if needs:
             raise ValueError('its cofactors could not be put back')
-        solid, resolved = [], []
+        solid, resolved, ligands, wet = [], [], [], []
     cid = [str(u) for u in unit]
     kind, same = {}, {'-1': '-1'}
     for n, (q, _) in enumerate(sets):
@@ -231,8 +242,9 @@ def make(text, cif, double=False, channel=False, way=True, needs=False):
     for mid, half in bilayers(heads, up, double):
         z = lambda x: (x[0], x[1], x[2] - mid)      # noqa: E731
         near = [(e, z(x)) for e, x in solid if abs(x[2] - mid) < half + 5]
+        shift = lambda s: [(n, x - [0, 0, mid]) for n, x in s]      # noqa: E731
         found, held, plugs = lumen.judge([(r, [(a, z(x)) for a, x in at]) for r, at in prot], [(n, p, a, z(x)) for n, p, a, x in lip], half, cid,
-                                         near, [(n, x - [0, 0, mid]) for n, x in resolved])
+                                         near, shift(resolved), shift(ligands), shift(wet))
         out['lumens'].append(lumen.together(found))
         if way:
             tm = {str(n) for n, (_, x) in enumerate(sets) if (x[:, 2] < mid - 8).any() and (x[:, 2] > mid + 8).any()}
@@ -351,7 +363,9 @@ def main(site, build, minutes=150.0, only=None, force=False):
             plugs.append(p)
         if d.get('pore'):
             paths['closed' if d['pore'].get('closed') else 'narrow' if d['pore']['min'] < 1.4 else 'wide'].append(p)
-    new = json.dumps({'version': VERSION, 'plug': plugs, 'pore': paths, 'made': dict(sorted(made.items()))}, separators=(',', ':'))
+    new = json.dumps({'version': VERSION, 'made': dict(sorted(made.items()))}, separators=(',', ':'))
+    with open(os.path.join(base, 'filters.json'), 'w') as f:
+        json.dump({'plug': plugs, 'pore': paths}, f, separators=(',', ':'))
     if todo and len(todo) > late:
         open(os.path.join(build, 'changed'), 'w').close()
     with open(index, 'w') as f:
