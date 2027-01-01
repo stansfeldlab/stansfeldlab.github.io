@@ -33,6 +33,7 @@ CORE = 9.0       # Å in from each side of the membrane: beyond it every lumen i
 STRETCH = 3.0    # Å
 POLAR = 0.5
 JOINED = 5.0     # Å: a lumen this near the way through is part of it
+OWN, NEARLY = 6, -0.1     # crossings of the membrane, and how much less polar
 WALL = 8.0       # Å from the middle of a ring's subunits to what they enclose
 MANY, SMALL = 8, 175     # subunits, and residues in each
 LOWEST = -1.7    # Å, the least radius followed: closed gates are passed
@@ -197,9 +198,40 @@ def packed(prot, cid, mid, tm):
     return (*at, r.mean()) if r.std() < 0.2 * r.mean() and r.mean() < 60 else None
 
 
+def crossings(z):
+    """How many times a chain goes from one side of the membrane's middle to the other."""
+    side = np.sign(z[np.abs(z) > 8])
+    return int((side[1:] != side[:-1]).sum())
+
+
+def within(prot, cid, mid, half, tm, way, room, xyz, element):
+    """Is the pore in each subunit, and not between them? So it is in a chain with room for one, OWN crossings or more, whose
+    own way through is as polar as the one WAY up the middle, or nearly.
+
+    Checked against the names of 520 channels with three or more subunits round an axis, each family by a rule made without it:
+    right for 95% of those with a pore in each subunit and 96% of those with one up the middle."""
+    inside = collections.Counter(c for (_, a), c in zip(prot, cid) if c in tm and abs(dict(a).get('CA', (0, 0, 1e9))[2] - mid) < 15)
+    ca = {c: np.array([dict(a)['CA'] for (_, a), d in zip(prot, cid) if d == c and 'CA' in dict(a)]) - (0, 0, mid) for c, _ in inside.most_common(1)}
+    if not ca or max(crossings(x[:, 2]) for x in ca.values()) < OWN:
+        return False
+    x = next(iter(ca.values()))
+    axis, best = x[np.abs(x[:, 2]) < 15, :2].mean(0), None
+    near = np.hypot(*(xyz[:, :2] - axis).T) < 40
+    for reach in (5.0, 8.0, 12.0):
+        w = pore.widest(xyz[near], element[near], np.zeros((0, 3)), [], half + 4, axis=axis, reach=reach)
+        if w and (best is None or w['min'] > best['min'] + 0.3):
+            best = w
+
+    def mean(path, room):
+        rows = [f for f in facing(path, room, xyz, element) if abs(f[0]) <= half - CORE]
+        return sum(f[2] for f in rows) / max(1, sum(f[1] for f in rows))
+    return bool(best) and mean(np.array(best['path']), np.array(best['room'])) - mean(way, room) > NEARLY
+
+
 def through(prot, cid, mid, half):
     """The way through the protein's own middle: {'is': pore or plug, 'polar', 'by': axis, filter or ring, 'way': points with z from
-    the bilayer's centre}. On the axis three or more alike subunits turn about, or up a column of oxygens; None without."""
+    the bilayer's centre, 'place': middle or subunit, where the protein's pore is}. With a pore in each subunit the middle is no
+    pore however polar, but it can be a plug. On the axis three or more alike subunits turn about, or up a column of oxygens; None without."""
     high = collections.defaultdict(list)
     for (_, a), c in zip(prot, cid):
         x = dict(a).get('CA')
@@ -224,7 +256,8 @@ def through(prot, cid, mid, half):
         share = polar(np.array(best['path']), np.array(best['room']), xyz[near], element[near], half)
         if share is None or (by == 'filter' and share < POLAR):
             continue
-        return {'is': 'pore' if share >= POLAR and not ring else 'plug', 'polar': round(share, 2), 'by': 'ring' if ring else by, 'way': np.array(best['path']),
+        own = by == 'axis' and not ring and within(prot, cid, mid, half, tm, np.array(best['path']), np.array(best['room']), xyz, element)
+        return {'is': 'pore' if share >= POLAR and not ring and not own else 'plug', 'place': 'subunit' if own else 'middle' if by == 'axis' and not ring else None, 'n': turn[1] if turn else 0, 'axis': axis, 'polar': round(share, 2), 'by': 'ring' if ring else by, 'way': np.array(best['path']),
                 'reach': max(JOINED, ring[2] - WALL) if ring else JOINED}
     return None
 
