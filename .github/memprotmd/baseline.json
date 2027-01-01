@@ -63448,6 +63448,96 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "4qkx": {
+  "ref": {
+   "title": "Structure of beta2 adrenoceptor bound to a covalent agonist and an engineered nanobody",
+   "first_published": "2014-07-23",
+   "keywords": [
+    "7-transmembrane helices",
+    "Signal transduction",
+    "G proteins",
+    "Membrane",
+    "MEMBRANE PROTEIN-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Weichert, D.",
+    "Kruse, A.C.",
+    "Manglik, A.",
+    "Hiller, C.",
+    "Zhang, C.",
+    "Huebner, H.",
+    "Kobilka, B.K.",
+    "Gmeiner, P."
+   ],
+   "resolution": 3.3,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [],
+     "type": "Protein",
+     "description": "R9 protein"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P00720",
+       "key": "UniProt|P00720"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P07550",
+       "key": "UniProt|P07550"
+      }
+     ],
+     "type": "Protein",
+     "description": "Beta-2 adrenergic receptor"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    },
+    {
+     "ligand_id": "35V",
+     "description": "4-[(1R)-1-hydroxy-2-({2-[3-methoxy-4-(2-sulfanylethoxy)phenyl]ethyl}amino)ethyl]benzene-1,2-diol"
+    }
+   ],
+   "primary_citation": {
+    "title": "Covalent agonists for studying G protein-coupled receptor activation.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.1410415111",
+    "year": "2014"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2027-01-01",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "4rjw": {
   "ref": {
    "title": "Crystal structure of Pseudomonas aeruginosa OprO",
