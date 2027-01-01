@@ -4,15 +4,17 @@ on:
     branches: [lumens]
 permissions:
   contents: read
+  actions: read
 jobs:
   c:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with: { python-version: '3.13' }
-      - run: |
+      - env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
           pip install -q numpy==2.5.3 scipy==1.18.1 mdtraj==1.11.2 pyyaml==6.0.3 gemmi
-          time python .github/memprotmd/memplug.py memprotmd /tmp/out --minutes=40 --only=$(cat zz/ids.txt) 2>&1 | sed 's/^/RR L|/'
-          python zz/show.py
+          gh run download 53052824711 -n build-38ki-dppc -D dl/one/build-38ki-dppc
+          python zz/look.py
