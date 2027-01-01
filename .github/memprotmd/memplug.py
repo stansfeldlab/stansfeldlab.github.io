@@ -266,12 +266,15 @@ def make(text, cif, double=False, channel=False, way=True, needs=False):
         on = {f['kin'] for f in found if main and f['is'] != 'narrow' and connected.joined(f['way'], main['way'])}
         # greasy from end to end, but is there room for a lipid? A shut pore can be as greasy and hold none
         sizes = {k: [float(np.median([f[v] for f in found if f['kin'] == k])) for v in ('r', 'core')] for k in on}
-        wide = {k: r >= lumen.PLUG and (main['by'] == 'ring' or lumen.chance(r, core) >= lumen.SURE) for k, (r, core) in sizes.items()}
-        plugged = bool(main) and main['is'] == 'plug' and any(wide.values())
+        packed = bool(main) and main['by'] == 'ring'
+        wide = {k: packed or r >= lumen.PLUG and lumen.chance(r, core) >= lumen.SURE for k, (r, core) in sizes.items()}
+        plugged = packed or bool(main) and main['is'] == 'plug' and any(wide.values())
         for f in found:
             if f['kin'] in on:
                 f['on'] = True
                 f['what'] = 'pore' if main['is'] == 'pore' else 'plug' if wide[f['kin']] else ''
+            elif packed:
+                f['what'] = ''             # gaps between the ring and what is beside it
         # the name of a protein only says where to measure a path: up each subunit of an aquaporin or porin, or through a closed channel
         known = 'subunit' if channel == 'subunit' else True if main and main['is'] == 'pore' else bool(channel) and not plugged
         # the lipids inside them, to pick out in 3D; large files number their lipids round again, and then they cannot be
