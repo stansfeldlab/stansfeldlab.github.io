@@ -42,7 +42,7 @@ import lumen  # noqa: E402
 import snapshot as S  # noqa: E402
 from residues import fetch  # noqa: E402
 
-VERSION = 8      # 8: the structure says whether the pore is between the subunits or in each; 7: steep paths (pore.py), and words in a title no longer move them; 6: plug or pore from the connected way through (connected.py), without names; 5: each lumen's shape, to draw; 4: whether a pore would dry out (dewet.py), and more channels known; 3: how greasy a path's wall is; 2: a channel's path keeps to its pore
+VERSION = 9      # 9: a space is drawn as one way up it (lumen.py); 8: the structure says whether the pore is between the subunits or in each; 7: steep paths (pore.py), and words in a title no longer move them; 6: plug or pore from the connected way through (connected.py), without names; 5: each lumen's shape, to draw; 4: whether a pore would dry out (dewet.py), and more channels known; 3: how greasy a path's wall is; 2: a channel's path keeps to its pore
 SIM = 'memprotmd/dppc/structures/web_vis.pdb'
 CIF = 'https://files.rcsb.org/download/%s.cif.gz'
 WATER = 1.4      # Å, its radius
