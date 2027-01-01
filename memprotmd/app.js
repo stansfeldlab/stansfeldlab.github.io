@@ -2826,7 +2826,7 @@
   }
   /* MemPlug's spaces as tubes, each [x, y, z, radius, lining] */
   function plugWays(d) { var w = []; (d.lumens || []).forEach(function (part) { part.forEach(function (x) { if (lumKind(x, d)) w = w.concat(x.ways || []); }); }); return w.filter(function (q) { return q.length > 3; }); }
-  function pathWord() { return MOL.plug && MOL.plugData ? plugWays(MOL.plugData).length > 1 ? 'its plugs and pores stand' : 'its ' + (plugTop(MOL.plugData) ? 'plug' : 'pore') + ' stands' : 'its permeation path stands'; }
+  function pathWord() { return MOL.plug && MOL.plugData ? plugWays(MOL.plugData).length > 1 ? 'its plugs and pores stand' : 'its ' + (plugTop(MOL.plugData) ? 'plug' : lumsOf(MOL.plugData, 'unsure').length ? 'middle' : 'pore') + ' stands' : 'its permeation path stands'; }
   function plugTop(d) { return (d.lumens || []).some(function (part) { return part.some(function (x) { return lumKind(x, d) === 'plug'; }); }); }
   function pathKey() { return poreKey(MOL.plug && MOL.plugData ? 'wall' : poreKind(), MOL.plug && MOL.plugData); }
   function poreShape(P, fl, kind, name) {
@@ -3556,7 +3556,10 @@
       '<path d="M' + pts.map(function (q) { return X(-q[0]) + ',' + Y(q[1]); }).join(' L') + ' L' + pts.slice().reverse().map(function (q) { return X(q[0]) + ',' + Y(q[1]); }).join(' L') + ' Z" fill="url(#' + id + ')" stroke="var(--muted)" stroke-width="1.2" stroke-linejoin="round"/></svg>';
   }
   function snapPlug(d, pdb, fl) {
-    var L = lumsOf(d, 'plug'); if (!L.length) return '';
+    var L = lumsOf(d, 'plug'), U = lumsOf(d, 'unsure');
+    if (U.length) return '<section class="panel stack" id="plug-or-pore"><h2>Plug or pore?</h2><p>This model cannot say. Its middle is greasy, but the subunits start at residue ' + esc(String(d.begins)) + ', and the missing part may line it.</p>' +
+      (plugWays(d).length ? '<div class="btns"><button type="button" class="btn ghost" id="plug-3d">Show in 3D</button></div>' : '') + '</section>';
+    if (!L.length) return '';
     var two = d.lumens.length > 1, sim = d.from === 'sim', all = [], own = L.some(function (q) { return q[0].on; }) && (d.through || []).filter(function (t) { return t && t.is === 'plug'; })[0];
     var rows = L.map(function (q, i) {
       var x = q[0], way = x.shape || (x.ways || [])[0], S = Object.keys(x.seen || {}), k = S.filter(function (c) { return c !== 'UNL'; }); if (way && way.length < 4) way = null;

@@ -22,6 +22,7 @@ Insane4MemPrO.py, which runs this file when LUMENFILL_RULES is set.
   lumenfill.py --install
   lumenfill.py --look 5era-prepared.pdb 5era-deposited.cif lumenfill-rules.json     (needs what memplug.py needs, and gemmi)
 """
+import collections
 import difflib
 import importlib.util
 import json
@@ -39,10 +40,11 @@ ONE = set('ALA ARG ASN ASP CYS GLN GLU GLY HIS ILE LEU LYS MET PHE PRO SER THR T
 SAME = {'HSD': 'HIS', 'HSE': 'HIS', 'HSP': 'HIS', 'HIE': 'HIS', 'HID': 'HIS', 'HIP': 'HIS', 'CYX': 'CYS', 'CYSD': 'CYS', 'MSE': 'MET', 'ASH': 'ASP', 'GLH': 'GLU'}
 
 
-def rules(cofactors, fitted):
+def rules(cofactors, fitted, late=False):
     """What may be changed, from whether the entry has cofactors, and whether its deposited structure could be laid on the
-    model, without which lipid seen in a pore would be missed. What is a pore is told from the structure alone."""
-    return {'pore': fitted, 'plug': not cofactors}
+    model, without which lipid seen in a pore would be missed. What is a pore is told from the structure alone.
+    LATE: its subunits are modelled from residue 11 to 60 on, so what lines the way through may be missing."""
+    return {'pore': fitted, 'plug': not cofactors, 'late': late}
 
 
 def look(atoms, cif):
@@ -54,7 +56,7 @@ def look(atoms, cif):
     prot = [r for r in protein(atoms) if 'CA' in dict(r[1])]
     ca = np.array([dict(r[1])['CA'] for r in prot])
     three = [r[0] for r in prot]
-    laid, seen, solid = None, [], []
+    laid, seen, solid, chains = None, [], [], []
     try:
         chains, solid, resolved, _, _ = memplug.deposited(raw)
         sets = [([three[i] for i in u], ca[u]) for u in lumen.units(three, ca, [r[2] for r in prot])]
@@ -64,7 +66,8 @@ def look(atoms, cif):
             seen = [[n, (x @ q.T + t).round(2).tolist()] for n, x in resolved]
     except (ValueError, RuntimeError, IndexError) as e:
         print('the deposited structure was not used: %s' % e)
-    return dict(rules(bool(solid), bool(laid)), seen=seen)
+    first = collections.Counter(int(c[2][0]) for c in chains if c[2] and c[2][0].isdigit())
+    return dict(rules(bool(solid), bool(laid), any(n >= 5 and 10 < v <= 60 for v, n in first.items())), seen=seen)
 
 
 def read_gro(path):
@@ -173,9 +176,11 @@ def change(prot, lipids, water, allowed, seen=()):
                                                 resolved=[(n, x - [0, 0, mid]) for n, x in seen])[0]
         main = connected.through(prot, [c for *_, c in allowed['chains']], mid, half)
         for f in found:
-            on = main and f['is'] != 'narrow' and connected.joined(f['way'], main['way'])
+            on = main and f['is'] != 'narrow' and connected.joined(f['way'], main['way'], main['reach'])
             likely = f['is'] != 'narrow' and (on and main['by'] == 'ring' or lumen.chance(f['r'], f['core']) >= (lumen.SURE if on else lumen.LIKELY))
             f['is'] = 'pore' if on and main['is'] == 'pore' else 'plug' if likely else ''
+            if on and f['is'] == 'plug' and main['by'] == 'axis' and allowed.get('late') and not f['seen']:
+                f['is'] = ''               # its lining may be missing
         judged.append((mid, half, [f for f in found if f['is']]))
     kept = any(f['is'] == 'pore' and f['seen'] for *_, found in judged for f in found)
     for mid, half, found in judged:

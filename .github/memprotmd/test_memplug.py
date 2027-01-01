@@ -97,10 +97,22 @@ class T(unittest.TestCase):
         ca = np.array([[0.0, 0, 3.8 * (i % 26)] for i in range(78)])
         self.assertEqual([len(u) for u in L.units(names * 3, ca, [' '] * 78)], [26, 26, 26])
 
+    def test_copies_that_end_differently_are_told_apart(self):
+        rng = np.random.default_rng(1)
+        one, other = rng.choice(['ALA', 'LEU', 'GLY', 'VAL', 'SER', 'ILE'], 70).tolist(), rng.choice(['ASP', 'LYS', 'TRP', 'PHE'], 50).tolist()
+        line = lambda n, x: np.array([[x, 0, 3.8 * i] for i in range(n)])      # noqa: E731
+        names, ca = list(other), [line(50, 0.0)]
+        for k, n in enumerate((70, 68, 69, 70)):
+            names += one[:n]
+            ca.append(line(n, 20.0 * (k + 1)))
+        names += other[::-1]
+        ca.append(line(50, 100.0))
+        self.assertEqual([len(u) for u in L.units(names, np.concatenate(ca), [' '] * len(names))], [50, 70, 68, 69, 70, 50])
+
     def test_a_model_that_starts_late(self):
         cid = [c for c in 'ABCDEF' for _ in range(3)]
         same = {c: 'A' for c in 'ABCDEF'}
-        self.assertEqual(M.first_modelled(cid, ['19', '20', '21'] * 6, same, set('ABCDEF')), 19)
+        self.assertEqual(M.first_modelled(cid, ['19', '20', '21'] * 6, same, set('ABCDEF'))[0], 19)
         self.assertIsNone(M.first_modelled(cid, ['2', '3', '4'] * 6, same, set('ABCDEF')))
 
     def test_the_axis_subunits_turn_about(self):

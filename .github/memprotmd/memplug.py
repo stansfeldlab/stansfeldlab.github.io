@@ -46,6 +46,7 @@ VERSION = 6      # 6: plug or pore from the connected way through (connected.py)
 SIM = 'memprotmd/dppc/structures/web_vis.pdb'
 CIF = 'https://files.rcsb.org/download/%s.cif.gz'
 WATER = 1.4      # Å, its radius
+REACH = 2.5, 40.0        # Å: how far a missing start can go for each residue of it, and at most
 FIT = 3.0        # Å: median distance of the model's CA atoms from the deposited assembly's, laid on it
 COVER = 0.8      # of a model's residues must have the deposited protein within 6 Å, or some copies would lack their cofactors
 # by the names the PDB gives them; the quinones that move in and out of the membrane are not among them
@@ -263,16 +264,22 @@ def make(text, cif, double=False, channel=False, way=True, needs=False):
                                          near, shift(resolved), shift(ligands), shift(wet))
         # the way through the protein's own middle is a pore or a plug from end to end (connected.py), and so is every space on it
         main = connected.through(prot, cid, mid, half)
-        on = {f['kin'] for f in found if main and f['is'] != 'narrow' and connected.joined(f['way'], main['way'])}
+        on = {f['kin'] for f in found if main and f['is'] != 'narrow' and connected.joined(f['way'], main['way'], main['reach'])}
         # greasy from end to end, but is there room for a lipid? A shut pore can be as greasy and hold none
         sizes = {k: [float(np.median([f[v] for f in found if f['kin'] == k])) for v in ('r', 'core')] for k in on}
         packed = bool(main) and main['by'] == 'ring'
         wide = {k: packed or r >= lumen.PLUG and lumen.chance(r, core) >= lumen.SURE for k, (r, core) in sizes.items()}
+        tm = {str(n) for n, (_, x) in enumerate(sets) if (x[:, 2] < mid - 8).any() and (x[:, 2] > mid + 8).any()}
+        begins = first_modelled(cid, num, same, tm)
+        if begins and any(f['is'] != 'narrow' for f in found):
+            out['begins'] = begins[0]
+        # greasy, but without the part of each subunit that may line it: no telling
+        unsure = bool(begins and main and main['by'] == 'axis' and main['is'] == 'plug' and missing(begins, prot, main['way'], mid, half))
         plugged = packed or bool(main) and main['is'] == 'plug' and any(wide.values())
         for f in found:
             if f['kin'] in on:
                 f['on'] = True
-                f['what'] = 'pore' if main['is'] == 'pore' else 'plug' if wide[f['kin']] else ''
+                f['what'] = 'pore' if main['is'] == 'pore' else ('unsure' if unsure else 'plug') if wide[f['kin']] else ''
             elif packed:
                 f['what'] = ''             # gaps between the ring and what is beside it
         # the name of a protein only says where to measure a path: up each subunit of an aquaporin or porin, or through a closed channel
@@ -281,7 +288,6 @@ def make(text, cif, double=False, channel=False, way=True, needs=False):
         inside = [tags[m] for f in found if f['is'] != 'narrow' for m in f['held']]
         out.setdefault('inside', []).extend([n, int(i)] for n, i in inside if tags.count((n, i)) == 1 and i.isdigit())
         if way:
-            tm = {str(n) for n, (_, x) in enumerate(sets) if (x[:, 2] < mid - 8).any() and (x[:, 2] > mid + 8).any()}
             blocks = [a for a in lip if a[0] not in held] + [(-1, 'tail', 'C', (x, y, h + mid)) for x, y, h in plugs] + [(-1, 'tail', e, x) for e, x in solid]
             if plugged:                        # its other paths, such as those up each subunit, do not run through the plug
                 blocks += [(-1, 'tail', 'C', (p[0], p[1], p[2] + mid)) for f in found if f.get('what') == 'plug' for p in f['way']]
@@ -297,9 +303,6 @@ def make(text, cif, double=False, channel=False, way=True, needs=False):
                         f['what'] = 'pore' if known else ''
             ways.append(w)
             channels.append(bool(known and w))
-            begins = first_modelled(cid, num, same, tm)
-            if begins and any(f['is'] != 'narrow' for f in found):
-                out['begins'] = begins
         # what is off the way through is judged by itself
         out['lumens'].append(lumen.together(found))
         out['through'].append(main and {k: main[k] for k in ('is', 'polar', 'by')})
@@ -324,17 +327,25 @@ def polar(w, prot, mid, half):
 
 
 def first_modelled(cid, num, same, tm):
-    """The residue a ring of five or more alike subunits starts at, where that is 11 to 60: what comes before can line it."""
+    """The residue a ring of five or more alike subunits starts at, where that is 11 to 60, and where in the list those residues
+    are: what comes before can line it."""
     start = {}
-    for c, n in zip(cid, num):
-        if c in tm and n:
-            start.setdefault(c, n)
-    count = collections.Counter(same[c] for c in start)
-    if not count or count.most_common(1)[0][1] < 5:
-        return None
-    kind = count.most_common(1)[0][0]
-    n = [int(v) for c, v in start.items() if same[c] == kind and re.fullmatch(r'\d+', v)]
-    return min(n) if n and 10 < min(n) <= 60 else None
+    for i, (c, n) in enumerate(zip(cid, num)):
+        if c in tm and re.fullmatch(r'\d+', n):
+            start.setdefault(c, (int(n), i))
+    kinds = collections.defaultdict(list)
+    for c, v in start.items():
+        kinds[same[c]].append(v)
+    kinds = [v for v in kinds.values() if len(v) >= 5]
+    first = min(kinds, key=min, default=None)         # a chain in pieces starts with its first
+    return (min(first)[0], [i for _, i in first]) if first and 10 < min(first)[0] <= 60 else None
+
+
+def missing(begins, prot, way, mid, half):
+    """Do the subunits start at the membrane and near enough to the way through for what is missing to line it?"""
+    at = np.array([dict(prot[i][1])['CA'] for i in begins[1]]) - (0, 0, mid)
+    near = way[np.abs(way[None, :, 2] - at[:, None, 2]).argmin(1)]
+    return bool(np.median(np.hypot(*(at - near)[:, :2].T)) < min(REACH[0] * (begins[0] - 1), REACH[1]) and np.median(np.abs(at[:, 2])) < half + 8)
 
 
 def cofactors(site, pid):

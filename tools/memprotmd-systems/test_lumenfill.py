@@ -75,7 +75,7 @@ class T(unittest.TestCase):
         self.assertGreater(self.fill('LEU', [], plug=False, seen=[['PC1', [[0, 0, 40 + i] for i in range(12)]]])[1], 0)
 
     def test_rules(self):
-        self.assertEqual(F.rules(False, True), {'pore': True, 'plug': True})
+        self.assertEqual(F.rules(False, True), {'pore': True, 'plug': True, 'late': False})
         self.assertEqual(F.rules(False, False)['pore'], False)          # lipid seen in the pore would be missed
         self.assertEqual(F.rules(True, True)['plug'], False)
 
