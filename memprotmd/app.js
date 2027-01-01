@@ -2460,7 +2460,7 @@
         var timer = setTimeout(function () { abort.abort(); }, 40000);
         render();
         async function load() {
-          var tools = await import('./ccd-sites.mjs?v=compare1');
+          var tools = await import('./ccd-sites.mjs?v=compare2');
           // Wait for the RCSB model to be present in the Mol* hierarchy.
           while (m.busy || !m.viewer) {
             abort.signal.throwIfAborted();
@@ -2564,7 +2564,7 @@
       d.loading = true;
       var timer = setTimeout(function () { abort.abort(); }, 25000);
       var radius = state.radius;
-      import('./ccd-sites.mjs?v=compare1').then(function (tools) {
+      import('./ccd-sites.mjs?v=compare2').then(function (tools) {
         if (pilot) m.mapSource=Promise.resolve('x-ray/'+id);
         return tools.loadMap(m,d,abort.signal,radius,hit);
       }).then(function (msg) {
@@ -2611,7 +2611,7 @@
                   else if (m.viewer && !m.busy) { clearInterval(timer); resolve(); }
                 }, 100);
               });
-              m.siteTools = await import('./ccd-sites.mjs?v=compare1');
+              m.siteTools = await import('./ccd-sites.mjs?v=compare2');
               var meta = !m.src.rcsb && (await expIndex())[m.pdb + (inTwo(m) ? '.two' : '')] ? await expLoad(m.pdb).catch(function () {return null;}) : null;
               if (m !== MOL) return;
               m.sites = await m.siteTools.loadSites(m,id,meta,method);
@@ -2973,7 +2973,7 @@
     var n = document.getElementById('mol-note'); if (!n) return;
     if (MOL.site) {
       var d = MOL.sites[MOL.density.index];
-      var notes = [d.aligned===false?'Deposited coordinates only. No membrane alignment available.':'DPPC counts show ligand heavy atoms within 2 Å of each lipid in the final snapshot.'];
+      var notes = [d.aligned===false?'Deposited coordinates only. No membrane alignment available.':'DPPC counts show ligand heavy atoms within 2 Å of each lipid in the ' + (MOL.src.sys ? 'CCD2MD starting' : 'final') + ' snapshot.'];
       if (!d.loading && !d.mapError && MOL.density.level !== 'off' && !d.meshes[MOL.density.level]?.indices.length) notes.push('No main contour at this level.');
       else if (!d.loading && !d.mapError && MOL.density.level !== 'off') notes.push('Blue shows local '+(d.em ? d.mapName : 'PDBe X-ray')+' density.'+(d.meshes['-3']?' Green and red show positive and negative differences.':''));
       if (d.aligned && MOL.expData && MOL.expData.transform.rmsd > 2) notes.push('Check alignment (RMSD '+MOL.expData.transform.rmsd.toFixed(1)+' Å).');
@@ -2997,7 +2997,7 @@
       else if (!g && hasSS(MOL.src.ss)) t.push(poreScene().length ? 'The protein is grey so that ' + pathWord() + ' out.' : 'Helices in blue, strands in green.');
       else if (g && MOL.con[g] === null) t.push('This colouring is not available for this entry.');
       else if (PROPS['prop:' + g]) t.push('Protein coloured by ' + PROPS['prop:' + g].text + '.');
-      else if (g && PEND[MOL.pdb]) t.push('Protein coloured by how close each residue is to ' + ({ solvent: 'water', head: 'lipid head groups', tail: 'lipid tails', upper: 'the upper leaflet', lower: 'the lower leaflet' }[g] || 'lipid') + ' in the CCD2MD starting snapshot, pale to strong. It is one frame, not an average over a simulation.');
+      else if (g && (PEND[MOL.pdb] || inTwo(MOL))) t.push('Protein coloured by how close each residue is to ' + ({ solvent: 'water', head: 'lipid head groups', tail: 'lipid tails', upper: 'the upper leaflet', lower: 'the lower leaflet' }[g] || 'lipid') + ' in the CCD2MD starting snapshot, pale to strong. It is one frame, not an average over a simulation.');
       else if (g) t.push('Protein coloured by the MemProtMD simulation\'s average occupancy within 6 Å, pale to strong.');
       if (cnote) t.push(cnote);
       n.textContent = t.join(' ');
@@ -3073,6 +3073,8 @@
     if (rc) MOL.color = 0;
     /* until its own tables are made, a system in two membranes of an entry simulated in one has neither contacts nor overlay */
     var noCon = inTwo(MOL) && !MOL.twoOK, expOK = inTwo(MOL) ? MOL.twoOK : MOL.expOK;
+    var lumHere = !MOL.lumTwo || inTwo(MOL);      /* measured in the two-membrane system: not in the simulation's frame */
+    if (!lumHere) MOL.plug = MOL.pore = 0;
     if (noCon) { MOL.exp = 0; if (MOL.color >= 2 && MOL.color <= 7) MOL.color = 0; }
     var sy = MOL.systems && MOL.systems.length && !rc, alt = !!MOL.sys, sb = sysButtons(MOL);
     MOL.sysBtn = sysButtonOf(MOL, MOL.sys);
@@ -3084,8 +3086,8 @@
         '</div>') +
       '<div class="molrow"><span class="eyebrow">Protein</span>' + seg3('style', MOL_STYLE, 'Protein style') + '</div>' +
       (rc ? '' : '<div class="molrow"><span class="eyebrow">' + (alt && MOL.src && MOL.src.sys && MOL.src.sys.membrane ? 'Membrane' : 'Bilayer') + '</span>' + seg3('mem', alt && MOL.src && MOL.src.sys && MOL.src.sys.membrane ? ['Shown', 'Hidden'] : MOL_MEM, 'Bilayer') + '</div>') +
-      (MOL.plugData && !rc ? '<div class="molrow"><span class="eyebrow">Plugs and pores</span>' + seg3('plug', ['Hidden', 'Shown'], 'Plugs and pores') + '</div>' : '') +
-      (MOL.poreData && MOL.poreData.way && !rc ? '<div class="molrow"><span class="eyebrow">Permeation path</span>' + seg3('pore', MOL.poreData.way[0].length > 4 ? ['Hidden', 'By radius', 'By its wall'] : ['Hidden', 'By radius'], 'Permeation path') + '</div>' : '') +
+      (MOL.plugData && !rc && lumHere ? '<div class="molrow"><span class="eyebrow">Plugs and pores</span>' + seg3('plug', ['Hidden', 'Shown'], 'Plugs and pores') + '</div>' : '') +
+      (MOL.poreData && MOL.poreData.way && !rc && lumHere ? '<div class="molrow"><span class="eyebrow">Permeation path</span>' + seg3('pore', MOL.poreData.way[0].length > 4 ? ['Hidden', 'By radius', 'By its wall'] : ['Hidden', 'By radius'], 'Permeation path') + '</div>' : '') +
       '<div class="molrow"><span class="eyebrow">Camera</span>' + seg3('cam', ['Orthographic', 'Perspective'], 'Camera') + '</div>' +
       (expOK && !rc ? '<div class="molrow"><span class="eyebrow">Experimental</span>' + seg3('exp', ['Off', 'On'], 'Experimental structure') + '</div>' + expChips() : '') +
       '<p class="small muted" id="mol-note"></p><div class="btns"><button type="button" class="btn ghost" id="mol-close">Back to image</button></div></div>';
@@ -3112,7 +3114,7 @@
           sysSource(ms).then(function (src) {
             if (ms !== MOL || ms.sys !== i) { if (src.blob && src !== ms.srcMain) URL.revokeObjectURL(src.url); return; }
             if (ms.src && ms.src.blob && ms.src !== ms.srcMain) URL.revokeObjectURL(ms.src.url);
-            var was = inTwo(ms); ms.src = src; ms.mem = 0; if (inTwo(ms) !== was) { molForget(ms); ms.exp = 0; }   /* same frame as the snapshot: keep the camera */
+            var was = inTwo(ms); ms.src = src; ms.mem = 0; if (inTwo(ms) !== was) { molForget(ms); ms.exp = 0; } ms.sites = null;      /* each system has its own lipids near them */   /* same frame as the snapshot: keep the camera */
             molControls(base); molPaint(base);
           }).catch(function () { if (ms === MOL) molStatus('This system could not be loaded.'); });
         }
@@ -3274,9 +3276,9 @@
     molMount(pdb, base);
     if (molOpen.pore) { m.pore = 1; molOpen.pore = 0; }
     if (molOpen.plug) { m.plug = 1; molOpen.plug = 0; }
-    lumData(pdb).then(function (d) { if (m !== MOL || !plugWays(d).length) return; m.plugData = d; if (m.src) molControls(base); if (m.viewer && m.plug) molPaint(base); });
+    lumData(pdb).then(function (d) { if (m !== MOL || !plugWays(d).length) return; m.plugData = d; m.lumTwo = d.from === 'ccd2md' && !PEND[pdb] && (d.lumens || []).length > 1; if (m.src) molControls(base); if (m.viewer && m.plug) molPaint(base); });
     chainData(base).then(function (d) { if (m === MOL && noTable(d)) { m.noTable = true; if (m.src) molControls(base); } });
-    lumData(pdb).then(function (d) { return d.pore || !PEND[pdb] ? d : chainData(base); }).then(function (d) { if (m !== MOL || !d || !d.pore || !d.pore.way) return; m.poreData = d.pore; if (m.src) molControls(base); if (m.viewer && m.pore) molPaint(base); });
+    lumData(pdb).then(function (d) { return d.pore || !PEND[pdb] ? d : chainData(base); }).then(function (d) { if (m !== MOL || !d || !d.pore || !d.pore.way) return; m.poreData = d.pore; m.lumTwo = d.from === 'ccd2md' && !PEND[pdb] && (d.lumens || []).length > 1; if (m.src) molControls(base); if (m.viewer && m.pore) molPaint(base); });
     expIndex().then(function (have) { if (m === MOL) { m.expOK = !!have[pdb]; m.twoOK = !!have[pdb + '.two']; if (m.src && (m.expOK || m.twoOK)) molControls(base); } });
     Promise.all([loadMolstar(), PEND[pdb] ? pendingSource(m, pdb) : simSource(m, pdb, base), loadCompartments()]).then(function (r) {
       if (m !== MOL) { if (r[1].blob) URL.revokeObjectURL(r[1].url); return; }
