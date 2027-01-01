@@ -22,8 +22,8 @@ class Pairs(unittest.TestCase):
         self.assertEqual(run({'a': self.a, 'b': self.b}), [['P1', 'a', 'b']])
 
     def test_a_dry_pore_counts_as_closed(self):
-        self.assertEqual(run({'a': rec(2.0, ['Phe 14'], True), 'b': rec(4.0, [])}), [['P1', 'a', 'b']])
-        self.assertEqual(run({'a': self.a, 'b': rec(3.0, [], True)}), [])
+        self.assertEqual(run({'a': rec(2.0, ['Phe 14'], True), 'b': rec(4.0, ['Ser 13'])}), [['P1', 'a', 'b']])
+        self.assertEqual(run({'a': self.a, 'b': rec(3.0, ['Ser 13'], True)}), [])
 
     def test_a_gate_that_was_not_seen(self):
         gap = SEQ[:9] + '-' * 9 + SEQ[18:]
@@ -32,6 +32,12 @@ class Pairs(unittest.TestCase):
     def test_a_missing_start(self):
         late = SEQ[10:]
         self.assertEqual(run({'a': self.a, 'b': self.b}, seqs={'b': [(P.numbered([[0, 11]], late), late)]}), [])
+
+    def test_a_path_that_wanders(self):
+        wide = rec(3.0, ['Ser 13'])
+        wide['pore']['way'] = [[0, 0, z, 3.0] for z in range(9)] + [[12, 0, 9, 3.0]]
+        self.assertEqual(run({'a': self.a, 'b': wide}), [])
+        self.assertEqual(run({'a': self.a, 'b': rec(25.0, [])}), [])
 
     def test_a_mutated_gate_with_other_numbers(self):
         other = SEQ[:13] + 'A' + SEQ[14:]
@@ -43,7 +49,7 @@ class Pairs(unittest.TestCase):
     def test_titles(self):
         self.assertEqual([P.says(t) for t in ('X in the open state', 'Apo X', 'X in a pre-open state', 'X')], [1, -1, 0, 0])
         self.assertEqual(run({'a': self.a, 'b': self.b}, {'b': 'X in the closed (desensitized) state'}), [])
-        three = {'a': self.a, 'b': self.b, 'c': rec(2.5, [])}
+        three = {'a': self.a, 'b': self.b, 'c': rec(2.5, ['Ser 13'])}
         self.assertEqual(run(three, {'c': 'X in the open state'}), [['P1', 'a', 'c']])
 
 
