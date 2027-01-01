@@ -378,8 +378,8 @@ def main(site, build, minutes=150.0, only=None, force=False):
             os.remove(os.path.join(base, name))
             continue
         d = json.load(open(os.path.join(base, name)))
-        # a known channel's own pore is not listed as a plug, though lipid may well enter it
-        if any(v.get('p', 0) >= 0.6 and not (d['channel'] and v['is'] == 'pore') for part in d['lumens'] for v in part):
+        # as the page's lumKind(): at least 40% likely to hold lipid, and wide enough. A known channel's own pore is not one
+        if any(v.get('p', 0) >= 0.4 and v['r'] >= 3.5 and not (d['channel'] and v['is'] == 'pore') for part in d['lumens'] for v in part):
             plugs.append(p)
         if d.get('pore'):
             if (d['pore'].get('dewet') or {}).get('dry'):
