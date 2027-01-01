@@ -574,7 +574,7 @@ CHANNEL = re.compile(r'\bchannels?\b|aquaporin|aquaglyceroporin|\w*porin\b|conne
                      r'\bp2x|purinoceptor|bestrophin|otopetrin|piezo|mechanosensitive|volume-regulated|\bryr\d|\btrp([acmvp]|ml)|\b(glic|elic|glucl|glyr)\b|\bglu[ank]\d|'
                      r'\bnmda|\bampa(r| receptor)|nicotinic|acetylcholine receptor pore|5-ht3|\bslo\d|\bnav(\d|ab|ms|ae|rh|pas)|\bcav\d|\bkv\d|\bkir\d|\bk2p|\bkcs?a\b|'
                      r'\bmsc[lskm]\b|\bpkd2|polycystin|influenza a m2|\bm2 (tm domain|proton|protein)|\bcftr\b|cystic fibrosis transmembrane|calcium uniporter|\bhcn\d|\beag\d|\basic\d', re.I)
-NOT_CHANNEL = re.compile(r'metabotropic|muscarinic|channel(ing|ling)|atpase|\bg[ -]protein(?![ -](gated|activated))', re.I)
+NOT_CHANNEL = re.compile(r'metabotropic|\bmglur?\d|atp synthase|muscarinic|channel(ing|ling)|atpase|\bg[ -]protein(?![ -](gated|activated))', re.I)
 
 
 # families whose subunits each have a pore of their own
