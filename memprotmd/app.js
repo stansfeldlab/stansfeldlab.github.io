@@ -2834,7 +2834,7 @@
     var parts = [[]];            /* one for each membrane */
     P.way.forEach(function (q, i) { if (i && Math.abs(q[2] - P.way[i - 1][2]) > 6) parts.push([]); parts[parts.length - 1].push(fl ? [-q[0], q[1], -q[2]].concat(q.slice(3)) : q); });
     var tubes = parts.map(function (w) { return poreTube(w, kind, name); }).filter(function (t) { return t.t.length; });
-    return tubes.length ? [{ kind: 'primitives', params: { color: '#fd8d3c', opacity: 1 }, children: tubes.map(function (t) {
+    return tubes.length ? [{ kind: 'primitives', params: { color: '#fd8d3c', opacity: name && (MOL.plugData.inside || []).length ? 0.45 : 1 }, children: tubes.map(function (t) {
       return { kind: 'primitive', params: { kind: 'mesh', vertices: t.v, indices: t.t, triangle_groups: t.g, group_colors: t.c, group_tooltips: t.tip } }; }) }] : [];
   }
   function conPal(g) { return PROPS['prop:' + g] ? PROPS['prop:' + g].cols : CON_PAL[g]; }
