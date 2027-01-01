@@ -41,7 +41,7 @@ import lumen  # noqa: E402
 import snapshot as S  # noqa: E402
 from residues import fetch  # noqa: E402
 
-VERSION = 4      # 4: whether a pore would dry out (dewet.py), and more channels known; 3: how greasy a path's wall is; 2: a channel's path keeps to its pore
+VERSION = 5      # 5: each lumen's shape, to draw; 4: whether a pore would dry out (dewet.py), and more channels known; 3: how greasy a path's wall is; 2: a channel's path keeps to its pore
 SIM = 'memprotmd/dppc/structures/web_vis.pdb'
 CIF = 'https://files.rcsb.org/download/%s.cif.gz'
 FIT = 3.0        # Å: median distance of the model's CA atoms from the deposited assembly's, laid on it
@@ -61,8 +61,9 @@ EXTRA = set('UNX UNL GOL EDO PEG PG4 PGE P6G 1PE 2PE PE8 12P 15P PG0 SO4 PO4 ACT
 
 
 def read(text):
-    """(protein [(name, [(atom, xyz)])], the chain each residue is given, lipids [(molecule, 'tail', atom, xyz)], phosphorus heights, whether each faces up), heavy atoms."""
-    prot, named, mols, last = [], [], [], None
+    """(protein [(name, [(atom, xyz)])], the chain each residue is given, lipids [(molecule, 'tail', atom, xyz)], phosphorus heights, whether each faces up,
+    each lipid's residue name and number), heavy atoms."""
+    prot, named, mols, called, last = [], [], [], [], None
     for l in text.splitlines():
         if l[:6] not in ('ATOM  ', 'HETATM'):
             continue
@@ -82,17 +83,19 @@ def read(text):
         else:
             if key != last:
                 mols.append([])
+                called.append((l[17:21].strip(), l[22:26].strip()))
             mols[-1].append((atom, x))
         last = key
-    lip, heads, up = [], [], []
-    for m in mols:
+    lip, heads, up, tags = [], [], [], []
+    for m, tag in zip(mols, called):
         p = [x for a, x in m if a.lstrip('0123456789')[:1] == 'P']
         if len(m) < 20 or not p:
             continue
         lip += [(len(heads), 'tail', a.lstrip('0123456789'), x) for a, x in m]
         heads.append(p[0][2])
+        tags.append(tag)
         up.append(p[0][2] > np.mean([x[2] for _, x in m]))
-    return prot, named, lip, np.array(heads), np.array(up, bool)
+    return prot, named, lip, np.array(heads), np.array(up, bool), tags
 
 
 def bilayers(heads, up, double):
@@ -209,7 +212,7 @@ def lay(chains, sets):
 
 def make(text, cif, double=False, channel=False, way=True, needs=False):
     """An entry's record. NEEDS: it has cofactors, so it cannot do without the deposited structure."""
-    prot, named, lip, heads, up = read(text)
+    prot, named, lip, heads, up, tags = read(text)
     if len(prot) < 20 or not len(heads):
         raise ValueError('no protein or no lipids')
     where = [i for i, (_, a) in enumerate(prot) if 'CA' in dict(a)]
@@ -257,6 +260,11 @@ def make(text, cif, double=False, channel=False, way=True, needs=False):
         found, held, plugs = lumen.judge([(r, [(a, z(x)) for a, x in at]) for r, at in prot], [(n, p, a, z(x)) for n, p, a, x in lip], half, cid,
                                          near, shift(resolved), shift(ligands), shift(wet))
         out['lumens'].append(lumen.together(found))
+        for f in out['lumens'][-1]:
+            f.update({'ways': [[[*w[:2], round(w[2] + float(mid), 2), *w[3:]] for w in way] for way in f['ways']]} if 'ways' in f else {})
+        # the lipids inside them, to pick out in 3D; large files number their lipids round again, and then they cannot be
+        inside = [tags[m] for f in found if f['is'] != 'narrow' for m in f['held']]
+        out.setdefault('inside', []).extend([n, int(i)] for n, i in inside if tags.count((n, i)) == 1 and i.isdigit())
         if way:
             tm = {str(n) for n, (_, x) in enumerate(sets) if (x[:, 2] < mid - 8).any() and (x[:, 2] > mid + 8).any()}
             blocks = [a for a in lip if a[0] not in held] + [(-1, 'tail', 'C', (x, y, h + mid)) for x, y, h in plugs] + [(-1, 'tail', e, x) for e, x in solid]

@@ -14,9 +14,13 @@ import functools
 import json
 import os
 import re
+import statistics
 import sys
 
-WATER, GAP = 1.4, 1.0
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from snapshot import NOT_CHANNEL  # noqa: E402
+
+WATER, GAP, STRAY = 1.4, 1.0, 8.0
 # fusion partners, antibodies, calmodulin and FKBP: beside a channel, not of it
 BESIDE = set('P42212 P0ABE7 P0AEX9 P0AEY0 P00720 P01868 P01837 P0DP23 P0DP24 P0DP25 P0DP29 P0DP33 P62158 P62942 P68106'.split())
 AA1 = dict(zip('ALA ARG ASN ASP CYS GLN GLU GLY HIS ILE LEU LYS MET PHE PRO SER THR TRP TYR VAL'.split(), 'ARNDCQEGHILKMFPSTWYV'))
@@ -34,6 +38,15 @@ def says(title):
 
 def could_be_closed(title):
     return bool(CLOSED.search(title)) or not OPEN.search(re.sub(r'pre-?open', '', title, flags=re.I))
+
+
+def straight(path):
+    """Does the path keep to one pore? One that wanders sideways, or is so wide that nothing lines it, is not the pore."""
+    way = path.get('way') or []
+    if not path.get('line') or path.get('both') or not way:
+        return bool(path.get('line'))
+    x, y = (statistics.median(w[k] for w in way) for k in (0, 1))
+    return max((w[0] - x) ** 2 + (w[1] - y) ** 2 for w in way) <= STRAY ** 2
 
 
 def cut_short(mine, theirs):
@@ -88,8 +101,9 @@ def pairs(records, titles, proteins, copies, seqs):
         r = {p: records[p]['pore']['min'] for p in members}
         seen.update(r)
         dry = {p for p in members if (records[p]['pore'].get('dewet') or {}).get('dry')}
-        shut = [p for p in members if r[p] < WATER or p in dry]
-        wide = [p for p in members if r[p] >= WATER and p not in dry]
+        good = [p for p in members if straight(records[p]['pore'])]
+        shut = [p for p in good if r[p] < WATER or p in dry]
+        wide = [p for p in good if r[p] >= WATER and p not in dry]
         tried = sorted(((r[b] - r[a] + says(titles.get(b, '')) - says(titles.get(a, '')), a, b) for a in shut for b in wide
                         if r[b] - r[a] >= GAP and could_be_closed(titles.get(a, '')) and not CLOSED.search(titles.get(b, ''))), key=lambda x: (-x[0], x[1], x[2]))
         for _, a, b in tried:
@@ -118,7 +132,7 @@ def main(site):
     for name in os.listdir(data('lumens')):
         if name.startswith('pdb_') and name[:-5] in table:
             d = json.load(open(data('lumens', name)))
-            if d.get('channel') and d.get('pore'):
+            if d.get('channel') and d.get('pore') and not NOT_CHANNEL.search(table[name[:-5]]['title']):
                 records[name[:-5]] = d
 
     def load(*p):
