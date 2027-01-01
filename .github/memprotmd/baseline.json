@@ -63492,6 +63492,111 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "4nty": {
+  "ref": {
+   "title": "Cesium sites in the crystal structure of acid-sensing ion channel in complex with snake toxin",
+   "first_published": "2014-02-19",
+   "keywords": [
+    "Kunitz",
+    "phospholipase A2-like",
+    "ion channel",
+    "nociception",
+    "membrane",
+    "TRANSPORT PROTEIN-TOXIN complex"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Baconguis, I.",
+    "Bohlen, C.J.",
+    "Goehring, A.",
+    "Julius, D.",
+    "Gouaux, E."
+   ],
+   "resolution": 2.65,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "G9I930",
+       "key": "UniProt|G9I930"
+      }
+     ],
+     "type": "Protein",
+     "description": "Basic phospholipase A2 homolog Tx-beta"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "G9I929",
+       "key": "UniProt|G9I929"
+      }
+     ],
+     "type": "Protein",
+     "description": "Neurotoxin MitTx-alpha"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q1XA76",
+       "key": "UniProt|Q1XA76"
+      }
+     ],
+     "type": "Protein",
+     "description": "Acid-sensing ion channel 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CS",
+     "description": "CESIUM ION"
+    },
+    {
+     "ligand_id": "CL",
+     "description": "CHLORIDE ION"
+    },
+    {
+     "ligand_id": "PE4",
+     "description": "2-{2-[2-(2-{2-[2-(2-ETHOXY-ETHOXY)-ETHOXY]-ETHOXY}-ETHOXY)-ETHOXY]-ETHOXY}-ETHANOL"
+    }
+   ],
+   "primary_citation": {
+    "title": "X-ray structure of Acid-sensing ion channel 1-snake toxin complex reveals open state of a na(+)-selective channel.",
+    "journal": "Cell(Cambridge,Mass.)",
+    "DOI": "10.1016/j.cell.2014.01.011",
+    "year": "2014"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2027-01-01",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "4p6l": {
   "ref": {
    "title": "Crystal Structure of the Computationally Designed Transmembrane Metallotransporter in Octyl Glucoside",
