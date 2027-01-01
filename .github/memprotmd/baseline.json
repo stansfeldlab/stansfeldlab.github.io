@@ -63322,6 +63322,107 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "5abb": {
+  "ref": {
+   "title": "Visualization of a polytopic membrane protein during SecY-mediated membrane insertion",
+   "first_published": "2015-08-19",
+   "keywords": [
+    "TRANSLATION",
+    "RIBOSOME",
+    "MEMBRANE PROTEIN",
+    "TRANSLOCON"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Bischoff, L.",
+    "Wickles, S.",
+    "Berninghausen, O.",
+    "vanderSluis, E.",
+    "Beckmann, R."
+   ],
+   "resolution": 8.0,
+   "entities": [
+    {
+     "chains": "Z",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9F7P4",
+       "key": "UniProt|Q9F7P4"
+      }
+     ],
+     "type": "Protein",
+     "description": "GREEN-LIGHT ABSORBING PROTEORHODOPSIN"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "B7MIW7",
+       "key": "UniProt|B7MIW7"
+      }
+     ],
+     "type": "Protein",
+     "description": "PROTEIN TRANSLOCASE SUBUNIT SECE"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0AGA2",
+       "key": "UniProt|P0AGA2"
+      }
+     ],
+     "type": "Protein",
+     "description": "PROTEIN TRANSLOCASE SUBUNIT SECY"
+    }
+   ],
+   "primary_citation": {
+    "title": "Visualization of a Polytopic Membrane Protein During Secy-Mediated Membrane Insertion.",
+    "journal": "Nat.Commun.",
+    "DOI": "10.1038/NCOMMS5103",
+    "year": "2014"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "Z"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "Z",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2027-01-01",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "5bun": {
   "ref": {
    "title": "Crystal structure of an antigenic outer membrane protein ST50 from Salmonella Typhi",
