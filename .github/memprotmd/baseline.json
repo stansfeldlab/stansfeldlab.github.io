@@ -63233,6 +63233,95 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "5a6e": {
+  "ref": {
+   "title": "Cryo-EM structure of the Slo2.2 Na-activated K channel",
+   "first_published": "2015-10-14",
+   "keywords": [
+    "TRANSPORT",
+    "ION CHANNEL",
+    "POTASSIUM CHANNEL"
+   ],
+   "experimental_method": "ELECTRON MICROSCOPY",
+   "primary_authors": [
+    "Hite, R.K.",
+    "Yuan, P.",
+    "Li, Z.",
+    "Hsuing, Y.",
+    "Walz, T.",
+    "MacKinnon, R."
+   ],
+   "resolution": 4.5,
+   "entities": [
+    {
+     "chains": "D",
+     "refs": [],
+     "type": "Protein",
+     "description": "RCK2 ELABORATION OF POTASSIUM CHANNEL SUBFAMILY T MEMBER 1"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8QFV0",
+       "key": "UniProt|Q8QFV0"
+      }
+     ],
+     "type": "Protein",
+     "description": "GATING RING OF POTASSIUM CHANNEL SUBFAMILY T MEMBER 1"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q8QFV0",
+       "key": "UniProt|Q8QFV0"
+      }
+     ],
+     "type": "Protein",
+     "description": "PORE DOMAIN OF POTASSIUM CHANNEL SUBFAMILY T MEMBER 1"
+    },
+    {
+     "chains": "A",
+     "refs": [],
+     "type": "Protein",
+     "description": "S1-S4 DOMAIN OF POTASSIUM CHANNEL SUBFAMILY T MEMBER 1"
+    }
+   ],
+   "primary_citation": {
+    "title": "Cryo-Electron Microscopy Structure of the Slo2.2 Na1-Activated K1 Channel",
+    "journal": "Nature",
+    "DOI": "10.1038/NATURE14958",
+    "year": "2015"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2027-01-01",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "5bun": {
   "ref": {
    "title": "Crystal structure of an antigenic outer membrane protein ST50 from Salmonella Typhi",
