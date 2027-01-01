@@ -4,15 +4,17 @@ on:
     branches: [lumens]
 permissions:
   contents: read
+  actions: read
 jobs:
   c:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
-    strategy: { fail-fast: false, matrix: { h: [0, 1, 2, 3, 4, 5] } }
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with: { python-version: '3.13' }
-      - run: |
+      - env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
           pip install -q numpy==2.5.3 scipy==1.18.1 mdtraj==1.11.2 pyyaml==6.0.3 gemmi
-          python zz/oxy.py ${{ matrix.h }}
+          gh run download $(cat zz/run.txt) -p 'build-*' -D dl/one
+          python zz/look.py
