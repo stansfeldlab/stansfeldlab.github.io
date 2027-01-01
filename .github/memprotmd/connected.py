@@ -15,7 +15,11 @@ it: 92% of channel structures came out as pores (potassium 93%, sodium 94%, TRP 
 
 The rings that fail are ones whose polar end the membrane was put over. So one shape is settled first: a ring of MANY or more
 small helical subunits is packed round lipid and is no pore. In those 1,863 they were all rotor and light-harvesting rings:
-pores of as many subunits have large ones (CALHM, innexins) or are barrels (MspA).
+pores of as many subunits have large ones (CALHM, innexins) or are barrels (MspA). With it, 233 of the database's 247 entries
+of rotary ATPases come out as plugs and none as a pore; the rest are single subunits, parts without a ring, or misplaced.
+
+A greasy middle whose subunits start late, near enough for what is missing to line it (pannexins without their N-terminus), is
+neither: memplug.py calls it 'unsure'.
 """
 import collections
 import difflib
