@@ -63318,6 +63318,202 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "4wfe": {
+  "ref": {
+   "title": "Human TRAAK K+ channel in a K+ bound conductive conformation",
+   "first_published": "2014-12-03",
+   "keywords": [
+    "Mechanosensitive ion channel",
+    "two-pore domain potassium ion channel",
+    "membrane protein",
+    "METAL TRANSPORT"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Brohawn, S.G.",
+    "MacKinnon, R."
+   ],
+   "resolution": 2.5,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9NYG8",
+       "key": "UniProt|Q9NYG8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Potassium channel subfamily K member 4"
+    },
+    {
+     "chains": "D,F",
+     "refs": [],
+     "type": "Protein",
+     "description": "ANTI-TRAAK ANTIBODY 13E9 FAB FRAGMENT LIGHT CHAIN"
+    },
+    {
+     "chains": "E,G",
+     "refs": [],
+     "type": "Protein",
+     "description": "ANTI-TRAAK ANTIBODY 13E9 FAB FRAGMENT HEAVY CHAIN"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    },
+    {
+     "ligand_id": "K",
+     "description": "POTASSIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Physical mechanism for gating and mechanosensitivity of the human TRAAK K+ channel.",
+    "journal": "Nature",
+    "DOI": "10.1038/nature14013",
+    "year": "2014"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2027-01-01",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "4wff": {
+  "ref": {
+   "title": "Human TRAAK K+ channel in a K+ bound nonconductive conformation",
+   "first_published": "2014-12-03",
+   "keywords": [
+    "Mechanosensitive ion channel",
+    "two-pore domain potassium ion channel",
+    "membrane protein",
+    "METAL TRANSPORT"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Brohawn, S.G.",
+    "MacKinnon, R."
+   ],
+   "resolution": 2.5,
+   "entities": [
+    {
+     "chains": "E,G",
+     "refs": [],
+     "type": "Protein",
+     "description": "ANTI-TRAAK ANTIBODY 13E9 FAB FRAGMENT HEAVY CHAIN"
+    },
+    {
+     "chains": "D,F",
+     "refs": [],
+     "type": "Protein",
+     "description": "ANTI-TRAAK ANTIBODY 13E9 FAB FRAGMENT LIGHT CHAIN"
+    },
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9NYG8",
+       "key": "UniProt|Q9NYG8"
+      }
+     ],
+     "type": "Protein",
+     "description": "Potassium channel subfamily K member 4"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "K",
+     "description": "POTASSIUM ION"
+    },
+    {
+     "ligand_id": "CA",
+     "description": "CALCIUM ION"
+    },
+    {
+     "ligand_id": "D10",
+     "description": "DECANE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Physical mechanism for gating and mechanosensitivity of the human TRAAK K+ channel.",
+    "journal": "Nature",
+    "DOI": "10.1038/nature14013",
+    "year": "2014"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 4,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2027-01-01",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "4x1h": {
   "ref": {
    "title": "Opsin/G(alpha) peptide complex stabilized by nonyl-glucoside",
