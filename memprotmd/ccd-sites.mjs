@@ -14,17 +14,28 @@ function gridKey(p) {return p.map(v=>Math.floor(v/4)).join(',');}
 async function lipidGrid(url) {
   const text=await (await fetch(url)).text(), grid=new Map();
   grid.lipids=new Map();
-  for(const l of text.split('\n')) {
-    if(l.slice(17,20)!=='DPP'||! /^(ATOM  |HETATM)/.test(l)||/^[HDT]$/.test(l.slice(76,78).trim()))continue;
-    const p=[30,38,46].map(i=>parseFloat(l.slice(i,i+8)));
-    if(!p.every(Number.isFinite))continue;
-    const id=parseInt(l.slice(22,26),10),chain=l[21].trim();
-    if(!Number.isInteger(id))continue;
+  function add(p,id,chain) {
     if(!grid.lipids.has(chain+id))grid.lipids.set(chain+id,[]);
     grid.lipids.get(chain+id).push(p);
     const key=gridKey(p);
     if(!grid.has(key))grid.set(key,[]);
     grid.get(key).push({p,id,chain});
+  }
+  for(const l of text.split('\n')) {
+    /* a system too long for PDB numbers is rewritten as mmCIF (bigpdb.mjs), its columns in a fixed order */
+    const w=/^(ATOM|HETATM) \d+ /.test(l)&&l.includes(' DPP')?l.split(' '):null;
+    if(w&&w.length===15) {
+      const p=w.slice(8,11).map(Number),id=Number(w[12]),chain=w[13];
+      if(!/^DPPC?$/.test(w[4])||/^[HDT]$/.test(w[2])||!p.every(Number.isFinite)||!Number.isInteger(id))continue;
+      add(p,id,chain);
+      continue;
+    }
+    if(l.slice(17,20)!=='DPP'||! /^(ATOM  |HETATM)/.test(l)||/^[HDT]$/.test(l.slice(76,78).trim()))continue;
+    const p=[30,38,46].map(i=>parseFloat(l.slice(i,i+8)));
+    if(!p.every(Number.isFinite))continue;
+    const id=parseInt(l.slice(22,26),10),chain=l[21].trim();
+    if(!Number.isInteger(id))continue;
+    add(p,id,chain);
   }
   return grid;
 }

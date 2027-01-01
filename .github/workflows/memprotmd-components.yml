@@ -1,6 +1,6 @@
-# MemProtMD components: every Monday (and when run by hand) builds the experimental-structure overlay for the 3D
-# viewer. For each entry whose simulation has changed (or that has no overlay yet) it reads the deposited mmCIF from
-# the PDB and the simulation snapshot from file storage, labels every component (protein, Fabs and nanobodies,
+# MemProtMD components: four times a day (and when run by hand) builds the experimental-structure overlay for the 3D
+# viewer. For each entry whose simulation or CCD2MD system has changed (or that has no overlay yet) it reads the deposited mmCIF from
+# the PDB and the snapshot or CCD2MD system from file storage, labels every component (protein, Fabs and nanobodies,
 # fusion partners, G proteins, lipids, ligands, ions, detergents, additives, glycans) and superposes biological
 # assembly 1 onto the snapshot. Writes memprotmd/data/components/. The script is .github/memprotmd/components.py;
 # the classifier is in .github/memprotmd/components/. A run that reaches its time limit starts the next one.
@@ -8,7 +8,7 @@ name: MemProtMD components
 
 on:
   schedule:
-    - cron: '23 5 * * 1'   # Mondays 05:23 UTC, after the residues build
+    - cron: '23 5,11,17,23 * * *'   # new CCD2MD systems go up all day
   workflow_dispatch:
     inputs:
       force:

@@ -747,8 +747,11 @@ def main(site, only=None, force=False):
     os.makedirs(base, exist_ok=True)
     index = os.path.join(base, 'index.json')
     old = json.load(open(index))['entries'] if os.path.exists(index) else {}
-    todo = [p for p in pending if not only or p in only]
-    new, made, why = {p: r for p, r in old.items() if p in pending}, 0, {}
+    # and the systems in two membranes of entries simulated in one, for the 3D view's contacts
+    two = sides()
+    both = [r[0] for r in json.load(open(os.path.join(site, 'data', 'index.json')))['pdb'] if r[0] in two and r[0] not in pending]
+    todo = [p for p in pending + both if not only or p in only]
+    new, made, why = {p: r for p, r in old.items() if p in pending or p in both}, 0, {}
     with ProcessPoolExecutor(4) as ex:
         for p, run, note in ex.map(work, [(p, None if force else old.get(p), os.path.join(base, p + '.json'), path_rules(site, p)) for p in todo], chunksize=2):
             if run:
@@ -761,7 +764,7 @@ def main(site, only=None, force=False):
             os.remove(os.path.join(base, name))
     with open(index, 'w') as f:
         json.dump({'version': VERSION, 'entries': dict(sorted(new.items()))}, f, separators=(',', ':'))
-    write_pictures(base, pending, write_filters(site, base, pending, new), drawn)
+    write_pictures(base, pending, write_filters(site, base, pending, {p: r for p, r in new.items() if p not in both}), drawn)
     print('Snapshot tables: %d made, %d in all, of %d entries without a simulation' % (made, len(new), len(pending)))
     for p, n in why.items():
         print('  not made: %s  %s' % (p, n))

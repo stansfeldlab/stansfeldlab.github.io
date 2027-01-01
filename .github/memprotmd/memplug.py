@@ -42,7 +42,7 @@ import lumen  # noqa: E402
 import snapshot as S  # noqa: E402
 from residues import fetch  # noqa: E402
 
-VERSION = 7      # 7: steep paths (pore.py), and words in a title no longer move them; 6: plug or pore from the connected way through (connected.py), without names; 5: each lumen's shape, to draw; 4: whether a pore would dry out (dewet.py), and more channels known; 3: how greasy a path's wall is; 2: a channel's path keeps to its pore
+VERSION = 8      # 8: the structure says whether the pore is between the subunits or in each; 7: steep paths (pore.py), and words in a title no longer move them; 6: plug or pore from the connected way through (connected.py), without names; 5: each lumen's shape, to draw; 4: whether a pore would dry out (dewet.py), and more channels known; 3: how greasy a path's wall is; 2: a channel's path keeps to its pore
 SIM = 'memprotmd/dppc/structures/web_vis.pdb'
 CIF = 'https://files.rcsb.org/download/%s.cif.gz'
 WATER = 1.4      # Å, its radius
@@ -270,13 +270,20 @@ def make(text, cif, double=False, channel=False, way=True, needs=False):
         packed = bool(main) and main['by'] == 'ring'
         wide = {k: packed or r >= lumen.PLUG and lumen.chance(r, core) >= lumen.SURE for k, (r, core) in sizes.items()}
         tm = {str(n) for n, (_, x) in enumerate(sets) if (x[:, 2] < mid - 8).any() and (x[:, 2] > mid + 8).any()}
-        if channel == 'subunit' and max((crossings(x[:, 2] - mid) for n, (_, x) in enumerate(sets) if str(n) in tm), default=0) < 4:
+        if channel == 'subunit' and max((connected.crossings(x[:, 2] - mid) for n, (_, x) in enumerate(sets) if str(n) in tm), default=0) < 4:
             channel = True                 # too few helices or strands in any chain for a pore of its own
+        # where the subunits turn about an axis the structure says whether the pore is between them or in each, and not the name
+        place = main and main['place']
+        if channel and place:
+            said = 'subunit' if channel == 'subunit' else 'middle'
+            if said != place:
+                out['said'] = said
+            channel = 'subunit' if place == 'subunit' else True
         begins = first_modelled(cid, num, same, tm)
         if begins and any(f['is'] != 'narrow' for f in found):
             out['begins'] = begins[0]
         # greasy, but without the part of each subunit that may line it: no telling
-        unsure = bool(begins and main and main['by'] == 'axis' and main['is'] == 'plug' and missing(begins, prot, main['way'], mid, half))
+        unsure = bool(begins and main and main['place'] == 'middle' and main['is'] == 'plug' and missing(begins, prot, main['way'], mid, half))
         plugged = packed or bool(main) and main['is'] == 'plug' and any(wide.values())
         for f in found:
             if f['kin'] in on:
@@ -284,7 +291,7 @@ def make(text, cif, double=False, channel=False, way=True, needs=False):
                 f['what'] = 'pore' if main['is'] == 'pore' else ('unsure' if unsure else 'plug') if wide[f['kin']] else ''
             elif packed:
                 f['what'] = ''             # gaps between the ring and what is beside it
-        # the name of a protein only says where to measure a path: up each subunit of an aquaporin or porin, or through a closed channel
+        # a name says that a shut path is worth showing and, where there is no axis, whether to look in each subunit
         known = 'subunit' if channel == 'subunit' else True if main and main['is'] == 'pore' else bool(channel) and not plugged
         # the lipids inside them, to pick out in 3D; large files number their lipids round again, and then they cannot be
         inside = [tags[m] for f in found if f['is'] != 'narrow' for m in f['held']]
@@ -293,21 +300,24 @@ def make(text, cif, double=False, channel=False, way=True, needs=False):
             blocks = [a for a in lip if a[0] not in held] + [(-1, 'tail', 'C', (x, y, h + mid)) for x, y, h in plugs] + [(-1, 'tail', e, x) for e, x in solid]
             if plugged:                        # its other paths, such as those up each subunit, do not run through the plug
                 blocks += [(-1, 'tail', 'C', (p[0], p[1], p[2] + mid)) for f in found if f.get('what') == 'plug' for p in f['way']]
-            w = None if plugged and not known else S.way_through(prot, blocks, mid, cid, num, same, tm, known)
+            w = None if plugged and not known and place != 'subunit' else S.way_through(prot, blocks, mid, cid, num, same, tm, known)
             if w and not known and (polar(w, prot, mid, half) or 0) < connected.POLAR:
                 w = None                       # greasy from end to end: nothing permeates it
             if w and not channel and w['min'] < WATER:
                 w, known = None, False         # too narrow for water, and nothing says that it opens
-            if w and not main:
+            if w and (not main or place == 'subunit'):
+                if known == 'subunit' and place:   # the other subunits' are where this one comes to, turned about the axis
+                    w['turn'] = [main['n'], *(round(float(v), 1) for v in main['axis'][:2])]
                 at = np.array([x[:3] for x in w['way']]) - (0, 0, mid)
+                with_it = {f['kin'] for f in found if f['is'] != 'narrow' and f['kin'] not in on and connected.joined(f['way'], at)}
                 for f in found:                # a pore is never joined to a plug
-                    if f['is'] != 'narrow' and connected.joined(f['way'], at):
+                    if f['kin'] in with_it:
                         f['what'] = 'pore' if known else ''
             ways.append(w)
             channels.append(bool(known and w))
         # what is off the way through is judged by itself
         out['lumens'].append(lumen.together(found))
-        out['through'].append(main and {**{k: main[k] for k in ('is', 'polar', 'by')}, 'at': np.median(main['way'][:, :2], axis=0).round(1).tolist()})
+        out['through'].append(main and {**{k: main[k] for k in ('is', 'polar', 'by', 'place') if main[k] is not None}, 'at': np.median(main['way'][:, :2], axis=0).round(1).tolist()})
         for f in out['lumens'][-1]:
             f.update({'ways': [[[*w[:2], round(w[2] + float(mid), 2), *w[3:]] for w in way] for way in f['ways']]} if 'ways' in f else {})
     out['channel'] = any(channels)
@@ -326,12 +336,6 @@ def polar(w, prot, mid, half):
     xyz, element = connected.atoms(prot, mid)
     way = np.array(w['way'])
     return connected.polar(way[:, :3] - (0, 0, mid), way[:, 3], xyz, element, half)
-
-
-def crossings(z):
-    """How many times a chain goes from one side of the membrane's middle to the other."""
-    side = np.sign(z[np.abs(z) > 8])
-    return int((side[1:] != side[:-1]).sum())
 
 
 def first_modelled(cid, num, same, tm):
