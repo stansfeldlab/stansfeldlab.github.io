@@ -29,7 +29,7 @@ CORE = 9.0       # Å in from each side of the membrane: beyond it every lumen i
 STRETCH = 3.0    # Å
 POLAR = 0.5
 JOINED = 5.0     # Å: a lumen this near the way through is part of it
-MANY, SMALL = 8, 240     # subunits, and residues in each
+MANY, SMALL = 8, 220     # subunits, and residues in each
 LOWEST = -1.7    # Å, the least radius followed: closed gates are passed
 
 
@@ -153,19 +153,35 @@ def atoms(prot, mid):
     return np.array([x for _, x in heavy], float) - (0, 0, mid), np.array([e for e, _ in heavy])
 
 
-def packed(prot, cid, mid, tm, n):
-    """Is it a ring of many small helical subunits?"""
-    if n < MANY:
-        return False
-    chains = collections.defaultdict(list)
-    for (_, a), c in zip(prot, cid):
+def packed(prot, cid, mid, tm):
+    """The middle (x, y) of a ring of MANY or more small helical subunits alike in sequence, or None."""
+    chains = collections.defaultdict(lambda: ([], []))
+    for (r, a), c in zip(prot, cid):
         if c in tm and 'CA' in dict(a):
-            chains[c].append(dict(a)['CA'])
-    small = [np.array(x) for x in chains.values() if len(x) <= SMALL]
+            chains[c][0].append(r)
+            chains[c][1].append(dict(a)['CA'])
+    small, best = [], []
+    for q, x in chains.values():
+        x = np.array(x)
+        if 30 < len(x) <= SMALL:
+            turn = np.linalg.norm(x[3:] - x[:-3], axis=1)[np.abs(x[:-3, 2] - mid) < 15]
+            if len(turn) and (turn < 6.5).mean() > 0.6:
+                small.append((q, x[np.abs(x[:, 2] - mid) < 15, :2].mean(0)))
     if len(small) < MANY:
-        return False
-    turn = [np.linalg.norm(x[3:] - x[:-3], axis=1)[np.abs(x[:-3, 2] - mid) < 15] for x in small]
-    return float((np.concatenate(turn) < 6.5).mean()) > 0.6
+        return None
+    for q, _ in small:
+        like = [x for p, x in small if sum(b.size for b in difflib.SequenceMatcher(None, q, p, autojunk=False).get_matching_blocks() if b.size > 3) > 0.5 * min(len(p), len(q))]
+        best = like if len(like) > len(best) else best
+    if len(best) < MANY:
+        return None
+    best = np.array(best)
+    at = best.mean(0)
+    for _ in range(3):                                # a ring with a subunit or two missing: where all are equally far off
+        d = best - at
+        r = np.hypot(*d.T)
+        at = at + (d * (1 - r.mean() / np.maximum(r, 1))[:, None]).mean(0) * 2
+    r = np.hypot(*(best - at).T)
+    return tuple(at) if r.std() < 0.2 * r.mean() and r.mean() < 60 else None
 
 
 def through(prot, cid, mid, half):
@@ -178,11 +194,11 @@ def through(prot, cid, mid, half):
             high[c].append(x[2] - mid)
     tm = {c for c, z in high.items() if min(z) < -8 and max(z) > 8}
     turn = symmetry(prot, mid, cid, tm) if len(tm) > 2 else None
-    if turn and turn[1] > 2:
-        places = [('axis', turn[0], (3.0, 6.0))]
+    ring = packed(prot, cid, mid, tm)
+    if ring or turn and turn[1] > 2:
+        places = [('axis', turn[0] if turn and turn[1] > 2 else ring, (3.0, 6.0))]
     else:
         places = [('filter', tuple(c[:2]), (4.0,)) for c in columns(prot, cid, mid, half)[:2] if c[3] - c[2] >= 3]
-    ring = bool(turn) and packed(prot, cid, mid, tm, turn[1])
     xyz, element = atoms(prot, mid)
     for by, axis, reaches in places:
         near, best = np.hypot(xyz[:, 0] - axis[0], xyz[:, 1] - axis[1]) < 34, None

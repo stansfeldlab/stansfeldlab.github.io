@@ -45,6 +45,7 @@ from residues import fetch  # noqa: E402
 VERSION = 6      # 6: plug or pore from the connected way through (connected.py), without names; 5: each lumen's shape, to draw; 4: whether a pore would dry out (dewet.py), and more channels known; 3: how greasy a path's wall is; 2: a channel's path keeps to its pore
 SIM = 'memprotmd/dppc/structures/web_vis.pdb'
 CIF = 'https://files.rcsb.org/download/%s.cif.gz'
+WATER = 1.4      # Å, its radius
 FIT = 3.0        # Å: median distance of the model's CA atoms from the deposited assembly's, laid on it
 COVER = 0.8      # of a model's residues must have the deposited protein within 6 Å, or some copies would lack their cofactors
 # by the names the PDB gives them; the quinones that move in and out of the membrane are not among them
@@ -55,7 +56,7 @@ CODES = set('CLA CL0 CL7 CHL BCL BCB BPH BPB PHO F6C G9R KC1 KC2 HEM HEC HEA HEB
 # lipids whose tails are branched, or often cut short in the model
 GREASY = re.compile(r'ubiquinone|menaquinone|rhodoquinone|cardiolipin|phosphatidyl|glycero-3-phospho|sphingo|ceramide', re.I)
 STEROL = set('CLR Y01 CHD ERG LAN CLL AJP'.split())
-WATER = {'HOH', 'DOD'}
+WATERS = {'HOH', 'DOD'}
 ION = set('K NA CA CL MG BR RB CS TL BA SR LI IOD ZN MN CD NO3 F'.split())
 # from the solution or the crystal, or sugars on the protein's outside: not worth naming
 EXTRA = set('UNX UNL GOL EDO PEG PG4 PGE P6G 1PE 2PE PE8 12P 15P PG0 SO4 PO4 ACT NAG BMA MAN FUC MES TRS EPE CIT FLC MPD DMS TLA HED BTB'.split())
@@ -176,8 +177,8 @@ def deposited(raw):
                     ca.append(at)
                 if name in CODES:                 # lysine with its retinal
                     solid += heavy
-            elif name in WATER or name in ION:
-                wet += [('water' if name in WATER else name, np.array([x])) for _, x in heavy[:1]]
+            elif name in WATERS or name in ION:
+                wet += [('water' if name in WATERS else name, np.array([x])) for _, x in heavy[:1]]
             elif name in EXTRA or not heavy:
                 if name == 'UNL' and len(heavy) > 5:
                     lipids.append((name, np.array([x for _, x in heavy])))
@@ -269,6 +270,7 @@ def make(text, cif, double=False, channel=False, way=True, needs=False):
         plugged = bool(main) and main['is'] == 'plug' and any(wide.values())
         for f in found:
             if f['kin'] in on:
+                f['on'] = True
                 f['what'] = 'pore' if main['is'] == 'pore' else 'plug' if wide[f['kin']] else ''
         # the name of a protein only says where to measure a path: up each subunit of an aquaporin or porin, or through a closed channel
         known = 'subunit' if channel == 'subunit' else True if main and main['is'] == 'pore' else bool(channel) and not plugged
@@ -278,12 +280,12 @@ def make(text, cif, double=False, channel=False, way=True, needs=False):
         if way:
             tm = {str(n) for n, (_, x) in enumerate(sets) if (x[:, 2] < mid - 8).any() and (x[:, 2] > mid + 8).any()}
             blocks = [a for a in lip if a[0] not in held] + [(-1, 'tail', 'C', (x, y, h + mid)) for x, y, h in plugs] + [(-1, 'tail', e, x) for e, x in solid]
-            if plugged:
+            if plugged:                        # its other paths, such as those up each subunit, do not run through the plug
                 blocks += [(-1, 'tail', 'C', (p[0], p[1], p[2] + mid)) for f in found if f.get('what') == 'plug' for p in f['way']]
-            w = S.way_through(prot, blocks, mid, cid, num, same, tm, known)
+            w = None if plugged and not known else S.way_through(prot, blocks, mid, cid, num, same, tm, known)
             if w and not known and (polar(w, prot, mid, half) or 0) < connected.POLAR:
                 w = None                       # greasy from end to end: nothing permeates it
-            if w and not channel and w['min'] < S.WAY:
+            if w and not channel and w['min'] < WATER:
                 w, known = None, False         # too narrow for water, and nothing says that it opens
             if w and not main:
                 at = np.array([x[:3] for x in w['way']]) - (0, 0, mid)

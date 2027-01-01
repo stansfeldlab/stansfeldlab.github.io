@@ -335,7 +335,7 @@ def together(lumens):
         groups.setdefault(v['kin'], []).append(v)
     rank = ['plug', 'pore', 'ask', 'narrow']
     out = [dict({k: round(float(np.median([v[k] for v in g])), 2) for k in ('r', 'min', 'core', 'low', 'ring')}, **{
-        'is': g[0]['is'], 'what': next((v['what'] for v in g if 'what' in v), None), 'n': len(g), 'lipids': int(sum(v['lipids'] for v in g)), 'ways': [v.get('way') for v in g], **{w: {k: sum(v[w].get(k, 0) for v in g) for k in sorted({k for v in g for k in v[w]})} for w in ('seen', 'bound', 'wet')}})
+        'is': g[0]['is'], 'what': next((v['what'] for v in g if 'what' in v), None), **({'on': True} if any(v.get('on') for v in g) else {}), 'n': len(g), 'lipids': int(sum(v['lipids'] for v in g)), 'ways': [v.get('way') for v in g], **{w: {k: sum(v[w].get(k, 0) for v in g) for k in sorted({k for v in g for k in v[w]})} for w in ('seen', 'bound', 'wet')}})
         for g in sorted(groups.values(), key=lambda g: (rank.index(g[0]['is']), -g[0]['r']))]
     for v in out:
         if v['is'] != 'narrow':
