@@ -19,14 +19,14 @@ def lipid(x, y, up=True):
 
 
 def system(folder, name, inside):
-    """Ten upright helices of one residue round an open middle, in a square of lipids, with INSIDE in the middle."""
-    prot, beads = [], []
-    for h in range(10):
-        a = 2 * math.pi * h / 10
+    """Upright helices of one residue, ten of leucine (a c-ring) and seven of anything else, round an open middle, in a square of lipids, with INSIDE in the middle."""
+    prot, beads, n, wide = [], [], *((10, 11) if name == 'LEU' else (7, 9.5))
+    for h in range(n):
+        a = 2 * math.pi * h / n
         for i in range(30):
-            for atom, r, turn, dz in (('N', 1.55, -28, -0.9), ('CA', 2.3, 0, 0), ('C', 1.65, 27, 1.1), ('O', 1.95, 32, 2.3), ('CB', 3.3, 0, 0), ('CG', 4.6, 0, 0.5)):
+            for atom, r, turn, dz in (('N', 1.55, -28, -0.9), ('CA', 2.3, 0, 0), ('C', 1.65, 27, 1.1), ('O', 1.95, 32, 2.3), ('CB', 3.3, 0, 0), ('CG', 4.6, 0, 0.5), *([('OE1', 5.8, 0, 0.5)] if name == 'GLU' else [])):
                 t = math.radians(100 * i + turn) + a
-                x = (11 * math.cos(a) + r * math.cos(t), 11 * math.sin(a) + r * math.sin(t), 50 + 1.5 * i - 21.75 + dz)
+                x = (wide * math.cos(a) + r * math.cos(t), wide * math.sin(a) + r * math.sin(t), 50 + 1.5 * i - 21.75 + dz)
                 prot.append('ATOM  %5d  %-3s %s %s%4d    %8.3f%8.3f%8.3f' % (len(prot) + 1, atom, name, chr(65 + h), i + 1, *x))
                 if atom == 'CA':
                     beads.append([[name, 'BB', list(x)]])
@@ -75,9 +75,9 @@ class T(unittest.TestCase):
         self.assertGreater(self.fill('LEU', [], plug=False, seen=[['PC1', [[0, 0, 40 + i] for i in range(12)]]])[1], 0)
 
     def test_rules(self):
-        self.assertEqual(F.rules(['Structure of a potassium channel', 'Channel'], False, True), {'pore': True, 'plug': True})
-        self.assertEqual(F.rules(['Structure of a potassium channel', 'Channel'], False, False)['pore'], False)
-        self.assertEqual(F.rules(['Structure of a transporter', 'Transporter'], True, True), {'pore': False, 'plug': False})
+        self.assertEqual(F.rules(False, True), {'pore': True, 'plug': True})
+        self.assertEqual(F.rules(False, False)['pore'], False)          # lipid seen in the pore would be missed
+        self.assertEqual(F.rules(True, True)['plug'], False)
 
 
 if __name__ == '__main__':
