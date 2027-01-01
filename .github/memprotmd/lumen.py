@@ -139,6 +139,31 @@ def alike(a, b):
     return bool(both) and np.median([np.hypot(a[k][0] - b[k][0], a[k][1] - b[k][1]) - max(2, 0.8 * max(b[k][2], 0)) for k in both]) < 3
 
 
+def arms(room, least, span):
+    """The separate ways up through one space, widest first: [(grid points, room at each)]. One can end short of the space's top
+    or bottom, as where it opens sideways into the membrane, but crosses SPAN heights. What is round one is then left out."""
+    room, n, out = room.copy(), room.shape[2], []
+    x, y = np.meshgrid(np.arange(room.shape[0]), np.arange(room.shape[1]), indexing='ij')
+    for _ in range(6):
+        best = None
+        for short in sorted({0, (n - span) // 2, n - span}):
+            for low in sorted({0, short // 2, short}):
+                part = room[:, :, low:n - short + low]
+                path = pore.climb(part, least - 0.01, 2)
+                if path is None:
+                    path = pore.climb(part, least - 0.01)
+                if path is not None:
+                    r = part[tuple(path.T)]
+                    if best is None or r.mean() > best[1].mean() + 0.5:
+                        best = path + (0, 0, low), r
+        if best is None:
+            break
+        out.append(best)
+        for (i, j, k), r in zip(*best):
+            room[:, :, k][np.hypot(x - i, y - j) * STEP < r + 3] = -9
+    return out
+
+
 def find(xyz, element, names, ca, chain, half):
     """[{height index: (x, y, radius)}], which of them are copies of one another (a number each) and the heights: z from the
     bilayer's centre, HALF phosphates to centre."""
@@ -172,12 +197,8 @@ def find(xyz, element, names, ca, chain, half):
             taken[box] |= here
             # one way up through the space, as a pore is followed, and not the roomiest spot at each height, which can be in
             # another arm of it; a space that only goes on sideways is no lumen
-            r = np.where(here, room[box], -9.0)
-            path = pore.climb(r, least - 0.5, 2)
-            if path is None:
-                path = pore.climb(r, least - 0.5)
-            if path is not None:
-                found.append({int(k) + box[2].start: (gx[i + box[0].start], gy[j + box[1].start], float(r[i, j, k])) for i, j, k in path})
+            for path, r in arms(np.where(here, room[box], -9.0), least, int(np.ceil(SPAN * len(zs)))):
+                found.append({int(k) + box[2].start: (gx[i + box[0].start], gy[j + box[1].start], float(v)) for (i, j, k), v in zip(path, r)})
     sets = [([names[i] for i in u], ca[u]) for u in units(names, ca, chain)]
     seen = set()
     for q, x in sets:
