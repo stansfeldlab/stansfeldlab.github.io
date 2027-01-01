@@ -59989,6 +59989,72 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "3wi4": {
+  "ref": {
+   "title": "Crystal structure of wild-type PorB from Neisseria meningitidis serogroup B",
+   "first_published": "2014-01-01",
+   "keywords": [
+    "beta-barrel",
+    "porin",
+    "outer membrane",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Kattner, C.",
+    "Toussi, D.",
+    "Wetzler, L.M.",
+    "Ruppel, N.",
+    "Massari, P.",
+    "Tanabe, M."
+   ],
+   "resolution": 3.32,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P30690",
+       "key": "UniProt|P30690"
+      }
+     ],
+     "type": "Protein",
+     "description": "Major outer membrane protein P.IB"
+    }
+   ],
+   "primary_citation": {
+    "title": "Crystallographic analysis of Neisseria meningitidis PorB extracellular loops potentially implicated in TLR2 recognition.",
+    "journal": "J.Struct.Biol.",
+    "DOI": "10.1016/j.jsb.2013.12.006",
+    "year": "2014"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 16,
+    "source": "screen"
+   }
+  ],
+  "added": "2027-01-01",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "40bf": {
   "ref": {
    "title": "Melanocortin receptor 4 (MC4R) Gs protein complex",
@@ -63323,6 +63389,116 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "4n6h": {
+  "ref": {
+   "title": "1.8 A Structure of the human delta opioid 7TM receptor (PSI Community Target)",
+   "first_published": "2013-12-25",
+   "keywords": [
+    "human opioid receptor",
+    "sodium regulation",
+    "allostery",
+    "functional selectivity",
+    "GPCR signaling",
+    "constitutive activity",
+    "GPCR network",
+    "membrane protein",
+    "PSI-Biology",
+    "Structural Genomics",
+    "GPCR",
+    "membrane",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Fenalti, G.",
+    "Giguere, P.M.",
+    "Katritch, V.",
+    "Huang, X.-P.",
+    "Thompson, A.A.",
+    "Han, G.W.",
+    "Cherezov, V.",
+    "Roth, B.L.",
+    "Stevens, R.C.",
+    "GPCR Network (GPCR)"
+   ],
+   "resolution": 1.8,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABE7",
+       "key": "UniProt|P0ABE7"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P41143",
+       "key": "UniProt|P41143"
+      }
+     ],
+     "type": "Protein",
+     "description": "Soluble cytochrome b562, Delta-type opioid receptor chimeric protein"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "OLA",
+     "description": "OLEIC ACID"
+    },
+    {
+     "ligand_id": "OLC",
+     "description": "(2R)-2,3-dihydroxypropyl (9Z)-octadec-9-enoate"
+    },
+    {
+     "ligand_id": "PGE",
+     "description": "TRIETHYLENE GLYCOL"
+    },
+    {
+     "ligand_id": "TLA",
+     "description": "L(+)-TARTARIC ACID"
+    },
+    {
+     "ligand_id": "EJ4",
+     "description": "(4bS,8R,8aS,14bR)-7-(cyclopropylmethyl)-5,6,7,8,14,14b-hexahydro-4,8-methano[1]benzofuro[2,3-a]pyrido[4,3-b]carbazole-1,8a(9H)-diol"
+    },
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Molecular control of delta-opioid receptor signalling.",
+    "journal": "Nature",
+    "DOI": "10.1038/nature12944",
+    "year": "2014"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2027-01-01",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "4n74": {
   "ref": {
    "title": "Crystal Structure of Outer Membrane Protein TamA beta-barrel Domain in E.coli",
@@ -63370,6 +63546,111 @@
     "type": "membrane spanning",
     "tm_alpha": 0,
     "tm_beta": 16,
+    "source": "screen"
+   }
+  ],
+  "added": "2027-01-01",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "4nty": {
+  "ref": {
+   "title": "Cesium sites in the crystal structure of acid-sensing ion channel in complex with snake toxin",
+   "first_published": "2014-02-19",
+   "keywords": [
+    "Kunitz",
+    "phospholipase A2-like",
+    "ion channel",
+    "nociception",
+    "membrane",
+    "TRANSPORT PROTEIN-TOXIN complex"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Baconguis, I.",
+    "Bohlen, C.J.",
+    "Goehring, A.",
+    "Julius, D.",
+    "Gouaux, E."
+   ],
+   "resolution": 2.65,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "G9I930",
+       "key": "UniProt|G9I930"
+      }
+     ],
+     "type": "Protein",
+     "description": "Basic phospholipase A2 homolog Tx-beta"
+    },
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "G9I929",
+       "key": "UniProt|G9I929"
+      }
+     ],
+     "type": "Protein",
+     "description": "Neurotoxin MitTx-alpha"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q1XA76",
+       "key": "UniProt|Q1XA76"
+      }
+     ],
+     "type": "Protein",
+     "description": "Acid-sensing ion channel 1"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "CS",
+     "description": "CESIUM ION"
+    },
+    {
+     "ligand_id": "CL",
+     "description": "CHLORIDE ION"
+    },
+    {
+     "ligand_id": "PE4",
+     "description": "2-{2-[2-(2-{2-[2-(2-ETHOXY-ETHOXY)-ETHOXY]-ETHOXY}-ETHOXY)-ETHOXY]-ETHOXY}-ETHANOL"
+    }
+   ],
+   "primary_citation": {
+    "title": "X-ray structure of Acid-sensing ion channel 1-snake toxin complex reveals open state of a na(+)-selective channel.",
+    "journal": "Cell(Cambridge,Mass.)",
+    "DOI": "10.1016/j.cell.2014.01.011",
+    "year": "2014"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
     "source": "screen"
    }
   ],
