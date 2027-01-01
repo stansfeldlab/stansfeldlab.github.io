@@ -15,4 +15,4 @@ jobs:
         with: { python-version: '3.13' }
       - run: |
           pip install -q numpy==2.5.3 scipy==1.18.1 mdtraj==1.11.2 pyyaml==6.0.3 gemmi
-          python zz/ext.py ${{ matrix.h }}
+          python zz/oxy.py ${{ matrix.h }}
