@@ -2835,13 +2835,22 @@
     if ((MOL.src && MOL.src.rcsb) || MOL.site) return [];
     if (MOL.plug && MOL.plugData) return plugWays(MOL.plugData).reduce(function (a, w) { return a.concat(poreShape({ way: w }, isFlip(MOL.pdb), 'wall', 'Space')); }, []);
     if (!MOL.poreData || !MOL.pore) return [];
-    return poreShape(MOL.poreData, isFlip(MOL.pdb), poreKind());
+    return poreTurns(MOL.poreData).reduce(function (a, P) { return a.concat(poreShape(P, isFlip(MOL.pdb), poreKind())); }, []);
   }
   /* MemPlug's spaces as tubes, each [x, y, z, radius, lining] */
   function plugWays(d) { var w = []; (d.lumens || []).forEach(function (part) { part.forEach(function (x) { if (lumKind(x, d)) w = w.concat(x.ways || []); }); }); return w.filter(function (q) { return q.length > 3; }); }
   function pathWord() { return MOL.plug && MOL.plugData ? plugWays(MOL.plugData).length > 1 ? 'its plugs and pores stand' : 'its ' + (plugTop(MOL.plugData) ? 'plug' : lumsOf(MOL.plugData, 'unsure').length ? 'middle' : 'pore') + ' stands' : 'its permeation path stands'; }
   function plugTop(d) { return (d.lumens || []).some(function (part) { return part.some(function (x) { return lumKind(x, d) === 'plug'; }); }); }
   function pathKey() { return poreKey(MOL.plug && MOL.plugData ? 'wall' : poreKind(), MOL.plug && MOL.plugData); }
+  /* a pore in each subunit: the one that was measured, and where it comes to for the others */
+  function poreTurns(P) {
+    var t = P.turn, out = [P]; if (!t) return out;
+    for (var k = 1; k < t[0]; k++) (function (a) {
+      var c = Math.cos(a), s = Math.sin(a);
+      out.push(Object.assign({}, P, { way: P.way.map(function (w) { var x = w[0] - t[1], y = w[1] - t[2]; return [t[1] + c * x - s * y, t[2] + s * x + c * y].concat(w.slice(2)); }) }));
+    })(2 * Math.PI * k / t[0]);
+    return out;
+  }
   function poreShape(P, fl, kind, name) {
     if (!P || !P.way) return [];
     var parts = [[]];            /* one for each membrane */
@@ -3387,7 +3396,7 @@
           }).join('') + '</div>' + (prof ? '<p class="small muted">Each icon shows where the chain\'s residues sit along the bilayer normal: all residues in white, helices in blue, strands in green. The shaded band is the bulk bilayer.</p>' : '') +
           (selc ? '<dl class="facts"><dt>Placement</dt><dd>' + esc(sentence(selc.type.toUpperCase())) + '</dd><dt>Membrane-spanning helices</dt><dd>' + selc.tm_alpha + '</dd><dt>Membrane-spanning strands</dt><dd>' + selc.tm_beta + '</dd>' + (snap ? '' : '<dt>Lipid-facing elements</dt><dd>' + (selc.tm_alpha_lipid + selc.tm_beta_lipid) + '</dd>') + '</dl>' +
             '<div id="chain-view" class="stack"><p class="muted">Loading the chain analysis…</p></div>' : '<p class="small muted">Choose a chain for its membrane placement, topology and contacts along its sequence.</p>')) + '</section>' +
-          (snap ? snapPlacement(snap) : '') + snapPlug(st.lum || {}, pdb, fl) + ((st.lum || {}).rotor || !(st.lum || {}).channel && lumsOf(st.lum || {}, 'plug').length || (st.lum || {}).through && !st.lum.pore ? '' : snapPore(st.lum && st.lum.pore ? Object.assign({ th: th0 }, st.lum) : snap || {}, fl)) +
+          (snap ? snapPlacement(snap) : '') + snapPlug(st.lum || {}, pdb, fl) + ((st.lum || {}).rotor || !(st.lum || {}).channel && !((st.lum || {}).through || []).some(function (t) { return t && t.place === 'subunit'; }) && lumsOf(st.lum || {}, 'plug').length || (st.lum || {}).through && !st.lum.pore ? '' : snapPore(st.lum && st.lum.pore ? Object.assign({ th: th0 }, st.lum) : snap || {}, fl)) +
           '<section class="panel stack" id="dyn" hidden><h2>Coarse-grained Molecular Dynamics Simulation</h2><div class="well herowell dyn-well"><img class="heroimg' + (fl ? ' flipped' : '') + '" src="' + (imgUrl('pdbsim', pdb) || PH) + '"' + fbAttr('pdbsim', pdb) + ' alt="" onerror="mpmFb(this)">' +
           '<button type="button" class="btn mol-open" id="dyn-open"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4v12l10-6z" fill="currentColor"/></svg>Play the simulation</button></div>' +
           '<div class="btns dyn-ctl" hidden><button type="button" class="btn ghost" id="dyn-play">Pause</button></div><p class="small muted dyn-status"></p></section>' +
@@ -3616,7 +3625,7 @@
     var D = P.dewet, dz = D && D.at != null ? where(D.at * (fl ? -1 : 1)) : '';
     var F = P.filter, evid = lumEvidence(lumsOf(d, 'pore').map(function (q) { return q[0]; }), 'pore');
     var fits = P.min >= 1.4, dry = D && D.dry, held = lumsOf(d, 'pore').reduce(function (n, q) { return n + (Object.keys(q[0].seen || {}).length ? 0 : q[0].lipids); }, 0);      /* not where the structure shows lipid there too */
-    return '<section class="panel stack" id="pore"><h2>' + (d.channel ? 'Pore' : 'Permeation path') + '</h2><p>' +
+    return '<section class="panel stack" id="pore"><h2>' + (d.channel ? 'Pore' : 'Permeation path') + (P.turn ? 's' : '') + '</h2><p>' + (P.turn ? 'One in each of the ' + P.turn[0] + ' subunits. ' : '') +
       (P.min < 0.05 ? 'Closes completely' : 'Narrowest radius <b>' + P.min.toFixed(1) + ' Å</b>') + (P.line.length ? ', at ' + esc(P.line.slice(0, 3).join(', ')) : '') + ': ' +
       (!fits ? 'too narrow for water' : dry ? 'wide enough for water, but too greasy to let it in' : 'wide enough for water') + '.' + (d.through && evid ? '<br>' + evid : '') +
       (held ? ' The ' + (held === 1 ? 'lipid' : held + ' lipids') + ' inside ' + (held === 1 ? 'is' : 'are') + ' probably trapped.' : '') + '</p>' +
