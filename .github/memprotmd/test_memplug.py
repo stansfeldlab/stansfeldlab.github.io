@@ -57,7 +57,11 @@ class T(unittest.TestCase):
         self.assertLess(L.chance(6, -0.5), 0.1)
         self.assertLess(L.chance(3, 0.5), L.chance(8, 0.5))
         prot, chain = ring('LEU')
-        self.assertGreater(L.together(L.judge(prot, LIPID, 20.0, chain)[0])[0]['p'], 0.6)
+        plug = L.together(L.judge(prot, LIPID, 20.0, chain)[0])[0]
+        self.assertGreater(plug['p'], 0.6)
+        way = plug['ways'][0]                   # a tube up the middle, greasy all the way
+        self.assertGreater(way[-1][2] - way[0][2], 20)
+        self.assertTrue(all(np.hypot(*w[:2]) < 3 and w[3] > 2 and w[4] > 1 for w in way))
 
     def test_a_cofactor_fills_its_space(self):
         prot, chain = ring('LEU')

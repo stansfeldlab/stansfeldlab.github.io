@@ -217,6 +217,18 @@ def score(cen, zs, share, half):
             'low': float(np.convolve(one, three, 'valid').min()), 'ring': float(np.convolve(deep[np.abs(z) < 13], three, 'valid').min())}
 
 
+def drawn(cen, zs, share):
+    """The lumen as a tube to draw: [x, y, z, radius, lining] at each height, the lining averaged over 4.5 Å."""
+    ks = [k for k in sorted(cen) if cen[k][2] > 0]
+    own = {k: sum(SCALE['single'][a] * v for a, v in share[k].items()) / sum(share[k].values()) for k in cen if share[k]}
+    out = []
+    for k in ks:
+        near = [own[j] for j in (k - 1, k, k + 1) if j in own]
+        if near:
+            out.append([round(float(v), 2) for v in (*cen[k][:2], zs[k], cen[k][2], np.mean(near))])
+    return out
+
+
 def verdict(s):
     if s['r'] < WIDE:
         return 'narrow' if s['r'] >= NARROW[0] and s['min'] >= NARROW[1] else None
@@ -279,7 +291,7 @@ def judge(prot, lip, half, chain, solid=(), resolved=(), ligands=(), wet=()):
         of = [s for s, m in zip(scores, kin) if m == n and s]
         # a neck that one copy has open is open enough to count for all of them
         kinds[n] = of and verdict(dict({k: float(np.median([s[k] for s in of])) for k in of[0]}, min=max(s['min'] for s in of)))
-    for cen, (wall, _), s, n in zip(found, lined, scores, kin):
+    for cen, (wall, share), s, n in zip(found, lined, scores, kin):
         kind = kinds[n]
         if not kind or not s:
             continue
@@ -300,7 +312,8 @@ def judge(prot, lip, half, chain, solid=(), resolved=(), ligands=(), wet=()):
                 if len(p) >= 4 if count is not wets else len(p) and abs(p[0, 2]) < 9:
                     if within(p, cen, zs, wall).mean() > 0.5:
                         count[name] = count.get(name, 0) + 1
-        out.append(dict(s, **{'seen': seen, 'bound': bound, 'wet': wets, 'is': kind, 'at': mid.tolist(), 'lipids': len(held), 'kin': n}))
+        out.append(dict(s, **{'seen': seen, 'bound': bound, 'wet': wets, 'is': kind, 'at': mid.tolist(), 'lipids': len(held), 'kin': n,
+                              'way': [] if kind == 'narrow' else drawn(cen, zs, share), 'held': held}))
         if kind == 'pore':
             drop.update(held)
         elif kind == 'plug':
@@ -313,15 +326,18 @@ def judge(prot, lip, half, chain, solid=(), resolved=(), ligands=(), wet=()):
 
 def together(lumens):
     """Copies as one line, with how many: [{'is', 'n', 'r', 'min', 'core', 'low', 'ring', 'lipids', 'seen', 'bound' and 'wet' (in all of them),
-    and 'p', the chance of lipid in one, where it is wide enough}]"""
+    and, where it is wide enough, 'p', the chance of lipid in one, and 'ways', each copy as a tube}]"""
     groups = {}
     for v in lumens:
         groups.setdefault(v['kin'], []).append(v)
     rank = ['plug', 'pore', 'ask', 'narrow']
     out = [dict({k: round(float(np.median([v[k] for v in g])), 2) for k in ('r', 'min', 'core', 'low', 'ring')}, **{
-        'is': g[0]['is'], 'n': len(g), 'lipids': int(sum(v['lipids'] for v in g)), **{w: {k: sum(v[w].get(k, 0) for v in g) for k in sorted({k for v in g for k in v[w]})} for w in ('seen', 'bound', 'wet')}})
+        'is': g[0]['is'], 'n': len(g), 'lipids': int(sum(v['lipids'] for v in g)), 'ways': [v.get('way') for v in g], **{w: {k: sum(v[w].get(k, 0) for v in g) for k in sorted({k for v in g for k in v[w]})} for w in ('seen', 'bound', 'wet')}})
         for g in sorted(groups.values(), key=lambda g: (rank.index(g[0]['is']), -g[0]['r']))]
     for v in out:
         if v['is'] != 'narrow':
             v['p'] = round(chance(v['r'], v['core']), 2)
+            v['ways'] = [w for w in v.pop('ways') if w]
+        else:
+            del v['ways']
     return sorted(out, key=lambda v: (v['is'] == 'narrow', -v.get('p', 0)))
