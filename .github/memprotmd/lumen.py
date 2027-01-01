@@ -38,6 +38,9 @@ COPY_SPAN = 0.6
 AROUND = 72                  # directions looked in
 WIDE = 2.6                   # Å, mean radius: room for lipid
 NARROW = (1.5, 0.7)          # Å, mean and least radius of a narrow way through; less is a gap in the packing
+PLUG = 3.5                   # Å, mean radius a lipid plug needs
+LIKELY = 0.4                 # from this chance of lipid a space by itself is a plug: most of those that show anything show lipid
+SURE = 0.6                   # lipid was seen in 80% of the lumens given more than this
 HALF = 17.8                  # Å, half-thickness the depths of lipid_scale.json are for
 SCALE = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lipid_scale.json')))
 
@@ -54,8 +57,51 @@ def units(names, ca, chain):
     for r in runs:
         q, n = [names[i] for i in r], len(r)
         p = next((p for p in range(20, n // 2 + 1) if n % p == 0 and q[:n - p] == q[p:]), n)
-        out += [r[i:i + p] for i in range(0, n, p)]
+        out += [r[i:i + p] for i in range(0, n, p)] if p < n else repeats(r, names, ca)
     return [u for u in out if len(u) > 15]
+
+
+def repeats(run, names, ca):
+    """RUN cut where copies that are not quite the same length follow on from one another, as the c subunits of a rotor do in
+    files without chain names. A break inside each copy, a missing loop, is no cut."""
+    whole = [[run[0]]]
+    for a, b in zip(run, run[1:]):
+        if np.linalg.norm(ca[b] - ca[a]) > 4.5:
+            whole.append([])
+        whole[-1].append(b)
+    parts = []
+    for p in whole:                    # two copies can end and start close enough together to show no break
+        q, n = np.array([names[i] for i in p]), len(p)
+        step = next((k for k in range(35, n // 2 + 6) if n - k > 30 and (q[:n - k] == q[k:]).mean() > 0.9), n)
+        parts += [p[i:i + step] for i in range(0, n, step)]
+    text = lambda p: [names[i] for i in p]      # noqa: E731
+    twins = [s for k, s in enumerate(parts) if len(s) > 60 and sum(text(s)[3:-3] == text(t)[3:-3] for t in parts) > 2][:1]
+    for s in twins:                    # one alike joined in the same way to another chain
+        cut, k = [], len(s)
+        for p in parts:
+            m = [b for b in difflib.SequenceMatcher(None, text(s), text(p), autojunk=False).get_matching_blocks() if b.size > 3] if k + 30 < len(p) < 4 * k else []
+            at = m[0].b - m[0].a if sum(b.size for b in m) > 0.6 * k else 0
+            cut += [p[:at], p[at:]] if at > 15 else [p]
+        parts = cut
+    if not 2 < len(parts) < 400:
+        return [run]
+    q, like = [[names[i] for i in p] for p in parts], [set() for _ in parts]
+    for i, a in enumerate(q):
+        for j in range(i):
+            b = q[j]
+            if min(len(a), len(b)) > 30 and abs(len(a) - len(b)) < 12:
+                same = sum(m.size for m in difflib.SequenceMatcher(None, a, b, autojunk=False).get_matching_blocks() if m.size > 3)
+                if same > 0.6 * min(len(a), len(b)):
+                    like[i].add(j)
+                    like[j].add(i)
+    out = [list(parts[0])]
+    for i in range(1, len(parts)):
+        on = any(j and j - 1 in like[i - 1] for j in like[i])      # the one before it is repeated too: the same chain going on
+        new = i - 1 in like[i] or (not on if like[i] else len(like[i - 1]) > 2)
+        if new:
+            out.append([])
+        out[-1] += parts[i]
+    return out
 
 
 def onto(a, b):
@@ -332,12 +378,13 @@ def together(lumens):
         groups.setdefault(v['kin'], []).append(v)
     rank = ['plug', 'pore', 'ask', 'narrow']
     out = [dict({k: round(float(np.median([v[k] for v in g])), 2) for k in ('r', 'min', 'core', 'low', 'ring')}, **{
-        'is': g[0]['is'], 'n': len(g), 'lipids': int(sum(v['lipids'] for v in g)), 'ways': [v.get('way') for v in g], **({'middle': True} if any(v.get('ring_') for v in g) else {}), **{w: {k: sum(v[w].get(k, 0) for v in g) for k in sorted({k for v in g for k in v[w]})} for w in ('seen', 'bound', 'wet')}})
+        'is': g[0]['is'], 'what': next((v['what'] for v in g if 'what' in v), None), **({'on': True} if any(v.get('on') for v in g) else {}), 'n': len(g), 'lipids': int(sum(v['lipids'] for v in g)), 'ways': [v.get('way') for v in g], **{w: {k: sum(v[w].get(k, 0) for v in g) for k in sorted({k for v in g for k in v[w]})} for w in ('seen', 'bound', 'wet')}})
         for g in sorted(groups.values(), key=lambda g: (rank.index(g[0]['is']), -g[0]['r']))]
     for v in out:
         if v['is'] != 'narrow':
             v['p'] = round(chance(v['r'], v['core']), 2)
+            v['what'] = v['what'] if v['what'] is not None else 'plug' if v['r'] >= PLUG and v['p'] >= LIKELY else ''
             v['ways'] = [w for w in v.pop('ways') if w]
         else:
-            del v['ways']
+            del v['ways'], v['what']
     return sorted(out, key=lambda v: (v['is'] == 'narrow', -v.get('p', 0)))

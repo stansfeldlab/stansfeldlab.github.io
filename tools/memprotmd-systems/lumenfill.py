@@ -5,10 +5,11 @@ Insane4MemPrO puts lipid wherever the protein leaves room, so a channel wide eno
 closed greasy lumen can start out with none. This finds the lumens that cross the membrane and whether each suits lipid or
 water (MemPlug, .github/memprotmd/lumen.py), and then
 
-  a pore   each bead of the lipids inside it becomes a water bead
+  a pore   on the way through the protein's own middle, polar at some point (connected.py): each bead of the lipids inside it
+           becomes a water bead
   a plug   that is empty and at least PLUG wide gets the lipids it has room for, as many in each leaflet, and loses its water
 
-Lumens MemPlug cannot decide are left as they were built. So are pores in a protein that is not a channel, and pores that
+Everything else is left as it was built. So are pores that
 hold lipid or detergent in the deposited structure, as some closed channels do; and plugs in a protein with cofactors,
 which the system leaves out, unless the structure shows lipid in the plug itself. look() finds these from the deposited structure, before the build. The usual coarse-grained equilibration follows, so nothing else
 in the build changes. CCD2MD is not changed: `lumenfill.py --install` adds one line at the end of the installed
@@ -21,6 +22,7 @@ Insane4MemPrO.py, which runs this file when LUMENFILL_RULES is set.
   lumenfill.py --install
   lumenfill.py --look 5era-prepared.pdb 5era-deposited.cif lumenfill-rules.json     (needs what memplug.py needs, and gemmi)
 """
+import collections
 import difflib
 import importlib.util
 import json
@@ -38,27 +40,23 @@ ONE = set('ALA ARG ASN ASP CYS GLN GLU GLY HIS ILE LEU LYS MET PHE PRO SER THR T
 SAME = {'HSD': 'HIS', 'HSE': 'HIS', 'HSP': 'HIS', 'HIE': 'HIS', 'HID': 'HIS', 'HIP': 'HIS', 'CYX': 'CYS', 'CYSD': 'CYS', 'MSE': 'MET', 'ASH': 'ASP', 'GLH': 'GLU'}
 
 
-def rules(names, cofactors, fitted):
-    """What may be changed, from the entry's title and the names of its proteins, whether it has cofactors, and whether its
-    deposited structure could be laid on the model, without which lipid seen in a pore would be missed."""
-    import snapshot
-    return {'pore': fitted and snapshot.is_channel({'title': names[0], 'entities': [{'description': n} for n in names[1:]]}), 'plug': not cofactors}
+def rules(cofactors, fitted, late=False):
+    """What may be changed, from whether the entry has cofactors, and whether its deposited structure could be laid on the
+    model, without which lipid seen in a pore would be missed. What is a pore is told from the structure alone.
+    LATE: its subunits are modelled from residue 11 to 60 on, so what lines the way through may be missing."""
+    return {'pore': fitted, 'plug': not cofactors, 'late': late}
 
 
 def look(atoms, cif):
     """rules(), and the lipids and detergents of the deposited structure, where the atomistic protein ATOMS is."""
-    import gemmi
     import numpy as np
     import lumen
     import memplug
     raw = Path(cif).read_bytes()
-    block = gemmi.cif.read_string(raw.decode('utf-8', 'replace')).sole_block()
-    names = [' '.join(gemmi.cif.as_string(v) for v in block.find_values('_struct.title'))]
-    names += [r.str(1) for r in block.find('_entity.', ['type', 'pdbx_description']) if r.str(0) == 'polymer']
     prot = [r for r in protein(atoms) if 'CA' in dict(r[1])]
     ca = np.array([dict(r[1])['CA'] for r in prot])
     three = [r[0] for r in prot]
-    laid, seen, solid = None, [], []
+    laid, seen, solid, chains = None, [], [], []
     try:
         chains, solid, resolved, _, _ = memplug.deposited(raw)
         sets = [([three[i] for i in u], ca[u]) for u in lumen.units(three, ca, [r[2] for r in prot])]
@@ -68,7 +66,8 @@ def look(atoms, cif):
             seen = [[n, (x @ q.T + t).round(2).tolist()] for n, x in resolved]
     except (ValueError, RuntimeError, IndexError) as e:
         print('the deposited structure was not used: %s' % e)
-    return dict(rules(names, bool(solid), bool(laid)), seen=seen)
+    first = collections.Counter(int(c[2][0]) for c in chains if c[2] and c[2][0].isdigit())
+    return dict(rules(bool(solid), bool(laid), any(n >= 5 and 10 < v <= 60 for v, n in first.items())), seen=seen)
 
 
 def read_gro(path):
@@ -161,6 +160,7 @@ def bilayers(phosphate, up):
 def change(prot, lipids, water, allowed, seen=()):
     """(which lipids to turn into water, lipids to add, which water to take out, what was done)"""
     import numpy as np
+    import connected
     import lumen
     X = np.array([[b[2] for b in m] for m in lipids])
     P = X[:, [b[1] for b in lipids[0]].index('PO4')]
@@ -172,14 +172,24 @@ def change(prot, lipids, water, allowed, seen=()):
         z = lambda x: (x[0], x[1], x[2] - mid)      # noqa: E731
         # a bead stands for about four atoms, and MemPlug counts atoms
         beads = [(i, 'tail', 'C', z(x)) for i, m in enumerate(X) for x in m if abs(m[:, 2].mean() - mid) < half + 5 for _ in range(4)]
-        judged.append((mid, half) + lumen.judge([(r, [(a, z(x)) for a, x in atoms]) for r, atoms in prot], beads, half, [c for *_, c in allowed['chains']],
-                                                resolved=[(n, x - [0, 0, mid]) for n, x in seen])[:2])
-    kept = any(f['is'] == 'pore' and f['seen'] for *_, found, _ in judged for f in found)
-    for mid, half, found, held in judged:
+        found = lumen.judge([(r, [(a, z(x)) for a, x in atoms]) for r, atoms in prot], beads, half, [c for *_, c in allowed['chains']],
+                                                resolved=[(n, x - [0, 0, mid]) for n, x in seen])[0]
+        main = connected.through(prot, [c for *_, c in allowed['chains']], mid, half)
+        for f in found:
+            on = main and f['is'] != 'narrow' and connected.joined(f['way'], main['way'], main['reach'])
+            likely = f['is'] != 'narrow' and (on and main['by'] == 'ring' or lumen.chance(f['r'], f['core']) >= (lumen.SURE if on else lumen.LIKELY))
+            f['is'] = 'pore' if on and main['is'] == 'pore' else 'plug' if likely else ''
+            if on and f['is'] == 'plug' and main['by'] == 'axis' and allowed.get('late') and not f['seen']:
+                f['is'] = ''               # its lining may be missing
+        judged.append((mid, half, [f for f in found if f['is']]))
+    kept = any(f['is'] == 'pore' and f['seen'] for *_, found in judged for f in found)
+    for mid, half, found in judged:
         for f in found:
             did.append({'is': f['is'], 'r': round(f['r'], 1), 'at': [round(v, 1) for v in f['at']], 'mid': round(float(mid), 1), 'lipids': f['lipids'], 'seen': f['seen'], 'done': ''})
             if f['is'] == 'pore' and f['lipids'] and allowed['pore']:
                 did[-1]['done'] = 'left: lipid is seen in it' if kept else 'lipid beads turned into water'
+                if not kept:
+                    out |= set(f['held'])
             if f['is'] == 'plug' and not f['lipids'] and f['r'] >= PLUG and (allowed['plug'] or f['seen']):
                 n = max(1, round(np.pi * f['r'] ** 2 / AREA))
                 c = np.array(f['at'])
@@ -196,8 +206,6 @@ def change(prot, lipids, water, allowed, seen=()):
                         dry |= (np.linalg.norm(W[:, None] - x[None], axis=2) < 4.0).any(1)
                 dry |= (np.hypot(*(W[:, :2] - c).T) < f['r'] + 1.5) & (np.abs(W[:, 2] - mid) < half - 5)
                 did[-1]['done'] = '%d lipids put in' % (2 * n)
-        if allowed['pore'] and not kept:
-            out |= held
     return out, add, dry, did
 
 

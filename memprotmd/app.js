@@ -2826,7 +2826,7 @@
   }
   /* MemPlug's spaces as tubes, each [x, y, z, radius, lining] */
   function plugWays(d) { var w = []; (d.lumens || []).forEach(function (part) { part.forEach(function (x) { if (lumKind(x, d)) w = w.concat(x.ways || []); }); }); return w.filter(function (q) { return q.length > 3; }); }
-  function pathWord() { return MOL.plug && MOL.plugData ? plugWays(MOL.plugData).length > 1 ? 'its plugs and pores stand' : 'its ' + (plugTop(MOL.plugData) ? 'plug' : 'pore') + ' stands' : 'its permeation path stands'; }
+  function pathWord() { return MOL.plug && MOL.plugData ? plugWays(MOL.plugData).length > 1 ? 'its plugs and pores stand' : 'its ' + (plugTop(MOL.plugData) ? 'plug' : lumsOf(MOL.plugData, 'unsure').length ? 'middle' : 'pore') + ' stands' : 'its permeation path stands'; }
   function plugTop(d) { return (d.lumens || []).some(function (part) { return part.some(function (x) { return lumKind(x, d) === 'plug'; }); }); }
   function pathKey() { return poreKey(MOL.plug && MOL.plugData ? 'wall' : poreKind(), MOL.plug && MOL.plugData); }
   function poreShape(P, fl, kind, name) {
@@ -3372,7 +3372,7 @@
           }).join('') + '</div>' + (prof ? '<p class="small muted">Each icon shows where the chain\'s residues sit along the bilayer normal: all residues in white, helices in blue, strands in green. The shaded band is the bulk bilayer.</p>' : '') +
           (selc ? '<dl class="facts"><dt>Placement</dt><dd>' + esc(sentence(selc.type.toUpperCase())) + '</dd><dt>Membrane-spanning helices</dt><dd>' + selc.tm_alpha + '</dd><dt>Membrane-spanning strands</dt><dd>' + selc.tm_beta + '</dd>' + (snap ? '' : '<dt>Lipid-facing elements</dt><dd>' + (selc.tm_alpha_lipid + selc.tm_beta_lipid) + '</dd>') + '</dl>' +
             '<div id="chain-view" class="stack"><p class="muted">Loading the chain analysis…</p></div>' : '<p class="small muted">Choose a chain for its membrane placement, topology and contacts along its sequence.</p>')) + '</section>' +
-          (snap ? snapPlacement(snap) : '') + snapPlug(st.lum || {}, pdb, fl) + ((st.lum || {}).rotor || !(st.lum || {}).channel && lumsOf(st.lum || {}, 'plug').length ? '' : snapPore(st.lum && st.lum.pore ? Object.assign({ th: th0 }, st.lum) : snap || {}, fl)) +
+          (snap ? snapPlacement(snap) : '') + snapPlug(st.lum || {}, pdb, fl) + ((st.lum || {}).rotor || !(st.lum || {}).channel && lumsOf(st.lum || {}, 'plug').length || (st.lum || {}).through && !st.lum.pore ? '' : snapPore(st.lum && st.lum.pore ? Object.assign({ th: th0 }, st.lum) : snap || {}, fl)) +
           '<section class="panel stack" id="dyn" hidden><h2>Coarse-grained Molecular Dynamics Simulation</h2><div class="well herowell dyn-well"><img class="heroimg' + (fl ? ' flipped' : '') + '" src="' + (imgUrl('pdbsim', pdb) || PH) + '"' + fbAttr('pdbsim', pdb) + ' alt="" onerror="mpmFb(this)">' +
           '<button type="button" class="btn mol-open" id="dyn-open"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4v12l10-6z" fill="currentColor"/></svg>Play the simulation</button></div>' +
           '<div class="btns dyn-ctl" hidden><button type="button" class="btn ghost" id="dyn-play">Pause</button></div><p class="small muted dyn-status"></p></section>' +
@@ -3531,11 +3531,12 @@
   }
   /* text that few readers need, behind one word */
   function more(h, label) { return '<details class="more"><summary>' + (label || 'How this works') + '</summary>' + h + '</details>'; }
-  /* MemPlug's answer for one space (lumen.py). A known channel's own way through is a pore. Otherwise a space as wide as a
-     lipid is a plug where its chance of lipid is 40% or more: of those, lipid was seen in most structures that show any.
-     Anything else is a gap or a cavity, and not worth a reader's time */
+  /* MemPlug's answer for one space: a part of the protein's own way through (connected.py), which is a pore or a plug from end
+     to end, or a space beside it. '' is a gap or a cavity, and not worth a reader's time */
   function lumKind(x, d) {
-    if (d.rotor) return x.middle ? 'plug' : '';       /* a rotary ATPase: the middle of its c-ring, and nothing else */
+    if (d.through) return x.what || '';
+    /* a record from before version 6 of memplug.py, until every entry has been measured again */
+    if (d.rotor) return x.middle ? 'plug' : '';
     if (x.is === 'narrow') return '';
     if (x.p == null) {           /* a record from before the chance was kept: CHANCE in lumen.py */
       var a = Math.log(x.r / 5), c = x.core - 0.8; x.p = 1 / (1 + Math.exp(-(0.6621 + 1.013 * a + 1.3067 * c + 0.6016 * a * c + 0.28 * a * a - 1.084 * c * c)));
@@ -3555,17 +3556,20 @@
       '<path d="M' + pts.map(function (q) { return X(-q[0]) + ',' + Y(q[1]); }).join(' L') + ' L' + pts.slice().reverse().map(function (q) { return X(q[0]) + ',' + Y(q[1]); }).join(' L') + ' Z" fill="url(#' + id + ')" stroke="var(--muted)" stroke-width="1.2" stroke-linejoin="round"/></svg>';
   }
   function snapPlug(d, pdb, fl) {
-    var L = lumsOf(d, 'plug'); if (!L.length) return '';
-    var two = d.lumens.length > 1, sim = d.from === 'sim', all = [];
+    var L = lumsOf(d, 'plug'), U = lumsOf(d, 'unsure');
+    if (U.length) return '<section class="panel stack" id="plug-or-pore"><h2>Plug or pore?</h2><p>This model cannot say. Its middle is greasy, but the subunits start at residue ' + esc(String(d.begins)) + ', and the missing part may line it.</p>' +
+      (plugWays(d).length ? '<div class="btns"><button type="button" class="btn ghost" id="plug-3d">Show in 3D</button></div>' : '') + '</section>';
+    if (!L.length) return '';
+    var two = d.lumens.length > 1, sim = d.from === 'sim', all = [], own = L.some(function (q) { return q[0].on; }) && (d.through || []).filter(function (t) { return t && t.is === 'plug'; })[0];
     var rows = L.map(function (q, i) {
       var x = q[0], way = x.shape || (x.ways || [])[0], S = Object.keys(x.seen || {}), k = S.filter(function (c) { return c !== 'UNL'; }); if (way && way.length < 4) way = null;
-      all.push('Mean radius ' + x.r.toFixed(1) + ' Å, lining ' + x.core.toFixed(2).replace('-', '−') + '' + (d.rotor ? '' : ', chance of lipid ' + Math.round(100 * x.p) + '%'));
+      all.push('Mean radius ' + x.r.toFixed(1) + ' Å, lining ' + x.core.toFixed(2).replace('-', '−') + '' + (x.p == null ? '' : ', chance of lipid ' + Math.round(100 * x.p) + '%'));
       return '<li class="lum-row">' + (way ? lumShape(way, fl, 'lum' + i) : '') + '<div>' + (x.n > 1 || two || L.length > 1 ? '<b>' + (x.n > 1 ? x.n + ' alike' : 'Plug ' + (i + 1)) + (two ? ', ' + (q[1] ? 'upper' : 'lower') + ' membrane' : '') + '</b><br>' : '') +
         (x.lipids ? x.lipids + (x.lipids === 1 ? ' lipid' : ' lipids') + ' inside' : '<b>Empty in this model</b>, so lipid is probably missing') + '.' + (S.length ? '<br>Lipid or detergent seen here in the deposited structure' + (k.length ? ' (' + esc(k.join(', ')) + ')' : '') + '.' : '') + '</div></li>';
     });
-    return '<section class="panel stack" id="plug-or-pore"><h2>Plug</h2><p>' + (d.rotor ? 'The middle of this c-ring holds lipid, and nothing passes through it.' : 'This protein has a greasy space across the membrane, which should be filled with lipid.') + '</p>' +
+    return '<section class="panel stack" id="plug-or-pore"><h2>Plug</h2><p>' + (own && own.by === 'ring' ? 'The middle of this ring of small subunits should be filled with lipid, and nothing passes through it.' : own ? 'The middle of this protein is greasy from end to end. It should be filled with lipid, and nothing passes through it.' : 'This protein has a greasy space ' + (d.channel ? 'beside its pore' : 'across the membrane') + ', which should be filled with lipid.') + '</p>' +
       '<ul class="lums">' + rows.join('') + '</ul>' + (plugWays(d).length ? '<div class="btns"><button type="button" class="btn ghost" id="plug-3d">Show in 3D</button></div>' : '') +
-      more('<p>MemPlug. ' + all.join('. ') + '.</p><p>Each shape is the space seen from the side, coloured by its lining: green suits water, brown is greasy. The lining is each amino acid’s contact with lipid tails against solvent in MemProtMD’s simulations. ' + (d.rotor ? 'The middle of a c-ring is always taken to be a plug.' : 'The chance is fitted to where lipid or detergent is seen in 648 proteins.') + '</p>' +
+      more('<p>MemPlug. ' + all.join('. ') + '.</p><p>Each shape is the space seen from the side, coloured by its lining: green suits water, brown is greasy. The lining is each amino acid’s contact with lipid tails against solvent in MemProtMD’s simulations. ' + 'The chance is fitted to where lipid or detergent is seen in 648 proteins. ' + (own ? own.by === 'ring' ? 'A ring of eight or more small helical subunits is taken to be packed round lipid.' : 'A pore has a polar stretch somewhere along it, such as a selectivity filter. Here, at most ' + Math.round(100 * own.polar) + '% of the atoms facing any part are oxygen or nitrogen; a pore has half or more.' : '') + '</p>' +
         '<p>' + (sim ? 'Measured in the last frame of the simulation' : 'Measured in the starting snapshot') + (d.cofactors ? ', with the protein’s cofactors put back' : '') + '.' + (d.begins ? ' The subunits start at residue ' + esc(String(d.begins)) + ', so some of the lining may be missing.' : '') + '</p>') + '</section>';
   }
   function snapPore(d, fl) {
@@ -3595,7 +3599,7 @@
       (P.way ? '<div class="btns"><button type="button" class="btn ghost" id="pore-3d">Show in 3D</button><span id="pore-form"></span></div>' : '') + '<div class="scroll">' + h + '</div>' +
       more((wall ? poreKey('wall') : '') + '<p>MemPore. ' + (F ? 'The selectivity filter, ' + where(F.at * (fl ? -1 : 1)) + ' (radius ' + F.min.toFixed(1) + ' Å), is not counted, as ions shed water to pass it. ' : '') +
         (D ? 'Score for keeping water out: ' + D.score.toFixed(2) + (D.line && D.line.length ? ', ' + dz + ' (' + esc(D.line.join(', ')) + ')' : '') + '; over 0.55 predicts a barrier (<a href="https://doi.org/10.1073/pnas.1902702116" target="_blank" rel="noopener">Rao et al., 2019</a>). ' : '') +
-        'Depth is in Å from the membrane’s centre. ' + (d.channel ? '' : 'This protein is not a known channel, so the path may not be one that anything takes. ') + '</p>' +
+        'Depth is in Å from the membrane’s centre. ' + (d.channel ? '' : 'This is the widest way across and not on the protein’s own axis, so it may not be one that anything takes. ') + '</p>' +
         '<p>Measured in ' + (d.from === 'sim' ? 'the last frame of the simulation' : 'the starting snapshot') + ', without ligands or ions' + (d.cofactors ? ' but with cofactors put back' : '') + '. The method follows <a href="https://doi.org/10.1016/S0263-7855(97)00009-X" target="_blank" rel="noopener">HOLE</a> (Smart et al., 1996; please cite it) and <a href="https://doi.org/10.1016/j.jmb.2019.06.003" target="_blank" rel="noopener">CHAP</a> (Klesse et al., 2019).</p>') + '</section>';
   }
   /* the density of each chain's residues across the bilayer, as the simulations' records hold it */
