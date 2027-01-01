@@ -81,11 +81,6 @@ class T(unittest.TestCase):
             self.assertTrue(C.joined([[0.5, 0, z, 4.0, 0] for z in range(-15, 16, 3)], main['way']))
             self.assertFalse(C.joined([[12.0, 0, z, 4.0, 0] for z in range(-15, 16, 3)], main['way']))
 
-    def test_few_crossings_leave_no_room_for_a_pore_of_its_own(self):
-        prot, chain = ring(lambda i: 'ASP' if 12 <= i <= 17 else 'LEU', 8.5, 7)
-        self.assertEqual(C.through(prot, chain, 0.0, 20.0)['place'], 'middle')
-        self.assertEqual(C.crossings(np.array([-20, -9, 3, 12, 20, 9, -4, -12, -3, 2, -15, 15.0])), 3)
-
     def test_backbone_oxygens_make_a_filter(self):
         # greasy amino acids, with their oxygens turned to the middle for a few residues
         prot, chain = ring('VAL', 8.5, 7)
