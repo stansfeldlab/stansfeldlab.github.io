@@ -170,12 +170,14 @@ def find(xyz, element, names, ca, chain, half):
             if taken[box][here].any():
                 continue
             taken[box] |= here
-            r, cen = np.where(here, room[box], -9.0), {}
-            for k in range(r.shape[2]):
-                i, j = np.unravel_index(r[:, :, k].argmax(), r.shape[:2])
-                if r[i, j, k] > -9:
-                    cen[k + box[2].start] = (gx[i + box[0].start], gy[j + box[1].start], float(r[i, j, k]))
-            found.append(cen)
+            # one way up through the space, as a pore is followed, and not the roomiest spot at each height, which can be in
+            # another arm of it; a space that only goes on sideways is no lumen
+            r = np.where(here, room[box], -9.0)
+            path = pore.climb(r, least - 0.5, 2)
+            if path is None:
+                path = pore.climb(r, least - 0.5)
+            if path is not None:
+                found.append({int(k) + box[2].start: (gx[i + box[0].start], gy[j + box[1].start], float(r[i, j, k])) for i, j, k in path})
     sets = [([names[i] for i in u], ca[u]) for u in units(names, ca, chain)]
     seen = set()
     for q, x in sets:
