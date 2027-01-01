@@ -63232,6 +63232,72 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "4fsp": {
+  "ref": {
+   "title": "Crystal Structure of Pseudomonas aeruginosa OccK11 (OpdR)",
+   "first_published": "2013-07-24",
+   "keywords": [
+    "Beta-barrel",
+    "Transporter (porin)",
+    "Outer Membrane",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Eren, E.",
+    "van den Berg, B."
+   ],
+   "resolution": 2.323,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q9HY38",
+       "key": "UniProt|Q9HY38"
+      }
+     ],
+     "type": "Protein",
+     "description": "Probable porin"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "C8E",
+     "description": "(HYDROXYETHYLOXY)TRI(ETHYLOXY)OCTANE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Crystal Structures of OccK Subfamily Proteins",
+    "journal": "To be Published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 18,
+    "source": "screen"
+   }
+  ],
+  "added": "2027-01-01",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "4kr8": {
   "ref": {
    "title": "Salmonella typhi OmpF complex with Daunomycin",
@@ -63311,6 +63377,100 @@
     "type": "membrane spanning",
     "tm_alpha": 0,
     "tm_beta": 16,
+    "source": "screen"
+   }
+  ],
+  "added": "2027-01-01",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "4l6r": {
+  "ref": {
+   "title": "Structure of the class B human glucagon G protein coupled receptor",
+   "first_published": "2013-07-24",
+   "keywords": [
+    "Human glucagon receptor",
+    "diabetes",
+    "GPCR network",
+    "PSI-Biology",
+    "membrane protein",
+    "novel protein engineering",
+    "Structural Genomics",
+    "Protein Structure Initiative",
+    "GPCR",
+    "membrane"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Siu, F.Y.",
+    "He, M.",
+    "de Graaf, C.",
+    "Han, G.W.",
+    "Yang, D.",
+    "Zhang, Z.",
+    "Zhou, C.",
+    "Xu, Q.",
+    "Wacker, D.",
+    "Joseph, J.S.",
+    "Liu, W.",
+    "Lau, J.",
+    "Cherezov, V.",
+    "Katritch, V.",
+    "Wang, M.W.",
+    "Stevens, R.C.",
+    "GPCR Network (GPCR)"
+   ],
+   "resolution": 3.3,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABE7",
+       "key": "UniProt|P0ABE7"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P47871",
+       "key": "UniProt|P47871"
+      }
+     ],
+     "type": "Protein",
+     "description": "Soluble cytochrome b562 and Glucagon receptor chimera"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "PEG",
+     "description": "DI(HYDROXYETHYL)ETHER"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure of the human glucagon class B G-protein-coupled receptor.",
+    "journal": "Nature",
+    "DOI": "10.1038/nature12393",
+    "year": "2013"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
     "source": "screen"
    }
   ],
