@@ -3555,6 +3555,15 @@
       pts.map(function (q) { return '<stop offset="' + ((t - q[1]) / (2 * t)).toFixed(3) + '" stop-color="' + poreCol('wall', q[2]) + '"/>'; }).join('') + '</linearGradient></defs><rect width="100%" height="100%" fill="var(--tint)"/>' +
       '<path d="M' + pts.map(function (q) { return X(-q[0]) + ',' + Y(q[1]); }).join(' L') + ' L' + pts.slice().reverse().map(function (q) { return X(q[0]) + ',' + Y(q[1]); }).join(' L') + ' Z" fill="url(#' + id + ')" stroke="var(--muted)" stroke-width="1.2" stroke-linejoin="round"/></svg>';
   }
+  /* plug and pore are predictions: what the deposited structure shows in the space backs them or challenges them */
+  function lumEvidence(xs, kind) {
+    function sum(f) { var o = {}; xs.forEach(function (x) { Object.keys(x[f] || {}).forEach(function (k) { o[k] = (o[k] || 0) + x[f][k]; }); }); return o; }
+    var S = Object.keys(sum('seen')), k = S.filter(function (c) { return c !== 'UNL'; }), W = sum('wet'), ions = Object.keys(W).filter(function (c) { return c !== 'water'; }), out = [];
+    function says(backs) { return backs ? ' This supports the prediction.' : ' <b>This challenges the prediction.</b>'; }
+    if (S.length) out.push('Lipid or detergent is seen here in the deposited structure' + (k.length ? ' (' + esc(k.join(', ')) + ')' : '') + '.' + says(kind === 'plug'));
+    if (ions.length || W.water > 2) out.push([W.water ? W.water + (W.water === 1 ? ' water' : ' waters') : '', ions.length ? 'ions (' + esc(ions.join(', ')) + ')' : ''].filter(Boolean).join(' and ').replace(/^i/, 'I') + ' ' + (W.water === 1 && !ions.length ? 'is' : 'are') + ' seen here in the deposited structure.' + says(kind === 'pore'));
+    return out.join('<br>');
+  }
   function snapPlug(d, pdb, fl) {
     var L = lumsOf(d, 'plug'), U = lumsOf(d, 'unsure');
     if (U.length) return '<section class="panel stack" id="plug-or-pore"><h2>Plug or pore?</h2><p>This model cannot say. Its middle is greasy, but the subunits start at residue ' + esc(String(d.begins)) + ', and the missing part may line it.</p>' +
@@ -3562,12 +3571,12 @@
     if (!L.length) return '';
     var two = d.lumens.length > 1, sim = d.from === 'sim', all = [], own = L.some(function (q) { return q[0].on; }) && (d.through || []).filter(function (t) { return t && t.is === 'plug'; })[0];
     var rows = L.map(function (q, i) {
-      var x = q[0], way = x.shape || (x.ways || [])[0], S = Object.keys(x.seen || {}), k = S.filter(function (c) { return c !== 'UNL'; }); if (way && way.length < 4) way = null;
+      var x = q[0], way = x.shape || (x.ways || [])[0], ev = lumEvidence([x], 'plug'); if (way && way.length < 4) way = null;
       all.push('Mean radius ' + x.r.toFixed(1) + ' Å, lining ' + x.core.toFixed(2).replace('-', '−') + '' + (x.p == null ? '' : ', chance of lipid ' + Math.round(100 * x.p) + '%'));
       return '<li class="lum-row">' + (way ? lumShape(way, fl, 'lum' + i) : '') + '<div>' + (x.n > 1 || two || L.length > 1 ? '<b>' + (x.n > 1 ? x.n + ' alike' : 'Plug ' + (i + 1)) + (two ? ', ' + (q[1] ? 'upper' : 'lower') + ' membrane' : '') + '</b><br>' : '') +
-        (x.lipids ? x.lipids + (x.lipids === 1 ? ' lipid' : ' lipids') + ' inside' : '<b>Empty in this model</b>, so lipid is probably missing') + '.' + (S.length ? '<br>Lipid or detergent seen here in the deposited structure' + (k.length ? ' (' + esc(k.join(', ')) + ')' : '') + '.' : '') + '</div></li>';
+        (x.lipids ? x.lipids + (x.lipids === 1 ? ' lipid' : ' lipids') + ' inside' : '<b>Empty in this model</b>, so lipid is probably missing') + '.' + (ev ? '<br>' + ev : '') + '</div></li>';
     });
-    return '<section class="panel stack" id="plug-or-pore"><h2>Plug</h2><p>' + (own && own.by === 'ring' ? 'The middle of this ring of small subunits should be filled with lipid, and nothing passes through it.' : own ? 'The middle of this protein is greasy from end to end. It should be filled with lipid, and nothing passes through it.' : 'This protein has a greasy space ' + (d.channel ? 'beside its pore' : 'across the membrane') + ', which should be filled with lipid.') + '</p>' +
+    return '<section class="panel stack" id="plug-or-pore"><h2>Plug</h2><p>' + (own && own.by === 'ring' ? 'The middle of this ring of small subunits is predicted to be filled with lipid, with nothing passing through it.' : own ? 'The middle of this protein is greasy from end to end. It is predicted to be filled with lipid, with nothing passing through it.' : 'This protein has a greasy space ' + (d.channel ? 'beside its pore' : 'across the membrane') + ', predicted to be filled with lipid.') + '</p>' +
       '<ul class="lums">' + rows.join('') + '</ul>' + (plugWays(d).length ? '<div class="btns"><button type="button" class="btn ghost" id="plug-3d">Show in 3D</button></div>' : '') +
       more('<p>MemPlug. ' + all.join('. ') + '.</p><p>Each shape is the space seen from the side, coloured by its lining: green suits water, brown is greasy. The lining is each amino acid’s contact with lipid tails against solvent in MemProtMD’s simulations. ' + 'The chance is fitted to where lipid or detergent is seen in 648 proteins. ' + (own ? own.by === 'ring' ? 'A ring of eight or more small helical subunits is taken to be packed round lipid.' : 'A pore has a polar stretch somewhere along it, such as a selectivity filter. Here, at most ' + Math.round(100 * own.polar) + '% of the atoms facing any part are oxygen or nitrogen; a pore has half or more.' : '') + '</p>' +
         '<p>' + (sim ? 'Measured in the last frame of the simulation' : 'Measured in the starting snapshot') + (d.cofactors ? ', with the protein’s cofactors put back' : '') + '.' + (d.begins ? ' The subunits start at residue ' + esc(String(d.begins)) + ', so some of the lining may be missing.' : '') + '</p>') + '</section>';
@@ -3590,11 +3599,11 @@
       '<text x="' + (cx + mx * S + 28) + '" y="' + (+Y(at) + 20) + '" fill="var(--muted)">narrowest point</text></g></svg>';
     function where(z) { return Math.abs(z) < 1 ? 'at the membrane’s centre' : Math.abs(z).toFixed(0) + ' Å ' + (z > 0 ? 'above' : 'below') + ' the membrane’s centre'; }
     var D = P.dewet, dz = D && D.at != null ? where(D.at * (fl ? -1 : 1)) : '';
-    var F = P.filter;
+    var F = P.filter, evid = lumEvidence(lumsOf(d, 'pore').map(function (q) { return q[0]; }), 'pore');
     var fits = P.min >= 1.4, dry = D && D.dry, held = lumsOf(d, 'pore').reduce(function (n, q) { return n + (Object.keys(q[0].seen || {}).length ? 0 : q[0].lipids); }, 0);      /* not where the structure shows lipid there too */
     return '<section class="panel stack" id="pore"><h2>' + (d.channel ? 'Pore' : 'Permeation path') + '</h2><p>' +
       (P.min < 0.05 ? 'Closes completely' : 'Narrowest radius <b>' + P.min.toFixed(1) + ' Å</b>') + (P.line.length ? ', at ' + esc(P.line.slice(0, 3).join(', ')) : '') + ': ' +
-      (!fits ? 'too narrow for water' : dry ? 'wide enough for water, but too greasy to let it in' : 'wide enough for water') + '.' +
+      (!fits ? 'too narrow for water' : dry ? 'wide enough for water, but too greasy to let it in' : 'wide enough for water') + '.' + (d.through && evid ? '<br>' + evid : '') +
       (held ? ' The ' + (held === 1 ? 'lipid' : held + ' lipids') + ' inside ' + (held === 1 ? 'is' : 'are') + ' probably trapped.' : '') + '</p>' +
       (P.way ? '<div class="btns"><button type="button" class="btn ghost" id="pore-3d">Show in 3D</button><span id="pore-form"></span></div>' : '') + '<div class="scroll">' + h + '</div>' +
       more((wall ? poreKey('wall') : '') + '<p>MemPore. ' + (F ? 'The selectivity filter, ' + where(F.at * (fl ? -1 : 1)) + ' (radius ' + F.min.toFixed(1) + ' Å), is not counted, as ions shed water to pass it. ' : '') +
