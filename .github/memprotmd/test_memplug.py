@@ -63,6 +63,18 @@ class T(unittest.TestCase):
         self.assertGreater(way[-1][2] - way[0][2], 20)
         self.assertTrue(all(np.hypot(*w[:2]) < 3 and w[3] > 2 and w[4] > 1 for w in way))
 
+    def test_a_c_ring_is_a_plug_even_where_it_is_polar(self):
+        prot, chain = ring('GLN', helices=10)
+        ca = np.array([dict(a)['CA'] for _, a in prot])
+        sets = [(['GLN'] * 30, ca[i:i + 30]) for i in range(0, 300, 30)]
+        mid = M.ring_middle(sets, 0.0)
+        self.assertTrue(mid and all(np.hypot(*c) < 2 for c in mid.values()))
+        self.assertEqual(M.ring_middle(sets[:5], 0.0), {})
+        on = {'way': [[0.5, 0, z, 4.0, 0] for z in range(-15, 16, 3)]}
+        self.assertTrue(M.in_ring(on, mid))
+        self.assertFalse(M.in_ring({'way': [[12 + x, 0, z, r, s] for x, _, z, r, s in on['way']]}, mid))
+        self.assertTrue(M.ROTOR.search('V1Vo of a V-type ATPase') and not M.ROTOR.search('ATP-gated P2X4 ion channel'))
+
     def test_a_cofactor_fills_its_space(self):
         prot, chain = ring('LEU')
         pigment = [('C', (float(x), float(y), float(z))) for x in range(-8, 9, 2) for y in range(-8, 9, 2) for z in range(-18, 19, 2)]
