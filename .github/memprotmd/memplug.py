@@ -263,7 +263,9 @@ def make(text, cif, double=False, channel=False, way=True, needs=False):
         # the way through the protein's own middle is a pore or a plug from end to end (connected.py), and so is every space on it
         main = connected.through(prot, cid, mid, half)
         on = {f['kin'] for f in found if main and f['is'] != 'narrow' and connected.joined(f['way'], main['way'])}
-        wide = {k: float(np.median([f['r'] for f in found if f['kin'] == k])) >= lumen.PLUG for k in on}
+        # greasy from end to end, but is there room for a lipid? A shut pore can be as greasy and hold none
+        sizes = {k: [float(np.median([f[v] for f in found if f['kin'] == k])) for v in ('r', 'core')] for k in on}
+        wide = {k: r >= lumen.PLUG and (main['by'] == 'ring' or lumen.chance(r, core) >= lumen.SURE) for k, (r, core) in sizes.items()}
         plugged = bool(main) and main['is'] == 'plug' and any(wide.values())
         for f in found:
             if f['kin'] in on:
@@ -281,6 +283,8 @@ def make(text, cif, double=False, channel=False, way=True, needs=False):
             w = S.way_through(prot, blocks, mid, cid, num, same, tm, known)
             if w and not known and (polar(w, prot, mid, half) or 0) < connected.POLAR:
                 w = None                       # greasy from end to end: nothing permeates it
+            if w and not channel and w['min'] < S.WAY:
+                w, known = None, False         # too narrow for water, and nothing says that it opens
             if w and not main:
                 at = np.array([x[:3] for x in w['way']]) - (0, 0, mid)
                 for f in found:                # a pore is never joined to a plug

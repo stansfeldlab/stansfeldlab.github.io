@@ -67,9 +67,14 @@ class T(unittest.TestCase):
         self.assertGreater(way[-1][2] - way[0][2], 20)
         self.assertTrue(all(np.hypot(*w[:2]) < 3 and w[3] > 2 and w[4] > 1 for w in way))
 
+    def test_a_ring_of_many_small_helical_subunits_is_a_plug(self):
+        polar = lambda i: 'ASP' if 12 <= i <= 17 else 'LEU'      # noqa: E731
+        main = C.through(*ring(polar), 0.0, 20.0)
+        self.assertEqual((main['is'], main['by']), ('plug', 'ring'))
+
     def test_the_way_through_is_one_thing(self):
         for name, what in (('LEU', 'plug'), (lambda i: 'ASP' if 12 <= i <= 17 else 'LEU', 'pore')):
-            prot, chain = ring(name)
+            prot, chain = ring(name, 8.5, 7)
             main = C.through(prot, chain, 0.0, 20.0)
             self.assertEqual((main['is'], main['by']), (what, 'axis'))
             self.assertTrue(C.joined([[0.5, 0, z, 4.0, 0] for z in range(-15, 16, 3)], main['way']))
@@ -77,7 +82,7 @@ class T(unittest.TestCase):
 
     def test_backbone_oxygens_make_a_filter(self):
         # greasy amino acids, with their oxygens turned to the middle for a few residues
-        prot, chain = ring('VAL')
+        prot, chain = ring('VAL', 8.5, 7)
         turned = [(r, [(n, (x[0] * 0.45, x[1] * 0.45, x[2]) if n == 'O' and abs(x[2] - 5) < 5 else x) for n, x in a]) for r, a in prot]
         self.assertEqual(C.through(prot, chain, 0.0, 20.0)['is'], 'plug')
         self.assertEqual(C.through(turned, chain, 0.0, 20.0)['is'], 'pore')

@@ -40,6 +40,7 @@ WIDE = 2.6                   # Å, mean radius: room for lipid
 NARROW = (1.5, 0.7)          # Å, mean and least radius of a narrow way through; less is a gap in the packing
 PLUG = 3.5                   # Å, mean radius a lipid plug needs
 LIKELY = 0.4                 # from this chance of lipid a space by itself is a plug: most of those that show anything show lipid
+SURE = 0.6                   # lipid was seen in 80% of the lumens given more than this
 HALF = 17.8                  # Å, half-thickness the depths of lipid_scale.json are for
 SCALE = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lipid_scale.json')))
 

@@ -12,6 +12,10 @@ It is the atoms that count and not the amino acids, as the oxygens of a filter a
 Checked in 1,863 structures on the way up the axis the subunits turn about, each family judged by a cut-off chosen without
 it: 92% of channel structures came out as pores (potassium 93%, sodium 94%, TRP 98%, connexin 93%, pentameric receptors
 83%), and 81% of the lumens of c-rings, rhodopsins and photosystems as plugs (c-rings 73%).
+
+The rings that fail are ones whose polar end the membrane was put over. So one shape is settled first: a ring of MANY or more
+small helical subunits is packed round lipid and is no pore. In those 1,863 they were all rotor and light-harvesting rings:
+pores of as many subunits have large ones (CALHM, innexins) or are barrels (MspA).
 """
 import collections
 import difflib
@@ -25,6 +29,7 @@ CORE = 9.0       # Å in from each side of the membrane: beyond it every lumen i
 STRETCH = 3.0    # Å
 POLAR = 0.5
 JOINED = 5.0     # Å: a lumen this near the way through is part of it
+MANY, SMALL = 8, 240     # subunits, and residues in each
 LOWEST = -1.7    # Å, the least radius followed: closed gates are passed
 
 
@@ -148,8 +153,23 @@ def atoms(prot, mid):
     return np.array([x for _, x in heavy], float) - (0, 0, mid), np.array([e for e, _ in heavy])
 
 
+def packed(prot, cid, mid, tm, n):
+    """Is it a ring of many small helical subunits?"""
+    if n < MANY:
+        return False
+    chains = collections.defaultdict(list)
+    for (_, a), c in zip(prot, cid):
+        if c in tm and 'CA' in dict(a):
+            chains[c].append(dict(a)['CA'])
+    small = [np.array(x) for x in chains.values() if len(x) <= SMALL]
+    if len(small) < MANY:
+        return False
+    turn = [np.linalg.norm(x[3:] - x[:-3], axis=1)[np.abs(x[:-3, 2] - mid) < 15] for x in small]
+    return float((np.concatenate(turn) < 6.5).mean()) > 0.6
+
+
 def through(prot, cid, mid, half):
-    """The way through the protein's own middle: {'is': pore or plug, 'polar', 'by': axis or filter, 'way': points with z from
+    """The way through the protein's own middle: {'is': pore or plug, 'polar', 'by': axis, filter or ring, 'way': points with z from
     the bilayer's centre}. On the axis three or more alike subunits turn about, or up a column of oxygens; None without."""
     high = collections.defaultdict(list)
     for (_, a), c in zip(prot, cid):
@@ -162,6 +182,7 @@ def through(prot, cid, mid, half):
         places = [('axis', turn[0], (3.0, 6.0))]
     else:
         places = [('filter', tuple(c[:2]), (4.0,)) for c in columns(prot, cid, mid, half)[:2] if c[3] - c[2] >= 3]
+    ring = bool(turn) and packed(prot, cid, mid, tm, turn[1])
     xyz, element = atoms(prot, mid)
     for by, axis, reaches in places:
         near, best = np.hypot(xyz[:, 0] - axis[0], xyz[:, 1] - axis[1]) < 34, None
@@ -174,7 +195,7 @@ def through(prot, cid, mid, half):
         share = polar(np.array(best['path']), np.array(best['room']), xyz[near], element[near], half)
         if share is None or (by == 'filter' and share < POLAR):
             continue
-        return {'is': 'pore' if share >= POLAR else 'plug', 'polar': round(share, 2), 'by': by, 'way': np.array(best['path'])}
+        return {'is': 'pore' if share >= POLAR and not ring else 'plug', 'polar': round(share, 2), 'by': 'ring' if ring else by, 'way': np.array(best['path'])}
     return None
 
 
