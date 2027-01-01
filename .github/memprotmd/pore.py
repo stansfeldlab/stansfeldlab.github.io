@@ -6,8 +6,8 @@ between the protein and the lipids is not a pore, and lipid inside a ring of sub
 the one whose narrowest point is widest, and its radius at each depth is reported as HOLE reports a pore's.
 
 Pores are rarely horizontal. Where a gate is shut, the widest way on is often a slip sideways between atoms that leads
-nowhere anything could go. So the path climbs at every step, at 45 degrees or steeper along the grid, straight on through a
-shut gate, and turns further only where that lets water through and climbing does not.
+nowhere anything could go. So the path climbs at every step and is kept steep, going straight on through a shut gate. It
+slants, and then turns sideways, only where that lets water through and a steeper path does not.
 """
 import heapq
 
@@ -61,13 +61,13 @@ WATER = 1.4              # Å, its radius
 SIDEWAYS = 4.0           # how much dearer a step in the plane is than one up, for its length
 
 
-def climb(c, lowest):
-    """The path through a grid of clearances that goes up at each step, to one of the nine points above: grid points, or None.
+def climb(c, lowest, every=1):
+    """The path through a grid of clearances that goes up at each step, and to a neighbouring column only at each EVERY-th: grid
+    points, or None.
     Its narrowest place is as wide as can be, and of those it is the one with most room and least swerving."""
-    ring = np.ones((3, 3))
     best = c[:, :, 0]
     for k in range(1, c.shape[2]):
-        best = np.minimum(c[:, :, k], ndimage.grey_dilation(best, footprint=ring, mode='constant', cval=-9))
+        best = np.minimum(c[:, :, k], ndimage.grey_dilation(best, size=(3, 3), mode='constant', cval=-9) if k % every == 0 else best)
     low = best.max() - 0.02
     if low < lowest:
         return None
@@ -78,7 +78,7 @@ def climb(c, lowest):
         wide = np.pad(total, 1, constant_values=np.inf)
         n, m = total.shape
         ways = np.stack([wide[1 + i:1 + i + n, 1 + j:1 + j + m] + 0.05 * (i * i + j * j) + np.where(np.isfinite(cost[:, :, k]), cost[:, :, k], 0) * (1 + i * i + j * j) ** 0.5 for i, j in steps])
-        pick = ways.argmin(0)
+        pick = ways.argmin(0) if k % every == 0 else np.full((n, m), 4)          # 4: straight up
         total = np.where(np.isfinite(cost[:, :, k]), np.take_along_axis(ways, pick[None], 0)[0], np.inf)
         back.append(pick)
     if not np.isfinite(total).any():
@@ -162,23 +162,23 @@ def widest(prot, prot_el, lip, lip_el, half, axis=None, reach=8.0, lowest=LOWEST
     rad = np.array([RADIUS.get(e, 1.85) for e in list(prot_el) + list(np.asarray(lip_el)[keep])])
     c = np.full(mask.shape, -9.0)
     c[tuple(P.T)] = clearance(pts, xyz, rad)
-    path = climb(c, lowest)
-    least = c[tuple(path.T)].min() if path is not None else lowest
-    if least < WATER - STEP / 2:
-        other = anyhow(c, lowest)
-        if other is not None and (path is None and axis is None or c[tuple(other.T)].min() >= max(WATER - STEP / 2, least + 0.4)):
-            path = other
+    path, least = None, lowest
+    for how in (lambda: climb(c, lowest, 2), lambda: climb(c, lowest), lambda: anyhow(c, lowest)):
+        other = how()
+        if other is not None and (path is None or c[tuple(other.T)].min() >= max(WATER - STEP / 2, least + 0.4)):
+            path, least = other, c[tuple(other.T)].min()
+        if least >= WATER - STEP / 2:
+            break
     if path is None:
         return None
     xyzp = np.c_[gx[path[:, 0]], gy[path[:, 1]], gz[path[:, 2]]]
     r = c[tuple(path.T)]
     # between grid points: each point moves in the plane to where it has most room
-    for size in (0.35, 0.15, 0.06):
-        for _ in range(3):
-            shift = np.array([(x, y, 0) for x in (-size, 0, size) for y in (-size, 0, size)])
-            room = clearance((xyzp[:, None] + shift).reshape(-1, 3), xyz, rad).reshape(-1, 9)
-            best = room.argmax(1)
-            xyzp, r = xyzp + shift[best], room.max(1)
+    for size in (0.2, 0.1, 0.05):
+        shift = np.array([(x, y, 0) for x in (-size, 0, size) for y in (-size, 0, size)])
+        room = clearance((xyzp[:, None] + shift).reshape(-1, 3), xyz, rad).reshape(-1, 9)
+        best = room.argmax(1)
+        xyzp, r = xyzp + shift[best], room.max(1)
     k = int(np.argmin(r))
     prof = [float(r[path[:, 2] == z].min()) if (path[:, 2] == z).any() else None for z in range(len(gz))]
     return {'min': float(r[k]), 'at': xyzp[k].tolist(), 'z': gz.round(2).tolist(), 'r': prof, 'path': xyzp.round(1).tolist(), 'room': r.round(2).tolist()}
