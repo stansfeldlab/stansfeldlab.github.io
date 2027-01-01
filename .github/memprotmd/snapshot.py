@@ -539,8 +539,9 @@ NOT_CHANNEL = re.compile(r'metabotropic|\bmglur?\d|atp synthase|muscarinic|chann
 
 
 # families whose subunits each have a pore of their own
-SUBUNIT = re.compile(r'aquaporin|aquaglyceroporin|porin\b|\baqp|ammoni|\bamt|acetate|rhesus|urea|formate|nitrite|\bclc|chloride channel protein|slac\d|slah\d|\btric\b|trimeric intracellular|'
-                     r'fluoride|\bfluc\b|otopetrin|\botop|tmem16|anoctamin|osca|tmem63|voltage.depend[ae]nt anion|\bvdac|proton channel|hydrogen channel|\bhv1', re.I)
+SUBUNIT = re.compile(r'aquaporin|aquaglyceroporin|(?<!viro)porin\b|\baqp|ammoni(a|um)[ -](channel|transport|permea)|\bamt|acetate(/proton)? (channel|transport|permease|symport)|rhesus (glyco)?protein|'
+                     r'\burea (channel|transport)|formate (channel|transl|transport)|nitrite (channel|transport)|\bclc|chloride channel protein|slac\d|slah\d|\btric\b|trimeric intracellular|'
+                     r'fluoride (ion )?channel|\bfluc\b|otopetrin|\botop|tmem16|anoctamin|osca|tmem63|voltage.depend[ae]nt anion|\bvdac|voltage-gated (proton|hydrogen) channel|\bhv1', re.I)
 
 
 def is_channel(ref):

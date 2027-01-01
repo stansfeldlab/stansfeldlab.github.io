@@ -42,7 +42,7 @@ import lumen  # noqa: E402
 import snapshot as S  # noqa: E402
 from residues import fetch  # noqa: E402
 
-VERSION = 6      # 6: plug or pore from the connected way through (connected.py), without names; 5: each lumen's shape, to draw; 4: whether a pore would dry out (dewet.py), and more channels known; 3: how greasy a path's wall is; 2: a channel's path keeps to its pore
+VERSION = 7      # 7: steep paths (pore.py), and words in a title no longer move them; 6: plug or pore from the connected way through (connected.py), without names; 5: each lumen's shape, to draw; 4: whether a pore would dry out (dewet.py), and more channels known; 3: how greasy a path's wall is; 2: a channel's path keeps to its pore
 SIM = 'memprotmd/dppc/structures/web_vis.pdb'
 CIF = 'https://files.rcsb.org/download/%s.cif.gz'
 WATER = 1.4      # Å, its radius
@@ -270,6 +270,8 @@ def make(text, cif, double=False, channel=False, way=True, needs=False):
         packed = bool(main) and main['by'] == 'ring'
         wide = {k: packed or r >= lumen.PLUG and lumen.chance(r, core) >= lumen.SURE for k, (r, core) in sizes.items()}
         tm = {str(n) for n, (_, x) in enumerate(sets) if (x[:, 2] < mid - 8).any() and (x[:, 2] > mid + 8).any()}
+        if channel == 'subunit' and max((crossings(x[:, 2] - mid) for n, (_, x) in enumerate(sets) if str(n) in tm), default=0) < 4:
+            channel = True                 # too few helices or strands in any chain for a pore of its own
         begins = first_modelled(cid, num, same, tm)
         if begins and any(f['is'] != 'narrow' for f in found):
             out['begins'] = begins[0]
@@ -305,7 +307,7 @@ def make(text, cif, double=False, channel=False, way=True, needs=False):
             channels.append(bool(known and w))
         # what is off the way through is judged by itself
         out['lumens'].append(lumen.together(found))
-        out['through'].append(main and {k: main[k] for k in ('is', 'polar', 'by')})
+        out['through'].append(main and {**{k: main[k] for k in ('is', 'polar', 'by')}, 'at': np.median(main['way'][:, :2], axis=0).round(1).tolist()})
         for f in out['lumens'][-1]:
             f.update({'ways': [[[*w[:2], round(w[2] + float(mid), 2), *w[3:]] for w in way] for way in f['ways']]} if 'ways' in f else {})
     out['channel'] = any(channels)
@@ -324,6 +326,12 @@ def polar(w, prot, mid, half):
     xyz, element = connected.atoms(prot, mid)
     way = np.array(w['way'])
     return connected.polar(way[:, :3] - (0, 0, mid), way[:, 3], xyz, element, half)
+
+
+def crossings(z):
+    """How many times a chain goes from one side of the membrane's middle to the other."""
+    side = np.sign(z[np.abs(z) > 8])
+    return int((side[1:] != side[:-1]).sum())
 
 
 def first_modelled(cid, num, same, tm):
