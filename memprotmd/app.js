@@ -2226,7 +2226,7 @@
   function molSubunits(base) {
     if ('subunit' in MOL.con) return Promise.resolve(MOL.con.subunit);
     var m = MOL;
-    return chainData(base).then(function (d) {
+    return molRows(base).then(function (d) {
       if (!noTable(d)) return d.csv.rows;
       /* data/subunits.json: their chains, matched to the deposited sequences (tools/memprotmd-subunits) */
       return getJSON('data/subunits.json').catch(function () { return {}; }).then(function (S) {
@@ -2243,22 +2243,33 @@
       return runs.length > 1 ? runs : null;
     }).catch(function () { return null; }).then(function (r) { m.con.subunit = r; return r; });
   }
+  /* an entry simulated in one membrane and shown in its CCD2MD system in two: the system has its own numbering and frame, so its own
+     contacts (snapshot.py) and its own fit of the deposited structure (components.py) */
+  function inTwo(m) { return !!(m.src && m.src.sys && m.src.sys.two && !PEND[m.pdb]); }
+  function molRows(base) { return inTwo(MOL) ? snapData(MOL.pdb) : chainData(base); }
+  function molForget(m) {
+    Object.keys(m.con).forEach(function (k) { if (typeof m.con[k] === 'string') URL.revokeObjectURL(m.con[k]); });
+    m.con = {}; m.expData = null; m.sites = null; m.site = false;
+    if (m.mapAbort) m.mapAbort.abort();
+    if (m.overviewAbort) m.overviewAbort.abort();
+    m.mapAbort = m.overviewAbort = null; m.overview = null; m.overviewOn = false;
+  }
   function molContacts(base, g) {
     if (g === 'subunit') return molSubunits(base);
     if (g in MOL.con) return Promise.resolve(MOL.con[g]);
     var m = MOL;
     var prop = PROPS['prop:' + g];
-    if (prop) return chainData(base).then(function (d) {
+    if (prop) return molRows(base).then(function (d) {
       if (noTable(d)) return fromGroups(base, g);
       return d.csv.rows.map(function (r, i) { return { auth_seq_id: i + 1, value: prop.of(r) }; });
     }).then(function (rows) {
       return URL.createObjectURL(new Blob([JSON.stringify(rows)], { type: 'application/json' }));
     }).catch(function () { return null; }).then(function (u) { if (m === MOL) m.con[g] = u; else if (u) URL.revokeObjectURL(u); return u; });
-    var csvs = PEND[m.pdb] ? SNAP_CSV : MOL_CSV;
+    var csvs = PEND[m.pdb] || inTwo(m) ? SNAP_CSV : MOL_CSV;
     if (csvs[g]) {
       var col = csvs[g];
       if (m.pdb && isFlip(m.pdb) && (g === 'upper' || g === 'lower')) col = g === 'upper' ? 'leaflet=b' : 'leaflet=a';   /* the entry is shown turned over */
-      return chainData(base).then(function (d) {
+      return molRows(base).then(function (d) {
         if (noTable(d)) return fromGroups(base, g);
         /* the 3D files number every residue of every chain in one run from 1, in the per-residue file's order */
         var rows = d.csv.rows.map(function (r, i) { return { auth_seq_id: i + 1, value: Math.max(0, Math.min(1, parseFloat(r[col]) || 0)) }; });
@@ -2290,6 +2301,7 @@
   /* for an entry whose per-residue table was never made: the same colourings from those files. Lipid is the larger of
      its head-group and tail contacts; which leaflet it was cannot be told */
   function fromGroups(base, g) {
+    if (inTwo(MOL)) return Promise.reject(new Error('none'));      /* the simulation's, and not of this system */
     return Promise.all([groupFile(base, 'head'), groupFile(base, 'tail')]).then(function (f) {
       if (f[0].length !== f[1].length) throw new Error('the files differ');
       var prop = PROPS['prop:' + g]; if (!prop && g !== 'lipids') throw new Error('none');
@@ -2308,7 +2320,7 @@
   var EXP_IDX = null, EXP_CLS = null;
   function expIndex() {
     if (!EXP_IDX) EXP_IDX = Promise.all([getJSON('data/components/index.json'), getJSON('data/components/classes.json')]).then(function (r) {
-      var have = {}; (r[0].entries || []).forEach(function (p) { have[p] = 1; }); EXP_CLS = r[1]; return have;
+      var have = {}; (r[0].entries || []).forEach(function (p) { have[p] = 1; }); (r[0].two || []).forEach(function (p) { have[p + '.two'] = 1; }); EXP_CLS = r[1]; return have;
     }).catch(function () { return {}; });
     return EXP_IDX;
   }
@@ -2319,8 +2331,9 @@
   function expLabel(c) { return (EXP_CLS && EXP_CLS[c] && EXP_CLS[c].label) || c.replace(/_/g, ' '); }
   function expLoad(pdb) {
     var m = MOL; if (m.expData) return Promise.resolve(m.expData);
-    return getJSON('data/components/' + pdb + '.json').then(function (d) {
-      if (m !== MOL) return null;
+    var two = inTwo(m);
+    return getJSON('data/components/' + pdb + (two ? '.two' : '') + '.json').then(function (d) {
+      if (m !== MOL || two !== inTwo(m)) return null;
       m.expData = d; m.expHide = {};
       EXP_ORDER.forEach(function (c) { if (EXP_CLS && EXP_CLS[c] && EXP_CLS[c].visible === false) m.expHide[c] = 1; });
       return d;
@@ -2599,7 +2612,7 @@
                 }, 100);
               });
               m.siteTools = await import('./ccd-sites.mjs?v=compare1');
-              var meta = !m.src.rcsb && (await expIndex())[m.pdb] ? await expLoad(m.pdb).catch(function () {return null;}) : null;
+              var meta = !m.src.rcsb && (await expIndex())[m.pdb + (inTwo(m) ? '.two' : '')] ? await expLoad(m.pdb).catch(function () {return null;}) : null;
               if (m !== MOL) return;
               m.sites = await m.siteTools.loadSites(m,id,meta,method);
             }
@@ -3058,8 +3071,8 @@
       return;
     }
     if (rc) MOL.color = 0;
-    /* a system in two membranes is not numbered as the simulation is, nor laid on it: the simulation's contacts and the experimental overlay are not for it */
-    var noCon = !!(MOL.src && MOL.src.sys && MOL.src.sys.two && !PEND[MOL.pdb]);
+    /* until its own tables are made, a system in two membranes of an entry simulated in one has neither contacts nor overlay */
+    var noCon = inTwo(MOL) && !MOL.twoOK, expOK = inTwo(MOL) ? MOL.twoOK : MOL.expOK;
     if (noCon) { MOL.exp = 0; if (MOL.color >= 2 && MOL.color <= 7) MOL.color = 0; }
     var sy = MOL.systems && MOL.systems.length && !rc, alt = !!MOL.sys, sb = sysButtons(MOL);
     MOL.sysBtn = sysButtonOf(MOL, MOL.sys);
@@ -3074,7 +3087,7 @@
       (MOL.plugData && !rc ? '<div class="molrow"><span class="eyebrow">Plugs and pores</span>' + seg3('plug', ['Hidden', 'Shown'], 'Plugs and pores') + '</div>' : '') +
       (MOL.poreData && MOL.poreData.way && !rc ? '<div class="molrow"><span class="eyebrow">Permeation path</span>' + seg3('pore', MOL.poreData.way[0].length > 4 ? ['Hidden', 'By radius', 'By its wall'] : ['Hidden', 'By radius'], 'Permeation path') + '</div>' : '') +
       '<div class="molrow"><span class="eyebrow">Camera</span>' + seg3('cam', ['Orthographic', 'Perspective'], 'Camera') + '</div>' +
-      (MOL.expOK && !rc && !noCon ? '<div class="molrow"><span class="eyebrow">Experimental</span>' + seg3('exp', ['Off', 'On'], 'Experimental structure') + '</div>' + expChips() : '') +
+      (expOK && !rc ? '<div class="molrow"><span class="eyebrow">Experimental</span>' + seg3('exp', ['Off', 'On'], 'Experimental structure') + '</div>' + expChips() : '') +
       '<p class="small muted" id="mol-note"></p><div class="btns"><button type="button" class="btn ghost" id="mol-close">Back to image</button></div></div>';
     molNote();
     densityControls(c,base);
@@ -3099,7 +3112,7 @@
           sysSource(ms).then(function (src) {
             if (ms !== MOL || ms.sys !== i) { if (src.blob && src !== ms.srcMain) URL.revokeObjectURL(src.url); return; }
             if (ms.src && ms.src.blob && ms.src !== ms.srcMain) URL.revokeObjectURL(ms.src.url);
-            ms.src = src; ms.mem = 0;   /* same frame as the snapshot: keep the camera */
+            var was = inTwo(ms); ms.src = src; ms.mem = 0; if (inTwo(ms) !== was) { molForget(ms); ms.exp = 0; }   /* same frame as the snapshot: keep the camera */
             molControls(base); molPaint(base);
           }).catch(function () { if (ms === MOL) molStatus('This system could not be loaded.'); });
         }
@@ -3264,7 +3277,7 @@
     lumData(pdb).then(function (d) { if (m !== MOL || !plugWays(d).length) return; m.plugData = d; if (m.src) molControls(base); if (m.viewer && m.plug) molPaint(base); });
     chainData(base).then(function (d) { if (m === MOL && noTable(d)) { m.noTable = true; if (m.src) molControls(base); } });
     lumData(pdb).then(function (d) { return d.pore || !PEND[pdb] ? d : chainData(base); }).then(function (d) { if (m !== MOL || !d || !d.pore || !d.pore.way) return; m.poreData = d.pore; if (m.src) molControls(base); if (m.viewer && m.pore) molPaint(base); });
-    expIndex().then(function (have) { if (m === MOL && have[pdb]) { m.expOK = true; if (m.src) molControls(base); } });
+    expIndex().then(function (have) { if (m === MOL) { m.expOK = !!have[pdb]; m.twoOK = !!have[pdb + '.two']; if (m.src && (m.expOK || m.twoOK)) molControls(base); } });
     Promise.all([loadMolstar(), PEND[pdb] ? pendingSource(m, pdb) : simSource(m, pdb, base), loadCompartments()]).then(function (r) {
       if (m !== MOL) { if (r[1].blob) URL.revokeObjectURL(r[1].url); return; }
       if (r[1].main) { m.srcMain = r[1].main; m.src = r[1]; } else m.src = m.srcMain = r[1];

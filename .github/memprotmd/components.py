@@ -7,6 +7,8 @@ runs components/classify.py (biological assembly 1, superposed onto the snapshot
 
   memprotmd/data/components/<entry>.json   transform into the snapshot's frame, flags, and every component with its
                                            class, confidence, reason and MVS selector
+  memprotmd/data/components/<entry>.two.json   the same into the frame of its CCD2MD system in two membranes, for an entry
+                                           simulated in one (tools/memprotmd-systems/lists/double.tsv)
   memprotmd/data/components/index.json     the entries that have one, so the viewer knows when to offer the view
   .github/memprotmd/components_state.json   which simulations went in, so a rebuild only runs when needed
 
@@ -33,6 +35,8 @@ import classify as C  # noqa: E402
 RCSB = 'https://files.rcsb.org/download/%s.cif'
 BUCKET = 'https://memprotmd-data.s3.eu-north-1.amazonaws.com/pdb/'
 BUILT = 'ccd2md/dppc'
+TWO = '.two'
+DOUBLE = os.path.join(HERE, '..', '..', 'tools', 'memprotmd-systems', 'lists', 'double.tsv')
 
 
 def built_system(pid):
@@ -72,7 +76,9 @@ def code(pid):
 
 def build(pid, folder):
     """One entry's overlay file contents, or (None, reason)."""
-    snap = fetch(U.DATA + 'simulations/%s_default_dppc/files/structures/web_vis.pdb' % folder)
+    two = pid.endswith(TWO)
+    pid = pid.removesuffix(TWO)
+    snap = None if two else fetch(U.DATA + 'simulations/%s_default_dppc/files/structures/web_vis.pdb' % folder)
     kind = 'snapshot'
     if not snap or b'ATOM' not in snap:
         # an entry with no MemProtMD simulation yet (baseline, built by CCD2MD): its own built system is the frame
@@ -108,17 +114,23 @@ def work(args):
 
 def main(site, out, force=False, limit=None, minutes=None, only=None):
     idx = json.load(open(os.path.join(site, 'data', 'index.json')))
-    pids = sorted(r[0] for r in idx['pdb'])
+    pids, pending = sorted(r[0] for r in idx['pdb']), set(idx.get('pending') or [])
+    with open(DOUBLE) as f:
+        two = {U.site_id(line.split('	')[0]) for line in f if line.strip() and line[0] != '#'}
+    pids += [p + TWO for p in pids if p in two and p not in pending]
     if only:
-        pids = [p for p in pids if p in only]
+        pids = [p for p in pids if p.removesuffix(TWO) in only]
     if limit:
         pids = pids[:limit]
     FOLDER.update({U.site_id(c): c for c in (idx.get('shortFiles') or '').split()})
     base = os.path.join(site, 'data', 'components')
     state_path = os.path.join(HERE, 'components_state.json')
     state = U.load(state_path, {})
-    stamp = {}
+    stamp, builds = {}, (U.load(os.path.join(site, 'data', 'snapshot', 'index.json'), {}) or {}).get('entries') or {}
     for p in pids:
+        if p in pending or p.endswith(TWO):        # its CCD2MD system, which can be built again
+            stamp[p] = 'ccd2md %s|%s' % (builds.get(p.removesuffix(TWO), ''), C.VERSION)
+            continue
         e = U.load(os.path.join(site, 'data', 'entries', p + '.json'), {}) or {}
         stamp[p] = '%s|%s' % (((e.get('sim') or {}).get('sim_complete_time')) or '', C.VERSION)
     todo = [p for p in pids if force or state.get(p) != stamp[p]]
@@ -154,7 +166,7 @@ def main(site, out, force=False, limit=None, minutes=None, only=None):
             if os.path.exists(os.path.join(base, p + '.json')):
                 os.remove(os.path.join(base, p + '.json'))
     have = sorted(fn[:-5] for fn in os.listdir(base) if fn.startswith('pdb_') and fn.endswith('.json'))
-    U.dump(os.path.join(base, 'index.json'), {'version': C.VERSION, 'entries': have})
+    U.dump(os.path.join(base, 'index.json'), {'version': C.VERSION, 'entries': [p for p in have if not p.endswith(TWO)], 'two': [p.removesuffix(TWO) for p in have if p.endswith(TWO)]})
     with open(state_path, 'w') as f:
         json.dump(state, f, sort_keys=True, separators=(',', ':'))
     took = time.time() - t0
