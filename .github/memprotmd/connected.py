@@ -29,6 +29,7 @@ CORE = 9.0       # Å in from each side of the membrane: beyond it every lumen i
 STRETCH = 3.0    # Å
 POLAR = 0.5
 JOINED = 5.0     # Å: a lumen this near the way through is part of it
+WALL = 8.0       # Å from the middle of a ring's subunits to what they enclose
 MANY, SMALL = 8, 175     # subunits, and residues in each
 LOWEST = -1.7    # Å, the least radius followed: closed gates are passed
 
@@ -154,7 +155,7 @@ def atoms(prot, mid):
 
 
 def packed(prot, cid, mid, tm):
-    """The middle (x, y) of a ring of MANY or more small helical subunits alike in sequence, or None."""
+    """The middle (x, y) and the radius of a ring of MANY or more small helical subunits alike in sequence, or None."""
     chains = collections.defaultdict(lambda: ([], []))
     for (r, a), c in zip(prot, cid):
         if c in tm and 'CA' in dict(a):
@@ -181,7 +182,7 @@ def packed(prot, cid, mid, tm):
         r = np.hypot(*d.T)
         at = at + (d * (1 - r.mean() / np.maximum(r, 1))[:, None]).mean(0) * 2
     r = np.hypot(*(best - at).T)
-    return tuple(at) if r.std() < 0.2 * r.mean() and r.mean() < 60 else None
+    return (*at, r.mean()) if r.std() < 0.2 * r.mean() and r.mean() < 60 else None
 
 
 def through(prot, cid, mid, half):
@@ -196,7 +197,7 @@ def through(prot, cid, mid, half):
     turn = symmetry(prot, mid, cid, tm) if len(tm) > 2 else None
     ring = packed(prot, cid, mid, tm)
     if ring or turn and turn[1] > 2:
-        places = [('axis', turn[0] if turn and turn[1] > 2 else ring, (3.0, 6.0))]
+        places = [('axis', turn[0] if turn and turn[1] > 2 else ring[:2], (3.0, 6.0))]
     else:
         places = [('filter', tuple(c[:2]), (4.0,)) for c in columns(prot, cid, mid, half)[:2] if c[3] - c[2] >= 3]
     xyz, element = atoms(prot, mid)
@@ -211,14 +212,15 @@ def through(prot, cid, mid, half):
         share = polar(np.array(best['path']), np.array(best['room']), xyz[near], element[near], half)
         if share is None or (by == 'filter' and share < POLAR):
             continue
-        return {'is': 'pore' if share >= POLAR and not ring else 'plug', 'polar': round(share, 2), 'by': 'ring' if ring else by, 'way': np.array(best['path'])}
+        return {'is': 'pore' if share >= POLAR and not ring else 'plug', 'polar': round(share, 2), 'by': 'ring' if ring else by, 'way': np.array(best['path']),
+                'reach': max(JOINED, ring[2] - WALL) if ring else JOINED}
     return None
 
 
-def joined(lumen, way):
-    """Is a lumen (its 'way': [x, y, z, ...]) part of a way through?"""
+def joined(lumen, way, reach=JOINED):
+    """Is a lumen (its 'way': [x, y, z, ...]) part of a way through? Everything inside a ring is, also beside a helix in it."""
     w = np.array([p[:3] for p in lumen], float)
     if not len(w) or not len(way):
         return False
     at = way[np.abs(way[None, :, 2] - w[:, None, 2]).argmin(1)]
-    return float(np.median(np.hypot(*(w - at)[:, :2].T))) < JOINED
+    return float(np.median(np.hypot(*(w - at)[:, :2].T))) < reach

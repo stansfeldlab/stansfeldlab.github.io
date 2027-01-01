@@ -46,7 +46,7 @@ VERSION = 6      # 6: plug or pore from the connected way through (connected.py)
 SIM = 'memprotmd/dppc/structures/web_vis.pdb'
 CIF = 'https://files.rcsb.org/download/%s.cif.gz'
 WATER = 1.4      # Å, its radius
-BESIDE = 25.0    # Å from the way through
+BESIDE = 27.0    # Å from the way through
 FIT = 3.0        # Å: median distance of the model's CA atoms from the deposited assembly's, laid on it
 COVER = 0.8      # of a model's residues must have the deposited protein within 6 Å, or some copies would lack their cofactors
 # by the names the PDB gives them; the quinones that move in and out of the membrane are not among them
@@ -264,7 +264,7 @@ def make(text, cif, double=False, channel=False, way=True, needs=False):
                                          near, shift(resolved), shift(ligands), shift(wet))
         # the way through the protein's own middle is a pore or a plug from end to end (connected.py), and so is every space on it
         main = connected.through(prot, cid, mid, half)
-        on = {f['kin'] for f in found if main and f['is'] != 'narrow' and connected.joined(f['way'], main['way'])}
+        on = {f['kin'] for f in found if main and f['is'] != 'narrow' and connected.joined(f['way'], main['way'], main['reach'])}
         # greasy from end to end, but is there room for a lipid? A shut pore can be as greasy and hold none
         sizes = {k: [float(np.median([f[v] for f in found if f['kin'] == k])) for v in ('r', 'core')] for k in on}
         packed = bool(main) and main['by'] == 'ring'

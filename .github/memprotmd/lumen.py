@@ -63,12 +63,17 @@ def units(names, ca, chain):
 
 def repeats(run, names, ca):
     """RUN cut where copies that are not quite the same length follow on from one another, as the c subunits of a rotor do in
-    files without chain names. Only breaks in the chain are looked at; a break inside each copy, a missing loop, is no cut."""
-    parts = [[run[0]]]
+    files without chain names. A break inside each copy, a missing loop, is no cut."""
+    whole = [[run[0]]]
     for a, b in zip(run, run[1:]):
         if np.linalg.norm(ca[b] - ca[a]) > 4.5:
-            parts.append([])
-        parts[-1].append(b)
+            whole.append([])
+        whole[-1].append(b)
+    parts = []
+    for p in whole:                    # two copies can end and start close enough together to show no break
+        q, n = np.array([names[i] for i in p]), len(p)
+        step = next((k for k in range(35, n // 2 + 6) if n - k > 30 and (q[:n - k] == q[k:]).mean() > 0.9), n)
+        parts += [p[i:i + step] for i in range(0, n, step)]
     if not 2 < len(parts) < 400:
         return [run]
     q, like = [[names[i] for i in p] for p in parts], [set() for _ in parts]
