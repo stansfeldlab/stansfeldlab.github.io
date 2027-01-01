@@ -1,29 +1,30 @@
-import json,sys,collections
-import numpy as np
+import json,sys,numpy as np
+from concurrent.futures import ProcessPoolExecutor
 sys.path.insert(0,'.github/memprotmd')
-import memplug as M, snapshot as S, lumen as L, connected as C
+import memplug as M, snapshot as S, connected as C
 data=json.load(open('memprotmd/data/index.json')); pend=set(data['pending'])
-for p in open('zz/ids.txt').read().strip().split(','):
+real=S.way_through
+def one(p):
+    got=[]
+    def both(prot,lip,mid,cid,num,same,tm,ch):
+        t=C.symmetry(prot,mid,cid,tm) if len(tm)>2 else None
+        cr=max([M.crossings(np.array([dict(a)['CA'][2]-mid for i,(_,a) in enumerate(prot) if cid[i]==c and 'CA' in dict(a)])) for c in tm] or [0])
+        o={'n':t[1] if t else 0,'cross':cr}
+        if t and t[1]>2:
+            for k,c in (('mid',True),('own','subunit')):
+                w=real(prot,lip,mid,cid,num,same,tm,c)
+                if w:
+                    y=np.array(w['way']); X,E=C.atoms(prot,mid); q=y[:,:3]-(0,0,mid)
+                    f=[v for v in C.facing(q,y[:,3],X,E) if abs(v[0])<=11]
+                    o[k]=[w['min'],round(C.polar(q,y[:,3],X,E,20.) or 0,2),round(sum(v[2] for v in f)/max(1,sum(v[1] for v in f)),2),round(float(np.mean([v for z,v in zip(np.arange(len(w['wall']))*w['dz']+w['z0'],w['wall']) if abs(z)<11])),2) if w.get('wall') else None, round(float(np.median(np.hypot(*(y[:,:2]-np.array(t[0][:2])).T))),1)]
+        got.append(o); return None
+    S.way_through=both
     try:
-        sim=p not in pend
-        meta={} if sim else json.loads(S.get(S.BUCKET+p+'/'+S.BUILT+'/metadata.json') or b'{}')
+        sim=p not in pend; meta={} if sim else json.loads(S.get(S.BUCKET+p+'/'+S.BUILT+'/metadata.json') or b'{}')
         text=S.get(S.BUCKET+p+'/'+(M.SIM if sim else S.BUILT+'/'+meta['viewer']['path']))
-        prot,named,lip,h,up,_=M.read(text.decode('utf-8','replace'))
-        ca=[i for i,(_,x) in enumerate(prot) if 'CA' in dict(x)]
-        g=L.units([prot[i][0] for i in ca],np.array([dict(prot[i][1])['CA'] for i in ca]),[named[i] for i in ca]); cid=['-1']*len(prot)
-        for n,u in enumerate(g):
-            for k in u: cid[ca[k]]=str(n)
-        for mid,half in M.bilayers(h,up,False):
-            rows=[]
-            for u in g:
-                x=np.array([dict(prot[ca[k]][1])['CA'] for k in u])-(0,0,mid)
-                t=np.linalg.norm(x[3:]-x[:-3],axis=1) if len(x)>3 else np.array([9])
-                rows.append((len(u),int(x[:,2].min()),int(x[:,2].max()),round(float((t<6.5).mean()),2),[int(v) for v in x[:,:2].mean(0)],prot[ca[u[0]]][0]))
-            m=C.through(prot,cid,mid,half)
-            print('RR W|%s|%s|half %.0f|main %s|%s'%(p[-4:],'sim' if sim else 'ccd2md',half,m and (m['is'],m['by'],m['polar']),json.dumps(rows)),flush=True)
-    except Exception as e: print('RR W|%s|%r'%(p[-4:],e))
-import difflib
-p='pdb_00006zit'; t=S.get(S.BUCKET+p+'/'+M.SIM).decode(); prot,named,lip,h,up,_=M.read(t)
-ca=[i for i,(_,x) in enumerate(prot) if 'CA' in dict(x)]
-g=L.units([prot[i][0] for i in ca],np.array([dict(prot[i][1])['CA'] for i in ca]),[named[i] for i in ca])
-for u in g: print('RR S|',len(u),''.join(S.ONE[prot[ca[k]][0]] for k in u)[:260])
+        M.make(text.decode('utf-8','replace'),None,False,True,True,False)
+        return 'RR Y|%s|%s'%(p,json.dumps(got))
+    except Exception as e: return 'RR Y|%s|%r'%(p,str(e)[:60])
+if __name__=='__main__':
+    with ProcessPoolExecutor(4) as ex:
+        for r in ex.map(one,open('zz/ids.txt').read().strip().split(',')): print(r,flush=True)

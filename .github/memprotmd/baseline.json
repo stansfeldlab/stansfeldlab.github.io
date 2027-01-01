@@ -63045,6 +63045,108 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "4bey": {
+  "ref": {
+   "title": "Night blindness causing G90D rhodopsin in complex with GaCT2 peptide",
+   "first_published": "2013-05-08",
+   "keywords": [
+    "MEMBRANE PROTEIN",
+    "GPCR",
+    "DISEASE MUTANT",
+    "CONGENTIAL STATIONARY NIGHT BLINDNESS",
+    "ACTIVE STATE"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Singhal, A.",
+    "Ostermaier, M.K.",
+    "Vishnivetskiy, S.A.",
+    "Panneels, V.",
+    "Homan, K.T.",
+    "Tesmer, J.J.G.",
+    "Veprintsev, D.",
+    "Deupi, X.",
+    "Gurevich, V.V.",
+    "Schertler, G.F.X.",
+    "Standfuss, J."
+   ],
+   "resolution": 2.9,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P04695",
+       "key": "UniProt|P04695"
+      }
+     ],
+     "type": "Protein",
+     "description": "Guanine nucleotide-binding protein G(t) subunit alpha-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P02699",
+       "key": "UniProt|P02699"
+      }
+     ],
+     "type": "Protein",
+     "description": "Rhodopsin"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "BOG",
+     "description": "octyl beta-D-glucopyranoside"
+    },
+    {
+     "ligand_id": "PLM",
+     "description": "PALMITIC ACID"
+    },
+    {
+     "ligand_id": "ACT",
+     "description": "ACETATE ION"
+    },
+    {
+     "ligand_id": "SO4",
+     "description": "SULFATE ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Insights Into Congenital Stationary Night Blindness Based on the Structure of G90D Rhodopsin.",
+    "journal": "Embo Rep.",
+    "DOI": "10.1038/EMBOR.2013.44",
+    "year": "2013"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2027-01-01",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "4ctd": {
   "ref": {
    "title": "X-ray structure of an engineered OmpG loop6-deletion",
@@ -63286,6 +63388,393 @@
     "type": "membrane spanning",
     "tm_alpha": 0,
     "tm_beta": 18,
+    "source": "screen"
+   }
+  ],
+  "added": "2027-01-01",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "4htt": {
+  "ref": {
+   "title": "Crystal Structure of Twin Arginine Translocase Receptor- TatC in DDM",
+   "first_published": "2013-05-01",
+   "keywords": [
+    "Twin arginine translocase receptor",
+    "Membrane",
+    "HYDROLASE"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Ramasamy, S.",
+    "Suloway, C.J.M.",
+    "Clemons Jr., W.M."
+   ],
+   "resolution": 6.8,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O67305",
+       "key": "UniProt|O67305"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P00720",
+       "key": "UniProt|P00720"
+      }
+     ],
+     "type": "Protein",
+     "description": "Sec-independent protein translocase protein TatC, Lysozyme"
+    }
+   ],
+   "primary_citation": {
+    "title": "The Glove-like Structure of the Conserved Membrane Protein TatC Provides Insight into Signal Sequence Recognition in Twin-Arginine Translocation.",
+    "journal": "Structure",
+    "DOI": "10.1016/j.str.2013.03.004",
+    "year": "2013"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 3,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2027-01-01",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "4iaq": {
+  "ref": {
+   "title": "Crystal structure of the chimeric protein of 5-HT1B-BRIL in complex with dihydroergotamine (PSI Community Target)",
+   "first_published": "2013-03-13",
+   "keywords": [
+    "dihydroergotamine",
+    "Novel protein engineering",
+    "GPCR Network",
+    "Membrane protein",
+    "PSI-Biology",
+    "Structural Genomics",
+    "GPCR",
+    "Signaling Protein",
+    "Electron Transport",
+    "GPCR Dock"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Wang, C.",
+    "Jiang, Y.",
+    "Ma, J.",
+    "Wu, H.",
+    "Wacker, D.",
+    "Katritch, V.",
+    "Han, G.W.",
+    "Liu, W.",
+    "Huang, X.",
+    "Vardy, E.",
+    "McCorvy, J.D.",
+    "Gao, X.",
+    "Zhou, E.X.",
+    "Melcher, K.",
+    "Zhang, C.",
+    "Bai, F.",
+    "Yang, H.",
+    "Yang, L.",
+    "Jiang, H.",
+    "Roth, B.L.",
+    "Cherezov, V.",
+    "Stevens, R.C.",
+    "Xu, H.E.",
+    "GPCR Network (GPCR)"
+   ],
+   "resolution": 2.8,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABE7",
+       "key": "UniProt|P0ABE7"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P28222",
+       "key": "UniProt|P28222"
+      }
+     ],
+     "type": "Protein",
+     "description": "Chimera protein of human 5-hydroxytryptamine receptor 1B and E. Coli soluble cytochrome b562"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "2GM",
+     "description": "Dihydroergotamine"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for molecular recognition at serotonin receptors.",
+    "journal": "Science",
+    "DOI": "10.1126/science.1232807",
+    "year": "2013"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2027-01-01",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "4iar": {
+  "ref": {
+   "title": "Crystal structure of the chimeric protein of 5-HT1B-BRIL in complex with ergotamine (PSI Community Target)",
+   "first_published": "2013-03-13",
+   "keywords": [
+    "ergotamine",
+    "Novel protein engineering",
+    "GPCR Network",
+    "Membrane protein",
+    "PSI-Biology",
+    "Structural Genomics",
+    "GPCR",
+    "SIGNALING PROTEIN",
+    "ELECTRON TRANSPORT",
+    "GPCR Dock"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Wang, C.",
+    "Jiang, Y.",
+    "Ma, J.",
+    "Wu, H.",
+    "Wacker, D.",
+    "Katritch, V.",
+    "Han, G.W.",
+    "Liu, W.",
+    "Huang, X.",
+    "Vardy, E.",
+    "McCorvy, J.D.",
+    "Gao, X.",
+    "Zhou, E.X.",
+    "Melcher, K.",
+    "Zhang, C.",
+    "Bai, F.",
+    "Yang, H.",
+    "Yang, L.",
+    "Jiang, H.",
+    "Roth, B.L.",
+    "Cherezov, V.",
+    "Stevens, R.C.",
+    "Xu, H.E.",
+    "GPCR Network (GPCR)"
+   ],
+   "resolution": 2.7,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0ABE7",
+       "key": "UniProt|P0ABE7"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P28222",
+       "key": "UniProt|P28222"
+      }
+     ],
+     "type": "Protein",
+     "description": "Chimera protein of human 5-hydroxytryptamine receptor 1B and E. Coli soluble cytochrome b562"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "OLB",
+     "description": "(2S)-2,3-dihydroxypropyl (9Z)-octadec-9-enoate"
+    },
+    {
+     "ligand_id": "ERM",
+     "description": "Ergotamine"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural basis for molecular recognition at serotonin receptors.",
+    "journal": "Science",
+    "DOI": "10.1126/science.1232807",
+    "year": "2013"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2027-01-01",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "4j3o": {
+  "ref": {
+   "title": "Crystal structure of the FimD usher traversed by the pilus tip complex assembly composed of FimC:FimF:FimG:FimH",
+   "first_published": "2013-04-10",
+   "keywords": [
+    "beta barrel",
+    "immunglobuline-like fold",
+    "type 1 pilus assembly",
+    "pilus subunit translocation",
+    "adhesion",
+    "D-Mannose-binding",
+    "bacterial outer membrane",
+    "CELL ADHESION-CHAPERONE-MEMBRANE PROTEIN complex"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Geibel, S.",
+    "Waksman, G."
+   ],
+   "resolution": 3.8,
+   "entities": [
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P30130",
+       "key": "UniProt|P30130"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane usher protein FimD"
+    },
+    {
+     "chains": "F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P08189",
+       "key": "UniProt|P08189"
+      }
+     ],
+     "type": "Protein",
+     "description": "Protein FimF"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P31697",
+       "key": "UniProt|P31697"
+      }
+     ],
+     "type": "Protein",
+     "description": "Chaperone protein FimC"
+    },
+    {
+     "chains": "H",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P08191",
+       "key": "UniProt|P08191"
+      }
+     ],
+     "type": "Protein",
+     "description": "Protein FimH"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P08190",
+       "key": "UniProt|P08190"
+      }
+     ],
+     "type": "Protein",
+     "description": "Protein FimG"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural and energetic basis of folded-protein transport by the FimD usher.",
+    "journal": "Nature",
+    "DOI": "10.1038/nature12007",
+    "year": "2013"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 24,
     "source": "screen"
    }
   ],
