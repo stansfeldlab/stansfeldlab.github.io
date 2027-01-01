@@ -71,7 +71,15 @@ def symmetry(prot, mid, cid, tm):
         p = np.linalg.lstsq(np.eye(3) - q, t, rcond=None)[0]
         d = d / d[2]
         lines.append([*(p[:2] - d[:2] * p[2]), d[0], d[1]])
-    return (tuple(np.median(lines, axis=0)), n) if lines else None
+    if not lines:
+        return None
+    axis = np.median(lines, axis=0)
+    # all the way round: a few neighbours left of a larger ring are no ring
+    d = np.array([theirs.mean(0)[:2] - axis[:2] - axis[2:] * theirs.mean(0)[2] for theirs, _ in kin])
+    a = np.sort(np.arctan2(d[:, 1], d[:, 0]))
+    if np.diff(np.r_[a, a[0] + 2 * np.pi]).max() > 1.95 * 2 * np.pi / n:
+        return None
+    return tuple(axis), n
 
 
 def columns(prot, cid, mid, half):

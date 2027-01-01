@@ -76,13 +76,13 @@ def repeats(run, names, ca):
         parts += [p[i:i + step] for i in range(0, n, step)]
     text = lambda p: [names[i] for i in p]      # noqa: E731
     twins = [s for k, s in enumerate(parts) if len(s) > 60 and sum(text(s)[3:-3] == text(t)[3:-3] for t in parts) > 2][:1]
-    for s in twins:                    # one of them joined in the same way to another chain
-        want, cut = np.array(text(s)[3:-3]), []
+    for s in twins:                    # one alike joined in the same way to another chain
+        cut, k = [], len(s)
         for p in parts:
-            q, k = np.array(text(p)), len(s)
-            at = next((i for i in range(k - 10, len(p) - k + 10) if (q[i + 3:i + k - 3][:len(want)] == want[:len(q[i + 3:i + k - 3])]).mean() > 0.9), None) if len(p) > k + 30 else None
-            cut += [p[:at], p[at:]] if at else [p]
-        parts = [p for p in cut if p]
+            m = [b for b in difflib.SequenceMatcher(None, text(s), text(p), autojunk=False).get_matching_blocks() if b.size > 3] if k + 30 < len(p) < 4 * k else []
+            at = m[0].b - m[0].a if sum(b.size for b in m) > 0.6 * k else 0
+            cut += [p[:at], p[at:]] if at > 15 else [p]
+        parts = cut
     if not 2 < len(parts) < 400:
         return [run]
     q, like = [[names[i] for i in p] for p in parts], [set() for _ in parts]
