@@ -37,11 +37,12 @@ from scipy.spatial import cKDTree
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import connected  # noqa: E402
 import lumen  # noqa: E402
 import snapshot as S  # noqa: E402
 from residues import fetch  # noqa: E402
 
-VERSION = 5      # 5: each lumen's shape, to draw; 4: whether a pore would dry out (dewet.py), and more channels known; 3: how greasy a path's wall is; 2: a channel's path keeps to its pore
+VERSION = 6      # 6: plug or pore from the connected way through (connected.py), without names; 5: each lumen's shape, to draw; 4: whether a pore would dry out (dewet.py), and more channels known; 3: how greasy a path's wall is; 2: a channel's path keeps to its pore
 SIM = 'memprotmd/dppc/structures/web_vis.pdb'
 CIF = 'https://files.rcsb.org/download/%s.cif.gz'
 FIT = 3.0        # Å: median distance of the model's CA atoms from the deposited assembly's, laid on it
@@ -210,7 +211,7 @@ def lay(chains, sets):
     return best if best and best[0] <= FIT else None
 
 
-def make(text, cif, double=False, channel=False, way=True, needs=False, rotor=False):
+def make(text, cif, double=False, channel=False, way=True, needs=False):
     """An entry's record. NEEDS: it has cofactors, so it cannot do without the deposited structure."""
     prot, named, lip, heads, up, tags = read(text)
     if len(prot) < 20 or not len(heads):
@@ -252,38 +253,50 @@ def make(text, cif, double=False, channel=False, way=True, needs=False, rotor=Fa
     kind, same = {}, {'-1': '-1'}
     for n, (q, _) in enumerate(sets):
         same[str(n)] = kind.setdefault(tuple(q), str(n))
-    out, ways = {'lumens': [], 'channel': bool(channel)}, []
+    out, ways, channels = {'lumens': [], 'through': []}, [], []
     for mid, half in bilayers(heads, up, double):
         z = lambda x: (x[0], x[1], x[2] - mid)      # noqa: E731
         near = [(e, z(x)) for e, x in solid if abs(x[2] - mid) < half + 5]
         shift = lambda s: [(n, x - [0, 0, mid]) for n, x in s]      # noqa: E731
         found, held, plugs = lumen.judge([(r, [(a, z(x)) for a, x in at]) for r, at in prot], [(n, p, a, z(x)) for n, p, a, x in lip], half, cid,
                                          near, shift(resolved), shift(ligands), shift(wet))
-        middle = ring_middle(sets, mid) if rotor else {}
+        # the way through the protein's own middle is a pore or a plug from end to end (connected.py), and so is every space on it
+        main = connected.through(prot, cid, mid, half)
+        on = {f['kin'] for f in found if main and f['is'] != 'narrow' and connected.joined(f['way'], main['way'])}
+        wide = {k: float(np.median([f['r'] for f in found if f['kin'] == k])) >= lumen.PLUG for k in on}
+        plugged = bool(main) and main['is'] == 'plug' and any(wide.values())
         for f in found:
-            # a c-ring's middle is a lipid plug, whatever part of it the membrane was put at; what is beside the ring is a gap
-            if middle and f['is'] != 'narrow':
-                f['ring_'] = in_ring(f, middle)
-        for k in {f['kin'] for f in found}:
-            if any(f.get('ring_') for f in found if f['kin'] == k):
-                for f in found:
-                    if f['kin'] == k:
-                        f['is'] = 'plug'
-        out['lumens'].append(lumen.together(found))
-        if middle:
-            out['rotor'] = True
-        for f in out['lumens'][-1]:
-            f.update({'ways': [[[*w[:2], round(w[2] + float(mid), 2), *w[3:]] for w in way] for way in f['ways']]} if 'ways' in f else {})
+            if f['kin'] in on:
+                f['what'] = 'pore' if main['is'] == 'pore' else 'plug' if wide[f['kin']] else ''
+        # the name of a protein only says where to measure a path: up each subunit of an aquaporin or porin, or through a closed channel
+        known = 'subunit' if channel == 'subunit' else True if main and main['is'] == 'pore' else bool(channel) and not plugged
         # the lipids inside them, to pick out in 3D; large files number their lipids round again, and then they cannot be
-        inside = [tags[m] for f in found if f['is'] != 'narrow' and (not middle or f.get('ring_')) for m in f['held']]
+        inside = [tags[m] for f in found if f['is'] != 'narrow' for m in f['held']]
         out.setdefault('inside', []).extend([n, int(i)] for n, i in inside if tags.count((n, i)) == 1 and i.isdigit())
         if way:
             tm = {str(n) for n, (_, x) in enumerate(sets) if (x[:, 2] < mid - 8).any() and (x[:, 2] > mid + 8).any()}
             blocks = [a for a in lip if a[0] not in held] + [(-1, 'tail', 'C', (x, y, h + mid)) for x, y, h in plugs] + [(-1, 'tail', e, x) for e, x in solid]
-            ways.append(S.way_through(prot, blocks, mid, cid, num, same, tm, channel))
+            if plugged:
+                blocks += [(-1, 'tail', 'C', (p[0], p[1], p[2] + mid)) for f in found if f.get('what') == 'plug' for p in f['way']]
+            w = S.way_through(prot, blocks, mid, cid, num, same, tm, known)
+            if w and not known and (polar(w, prot, mid, half) or 0) < connected.POLAR:
+                w = None                       # greasy from end to end: nothing permeates it
+            if w and not main:
+                at = np.array([x[:3] for x in w['way']]) - (0, 0, mid)
+                for f in found:                # a pore is never joined to a plug
+                    if f['is'] != 'narrow' and connected.joined(f['way'], at):
+                        f['what'] = 'pore' if known else ''
+            ways.append(w)
+            channels.append(bool(known and w))
             begins = first_modelled(cid, num, same, tm)
             if begins and any(f['is'] != 'narrow' for f in found):
                 out['begins'] = begins
+        # what is off the way through is judged by itself
+        out['lumens'].append(lumen.together(found))
+        out['through'].append(main and {k: main[k] for k in ('is', 'polar', 'by')})
+        for f in out['lumens'][-1]:
+            f.update({'ways': [[[*w[:2], round(w[2] + float(mid), 2), *w[3:]] for w in way] for way in f['ways']]} if 'ways' in f else {})
+    out['channel'] = any(channels)
     if ways and all(ways):
         out['pore'] = min(ways, key=lambda w: w['min'])
         if double:
@@ -292,6 +305,13 @@ def make(text, cif, double=False, channel=False, way=True, needs=False, rotor=Fa
         out['cofactors'] = True
     out['fitted'] = fitted
     return out
+
+
+def polar(w, prot, mid, half):
+    """How polar the most polar stretch of a measured path is."""
+    xyz, element = connected.atoms(prot, mid)
+    way = np.array(w['way'])
+    return connected.polar(way[:, :3] - (0, 0, mid), way[:, 3], xyz, element, half)
 
 
 def first_modelled(cid, num, same, tm):
@@ -308,42 +328,6 @@ def first_modelled(cid, num, same, tm):
     return min(n) if n and 10 < min(n) <= 60 else None
 
 
-ROTOR = re.compile(r'atp ?synthase|\b[vf]-?(type|atpase)|v/a-atpase|na\+?-atpase|sodium atpase|rotor ring|c-?ring|\bv[o0]\b|\bf1?f[o0]\b', re.I)
-
-
-def rotary(site, pid, title=''):
-    """Is this a rotary ATPase? Its ring of six or more alike subunits is then the c-ring, which holds lipid and passes nothing."""
-    try:
-        ref = json.load(open(os.path.join(site, 'data', 'entries', pid + '.json')))['ref']
-    except (OSError, KeyError, ValueError):
-        ref = {}
-    return bool(ROTOR.search(' | '.join([title or '', ref.get('title') or ''] + [e.get('description') or '' for e in ref.get('entities') or []])))
-
-
-def ring_middle(sets, mid):
-    """Where the middle of the largest ring of six or more alike membrane subunits is at each height: {height: (x, y)}, z
-    from the bilayer's centre. Alike: of one sequence, or nearly, as in a V-ATPase's ring."""
-    tm = [(q, x) for q, x in sets if len(q) < 260 and np.ptp(x[:, 2]) > 25]
-    best = []
-    for q, _ in tm:
-        like = [x for p, x in tm if p == q or (abs(len(p) - len(q)) < 12 and difflib.SequenceMatcher(None, p, q, autojunk=False).ratio() > 0.6)]
-        best = like if len(like) > len(best) else best
-    if len(best) < 6:
-        return {}
-    out = {}
-    for z in range(-16, 17, 2):
-        at = [x[np.abs(x[:, 2] - mid - z) < 4, :2] for x in best]
-        if sum(len(a) > 0 for a in at) > 0.7 * len(best):
-            out[z] = np.mean([a.mean(0) for a in at if len(a)], axis=0)
-    return out
-
-
-def in_ring(f, middle):
-    """Does a lumen run up the middle of the ring?"""
-    off = [np.hypot(w[0] - c[0], w[1] - c[1]) for w in f['way'] for z, c in middle.items() if abs(w[2] - z) <= 1]
-    return bool(off) and float(np.median(off)) < 5
-
-
 def cofactors(site, pid):
     try:
         ref = json.load(open(os.path.join(site, 'data', 'entries', pid + '.json')))['ref']
@@ -353,7 +337,7 @@ def cofactors(site, pid):
 
 
 def work(args):
-    pid, source, path, (way, channel), needs, until, rotor = args
+    pid, source, path, (way, channel), needs, until = args
     if time.time() > until:
         return pid, None, 'later'
     try:
@@ -374,7 +358,7 @@ def work(args):
         cif = fetch(CIF % code)
         if needs and not cif:
             return pid, None, 'no deposited structure yet'
-        out = make(text.decode('utf-8', 'replace'), cif, double, channel, way, needs, rotor)
+        out = make(text.decode('utf-8', 'replace'), cif, double, channel, way, needs)
         out['from'] = source
         with open(path, 'w') as f:
             json.dump(out, f, separators=(',', ':'))
@@ -403,7 +387,7 @@ def main(site, build, minutes=150.0, only=None, force=False):
     made, why, late = {p: r for p, r in old.items() if p in want}, collections.Counter(), 0
     until = began + 60 * minutes
     with ProcessPoolExecutor(4) as ex:
-        jobs = [(p, want[p].split('|')[1], os.path.join(base, p + '.json'), S.path_rules(site, p), cofactors(site, p), until, rotary(site, p)) for p in todo]
+        jobs = [(p, want[p].split('|')[1], os.path.join(base, p + '.json'), S.path_rules(site, p), cofactors(site, p), until) for p in todo]
         for p, done, note in ex.map(work, jobs, chunksize=2):
             if note == 'later':
                 late += 1
@@ -426,9 +410,7 @@ def main(site, build, minutes=150.0, only=None, force=False):
             os.remove(os.path.join(base, name))
             continue
         d = json.load(open(os.path.join(base, name)))
-        # as the page's lumKind(): at least 40% likely to hold lipid, and wide enough. A known channel's own pore is not one
-        # and of a rotary ATPase only the middle of its c-ring counts
-        if any((v.get('middle') if d.get('rotor') else v.get('p', 0) >= 0.4 and v['r'] >= 3.5 and not (d['channel'] and v['is'] == 'pore')) for part in d['lumens'] for v in part):
+        if any(v.get('what') == 'plug' for part in d['lumens'] for v in part):
             plugs.append(p)
         if d.get('pore'):
             if (d['pore'].get('dewet') or {}).get('dry'):

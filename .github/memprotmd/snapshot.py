@@ -55,6 +55,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from align import tm_spans  # noqa: E402  (the site's own rules for membrane elements)
 from residues import fetch  # noqa: E402
+from connected import symmetry  # noqa: E402
 import pore  # noqa: E402
 import lumen  # noqa: E402
 import dewet  # noqa: E402
@@ -463,46 +464,6 @@ def lining(way, room, prot, mid):
         return None
     w = np.exp(-0.5 * ((along[:, None] - np.array(at)[None]) / ALONG) ** 2) + 1e-9
     return w @ np.array(score) / w.sum(1)
-
-
-def symmetry(prot, mid, cid, tm):
-    """The axis the membrane-spanning chains turn about, (x, y, dx, dy) with z from the bilayer's centre, and how many
-    chains there are; or None. Each is laid on the first: the turn that does it gives the axis, lean included."""
-    unit = collections.defaultdict(lambda: ([], []))
-    for i, (r, a) in enumerate(prot):
-        if 'CA' in dict(a) and cid[i] in tm:
-            x = np.subtract(dict(a)['CA'], (0, 0, mid))
-            if abs(x[2]) < 25:
-                unit[cid[i]][0].append(r)
-                unit[cid[i]][1].append(x)
-    units = [(q, np.array(x)) for q, x in unit.values() if len(q) > 15]
-    if len(units) < 2:
-        return None
-    kin = []
-    for q, x in units:                # the largest set of chains alike in sequence
-        k = [(np.array(p[1])[[b.b + n for b in m for n in range(b.size)]], x[[b.a + n for b in m for n in range(b.size)]])
-             for p in units for m in [[b for b in difflib.SequenceMatcher(None, q, p[0], autojunk=False).get_matching_blocks() if b.size > 3]]
-             if sum(b.size for b in m) > 0.5 * min(len(q), len(p[0]))]
-        kin = max(kin, k, key=len)
-    n, lines = len(kin), []
-    for theirs, mine in kin:
-        a, b = mine.mean(0), theirs.mean(0)
-        u, _, v = np.linalg.svd((mine - a).T @ (theirs - b))
-        q = v.T @ np.diag([1, 1, np.sign(np.linalg.det(v.T @ u.T))]) @ u.T
-        t = b - q @ a
-        turn = np.degrees(np.arccos(np.clip((np.trace(q) - 1) / 2, -1, 1)))
-        if turn < 25:
-            continue
-        w, V = np.linalg.eig(q)
-        d = np.real(V[:, np.argmin(np.abs(w - 1))])
-        d /= np.linalg.norm(d)
-        # upright, a turn that n copies could make, with no slide along it
-        if abs(d[2]) < 0.85 or abs(turn * n / 360 - round(turn * n / 360)) > 0.15 * n / 2 or abs(t @ d) > 4:
-            continue
-        p = np.linalg.lstsq(np.eye(3) - q, t, rcond=None)[0]
-        d = d / d[2]
-        lines.append([*(p[:2] - d[:2] * p[2]), d[0], d[1]])
-    return (tuple(np.median(lines, axis=0)), n) if lines else None
 
 
 def nearest_way(parts, axis, reaches, gain, lowest=pore.LOWEST):

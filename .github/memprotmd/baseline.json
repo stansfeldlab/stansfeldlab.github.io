@@ -45828,6 +45828,68 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "2mhl": {
+  "ref": {
+   "title": "NMR solution Structure of the E.coli Outer Membrane Protein W",
+   "first_published": "2014-08-06",
+   "keywords": [
+    "integral membrane protein",
+    "beta barrel",
+    "outer membrane protein",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "SOLUTION NMR",
+   "primary_authors": [
+    "Horst, R.",
+    "Stanczak, P.",
+    "Wuthrich, K."
+   ],
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "B1XBK5",
+       "key": "UniProt|B1XBK5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein W"
+    }
+   ],
+   "primary_citation": {
+    "title": "NMR Polypeptide Backbone Conformation of the E. coli Outer Membrane Protein W.",
+    "journal": "Structure",
+    "DOI": "10.1016/j.str.2014.05.016",
+    "year": "2014"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 8,
+    "source": "screen"
+   }
+  ],
+  "added": "2027-01-01",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "2muz": {
   "ref": {
    "title": "ssNMR structure of a designed rocker protein",
@@ -62917,6 +62979,89 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "4ctd": {
+  "ref": {
+   "title": "X-ray structure of an engineered OmpG loop6-deletion",
+   "first_published": "2014-08-13",
+   "keywords": [
+    "TRANSPORT PROTEIN",
+    "ION-CHANNEL-ENGINEERING",
+    "PORIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Grosse, W.",
+    "Essen, L.-O."
+   ],
+   "resolution": 3.2,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P76045",
+       "key": "UniProt|P76045"
+      }
+     ],
+     "type": "Protein",
+     "description": "OUTER MEMBRANE PROTEIN G"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "C8E",
+     "description": "(HYDROXYETHYLOXY)TRI(ETHYLOXY)OCTANE"
+    },
+    {
+     "ligand_id": "CL",
+     "description": "CHLORIDE ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure-Based Engineering of a Minimal Porin Reveals Loop- Independent Channel Closure.",
+    "journal": "Biochemistry",
+    "DOI": "10.1021/BI500660Q",
+    "year": "2014"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 13,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 13,
+    "source": "screen"
+   }
+  ],
+  "added": "2027-01-01",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "4d65": {
   "ref": {
    "title": "Structure of porin Omp-Pst2 from P. stuartii; the asymmetric unit contains a dimer of trimers.",
@@ -63009,6 +63154,163 @@
     "type": "membrane spanning",
     "tm_alpha": 0,
     "tm_beta": 16,
+    "source": "screen"
+   }
+  ],
+  "added": "2027-01-01",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "4kr8": {
+  "ref": {
+   "title": "Salmonella typhi OmpF complex with Daunomycin",
+   "first_published": "2014-05-28",
+   "keywords": [
+    "Beta barrel",
+    "Transport",
+    "Outer membrane",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Madhuranayaki, T.",
+    "Balasubramaniam, D.",
+    "Krishnaswamy, S."
+   ],
+   "resolution": 3.1,
+   "entities": [
+    {
+     "chains": "A,B,C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P37432",
+       "key": "UniProt|P37432"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein F"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "DM1",
+     "description": "DAUNOMYCIN"
+    }
+   ],
+   "primary_citation": {
+    "title": "Salmonella typhi OmpF complex with Daunomycin",
+    "journal": "To be published"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 16,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 16,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 16,
+    "source": "screen"
+   }
+  ],
+  "added": "2027-01-01",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "4mee": {
+  "ref": {
+   "title": "Crystal structure of the transport unit of the autotransporter AIDA-I from Escherichia coli",
+   "first_published": "2014-06-04",
+   "keywords": [
+    "Beta barrel",
+    "outer membrane protein",
+    "Autotransporter",
+    "PROTEIN BINDING"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Gawarzewski, I.",
+    "Tschapek, B.",
+    "Hoeppner, A.",
+    "Smits, S.H.",
+    "Jose, J.",
+    "Schmitt, L."
+   ],
+   "resolution": 3.0,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "Q03155",
+       "key": "UniProt|Q03155"
+      }
+     ],
+     "type": "Protein",
+     "description": "Diffuse adherence adhesin"
+    }
+   ],
+   "primary_citation": {
+    "title": "Crystal structure of the transport unit of the autotransporter adhesin involved in diffuse adherence from Escherichia coli.",
+    "journal": "J.Struct.Biol.",
+    "DOI": "10.1016/j.jsb.2014.05.003",
+    "year": "2014"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 12,
     "source": "screen"
    }
   ],
@@ -63290,6 +63592,96 @@
     "chainID": "A",
     "type": "membrane spanning",
     "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2027-01-01",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
+ "4qkx": {
+  "ref": {
+   "title": "Structure of beta2 adrenoceptor bound to a covalent agonist and an engineered nanobody",
+   "first_published": "2014-07-23",
+   "keywords": [
+    "7-transmembrane helices",
+    "Signal transduction",
+    "G proteins",
+    "Membrane",
+    "MEMBRANE PROTEIN-IMMUNE SYSTEM complex"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Weichert, D.",
+    "Kruse, A.C.",
+    "Manglik, A.",
+    "Hiller, C.",
+    "Zhang, C.",
+    "Huebner, H.",
+    "Kobilka, B.K.",
+    "Gmeiner, P."
+   ],
+   "resolution": 3.3,
+   "entities": [
+    {
+     "chains": "B",
+     "refs": [],
+     "type": "Protein",
+     "description": "R9 protein"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P00720",
+       "key": "UniProt|P00720"
+      },
+      {
+       "db": "UniProt",
+       "accession": "P07550",
+       "key": "UniProt|P07550"
+      }
+     ],
+     "type": "Protein",
+     "description": "Beta-2 adrenergic receptor"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    },
+    {
+     "ligand_id": "35V",
+     "description": "4-[(1R)-1-hydroxy-2-({2-[3-methoxy-4-(2-sulfanylethoxy)phenyl]ethyl}amino)ethyl]benzene-1,2-diol"
+    }
+   ],
+   "primary_citation": {
+    "title": "Covalent agonists for studying G protein-coupled receptor activation.",
+    "journal": "Proc.Natl.Acad.Sci.USA",
+    "DOI": "10.1073/pnas.1410415111",
+    "year": "2014"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
     "tm_beta": 0,
     "source": "screen"
    }

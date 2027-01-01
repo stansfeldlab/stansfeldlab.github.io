@@ -7,6 +7,7 @@ import unittest
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import connected as C  # noqa: E402
 import lumen as L  # noqa: E402
 import dewet as D  # noqa: E402
 import memplug as M  # noqa: E402
@@ -23,7 +24,10 @@ def ring(name, radius=11.0, helices=10):
             for atom, r, turn, dz in (('N', 1.55, -28, -0.9), ('CA', 2.3, 0, 0), ('C', 1.65, 27, 1.1), ('O', 1.95, 32, 2.3), ('CB', 3.3, 0, 0), ('CG', 4.6, 0, 0.5)):
                 t = math.radians(100 * i + turn) + a
                 at.append((atom, (radius * math.cos(a) + r * math.cos(t), radius * math.sin(a) + r * math.sin(t), 1.5 * i - 21.75 + dz)))
-            prot.append((name(i) if callable(name) else name, at))
+            res = name(i) if callable(name) else name
+            if res in ('ASP', 'GLU', 'GLN'):
+                at.append(('OD1', (at[-1][1][0] + 1.2 * math.cos(t), at[-1][1][1] + 1.2 * math.sin(t), at[-1][1][2])))
+            prot.append((res, at))
             chain.append(chr(65 + h))
     return prot, chain
 
@@ -63,17 +67,20 @@ class T(unittest.TestCase):
         self.assertGreater(way[-1][2] - way[0][2], 20)
         self.assertTrue(all(np.hypot(*w[:2]) < 3 and w[3] > 2 and w[4] > 1 for w in way))
 
-    def test_a_c_ring_is_a_plug_even_where_it_is_polar(self):
-        prot, chain = ring('GLN', helices=10)
-        ca = np.array([dict(a)['CA'] for _, a in prot])
-        sets = [(['GLN'] * 30, ca[i:i + 30]) for i in range(0, 300, 30)]
-        mid = M.ring_middle(sets, 0.0)
-        self.assertTrue(mid and all(np.hypot(*c) < 2 for c in mid.values()))
-        self.assertEqual(M.ring_middle(sets[:5], 0.0), {})
-        on = {'way': [[0.5, 0, z, 4.0, 0] for z in range(-15, 16, 3)]}
-        self.assertTrue(M.in_ring(on, mid))
-        self.assertFalse(M.in_ring({'way': [[12 + x, 0, z, r, s] for x, _, z, r, s in on['way']]}, mid))
-        self.assertTrue(M.ROTOR.search('V1Vo of a V-type ATPase') and not M.ROTOR.search('ATP-gated P2X4 ion channel'))
+    def test_the_way_through_is_one_thing(self):
+        for name, what in (('LEU', 'plug'), (lambda i: 'ASP' if 12 <= i <= 17 else 'LEU', 'pore')):
+            prot, chain = ring(name)
+            main = C.through(prot, chain, 0.0, 20.0)
+            self.assertEqual((main['is'], main['by']), (what, 'axis'))
+            self.assertTrue(C.joined([[0.5, 0, z, 4.0, 0] for z in range(-15, 16, 3)], main['way']))
+            self.assertFalse(C.joined([[12.0, 0, z, 4.0, 0] for z in range(-15, 16, 3)], main['way']))
+
+    def test_backbone_oxygens_make_a_filter(self):
+        # greasy amino acids, with their oxygens turned to the middle for a few residues
+        prot, chain = ring('VAL')
+        turned = [(r, [(n, (x[0] * 0.45, x[1] * 0.45, x[2]) if n == 'O' and abs(x[2] - 5) < 5 else x) for n, x in a]) for r, a in prot]
+        self.assertEqual(C.through(prot, chain, 0.0, 20.0)['is'], 'plug')
+        self.assertEqual(C.through(turned, chain, 0.0, 20.0)['is'], 'pore')
 
     def test_a_cofactor_fills_its_space(self):
         prot, chain = ring('LEU')

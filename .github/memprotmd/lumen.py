@@ -38,6 +38,8 @@ COPY_SPAN = 0.6
 AROUND = 72                  # directions looked in
 WIDE = 2.6                   # Å, mean radius: room for lipid
 NARROW = (1.5, 0.7)          # Å, mean and least radius of a narrow way through; less is a gap in the packing
+PLUG = 3.5                   # Å, mean radius a lipid plug needs
+LIKELY = 0.4                 # from this chance of lipid a space by itself is a plug: most of those that show anything show lipid
 HALF = 17.8                  # Å, half-thickness the depths of lipid_scale.json are for
 SCALE = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lipid_scale.json')))
 
@@ -332,12 +334,13 @@ def together(lumens):
         groups.setdefault(v['kin'], []).append(v)
     rank = ['plug', 'pore', 'ask', 'narrow']
     out = [dict({k: round(float(np.median([v[k] for v in g])), 2) for k in ('r', 'min', 'core', 'low', 'ring')}, **{
-        'is': g[0]['is'], 'n': len(g), 'lipids': int(sum(v['lipids'] for v in g)), 'ways': [v.get('way') for v in g], **({'middle': True} if any(v.get('ring_') for v in g) else {}), **{w: {k: sum(v[w].get(k, 0) for v in g) for k in sorted({k for v in g for k in v[w]})} for w in ('seen', 'bound', 'wet')}})
+        'is': g[0]['is'], 'what': next((v['what'] for v in g if 'what' in v), None), 'n': len(g), 'lipids': int(sum(v['lipids'] for v in g)), 'ways': [v.get('way') for v in g], **{w: {k: sum(v[w].get(k, 0) for v in g) for k in sorted({k for v in g for k in v[w]})} for w in ('seen', 'bound', 'wet')}})
         for g in sorted(groups.values(), key=lambda g: (rank.index(g[0]['is']), -g[0]['r']))]
     for v in out:
         if v['is'] != 'narrow':
             v['p'] = round(chance(v['r'], v['core']), 2)
+            v['what'] = v['what'] if v['what'] is not None else 'plug' if v['r'] >= PLUG and v['p'] >= LIKELY else ''
             v['ways'] = [w for w in v.pop('ways') if w]
         else:
-            del v['ways']
+            del v['ways'], v['what']
     return sorted(out, key=lambda v: (v['is'] == 'narrow', -v.get('p', 0)))

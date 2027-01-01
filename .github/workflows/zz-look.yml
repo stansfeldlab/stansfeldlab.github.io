@@ -8,11 +8,11 @@ jobs:
   c:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
-    strategy: { fail-fast: false, matrix: { h: [0, 1, 2, 3, 4, 5, 6, 7] } }
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with: { python-version: '3.13' }
       - run: |
           pip install -q numpy==2.5.3 scipy==1.18.1 mdtraj==1.11.2 pyyaml==6.0.3 gemmi
-          python zz/conn.py ${{ matrix.h }}
+          time python .github/memprotmd/memplug.py memprotmd /tmp/out --minutes=40 --only=$(cat zz/ids.txt) 2>&1 | sed 's/^/RR L|/'
+          python zz/show.py
