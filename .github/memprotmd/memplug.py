@@ -305,7 +305,7 @@ def make(text, cif, double=False, channel=False, way=True, needs=False):
             channels.append(bool(known and w))
         # what is off the way through is judged by itself
         out['lumens'].append(lumen.together(found))
-        out['through'].append(main and {k: main[k] for k in ('is', 'polar', 'by')})
+        out['through'].append(main and {**{k: main[k] for k in ('is', 'polar', 'by')}, 'at': np.median(main['way'][:, :2], axis=0).round(1).tolist()})
         for f in out['lumens'][-1]:
             f.update({'ways': [[[*w[:2], round(w[2] + float(mid), 2), *w[3:]] for w in way] for way in f['ways']]} if 'ways' in f else {})
     out['channel'] = any(channels)
