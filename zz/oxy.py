@@ -50,6 +50,32 @@ def columns(prot,cid,mid,half):
         if len(z)<3: continue
         out.append([round(float(v),2) for v in (q[:,0].mean(),q[:,1].mean(),z.min(),z.max(),len(z),q[:,3].mean(),q[:,4].max(),q[:,5].mean())])
     return sorted(out,key=lambda c:-c[4])[:4]
+def acids(prot,cid,mid,half):
+    """Rings of carboxylates round an open point: [x, y, z, how many, clearance, mean distance, widest gap, lysines too]"""
+    A,who,K,X=[],[],[],[]
+    for i,(r,a) in enumerate(prot):
+        d=dict(a)
+        for n,x in a: X.append((x[0],x[1],x[2]-mid))
+        c=d.get('CG') if r=='ASP' else d.get('CD') if r=='GLU' else None
+        if c is not None and abs(c[2]-mid)<half+10: A.append((c[0],c[1],c[2]-mid)); who.append(i)
+        if r=='LYS' and 'NZ' in d: K.append((d['NZ'][0],d['NZ'][1],d['NZ'][2]-mid))
+    if len(A)<3: return []
+    A,X=np.array(A),np.array(X); t,tx=cKDTree(A),cKDTree(X); tk=cKDTree(np.array(K)) if K else None; best=[]
+    lo,hi=A.min(0)-3,A.max(0)+3; P=np.array(np.meshgrid(*[np.arange(lo[k],hi[k]+1,1.) for k in range(3)],indexing='ij')).reshape(3,-1).T
+    d3=t.query(P,k=3,distance_upper_bound=7.5)[0][:,2]; P=P[np.isfinite(d3)]
+    if not len(P): return []
+    c=tx.query(P)[0]-1.7; P,c=P[c>=.8],c[c>=.8]
+    for p,cl in zip(P,c):
+        idx=[j for j in t.query_ball_point(p,7.5) if abs(A[j][2]-p[2])<3.5]
+        if len(idx)<3: continue
+        v=A[idx]-p; a=np.sort(np.arctan2(v[:,1],v[:,0])); g=np.degrees(np.diff(np.r_[a,a[0]+2*np.pi]).max())
+        if g>(190 if len(idx)==3 else 150): continue
+        best.append([*p,len(idx),cl,np.hypot(v[:,0],v[:,1]).mean(),g,len(tk.query_ball_point(p,7.5)) if tk else 0])
+    best.sort(key=lambda b:(-b[3],b[6])); out=[]
+    for b in best:
+        if all(np.linalg.norm(np.subtract(b[:3],o[:3]))>8 for o in out): out.append(b)
+        if len(out)==4: break
+    return [[round(float(v),1) for v in b] for b in out]
 def one(a):
     p,src=a
     try:
@@ -66,7 +92,7 @@ def one(a):
         for mid,half in M.bilayers(h,up,S.shape(meta)=='double' if src!='sim' else False):
             tm={c for c in set(cid) if (lambda z:len(z) and min(z)<mid-8 and max(z)>mid+8)([dict(prot[i][1])['CA'][2] for i in ca if cid[i]==c])}
             s=S.symmetry(prot,mid,cid,tm) if len(tm)>1 else None
-            r.append({'col':columns(prot,cid,mid,half),'axis':[round(float(v),2) for v in s[0]]+[s[1]] if s else None,'half':round(float(half),1)})
+            r.append({'acid':acids(prot,cid,mid,half),'col':columns(prot,cid,mid,half),'axis':[round(float(v),2) for v in s[0]]+[s[1]] if s else None,'half':round(float(half),1)})
         return p,r
     except Exception as e: return p,{'err':'%s %s'%(type(e).__name__,str(e)[:90])}
 if __name__=='__main__':
