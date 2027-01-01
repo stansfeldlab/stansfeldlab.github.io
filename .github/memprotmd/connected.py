@@ -29,7 +29,7 @@ CORE = 9.0       # Å in from each side of the membrane: beyond it every lumen i
 STRETCH = 3.0    # Å
 POLAR = 0.5
 JOINED = 5.0     # Å: a lumen this near the way through is part of it
-MANY, SMALL = 8, 185     # subunits, and residues in each
+MANY, SMALL = 8, 175     # subunits, and residues in each
 LOWEST = -1.7    # Å, the least radius followed: closed gates are passed
 
 

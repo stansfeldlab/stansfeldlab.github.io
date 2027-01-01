@@ -57,8 +57,37 @@ def units(names, ca, chain):
     for r in runs:
         q, n = [names[i] for i in r], len(r)
         p = next((p for p in range(20, n // 2 + 1) if n % p == 0 and q[:n - p] == q[p:]), n)
-        out += [r[i:i + p] for i in range(0, n, p)]
+        out += [r[i:i + p] for i in range(0, n, p)] if p < n else repeats(r, names, ca)
     return [u for u in out if len(u) > 15]
+
+
+def repeats(run, names, ca):
+    """RUN cut where copies that are not quite the same length follow on from one another, as the c subunits of a rotor do in
+    files without chain names. Only breaks in the chain are looked at; a break inside each copy, a missing loop, is no cut."""
+    parts = [[run[0]]]
+    for a, b in zip(run, run[1:]):
+        if np.linalg.norm(ca[b] - ca[a]) > 4.5:
+            parts.append([])
+        parts[-1].append(b)
+    if not 2 < len(parts) < 400:
+        return [run]
+    q, like = [[names[i] for i in p] for p in parts], [set() for _ in parts]
+    for i, a in enumerate(q):
+        for j in range(i):
+            b = q[j]
+            if min(len(a), len(b)) > 30 and abs(len(a) - len(b)) < 12:
+                same = sum(m.size for m in difflib.SequenceMatcher(None, a, b, autojunk=False).get_matching_blocks() if m.size > 3)
+                if same > 0.6 * min(len(a), len(b)):
+                    like[i].add(j)
+                    like[j].add(i)
+    out = [list(parts[0])]
+    for i in range(1, len(parts)):
+        on = any(j and j - 1 in like[i - 1] for j in like[i])      # the one before it is repeated too: the same chain going on
+        new = i - 1 in like[i] or (not on if like[i] else len(like[i - 1]) > 2)
+        if new:
+            out.append([])
+        out[-1] += parts[i]
+    return out
 
 
 def onto(a, b):
