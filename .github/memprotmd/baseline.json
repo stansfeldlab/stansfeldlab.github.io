@@ -62526,6 +62526,110 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "4d65": {
+  "ref": {
+   "title": "Structure of porin Omp-Pst2 from P. stuartii; the asymmetric unit contains a dimer of trimers.",
+   "first_published": "2016-03-09",
+   "keywords": [
+    "TRANSPORT PROTEIN",
+    "STERIC-ZIPPER",
+    "BACTERIAL JUNCTION",
+    "DIMER OF TRIMERS"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Nasrallah, C.",
+    "Colletier, J.P."
+   ],
+   "resolution": 2.2,
+   "entities": [
+    {
+     "chains": "A,B,C,D,E,F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "E3U905",
+       "key": "UniProt|E3U905"
+      }
+     ],
+     "type": "Protein",
+     "description": "PORIN 2"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "LDA",
+     "description": "LAURYL DIMETHYLAMINE-N-OXIDE"
+    },
+    {
+     "ligand_id": "FTT",
+     "description": "3-HYDROXY-TETRADECANOIC ACID"
+    },
+    {
+     "ligand_id": "MYR",
+     "description": "MYRISTIC ACID"
+    },
+    {
+     "ligand_id": "SO4",
+     "description": "SULFATE ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "Porin self-association enables cell-to-cell contact inProvidencia stuartiifloating communities.",
+    "journal": "Proc. Natl. Acad. Sci. U.S.A.",
+    "DOI": "10.1073/pnas.1714582115",
+    "year": "2018"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "B"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "C"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 16,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 16,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 16,
+    "source": "screen"
+   }
+  ],
+  "added": "2027-01-01",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "5d0y": {
   "ref": {
    "title": "Substrate bound S-component of folate ECF transporter",
