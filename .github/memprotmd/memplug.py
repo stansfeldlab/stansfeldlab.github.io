@@ -275,7 +275,7 @@ def make(text, cif, double=False, channel=False, way=True, needs=False, rotor=Fa
         for f in out['lumens'][-1]:
             f.update({'ways': [[[*w[:2], round(w[2] + float(mid), 2), *w[3:]] for w in way] for way in f['ways']]} if 'ways' in f else {})
         # the lipids inside them, to pick out in 3D; large files number their lipids round again, and then they cannot be
-        inside = [tags[m] for f in found if f['is'] != 'narrow' for m in f['held']]
+        inside = [tags[m] for f in found if f['is'] != 'narrow' and (not middle or f.get('ring_')) for m in f['held']]
         out.setdefault('inside', []).extend([n, int(i)] for n, i in inside if tags.count((n, i)) == 1 and i.isdigit())
         if way:
             tm = {str(n) for n, (_, x) in enumerate(sets) if (x[:, 2] < mid - 8).any() and (x[:, 2] > mid + 8).any()}
