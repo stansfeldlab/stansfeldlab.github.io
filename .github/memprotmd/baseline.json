@@ -45828,6 +45828,68 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "2mhl": {
+  "ref": {
+   "title": "NMR solution Structure of the E.coli Outer Membrane Protein W",
+   "first_published": "2014-08-06",
+   "keywords": [
+    "integral membrane protein",
+    "beta barrel",
+    "outer membrane protein",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "SOLUTION NMR",
+   "primary_authors": [
+    "Horst, R.",
+    "Stanczak, P.",
+    "Wuthrich, K."
+   ],
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "B1XBK5",
+       "key": "UniProt|B1XBK5"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane protein W"
+    }
+   ],
+   "primary_citation": {
+    "title": "NMR Polypeptide Backbone Conformation of the E. coli Outer Membrane Protein W.",
+    "journal": "Structure",
+    "DOI": "10.1016/j.str.2014.05.016",
+    "year": "2014"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 8,
+    "source": "screen"
+   }
+  ],
+  "added": "2027-01-01",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "2muz": {
   "ref": {
    "title": "ssNMR structure of a designed rocker protein",
