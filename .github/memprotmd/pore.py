@@ -162,10 +162,10 @@ def widest(prot, prot_el, lip, lip_el, half, axis=None, reach=8.0, lowest=LOWEST
     rad = np.array([RADIUS.get(e, 1.85) for e in list(prot_el) + list(np.asarray(lip_el)[keep])])
     c = np.full(mask.shape, -9.0)
     c[tuple(P.T)] = clearance(pts, xyz, rad)
-    def refined(path):
-        """Between grid points: each point moves in the plane, by less than a step, to where it has most room."""
+    def refined(path, sizes=(0.2, 0.2, 0.1, 0.1, 0.05)):
+        """Between grid points: each point moves in the plane to where it has most room."""
         at = np.c_[gx[path[:, 0]], gy[path[:, 1]], gz[path[:, 2]]]
-        for size in (0.2, 0.2, 0.1, 0.1, 0.05):
+        for size in sizes:
             shift = np.array([(x, y, 0) for x in (-size, 0, size) for y in (-size, 0, size)])
             room = clearance((at[:, None] + shift).reshape(-1, 3), xyz, rad).reshape(-1, 9)
             at, r = at + shift[room.argmax(1)], room.max(1)
@@ -176,9 +176,10 @@ def widest(prot, prot_el, lip, lip_el, half, axis=None, reach=8.0, lowest=LOWEST
         other = how()
         if other is None:
             continue
-        to, room = refined(other)
-        if path is None or room.min() >= max(WATER, r.min() + 0.4):
-            path, xyzp, r = other, to, room
+        for sizes in ((0.2, 0.2, 0.1, 0.1, 0.05), (0.35,) * 3 + (0.15,) * 3 + (0.06,) * 3):
+            to, room = refined(other, sizes)
+            if path is None or room.min() >= max(WATER, r.min() + 0.4):
+                path, xyzp, r = other, to, room
     if path is None:
         return None
     k = int(np.argmin(r))

@@ -270,6 +270,8 @@ def make(text, cif, double=False, channel=False, way=True, needs=False):
         packed = bool(main) and main['by'] == 'ring'
         wide = {k: packed or r >= lumen.PLUG and lumen.chance(r, core) >= lumen.SURE for k, (r, core) in sizes.items()}
         tm = {str(n) for n, (_, x) in enumerate(sets) if (x[:, 2] < mid - 8).any() and (x[:, 2] > mid + 8).any()}
+        if channel == 'subunit' and max((crossings(x[:, 2] - mid) for n, (_, x) in enumerate(sets) if str(n) in tm), default=0) < 4:
+            channel = True                 # too few helices or strands in any chain for a pore of its own
         begins = first_modelled(cid, num, same, tm)
         if begins and any(f['is'] != 'narrow' for f in found):
             out['begins'] = begins[0]
@@ -324,6 +326,12 @@ def polar(w, prot, mid, half):
     xyz, element = connected.atoms(prot, mid)
     way = np.array(w['way'])
     return connected.polar(way[:, :3] - (0, 0, mid), way[:, 3], xyz, element, half)
+
+
+def crossings(z):
+    """How many times a chain goes from one side of the membrane's middle to the other."""
+    side = np.sign(z[np.abs(z) > 8])
+    return int((side[1:] != side[:-1]).sum())
 
 
 def first_modelled(cid, num, same, tm):

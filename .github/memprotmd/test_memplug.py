@@ -12,6 +12,7 @@ import lumen as L  # noqa: E402
 import dewet as D  # noqa: E402
 import memplug as M  # noqa: E402
 import snapshot as S  # noqa: E402
+import snapshot as S  # noqa: E402
 
 
 def ring(name, radius=11.0, helices=10):
@@ -86,6 +87,14 @@ class T(unittest.TestCase):
         turned = [(r, [(n, (x[0] * 0.45, x[1] * 0.45, x[2]) if n == 'O' and abs(x[2] - 5) < 5 else x) for n, x in a]) for r, a in prot]
         self.assertEqual(C.through(prot, chain, 0.0, 20.0)['is'], 'plug')
         self.assertEqual(C.through(turned, chain, 0.0, 20.0)['is'], 'pore')
+
+    def test_words_in_a_title_do_not_move_a_pore(self):
+        ref = lambda t: {'title': t, 'entities': []}      # noqa: E731
+        self.assertIs(S.is_channel(ref('The GLIC pentameric ligand-gated ion channel crystallized in acetate buffer')), True)
+        self.assertIs(S.is_channel(ref('Potassium channel KcsA-Fab with tetrahexylammonium')), True)
+        self.assertIs(S.is_channel(ref('Influenza A M2 proton channel')), True)
+        self.assertEqual(S.is_channel(ref('Helicobacter pylori urea channel')), 'subunit')
+        self.assertEqual(S.is_channel(ref('The pore of ammonia channels')), 'subunit')
 
     def test_a_cofactor_fills_its_space(self):
         prot, chain = ring('LEU')
