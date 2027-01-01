@@ -57,7 +57,7 @@ def enclosed(prot, gx, gy, z):
 LOWEST = -1.0            # Å: how far atoms may overlap the middle of a shut path before it counts as no path
 
 
-WATER = 1.4              # Å, its radius
+WATER = 1.15             # Å: the radius of a pore that one water fits through
 SIDEWAYS = 4.0           # how much dearer a step in the plane is than one up, for its length
 
 
@@ -162,23 +162,25 @@ def widest(prot, prot_el, lip, lip_el, half, axis=None, reach=8.0, lowest=LOWEST
     rad = np.array([RADIUS.get(e, 1.85) for e in list(prot_el) + list(np.asarray(lip_el)[keep])])
     c = np.full(mask.shape, -9.0)
     c[tuple(P.T)] = clearance(pts, xyz, rad)
-    path, least = None, lowest
+    def refined(path):
+        """Between grid points: each point moves in the plane, by less than a step, to where it has most room."""
+        at = np.c_[gx[path[:, 0]], gy[path[:, 1]], gz[path[:, 2]]]
+        for size in (0.2, 0.2, 0.1, 0.1, 0.05):
+            shift = np.array([(x, y, 0) for x in (-size, 0, size) for y in (-size, 0, size)])
+            room = clearance((at[:, None] + shift).reshape(-1, 3), xyz, rad).reshape(-1, 9)
+            at, r = at + shift[room.argmax(1)], room.max(1)
+        return at, r
+
+    path = None
     for how in (lambda: climb(c, lowest, 2), lambda: climb(c, lowest), lambda: anyhow(c, lowest)):
         other = how()
-        if other is not None and (path is None or c[tuple(other.T)].min() >= max(WATER - STEP / 2, least + 0.4)):
-            path, least = other, c[tuple(other.T)].min()
-        if least >= WATER - STEP / 2:
-            break
+        if other is None:
+            continue
+        to, room = refined(other)
+        if path is None or room.min() >= max(WATER, r.min() + 0.4):
+            path, xyzp, r = other, to, room
     if path is None:
         return None
-    xyzp = np.c_[gx[path[:, 0]], gy[path[:, 1]], gz[path[:, 2]]]
-    r = c[tuple(path.T)]
-    # between grid points: each point moves in the plane to where it has most room
-    for size in (0.2, 0.1, 0.05):
-        shift = np.array([(x, y, 0) for x in (-size, 0, size) for y in (-size, 0, size)])
-        room = clearance((xyzp[:, None] + shift).reshape(-1, 3), xyz, rad).reshape(-1, 9)
-        best = room.argmax(1)
-        xyzp, r = xyzp + shift[best], room.max(1)
     k = int(np.argmin(r))
     prof = [float(r[path[:, 2] == z].min()) if (path[:, 2] == z).any() else None for z in range(len(gz))]
     return {'min': float(r[k]), 'at': xyzp[k].tolist(), 'z': gz.round(2).tolist(), 'r': prof, 'path': xyzp.round(1).tolist(), 'room': r.round(2).tolist()}
