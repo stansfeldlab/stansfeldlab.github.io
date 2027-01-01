@@ -2878,7 +2878,7 @@
       });
     }
     if (MOL.plug && MOL.plugData && !s.rcsb && !MOL.site && (MOL.plugData.inside || []).length)
-      kids.push({ kind: 'component', params: { selector: MOL.plugData.inside.map(function (q) { return { label_comp_id: q[0], auth_seq_id: q[1] }; }) }, children: [{ kind: 'representation', params: { type: 'ball_and_stick' }, children: [{ kind: 'color', params: { color: '#8c2d3a' } }] }] });
+      kids.push({ kind: 'component', params: { selector: MOL.plugData.inside.reduce(function (a, q) { return a.concat([q[0]].concat(q[0].length > 3 ? q[0].slice(0, 3) : []).map(function (n) { return { label_comp_id: n, auth_seq_id: q[1] }; })); }, []) }, children: [{ kind: 'representation', params: { type: 'ball_and_stick' }, children: [{ kind: 'color', params: { color: '#8c2d3a' } }] }] });
     var top = [{ kind: 'canvas', params: { background_color: '#ffffff' } },
       { kind: 'download', params: { url: s.url }, children: [{ kind: 'parse', params: { format: s.format }, children: [{ kind: 'structure', params: { type: 'model' }, children: kids }] }] }];
     top = top.concat(poreScene());
