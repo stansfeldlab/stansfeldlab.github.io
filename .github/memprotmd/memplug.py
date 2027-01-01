@@ -46,7 +46,7 @@ VERSION = 6      # 6: plug or pore from the connected way through (connected.py)
 SIM = 'memprotmd/dppc/structures/web_vis.pdb'
 CIF = 'https://files.rcsb.org/download/%s.cif.gz'
 WATER = 1.4      # Å, its radius
-BESIDE = 27.0    # Å from the way through
+REACH = 2.5, 40.0        # Å: how far a missing start can go for each residue of it, and at most
 FIT = 3.0        # Å: median distance of the model's CA atoms from the deposited assembly's, laid on it
 COVER = 0.8      # of a model's residues must have the deposited protein within 6 Å, or some copies would lack their cofactors
 # by the names the PDB gives them; the quinones that move in and out of the membrane are not among them
@@ -342,11 +342,10 @@ def first_modelled(cid, num, same, tm):
 
 
 def missing(begins, prot, way, mid, half):
-    """Do the subunits start beside the way through, so that what is missing may line it?"""
+    """Do the subunits start at the membrane and near enough to the way through for what is missing to line it?"""
     at = np.array([dict(prot[i][1])['CA'] for i in begins[1]]) - (0, 0, mid)
     near = way[np.abs(way[None, :, 2] - at[:, None, 2]).argmin(1)]
-    print('RR B', begins[0], at[:3].round().tolist(), np.hypot(*(at - near)[:, :2].T).round().tolist())
-    return bool(np.median(np.hypot(*(at - near)[:, :2].T)) < BESIDE and np.median(np.abs(at[:, 2])) < half + 8)
+    return bool(np.median(np.hypot(*(at - near)[:, :2].T)) < min(REACH[0] * (begins[0] - 1), REACH[1]) and np.median(np.abs(at[:, 2])) < half + 8)
 
 
 def cofactors(site, pid):

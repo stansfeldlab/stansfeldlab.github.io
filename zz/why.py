@@ -22,3 +22,8 @@ for p in open('zz/ids.txt').read().strip().split(','):
             m=C.through(prot,cid,mid,half)
             print('RR W|%s|%s|half %.0f|main %s|%s'%(p[-4:],'sim' if sim else 'ccd2md',half,m and (m['is'],m['by'],m['polar']),json.dumps(rows)),flush=True)
     except Exception as e: print('RR W|%s|%r'%(p[-4:],e))
+import difflib
+p='pdb_00006zit'; t=S.get(S.BUCKET+p+'/'+M.SIM).decode(); prot,named,lip,h,up,_=M.read(t)
+ca=[i for i,(_,x) in enumerate(prot) if 'CA' in dict(x)]
+g=L.units([prot[i][0] for i in ca],np.array([dict(prot[i][1])['CA'] for i in ca]),[named[i] for i in ca])
+for u in g: print('RR S|',len(u),''.join(S.ONE[prot[ca[k]][0]] for k in u)[:260])
