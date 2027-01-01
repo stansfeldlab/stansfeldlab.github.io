@@ -270,6 +270,8 @@ def make(text, cif, double=False, channel=False, way=True, needs=False):
         packed = bool(main) and main['by'] == 'ring'
         wide = {k: packed or r >= lumen.PLUG and lumen.chance(r, core) >= lumen.SURE for k, (r, core) in sizes.items()}
         tm = {str(n) for n, (_, x) in enumerate(sets) if (x[:, 2] < mid - 8).any() and (x[:, 2] > mid + 8).any()}
+        global fitted_
+        fitted_ = (fitted, laid and laid[3], [(c[0], c[2][0], len(c[2])) for c in chains][:8] if cif else None)
         begins = first_modelled(cid, num, same, tm)
         if begins and any(f['is'] != 'narrow' for f in found):
             out['begins'] = begins[0]
@@ -336,6 +338,7 @@ def first_modelled(cid, num, same, tm):
     kinds = collections.defaultdict(list)
     for c, v in start.items():
         kinds[same[c]].append(v)
+    print('RR K', fitted_, len(tm), {k: sorted(v)[:6] for k, v in kinds.items()})
     kinds = [v for v in kinds.values() if len(v) >= 5]
     first = min(kinds, key=min, default=None)         # a chain in pieces starts with its first
     return (min(first)[0], [i for _, i in first]) if first and 10 < min(first)[0] <= 60 else None
