@@ -63018,6 +63018,84 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "4x1h": {
+  "ref": {
+   "title": "Opsin/G(alpha) peptide complex stabilized by nonyl-glucoside",
+   "first_published": "2015-11-04",
+   "keywords": [
+    "rhodopsin",
+    "GPCR",
+    "membrane protein",
+    "SIGNALING PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Blankenship, E.",
+    "Lodowski, D.T."
+   ],
+   "resolution": 2.29,
+   "entities": [
+    {
+     "chains": "C",
+     "refs": [],
+     "type": "Protein",
+     "description": "C-terminal derived peptide of guanine nucleotide-binding protein G(t) subunit alpha-1"
+    },
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P02699",
+       "key": "UniProt|P02699"
+      }
+     ],
+     "type": "Protein",
+     "description": "Rhodopsin"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "BNG",
+     "description": "nonyl beta-D-glucopyranoside"
+    },
+    {
+     "ligand_id": "PLM",
+     "description": "PALMITIC ACID"
+    }
+   ],
+   "primary_citation": {
+    "title": "The High-Resolution Structure of Activated Opsin Reveals a Conserved Solvent Network in the Transmembrane Region Essential for Activation.",
+    "journal": "Structure",
+    "DOI": "10.1016/j.str.2015.09.015",
+    "year": "2015"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 7,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2027-01-01",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "5bun": {
   "ref": {
    "title": "Crystal structure of an antigenic outer membrane protein ST50 from Salmonella Typhi",
