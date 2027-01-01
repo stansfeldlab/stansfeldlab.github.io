@@ -139,31 +139,6 @@ def alike(a, b):
     return bool(both) and np.median([np.hypot(a[k][0] - b[k][0], a[k][1] - b[k][1]) - max(2, 0.8 * max(b[k][2], 0)) for k in both]) < 3
 
 
-def arms(room, least, span):
-    """The separate ways up through one space, widest first: [(grid points, room at each)]. One can end short of the space's top
-    or bottom, as where it opens sideways into the membrane, but crosses SPAN heights. What is round one is then left out."""
-    room, n, out = room.copy(), room.shape[2], []
-    x, y = np.meshgrid(np.arange(room.shape[0]), np.arange(room.shape[1]), indexing='ij')
-    for _ in range(6):
-        best = None
-        for short in sorted({0, (n - span) // 2, n - span}):
-            for low in sorted({0, short // 2, short}):
-                part = room[:, :, low:n - short + low]
-                path = pore.climb(part, least - 0.01, 2)
-                if path is None:
-                    path = pore.climb(part, least - 0.01)
-                if path is not None:
-                    r = part[tuple(path.T)]
-                    if best is None or r.mean() > best[1].mean() + 0.5:
-                        best = path + (0, 0, low), r
-        if best is None:
-            break
-        out.append(best)
-        for (i, j, k), r in zip(*best):
-            room[:, :, k][np.hypot(x - i, y - j) * STEP < r + 3] = -9
-    return out
-
-
 def find(xyz, element, names, ca, chain, half):
     """[{height index: (x, y, radius)}], which of them are copies of one another (a number each) and the heights: z from the
     bilayer's centre, HALF phosphates to centre."""
@@ -185,7 +160,7 @@ def find(xyz, element, names, ca, chain, half):
         return [], [], zs
     room = np.full(inside.shape, -9.0)
     room[tuple(where.T)] = pore.clearance(np.c_[gx[where[:, 0]], gy[where[:, 1]], zs[where[:, 2]]], at, np.array([pore.RADIUS.get(e, 1.85) for e in el]))
-    found, taken = [], np.zeros(room.shape, bool)
+    found, taken, ways = [], np.zeros(room.shape, bool), {}
     for least in ROOM:
         lab, _ = ndimage.label(room >= least, np.ones((3, 3, 3)))
         for n, box in enumerate(ndimage.find_objects(lab), 1):
@@ -195,10 +170,18 @@ def find(xyz, element, names, ca, chain, half):
             if taken[box][here].any():
                 continue
             taken[box] |= here
-            # one way up through the space, as a pore is followed, and not the roomiest spot at each height, which can be in
-            # another arm of it; a space that only goes on sideways is no lumen
-            for path, r in arms(np.where(here, room[box], -9.0), least, int(np.ceil(SPAN * len(zs)))):
-                found.append({int(k) + box[2].start: (gx[i + box[0].start], gy[j + box[1].start], float(v)) for (i, j, k), v in zip(path, r)})
+            r, cen = np.where(here, room[box], -9.0), {}
+            for k in range(r.shape[2]):
+                i, j = np.unravel_index(r[:, :, k].argmax(), r.shape[:2])
+                if r[i, j, k] > -9:
+                    cen[k + box[2].start] = (gx[i + box[0].start], gy[j + box[1].start], float(r[i, j, k]))
+            found.append(cen)
+            # the roomiest point at each height can jump from one arm of the space to another, which is no shape to draw. For
+            # the picture alone, follow one way up it, as a pore is followed (pore.climb)
+            path = pore.climb(r, least - 0.01, 2)
+            if path is None:
+                path = pore.climb(r, least - 0.01)
+            ways[len(found) - 1] = path is not None and {int(k) + box[2].start: (gx[i + box[0].start], gy[j + box[1].start], float(r[i, j, k])) for i, j, k in path}
     sets = [([names[i] for i in u], ca[u]) for u in units(names, ca, chain)]
     seen = set()
     for q, x in sets:
@@ -242,7 +225,7 @@ def find(xyz, element, names, ca, chain, half):
             elif kin[there] != kin[own]:
                 old, kept = max(kin[there], kin[own]), min(kin[there], kin[own])
                 kin = [kept if v == old else v for v in kin]
-    return found, kin, zs
+    return found, kin, zs, [ways.get(i) or f for i, f in enumerate(found)]
 
 
 def lining(cen, zs, xyz, owner, names):
@@ -289,7 +272,7 @@ def score(cen, zs, share, half):
 def drawn(cen, zs, share):
     """The lumen as a tube to draw: [x, y, z, radius, lining] at each height, the lining averaged over 4.5 Å."""
     ks = [k for k in sorted(cen) if cen[k][2] > 0]
-    own = {k: sum(SCALE['single'][a] * v for a, v in share[k].items()) / sum(share[k].values()) for k in cen if share[k]}
+    own = {k: sum(SCALE['single'][a] * v for a, v in share[k].items()) / sum(share[k].values()) for k in share if share[k]}
     out = []
     for k in ks:
         near = [own[j] for j in (k - 1, k, k + 1) if j in own]
@@ -346,7 +329,7 @@ def judge(prot, lip, half, chain, solid=(), resolved=(), ligands=(), wet=()):
         element += [e for e, _ in solid]
     has = [i for i, (r, a) in enumerate(prot) if 'CA' in dict(a)]
     ca = np.array([dict(prot[i][1])['CA'] for i in has], float)
-    found, kin, zs = find(xyz, element, [names[i] for i in has], ca, [chain[i] for i in has], half)
+    found, kin, zs, shapes = find(xyz, element, [names[i] for i in has], ca, [chain[i] for i in has], half)
     if len(lip):
         mol, spot = np.array([a[0] for a in lip]), np.array([a[3] for a in lip], float)
         order = np.argsort(mol, kind='stable')
@@ -360,7 +343,7 @@ def judge(prot, lip, half, chain, solid=(), resolved=(), ligands=(), wet=()):
         of = [s for s, m in zip(scores, kin) if m == n and s]
         # a neck that one copy has open is open enough to count for all of them
         kinds[n] = of and verdict(dict({k: float(np.median([s[k] for s in of])) for k in of[0]}, min=max(s['min'] for s in of)))
-    for cen, (wall, share), s, n in zip(found, lined, scores, kin):
+    for cen, (wall, share), s, n, shape in zip(found, lined, scores, kin, shapes):
         kind = kinds[n]
         if not kind or not s:
             continue
@@ -382,7 +365,7 @@ def judge(prot, lip, half, chain, solid=(), resolved=(), ligands=(), wet=()):
                     if within(p, cen, zs, wall).mean() > 0.5:
                         count[name] = count.get(name, 0) + 1
         out.append(dict(s, **{'seen': seen, 'bound': bound, 'wet': wets, 'is': kind, 'at': mid.tolist(), 'lipids': len(held), 'kin': n,
-                              'way': [] if kind == 'narrow' else drawn(cen, zs, share), 'held': held}))
+                              'way': [] if kind == 'narrow' else drawn(shape, zs, share), 'held': held}))
         if kind == 'pore':
             drop.update(held)
         elif kind == 'plug':
