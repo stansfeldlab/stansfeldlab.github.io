@@ -63467,6 +63467,120 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "4j3o": {
+  "ref": {
+   "title": "Crystal structure of the FimD usher traversed by the pilus tip complex assembly composed of FimC:FimF:FimG:FimH",
+   "first_published": "2013-04-10",
+   "keywords": [
+    "beta barrel",
+    "immunglobuline-like fold",
+    "type 1 pilus assembly",
+    "pilus subunit translocation",
+    "adhesion",
+    "D-Mannose-binding",
+    "bacterial outer membrane",
+    "CELL ADHESION-CHAPERONE-MEMBRANE PROTEIN complex"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Geibel, S.",
+    "Waksman, G."
+   ],
+   "resolution": 3.8,
+   "entities": [
+    {
+     "chains": "D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P30130",
+       "key": "UniProt|P30130"
+      }
+     ],
+     "type": "Protein",
+     "description": "Outer membrane usher protein FimD"
+    },
+    {
+     "chains": "F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P08189",
+       "key": "UniProt|P08189"
+      }
+     ],
+     "type": "Protein",
+     "description": "Protein FimF"
+    },
+    {
+     "chains": "C",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P31697",
+       "key": "UniProt|P31697"
+      }
+     ],
+     "type": "Protein",
+     "description": "Chaperone protein FimC"
+    },
+    {
+     "chains": "H",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P08191",
+       "key": "UniProt|P08191"
+      }
+     ],
+     "type": "Protein",
+     "description": "Protein FimH"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P08190",
+       "key": "UniProt|P08190"
+      }
+     ],
+     "type": "Protein",
+     "description": "Protein FimG"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structural and energetic basis of folded-protein transport by the FimD usher.",
+    "journal": "Nature",
+    "DOI": "10.1038/nature12007",
+    "year": "2013"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "D"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "D",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 24,
+    "source": "screen"
+   }
+  ],
+  "added": "2027-01-01",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "4kr8": {
   "ref": {
    "title": "Salmonella typhi OmpF complex with Daunomycin",
