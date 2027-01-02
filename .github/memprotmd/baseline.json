@@ -45765,6 +45765,81 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "2gfp": {
+  "ref": {
+   "title": "Structure of the Multidrug Transporter EmrD from Escherichia coli",
+   "first_published": "2006-05-16",
+   "keywords": [
+    "Membrane Protein; Multidrug Transporter",
+    "Membrane Protein"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Yin, Y.",
+    "He, X.",
+    "Szewczyk, P.",
+    "Nguyen, T.",
+    "Chang, G."
+   ],
+   "resolution": 3.5,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P31442",
+       "key": "UniProt|P31442"
+      }
+     ],
+     "type": "Protein",
+     "description": "Multidrug resistance protein D"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure of the multidrug transporter EmrD from Escherichia coli",
+    "journal": "Science",
+    "DOI": "10.1126/science.1125629",
+    "year": "2006"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "B"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "B",
+    "type": "membrane spanning",
+    "tm_alpha": 11,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2027-01-02",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "2m07": {
   "ref": {
    "title": "NMR structure of OmpX in DPC micelles",
