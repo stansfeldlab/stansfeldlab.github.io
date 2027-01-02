@@ -1,12 +1,10 @@
 import json,sys
 import numpy as np
 from scipy.spatial import cKDTree
-from scipy.sparse.csgraph import connected_components
-from scipy.sparse import coo_matrix
 sys.path.insert(0,'.github/memprotmd')
 import memplug as M, snapshot as S, connected as C
 idx=json.load(open('memprotmd/data/index.json')); pend=set(idx['pending'])
-for p in ['pdb_00001k4c','pdb_00002omf','pdb_00007onl','pdb_000022wn','pdb_000023ii','pdb_00005era']:
+for p in ['pdb_00001k4c','pdb_00002omf','pdb_00007onl','pdb_000022wn','pdb_000023ii','pdb_00005era','pdb_00001j4n','pdb_00003jae']:
     try:
         sim=p not in pend
         if sim: t=S.get(S.BUCKET+p+'/'+M.SIM)
@@ -17,19 +15,23 @@ for p in ['pdb_00001k4c','pdb_00002omf','pdb_00007onl','pdb_000022wn','pdb_00002
         pxyz,pel=C.atoms(prot,mid)
         who=np.array([i for i,_,_,_ in lip]); lxyz=np.array([x for _,_,_,x in lip],float); lxyz[:,2]-=mid
         nl=who.max()+1; tp=cKDTree(pxyz); tl=cKDTree(lxyz)
+        # touching the protein: any heavy atom within 4 A
+        nprot=tp.query_ball_point(lxyz,4.0,return_length=True)
+        touch=np.zeros(nl,bool)
+        np.logical_or.at(touch,who,nprot>0)
         out={}
-        for cut in (4.0,5.0,6.0):
+        for cut in (4.0,5.0):
             pairs=np.array(list(tl.query_pairs(cut)),int)
-            keep=who[pairs[:,0]]!=who[pairs[:,1]]
-            a,b=who[pairs[keep,0]],who[pairs[keep,1]]
-            g=coo_matrix((np.ones(len(a)),(a,b)),shape=(nl,nl))
-            ncomp,cid=connected_components(g+g.T,directed=False)
-            sizes=np.bincount(cid,minlength=ncomp); bulk=cid==sizes.argmax()
-            touch=np.zeros(nl,bool)
-            for j in tp.query_ball_point(lxyz,4.0,return_length=True).nonzero()[0]: touch[who[j]]=True
-            ann=int((touch&bulk).sum()); non=int((~bulk).sum()); nontouch=int((touch&~bulk).sum())
-            out['cut%.0f'%cut]={'ncomp':int(ncomp),'bulk':int(bulk.sum()),'annular':ann,
-                                'non_annular(off bulk)':non,'of those touching protein':nontouch,
-                                'comp sizes':sorted(sizes.tolist(),reverse=True)[:6]}
+            a,b=who[pairs[:,0]],who[pairs[:,1]]
+            k=a!=b; a,b=a[k],b[k]
+            # a lipid is annular if it touches protein AND neighbours a lipid that does not
+            free=~touch
+            nextfree=np.zeros(nl,bool)
+            nextfree[a[free[b]]]=True; nextfree[b[free[a]]]=True
+            ann=touch&nextfree; non=touch&~nextfree
+            # how deep do the non-annular ones sit
+            deep=[int(nprot[who==i].max()) for i in np.flatnonzero(non)]
+            out['cut%.0f'%cut]={'lipids':int(nl),'bulk':int(free.sum()),'annular':int(ann.sum()),
+                'non_annular':int(non.sum()),'their protein contacts':sorted(deep,reverse=True)[:8]}
         print('RR Q|%s|%s'%(p,json.dumps(out)),flush=True)
     except Exception as e: print('RR N|',p,repr(e)[:90],flush=True)
