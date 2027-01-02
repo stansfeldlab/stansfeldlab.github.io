@@ -46050,6 +46050,82 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "2x4m": {
+  "ref": {
+   "title": "Yersinia Pestis Plasminogen Activator Pla",
+   "first_published": "2010-07-28",
+   "keywords": [
+    "OMPTIN",
+    "TRANSMEMBRANE",
+    "ASPARTYL PROTEASE",
+    "CELL OUTER MEMBRANE",
+    "PROTEASE",
+    "HYDROLASE"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Eren, E.",
+    "Murphy, M.",
+    "Goguen, J.",
+    "van den Berg, B."
+   ],
+   "resolution": 2.55,
+   "entities": [
+    {
+     "chains": "A,B,C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P17811",
+       "key": "UniProt|P17811"
+      }
+     ],
+     "type": "Protein",
+     "description": "COAGULASE/FIBRINOLYSIN"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "SO4",
+     "description": "SULFATE ION"
+    },
+    {
+     "ligand_id": "C8E",
+     "description": "(HYDROXYETHYLOXY)TRI(ETHYLOXY)OCTANE"
+    }
+   ],
+   "primary_citation": {
+    "title": "An Active Site Water Network in the Plasminogen Activator Pla from Yersinia Pestis",
+    "journal": "Structure",
+    "DOI": "10.1016/J.STR.2010.03.013",
+    "year": "2010"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "beta",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 0,
+    "tm_beta": 10,
+    "source": "screen"
+   }
+  ],
+  "added": "2027-01-02",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "30bu": {
   "ref": {
    "title": "Cryo-EM structure of ComEC from Neomoorella carbonis",
