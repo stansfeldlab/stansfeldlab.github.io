@@ -15,7 +15,7 @@ for q in ('23ii','1k4c','22wn'):
         else:
             m=json.loads(S.get(S.BUCKET+p+'/'+S.BUILT+'/metadata.json')); t=S.get(S.BUCKET+p+'/'+S.BUILT+'/'+m['viewer']['path'])
         prot,named,lip,h,up,_=M.read(t.decode('utf-8','replace'))
-        mid,half=next(M.bilayers(h,up,False))
+        mid,half=list(M.bilayers(h,up,False))[0]
         xyz,el=C.atoms(prot,mid)
         pts=way[:,:3]-(0,0,mid); room=way[:,3]
         rows=C.facing(pts,room,xyz,el)
