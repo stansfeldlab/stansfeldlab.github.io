@@ -1,37 +1,43 @@
-import json,random,sys,urllib.request,collections
+import json,sys,collections
+import numpy as np
 sys.path.insert(0,'.github/memprotmd')
-import snapshot as S
-from concurrent.futures import ThreadPoolExecutor
-idx=json.load(open('memprotmd/data/index.json')); pend=set(idx['pending']); ids=[r[0] for r in idx['pdb']]
-def head(u):
+import memplug as M, snapshot as S, connected as C
+idx=json.load(open('memprotmd/data/index.json')); pend=set(idx['pending'])
+for q in ('23ii','1k4c','22wn','5era'):
+    p='pdb_0000'+q
     try:
-        r=urllib.request.Request(u,method='HEAD')
-        with urllib.request.urlopen(r,timeout=30) as f: return int(f.headers.get('Content-Length') or 0)
-    except Exception: return 0
-def one(p):
-    base=S.BUCKET+p+'/'
-    root=S.get(base+'metadata.json')
-    if not root: return None
-    root=json.loads(root); tot=collections.Counter(); files=0
-    for name,ref in (root.get('datasets') or {}).items():
-        m=S.get(base+ref['metadata'])
-        if not m: continue
-        m=json.loads(m)
-        fs=m.get('files') or []
-        if fs and isinstance(fs[0],dict) and ('size' in fs[0] or 'bytes' in fs[0]):
-            for f in fs: tot[name]+=int(f.get('size') or f.get('bytes') or 0); files+=1
+        sim=p not in pend
+        if sim: t=S.get(S.BUCKET+p+'/'+M.SIM)
         else:
-            paths=[f if isinstance(f,str) else (f.get('path') or '') for f in fs]
-            with ThreadPoolExecutor(8) as ex:
-                for s in ex.map(head,[base+name+'/'+q for q in paths if q]): tot[name]+=s; files+=1
-    return p,dict(tot),files,('ccd2md' if p in pend else 'sim')
-random.seed(4); sample=random.sample([i for i in ids if i in pend],25)+random.sample([i for i in ids if i not in pend],25)
-with ThreadPoolExecutor(6) as ex:
-    rows=[r for r in ex.map(one,sample) if r]
-by=collections.defaultdict(list)
-for p,t,f,kind in rows:
-    by[kind].append(sum(t.values()))
-    print('RR E|',p,kind,f,{k:round(v/1e6,1) for k,v in t.items()})
-for k,v in by.items():
-    print('RR S|',k,'n',len(v),'mean MB',round(sum(v)/len(v)/1e6,1),'median MB',round(sorted(v)[len(v)//2]/1e6,1))
-print('RR T| pending',len(pend),'simulated',len(ids)-len(pend))
+            m=json.loads(S.get(S.BUCKET+p+'/'+S.BUILT+'/metadata.json')); t=S.get(S.BUCKET+p+'/'+S.BUILT+'/'+m['viewer']['path'])
+        prot,named,lip,h,up,_=M.read(t.decode('utf-8','replace'))
+        ca=[i for i,(_,a) in enumerate(prot) if 'CA' in dict(a)]
+        g=__import__('lumen').units([prot[i][0] for i in ca],np.array([dict(prot[i][1])['CA'] for i in ca]),[named[i] for i in ca])
+        cid=['-1']*len(prot)
+        for n,u in enumerate(g):
+            for k in u: cid[ca[k]]=str(n)
+        for mid,half in M.bilayers(h,up,False):
+            main=C.through(prot,cid,mid,half)
+            if not main: print('RR Z|',q,'no axis path'); continue
+            xyz,el=C.atoms(prot,mid)
+            way=main['way']; room=np.array([1.5]*len(way))
+            rows=C.facing(way,room+2.0,xyz,el)
+            # residues near each height of the path
+            from scipy.spatial import cKDTree
+            tree=cKDTree(xyz)
+            names=[(r,i) for i,(r,a) in enumerate(prot) for _ in a]
+            flat=[(r,dict(a).get('CA')) for r,a in prot]
+            out=[]
+            for (z,n,on),pt in zip(rows,way):
+                near=tree.query_ball_point(pt,7.0)
+                res=collections.Counter()
+                k=0
+                for i,(r,a) in enumerate(prot):
+                    for _ in a:
+                        if k in near: res[r]+=1
+                        k+=1
+                out.append((round(float(z),1),n,on,round(on/max(n,1),2),[x for x,_ in res.most_common(5)]))
+            best=max(range(len(out)),key=lambda i:sum(o[2] for o in out[i:i+4])/max(1,sum(o[1] for o in out[i:i+4])))
+            print('RR Z|',q,'half %.0f'%half,'verdict',main['is'],main['polar'],'| most polar at z=%s'%out[best][0],out[best][4])
+            print('RR P|',q,json.dumps([(o[0],o[3],o[4][:3]) for o in out[::2]]))
+    except Exception as e: print('RR Z|',q,repr(e)[:90])

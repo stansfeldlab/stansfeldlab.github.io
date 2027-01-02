@@ -66,6 +66,51 @@ def lookup(accessions, get):
     return found
 
 
+NAMES_URL = 'https://rest.uniprot.org/uniprotkb/accessions?format=json&fields=accession,protein_name,gene_names&accessions='
+
+
+def names_of(record):
+    """Every name of one UniProtKB record, for the site's search: genes first (with synonyms and locus tags such as
+    Rv1819c), then the recommended, submitted, alternative and short protein names, CD antigens and INNs."""
+    out = []
+
+    def add(x):
+        v = ((x or {}).get('value') or '').strip()
+        if v and v.lower() not in {o.lower() for o in out}:
+            out.append(v)
+    for gene in record.get('genes') or []:
+        add(gene.get('geneName'))
+        for x in (gene.get('synonyms') or []) + (gene.get('orderedLocusNames') or []):
+            add(x)
+    d = record.get('proteinDescription') or {}
+    for n in [d.get('recommendedName')] + (d.get('submissionNames') or []) + (d.get('alternativeNames') or []):
+        add((n or {}).get('fullName'))
+        for x in (n or {}).get('shortNames') or []:
+            add(x)
+    for x in (d.get('cdAntigenNames') or []) + (d.get('innNames') or []):
+        add(x)
+    return '; '.join(out)
+
+
+def lookup_names(accessions, get):
+    """{accession: its names, '; ' between} for every accession in a batch UniProt answers ('' where it has no such
+    record); a batch that fails is asked again next time."""
+    found = {}
+    accessions = sorted(accessions)
+    for i in range(0, len(accessions), 100):
+        batch = accessions[i:i + 100]
+        try:
+            rows = json.loads(get(NAMES_URL + ','.join(batch)))['results']
+            got = {a: names_of(r) for r in rows for a in [r.get('primaryAccession')] + (r.get('secondaryAccessions') or []) if a in batch}
+        except (RuntimeError, ValueError, TypeError, AttributeError, KeyError) as e:
+            print('UniProt names failed for a batch, will retry next run:', e)
+            continue
+        if got:
+            found.update({a: got.get(a, '') for a in batch})
+        time.sleep(0.3)
+    return found
+
+
 def groups_of(kind, proteins, eukaryote=False):
     """The groups of an entry from its fold ('alpha', 'beta', ...) and the letters of its membrane chains' proteins."""
     known = [p for p in proteins if p is not None]
