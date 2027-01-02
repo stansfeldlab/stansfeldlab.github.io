@@ -1,0 +1,17 @@
+name: zz look
+on:
+  push:
+    branches: [pictures-check]
+permissions:
+  contents: read
+jobs:
+  c:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: |
+          (python3 -m http.server 8765 >/dev/null 2>&1 &)
+          mkdir w; cp zz/shots.mjs w/; cd w; npm init -y >/dev/null; npm install --ignore-scripts playwright-core@1.57.0 >/dev/null; node shots.mjs
