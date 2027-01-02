@@ -4,7 +4,7 @@ const a = src.indexOf('  function lipidClasses(');
 const b = src.indexOf('  function classesOf(');
 const helpers = `
 var AA = ' ALA ARG ASN ASP CYS GLN GLU GLY HIS HSD HSE HSP ILE LEU LYS MET PHE PRO SER THR TRP TYR VAL ';
-var LIP_CUT = [0.20, 0.65];
+var LIP_NEAR = 4.0;
 function lipidNames(name, list) {
   var n = String(name).toUpperCase(), s3 = n.slice(0,3), out=[n];
   var clash = (list||[]).some(function(o){o=String(o).toUpperCase(); return o!==n && o.slice(0,3)===s3;});
