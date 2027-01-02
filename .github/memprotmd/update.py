@@ -202,7 +202,7 @@ def membrane_chains(ref):
     return {c.get('chainID') for c in (ref or {}).get('sim_chains_meta') or [] if c.get('tm') in IN_MEMBRANE}
 
 
-def rcsb_lookup(refs, pids):
+def rcsb_lookup(refs, pids, fetch=get):
     """Source organisms and UniProt protein names for each entry, from the RCSB PDB.
 
     Returns {pdb: {"o": [[scientific name, NCBI taxonomy id, domain], ...], "u": {accession: name},
@@ -213,16 +213,16 @@ def rcsb_lookup(refs, pids):
     """
     out = {}
     for i in range(0, len(pids), 100):
-        batch = [p.upper() for p in pids[i:i + 100]]
+        batch = {short_id(p): p for p in pids[i:i + 100]}   # Oxford lists some entries under their extended ID
         try:
-            r = json.loads(get(RCSB_GQL, json.dumps({'query': ORG_QUERY, 'variables': {'ids': batch}}).encode()))
+            r = json.loads(fetch(RCSB_GQL, json.dumps({'query': ORG_QUERY, 'variables': {'ids': [c.upper() for c in batch]}}).encode()))
         except (RuntimeError, ValueError) as e:
             print('RCSB lookup failed for a batch, will retry next run:', e)
             continue
         for e in (r.get('data') or {}).get('entries') or []:
             if not e or not e.get('rcsb_id'):
                 continue
-            pid = e['rcsb_id'].lower()
+            pid = batch.get(short_id(e['rcsb_id']), e['rcsb_id'].lower())
             tm = membrane_chains(refs.get(pid))
             ents = e.get('polymer_entities') or []
             chosen = [x for x in ents if tm & set((x.get('rcsb_polymer_entity_container_identifiers') or {}).get('auth_asym_ids') or [])] or ents
@@ -246,14 +246,17 @@ def rcsb_lookup(refs, pids):
                     if an.get('type') == 'Pfam' and an.get('annotation_id'):
                         pf[an['annotation_id']] = an.get('name') or an['annotation_id']
             out[pid] = {'o': list(seen.values()), 'u': uni, 'um': um, 'pf': pf}
-        for pid in batch:
-            out.setdefault(pid.lower(), {'o': [], 'u': {}, 'um': [], 'pf': {}})   # obsolete or unreleased in the PDB
+        for pid in batch.values():
+            out.setdefault(pid, {'o': [], 'u': {}, 'um': [], 'pf': {}})   # obsolete or unreleased in the PDB
     return out
 
 
 def short_id(pid):
-    """The four-character code of an extended ID that has one (pdb_000010ac -> 10ac), which the RCSB PDB looks entries up by."""
-    return pdb_alias(pid) if str(pid).startswith('pdb_') else str(pid).lower()
+    """The four-character code of an extended ID that has one (pdb_000010ac -> 10ac), which the RCSB PDB looks entries up
+    by; an ID too long for one stays as it is."""
+    pid = str(pid).lower()
+    code = pdb_alias(pid) if pid.startswith('pdb_') else pid
+    return code if len(code) == 4 else pid
 
 
 def resolution_lookup(pids, fetch=get):
@@ -1116,7 +1119,11 @@ def main(site, dry):
           % ('could not list' if molstar is None else len(molstar), len(no_t)))
 
     # organisms and UniProt names from the RCSB PDB: looked up once per entry and kept in rcsb.json
-    missing = sorted(p for p in ref_by if 'pf' not in (rcsb.get(p) or {}))
+    # entries under an extended ID that have nothing are asked for again: until January 2027 they were asked for by that ID
+    def unasked(p):
+        v = rcsb.get(p) or {}
+        return 'pf' not in v or (p != short_id(p) and not (v.get('o') or v.get('um')))
+    missing = sorted(p for p in ref_by if unasked(p))
     if missing:
         found = rcsb_lookup(ref_by, missing)
         for p, v in found.items():
