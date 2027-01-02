@@ -7,7 +7,8 @@ idx=json.load(open('memprotmd/data/index.json')); pend=set(idx['pending'])
 # rays: 24 round, at three elevations
 DIRS=np.array([[np.cos(a)*np.cos(e),np.sin(a)*np.cos(e),np.sin(e)]
                for e in (-0.5,0.0,0.5) for a in np.arange(24)*2*np.pi/24])
-def look(pt,rr,xyz,el,tree,reach=13.0):
+def look(pt,rr,xyz,el,tree):
+    reach=max(13.0,2.5*rr+7.0)
     near=np.array(tree.query_ball_point(pt,reach+3),int)
     if len(near)<3: return 0,0,0
     v=xyz[near]-pt
@@ -15,7 +16,7 @@ def look(pt,rr,xyz,el,tree,reach=13.0):
     proj=v@DIRS.T                      # how far along each ray
     perp=np.sqrt(np.maximum((v**2).sum(1)[:,None]-proj**2,0))
     for k in range(DIRS.shape[0]):
-        ok=(proj[:,k]>max(rr,1.0))&(proj[:,k]<reach)&(perp[:,k]<2.2)
+        ok=(proj[:,k]>max(rr,1.0))&(proj[:,k]<reach)&(perp[:,k]<max(2.2,0.18*rr))
         if ok.any():
             j=near[np.flatnonzero(ok)[np.argmin(proj[ok,k])]]
             hit+=1; seen+=1; pol+= el[j] in ('O','N')
