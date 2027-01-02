@@ -60055,6 +60055,137 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "3puz": {
+  "ref": {
+   "title": "Crystal Structure of a pre-translocation state MBP-Maltose transporter complex bound to AMP-PNP",
+   "first_published": "2011-05-18",
+   "keywords": [
+    "ATP Binding Cassette",
+    "Nucleotide Binding Domain",
+    "Substrate Binding Protein",
+    "ABC Transporter",
+    "importer",
+    "ATPase",
+    "ATP binding",
+    "Maltodextrin binding",
+    "transmembrane integral membrane",
+    "TRANSPORT PROTEIN",
+    "MEMBRANE PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Oldham, M.L.",
+    "Chen, J."
+   ],
+   "resolution": 2.9,
+   "entities": [
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P68187",
+       "key": "UniProt|P68187"
+      }
+     ],
+     "type": "Protein",
+     "description": "Fused maltose transport subunit, ATP-binding component of ABC superfamily; regulatory protein"
+    },
+    {
+     "chains": "G",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P68183",
+       "key": "UniProt|P68183"
+      }
+     ],
+     "type": "Protein",
+     "description": "Maltose transporter subunit; membrane component of ABC superfamily"
+    },
+    {
+     "chains": "F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P02916",
+       "key": "UniProt|P02916"
+      }
+     ],
+     "type": "Protein",
+     "description": "Maltose transporter subunit; membrane component of ABC superfamily"
+    },
+    {
+     "chains": "E",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P0AEX9",
+       "key": "UniProt|P0AEX9"
+      }
+     ],
+     "type": "Protein",
+     "description": "Maltose transporter subunit; periplasmic-binding component of ABC superfamily"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "ANP",
+     "description": "PHOSPHOAMINOPHOSPHONIC ACID-ADENYLATE ESTER"
+    },
+    {
+     "ligand_id": "MG",
+     "description": "MAGNESIUM ION"
+    },
+    {
+     "ligand_id": "PGV",
+     "description": "(1R)-2-{[{[(2S)-2,3-DIHYDROXYPROPYL]OXY}(HYDROXY)PHOSPHORYL]OXY}-1-[(PALMITOYLOXY)METHYL]ETHYL (11E)-OCTADEC-11-ENOATE"
+    }
+   ],
+   "primary_citation": {
+    "title": "Crystal structure of the maltose transporter in a pretranslocation intermediate state.",
+    "journal": "Science",
+    "DOI": "10.1126/science.1200767",
+    "year": "2011"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "F"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "G"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "F",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "G",
+    "type": "membrane spanning",
+    "tm_alpha": 6,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2027-01-02",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "3v3c": {
   "ref": {
    "title": "Crystal Structure of Chloroplast ATP synthase c-ring from Pisum sativum",
