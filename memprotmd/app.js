@@ -2110,7 +2110,10 @@
   var CHAIN_COLS = ['#1f499e', '#c8003f', '#0f8b7a', '#d48a00', '#6b4fbb', '#2f86c9', '#b5476b', '#5a7d1a'];
   var MOL_COLOR = [['Structure', null], ['Subunit', 'subunit'], ['Lipids', 'lipids'], ['Head groups', 'head'], ['Tails', 'tail'], ['Solvent', 'solvent'], ['Upper leaflet', 'upper'], ['Lower leaflet', 'lower'], ['Hydrophobicity', 'hydropathy'], ['Charge', 'charge']];
   var MOL_STYLE = ['Cartoon', 'Surface'];
-  var MOL_MEM = ['Phosphates', 'Lipids', 'Hidden'];
+  var MOL_MEM = ['Phosphates', 'Lipids', 'Class', 'Hidden'];
+  /* bulk bilayer, annular (against the protein's outside) and non-annular (wrapped in protein): from how much
+     protein, rather than lipid, lies around each lipid's most buried atom. Okabe-Ito, colour-blind safe. */
+  var LIP_CLASS = [['Bulk bilayer', '#a7afbf'], ['Annular', '#0072b2'], ['Non-annular', '#d55e00']];
   /* systems in the PDB-first layout (tools/memprotmd-layout), each with a slim Mol* file named in its
      metadata.json ("viewer"). Only validated datasets are offered, or staged ones when CFG.previewDatasets is set. */
   var MOL_SYS = [['MemPrO', 'mempro'], ['MemPrOD', 'memprod'], ['DPPC', 'ccd2md/dppc'], ['Physiological', 'ccd2md/physiological']];
@@ -2205,6 +2208,69 @@
     return { ends: end, between: (end[0] + end[1]) / 2, right: Math.max.apply(null, px), front: Math.min.apply(null, ly) - 5, up: up, lo: lo, mid: (lo + up) / 2, cx: mean(px), cy: mean(py), by: by,
       top: Math.max(up, Math.max.apply(null, pz)), bottom: Math.min(lo, Math.min.apply(null, pz)) };
   }
+  /* Each lipid as bulk bilayer, annular or non-annular, from contacts alone. A lipid touches the protein if any
+     heavy atom of it lies within 4 Å of one. Those that do are annular when they also neighbour a lipid that is
+     free of the protein — the first shell around it — and non-annular when they can only reach the bilayer through
+     other protein-bound lipids, which is what a lipid in a protein site looks like. At 5 Å the shell reaches past
+     the buried lipids and the third class empties, so both cutoffs stay at 4 Å.
+     Returns { sel: [selector, ...] per class, n: [count, ...] } or null. */
+  var LIP_NEAR = 4.0;
+  function lipidClasses(t, lipids) {
+    var want = {}, CELL = LIP_NEAR, at = [], key = [], pg = {}, lg = {}, seq = {}, order = [];
+    (lipids || []).forEach(function (n) { lipidNames(n, lipids).forEach(function (x) { want[x] = String(n).toUpperCase(); }); });
+    function cellOf(x, y, z) { return Math.floor(x / CELL) + ',' + Math.floor(y / CELL) + ',' + Math.floor(z / CELL); }
+    var lines = t.split('\n');
+    for (var i = 0; i < lines.length; i++) {
+      var l = lines[i];
+      if (l.slice(0, 4) !== 'ATOM' && l.slice(0, 6) !== 'HETATM') continue;
+      var res = l.substr(17, 4).trim(), atom = l.substr(12, 4).trim();
+      if ((l.substr(76, 2).trim() || atom.charAt(0)).toUpperCase() === 'H') continue;
+      var x = +l.substr(30, 8), y = +l.substr(38, 8), z = +l.substr(46, 8);
+      if (!isFinite(x) || !isFinite(y) || !isFinite(z)) continue;
+      var c = cellOf(x, y, z);
+      if (want[res]) {
+        var k = want[res] + '|' + l.substr(22, 4).trim();
+        if (seq[k] === undefined) { seq[k] = order.length; order.push(k); }
+        var j = at.length; at.push([x, y, z, seq[k]]);
+        (lg[c] = lg[c] || []).push(j);
+      } else if (AA.indexOf(' ' + res + ' ') >= 0) (pg[c] = pg[c] || []).push([x, y, z]);
+    }
+    if (!order.length) return null;
+    function around(g, x, y, z) {
+      var cx = Math.floor(x / CELL), cy = Math.floor(y / CELL), cz = Math.floor(z / CELL), out = [];
+      for (var a = -1; a < 2; a++) for (var b = -1; b < 2; b++) for (var c = -1; c < 2; c++) {
+        var q = g[(cx + a) + ',' + (cy + b) + ',' + (cz + c)];
+        if (q) for (var k = 0; k < q.length; k++) out.push(q[k]);
+      }
+      return out;
+    }
+    function close(o, p) { var dx = o[0] - p[0], dy = o[1] - p[1], dz = o[2] - p[2]; return dx * dx + dy * dy + dz * dz <= LIP_NEAR * LIP_NEAR; }
+    /* which lipids touch the protein */
+    var touch = new Uint8Array(order.length), q, e, n;
+    for (q = 0; q < at.length; q++) {
+      if (touch[at[q][3]]) continue;
+      n = around(pg, at[q][0], at[q][1], at[q][2]);
+      for (e = 0; e < n.length; e++) if (close(n[e], at[q])) { touch[at[q][3]] = 1; break; }
+    }
+    /* of those, the ones that also neighbour a lipid free of the protein: the first shell */
+    var shell = new Uint8Array(order.length);
+    for (q = 0; q < at.length; q++) {
+      var me = at[q][3];
+      if (!touch[me] || shell[me]) continue;
+      n = around(lg, at[q][0], at[q][1], at[q][2]);
+      for (e = 0; e < n.length; e++) {
+        var o = at[n[e]];
+        if (o[3] !== me && !touch[o[3]] && close(o, at[q])) { shell[me] = 1; break; }
+      }
+    }
+    var sel = [[], [], []], cnt = [0, 0, 0];
+    for (var i2 = 0; i2 < order.length; i2++) {
+      var g2 = !touch[i2] ? 0 : shell[i2] ? 1 : 2, pr = order[i2].split('|');
+      sel[g2].push({ label_comp_id: pr[0], auth_seq_id: +pr[1] }); cnt[g2]++;
+    }
+    return { sel: sel, n: cnt };
+  }
+  function classesOf(s) { return s && s.sys ? s.sys.classes || null : null; }
   /* { upper, lower }: the compartments on the file's +z and -z sides, or null */
   function compartments(sd) {
     var c = sd && COMPARTMENTS[sd.preset], g = sd && sd.geom;
@@ -2264,6 +2330,7 @@
     return fetchText(d.url).then(function (t) {
       if (!/\n(ATOM|HETATM)/.test('\n' + t)) throw new Error('empty');
       if (d.lipids && d.lipids.length && d.geom === undefined) { try { d.geom = sysGeom(t, d.lipids); } catch (e) { d.geom = null; } }
+      if (d.lipids && d.lipids.length && d.classes === undefined) { try { d.classes = lipidClasses(t, d.lipids); } catch (e) { d.classes = null; } }
       /* every system is superposed on the snapshot and numbered as it is (tools/memprotmd-views), so the snapshot's
          helices and strands, contacts, experimental overlay and binding sites apply unchanged. A baseline entry has no
          snapshot: its helices and strands come from the first system opened, and apply to the others the same way. */
@@ -3091,7 +3158,15 @@
       if (s.sys.colour) drep.children.push({ kind: 'color_from_uri', params: { uri: s.sys.colour, format: 'json', schema: 'auth_residue', field_name: 'value', palette: { kind: 'continuous', colors: ['#2166ac', '#f2f2f2', '#b2182b'] } } });
       if (!MOL.mem) kids.push({ kind: 'component', params: { selector: { label_comp_id: 'DUM' } }, children: [drep] });   /* Shown, Hidden */
     }
-    else if (MOL.mem < 2) {
+    else if (MOL.mem === 2 && classesOf(s)) {
+      var cl = classesOf(s);
+      LIP_CLASS.forEach(function (c, i) {
+        if (!cl.sel[i].length) return;
+        kids.push({ kind: 'component', params: { selector: cl.sel[i] }, children: [{ kind: 'representation', params: { type: 'line' },
+          children: [{ kind: 'color', params: { color: c[1] } }] }] });
+      });
+    }
+    else if (MOL.mem < 3) {
       var L = (s.sys && s.sys.lipids && s.sys.lipids.length ? s.sys.lipids : molMount.lipids) || ['DPPC'];
       /* one component per lipid type in its own colour: lines for whole lipids (Lipids), spheres for phosphorus */
       L.forEach(function (n) {
@@ -3165,6 +3240,15 @@
   function molXr(ms) { try { return [[ms.lib.plugin.PluginConfig.Viewport.ShowXR, 'auto']]; } catch (e) { return []; } }
   function molStatus(t) { var e = MOL.el && MOL.el.querySelector('.mol-status'); if (e) { e.textContent = t || ''; e.hidden = !t; } }
   /* a mixed bilayer's lipid types, each in its colour, with the compartment its leaflet faces where that is known */
+  /* the three lipid classes, with their counts */
+  function classKey(cl) {
+    return '<span class="hlegend lipid-key" aria-label="Lipid classes">' + LIP_CLASS.map(function (c, i) {
+      return '<span class="key"><i style="--sc:' + c[1] + '"></i>' + esc(c[0]) + ' (' + cl.n[i] + ')</span>';
+    }).join('') + '</span>';
+  }
+  var CLASS_NOTE = 'Lipids by contact: bulk bilayer; annular, within 4 Å of the protein and beside a lipid that is ' +
+    'free of it; non-annular, within 4 Å but reaching the bilayer only through other protein-bound lipids, as a lipid ' +
+    'in a protein site does. Worked out in your browser from this system alone.';
   function lipidKey(sd) {
     var cmp = compartments(sd), b = sd.built || {};
     var adj = { Extracellular: 'extracellular', Periplasm: 'periplasmic' };
@@ -3209,11 +3293,13 @@
       else if (PROPS['prop:' + g]) t.push('Protein coloured by ' + PROPS['prop:' + g].text + '.');
       else if (g && (PEND[MOL.pdb] || inTwo(MOL))) t.push('Protein coloured by how close each residue is to ' + ({ solvent: 'water', head: 'lipid head groups', tail: 'lipid tails', upper: 'the upper leaflet', lower: 'the lower leaflet' }[g] || 'lipid') + ' in the CCD2MD starting snapshot, pale to strong. It is one frame, not an average over a simulation.');
       else if (g) t.push('Protein coloured by the MemProtMD simulation\'s average occupancy within 6 Å, pale to strong.');
+      if (MOL.mem === 2 && classesOf(MOL.src)) t.push(CLASS_NOTE);
       if (cnote) t.push(cnote);
       n.textContent = t.join(' ');
       if (poreScene().length) n.insertAdjacentHTML('beforeend', pathKey());
       if (g === 'subunit') n.insertAdjacentHTML('beforeend', subunitKey(MOL.src));
-      if (sd.lipids && sd.lipids.length > 1 && MOL.mem < 2) n.insertAdjacentHTML('beforeend', lipidKey(sd));
+      if (MOL.mem === 2 && classesOf(MOL.src)) n.insertAdjacentHTML('beforeend', classKey(classesOf(MOL.src)));
+      else if (sd.lipids && sd.lipids.length > 1 && MOL.mem < 2) n.insertAdjacentHTML('beforeend', lipidKey(sd));
       return;
     }
     if (MOL.src && MOL.src.rcsb) t.push('The simulation snapshot could not be loaded, so this is the deposited PDB structure without the bilayer.');
