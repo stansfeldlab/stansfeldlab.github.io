@@ -108,6 +108,7 @@ ORG_QUERY = ('query($ids:[String!]!){entries(entry_ids:$ids){rcsb_id polymer_ent
              'rcsb_entity_source_organism{scientific_name ncbi_taxonomy_id taxonomy_lineage{name}} '
              'uniprots{rcsb_id rcsb_uniprot_protein{name{value}}} '
              'rcsb_polymer_entity_annotation{annotation_id type name}}}}')
+RES_QUERY = 'query($ids:[String!]!){entries(entry_ids:$ids){rcsb_id rcsb_entry_info{resolution_combined}}}'
 DOMAINS = ('Bacteria', 'Archaea', 'Eukaryota', 'Viruses')
 IN_MEMBRANE = ('membrane spanning', 'membrane embedded', 'single leaflet')
 UA = {'User-Agent': 'memprotmd-site-update (+https://stansfeldlab.github.io/memprotmd/)'}
@@ -201,7 +202,7 @@ def membrane_chains(ref):
     return {c.get('chainID') for c in (ref or {}).get('sim_chains_meta') or [] if c.get('tm') in IN_MEMBRANE}
 
 
-def rcsb_lookup(refs, pids):
+def rcsb_lookup(refs, pids, fetch=get):
     """Source organisms and UniProt protein names for each entry, from the RCSB PDB.
 
     Returns {pdb: {"o": [[scientific name, NCBI taxonomy id, domain], ...], "u": {accession: name},
@@ -212,16 +213,16 @@ def rcsb_lookup(refs, pids):
     """
     out = {}
     for i in range(0, len(pids), 100):
-        batch = [p.upper() for p in pids[i:i + 100]]
+        batch = {short_id(p): p for p in pids[i:i + 100]}   # Oxford lists some entries under their extended ID
         try:
-            r = json.loads(get(RCSB_GQL, json.dumps({'query': ORG_QUERY, 'variables': {'ids': batch}}).encode()))
+            r = json.loads(fetch(RCSB_GQL, json.dumps({'query': ORG_QUERY, 'variables': {'ids': [c.upper() for c in batch]}}).encode()))
         except (RuntimeError, ValueError) as e:
             print('RCSB lookup failed for a batch, will retry next run:', e)
             continue
         for e in (r.get('data') or {}).get('entries') or []:
             if not e or not e.get('rcsb_id'):
                 continue
-            pid = e['rcsb_id'].lower()
+            pid = batch.get(short_id(e['rcsb_id']), e['rcsb_id'].lower())
             tm = membrane_chains(refs.get(pid))
             ents = e.get('polymer_entities') or []
             chosen = [x for x in ents if tm & set((x.get('rcsb_polymer_entity_container_identifiers') or {}).get('auth_asym_ids') or [])] or ents
@@ -245,8 +246,41 @@ def rcsb_lookup(refs, pids):
                     if an.get('type') == 'Pfam' and an.get('annotation_id'):
                         pf[an['annotation_id']] = an.get('name') or an['annotation_id']
             out[pid] = {'o': list(seen.values()), 'u': uni, 'um': um, 'pf': pf}
-        for pid in batch:
-            out.setdefault(pid.lower(), {'o': [], 'u': {}, 'um': [], 'pf': {}})   # obsolete or unreleased in the PDB
+        for pid in batch.values():
+            out.setdefault(pid, {'o': [], 'u': {}, 'um': [], 'pf': {}})   # obsolete or unreleased in the PDB
+    return out
+
+
+def short_id(pid):
+    """The four-character code of an extended ID that has one (pdb_000010ac -> 10ac), which the RCSB PDB looks entries up
+    by; an ID too long for one stays as it is."""
+    pid = str(pid).lower()
+    code = pdb_alias(pid) if pid.startswith('pdb_') else pid
+    return code if len(code) == 4 else pid
+
+
+def resolution_lookup(pids, fetch=get):
+    """{pdb: resolution in angstroms} from the RCSB PDB, 0 for entries it has none for (NMR, withdrawn). Entries of a
+    batch that fails are left out, so the next run asks for them again."""
+    out = {}
+    for i in range(0, len(pids), 200):
+        batch = {short_id(p): p for p in pids[i:i + 200]}
+        try:
+            r = json.loads(fetch(RCSB_GQL, json.dumps({'query': RES_QUERY, 'variables': {'ids': [c.upper() for c in batch]}}).encode()))
+            entries = r['data']['entries']
+        except (RuntimeError, ValueError, TypeError, KeyError) as e:
+            print('RCSB resolutions failed for a batch, will retry next run:', e)
+            continue
+        found = {}
+        for e in entries or []:
+            v = ((e or {}).get('rcsb_entry_info') or {}).get('resolution_combined') or []
+            p = batch.get(short_id((e or {}).get('rcsb_id') or ''))
+            if p and v and isinstance(v[0], (int, float)) and v[0] > 0:
+                found[p] = v[0]
+        if found:   # an answer without a single resolution is taken as a fault, unless there is little to ask for
+            out.update({p: found.get(p, 0) for p in batch.values()})
+        elif len(batch) < 200 and entries:
+            out.update({p: 0 for p in batch.values()})
     return out
 
 
@@ -986,6 +1020,21 @@ def main(site, dry):
         del ref_by[p], sim_by[p]
         base_ids.discard(p)
 
+    # resolutions: Oxford has them for crystal structures but for almost none from cryo-EM. The others are asked of the
+    # RCSB PDB once per entry and kept in rcsb.json ("rs"; 0: the PDB has none), before the entry records are built
+    org_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'rcsb.json')
+    rcsb = load(org_path, {})
+    no_res = sorted(p for p in ref_by if not ref_by[p].get('resolution'))
+    ask = [p for p in no_res if 'rs' not in (rcsb.get(p) or {})]
+    if ask:
+        found = resolution_lookup(ask)
+        for p, v in found.items():
+            rcsb.setdefault(p, {})['rs'] = v
+        print('RCSB: asked for %d resolutions, %d found, %d have none' % (len(ask), sum(1 for v in found.values() if v), sum(1 for v in found.values() if not v)))
+    for p in no_res:
+        if (rcsb.get(p) or {}).get('rs'):
+            ref_by[p]['resolution'] = rcsb[p]['rs']
+
     # Oxford's accession for an ID read from the site (pdb_00001a0s, or 1a0s in files from before the switch)
     def ox_of(x):
         x = str(x).lower()
@@ -1070,12 +1119,15 @@ def main(site, dry):
           % ('could not list' if molstar is None else len(molstar), len(no_t)))
 
     # organisms and UniProt names from the RCSB PDB: looked up once per entry and kept in rcsb.json
-    org_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'rcsb.json')
-    rcsb = load(org_path, {})
-    missing = sorted(p for p in ref_by if 'pf' not in (rcsb.get(p) or {}))
+    # entries under an extended ID that have nothing are asked for again: until January 2027 they were asked for by that ID
+    def unasked(p):
+        v = rcsb.get(p) or {}
+        return 'pf' not in v or (p != short_id(p) and not (v.get('o') or v.get('um')))
+    missing = sorted(p for p in ref_by if unasked(p))
     if missing:
         found = rcsb_lookup(ref_by, missing)
-        rcsb.update(found)
+        for p, v in found.items():
+            rcsb[p] = dict(rcsb.get(p) or {}, **v)   # keeps the resolution found above
         print('RCSB: looked up %d entries, found %d' % (len(missing), len(found)))
     for p in list(rcsb):
         if p not in ref_by:
@@ -1119,6 +1171,19 @@ def main(site, dry):
         uni.update(found)
         print('UniProt: looked up %d proteins, found %d' % (len(new_acc), len(found)))
     uni = {a: v for a, v in uni.items() if a in asked}
+    # every name and gene UniProt has for the membrane chains, and the entries of each, for the site's search
+    pn_path = os.path.join(site, 'data', 'protein-names.json')
+    pn_old = load(pn_path, {})
+    pn = {a: v for a, v in (pn_old.get('names') or {}).items() if a in asked}
+    if asked - set(pn):
+        pn.update(groupsrc.lookup_names(asked - set(pn), get))
+        print('UniProt: names saved for %d of %d proteins' % (len(pn), len(asked)))
+    pn_in = collections.defaultdict(list)
+    for pid in sorted(um):
+        for a in um[pid]:
+            if pn.get(a):
+                pn_in[a].append(site_id(pid))
+    protein_names = {'names': dict(sorted(pn.items())), 'entries': {a: ' '.join(sorted(set(v))) for a, v in sorted(pn_in.items())}}
     place = {pid: groupsrc.groups_of(topology(sim_by.get(pid) or {}, ref_by[pid])[0], [uni.get(a) for a in um[pid]],
                                        any(o[2] == 'Eukaryota' for o in orgs.get(pid) or [])) for pid in ref_by}
     for c in cols.get('mpm') or []:
@@ -1241,7 +1306,7 @@ def main(site, dry):
     groups_changed = any(load(os.path.join(site, 'data', 'groups', db + '.json'), None) != json.loads(json.dumps(d, ensure_ascii=False)) for db, d in details.items())
     reasons = [x for x, c in (('entries', pending or new_ids or removed), ('index', strip(index, 'built') != strip(old, 'built')),
                                ('groups', groups_changed), ('pipeline status', strip(status, 'written') != strip(old_status, 'written')),
-                               ('authors', authors != old_authors), ('change tracking', state != old_state)) if c]
+                               ('authors', authors != old_authors), ('protein names', protein_names != pn_old), ('change tracking', state != old_state)) if c]
     def strip2(d):
         return strip(d, 'built', 'updated')
     reasons = [r for r in reasons if r != 'index'] + (['index'] if strip2(index) != strip2(old) else [])
@@ -1275,6 +1340,7 @@ def main(site, dry):
             dump(os.path.join(site, 'data', 'groups', db + '.json'), d)
         dump(os.path.join(site, 'data', 'status.json'), status)
         dump(authors_path, authors)
+        dump(pn_path, protein_names)
         dump(os.path.join(site, 'data', 'growth.json'), growth_stats(ref_by, rcsb, cols))
         dump(org_path, rcsb)
         dump(uni_path, dict(sorted(uni.items())))

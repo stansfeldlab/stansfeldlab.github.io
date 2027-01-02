@@ -1,4 +1,6 @@
 """groups.py on small records. Run: python test_groups.py"""
+import json
+
 import groups as g
 
 
@@ -26,4 +28,12 @@ assert g.groups_of('alpha', ['IM'], True) == {'membrane_proteins', 'alpha_helica
 assert g.groups_of('unclassified', [None]) == {'membrane_proteins'}
 found = g.lookup({'P1', 'P2'}, lambda u: '{"results": [{"primaryAccession": "P9", "secondaryAccessions": ["P1"], "keywords": [{"id": "KW-0297"}]}]}')
 assert found == {'P1': 'G'}
+sert = {'primaryAccession': 'P31645', 'genes': [{'geneName': {'value': 'SLC6A4'}, 'synonyms': [{'value': 'HTT'}, {'value': 'SERT'}]}],
+        'proteinDescription': {'recommendedName': {'fullName': {'value': 'Sodium-dependent serotonin transporter'}, 'shortNames': [{'value': 'SERT'}]},
+                               'alternativeNames': [{'fullName': {'value': '5HT transporter'}}]}}
+assert g.names_of(sert) == 'SLC6A4; HTT; SERT; Sodium-dependent serotonin transporter; 5HT transporter'
+assert g.names_of({'proteinDescription': {'submissionNames': [{'fullName': {'value': 'Porin'}}]}}) == 'Porin'
+assert g.names_of({}) == ''
+assert g.lookup_names({'P31645', 'X1'}, lambda u: json.dumps({'results': [sert]})) == {'P31645': g.names_of(sert), 'X1': ''}
+assert g.lookup_names({'P31645'}, lambda u: None) == {} == g.lookup_names({'P31645'}, lambda u: '{"results": []}')
 print('ok')
