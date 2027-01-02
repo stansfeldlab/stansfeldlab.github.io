@@ -15,6 +15,9 @@ BASE = sys.argv[1] if len(sys.argv) > 1 else 'http://localhost:8000/memprotmd/'
 PAGES = [
     ('home', '.figures', False, []),
     ('search/text', '#ts-q', False, []),
+    ('search/text?q=aquaporins', '#ts-res .rowlink[href*="mpm"]', False, []),                       # a plural finds what the singular does
+    ('search/text?q=aquaporn', '#ts-msg [data-try="aquaporin"]', False, ['#ts-msg [data-try]']),    # a typo gets "did you mean"
+    ('search/text?q=drug%20pump', '#ts-res .rowlink[href*="PDB"]', False, []),                      # data/synonyms.json
     ('search/sequence', '#sq', False, []),
     ('about', 'article.prose h1', False, []),
     ('learn', '.learn .ex', False, []),

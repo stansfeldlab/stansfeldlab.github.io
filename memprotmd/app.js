@@ -13,7 +13,7 @@
   /* baseline entries (index.json 'pending'): systems from CCD2MD, MemPrO and MemPrOD, no MemProtMD simulation yet */
   var PEND = {};
   function oxId(id) { id = String(id); return OXF[id] || id; }
-  var DB = null, byId = {}, colById = {}, kids = {}, memberOf = null, searchRecs = null, ALL = null, NOT = {}, NOG = {}, GROUPS = {}, ORGS = [];
+  var DB = null, byId = {}, colById = {}, kids = {}, memberOf = null, searchRecs = null, ALL = null, NOT = {}, NOG = {}, GROUPS = {}, ORGS = [], SYNS = {};
   var app = document.getElementById('mpm-app');
   var DBNAMES = { mpm: 'MemProtMD groups', TCDB: 'TCDB', mpstruc: 'mpstruc', Pfam: 'Pfam', PDB: 'PDB', UniProt: 'Protein', organism: 'Organism', topology: 'Membrane topology', ligand: 'Bound ligand' };
   /* Groupings worked out from the records (by the update job) rather than curated; they have no montage images of their own. */
@@ -218,7 +218,8 @@
   function load() {
     var orient = getJSON('data/orientation.json').then(function (o) { AUTOFLIP = o.flip || {}; }).catch(function () {});
     var pics = getJSON('data/snapshot/ccd2md-pictures.json').then(function (d) { CPIC = d; }).catch(function () {});
-    return Promise.all([getJSON('data/index.json'), orient, pics]).then(function (r) { var d = r[0];
+    var syn = getJSON('data/synonyms.json').then(function (d) { SYNS = d.terms || {}; }).catch(function () {});
+    return Promise.all([getJSON('data/index.json'), orient, pics, syn]).then(function (r) { var d = r[0];
       DB = d; ORGS = d.orgs || []; (d.noThumb || []).forEach(function (k) { NOT[k] = 1; }); (d.noGroupThumb || []).forEach(function (k) { NOG[k] = 1; });
       d.pdb.forEach(function (r) { byId[r[0]] = r; });
       (d.shortFiles || '').split(' ').forEach(function (c) { if (c) OXF['pdb_0000' + c] = c; });
@@ -258,30 +259,135 @@
   }
 
   /* ---------- search ---------- */
+  /* Words match whole, singular or plural, and a hyphen may be a space or missing; "quoted phrases" match exactly.
+     data/synonyms.json adds other words for some terms. An entry is also found by the name of a group it is in
+     (GROUP_DBS; not TCDB's broad classes, as 1.B "β-Barrel Porins" holds every barrel), below the entries whose own text matches. Best matches come first (the score in search). */
+  var GROUP_DBS = { mpm: 1, TCDB: 1, mpstruc: 1, Pfam: 1, UniProt: 1 }, SYN = null, VOCAB = null;
+  function norm(s) { return plain(s).toLowerCase().replace(/&alpha;|\u03b1/g, 'alpha').replace(/&beta;|\u03b2/g, 'beta').replace(/&gamma;|\u03b3/g, 'gamma').replace(/[\u2010-\u2015\u2212]/g, '-'); }
   function recs() {
     if (searchRecs) return searchRecs;
     searchRecs = [];
-    Object.keys(colById).forEach(function (id) { var c = colById[id]; searchRecs.push({ db: c.db, acc: c.acc, title: c.title, size: c.n, text: (c.acc + ' ' + plain(c.title) + ' ' + (c.full ? plain(c.full) + ' ' : '') + c.sub).toLowerCase() }); });
-    DB.pdb.forEach(function (r) { searchRecs.push({ db: 'PDB', acc: r[0], title: r[1], size: 1, date: r[5], text: (r[0] + ' ' + (altId(r[0]) || '') + ' ' + plain(r[1]) + ' ' + (r[2] || '') + ' ' + orgNames(r).join(' ')).toLowerCase() }); });
+    Object.keys(colById).forEach(function (id) { var c = colById[id]; searchRecs.push({ id: id, db: c.db, acc: c.acc, title: c.title, size: c.n, name: norm(c.title), text: norm(c.acc + ' ' + plain(c.title) + ' ' + (c.full ? plain(c.full) + ' ' : '') + c.sub) }); });
+    DB.pdb.forEach(function (r) { searchRecs.push({ id: 'PDB|' + r[0], db: 'PDB', acc: r[0], title: r[1], size: 1, date: r[5], name: norm(r[1]), text: norm(r[0] + ' ' + (altId(r[0]) || '') + ' ' + plain(r[1]) + ' ' + (r[2] || '') + ' ' + orgNames(r).join(' ')) }); });
     return searchRecs;
   }
   function orgsOf(r) { return ((r && r[6]) || []).map(function (i) { return ORGS[i]; }).filter(Boolean); }
   function orgNames(r) { return orgsOf(r).map(function (o) { return o[0]; }); }
-  function search(q, n, dbs, test) {
-    var pos = [], neg = [], m, re = /(-?)"([^"]+)"|(-?)(\S+)/g;
-    while ((m = re.exec(q.toLowerCase()))) { var t = (m[2] || m[4]).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); if (t) ((m[1] || m[3]) ? neg : pos).push(new RegExp('(^|[^a-z0-9])' + t + '($|[^a-z0-9])')); }
-    var out = []; out.total = 0;
-    if (!pos.length && !test) return out;
-    recs().forEach(function (r) {
-      if (test) { if (r.db !== 'PDB' || !test(byId[r.acc])) return; }
-      else if (dbs && !dbs[r.db]) return;
-      for (var i = 0; i < pos.length; i++) if (!pos[i].test(r.text)) return;
-      for (var j = 0; j < neg.length; j++) if (neg[j].test(r.text)) return;
-      out.push(r);
-    });
-    out.sort(function (a, b) { return (b.size - a.size) || String(b.date || '').localeCompare(String(a.date || '')); });
-    var top = out.slice(0, n); top.total = out.length; return top;
+  function reEsc(t) { return t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  function whole(t) { return new RegExp('(^|[^a-z0-9])' + t + '($|[^a-z0-9])'); }
+  /* a word without its plural ending; short names such as MscS keep their s */
+  function single(w) {
+    if (!/^[a-z-]{5,}$/.test(w) || /(ss|us|is)$/.test(w)) return w;
+    return /ies$/.test(w) ? w.slice(0, -3) + 'y' : /(x|ch|sh|ss)es$/.test(w) ? w.slice(0, -2) : w.replace(/s$/, '');
   }
+  function flex(w) {
+    var s = single(w), plural = /^[a-z-]{4,}$/.test(s);
+    if (plural && /[^aeiou]y$/.test(s)) return reEsc(s.slice(0, -1)).replace(/-/g, '[- ]?') + '(?:y|ies)';
+    return reEsc(s).replace(/([a-z])-(?=[a-z])/g, '$1[- ]?') + (plural ? '(?:s|es)?' : '');
+  }
+  function phrase(t) { return t.split(' ').map(flex).join('[- ]'); }
+  /* the query as clauses, each a list of alternatives (own: the words typed), and the words to leave out */
+  function parseQuery(q) {
+    var run = [], out = { pos: [], neg: [], words: [], also: [] }, m, re = /(-?)"([^"]+)"|(-?)(\S+)/g;
+    if (!SYN) { SYN = {}; Object.keys(SYNS).forEach(function (k) { SYN[norm(k).split(' ').map(single).join(' ')] = SYNS[k].map(norm); }); }
+    function flush() {
+      for (var i = 0; i < run.length;) {
+        for (var n = Math.min(4, run.length - i), hit = null; n > 0 && !hit; n--) hit = SYN[run.slice(i, i + n).map(single).join(' ')];
+        n = hit ? n + 1 : 1;
+        var c = { own: run.slice(i, i + n).map(function (w) { return whole(flex(w)); }), alt: (hit || []).map(function (a) { return whole(phrase(a)); }), tiny: run.slice(i, i + n).some(function (w) { return w.length < 3; }) };
+        if (hit) out.also = out.also.concat(hit);
+        out.pos.push(c); i += n;
+      }
+      run = [];
+    }
+    q = norm(q.replace(/</g, ' '));
+    while ((m = re.exec(q))) {
+      if (m[2]) { if (m[1]) out.neg.push(whole(reEsc(m[2]))); else { flush(); out.pos.push({ own: [whole(reEsc(m[2]))], alt: [], exact: 1 }); } continue; }
+      var w = m[4].replace(/^[,;:!?(]+|[,;:!?)]+$/g, '');
+      if (!w) continue;
+      if (m[3]) out.neg.push(whole(flex(w))); else { run.push(w); out.words.push(w); }
+    }
+    flush();
+    return out;
+  }
+  function hasAll(res, t) { for (var i = 0; i < res.length; i++) if (!res[i].test(t)) return false; return true; }
+  function hasAny(res, t) { for (var i = 0; i < res.length; i++) if (res[i].test(t)) return true; return false; }
+  function search(q, n, dbs, test) {
+    var P = parseQuery(q), pos = P.pos, out = [], all = Math.pow(2, pos.length) - 1;
+    out.total = 0; out.family = 0; out.also = [];
+    if (pos.length > 30 || (!pos.length && !test)) return out;
+    function mask(t, loose) { for (var k = 0, i = 0; i < pos.length; i++) if (!(loose && pos[i].exact) && (hasAll(pos[i].own, t) || hasAny(pos[i].alt, t))) k |= 1 << i; return k; }
+    var R = recs(), qn = norm(q).trim(), same = pos.length ? new RegExp('^' + phrase(qn) + '$') : null, inTitle = pos.length ? whole(phrase(qn)) : null;
+    /* short words (complex I, photosystem 2) mean little apart, so a group's name must then hold the whole phrase */
+    var tight = pos.length > 1 && pos.some(function (c) { return c.tiny && !c.alt.length; });
+    /* what each entry's groups say: {entry: [the clauses a group's name matches, ...]}; a group with a left-out word does not count */
+    var fam = {};
+    if (pos.length) R.forEach(function (r) {
+      if (!GROUP_DBS[r.db] || !colById[r.id].parent && r.db !== 'Pfam' || (r.db === 'TCDB' && r.acc.split('.').length < 3) || hasAny(P.neg, r.name)) return;
+      var nm = r.name.replace(/\([^()]*\bfamily\)/g, '');      /* Pfam's "7 transmembrane receptor (rhodopsin family)" is every GPCR */
+      if (tight && !inTitle.test(nm)) return;
+      var k = mask(nm, true); if (!k) return;
+      members(colById[r.id]).forEach(function (m) { var f = fam[m] = fam[m] || []; if (f.indexOf(k) < 0) f.push(k); });
+    });
+    R.forEach(function (r) {
+      var isP = r.db === 'PDB', score = 0;
+      if (test) { if (!isP || !test(byId[r.acc])) return; }
+      else if (dbs && !dbs[r.db]) return;
+      if (hasAny(P.neg, r.text)) return;
+      if (pos.length) {
+        var k = mask(r.text);
+        if (k !== all) { if (!isP || !(fam[r.acc] || []).some(function (f) { return (f | k) === all; })) return; out.family++; }
+        else if (r.acc.toLowerCase() === qn || (isP && altId(r.acc) === qn)) score = 6;
+        else if (same.test(r.name)) score = 5;
+        else if (inTitle.test(r.name)) score = 4;
+        else if (pos.every(function (c) { return hasAll(c.own, r.name); })) score = 3;
+        else if (pos.every(function (c) { return hasAll(c.own, r.text); })) score = 2;
+        else score = 1;      /* through a synonym */
+      }
+      out.push([score, r]);
+    });
+    out.sort(function (a, b) { return (b[0] - a[0]) || (b[1].size - a[1].size) || String(b[1].date || '').localeCompare(String(a[1].date || '')); });
+    var top = out.slice(0, n).map(function (x) { return x[1]; }); top.total = out.length; top.family = out.family; top.also = P.also; return top;
+  }
+  /* letters to change, add, drop or swap to get from a to b; more than max counts as max + 1 */
+  function edits(a, b, max) {
+    if (Math.abs(a.length - b.length) > max) return max + 1;
+    var p2, p = [], c, i, j;
+    for (j = 0; j <= b.length; j++) p[j] = j;
+    for (i = 1; i <= a.length; i++) {
+      c = [i];
+      for (j = 1; j <= b.length; j++) {
+        c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) c[j] = Math.min(c[j], p2[j - 2] + 1);
+      }
+      p2 = p; p = c;
+    }
+    return p[b.length];
+  }
+  /* for a search that found nothing: the same search with unknown words swapped for the nearest word in the titles, or null */
+  function didYouMean(q) {
+    if (/"/.test(q)) return null;
+    if (!VOCAB) { VOCAB = {}; recs().forEach(function (r) { (r.text.match(/[a-z][a-z0-9]{3,}/g) || []).forEach(function (w) { w = single(w); VOCAB[w] = (VOCAB[w] || 0) + 1; }); }); }
+    var changed = false, words = Object.keys(VOCAB).filter(function (w) { return VOCAB[w] > 2; });
+    var fixed = norm(q.replace(/</g, ' ')).trim().split(/\s+/).map(function (w0) {
+      var w = single(w0);
+      if (!/^[a-z]{4,}$/.test(w) || VOCAB[w]) return w0;
+      var max = w.length > 7 ? 2 : 1, best = null, bs = 99;
+      words.forEach(function (v) {
+        var d = v.indexOf(w) === 0 ? 0.5 : edits(w, v, max);
+        if (d <= max && (d < bs || (d === bs && VOCAB[v] > VOCAB[best]))) { bs = d; best = v; }
+      });
+      if (!best) return w0;
+      changed = true; return best;
+    }).join(' ');
+    return changed && search(fixed, 1).total ? fixed : null;
+  }
+  function noMatch(q) {
+    var s = didYouMean(q);
+    return 'No matches. ' + (s ? 'Did you mean <a href="' + href('search/text') + '" data-fix="' + esc(s) + '">' + esc(s) + '</a>?' : 'Search uses whole words, so <code>lipo</code> will not match lipoprotein.');
+  }
+  /* a "did you mean" link runs the search in the box it came from */
+  function wireFix(box, inp) { box.addEventListener('click', function (e) { var a = e.target.closest('a[data-fix]'); if (!a) return; e.preventDefault(); e.stopImmediatePropagation(); inp.value = a.getAttribute('data-fix'); inp.dispatchEvent(new Event('input')); inp.focus(); }); }
   function rowLink(r) {
     var isP = r.db === 'PDB';
     return '<a class="rowlink" href="' + refHref(r.db, r.acc) + '">' + imgTag(isP ? 'pdb100' : 'col100', isP ? r.acc : r.db + '/' + r.acc) +
@@ -312,9 +418,10 @@
     inp.addEventListener('input', function () {
       var q = inp.value.trim(), r = q ? search(q, 7) : [], au = q ? authorHits(q, 3) : [];
       pop.hidden = !q;
-      pop.innerHTML = r.length || au.length ? au.map(authorRow).join('') + r.map(rowLink).join('') + '<a class="more" href="' + href('search/text') + '" data-q="' + esc(q) + '">All ' + num(r.total) + ' results</a>' : '<p class="small muted" style="padding:.75rem">No matches. Search uses whole words.</p>';
+      pop.innerHTML = r.length || au.length ? au.map(authorRow).join('') + r.map(rowLink).join('') + '<a class="more" href="' + href('search/text') + '" data-q="' + esc(q) + '">All ' + num(r.total) + ' results</a>' : '<p class="small muted" style="padding:.75rem">' + noMatch(q) + '</p>';
     });
     inp.addEventListener('keydown', function (e) { if (e.key === 'Escape') { pop.hidden = true; } if (e.key === 'Enter' && inp.value.trim()) { pending = inp.value.trim(); location.hash = href('search/text'); } });
+    wireFix(pop, inp);
     pop.addEventListener('click', function (e) { var a = e.target.closest('a[data-q]'); if (a) pending = a.getAttribute('data-q'); pop.hidden = true; });
   }
   var pending = '';
@@ -542,9 +649,10 @@
     }
     var q = document.getElementById('home-q');
     getJSON('data/growth.json').then(function (g) { var el = document.getElementById('home-prot'); if (el && g.uniprot && g.uniprot.total) { el.firstChild.textContent = num(g.uniprot.total); el.hidden = false; } }).catch(function () {});
+    wireFix(document.getElementById('home-res'), q);
     q.addEventListener('input', function () {
       var v = q.value.trim(), r = v ? search(v, 8) : [];
-      var au = v ? authorHits(v, 3) : []; document.getElementById('home-res').innerHTML = !v ? '' : r.length || au.length ? au.map(authorRow).join('') + r.map(rowLink).join('') + (r.total > r.length ? '<p class="small" style="padding-top:.6rem"><a href="' + href('search/text') + '" id="home-all">All ' + num(r.total) + ' results</a></p>' : '') : '<p class="small muted">No matches. Search uses whole words, so <code>lipo</code> will not match lipoprotein.</p>';
+      var au = v ? authorHits(v, 3) : []; document.getElementById('home-res').innerHTML = !v ? '' : r.length || au.length ? au.map(authorRow).join('') + r.map(rowLink).join('') + (r.total > r.length ? '<p class="small" style="padding-top:.6rem"><a href="' + href('search/text') + '" id="home-all">All ' + num(r.total) + ' results</a></p>' : '') : '<p class="small muted">' + noMatch(v) + '</p>';
       var a = document.getElementById('home-all'); if (a) a.addEventListener('click', function () { pending = v; });
     });
   }
@@ -642,7 +750,7 @@
         '<p class="small muted">Filters apply to PDB structures only. Most cryo-EM entries have no resolution recorded, so they drop out when you filter by resolution. Permeation paths are measured only for entries without a simulation so far. Entries with physiological lipids have a DPPC system too.</p>' +
         '<div class="btns"><button class="btn ghost" type="button" id="f-clear">Clear filters</button><button class="btn ghost" type="button" id="f-copy">Copy link to this search</button><span class="small muted" id="f-msg" role="status"></span></div>' +
       '</div></details>' +
-      '<p class="small muted" id="ts-msg">Try <a href="#" data-try="GPCR">GPCR</a>, <a href="#" data-try="porin">porin</a>, <a href="#" data-try="&quot;ion channel&quot; -sodium">"ion channel" -sodium</a> or <a href="#" data-try="1a0s">1a0s</a>. Search matches whole words: use quotes for an exact phrase, and a minus sign to leave a word out.</p><div class="panel" id="ts-panel" hidden><div class="rowlist" id="ts-res"></div><p style="margin-top:1rem"><button class="btn ghost" id="ts-more" type="button" hidden>Show more</button></p></div></div>', 'Search');
+      '<p class="small muted" id="ts-msg">Try <a href="#" data-try="GPCR">GPCR</a>, <a href="#" data-try="porin">porin</a>, <a href="#" data-try="&quot;ion channel&quot; -sodium">"ion channel" -sodium</a> or <a href="#" data-try="1a0s">1a0s</a>. Search matches whole words, singular or plural: use quotes for an exact phrase, and a minus sign to leave a word out.</p><div class="panel" id="ts-panel" hidden><div class="rowlist" id="ts-res"></div><p style="margin-top:1rem"><button class="btn ghost" id="ts-more" type="button" hidden>Show more</button></p></div></div>', 'Search');
     var q = document.getElementById('ts-q'), msg = document.getElementById('ts-msg'), tip = msg.innerHTML;
     q.value = Q.q || '';
     function state() { return qsBuild({ q: q.value.trim(), m: F.m.join(','), r: F.r || '', y0: F.y0 || '', y1: F.y1 || '', f: F.f, o: F.o.trim(), d: F.d.join(','), x: F.x ? 1 : '', s: F.s, l: F.l, p: F.p, c: F.c, all: F.a ? 1 : '' }); }
@@ -659,7 +767,9 @@
       document.getElementById('ts-panel').hidden = !r.length && !au.length;
       document.getElementById('ts-res').innerHTML = (au.length ? '<p class="eyebrow" style="margin:.25rem 0">Authors</p>' + au.map(authorRow).join('') + (r.length ? '<p class="eyebrow" style="margin:1rem 0 .25rem">Structures and groups</p>' : '') : '') + r.map(rowLink).join('');
       document.getElementById('ts-more').hidden = r.total <= r.length;
-      if (v || test) msg.textContent = r.length ? 'Showing ' + num(r.length) + ' of ' + num(r.total) + (test ? ' structures' : ' results') + '.' : 'No results. Try another spelling, a related term or fewer filters.';
+      var fix = v && !r.length && !au.length ? didYouMean(v) : null;
+      if (fix) msg.innerHTML = 'No results. Did you mean <a href="#" data-try="' + esc(fix) + '">' + esc(fix) + '</a>?';
+      else if (v || test) msg.textContent = r.length ? 'Showing ' + num(r.length) + ' of ' + num(r.total) + (test ? ' structures' : ' results') + (r.family ? ', best matches first; ' + num(r.family) + ' found by family name only' : '') + '.' + (r.also.length ? ' Also searched for ' + r.also.join(', ') + '.' : '') : 'No results. Try another spelling, a related term or fewer filters.';
       else msg.innerHTML = tip;
       wireTry();
       sync();
