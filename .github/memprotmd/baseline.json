@@ -59897,6 +59897,91 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "3f3a": {
+  "ref": {
+   "title": "Crystal Structure of LeuT bound to L-Tryptophan and Sodium",
+   "first_published": "2008-12-23",
+   "keywords": [
+    "SLC6",
+    "NSS",
+    "transmembrane",
+    "sodium-coupled",
+    "transporter",
+    "Symport",
+    "TRANSPORT PROTEIN"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Singh, S.K.",
+    "Piscitelli, C.L.",
+    "Yamashita, A.",
+    "Gouaux, E."
+   ],
+   "resolution": 2.0,
+   "entities": [
+    {
+     "chains": "A",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O67854",
+       "key": "UniProt|O67854"
+      }
+     ],
+     "type": "Protein",
+     "description": "Transporter"
+    }
+   ],
+   "ligands": [
+    {
+     "ligand_id": "TRP",
+     "description": "TRYPTOPHAN"
+    },
+    {
+     "ligand_id": "BOG",
+     "description": "octyl beta-D-glucopyranoside"
+    },
+    {
+     "ligand_id": "C14",
+     "description": "TETRADECANE"
+    },
+    {
+     "ligand_id": "NA",
+     "description": "SODIUM ION"
+    }
+   ],
+   "primary_citation": {
+    "title": "A competitive inhibitor traps LeuT in an open-to-out conformation.",
+    "journal": "Science",
+    "DOI": "10.1126/science.1166777",
+    "year": "2008"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "A"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "A",
+    "type": "membrane spanning",
+    "tm_alpha": 12,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2027-01-02",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "3jcg": {
   "ref": {
    "title": "Cryo-EM structure of the magnesium channel CorA in the magnesium-free, asymmetric open state I",
