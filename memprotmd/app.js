@@ -262,7 +262,14 @@
   /* Words match whole, singular or plural, and a hyphen may be a space or missing; "quoted phrases" match exactly.
      data/synonyms.json adds other words for some terms. An entry is also found by the name of a group it is in
      (GROUP_DBS; not TCDB's broad classes, as 1.B "β-Barrel Porins" holds every barrel), below the entries whose own text matches. Best matches come first (the score in search). */
-  var GROUP_DBS = { mpm: 1, TCDB: 1, mpstruc: 1, Pfam: 1, UniProt: 1 }, SYN = null, VOCAB = null;
+  var GROUP_DBS = { mpm: 1, TCDB: 1, mpstruc: 1, Pfam: 1, UniProt: 1 }, SYN = null, VOCAB = null, PNAMES = null, PNLOAD = null;
+  /* every name and gene UniProt has for the proteins in the membrane (data/protein-names.json, kept by update.py) */
+  function loadNames() {
+    if (!PNLOAD) PNLOAD = getJSON('data/protein-names.json').catch(function () { return {}; }).then(function (d) {
+      PNAMES = Object.keys(d.names || {}).filter(function (a) { return d.names[a]; }).map(function (a) { return { acc: a, text: norm(a + '; ' + d.names[a]), mem: ((d.entries || {})[a] || '').split(' ') }; });
+    });
+    return PNLOAD;
+  }
   function norm(s) { return plain(s).toLowerCase().replace(/&alpha;|\u03b1/g, 'alpha').replace(/&beta;|\u03b2/g, 'beta').replace(/&gamma;|\u03b3/g, 'gamma').replace(/[\u2010-\u2015\u2212]/g, '-'); }
   function recs() {
     if (searchRecs) return searchRecs;
@@ -329,6 +336,15 @@
       var k = mask(nm, true); if (!k) return;
       members(colById[r.id]).forEach(function (m) { var f = fam[m] = fam[m] || []; if (f.indexOf(k) < 0) f.push(k); });
     });
+    /* the same for the other names of an entry's proteins, and of the proteins that have a page */
+    var prot = {}, page = {};
+    if (pos.length) (PNAMES || []).forEach(function (p) {
+      if (hasAny(P.neg, p.text) || (tight && !inTitle.test(p.text))) return;
+      var k = mask(p.text, true); if (!k) return;
+      page[p.acc] = k;
+      p.mem.forEach(function (m) { (prot[m] = prot[m] || []).push(k); });
+    });
+    function some(ks, k) { return (ks || []).some(function (f) { return (f | k) === all; }); }
     R.forEach(function (r) {
       var isP = r.db === 'PDB', score = 0;
       if (test) { if (!isP || !test(byId[r.acc])) return; }
@@ -336,13 +352,17 @@
       if (hasAny(P.neg, r.text)) return;
       if (pos.length) {
         var k = mask(r.text);
-        if (k !== all) { if (!isP || !(fam[r.acc] || []).some(function (f) { return (f | k) === all; })) return; out.family++; }
+        if (k !== all) {
+          if (some(isP ? prot[r.acc] : r.db === 'UniProt' && page[r.acc] ? [page[r.acc]] : null, k)) score = 1;
+          else if (isP && some(fam[r.acc], k)) out.family++;
+          else return;
+        }
         else if (r.acc.toLowerCase() === qn || (isP && altId(r.acc) === qn)) score = 6;
         else if (same.test(r.name)) score = 5;
         else if (inTitle.test(r.name)) score = 4;
         else if (pos.every(function (c) { return hasAll(c.own, r.name); })) score = 3;
         else if (pos.every(function (c) { return hasAll(c.own, r.text); })) score = 2;
-        else score = 1;      /* through a synonym */
+        else score = 1;      /* through a synonym, or another name of the protein (above) */
       }
       out.push([score, r]);
     });
@@ -763,6 +783,7 @@
       if (!sum.length && F.a) sum.push('All structures, newest first');
       document.getElementById('f-sum').textContent = sum.length ? '· ' + sum.join(' · ') : '';
       var au = v && !test ? authorHits(v, 6) : [];
+      if (v && !PNAMES) loadNames().then(function () { if (document.getElementById('ts-res')) run(); });
       if (v && !test && !AUTHD) loadAuthors().then(function () { if (document.getElementById('ts-res')) run(); });
       document.getElementById('ts-panel').hidden = !r.length && !au.length;
       document.getElementById('ts-res').innerHTML = (au.length ? '<p class="eyebrow" style="margin:.25rem 0">Authors</p>' + au.map(authorRow).join('') + (r.length ? '<p class="eyebrow" style="margin:1rem 0 .25rem">Structures and groups</p>' : '') : '') + r.map(rowLink).join('');
@@ -5439,6 +5460,6 @@
   }
   document.addEventListener('mousedown', function (e) { var qs = document.getElementById('qs'), pop = document.getElementById('qs-pop'); if (qs && pop && !qs.contains(e.target)) pop.hidden = true; });
   app.innerHTML = '<p style="padding:2rem">Loading MemProtMD…</p>';
-  load().then(function () { window.addEventListener('hashchange', route); route(); setTimeout(function () { loadAuthors().catch(function () {}); }, 1200); })
+  load().then(function () { window.addEventListener('hashchange', route); route(); setTimeout(function () { loadAuthors().catch(function () {}); loadNames(); }, 1200); })
     .catch(function () { app.innerHTML = '<p style="padding:2rem">Could not load the MemProtMD index. Reload the page to try again.</p>'; });
 })();

@@ -1119,6 +1119,19 @@ def main(site, dry):
         uni.update(found)
         print('UniProt: looked up %d proteins, found %d' % (len(new_acc), len(found)))
     uni = {a: v for a, v in uni.items() if a in asked}
+    # every name and gene UniProt has for the membrane chains, and the entries of each, for the site's search
+    pn_path = os.path.join(site, 'data', 'protein-names.json')
+    pn_old = load(pn_path, {})
+    pn = {a: v for a, v in (pn_old.get('names') or {}).items() if a in asked}
+    if asked - set(pn):
+        pn.update(groupsrc.lookup_names(asked - set(pn), get))
+        print('UniProt: names saved for %d of %d proteins' % (len(pn), len(asked)))
+    pn_in = collections.defaultdict(list)
+    for pid in sorted(um):
+        for a in um[pid]:
+            if pn.get(a):
+                pn_in[a].append(site_id(pid))
+    protein_names = {'names': dict(sorted(pn.items())), 'entries': {a: ' '.join(sorted(set(v))) for a, v in sorted(pn_in.items())}}
     place = {pid: groupsrc.groups_of(topology(sim_by.get(pid) or {}, ref_by[pid])[0], [uni.get(a) for a in um[pid]],
                                        any(o[2] == 'Eukaryota' for o in orgs.get(pid) or [])) for pid in ref_by}
     for c in cols.get('mpm') or []:
@@ -1241,7 +1254,7 @@ def main(site, dry):
     groups_changed = any(load(os.path.join(site, 'data', 'groups', db + '.json'), None) != json.loads(json.dumps(d, ensure_ascii=False)) for db, d in details.items())
     reasons = [x for x, c in (('entries', pending or new_ids or removed), ('index', strip(index, 'built') != strip(old, 'built')),
                                ('groups', groups_changed), ('pipeline status', strip(status, 'written') != strip(old_status, 'written')),
-                               ('authors', authors != old_authors), ('change tracking', state != old_state)) if c]
+                               ('authors', authors != old_authors), ('protein names', protein_names != pn_old), ('change tracking', state != old_state)) if c]
     def strip2(d):
         return strip(d, 'built', 'updated')
     reasons = [r for r in reasons if r != 'index'] + (['index'] if strip2(index) != strip2(old) else [])
@@ -1275,6 +1288,7 @@ def main(site, dry):
             dump(os.path.join(site, 'data', 'groups', db + '.json'), d)
         dump(os.path.join(site, 'data', 'status.json'), status)
         dump(authors_path, authors)
+        dump(pn_path, protein_names)
         dump(os.path.join(site, 'data', 'growth.json'), growth_stats(ref_by, rcsb, cols))
         dump(org_path, rcsb)
         dump(uni_path, dict(sorted(uni.items())))
