@@ -108,6 +108,7 @@ ORG_QUERY = ('query($ids:[String!]!){entries(entry_ids:$ids){rcsb_id polymer_ent
              'rcsb_entity_source_organism{scientific_name ncbi_taxonomy_id taxonomy_lineage{name}} '
              'uniprots{rcsb_id rcsb_uniprot_protein{name{value}}} '
              'rcsb_polymer_entity_annotation{annotation_id type name}}}}')
+RES_QUERY = 'query($ids:[String!]!){entries(entry_ids:$ids){rcsb_id rcsb_entry_info{resolution_combined}}}'
 DOMAINS = ('Bacteria', 'Archaea', 'Eukaryota', 'Viruses')
 IN_MEMBRANE = ('membrane spanning', 'membrane embedded', 'single leaflet')
 UA = {'User-Agent': 'memprotmd-site-update (+https://stansfeldlab.github.io/memprotmd/)'}
@@ -247,6 +248,36 @@ def rcsb_lookup(refs, pids):
             out[pid] = {'o': list(seen.values()), 'u': uni, 'um': um, 'pf': pf}
         for pid in batch:
             out.setdefault(pid.lower(), {'o': [], 'u': {}, 'um': [], 'pf': {}})   # obsolete or unreleased in the PDB
+    return out
+
+
+def short_id(pid):
+    """The four-character code of an extended ID that has one (pdb_000010ac -> 10ac), which the RCSB PDB looks entries up by."""
+    return pdb_alias(pid) if str(pid).startswith('pdb_') else str(pid).lower()
+
+
+def resolution_lookup(pids, fetch=get):
+    """{pdb: resolution in angstroms} from the RCSB PDB, 0 for entries it has none for (NMR, withdrawn). Entries of a
+    batch that fails are left out, so the next run asks for them again."""
+    out = {}
+    for i in range(0, len(pids), 200):
+        batch = {short_id(p): p for p in pids[i:i + 200]}
+        try:
+            r = json.loads(fetch(RCSB_GQL, json.dumps({'query': RES_QUERY, 'variables': {'ids': [c.upper() for c in batch]}}).encode()))
+            entries = r['data']['entries']
+        except (RuntimeError, ValueError, TypeError, KeyError) as e:
+            print('RCSB resolutions failed for a batch, will retry next run:', e)
+            continue
+        found = {}
+        for e in entries or []:
+            v = ((e or {}).get('rcsb_entry_info') or {}).get('resolution_combined') or []
+            p = batch.get(short_id((e or {}).get('rcsb_id') or ''))
+            if p and v and isinstance(v[0], (int, float)) and v[0] > 0:
+                found[p] = v[0]
+        if found:   # an answer without a single resolution is taken as a fault, unless there is little to ask for
+            out.update({p: found.get(p, 0) for p in batch.values()})
+        elif len(batch) < 200 and entries:
+            out.update({p: 0 for p in batch.values()})
     return out
 
 
@@ -986,6 +1017,21 @@ def main(site, dry):
         del ref_by[p], sim_by[p]
         base_ids.discard(p)
 
+    # resolutions: Oxford has them for crystal structures but for almost none from cryo-EM. The others are asked of the
+    # RCSB PDB once per entry and kept in rcsb.json ("rs"; 0: the PDB has none), before the entry records are built
+    org_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'rcsb.json')
+    rcsb = load(org_path, {})
+    no_res = sorted(p for p in ref_by if not ref_by[p].get('resolution'))
+    ask = [p for p in no_res if 'rs' not in (rcsb.get(p) or {})]
+    if ask:
+        found = resolution_lookup(ask)
+        for p, v in found.items():
+            rcsb.setdefault(p, {})['rs'] = v
+        print('RCSB: asked for %d resolutions, %d found, %d have none' % (len(ask), sum(1 for v in found.values() if v), sum(1 for v in found.values() if not v)))
+    for p in no_res:
+        if (rcsb.get(p) or {}).get('rs'):
+            ref_by[p]['resolution'] = rcsb[p]['rs']
+
     # Oxford's accession for an ID read from the site (pdb_00001a0s, or 1a0s in files from before the switch)
     def ox_of(x):
         x = str(x).lower()
@@ -1070,12 +1116,11 @@ def main(site, dry):
           % ('could not list' if molstar is None else len(molstar), len(no_t)))
 
     # organisms and UniProt names from the RCSB PDB: looked up once per entry and kept in rcsb.json
-    org_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'rcsb.json')
-    rcsb = load(org_path, {})
     missing = sorted(p for p in ref_by if 'pf' not in (rcsb.get(p) or {}))
     if missing:
         found = rcsb_lookup(ref_by, missing)
-        rcsb.update(found)
+        for p, v in found.items():
+            rcsb[p] = dict(rcsb.get(p) or {}, **v)   # keeps the resolution found above
         print('RCSB: looked up %d entries, found %d' % (len(missing), len(found)))
     for p in list(rcsb):
         if p not in ref_by:
