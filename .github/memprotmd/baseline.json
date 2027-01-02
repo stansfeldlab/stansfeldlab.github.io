@@ -59897,6 +59897,135 @@
    "ccd2md/physiological": "pending"
   }
  },
+ "3dl8": {
+  "ref": {
+   "title": "Structure of the complex of aquifex aeolicus SecYEG and bacillus subtilis SecA",
+   "first_published": "2008-12-02",
+   "keywords": [
+    "RecA-type ATPase membrane protein translocation Protein-protein complex",
+    "ATP-binding",
+    "Cell membrane",
+    "Membrane",
+    "Metal-binding",
+    "Nucleotide-binding",
+    "Protein transport",
+    "Translocation",
+    "Transport",
+    "Transmembrane"
+   ],
+   "experimental_method": "X-RAY DIFFRACTION",
+   "primary_authors": [
+    "Nam, Y.",
+    "Zimmer, J.",
+    "Rapoport, T.A."
+   ],
+   "resolution": 7.5,
+   "entities": [
+    {
+     "chains": "E,F",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O66505",
+       "key": "UniProt|O66505"
+      }
+     ],
+     "type": "Protein",
+     "description": "Protein-export membrane protein secG"
+    },
+    {
+     "chains": "C,D",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "D0VWU4",
+       "key": "UniProt|D0VWU4"
+      }
+     ],
+     "type": "Protein",
+     "description": "SecE"
+    },
+    {
+     "chains": "G,H",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "O66491",
+       "key": "UniProt|O66491"
+      }
+     ],
+     "type": "Protein",
+     "description": "Preprotein translocase subunit secY"
+    },
+    {
+     "chains": "A,B",
+     "refs": [
+      {
+       "db": "UniProt",
+       "accession": "P28366",
+       "key": "UniProt|P28366"
+      }
+     ],
+     "type": "Protein",
+     "description": "Protein translocase subunit secA"
+    }
+   ],
+   "primary_citation": {
+    "title": "Structure of a complex of the ATPase SecA and the protein-translocation channel.",
+    "journal": "Nature",
+    "DOI": "10.1038/nature07335",
+    "year": "2008"
+   },
+   "sim_chains_meta": [
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "G"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "C"
+    },
+    {
+     "tm": "membrane spanning",
+     "tm_ss": "alpha",
+     "chainID": "E"
+    }
+   ]
+  },
+  "chains": [
+   {
+    "chainID": "G",
+    "type": "membrane spanning",
+    "tm_alpha": 10,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "C",
+    "type": "membrane spanning",
+    "tm_alpha": 1,
+    "tm_beta": 0,
+    "source": "screen"
+   },
+   {
+    "chainID": "E",
+    "type": "membrane spanning",
+    "tm_alpha": 2,
+    "tm_beta": 0,
+    "source": "screen"
+   }
+  ],
+  "added": "2027-01-02",
+  "datasets": {
+   "mempro": "validated",
+   "memprod": "validated",
+   "memprotmd/dppc": "pending",
+   "ccd2md/dppc": "validated",
+   "ccd2md/physiological": "pending"
+  }
+ },
  "3f3a": {
   "ref": {
    "title": "Crystal Structure of LeuT bound to L-Tryptophan and Sodium",
