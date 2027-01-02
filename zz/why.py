@@ -1,15 +1,33 @@
-import json,sys,collections
+import json,sys,os
 import numpy as np
 from scipy.spatial import cKDTree
 sys.path.insert(0,'.github/memprotmd')
 import memplug as M, snapshot as S, connected as C
 idx=json.load(open('memprotmd/data/index.json')); pend=set(idx['pending'])
-for q in ('23ii','1k4c','22wn'):
-    p='pdb_0000'+q
+BINS=16
+def profile(way,xyz,el,half):
+    pts=way[:,:3]; room=way[:,3]
+    rows=C.facing(pts,room,xyz,el)
+    tree=cKDTree(xyz[:,:2])
+    out=[]
+    for (z,n,on),pt,rr in zip(rows,pts,room):
+        near=np.array(tree.query_ball_point(pt[:2],14.0),int)
+        near=near[np.abs(xyz[near,2]-pt[2])<3.0] if len(near) else near
+        hit=np.zeros(BINS,bool)
+        if len(near):
+            d=xyz[near,:2]-pt[:2]; r=np.hypot(*d.T)
+            keep=r>max(rr,1.0)
+            if keep.any():
+                a=((np.arctan2(d[keep,1],d[keep,0])+np.pi)/(2*np.pi)*BINS).astype(int)%BINS
+                hit[a]=True
+        out.append((float(z),int(n),int(on),int(hit.sum())))
+    return out
+for p in open('zz/ids.txt').read().strip().split(','):
     try:
         d=json.load(open('memprotmd/data/lumens/%s.json'%p))
-        way=np.array([x[:4] for x in (d.get('pore') or {}).get('way',[])],float)
-        if not len(way): print('RR Z|',q,'no stored path'); continue
+        P=d.get('pore') or {}
+        if not P.get('way'): print('RR N|',p,'nopath'); continue
+        way=np.array([x[:4] for x in P['way']],float)
         sim=p not in pend
         if sim: t=S.get(S.BUCKET+p+'/'+M.SIM)
         else:
@@ -17,29 +35,8 @@ for q in ('23ii','1k4c','22wn'):
         prot,named,lip,h,up,_=M.read(t.decode('utf-8','replace'))
         mid,half=list(M.bilayers(h,up,False))[0]
         xyz,el=C.atoms(prot,mid)
-        pts=way[:,:3]-(0,0,mid); room=way[:,3]
-        rows=C.facing(pts,room,xyz,el)
-        tree=cKDTree(xyz)
-        res=[]
-        k=0; owner=[]
-        for r,a in prot:
-            for _ in a: owner.append(r)
-        owner=np.array(owner)
-        prof=[]
-        for (z,n,on),pt,rr in zip(rows,pts,room):
-            near=tree.query_ball_point(pt,rr+4.0)
-            c=collections.Counter(owner[near].tolist())
-            # how enclosed: of 16 directions in the plane, how many have protein within 14 A
-            ang=np.arange(16)*2*np.pi/16
-            hit=0
-            for a_ in ang:
-                dirv=np.array([np.cos(a_),np.sin(a_),0])
-                proj=(xyz-pt)@dirv
-                perp=np.linalg.norm((xyz-pt)-np.outer(proj,dirv),axis=1)
-                if np.any((proj>rr)&(proj<14)&(perp<3.5)): hit+=1
-            prof.append((round(float(z),1),round(on/max(n,1),2),n,hit,[x for x,_ in c.most_common(3)]))
-        pol=[x for x in prof if abs(x[0])<=half-9]
-        best=max(range(len(pol)),key=lambda i:sum(o[1]*o[2] for o in pol[i:i+3])/max(1,sum(o[2] for o in pol[i:i+3]))) if pol else None
-        print('RR Z|',q,'half %.0f'%half,'| most polar:',pol[best][:2],pol[best][4] if best is not None else '','| enclosure median %d/16 in core'%np.median([o[3] for o in pol]) if pol else '')
-        print('RR P|',q,json.dumps(prof[::2]))
-    except Exception as e: print('RR Z|',q,repr(e)[:100])
+        way[:,2]-=mid
+        pr=profile(way,xyz,el,half)
+        th=[t for t in (d.get('through') or []) if t]
+        print('RR Q|%s|%s|%s'%(p,json.dumps([round(half,1),bool(d.get('channel')),th[0]['is'] if th else None,th[0].get('place') if th else None,round(P['min'],2)]),json.dumps([[round(z,1),n,on,hit] for z,n,on,hit in pr])),flush=True)
+    except Exception as e: print('RR N|',p,repr(e)[:70],flush=True)
