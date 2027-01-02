@@ -172,6 +172,10 @@ a.chip:hover, button.chip:hover { border-color: var(--brand); color: var(--brand
 .hist text { fill: var(--muted); font: 10px var(--sans); }
 .hist .all { fill: var(--muted); opacity: 0.32; }
 .hist .sel { fill: var(--brand); }
+.hist .hit { fill: transparent; }
+.hist a:hover .hit, .hist a:focus-visible .hit { fill: var(--brand); opacity: 0.1; }
+.hist a:hover text, .hist a:focus-visible text { fill: var(--ink); }
+.field.sel.num { width: 6rem; }
 .legend { display: flex; gap: 1rem; font-size: 0.8125rem; color: var(--muted); }
 .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 0.35rem; background: var(--muted); opacity: 0.4; }
 .legend i.s { background: var(--brand); opacity: 1; }
